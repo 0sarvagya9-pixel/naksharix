@@ -7,6 +7,7 @@ import type { EditorialCard,EditorialInsights } from "@/lib/reports/editorial-in
 import type {DepthChapter} from "@/lib/reports/editorial-depth";
 import {editorialTerm,editorialDate,editorialDoshaPresentation,EDITORIAL_HOUSE_TABLE_FRACTIONS,type EditorialDoshaKind} from "@/lib/reports/editorial-display";
 import {planEditorialTableFragment,groupEditorialCardBodies} from "@/lib/reports/editorial-layout";
+import type {RoyalRenderBrand} from "@/lib/business-integrations/white-label/context";
 
 type R=Record<string,unknown>;
 const obj=(v:unknown):R=>v!==null&&typeof v==="object"&&!Array.isArray(v)?v as R:{};
@@ -25,7 +26,8 @@ const iv=C("FFFDF7"),white=C("FFFFFF"),ink=C("201B29"),muted=C("594A60"),wine=C(
 const shortPlanets:Record<string,string>={Sun:"Su",Moon:"Mo",Mars:"Ma",Mercury:"Me",Jupiter:"Ju",Venus:"Ve",Saturn:"Sa",Rahu:"Ra",Ketu:"Ke"};
 const houseCoords=[[.5,.25],[.25,.087],[.087,.25],[.25,.5],[.087,.75],[.25,.91],[.5,.75],[.75,.91],[.913,.75],[.75,.5],[.913,.25],[.75,.087]];
 type FontKind="body"|"bold"|"title";
-export async function renderEditorialReport(pdf:PDFDocument,content:PremiumReportContentResult,request:{requestId:string;templateId:string;reportTitle?:string;customerName?:string;language?:"en"|"hi"|"hinglish"},fonts:{latin:PDFFont;indic:PDFFont;title?:PDFFont;indicTitle?:PDFFont;bold?:PDFFont;indicBold?:PDFFont},art:{cover:PDFEmbeddedPage;lotus:PDFEmbeddedPage}){
+export async function renderEditorialReport(pdf:PDFDocument,content:PremiumReportContentResult,request:{requestId:string;templateId:string;reportTitle?:string;customerName?:string;language?:"en"|"hi"|"hinglish"},fonts:{latin:PDFFont;indic:PDFFont;title?:PDFFont;indicTitle?:PDFFont;bold?:PDFFont;indicBold?:PDFFont},art:{cover:PDFEmbeddedPage;lotus:PDFEmbeddedPage},branding?:RoyalRenderBrand){
+ const tenantLogo=branding?await pdf.embedPng(branding.logoBytes):undefined;
  const lang=request.language??"en",tr=(en:string,hi:string,hinglish=en)=>lang==="hi"?hi:lang==="hinglish"?hinglish:en;
  const term=(v:string)=>editorialTerm(v,lang),display=(v:unknown)=>term(shown(v));
  const date=(v:unknown)=>editorialDate(shown(v),lang);
@@ -102,8 +104,10 @@ export async function renderEditorialReport(pdf:PDFDocument,content:PremiumRepor
  }
  const caps=(x:number,top:number,v:string,color:RGB=goldText,size=8.6,align:"left"|"center"|"right"="left")=>tx(x,top,v.toUpperCase(),size,"bold",color,align);
  function brand(top:number){
-  page.drawPage(art.lotus,{x:M,y:H-top-21,width:30,height:21});
-  tx(M+36,top+2,"NAKSHARIX",11,"title",wine);
+  if(tenantLogo){const size=tenantLogo.scaleToFit(30,21);page.drawImage(tenantLogo,{x:M,y:H-top-21,width:size.width,height:size.height});}
+  else page.drawPage(art.lotus,{x:M,y:H-top-21,width:30,height:21});
+  const name=branding?.name??"NAKSHARIX",fontSize=branding?Math.min(11,300/measure(name,1,"title")):11;
+  tx(M+36,top+2,name,fontSize,"title",wine);
  }
  function interior(kicker:string,title:string,sub="",continuation=false){
   kicker=term(kicker);chapter=kicker;heading=title;page=pdf.addPage([W,H]);rect(0,0,W,H,iv);brand(24);
@@ -312,7 +316,10 @@ export async function renderEditorialReport(pdf:PDFDocument,content:PremiumRepor
  const title=request.reportTitle??label(request.templateId);
  const name=s(birth.name),place=s(birth.birthPlace),cx=W/2;
  const birthLine=dateNameOnly?date(birth.dateOfBirth):date(birth.dateOfBirth)+" | "+shown(birth.timeOfBirth)+" (UTC "+(number(birth.utcOffsetAtBirth)>=0?"+":"")+s(birth.utcOffsetAtBirth)+")";
- tx(cx,137,"NAKSHARIX",23,"title",glow,"center");
+ if(tenantLogo){const size=tenantLogo.scaleToFit(96,42);page.drawImage(tenantLogo,{x:cx-size.width/2,y:H-125,width:size.width,height:size.height});}
+ const coverBrand=branding?.name??"NAKSHARIX";
+ tx(cx,137,coverBrand,branding?Math.min(23,(CW-60)/measure(coverBrand,1,"title")):23,"title",glow,"center");
+ if(branding)tx(cx,194,"Powered by Naksharix",9,"bold",glow,"center");
  tx(cx,174,tr("Astrology · Numerology · Personal study","ज्योतिष · अंक शास्त्र · व्यक्तिगत अध्ययन","Jyotish · Ank shastra · Vyaktigat adhyayan"),10,"body",glow,"center");
  let titleSize=30;
  while(titleSize>15 && wrap(title,CW-30,titleSize,"title").length*titleSize*1.24>66)titleSize-=1;
@@ -330,6 +337,7 @@ export async function renderEditorialReport(pdf:PDFDocument,content:PremiumRepor
  }
  tx(cx,745,date(birth.generatedOn)+" · "+tr("Private Royal Edition","निजी रॉयल संस्करण","Niji Royal Edition"),9,"body",glow,"center");
  fixed(M+24,765,"Ref: "+request.requestId,CW-48,8,"body",iv,11,"center");
+ if(branding?.synthetic)tx(cx,794,tr("FICTIONAL PREVIEW - NOT A CUSTOMER REPORT","काल्पनिक पूर्वावलोकन - ग्राहक की रिपोर्ट नहीं","KALPANIK PREVIEW - CUSTOMER REPORT NAHI"),7.5,"bold",glow,"center");
 
  const contentsPage=pdf.addPage([W,H]);
  if(dateNameOnly){
@@ -472,5 +480,5 @@ export async function renderEditorialReport(pdf:PDFDocument,content:PremiumRepor
   top+=height;rule(M+38,top-5,W-M,top-5,light);
  }
  page=saved;}
- const pages=pdf.getPages();pages.forEach((p,i)=>{if(i===0)return;page=p;rule(M,H-44,W-M,H-44,gold);tx(M,H-34,"NAKSHARIX / care@naksharix.com",7.7,"bold",muted);tx(W-M,H-34,String(i+1).padStart(2,"0")+" / "+String(pages.length).padStart(2,"0"),8.3,"bold",muted,"right")});
+ const pages=pdf.getPages();pages.forEach((p,i)=>{if(i===0)return;page=p;rule(M,H-44,W-M,H-44,gold);tx(M,H-34,branding?((branding.synthetic?tr("Fictional preview","काल्पनिक पूर्वावलोकन","Kalpanik preview"):tr("Private report","निजी रिपोर्ट","Niji report"))+" | Powered by Naksharix"):"NAKSHARIX / care@naksharix.com",7.7,"bold",muted);tx(W-M,H-34,String(i+1).padStart(2,"0")+" / "+String(pages.length).padStart(2,"0"),8.3,"bold",muted,"right")});
 }

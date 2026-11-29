@@ -3,12 +3,14 @@ import { verifyReportContent, verifyRoyalPdf } from "./report-quality";
 import { renderEditorialReport } from "@/lib/reports/editorial-pdf";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { PDFDocument, StandardFonts, rgb, type PDFPage, type PDFFont, type RGB } from "pdf-lib";
+import { PDFDocument, PDFName, PDFString, StandardFonts, rgb, type PDFPage, type PDFFont, type RGB } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import regeneratorRuntime from "@babel/runtime/regenerator";
 import { getPremiumEngineActivationStatus } from "@/lib/astrology/premium-engine/activation-status";
 import type { PremiumReportContentResult } from "@/lib/reports/premium-report-content-engine";
 import { premiumReportAutomationStatus, type PremiumReportGenerationStatus } from "@/lib/reports/premium-report-types";
+import type {ApprovedRoyalBrandContext} from "@/lib/business-integrations/white-label/context";
+import {ROYAL_BRANDING_LAYOUT,ROYAL_LAYOUT_PDF_KEY,ROYAL_INPUT_PDF_KEY,ROYAL_AS_OF_PDF_KEY} from "@/lib/reports/royal-layout";
 
 export type PremiumReportGenerationRequest = {
   requestId: string;
@@ -24,6 +26,8 @@ export type PremiumReportGenerationRequest = {
   reportTitle?: string;
   customerName?: string;
   language?: "en" | "hi" | "hinglish";
+  // Never populated from public/request JSON. Opaque server-owned approval capability.
+  brandContext?: ApprovedRoyalBrandContext;
 };
 
 export type PremiumReportGenerationResult =
@@ -184,8 +188,10 @@ export async function generatePremiumReportPdf(request: PremiumReportGenerationR
   if (!request.reviewedByAdmin && !automated) return blocked("blocked_until_admin_review", "Admin review or validated paid-report automation is required before creating a report PDF.");
 
   const receipt = automated || reviewedSpecialist ? verifyReportContent(request.content, request) : undefined;
+  if(request.brandContext&&!receipt)return blocked("blocked_until_report_content","Tenant branding requires the validated Royal report path.");
+  const branding=request.brandContext?await (await import("@/lib/business-integrations/white-label/context")).resolveApprovedRoyalBrandContext(request.brandContext):undefined;
   const pdf = await PDFDocument.create();
-  const pdfTitle = "NAKSHARIX | " + (request.reportTitle ?? "Premium Report") + " | " + request.requestId;
+  const pdfTitle = (branding?branding.name:"NAKSHARIX") + " | " + (request.reportTitle ?? "Premium Report") + " | " + request.requestId+(branding?" | Powered by Naksharix":"");
   pdf.setTitle(pdfTitle);
   if (receipt) pdf.setKeywords([receipt]);
   pdf.setAuthor("NAKSHARIX");
@@ -196,9 +202,14 @@ export async function generatePremiumReportPdf(request: PremiumReportGenerationR
     const artDir=path.join(process.cwd(),"public","report-design","royal");
     const [[cover],[lotus]]=await Promise.all(["cover-art.pdf","celestial-lotus.pdf"].map(async file=>pdf.embedPdf(await readFile(path.join(artDir,file)),[0])));
     const royalFonts=await loadRoyalFonts(pdf,fonts);
-    await renderEditorialReport(pdf, request.content, request, royalFonts, {cover,lotus});
+    await renderEditorialReport(pdf, request.content, request, royalFonts, {cover,lotus},branding);
+    // Provenance for fixed, body-free branding slots. Never retroactively mark legacy PDFs.
+    pdf.catalog.set(PDFName.of(ROYAL_LAYOUT_PDF_KEY),PDFString.of(ROYAL_BRANDING_LAYOUT));
+    pdf.catalog.set(PDFName.of(ROYAL_INPUT_PDF_KEY),PDFString.of(request.content.metadata.binding!.inputHash));
+    pdf.catalog.set(PDFName.of(ROYAL_AS_OF_PDF_KEY),PDFString.of(request.content.metadata.binding!.asOfUtc));
     const bytes=Buffer.from(await pdf.save({useObjectStreams:true}));
     await verifyRoyalPdf(bytes,receipt!,pdfTitle);
+    if(request.brandContext)await (await import("@/lib/business-integrations/white-label/context")).resolveApprovedRoyalBrandContext(request.brandContext);
     return {generated:true,status:"generated_internal_unverified",pdfUrl:null,bytes,byteLength:bytes.byteLength,deliveryEnabled:false,reason:"Personalized editorial report generated from validated input; independent chart certification is not claimed."};
   }
   const logo = await pdf.embedPng(await readFile(path.join(process.cwd(), "public", "images", "naksharix-final-logo-symbol.png"))).catch(() => null);

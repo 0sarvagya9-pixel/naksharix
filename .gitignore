@@ -22,3 +22,4 @@ node_modules
 
 # Visual Studio local workspace/cache
 .vs/
+/artifacts/language-review/

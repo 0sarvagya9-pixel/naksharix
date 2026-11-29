@@ -416,11 +416,13 @@ model Payment {
   digitalPackageOrder DigitalPackageOrder?
   expertServiceRequest ExpertServiceRequest?
   aiMembershipCycle AiMembershipCycle?
+  businessBillingDraft BusinessBillingDraft?
   createdAt         DateTime         @default(now())
   updatedAt         DateTime         @updatedAt
 
   @@index([userId, createdAt])
   @@index([status, provider])
+  @@unique([id, userId])
 }
 
 // Private working copy, isolated from provider/payment metadata and list responses.
@@ -1176,9 +1178,16 @@ model BusinessTenant {
  keys BusinessApiKey[]
  usage BusinessUsageMonth[]
  calls BusinessUsageCall[]
+ billingDrafts BusinessBillingDraft[]
+ r31Assets R31BrandAsset[]
+ r31Brands R31BrandProfile[]
+ r31ReportGrants R31ReportGrant[]
+ r31Domains R31DomainClaim[]
+ r31Previews R31ReportPreview[]
  createdAt DateTime @default(now())
  updatedAt DateTime @updatedAt
  @@index([ownerUserId,status])
+ @@unique([id,ownerUserId])
 }
 model BusinessApiKey {
  id String @id
@@ -1192,6 +1201,112 @@ model BusinessApiKey {
  createdAt DateTime @default(now())
  @@index([tenantId,revokedAt])
 }
+
+// R31 is separately approved and default-off. Existing paid API scopes/rates are unchanged.
+model R31BrandAsset {
+ tenantId String
+ tenant BusinessTenant @relation(fields:[tenantId],references:[id],onDelete:Cascade)
+ sha256 String
+ bytes Bytes
+ mimeType String
+ width Int
+ height Int
+ size Int
+ profiles R31BrandProfile[]
+ createdAt DateTime @default(now())
+ @@id([tenantId,sha256])
+}
+model R31BrandProfile {
+ id String @id @default(cuid())
+ tenantId String
+ tenant BusinessTenant @relation(fields:[tenantId],references:[id],onDelete:Cascade)
+ version Int
+ displayName String
+ licenceReference String
+ assetHash String
+ asset R31BrandAsset @relation(fields:[tenantId,assetHash],references:[tenantId,sha256],onDelete:NoAction)
+ status String @default("DRAFT")
+ createdById String
+ approvedById String?
+ approvedAt DateTime?
+ revokedById String?
+ revokedAt DateTime?
+ previews R31ReportPreview[]
+ createdAt DateTime @default(now())
+ @@unique([tenantId,version])
+ @@unique([id,tenantId])
+ @@index([tenantId,status])
+}
+model R31ReportGrant {
+ id String @id @default(cuid())
+ tenantId String
+ tenant BusinessTenant @relation(fields:[tenantId],references:[id],onDelete:Cascade)
+ scope String
+ contractReference String
+ allowOwnedReportDerivatives Boolean @default(false)
+ expiresAt DateTime
+ approvedById String
+ status String @default("ACTIVE")
+ revokedAt DateTime?
+ previews R31ReportPreview[]
+ createdAt DateTime @default(now())
+ @@unique([id,tenantId])
+ @@index([tenantId,status])
+}
+model R31DomainClaim {
+ id String @id @default(cuid())
+ tenantId String
+ tenant BusinessTenant @relation(fields:[tenantId],references:[id],onDelete:Cascade)
+ hostname String
+ status String @default("PENDING")
+ challengeHash String?
+ challengeVersion Int @default(1)
+ challengeExpiresAt DateTime?
+ verifiedAt DateTime?
+ verifiedUntil DateTime?
+ revokedAt DateTime?
+ lastAttemptAt DateTime?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@index([tenantId,status])
+ @@unique([tenantId,hostname])
+ @@index([hostname,status])
+}
+model R31ReportPreview {
+ id String @id @default(cuid())
+ tenantId String
+ tenant BusinessTenant @relation(fields:[tenantId],references:[id],onDelete:Cascade)
+ profileId String
+ profile R31BrandProfile @relation(fields:[profileId,tenantId],references:[id,tenantId],onDelete:NoAction)
+ grantId String
+ grant R31ReportGrant @relation(fields:[grantId,tenantId],references:[id,tenantId],onDelete:NoAction)
+ requestId String
+ kind String
+ sourceReportId String?
+ sourceChecksum String?
+ sourceSnapshotHash String?
+ consentVersion String?
+ subjectPermissionAt DateTime?
+ reportSlug String
+ language String
+ fixtureVersion String?
+ asOf DateTime
+ status String @default("GENERATING")
+ bytes Bytes?
+ checksum String?
+ size Int?
+ pageCount Int?
+ errorCode String?
+ createdById String
+ approvedById String?
+ approvedAt DateTime?
+ expiresAt DateTime
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@unique([tenantId,requestId])
+ @@index([tenantId,status,createdAt])
+ @@index([sourceReportId])
+}
 model BusinessUsageMonth {
  tenantId String
  tenant BusinessTenant @relation(fields:[tenantId],references:[id],onDelete:Cascade)
@@ -1202,7 +1317,40 @@ model BusinessUsageMonth {
  unitPricePaise Int
  createdAt DateTime @default(now())
  updatedAt DateTime @updatedAt
+ billingDraft BusinessBillingDraft?
  @@id([tenantId,period])
+}
+
+// Internal usage draft only. No legal invoice, approved tax or collection state
+// is inferred from this record or its optional existing-payment reference.
+model BusinessBillingDraft {
+ id String @id @default(cuid())
+ tenantId String
+ ownerUserId String
+ tenant BusinessTenant @relation(fields:[tenantId,ownerUserId],references:[id,ownerUserId],onDelete:Cascade,map:"BusinessBillingDraft_tenant_owner_fkey")
+ period String
+ usageMonth BusinessUsageMonth @relation(fields:[tenantId,period],references:[tenantId,period],onDelete:Cascade,map:"BusinessBillingDraft_month_fkey")
+ reference String @unique
+ status String @default("DRAFT_BLOCKED")
+ tenantDisplayName String
+ contractReference String
+ currency String @default("INR")
+ attemptedUnits Int
+ completedUnits Int
+ failedUnits Int
+ usageCallCount Int
+ unitPricePaise Int
+ subtotalPaise BigInt
+ taxAmountPaise BigInt?
+ totalPaise BigInt?
+ snapshotHash String
+ linkedPaymentId String? @unique
+ linkedPayment Payment? @relation(fields:[linkedPaymentId,ownerUserId],references:[id,userId],onDelete:NoAction,map:"BusinessBillingDraft_payment_owner_fkey")
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@unique([tenantId,period])
+ @@unique([linkedPaymentId,ownerUserId])
+ @@index([ownerUserId,createdAt])
 }
 model BusinessUsageCall {
  tenantId String

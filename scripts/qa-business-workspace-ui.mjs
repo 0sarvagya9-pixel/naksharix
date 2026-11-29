@@ -25,6 +25,9 @@ function require(name){
  if(name==='next/link')return {__esModule:true,default:box('a')};
  if(name==='lucide-react')return new Proxy({}, {get:()=>()=>null});
  if(name==='@/components/ui/button')return {Button:box('button')};
+ // These existing cases deliberately keep the new billing gate absent/off.
+ // The actual billing component is exercised by qa-business-billing-ui.mjs.
+ if(name==='@/components/business-billing-drafts')return {BusinessBillingDrafts:()=>{throw Error('Billing unexpectedly rendered with its gate off');}};
  if(name==='@/components/section')return {Section:box('section')};
  if(name==='@/lib/utils')return {cn:(...parts)=>parts.filter(Boolean).join(' ')};
  if(name==='@/lib/auth/jwt')return {getCurrentUser:async()=>({id:'synthetic-user'})};

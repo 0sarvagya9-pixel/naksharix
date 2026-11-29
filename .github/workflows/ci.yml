@@ -61,7 +61,8 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16-alpine
+        # Match the verified Neon production major for schema/runtime rehearsal.
+        image: postgres:17-alpine
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
@@ -87,6 +88,9 @@ jobs:
       ALLOW_AI_DIAGNOSTICS: "false"
       SUBSCRIPTIONS_ENABLED: "false"
       EMAIL_PROVIDER: disabled
+      B2B_INTEGRATION_ENABLED: "false"
+      B2B_BILLING_DRAFTS_ENABLED: "false"
+      B2B_WHITE_LABEL_ENABLED: "false"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -97,10 +101,22 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx prisma generate
+      - name: Generate complete A44 source and journey review inventory
+        env:
+          AUTHORED_CONTENT_INVENTORY_OUTPUT: ${{ runner.temp }}/authored-content-inventory.json
+        run: node scripts/inventory-authored-content.mjs
+      - name: Preserve A44 source and journey review inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: authored-content-language-review-inventory
+          path: ${{ runner.temp }}/authored-content-inventory.json
+          retention-days: 14
+          if-no-files-found: error
       - name: Run complete QA suite
         env:
           REPORT_VISUAL_QA_DIR: ${{ runner.temp }}/report-visual-qa
           STRENGTH_QUALIFICATION_OUTPUT: ${{ runner.temp }}/strength-reference-qualification.json
+          R31_ROUTES_OUTPUT: ${{ runner.temp }}/r31-branding-routes.json
         shell: bash
         run: |
           set +e
@@ -115,7 +131,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: quality-qa-log
-          path: quality-qa.log
+          path: |
+            quality-qa.log
+            ${{ runner.temp }}/r31-branding-routes.json
           if-no-files-found: warn
       - name: Preserve original-tolerance strength qualification and provenance
         if: always()
@@ -187,6 +205,60 @@ jobs:
         env:
           PACKAGE_QA_DIR: ${{ runner.temp }}/partner-qa
         run: node scripts/qa-business-integrations-runtime.mjs
+      - name: Rehearse internal business billing drafts without collection
+        env:
+          BILLING_QA_OUTPUT: ${{ runner.temp }}/business-billing/runtime.json
+          BILLING_MIGRATION_OUTPUT: ${{ runner.temp }}/business-billing/migration.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/business-billing"
+          node scripts/qa-business-billing-migration.mjs | tee "$RUNNER_TEMP/business-billing/migration.log"
+          node scripts/qa-business-billing-runtime.mjs | tee "$RUNNER_TEMP/business-billing/runtime.log"
+      - name: Preserve internal business billing evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: business-billing-disposable-evidence
+          path: ${{ runner.temp }}/business-billing
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Rehearse R31 migration and private branding on PostgreSQL 17
+        env:
+          R31_EVIDENCE_DIR: ${{ runner.temp }}/r31-white-label
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$R31_EVIDENCE_DIR"
+          node scripts/qa-business-white-label-migration.mjs | tee "$R31_EVIDENCE_DIR/migration.log"
+          node scripts/qa-business-white-label-runtime.mjs | tee "$R31_EVIDENCE_DIR/runtime.log"
+      - name: Verify unchanged default reports and all private branding variants
+        env:
+          R31_EVIDENCE_DIR: ${{ runner.temp }}/r31-white-label
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/qa-business-white-label-defaults.mjs | tee "$R31_EVIDENCE_DIR/default-preservation.log"
+          node scripts/qa-business-white-label-pdfs.mjs | tee "$R31_EVIDENCE_DIR/pdfs.log"
+      - name: Verify actual branding pixels stay inside the reviewed slots
+        env:
+          R31_EVIDENCE_DIR: ${{ runner.temp }}/r31-white-label
+          PYTHONDONTWRITEBYTECODE: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/r31-visual-tools"
+          "$RUNNER_TEMP/r31-visual-tools/bin/python" -m pip install --disable-pip-version-check PyMuPDF==1.26.6 numpy==2.3.5
+          "$RUNNER_TEMP/r31-visual-tools/bin/python" scripts/qa-business-white-label-visual.py "$R31_EVIDENCE_DIR" | tee "$R31_EVIDENCE_DIR/visual-preservation.log"
+      - name: Preserve R31 source-bound migration, runtime and synthetic PDF evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r31-private-branding-disposable-evidence
+          path: ${{ runner.temp }}/r31-white-label
+          retention-days: 14
+          compression-level: 1
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: partner-chart-synthetic-pdf
@@ -313,7 +385,7 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.54.1-noble
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:17-alpine
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
@@ -362,6 +434,8 @@ jobs:
           set -euo pipefail
           node scripts/qa-consultation-request-ui.mjs | tee consultation-request-ui.log
       - name: Qualify multilingual customer and contracted-business journeys
+        env:
+          R31_UI_OUTPUT: ${{ runner.temp }}/r31-branding-ui.json
         shell: bash
         run: |
           set -euo pipefail
@@ -369,6 +443,8 @@ jobs:
           node scripts/qa-customer-status-pages.mjs | tee customer-status-pages.log
           node scripts/qa-consultation-customer-locale.mjs | tee consultation-customer-locale.log
           node scripts/qa-business-workspace-ui.mjs | tee business-workspace-ui.log
+          node scripts/qa-business-billing-ui.mjs | tee business-billing-ui.log
+          node scripts/qa-business-branding-ui.mjs | tee business-branding-ui.log
       - run: npx prisma generate
       - name: Qualify recovered account, specialist and administration journeys
         shell: bash
@@ -451,6 +527,9 @@ jobs:
             customer-status-pages.log
             consultation-customer-locale.log
             business-workspace-ui.log
+            business-billing-ui.log
+            business-branding-ui.log
+            ${{ runner.temp }}/r31-branding-ui.json
             support-language-ui.log
             support-response-contracts.log
             admin-fulfilment-ui.log

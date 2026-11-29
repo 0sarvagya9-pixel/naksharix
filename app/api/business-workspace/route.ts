@@ -4,9 +4,10 @@ import {ok,fail,handleApiError,validateJson} from "@/lib/api";
 import {businessEnabled,businessSchemaReady,ownedBusinessTenants,issueBusinessKey,revokeBusinessKey} from "@/lib/business-integrations/ledger";
 import {keySchema} from "@/lib/business-integrations/input";
 import {sharedRateLimitResponse} from "@/lib/security/rate-limit";
+import {businessBillingDraftsEnabled} from "@/lib/business-integrations/billing";
 export const dynamic="force-dynamic";
 export async function GET(){
- try{const user=await getCurrentUser();if(!user)return fail("Unauthenticated",401);if(!await businessSchemaReady())return fail("Business workspace registry unavailable.",503);return ok({enabled:businessEnabled(),tenants:await ownedBusinessTenants(user.id)});}catch(e){return handleApiError(e);}
+ try{const user=await getCurrentUser();if(!user)return fail("Unauthenticated",401);if(!await businessSchemaReady())return fail("Business workspace registry unavailable.",503);return ok({enabled:businessEnabled(),billingDraftsEnabled:businessBillingDraftsEnabled(),tenants:await ownedBusinessTenants(user.id)});}catch(e){return handleApiError(e);}
 }
 export async function POST(request:Request){
  try{const user=await getCurrentUser();if(!user)return fail("Unauthenticated",401);if(!businessEnabled()||!await businessSchemaReady())return fail("Key issuance unavailable.",503);

@@ -6,7 +6,7 @@
  */
 import { PrismaClient } from "@prisma/client";
 
-if (process.env.CI !== "true" || !process.env.DATABASE_URL) {
+if (process.env.CI !== "true" || process.env.VERCEL_ENV === "production" || !process.env.DATABASE_URL) {
   throw new Error("CI_DISPOSABLE_FEATURE_SCHEMA_ONLY");
 }
 const database = new URL(process.env.DATABASE_URL);
@@ -14,7 +14,9 @@ if (database.protocol !== "postgresql:" && database.protocol !== "postgres:") {
   throw new Error("CI_NON_POSTGRES_DATABASE_REFUSED");
 }
 if (!["localhost", "127.0.0.1", "postgres"].includes(database.hostname) ||
-    !["/naksharix", "/naksharix_browser"].includes(database.pathname)) {
+    database.port !== "5432" || database.username !== "postgres" ||
+    !["/naksharix", "/naksharix_browser", "/naksharix_r31"].includes(database.pathname) ||
+    ![...database.searchParams].every(([key, value]) => key === "schema" && value === "public")) {
   throw new Error("CI_DISPOSABLE_TARGET_NOT_ALLOWLISTED");
 }
 const client = new PrismaClient();

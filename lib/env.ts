@@ -30,6 +30,8 @@ const envSchema = z.object({
   EXPERT_SERVICE_SALES_ENABLED: z.enum(["true","false"]).default("false"),
   B2B_INTEGRATION_ENABLED: z.enum(["true","false"]).default("false"),
   B2B_CHART_PDF_ENABLED: z.enum(["true","false"]).default("false"),
+  B2B_BILLING_DRAFTS_ENABLED: z.enum(["true","false"]).default("false"),
+  B2B_WHITE_LABEL_ENABLED: z.enum(["true","false"]).default("false"),
   DIGITAL_PACKAGE_SALES_ENABLED: z.enum(["true","false"]).default("false"),
   DIGITAL_PACKAGE_APPROVED_OFFERS: z.string().optional(),
   DIGITAL_PACKAGE_GENERATION_ENABLED: z.enum(["true","false"]).default("false"),
