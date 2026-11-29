@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "coordinatorGo": true,
+  "approvedAt": "2026-11-29T16:46:38.331245+00:00",
+  "production": {
+    "sha": "4a753d7e9349fd15af8ebf5d80d2375c72acd721",
+    "tree": "22ae83546ec6bbdeb27578c5d05e7ac32c79386c",
+    "branch": "complete-production-polish",
+    "environment": "production",
+    "origin": "https://www.naksharix.com",
+    "deploymentId": "dpl_AWPTSp7Gbd5MR1EyVGsRpV7UEuxY"
+  },
+  "readyReceipt": {
+    "observedAt": "2026-11-29T16:44:35.128Z",
+    "acceptedTree": "22ae83546ec6bbdeb27578c5d05e7ac32c79386c",
+    "deployment": {
+      "id": "dpl_AWPTSp7Gbd5MR1EyVGsRpV7UEuxY",
+      "state": "READY",
+      "target": "production",
+      "meta": {
+        "githubCommitSha": "4a753d7e9349fd15af8ebf5d80d2375c72acd721",
+        "githubCommitRef": "complete-production-polish"
+      },
+      "alias": [
+        "www.naksharix.com",
+        "naksharix.vercel.app",
+        "naksharix.com",
+        "naksharix-0sarvagya9-pixels-projects.vercel.app",
+        "naksharix-git-complete-produc-58c074-0sarvagya9-pixels-projects.vercel.app"
+      ]
+    }
+  },
+  "identityReceipt": {
+    "observedAt": "2026-11-29T16:45:21.895500+00:00",
+    "status": 200,
+    "body": {
+      "data": {
+        "commitSha": "4a753d7e9349fd15af8ebf5d80d2375c72acd721",
+        "branch": "complete-production-polish",
+        "environment": "production",
+        "service": "naksharix"
+      }
+    }
+  },
+  "sourceReceipts": {
+    "candidateCi": {
+      "path": "recovery/ci-pr161-653b54d/final-status.json",
+      "sha256": "c704bcb7b7fdf17e3a00839195422df1ca737618a084a9a4d66a7bab9bc6367d",
+      "bytes": 128753
+    },
+    "merge": {
+      "path": "recovery/hydration-production-merge-receipt.json",
+      "sha256": "2ce0e11c3c4252d790b0d875e38c987692f4742867bcb23aa2d90b62e9b99350",
+      "bytes": 3643
+    },
+    "ready": {
+      "path": "recovery/hydration-production-deployment-ready.json",
+      "sha256": "778d6d4ca79ca81af2815816f02184c60b32de646e62f589f8757cf4a3244357",
+      "bytes": 1520
+    },
+    "identity": {
+      "path": "recovery/hydration-production-identity-latest.json",
+      "sha256": "fad051fe45327f5e8ddd7bc5a09b3518deebecaa8a453856cb67c0931f331343",
+      "bytes": 590
+    }
+  },
+  "allowedProductionMethods": [
+    "GET",
+    "HEAD"
+  ],
+  "failedCaseRetries": 0,
+  "productionSqlRepeated": false,
+  "historicalNegativePostsRepeated": false
+}

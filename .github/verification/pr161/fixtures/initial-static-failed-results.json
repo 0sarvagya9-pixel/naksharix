@@ -1,0 +1,682 @@
+{
+  "startedAt": "2026-11-29T12:50:16.405126+00:00",
+  "origin": "https://www.naksharix.com",
+  "expectedSha": "73b8e6a034586bfa8413741cd0cc801de25ea48b",
+  "verifiedReleaseTree": "fb9d478685d118220764ae4bb6ef352375e2755e",
+  "sourceSha": "ecc9a4fa6ceca4aa50728c12dbee8bdcab765d31",
+  "sourceTree": "fb9d478685d118220764ae4bb6ef352375e2755e",
+  "manifestSha256": "9b20a1b99d9d2665716bef994266659fb448423c0d9eff6049a3c11bcf5d43a3",
+  "method": "Sequential canonical-origin anonymous GET only; only a public language preference cookie is sent; no redirects, accounts, writes or external requests.",
+  "limitations": [
+    "This joins actual local generator sections to production SSR DOM; it does not prove merchant delivery, PDF visual appearance or independent native-language/practitioner acceptance.",
+    "The historical 585-assertion runner is unavailable. These are new named assertions and are counted only from actual results.",
+    "Release tree equality is verified by the coordinator using commit metadata before invocation."
+  ],
+  "requests": [
+    {
+      "path": "/api/release",
+      "locale": null,
+      "method": "GET",
+      "at": "2026-11-29T12:50:16.405409+00:00",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 152,
+      "sha256": "fd1794f4c5c42ea6aeb4f6f770e576cfe6256344ae650987d37ee065f73a36ed",
+      "responseFile": "responses/00-release-release.html"
+    },
+    {
+      "path": "/reports",
+      "locale": "en",
+      "method": "GET",
+      "at": "2026-11-29T12:50:22.975280+00:00",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 156928,
+      "sha256": "b548fe9e51658d1bd0a87b66fc34d743e283c6ba6c7df82f049d8ce2f56be997",
+      "responseFile": "responses/01-en-reports.html"
+    },
+    {
+      "path": "/reports",
+      "locale": "hi",
+      "method": "GET",
+      "at": "2026-11-29T12:50:29.506030+00:00",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 165590,
+      "sha256": "c595b3b80c9b99b081fbc4ecc06ab055b3a5a85023534c6a840b2ec061c307d1",
+      "responseFile": "responses/02-hi-reports.html"
+    },
+    {
+      "path": "/reports",
+      "locale": "hinglish",
+      "method": "GET",
+      "at": "2026-11-29T12:50:35.802594+00:00",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 156826,
+      "sha256": "3841ea60b2b0902686f15d884162d28bad6afd24aceecfc22c483f0c37d8e531",
+      "responseFile": "responses/03-hinglish-reports.html"
+    },
+    {
+      "path": "/reports/premium-kundli",
+      "locale": "en",
+      "method": "GET",
+      "at": "2026-11-29T12:50:42.262435+00:00",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 110078,
+      "sha256": "ab22ee85eabd0f24950508e9d7fb2e0076961089408f196aaaa5f2b95ca3c050",
+      "responseFile": "responses/04-en-premium-kundli.html"
+    },
+    {
+      "path": "/reports/couple-kundli",
+      "locale": "en",
+      "method": "GET",
+      "at": "2026-11-29T12:50:48.680221+00:00",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 112531,
+      "sha256": "5cf57235015395f88c78c066f9a75a79d2739568dbff177bd1512b659c0de3ee",
+      "responseFile": "responses/05-en-couple-kundli.html"
+    },
+    {
+      "path": "/reports/career-report",
+      "locale": "en",
+      "method": "GET",
+      "at": "2026-11-29T12:50:55.054924+00:00",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 109709,
+      "sha256": "11736563054ded43ccd6712e5fe9ec56aa02cc2f192789c2e89596219f1a6e07",
+      "responseFile": "responses/06-en-career-report.html"
+    },
+    {
+      "path": "/api/release",
+      "locale": null,
+      "method": "GET",
+      "at": "2026-11-29T12:51:01.368904+00:00",
+      "status": 200,
+      "contentType": "application/json",
+      "bytes": 152,
+      "sha256": "fd1794f4c5c42ea6aeb4f6f770e576cfe6256344ae650987d37ee065f73a36ed",
+      "responseFile": "responses/07-release-release.html"
+    }
+  ],
+  "releaseChecks": [
+    {
+      "stage": "before",
+      "passed": true,
+      "data": {
+        "commitSha": "73b8e6a034586bfa8413741cd0cc801de25ea48b",
+        "branch": "complete-production-polish",
+        "environment": "production",
+        "service": "naksharix"
+      }
+    },
+    {
+      "stage": "after",
+      "passed": true,
+      "data": {
+        "commitSha": "73b8e6a034586bfa8413741cd0cc801de25ea48b",
+        "branch": "complete-production-polish",
+        "environment": "production",
+        "service": "naksharix"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "path": "/reports/premium-kundli",
+      "locale": "en",
+      "method": "GET",
+      "at": "2026-11-29T12:50:42.262435+00:00",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 110078,
+      "sha256": "ab22ee85eabd0f24950508e9d7fb2e0076961089408f196aaaa5f2b95ca3c050",
+      "responseFile": "responses/04-en-premium-kundli.html",
+      "slug": "premium-kundli",
+      "checks": [
+        {
+          "name": "http_200_html",
+          "passed": true
+        },
+        {
+          "name": "single_main_target",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "single_main_landmark",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "document_language",
+          "passed": true,
+          "actual": "en",
+          "expected": "en"
+        },
+        {
+          "name": "product_h1",
+          "passed": false,
+          "actual": [],
+          "expected": [
+            "Premium Personalized Kundli Report"
+          ]
+        },
+        {
+          "name": "self_canonical",
+          "passed": true,
+          "actual": [
+            "https://www.naksharix.com/reports/premium-kundli"
+          ],
+          "expected": [
+            "https://www.naksharix.com/reports/premium-kundli"
+          ]
+        },
+        {
+          "name": "metadata_title_identity_price",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "name": "metadata_description",
+          "passed": true,
+          "actual": [
+            "Explore your birth chart, planetary positions, houses, Navamsa and Vimshottari Dasha in one personalized report. One-time fee INR 799."
+          ],
+          "expected": [
+            "Explore your birth chart, planetary positions, houses, Navamsa and Vimshottari Dasha in one personalized report. One-time fee INR 799."
+          ]
+        },
+        {
+          "name": "renderer_aligned_summary",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "exact_published_price",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "three_distinct_benefits",
+          "passed": false,
+          "actual": null,
+          "expected": [
+            "Planet positions, twelve houses and Navamsa",
+            "Vimshottari Dasha and birth Panchang",
+            "Traditional yoga, dosha and numerology context"
+          ]
+        },
+        {
+          "name": "specific_audience",
+          "passed": false,
+          "actual": null,
+          "expected": [
+            "Readers who want to study how planets, houses and timing periods are arranged in their own chart."
+          ]
+        },
+        {
+          "name": "report_specific_required_inputs",
+          "passed": false,
+          "actual": null,
+          "expected": [
+            "Full name, birth date and birth time",
+            "Birth place and its resolved coordinates",
+            "Actual UTC offset at birth (including daylight saving where applicable)",
+            "Main question or concern (optional)",
+            "Confirm the birth details; delivery to the registered account"
+          ]
+        },
+        {
+          "name": "three_language_options",
+          "passed": false,
+          "actual": null,
+          "expected": [
+            "English",
+            "Hindi",
+            "Hinglish"
+          ]
+        },
+        {
+          "name": "fictional_sample_description",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "fictional_sample_note",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "actual_sample_route",
+          "passed": false,
+          "actual": 0,
+          "expected": 1
+        },
+        {
+          "name": "reflective_limitations",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "before_purchase_disclosure",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "path": "/reports/couple-kundli",
+      "locale": "en",
+      "method": "GET",
+      "at": "2026-11-29T12:50:48.680221+00:00",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 112531,
+      "sha256": "5cf57235015395f88c78c066f9a75a79d2739568dbff177bd1512b659c0de3ee",
+      "responseFile": "responses/05-en-couple-kundli.html",
+      "slug": "couple-kundli",
+      "checks": [
+        {
+          "name": "http_200_html",
+          "passed": true
+        },
+        {
+          "name": "single_main_target",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "single_main_landmark",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "document_language",
+          "passed": true,
+          "actual": "en",
+          "expected": "en"
+        },
+        {
+          "name": "product_h1",
+          "passed": false,
+          "actual": [],
+          "expected": [
+            "Couple Kundli / Match Making Report"
+          ]
+        },
+        {
+          "name": "self_canonical",
+          "passed": true,
+          "actual": [
+            "https://www.naksharix.com/reports/couple-kundli"
+          ],
+          "expected": [
+            "https://www.naksharix.com/reports/couple-kundli"
+          ]
+        },
+        {
+          "name": "metadata_title_identity_price",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "name": "metadata_description",
+          "passed": true,
+          "actual": [
+            "Review both birth charts, 36-point Guna Milan and traditional compatibility indicators, with prompts for meaningful discussion. One-time fee INR 699."
+          ],
+          "expected": [
+            "Review both birth charts, 36-point Guna Milan and traditional compatibility indicators, with prompts for meaningful discussion. One-time fee INR 699."
+          ]
+        },
+        {
+          "name": "renderer_aligned_summary",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "exact_published_price",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "three_distinct_benefits",
+          "passed": false,
+          "actual": null,
+          "expected": [
+            "Both birth charts with permission",
+            "Ashtakoot / 36-point Guna Milan",
+            "Manglik, Nadi, Bhakoot and relationship discussion"
+          ]
+        },
+        {
+          "name": "specific_audience",
+          "passed": false,
+          "actual": null,
+          "expected": [
+            "Two people who have agreed to compare their charts and discuss their relationship."
+          ]
+        },
+        {
+          "name": "report_specific_required_inputs",
+          "passed": false,
+          "actual": null,
+          "expected": [
+            "Full name, birth date and birth time",
+            "Birth place and its resolved coordinates",
+            "Actual UTC offset at birth (including daylight saving where applicable)",
+            "Main question or concern (optional)",
+            "Confirm the birth details; delivery to the registered account",
+            "Second person's full name, date, time, place, coordinates and birth-time UTC offset",
+            "Permission to submit the other person's birth details"
+          ]
+        },
+        {
+          "name": "three_language_options",
+          "passed": false,
+          "actual": null,
+          "expected": [
+            "English",
+            "Hindi",
+            "Hinglish"
+          ]
+        },
+        {
+          "name": "fictional_sample_description",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "fictional_sample_note",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "actual_sample_route",
+          "passed": false,
+          "actual": 0,
+          "expected": 1
+        },
+        {
+          "name": "reflective_limitations",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "before_purchase_disclosure",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "path": "/reports/career-report",
+      "locale": "en",
+      "method": "GET",
+      "at": "2026-11-29T12:50:55.054924+00:00",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 109709,
+      "sha256": "11736563054ded43ccd6712e5fe9ec56aa02cc2f192789c2e89596219f1a6e07",
+      "responseFile": "responses/06-en-career-report.html",
+      "slug": "career-report",
+      "checks": [
+        {
+          "name": "http_200_html",
+          "passed": true
+        },
+        {
+          "name": "single_main_target",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "single_main_landmark",
+          "passed": true,
+          "actual": 1,
+          "expected": 1
+        },
+        {
+          "name": "document_language",
+          "passed": true,
+          "actual": "en",
+          "expected": "en"
+        },
+        {
+          "name": "product_h1",
+          "passed": false,
+          "actual": [],
+          "expected": [
+            "Career Report"
+          ]
+        },
+        {
+          "name": "self_canonical",
+          "passed": true,
+          "actual": [
+            "https://www.naksharix.com/reports/career-report"
+          ],
+          "expected": [
+            "https://www.naksharix.com/reports/career-report"
+          ]
+        },
+        {
+          "name": "metadata_title_identity_price",
+          "passed": true,
+          "actual": true,
+          "expected": true
+        },
+        {
+          "name": "metadata_description",
+          "passed": true,
+          "actual": [
+            "Explore traditional career-house and planetary themes, current Dasha context and a practical 90-day learning plan. One-time fee INR 599."
+          ],
+          "expected": [
+            "Explore traditional career-house and planetary themes, current Dasha context and a practical 90-day learning plan. One-time fee INR 599."
+          ]
+        },
+        {
+          "name": "renderer_aligned_summary",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "exact_published_price",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "three_distinct_benefits",
+          "passed": false,
+          "actual": null,
+          "expected": [
+            "Career, skill and work houses",
+            "Professional planetary indicators and Dasha context",
+            "90-day practical career reflection plan"
+          ]
+        },
+        {
+          "name": "specific_audience",
+          "passed": false,
+          "actual": null,
+          "expected": [
+            "People choosing a skill to practise or a work habit to review over the next 90 days."
+          ]
+        },
+        {
+          "name": "report_specific_required_inputs",
+          "passed": false,
+          "actual": null,
+          "expected": [
+            "Full name, birth date and birth time",
+            "Birth place and its resolved coordinates",
+            "Actual UTC offset at birth (including daylight saving where applicable)",
+            "Main question or concern (optional)",
+            "Confirm the birth details; delivery to the registered account"
+          ]
+        },
+        {
+          "name": "three_language_options",
+          "passed": false,
+          "actual": null,
+          "expected": [
+            "English",
+            "Hindi",
+            "Hinglish"
+          ]
+        },
+        {
+          "name": "fictional_sample_description",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "fictional_sample_note",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "actual_sample_route",
+          "passed": false,
+          "actual": 0,
+          "expected": 1
+        },
+        {
+          "name": "reflective_limitations",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        },
+        {
+          "name": "before_purchase_disclosure",
+          "passed": false,
+          "actual": false,
+          "expected": true
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "catalogues": [
+    {
+      "path": "/reports",
+      "locale": "en",
+      "method": "GET",
+      "at": "2026-11-29T12:50:22.975280+00:00",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 156928,
+      "sha256": "b548fe9e51658d1bd0a87b66fc34d743e283c6ba6c7df82f049d8ce2f56be997",
+      "responseFile": "responses/01-en-reports.html",
+      "checks": [
+        {
+          "name": "http_200_html",
+          "passed": true
+        },
+        {
+          "name": "single_catalogue",
+          "passed": false,
+          "actual": 0,
+          "expected": 1
+        }
+      ],
+      "passed": false
+    },
+    {
+      "path": "/reports",
+      "locale": "hi",
+      "method": "GET",
+      "at": "2026-11-29T12:50:29.506030+00:00",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 165590,
+      "sha256": "c595b3b80c9b99b081fbc4ecc06ab055b3a5a85023534c6a840b2ec061c307d1",
+      "responseFile": "responses/02-hi-reports.html",
+      "checks": [
+        {
+          "name": "http_200_html",
+          "passed": true
+        },
+        {
+          "name": "single_catalogue",
+          "passed": false,
+          "actual": 0,
+          "expected": 1
+        }
+      ],
+      "passed": false
+    },
+    {
+      "path": "/reports",
+      "locale": "hinglish",
+      "method": "GET",
+      "at": "2026-11-29T12:50:35.802594+00:00",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 156826,
+      "sha256": "3841ea60b2b0902686f15d884162d28bad6afd24aceecfc22c483f0c37d8e531",
+      "responseFile": "responses/03-hinglish-reports.html",
+      "checks": [
+        {
+          "name": "http_200_html",
+          "passed": true
+        },
+        {
+          "name": "single_catalogue",
+          "passed": false,
+          "actual": 0,
+          "expected": 1
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "errors": [
+    {
+      "type": "RuntimeError",
+      "message": "Three consecutive failing editions; stopped for inspection"
+    }
+  ],
+  "summary": {
+    "productEditions": 3,
+    "editionsPassed": 0,
+    "catalogueLocales": 3,
+    "cataloguesPassed": 0,
+    "assertions": 63,
+    "assertionsPassed": 24,
+    "requests": 8,
+    "releaseUnchanged": true
+  },
+  "passed": false,
+  "completedAt": "2026-11-29T12:51:07.527124+00:00"
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "operationsBranch": "ops/public-acceptance-pr161-20261129",
+  "productionSource": {
+    "sha": "4a753d7e9349fd15af8ebf5d80d2375c72acd721",
+    "tree": "22ae83546ec6bbdeb27578c5d05e7ac32c79386c"
+  },
+  "expectedCoverage": {
+    "guest": 63,
+    "navigation": 21,
+    "reportEditions": 45,
+    "catalogues": 3,
+    "a17Assertions": 1137
+  },
+  "repositoryFiles": [
+    ".github/verification/pr161/a17-readiness-controls.cjs",
+    ".github/verification/pr161/a17-source-manifest.json",
+    ".github/verification/pr161/a17.cjs",
+    ".github/verification/pr161/assess-a17-rendered.py",
+    ".github/verification/pr161/bundle-manifest.json",
+    ".github/verification/pr161/controls/offline-qualified-readiness.cjs",
+    ".github/verification/pr161/controls/originals/live-browser.cjs",
+    ".github/verification/pr161/controls/originals/live-navigation.mjs",
+    ".github/verification/pr161/fixtures/initial-static-failed-results.json",
+    ".github/verification/pr161/fixtures/stream-diagnostic/rendered-dom.html",
+    ".github/verification/pr161/fixtures/stream-diagnostic/response-streamed.html",
+    ".github/verification/pr161/guest.cjs",
+    ".github/verification/pr161/navigation.mjs",
+    ".github/verification/pr161/preflight.py",
+    ".github/verification/pr161/production-binding.json",
+    ".github/verification/pr161/run-suite.sh",
+    ".github/verification/pr161/runtime-provenance.cjs",
+    ".github/verification/pr161/transport/direct-tls.cjs",
+    ".github/verification/pr161/verify-a17-public.py",
+    ".github/verification/pr161/verify-offline-controls.cjs",
+    ".github/workflows/production-public-acceptance.yml"
+  ],
+  "fileSha256": {
+    ".github/verification/pr161/a17-readiness-controls.cjs": "c701db710271663ef58096a2d418777d101a93882254d969902b476fe532b6fe",
+    ".github/verification/pr161/a17-source-manifest.json": "09b565f823b75930e3d01977e90cdead68f0299d5e776ca0185be69c84bde50f",
+    ".github/verification/pr161/a17.cjs": "1c2a6b37658d20862230224f04bf3c060204a783302bde1f7ab92a588f2849c2",
+    ".github/verification/pr161/assess-a17-rendered.py": "705f8b314b10c10b3a5f197f95f9093c395bcd6cb647aaf874bdfb4b7b6d5d7f",
+    ".github/verification/pr161/controls/offline-qualified-readiness.cjs": "bf4a70740d4b165b15fc8f4824696f15ca4aeabe844ae209febd7fcfe2f8d15b",
+    ".github/verification/pr161/controls/originals/live-browser.cjs": "56c150d1052d5d67c0d69f01e7a1f842c821e5517a4a8addea43f04ba9802a68",
+    ".github/verification/pr161/controls/originals/live-navigation.mjs": "adfc19ce40485910247e494456039be431327cc43fc0b43e3f1ccb578c6e58d5",
+    ".github/verification/pr161/fixtures/initial-static-failed-results.json": "9932eae2aeeb3ea2f74fbe53c0ef778b6d98c856ba6c8d80d0d93ab741d5633d",
+    ".github/verification/pr161/fixtures/stream-diagnostic/rendered-dom.html": "0c89f706b17bfe007f0f88b3a34261560c97f035c9ea573d307dd726e9c47272",
+    ".github/verification/pr161/fixtures/stream-diagnostic/response-streamed.html": "ab22ee85eabd0f24950508e9d7fb2e0076961089408f196aaaa5f2b95ca3c050",
+    ".github/verification/pr161/guest.cjs": "285223dbe20eba111e51c2568aaedd36c9fb94318272e1b18eb94ea64750cddc",
+    ".github/verification/pr161/navigation.mjs": "c7a48e537b190aeb3be5dac9af193e47e90c575fbba5fa3b22e4ac9fe07db0ba",
+    ".github/verification/pr161/preflight.py": "a865e69632c2f2b049a497a61da6501c5c5d6872fc3262e6399929d85b94d6bb",
+    ".github/verification/pr161/production-binding.json": "b7f2471f67d530b403554ac79cb97283439116162b35c915a697a80fa4564e50",
+    ".github/verification/pr161/run-suite.sh": "5993ab152848d5c8799e0a55c983f1e92d8c574eb6067c7b47989726d2bb3417",
+    ".github/verification/pr161/runtime-provenance.cjs": "334a1921ea74ebf5dd144ca488126fdc5efca5cd85c5009acf8e971e76e18ae9",
+    ".github/verification/pr161/transport/direct-tls.cjs": "4ea80da5a5ec7c0dc58ec2ad0705cb4b0711b68babd6bc9c4e8835ef941857df",
+    ".github/verification/pr161/verify-a17-public.py": "4cc0ff68f7be08595a651773d6a5261a540dad3f9830f7e7afc98543e1e0d42a",
+    ".github/verification/pr161/verify-offline-controls.cjs": "4160284aacaaa1e0d279db4dc09e2fb61b012b1d3abd58f6b4ae4b7a429c5c01",
+    ".github/workflows/production-public-acceptance.yml": "aaf4b23cf7066954a2151f08798264b23b17ae8c81f4e8e61732caf1d4f6ed7f"
+  }
+}
