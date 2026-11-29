@@ -146,6 +146,7 @@ if(process.argv.includes("--browser")){
       const copy=accountWorkspaceCopy(locale);
       await check(locale+" provider navigation and drawer labels",async()=>{
         await mount({entry:"@/components/astrologer-navbar",component:"AstrologerNavbar",locale,user:{...user,role:"ASTROLOGER",effectiveRole:"ASTROLOGER"},pathname:"/astrologer/profile"});
+        await expect(page.getByRole("complementary",{name:copy.sidebarLabel,exact:true})).toHaveAttribute("id","astrologer-side-navigation");
         await expect(page.getByRole("navigation",{name:copy.sectionsLabel})).toBeVisible();
         await expect(page.getByRole("link",{name:copy.myProfile,exact:true})).toHaveAttribute("href","/astrologer/profile");
         await expect(page.getByRole("link",{name:copy.myProfile,exact:true})).toHaveAttribute("aria-current","page");

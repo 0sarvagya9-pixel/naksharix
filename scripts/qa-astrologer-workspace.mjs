@@ -17,7 +17,7 @@ for (const href of [
   assert.ok(nav.includes(href), "Missing sidebar route " + href);
 }
 for (const token of [
-  'aria-label="Astrologer portal sidebar"', 'aria-current={active ? "page"',
+  'aria-label={copy.sidebarLabel}', 'accountWorkspaceCopy(locale)', 'aria-current={active ? "page"',
   'aria-controls="astrologer-side-navigation"', "aria-expanded={mobileOpen}",
   "Escape", "lg:sticky", "lg:translate-x-0", "setMobileOpen(false)"
 ]) assert.ok(nav.includes(token), "Missing responsive navigation guard " + token);
