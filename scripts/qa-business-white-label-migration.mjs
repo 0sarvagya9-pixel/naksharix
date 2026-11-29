@@ -4,7 +4,7 @@ import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import {PrismaClient} from "@prisma/client";
+import {Prisma,PrismaClient} from "@prisma/client";
 
 const database=new URL(process.env.DATABASE_URL??"postgresql://invalid/invalid");
 assert.equal(process.env.CI,"true");
@@ -17,13 +17,23 @@ const prisma=new PrismaClient();
 const migration="deploy/sql/20261129-r31-white-label.sql";
 const tables=["R31BrandAsset","R31BrandProfile","R31ReportGrant","R31DomainClaim","R31ReportPreview"];
 const existingTables=["User","BusinessTenant","BusinessApiKey","BusinessUsageCall","BusinessUsageMonth","Payment","ReportRequest","Invoice","Subscription"];
+// SQL identifiers cannot be value parameters. Compose only these static,
+// reviewed SQL fragments; no database name or external string becomes SQL.
+const tableReferences={
+ User:Prisma.sql`public."User"`,BusinessTenant:Prisma.sql`public."BusinessTenant"`,
+ BusinessApiKey:Prisma.sql`public."BusinessApiKey"`,BusinessUsageCall:Prisma.sql`public."BusinessUsageCall"`,
+ BusinessUsageMonth:Prisma.sql`public."BusinessUsageMonth"`,Payment:Prisma.sql`public."Payment"`,
+ ReportRequest:Prisma.sql`public."ReportRequest"`,Invoice:Prisma.sql`public."Invoice"`,Subscription:Prisma.sql`public."Subscription"`,
+ R31BrandAsset:Prisma.sql`public."R31BrandAsset"`,R31BrandProfile:Prisma.sql`public."R31BrandProfile"`,
+ R31ReportGrant:Prisma.sql`public."R31ReportGrant"`,R31DomainClaim:Prisma.sql`public."R31DomainClaim"`,R31ReportPreview:Prisma.sql`public."R31ReportPreview"`
+};
 async function snapshot(names){
  const rows=[];
  for(const name of names){
   assert.ok([...tables,...existingTables].includes(name));
   const [exists]=await prisma.$queryRaw`SELECT to_regclass(${`public."${name}"`}) IS NOT NULL AS present`;
   if(!exists.present)continue;
-  const [state]=await prisma.$queryRawUnsafe(`SELECT count(*)::int AS rows,md5(coalesce(jsonb_agg(to_jsonb(t) ORDER BY to_jsonb(t)::text)::text,'[]')) AS digest FROM public."${name}" t`);
+  const [state]=await prisma.$queryRaw(Prisma.sql`SELECT count(*)::int AS rows,md5(coalesce(jsonb_agg(to_jsonb(t) ORDER BY to_jsonb(t)::text)::text,'[]')) AS digest FROM ${tableReferences[name]} t`);
   rows.push({table:name,...state});
  }
  return rows;
