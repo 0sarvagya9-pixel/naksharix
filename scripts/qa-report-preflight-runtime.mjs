@@ -133,7 +133,7 @@ try{
   if(i%5===0)identity=await account("negative-"+i);
   await denied(body(slug,identity.email,overrides),status,label);
  }
- await denied("{ malformed",422,"malformed JSON",true);
+ await denied("{ malformed",400,"malformed request JSON is a client parse error",true);
  identity=await account("quota");
  for(let i=0;i<8;i++){const r=await post(body("premium-kundli",identity.email));check(r.status===200,"eight permitted preflight requests")}
  await denied(body("premium-kundli",identity.email),429,"ninth request rate limited");
