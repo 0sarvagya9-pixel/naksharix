@@ -13,6 +13,9 @@ const nextConfig = {
     }
   },
   images: {
+    qualities: [72, 75, 76, 85],
+    localPatterns: [{ pathname: "/**" }],
+    minimumCacheTTL: 60,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "cdn.pixabay.com" },

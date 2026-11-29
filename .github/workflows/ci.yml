@@ -101,6 +101,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx prisma generate
+      - run: npm run typecheck
+      - name: Preserve supported image paths and requested image qualities
+        env:
+          NEXT_IMAGE_QA_OUTPUT: ${{ runner.temp }}/next-image-compatibility.json
+        run: node scripts/qa-next-image-compatibility.mjs
       - name: Generate complete A44 source and journey review inventory
         env:
           AUTHORED_CONTENT_INVENTORY_OUTPUT: ${{ runner.temp }}/authored-content-inventory.json
@@ -133,6 +138,7 @@ jobs:
           name: quality-qa-log
           path: |
             quality-qa.log
+            ${{ runner.temp }}/next-image-compatibility.json
             ${{ runner.temp }}/r31-branding-routes.json
           if-no-files-found: warn
       - name: Preserve original-tolerance strength qualification and provenance
@@ -161,7 +167,6 @@ jobs:
       - run: npm run lint
       - name: Check privacy-safe GA4 event and purchase contracts
         run: node --experimental-strip-types scripts/qa-google-analytics.mjs
-      - run: npm run typecheck
       - run: npm run build
       - name: Bootstrap empty disposable PostgreSQL for HTTP smoke
         shell: bash
@@ -428,6 +433,14 @@ jobs:
             test -d "/ms-playwright" || { echo "No browser cache"; exit 1; }
           done
           node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" --version
+      - name: Verify shipped renderer preserves server nodes during hydration replay
+        env:
+          RENDERER_QA_OUTPUT: renderer-hydration.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/qa-renderer-hydration.mjs | tee renderer-hydration.log
+          test -s renderer-hydration.json
       - name: Qualify localized consultation recovery and payment acknowledgements
         shell: bash
         run: |
@@ -435,7 +448,7 @@ jobs:
           node scripts/qa-consultation-request-ui.mjs | tee consultation-request-ui.log
       - name: Qualify multilingual customer and contracted-business journeys
         env:
-          R31_UI_OUTPUT: ${{ runner.temp }}/r31-branding-ui.json
+          R31_UI_OUTPUT: r31-branding-ui.json
         shell: bash
         run: |
           set -euo pipefail
@@ -445,6 +458,7 @@ jobs:
           node scripts/qa-business-workspace-ui.mjs | tee business-workspace-ui.log
           node scripts/qa-business-billing-ui.mjs | tee business-billing-ui.log
           node scripts/qa-business-branding-ui.mjs | tee business-branding-ui.log
+          test -s r31-branding-ui.json
       - run: npx prisma generate
       - name: Qualify recovered account, specialist and administration journeys
         shell: bash
@@ -518,6 +532,8 @@ jobs:
         with:
           name: browser-release-qa
           path: |
+            renderer-hydration.log
+            renderer-hydration.json
             navigation-accessibility.log
             registration-continuation.log
             account-workspace.log
@@ -529,7 +545,7 @@ jobs:
             business-workspace-ui.log
             business-billing-ui.log
             business-branding-ui.log
-            ${{ runner.temp }}/r31-branding-ui.json
+            r31-branding-ui.json
             support-language-ui.log
             support-response-contracts.log
             admin-fulfilment-ui.log
