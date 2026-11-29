@@ -102,6 +102,10 @@ jobs:
       - run: npm ci
       - run: npx prisma generate
       - run: npm run typecheck
+      - name: Preserve supported image paths and requested image qualities
+        env:
+          NEXT_IMAGE_QA_OUTPUT: ${{ runner.temp }}/next-image-compatibility.json
+        run: node scripts/qa-next-image-compatibility.mjs
       - name: Generate complete A44 source and journey review inventory
         env:
           AUTHORED_CONTENT_INVENTORY_OUTPUT: ${{ runner.temp }}/authored-content-inventory.json
@@ -134,6 +138,7 @@ jobs:
           name: quality-qa-log
           path: |
             quality-qa.log
+            ${{ runner.temp }}/next-image-compatibility.json
             ${{ runner.temp }}/r31-branding-routes.json
           if-no-files-found: warn
       - name: Preserve original-tolerance strength qualification and provenance
