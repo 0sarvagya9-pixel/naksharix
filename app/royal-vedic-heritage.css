@@ -303,7 +303,10 @@ html.dark body.naksh-page-bg [data-layout="editorial"] .nx-ed-quick-link {
   border-color: #526579 !important;
 }
 html.dark body.naksh-page-bg [data-layout="editorial"] .nx-ed-card-body :is(h3,p),
-html.dark body.naksh-page-bg [data-layout="editorial"] .nx-ed-section-title :is(h2,p) { color: #f5eada !important; }
+html.dark body.naksh-page-bg [data-layout="editorial"] :is(.nx-ed-services,.nx-ed-journey) .nx-ed-section-title :is(h2,p),
+html.dark body.naksh-page-bg [data-layout="editorial"] .nx-ed-end-inner :is(h2,p) { color: #f5eada !important; }
+/* The retained catalogue sections keep their cream surfaces and dark type. */
+html.dark body.naksh-page-bg [data-layout="editorial"] .nx-ed-journey .nx-ed-eyebrow { color: #f7cf96 !important; }
 @media (prefers-reduced-motion: reduce) {
   body.naksh-page-bg [data-layout] *, body.naksh-page-bg [data-layout] *::before, body.naksh-page-bg [data-layout] *::after {
     scroll-behavior: auto !important;
