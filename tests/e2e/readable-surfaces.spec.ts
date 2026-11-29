@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 // Real rendered contrast and landmarks guard the shared cream/navy surface
 // contract. Keep the general accessibility suite's independent WCAG audit.
@@ -78,7 +78,104 @@ async function checkWorkspacePrivacyContrast(page: Page) {
   expect(Math.min(...contrast), "Privacy trigger against the actual workspace gradient stops").toBeGreaterThanOrEqual(4.5);
 }
 
+async function consultationTextContrast(copy: Locator) {
+  return copy.evaluate((element) => {
+    const rgb = (value: string) => value.match(/[\d.]+/g)!.map(Number);
+    const luminance = (value: number[]) => value.slice(0, 3).map(channel => channel / 255)
+      .map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+      .reduce((total, channel, index) => total + channel * [0.2126, 0.7152, 0.0722][index], 0);
+    const foreground = getComputedStyle(element);
+    const foregroundColor = rgb(foreground.color);
+    if ((foregroundColor[3] ?? 1) !== 1) {
+      throw new Error("Consultation text needs an alpha-aware contrast check");
+    }
+    const rect = element.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0 || foreground.visibility !== "visible") {
+      throw new Error("Consultation copy must be rendered before measuring contrast");
+    }
+    let node: Element | null = element;
+    let background: string | undefined;
+    while (node) {
+      const style = getComputedStyle(node), color = rgb(style.backgroundColor), alpha = color[3] ?? 1;
+      if (style.backgroundImage !== "none" || (alpha !== 0 && alpha !== 1) || Number(style.opacity) !== 1) {
+        throw new Error("Consultation copy needs a gradient/alpha-aware contrast check");
+      }
+      if (alpha === 1) { background = style.backgroundColor; break; }
+      node = node.parentElement;
+    }
+    if (!background) throw new Error("No opaque consultation copy background found");
+    const front = luminance(foregroundColor), back = luminance(rgb(background));
+    return {
+      text: element.textContent?.trim(), foreground: foreground.color, background,
+      minimumRatio: 4.5,
+      contrastRatio: (Math.max(front, back) + 0.05) / (Math.min(front, back) + 0.05)
+    };
+  });
+}
+
 for (const theme of ["light", "dark"] as const) {
+  test(`${theme} consultation callouts remain readable with the Horoscope menu open`, async ({ page }) => {
+    test.setTimeout(90_000);
+    const pageErrors: string[] = [];
+    page.on("pageerror", error => pageErrors.push(error.message));
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    const origin = new URL(test.info().project.use.baseURL as string || "http://127.0.0.1:3000").origin;
+    await page.addInitScript(({ value, origin }) => {
+      if (location.origin === origin) localStorage.setItem("naksharix-theme", value);
+    }, { value: theme, origin });
+    const response = await page.goto("/consultation", { waitUntil: "domcontentloaded" });
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveClass(theme === "dark" ? /\bdark\b/ : /^(?!.*\bdark\b).*$/);
+    const main = page.getByRole("main");
+    await expect(main).toHaveCount(1);
+    await expect(page.locator('[data-menu-ready="true"]').first()).toBeAttached();
+
+    // These exact five nodes failed on production in both desktop engines.
+    // Require the empty-booking state to exist; absent content must not pass.
+    const copy = [
+      main.getByText("Are you a practicing astrologer?", { exact: true }),
+      main.getByText("Apply to join our practitioner network. Profiles are reviewed before public listing.", { exact: true }),
+      main.getByText("No astrologers are approved for live booking at the moment.", { exact: true }),
+      main.getByText("You can send a private written enquiry to our support team. This is not a confirmed appointment and does not guarantee an expert reply.", { exact: true }),
+      main.getByRole("link", { name: "Contact support", exact: true })
+    ];
+    for (const node of copy) {
+      await expect(node).toHaveCount(1);
+      await node.scrollIntoViewIfNeeded();
+      await expect(node).toBeVisible();
+    }
+    const nav = page.getByRole("navigation", { name: "Primary navigation" });
+    const trigger = nav.getByRole("link", { name: "Horoscope", exact: true });
+    await trigger.scrollIntoViewIfNeeded();
+    await trigger.focus();
+    await page.keyboard.press("ArrowDown");
+    const menu = nav.getByRole("region", { name: "Horoscope options" });
+    await expect(menu).toBeVisible();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await expect(menu.getByRole("link", { name: "Daily Horoscope", exact: true })).toBeFocused();
+    await settledSurfaces(page);
+    const measurements = [];
+    for (const node of copy) {
+      await expect(node).toBeVisible();
+      measurements.push(await consultationTextContrast(node));
+    }
+    await expect(menu).toBeVisible();
+    await test.info().attach(`${theme}-consultation-computed-contrast.json`, {
+      body: JSON.stringify(measurements, null, 2), contentType: "application/json"
+    });
+    const audit = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+    await test.info().attach(`${theme}-consultation-axe.json`, {
+      body: JSON.stringify({ violations: audit.violations, incomplete: audit.incomplete }, null, 2), contentType: "application/json"
+    });
+    await test.info().attach(`${theme}-consultation-menu-open.png`, {
+      body: await page.screenshot({ fullPage: true }), contentType: "image/png"
+    });
+    expect(measurements).toHaveLength(5);
+    expect(measurements.filter(sample => sample.contrastRatio < sample.minimumRatio), `${theme} consultation text`).toEqual([]);
+    expect(audit.violations, `${theme} consultation with the menu open`).toEqual([]);
+    expect(pageErrors).toEqual([]);
+  });
+
   test(`${theme} retained homepage sections keep readable foregrounds`, async ({ page }) => {
     test.setTimeout(90_000);
     await page.addInitScript((value) => localStorage.setItem("naksharix-theme", value), theme);

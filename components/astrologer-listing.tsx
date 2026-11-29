@@ -104,7 +104,7 @@ export function AstrologerListing({ profiles = [] }: { profiles?: MarketplaceAst
       </div>
 
       {!astrologers.length ? (
-        <div className="mt-6 rounded-lg border border-[#decba9] bg-[#fffcf7] p-5 text-sm text-[#414553]">
+        <div className="mt-6 rounded-lg border border-[#decba9] nx-surface-panel p-5 text-sm text-[#414553]">
           <p className="font-semibold">{source.length ? tr("noAstrologersMatch") : "No astrologers are approved for live booking at the moment."}</p>
           {!source.length ? <p className="mt-2">You can send a private written enquiry to our support team. This is not a confirmed appointment and does not guarantee an expert reply.</p> : null}
           <div className="mt-4 flex flex-wrap gap-3">
