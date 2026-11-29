@@ -23,7 +23,9 @@ async function mockAccount(page: Page, role: TestRole) {
 test.describe("role-aware navigation and readable profile menu", () => {
   for (const role of ["ASTROLOGER", "CONSULTANT"] as const) {
     test(`${role} account can navigate from public header to its professional dashboard`, async ({ page }) => {
-      await page.setViewportSize({ width: 1600, height: 900 });
+      // This viewport fits the full header before the extra 2xl dashboard
+      // shortcut appears. Wider content may correctly use compact navigation.
+      await page.setViewportSize({ width: 1440, height: 900 });
       await mockAccount(page, role);
       await page.goto(new URL("/", baseURL).toString(), { waitUntil: "domcontentloaded" });
       const trigger = page.getByRole("button", { name: "Account menu for Mahesh" });
@@ -35,7 +37,7 @@ test.describe("role-aware navigation and readable profile menu", () => {
       await expect(page.getByRole("menuitem", { name: "Professional Profile" })).toHaveAttribute("href", "/astrologer/profile");
       await expect(page.getByRole("menuitem", { name: /Admin Panel/i })).toHaveCount(0);
 
-      // User menu is a light accessible popover with dark text, never pale gold on ivory.
+      // Preserve the visible account popover's paired foreground and surface.
       const contrast = await dashboard.evaluate(node => {
         const style = getComputedStyle(node);
         return { foreground: style.color, background: style.backgroundColor };
@@ -45,6 +47,32 @@ test.describe("role-aware navigation and readable profile menu", () => {
       await page.keyboard.press("Escape");
       await expect(dashboard).toHaveCount(0);
       await expect(trigger).toBeFocused();
+    });
+
+    test(`${role} retains dashboard and profile access when the wide header needs to compact`, async ({ page }) => {
+      await page.setViewportSize({ width: 1600, height: 900 });
+      await mockAccount(page, role);
+      await page.goto(new URL("/", baseURL).toString(), { waitUntil: "domcontentloaded" });
+      await expect(page.locator('button[aria-label="Account menu for Mahesh"]')).toHaveCount(1);
+      await page.evaluate(() => document.fonts.ready);
+      const opener = page.getByRole("button", { name: "Open navigation menu", exact: true });
+      if (await opener.isVisible()) {
+        await opener.click();
+        const dialog = page.getByRole("dialog", { name: "Navigation menu", exact: true });
+        await expect(dialog.getByRole("link", { name: "Astrologer Dashboard", exact: true })).toHaveAttribute("href", "/astrologer/dashboard");
+        await expect(dialog.getByRole("link", { name: "Professional Profile", exact: true })).toHaveAttribute("href", "/astrologer/profile");
+        await expect(dialog.getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
+        await page.keyboard.press("Escape");
+        await expect(dialog).toHaveCount(0);
+        await expect(opener).toBeFocused();
+      } else {
+        const trigger = page.getByRole("button", { name: "Account menu for Mahesh", exact: true });
+        await trigger.click();
+        await expect(page.getByRole("menuitem", { name: "Astrologer Dashboard", exact: true })).toHaveAttribute("href", "/astrologer/dashboard");
+        await expect(page.getByRole("menuitem", { name: "Professional Profile", exact: true })).toHaveAttribute("href", "/astrologer/profile");
+      }
+      const dimensions = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: innerWidth }));
+      expect(dimensions.width).toBeLessThanOrEqual(dimensions.viewport + 2);
     });
   }
 
@@ -78,16 +106,20 @@ test.describe("role-aware navigation and readable profile menu", () => {
 });
 
 
-test("public practitioner recruitment redirects the old onboarding URL without exposing the private portal", async ({ page }) => {
-  await page.goto(new URL("/astrologer/onboarding", baseURL).toString(), { waitUntil: "domcontentloaded" });
+test("public recruitment and legacy onboarding preserve verified signup without exposing the private portal", async ({ page }) => {
+  await page.goto(new URL("/join-astrologer", baseURL).toString(), { waitUntil: "domcontentloaded" });
   await expect(page).toHaveURL(/\/join-astrologer\/?$/);
   await expect(page.getByRole("heading", { name: "Apply as an Astrologer" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Create professional account" })).toHaveAttribute("href", "/signup?role=professional");
   await expect(page.getByRole("link", { name: "Professional sign in" })).toHaveAttribute("href", "/auth/astrologer-login");
-  await expect(page.getByRole("navigation", { name: "Astrologer portal sidebar" })).toHaveCount(0);
+  await expect(page.getByRole("complementary", { name: "Astrologer portal sidebar" })).toHaveCount(0);
   await page.getByRole("link", {name:"Create professional account"}).click();
   await expect(page).toHaveURL(/\/signup\?role=professional$/);
   await expect(page.locator("#professionalRole")).toBeVisible();
+  await page.goto(new URL("/astrologer/onboarding", baseURL).toString(), { waitUntil: "domcontentloaded" });
+  await expect(page).toHaveURL(url => url.pathname === "/signup" && url.searchParams.get("role") === "professional" && url.searchParams.get("redirectTo") === "/astrologer/profile");
+  await expect(page.locator("#professionalRole")).toHaveValue("ASTROLOGER");
+  await expect(page.getByRole("complementary", { name: "Astrologer portal sidebar" })).toHaveCount(0);
   await page.goto(new URL("/astrologer/dashboard", baseURL).toString(), { waitUntil: "domcontentloaded" });
   await expect(page).toHaveURL(/\/(?:auth\/)?login(?:\?|$)/);
 });
