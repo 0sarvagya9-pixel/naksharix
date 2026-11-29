@@ -27,6 +27,12 @@ async function settledSurfaces(page: Page) {
   await expect.poll(() => page.evaluate(() => document.getAnimations().filter((animation) =>
     animation.playState === "running" && animation.effect?.getComputedTiming().iterations !== Infinity
   ).length), { message: "Measure the settled theme after its finite animations" }).toBe(0);
+  // WebKit can finish the animation clock before its computed colors reach
+  // the painted final state. Cross two paint opportunities before auditing;
+  // every contrast result is still checked once, without retries or omissions.
+  await page.evaluate(() => new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  }));
 }
 
 async function hydratedCredentials(page: Page) {
