@@ -56,21 +56,20 @@ test.describe("role-aware navigation and readable profile menu", () => {
       await expect(page.locator('button[aria-label="Account menu for Mahesh"]')).toHaveCount(1);
       await page.evaluate(() => document.fonts.ready);
       const opener = page.getByRole("button", { name: "Open navigation menu", exact: true });
-      if (await opener.isVisible()) {
-        await opener.click();
-        const dialog = page.getByRole("dialog", { name: "Navigation menu", exact: true });
-        await expect(dialog.getByRole("link", { name: "Astrologer Dashboard", exact: true })).toHaveAttribute("href", "/astrologer/dashboard");
-        await expect(dialog.getByRole("link", { name: "Professional Profile", exact: true })).toHaveAttribute("href", "/astrologer/profile");
-        await expect(dialog.getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
-        await page.keyboard.press("Escape");
-        await expect(dialog).toHaveCount(0);
-        await expect(opener).toBeFocused();
-      } else {
-        const trigger = page.getByRole("button", { name: "Account menu for Mahesh", exact: true });
-        await trigger.click();
-        await expect(page.getByRole("menuitem", { name: "Astrologer Dashboard", exact: true })).toHaveAttribute("href", "/astrologer/dashboard");
-        await expect(page.getByRole("menuitem", { name: "Professional Profile", exact: true })).toHaveAttribute("href", "/astrologer/profile");
-      }
+      // The professional 2xl shortcut overfills this capped row in every
+      // supported browser. Wait for the measured compact layout: isVisible()
+      // is an immediate snapshot and can choose the pre-measurement branch.
+      // The separate 1440px cases retain full account-popover coverage.
+      await expect(opener).toBeVisible();
+      await expect(page.locator("header[data-header-compact]")).toHaveAttribute("data-header-compact", "true");
+      await opener.click();
+      const dialog = page.getByRole("dialog", { name: "Navigation menu", exact: true });
+      await expect(dialog.getByRole("link", { name: "Astrologer Dashboard", exact: true })).toHaveAttribute("href", "/astrologer/dashboard");
+      await expect(dialog.getByRole("link", { name: "Professional Profile", exact: true })).toHaveAttribute("href", "/astrologer/profile");
+      await expect(dialog.getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
+      await page.keyboard.press("Escape");
+      await expect(dialog).toHaveCount(0);
+      await expect(opener).toBeFocused();
       const dimensions = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: innerWidth }));
       expect(dimensions.width).toBeLessThanOrEqual(dimensions.viewport + 2);
     });

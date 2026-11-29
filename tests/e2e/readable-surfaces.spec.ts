@@ -29,6 +29,16 @@ async function settledSurfaces(page: Page) {
   ).length), { message: "Measure the settled theme after its finite animations" }).toBe(0);
 }
 
+async function hydratedCredentials(page: Page) {
+  // A fieldset is not a native enabled/disabled target in Playwright. Waiting
+  // on toBeEnabled(fieldset) can pass while its controls are still disabled
+  // before hydration, then audit their opacity transition as they activate.
+  const form = page.locator("[data-auth-frame] form");
+  await expect(form).toHaveAttribute("aria-busy", "false");
+  await expect(form.locator("fieldset")).not.toHaveAttribute("disabled");
+  await expect(form.locator('button[type="submit"]')).toBeEnabled();
+}
+
 async function checkWorkspacePrivacyContrast(page: Page) {
   // Axe deliberately leaves gradient backgrounds incomplete. Compare the
   // actual text with both rendered cream gradient stops instead.
@@ -61,7 +71,7 @@ for (const theme of ["light", "dark"] as const) {
       expect(response?.status(), route).toBe(200);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       if (route === "/login" || route === "/signup") {
-        await expect(page.locator("[data-auth-frame] form fieldset")).toBeEnabled();
+        await hydratedCredentials(page);
       }
       await expect(page.locator("html")).toHaveClass(theme === "dark" ? /\bdark\b/ : /^(?!.*\bdark\b).*$/);
       await expect(page.getByRole("main")).toHaveCount(1);
@@ -90,7 +100,7 @@ for (const theme of ["light", "dark"] as const) {
     for (const route of ["/login?role=professional", "/signup?role=professional"]) {
       await page.goto(route, { waitUntil: "domcontentloaded" });
       await expect(page.locator("#professionalRole")).toBeVisible();
-      await expect(page.locator("[data-auth-frame] form fieldset")).toBeEnabled();
+      await hydratedCredentials(page);
       await expect(page.locator("html")).toHaveClass(theme === "dark" ? /\bdark\b/ : /^(?!.*\bdark\b).*$/);
       await settledSurfaces(page);
       const professional = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
