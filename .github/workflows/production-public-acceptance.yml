@@ -1,0 +1,70 @@
+name: Public production browser acceptance
+
+on:
+  push:
+    branches: [ops/public-acceptance-pr162-20261129]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-production-acceptance-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  public-acceptance:
+    name: Public ${{ matrix.suite }} acceptance
+    if: github.repository == '0sarvagya9-pixel/naksharix'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container:
+      image: mcr.microsoft.com/playwright:v1.54.1-noble
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [guest, navigation, a17]
+    env:
+      EXPECTED_SHA: 11bb0f67f82a82f6f85b3df23f59ed0a19859892
+      EXPECTED_TREE: d5be02136ec544dd26578db7d08229e63453e86d
+      EXPECTED_BRANCH: complete-production-polish
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          show-progress: false
+      - name: Verify fixed production source and reviewed read-only bundle
+        shell: bash
+        run: python3 .github/verification/pr162/preflight.py --suite '${{ matrix.suite }}'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install isolated pinned browser tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/naksharix-public-browser-tools"
+          mkdir -p "$tools"
+          printf '%s\n' '{"name":"naksharix-public-browser-tools","version":"1.0.0","private":true}' > "$tools/package.json"
+          npm install --prefix "$tools" --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @playwright/test@1.54.1 axe-core@4.10.3 typescript@5.9.3
+          node "$tools/node_modules/@playwright/test/cli.js" --version
+      - uses: actions/setup-python@v5
+        if: matrix.suite == 'a17'
+        with:
+          python-version: '3.12.14'
+      - name: Install pinned HTML assessor dependencies
+        if: matrix.suite == 'a17'
+        shell: bash
+        run: python -m pip install --disable-pip-version-check lxml==6.1.1 httpx==0.28.1
+      - name: Run the unchanged public acceptance assertions
+        shell: bash
+        run: bash .github/verification/pr162/run-suite.sh '${{ matrix.suite }}'
+      - name: Upload actual public acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-${{ matrix.suite }}-acceptance
+          path: .qa-acceptance/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

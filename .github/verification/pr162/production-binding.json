@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "coordinatorGo": true,
+  "approvedAt": "2026-11-29T18:23:33.118458+00:00",
+  "production": {
+    "sha": "11bb0f67f82a82f6f85b3df23f59ed0a19859892",
+    "tree": "d5be02136ec544dd26578db7d08229e63453e86d",
+    "branch": "complete-production-polish",
+    "environment": "production",
+    "origin": "https://www.naksharix.com",
+    "deploymentId": "dpl_Fe3gzZ1p15WyjFekc7z4JCFpRrHe"
+  },
+  "readyReceipt": {
+    "observedAt": "2026-11-29T18:21:27.240Z",
+    "acceptedTree": "d5be02136ec544dd26578db7d08229e63453e86d",
+    "deployment": {
+      "id": "dpl_Fe3gzZ1p15WyjFekc7z4JCFpRrHe",
+      "state": "READY",
+      "target": "production",
+      "meta": {
+        "githubCommitSha": "11bb0f67f82a82f6f85b3df23f59ed0a19859892",
+        "githubCommitRef": "complete-production-polish"
+      },
+      "alias": [
+        "www.naksharix.com",
+        "naksharix.vercel.app",
+        "naksharix.com",
+        "naksharix-0sarvagya9-pixels-projects.vercel.app",
+        "naksharix-git-complete-produc-58c074-0sarvagya9-pixels-projects.vercel.app"
+      ]
+    }
+  },
+  "identityReceipt": {
+    "observedAt": "2026-11-29T18:23:00.193186+00:00",
+    "status": 200,
+    "body": {
+      "data": {
+        "commitSha": "11bb0f67f82a82f6f85b3df23f59ed0a19859892",
+        "branch": "complete-production-polish",
+        "environment": "production",
+        "service": "naksharix"
+      }
+    }
+  },
+  "sourceReceipts": {
+    "candidateCi": {
+      "path": "recovery/ci-pr162-59fde39/final-status.json",
+      "sha256": "61345b5c420a25b1e9c4ce1619631e6ef237a935e3173ad9f6a06f24f1f24fe1",
+      "bytes": 135243
+    },
+    "merge": {
+      "path": "recovery/consultation-production-merge-receipt.json",
+      "sha256": "e01d8c99f7840629b271d66eb550f1bfd1e18b5b5ee3bcdb9583a08e223588e9",
+      "bytes": 3946
+    },
+    "ready": {
+      "path": "recovery/consultation-production-deployment-ready.json",
+      "sha256": "79d025a7689e74a1572cfce47060428f6af55695e1c55bce2ba65323bb823810",
+      "bytes": 1550
+    },
+    "identity": {
+      "path": "recovery/consultation-production-identity-latest.json",
+      "sha256": "2c3211813b2692a428a16bd21b0176f29fd2c4d2b3bb2e46961d6ff68200c7f1",
+      "bytes": 974
+    }
+  },
+  "allowedProductionMethods": [
+    "GET",
+    "HEAD"
+  ],
+  "failedCaseRetries": 0,
+  "productionSqlRepeated": false,
+  "historicalNegativePostsRepeated": false
+}
