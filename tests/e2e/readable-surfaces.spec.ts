@@ -1,3 +1,4 @@
+import { writeFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
@@ -160,15 +161,21 @@ for (const theme of ["light", "dark"] as const) {
       measurements.push(await consultationTextContrast(node));
     }
     await expect(menu).toBeVisible();
+    const contrastPath = test.info().outputPath(`${theme}-consultation-computed-contrast.json`);
+    await writeFile(contrastPath, JSON.stringify(measurements, null, 2));
     await test.info().attach(`${theme}-consultation-computed-contrast.json`, {
-      body: JSON.stringify(measurements, null, 2), contentType: "application/json"
+      path: contrastPath, contentType: "application/json"
     });
     const audit = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+    const axePath = test.info().outputPath(`${theme}-consultation-axe.json`);
+    await writeFile(axePath, JSON.stringify({ violations: audit.violations, incomplete: audit.incomplete }, null, 2));
     await test.info().attach(`${theme}-consultation-axe.json`, {
-      body: JSON.stringify({ violations: audit.violations, incomplete: audit.incomplete }, null, 2), contentType: "application/json"
+      path: axePath, contentType: "application/json"
     });
+    const screenshotPath = test.info().outputPath(`${theme}-consultation-menu-open.png`);
+    await page.screenshot({ path: screenshotPath, fullPage: true });
     await test.info().attach(`${theme}-consultation-menu-open.png`, {
-      body: await page.screenshot({ fullPage: true }), contentType: "image/png"
+      path: screenshotPath, contentType: "image/png"
     });
     expect(measurements).toHaveLength(5);
     expect(measurements.filter(sample => sample.contrastRatio < sample.minimumRatio), `${theme} consultation text`).toEqual([]);
