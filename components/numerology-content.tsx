@@ -298,7 +298,7 @@ export function NumerologyContent() {
   ].join(" ");
 
   return (
-    <main className="inner-page-shell star-field">
+    <div className="inner-page-shell star-field">
       <Section first>
         <div
           className="relative overflow-hidden rounded-3xl p-6 sm:p-8"
@@ -497,7 +497,7 @@ export function NumerologyContent() {
           </div>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }
 

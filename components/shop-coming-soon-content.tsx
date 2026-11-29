@@ -29,7 +29,7 @@ export function ShopComingSoonContent({ initialProducts }: { initialProducts: Sh
   }, [category, initialProducts, locale, query]);
 
   return (
-    <main className="inner-page-shell star-field min-h-screen bg-[#fffaf3]">
+    <div className="inner-page-shell star-field min-h-screen bg-[#fffaf3]">
       <Section>
         <div className="nx-gallery-shop-intro">
           <p>BROWSE BY INTENTION &amp; CATEGORY</p>
@@ -121,7 +121,7 @@ export function ShopComingSoonContent({ initialProducts }: { initialProducts: Sh
 
         <p className="mx-auto mt-10 max-w-4xl text-center text-sm leading-6 text-[#6b565b]">{labels.footerNote}</p>
       </Section>
-    </main>
+    </div>
   );
 }
 

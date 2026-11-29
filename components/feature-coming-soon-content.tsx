@@ -24,7 +24,7 @@ export function FeatureComingSoonContent({ kind }: { kind: FeatureKind }) {
   const HeroIcon = kind === "consultation" ? Users : CalendarDays;
 
   return (
-    <main className="inner-page-shell star-field min-h-screen">
+    <div className="inner-page-shell star-field min-h-screen">
       <Section>
         <div className="inner-section rounded-3xl border border-[#263957] p-6 text-center md:p-10">
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-[#dca956]/35 bg-[#142647] text-[#f3d382] shadow-[0_0_34px_rgba(0,245,160,0.14)]">
@@ -51,7 +51,7 @@ export function FeatureComingSoonContent({ kind }: { kind: FeatureKind }) {
           ))}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }
 

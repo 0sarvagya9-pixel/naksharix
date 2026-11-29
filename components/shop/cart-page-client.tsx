@@ -147,7 +147,7 @@ export function CartPageClient({products,signedIn,checkoutAvailable}:Props){
    }catch{setUncertain(true);setIssue("uncertain");notice("uncertain");}
    finally{inFlight.current=false;setPending(false);}
  }
- return <main className="mx-auto max-w-6xl px-4 py-8 text-[#372630] md:px-6 md:py-12">
+ return <div className="mx-auto max-w-6xl px-4 py-8 text-[#372630] md:px-6 md:py-12">
    <div className="flex flex-wrap items-end justify-between gap-3">
      <div>
        <p className="text-xs font-bold uppercase tracking-[.16em] text-[#9b6e36]">{copy.shop}</p>
@@ -229,5 +229,5 @@ export function CartPageClient({products,signedIn,checkoutAvailable}:Props){
        </form>}
      </aside>
    </div>}
- </main>;
+ </div>;
 }

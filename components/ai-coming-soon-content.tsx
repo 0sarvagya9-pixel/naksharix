@@ -19,7 +19,7 @@ export function AiComingSoonContent() {
   ];
 
   return (
-    <main className="inner-page-shell star-field">
+    <div className="inner-page-shell star-field">
       <Section>
         <div className="inner-section rounded-3xl border border-[#e6d4bd] bg-[#fffdf8] p-6 text-center md:p-10">
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-[#dac098] bg-[#f5e8d6] text-[#70283d] shadow-[0_0_34px_rgba(0,245,160,0.14)]">
@@ -44,7 +44,7 @@ export function AiComingSoonContent() {
           ))}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }
 

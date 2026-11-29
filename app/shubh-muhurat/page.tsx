@@ -22,7 +22,7 @@ const categories = ["Marriage Muhurat", "Griha Pravesh", "Business Start", "Vehi
 export default function ShubhMuhuratPage() {
   const panchang = calculatePremiumPanchang({date:todayInTimezone("Asia/Kolkata"),latitude:28.6139,longitude:77.209,timezone:"+05:30",place:"Delhi, India"});
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">Muhurat Finder</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black">Shubh Muhurat</h1>
@@ -52,6 +52,6 @@ export default function ShubhMuhuratPage() {
           ))}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

@@ -31,7 +31,7 @@ const credits = [...new Map<string,Credit>(sources.map(p => [p.source, p] as con
 
 export default function ImageCreditsPage() {
   return (
-    <main className="min-h-[60vh] bg-[#fbf6ef] px-5 py-12 text-[#243044]">
+    <div className="min-h-[60vh] bg-[#fbf6ef] px-5 py-12 text-[#243044]">
       <div className="mx-auto max-w-4xl">
         <Link href="/" className="text-sm font-semibold text-[#7a1526]">← Back to Naksharix</Link>
         <h1 className="mt-5 font-serif text-4xl font-bold">Image credits</h1>
@@ -56,6 +56,6 @@ export default function ImageCreditsPage() {
           ))}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

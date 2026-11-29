@@ -218,7 +218,7 @@ export function AuthForm({ mode, googleEnabled = false, loginMode = "USER", show
           <div className="space-y-2">
             <Label htmlFor="name">{tr("name")}</Label>
             <Input id="name" data-field="name" autoComplete="name" className={errorClass(Boolean(fieldError("name")))} {...form.register("name", { onChange: () => form.clearErrors("name") })} placeholder="Anaya Sharma" aria-invalid={Boolean(fieldError("name"))} aria-describedby={fieldError("name")?"auth-name-error":undefined} />
-            {fieldError("name") ? <p id="auth-name-error" role="alert" className="text-sm text-destructive">{fieldError("name")}</p> : null}
+            {fieldError("name") ? <p id="auth-name-error" role="alert" className="nx-danger-copy text-sm">{fieldError("name")}</p> : null}
           </div>
         ) : null}
         <input type="hidden" {...form.register(mode === "signup" ? "role" : "roleIntent")} />
@@ -227,16 +227,16 @@ export function AuthForm({ mode, googleEnabled = false, loginMode = "USER", show
         <div className="space-y-2">
           <Label htmlFor="email">{tr("email")}</Label>
           <Input id="email" data-field="email" type="email" autoComplete="email" className={errorClass(Boolean(fieldError("email")))} {...form.register("email", { onChange: () => form.clearErrors("email") })} placeholder="you@example.com" aria-invalid={Boolean(fieldError("email"))} aria-describedby={fieldError("email")?"auth-email-error":undefined} />
-          {fieldError("email") ? <p id="auth-email-error" role="alert" className="text-sm text-destructive">{fieldError("email")}</p> : null}
+          {fieldError("email") ? <p id="auth-email-error" role="alert" className="nx-danger-copy text-sm">{fieldError("email")}</p> : null}
         </div>
         <div className="space-y-2">
           <Label htmlFor="password">{tr("password")}</Label>
           <Input id="password" data-field="password" type={passwordVisible?"text":"password"} autoComplete={mode==="signup"?"new-password":"current-password"} className={errorClass(Boolean(fieldError("password")))} {...form.register("password", { onChange: () => form.clearErrors("password") })} placeholder={mode === "signup" ? tr("minimumPassword") : copy.loginPlaceholder} aria-invalid={Boolean(fieldError("password"))} aria-describedby={fieldError("password")?"auth-password-error":undefined} />
           <button type="button" aria-controls="password" aria-pressed={passwordVisible} className="min-h-10 text-sm font-medium underline" disabled={!hydrated||busy} onClick={()=>setPasswordVisible(v=>!v)}>{passwordVisible?(apiLocale==="hi"?"पासवर्ड छिपाएँ":apiLocale==="hinglish"?"Password hide karein":"Hide password"):(apiLocale==="hi"?"पासवर्ड दिखाएँ":apiLocale==="hinglish"?"Password dikhayein":"Show password")}</button>
-          {fieldError("password") ? <p id="auth-password-error" role="alert" className="text-sm text-destructive">{fieldError("password")}</p> : null}
+          {fieldError("password") ? <p id="auth-password-error" role="alert" className="nx-danger-copy text-sm">{fieldError("password")}</p> : null}
         </div>
         {mode==="login"?<Link href="/forgot-password" className="inline-block text-sm font-semibold underline">{apiLocale==="hi"?"पासवर्ड भूल गए?":apiLocale==="hinglish"?"Password bhool gaye?":"Forgot password?"}</Link>:null}
-        {error ? <p role="alert" className="rounded-md bg-[#FF4D4F]/15 p-3 text-sm text-[#FF4D4F]">{copy[error]}</p> : null}
+        {error ? <p role="alert" className="nx-danger-copy rounded-md bg-[#FF4D4F]/15 p-3 text-sm">{copy[error]}</p> : null}
         <Button type="submit" className="w-full min-h-10 h-auto whitespace-normal py-2" disabled={busy||form.formState.isSubmitting}>
           {form.formState.isSubmitting ? tr("pleaseWait") : mode === "signup" ? roleIntent === "USER" ? tr("createUserAccount") : tr("createProAccount") : tr("login")}
         </Button>

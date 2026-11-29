@@ -1,0 +1,78 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import ts from "typescript";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const cache = new Map();
+function load(file) {
+  file = path.resolve(file);
+  if (cache.has(file)) return cache.get(file);
+  const compiled = ts.transpileModule(fs.readFileSync(file, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+  const compiledModule = { exports: {} };
+  cache.set(file, compiledModule.exports);
+  new Function("require", "module", "exports", compiled)(name => {
+    const resolved = name.startsWith("@/") ? path.join(root, name.slice(2)) : path.resolve(path.dirname(file), name);
+    assert.ok(resolved.startsWith(root + path.sep), "Only application data modules are loaded");
+    return load(resolved + ".ts");
+  }, compiledModule, compiledModule.exports);
+  return compiledModule.exports;
+}
+const { readSearchQuery, searchPublicEntries } = load(path.join(root, "lib/search/public-search.ts"));
+const { publicSearchCatalogue, publicSearchTools } = load(path.join(root, "lib/search/public-catalogue.ts"));
+const { shopProducts } = load(path.join(root, "lib/manual-catalogue.ts"));
+const entries = publicSearchCatalogue(shopProducts);
+let checks = 0;
+function test(name, action) { action(); checks++; console.log("PASS", name); }
+test("empty/duplicate/bounded query handling", () => {
+  assert.equal(readSearchQuery(undefined), "");
+  assert.equal(readSearchQuery(["  kundli  ", "unrelated"]), "kundli");
+  assert.equal(readSearchQuery("x".repeat(1000)).length, 160);
+});
+for (const locale of ["en", "hi", "hinglish"]) {
+  test(locale + " kundli query finds tool and relevant report", () => {
+    const result = searchPublicEntries(entries, "kundli", locale);
+    assert.ok(result.some(entry => entry.href === "/kundli"));
+    assert.ok(result.some(entry => entry.href === "/reports/premium-kundli"));
+    assert.ok(!result.some(entry => entry.href === "/shop/5-mukhi-rudraksha"));
+  });
+  test(locale + " rudraksha query differs and includes real public product", () => {
+    const result = searchPublicEntries(entries, "rudraksha", locale);
+    assert.ok(result.some(entry => entry.href === "/shop/5-mukhi-rudraksha"));
+    assert.ok(!result.some(entry => entry.href === "/kundli"));
+  });
+  test(locale + " unmatched and punctuation-only queries stay empty", () => {
+    assert.equal(searchPublicEntries(entries, "zzzz-no-match-9274", locale).length, 0);
+    assert.equal(searchPublicEntries(entries, "***", locale).length, 0);
+    assert.equal(searchPublicEntries(entries, " ", locale).length, 0);
+  });
+  test(locale + " Hindi combining marks remain searchable", () => {
+    assert.ok(searchPublicEntries(entries, "कुंडली", locale).some(entry => entry.href === "/kundli"));
+    assert.ok(searchPublicEntries(entries, "रुद्राक्ष", locale).some(entry => entry.href === "/shop/5-mukhi-rudraksha"));
+  });
+}
+test("multiple terms all match and localized exact title ranks first", () => {
+  assert.equal(searchPublicEntries(entries, "FREE   KUNDLI", "en")[0].href, "/kundli");
+  assert.equal(searchPublicEntries(entries, "निःशुल्क कुंडली", "hi")[0].href, "/kundli");
+  assert.equal(searchPublicEntries(entries, "kundli zzzz-no-match-9274", "en").length, 0);
+});
+test("inactive products are excluded and public identifiers are unique", () => {
+  const unavailable = publicSearchCatalogue(shopProducts.map(product => ({ ...product, status: "inactive" })));
+  assert.equal(unavailable.filter(entry => entry.category === "product").length, 0);
+  assert.equal(new Set(entries.map(entry => entry.href)).size, entries.length);
+  assert.ok(entries.every(entry => entry.href.startsWith("/") && !entry.href.startsWith("//")));
+  assert.equal(entries.filter(entry => entry.category === "report").length, 15);
+});
+test("empty inventory still offers public tools/reports/articles", () => {
+  const available = publicSearchCatalogue([]);
+  assert.ok(searchPublicEntries(available, "kundli", "en").length > 0);
+  assert.ok(available.some(entry => entry.category === "article"));
+  assert.equal(publicSearchTools.slice(0, 6).length, 6);
+});
+test("legacy incomplete public snapshot cannot break all search", () => {
+  const available = publicSearchCatalogue([null, { ...shopProducts[0], tags: undefined }, { ...shopProducts[1], name: null }]);
+  assert.equal(available.filter(entry => entry.category === "product").length, 1);
+  assert.ok(searchPublicEntries(available, "rudraksha", "en").some(entry => entry.href === "/shop/5-mukhi-rudraksha"));
+});
+console.log("PUBLIC_SEARCH_CONTRACT=" + JSON.stringify({ checks, indexedPublicEntries: entries.length, externalRequests: 0 }));

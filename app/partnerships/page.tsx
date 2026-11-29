@@ -30,7 +30,7 @@ export default function PartnershipsPage() {
   });
 
   return (
-    <main className="min-h-screen bg-[#fffaf2] text-[#432d31]">
+    <div className="min-h-screen bg-[#fffaf2] text-[#432d31]">
       <Section first>
         <div className="mx-auto max-w-5xl">
           <p className="text-sm font-semibold uppercase tracking-widest text-[#793746]">Editorial collaborations</p>
@@ -78,6 +78,6 @@ export default function PartnershipsPage() {
           </section>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

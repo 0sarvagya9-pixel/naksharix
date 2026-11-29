@@ -23,7 +23,7 @@ export function ReportsContent({manualOfferings,automaticDelivery=false}:{automa
   const labels = reportLabels(locale),surface=reportSurfaceCopy[locale];
 
   return (
-    <main className="min-h-screen bg-[#fffbf5] text-[#372630]">
+    <div className="min-h-screen bg-[#fffbf5] text-[#372630]">
       <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_18%_10%,rgba(216,175,102,0.22),transparent_26rem),radial-gradient(circle_at_86%_18%,rgba(137,169,197,0.24),transparent_30rem),linear-gradient(135deg,#fffaf1_0%,#fbf6ea_52%,#eef5fb_100%)]" />
       <Section>
         <div className="nx-gallery-reports-intro">
@@ -125,7 +125,7 @@ export function ReportsContent({manualOfferings,automaticDelivery=false}:{automa
           </CardContent>
         </Card>
       </Section>
-    </main>
+    </div>
   );
 }
 

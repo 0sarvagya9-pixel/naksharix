@@ -450,22 +450,22 @@ export function LegalPolicyPage({ page }: { page: PolicyPageKey }) {
   const Icon = content.icon;
 
   return (
-    <main className="inner-page-shell star-field min-h-screen">
+    <div className="inner-page-shell star-field min-h-screen">
       <Section first>
-        <div className="inner-section nx-glass-card-strong rounded-3xl p-6 text-center md:p-10">
-          <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-[#d89a2b]/30 bg-white/50 text-[#c98924] shadow-[0_12px_32px_rgba(0,0,0,0.10)]">
+        <div className="inner-section nx-glass-card-strong nx-surface-panel rounded-3xl p-6 text-center md:p-10">
+          <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-[#d89a2b]/30 bg-[var(--nx-readable-overlay)] nx-accent-copy shadow-[0_12px_32px_rgba(0,0,0,0.10)]">
             <Icon className="h-8 w-8" aria-hidden="true" />
           </div>
-          <p className="mt-6 text-xs font-bold uppercase tracking-[0.22em] text-[#c98924]">{content.eyebrow}</p>
+          <p className="mt-6 text-xs font-bold uppercase tracking-[0.22em] nx-accent-copy">{content.eyebrow}</p>
           <h1 className="mx-auto mt-3 max-w-4xl font-cinzel text-3xl font-black text-[#17181d] sm:text-5xl">
             {content.title}
           </h1>
-          <p className="mx-auto mt-4 max-w-3xl text-base leading-8 text-[#525866]">{content.intro}</p>
+          <p className="mx-auto mt-4 max-w-3xl text-base leading-8 nx-muted-copy">{content.intro}</p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            <span className="rounded-full border border-[#d89a2b]/25 bg-[#d89a2b]/10 px-3 py-1 text-xs font-bold text-[#9a6517]">
+            <span className="rounded-full border border-[#d89a2b]/25 bg-[#d89a2b]/10 px-3 py-1 text-xs font-bold nx-accent-copy">
               {content.badge}
             </span>
-            <span className="rounded-full border border-white/60 bg-white/45 px-3 py-1 text-xs font-semibold text-[#525866]">
+            <span className="rounded-full border border-white/60 bg-[var(--nx-readable-overlay)] px-3 py-1 text-xs font-semibold nx-muted-copy">
               Last updated: {LAST_UPDATED}
             </span>
           </div>
@@ -473,8 +473,8 @@ export function LegalPolicyPage({ page }: { page: PolicyPageKey }) {
 
         <div className="mt-6 grid gap-3 md:grid-cols-3">
           {content.highlights.map((item) => (
-            <div key={item} className="nx-glass-card rounded-2xl p-4 text-sm font-semibold leading-6 text-[#343844]">
-              <BookOpenCheck className="mb-3 h-5 w-5 text-[#c98924]" aria-hidden="true" />
+            <div key={item} className="nx-glass-card nx-surface-panel rounded-2xl p-4 text-sm font-semibold leading-6 nx-copy">
+              <BookOpenCheck className="mb-3 h-5 w-5 nx-accent-copy" aria-hidden="true" />
               {item}
             </div>
           ))}
@@ -485,9 +485,9 @@ export function LegalPolicyPage({ page }: { page: PolicyPageKey }) {
             <Card key={section.title} className="nx-glass-card rounded-2xl border-white/55">
               <CardContent className="p-6 md:p-7">
                 <h2 className="font-cinzel text-xl font-bold text-[#17181d]">{section.title}</h2>
-                <p className="mt-3 text-sm leading-7 text-[#525866]">{section.body}</p>
+                <p className="mt-3 text-sm leading-7 nx-muted-copy">{section.body}</p>
                 {section.bullets?.length ? (
-                  <ul className="mt-4 space-y-2 text-sm leading-7 text-[#525866]">
+                  <ul className="mt-4 space-y-2 text-sm leading-7 nx-muted-copy">
                     {section.bullets.map((bullet) => (
                       <li key={bullet} className="flex gap-2">
                         <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#c98924]" />
@@ -502,11 +502,11 @@ export function LegalPolicyPage({ page }: { page: PolicyPageKey }) {
         </div>
 
         {page === "about" ? <BrandAnswers locale="en" /> : null}
-        {page === "faq" ? <p className="mt-6 text-sm"><Link href="/about" className="font-semibold text-[#70283d] underline">Learn more about Naksharix</Link>{" · "}<Link href="/hi/about" hrefLang="hi" className="font-semibold text-[#70283d] underline">Naksharix क्या है?</Link></p> : null}
-        <div className="mt-8 nx-glass-card-strong rounded-2xl p-6 md:flex md:items-center md:justify-between md:gap-6">
+        {page === "faq" ? <p className="mt-6 text-sm"><Link href="/about" className="font-semibold nx-accent-copy underline">Learn more about Naksharix</Link>{" · "}<Link href="/hi/about" hrefLang="hi" className="font-semibold nx-accent-copy underline">Naksharix क्या है?</Link></p> : null}
+        <div className="mt-8 nx-glass-card-strong nx-surface-panel rounded-2xl p-6 md:flex md:items-center md:justify-between md:gap-6">
           <div>
             <h2 className="font-cinzel text-xl font-bold text-[#17181d]">Need support or clarification?</h2>
-            <p className="mt-2 text-sm leading-7 text-[#525866]">
+            <p className="mt-2 text-sm leading-7 nx-muted-copy">
               Contact Naksharix with the relevant account, report, booking, order, or payment reference. Do not send passwords, OTPs, or complete payment credentials.
             </p>
           </div>
@@ -519,6 +519,6 @@ export function LegalPolicyPage({ page }: { page: PolicyPageKey }) {
           </Link>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

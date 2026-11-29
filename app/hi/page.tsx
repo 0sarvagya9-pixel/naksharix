@@ -28,7 +28,7 @@ const features = [
 
 export default function HindiHomePage() {
   return (
-    <main className="min-h-screen bg-[#fff8ee] text-[#35242b]">
+    <div className="min-h-screen bg-[#fff8ee] text-[#35242b]">
       <Section first>
         <div className="relative grid overflow-hidden rounded-[2rem] border border-[#e4cbaa] bg-[#fffdf8] shadow-[0_25px_72px_rgba(83,35,47,.12)] lg:grid-cols-[1.04fr_.96fr]">
           <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
@@ -87,6 +87,6 @@ export default function HindiHomePage() {
           ))}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

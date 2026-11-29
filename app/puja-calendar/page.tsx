@@ -36,7 +36,7 @@ export default async function PujaCalendarPage() {
     groups.set(month, [...(groups.get(month) || []), item]);
   }
   return (
-    <main className="star-field min-h-screen nx-puja-calendar">
+    <div className="star-field min-h-screen nx-puja-calendar">
       <EditorialServiceBanner eyebrow="TRADITIONAL HINDU CALENDAR"
         headline="Follow the seasons of worship"
         caption="Explore a rolling two-year reference list of major Puja and festival dates. Confirm regional customs and local tithi independently."
@@ -107,6 +107,6 @@ export default async function PujaCalendarPage() {
             Additional festival dates will appear as they become available.
           </p>}
       </Section>
-    </main>
+    </div>
   );
 }

@@ -21,7 +21,7 @@ export function SeasonalGuide({guide,locale}:{guide:Guide;locale:Locale}) {
   const refs=guide==="kumbh"?[seasonalSources.kumbhCalendar,seasonalSources.kumbhSchedule,seasonalSources.kumbhSafety,seasonalSources.kumbhFaq]:guide==="eclipses"?[seasonalSources.eclipses,seasonalSources.indiaSolar,seasonalSources.indiaLunar,seasonalSources.solarSafety]:[seasonalSources.december2026,seasonalSources.hindu2027];
   const calendar=guide==="festivals"?nextTwoYearsPujaCalendar():null;
   const exportEvents=guide==="festivals"?(calendar?.events??[]).map(e=>({id:e.id,date:e.date,name:hi?(festivalHindi[e.name]??e.name):e.name,sourceUrl:e.sourceUrl})):guide==="kumbh"?kumbhGuideDates.map((row,i)=>({id:"kumbh-"+row.date+"-"+i,date:row.date,name:hi?row.hi:row.en,sourceUrl:seasonalSources.kumbhCalendar})):indiaEclipseDates.map((row,i)=>({id:"eclipse-"+row.date+"-"+i,date:row.date,name:hi?row.hi:row.en,sourceUrl:row.source}));
-  return <main lang={locale} className="min-h-screen bg-[#fff8ee] text-[#35242b]">
+  return <div lang={locale} className="min-h-screen bg-[#fff8ee] text-[#35242b]">
     <JsonLd id={"seasonal-guide-"+guide} data={{"@context":"https://schema.org","@type":"WebPage","@id":url+"#webpage",url,name:data.title,description:data.intro,inLanguage:locale,publisher:{"@id":origin+"/#organization"},isPartOf:{"@id":origin+"/#website"},citation:refs,dateModified:SEASONAL_REVIEW_DATE}}/>
     <Section first>
       <header className={panel}>
@@ -51,5 +51,5 @@ export function SeasonalGuide({guide,locale}:{guide:Guide;locale:Locale}) {
       <div className="mt-7"><ReferenceCalendarExport events={exportEvents} locale={locale} kind={guide==="eclipses"?"eclipses":guide}/></div>
       <nav aria-label={hi?"संबंधित मार्गदर्शिकाएँ":"Related guides"} className="mt-8 flex flex-wrap gap-3">{(Object.keys(seasonalPaths) as Guide[]).filter(g=>g!==guide).map(g=><Link key={g} href={seasonalPaths[g][locale]} className="rounded-xl border border-[#e1c7a6] bg-white px-4 py-3 text-sm font-semibold text-[#70283d]">{seasonalCopy[g][locale].title}</Link>)}<Link href={hi?"/hi/free-kundli":"/free-kundli"} className="rounded-xl border border-[#e1c7a6] bg-white px-4 py-3 text-sm font-semibold text-[#70283d]">{hi?"निःशुल्क जन्म कुंडली":"Free Kundli"}</Link></nav>
     </Section>
-  </main>
+  </div>
 }

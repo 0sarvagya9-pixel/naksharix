@@ -8,7 +8,7 @@ export function MatchmakingContent() {
   const { tr } = useLanguage();
 
   return (
-    <main className="inner-page-shell star-field">
+    <div className="inner-page-shell star-field">
       <Section>
         <div className="max-w-3xl">
           <p className="font-cinzel text-sm font-semibold uppercase tracking-[0.22em] text-[#c98924]">{tr("compatibilityMatch")}</p>
@@ -17,6 +17,6 @@ export function MatchmakingContent() {
         </div>
         <MatchmakingForm />
       </Section>
-    </main>
+    </div>
   );
 }

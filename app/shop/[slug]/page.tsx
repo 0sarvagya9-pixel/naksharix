@@ -36,11 +36,11 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
 export default async function ProductDetails({params}:Props) {
   const {slug}=await params;
   const catalogue=await getShopCatalogue();
-  if (!catalogue.storageReady) return <main role="alert" className="mx-auto min-h-[60vh] max-w-3xl px-5 py-20 text-[#412831]">
+  if (!catalogue.storageReady) return <div role="alert" className="mx-auto min-h-[60vh] max-w-3xl px-5 py-20 text-[#412831]">
     <h1 className="font-cinzel text-3xl font-bold">Product details temporarily unavailable</h1>
     <p className="mt-4 leading-7">We cannot verify this item or its current price right now. No order or payment will be taken until the catalogue is available.</p>
     <Link href="/shop" className="mt-6 inline-block font-bold text-[#8e3442] underline">Return to Shop</Link>
-  </main>;
+  </div>;
   const product=catalogue.products.find(p=>p.slug===slug && p.status==="active");
   if (!product) notFound();
   const image=imageFor(product);
@@ -58,7 +58,7 @@ export default async function ProductDetails({params}:Props) {
       { "@type": "ListItem", position: 3, name: product.name.en, item: productUrl }
     ]
   };
-  return <main className="star-field min-h-screen bg-[#fffaf3] pb-20">
+  return <div className="star-field min-h-screen bg-[#fffaf3] pb-20">
     <JsonLd id={`shop-breadcrumb-${slug}`} data={breadcrumbSchema} />
     {discoverySchema ? <JsonLd id={`shop-product-${slug}`} data={discoverySchema} /> : null}
     <div className="mx-auto max-w-6xl px-5 py-10 lg:px-8">
@@ -117,5 +117,5 @@ export default async function ProductDetails({params}:Props) {
         Final item specifications and delivery terms are confirmed before fulfilment.
       </p>
     </div>
-  </main>;
+  </div>;
 }

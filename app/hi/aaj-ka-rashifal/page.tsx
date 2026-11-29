@@ -27,7 +27,7 @@ export default function AajKaRashifalPage() {
   };
   const topics = ["प्रेम और रिश्ते", "करियर और काम", "धन और बजट", "स्वास्थ्य और दिनचर्या", "परिवार और संवाद", "दिन की योजना"];
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <JsonLd id="aaj-ka-rashifal-schema" data={schema} />
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">हिंदी राशिफल</p>
@@ -51,6 +51,6 @@ export default function AajKaRashifalPage() {
         </div>
         <SeoInternalLinks title="राशिफल और ज्योतिष से जुड़े उपयोगी पेज" />
       </Section>
-    </main>
+    </div>
   );
 }

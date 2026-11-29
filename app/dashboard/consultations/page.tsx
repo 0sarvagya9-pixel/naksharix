@@ -30,7 +30,7 @@ export default async function UserConsultationHistoryPage() {
   }) : [];
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">{copy.yourSessions}</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black">{copy.historyTitle}</h1>
@@ -68,6 +68,6 @@ export default async function UserConsultationHistoryPage() {
           {user && !bookings.length ? <p className="rounded-lg border border-[#D4AF37]/20 bg-[#061D3C]/70 p-4 text-sm naksh-muted-text">{copy.empty}</p> : null}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

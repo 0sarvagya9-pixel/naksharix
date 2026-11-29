@@ -53,7 +53,7 @@ export default async function TodayHoroscopePage({ params }: PageProps) {
   };
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <JsonLd id={`${sign.slug}-today-horoscope-schema`} data={schema} />
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">{date}</p>
@@ -76,6 +76,6 @@ export default async function TodayHoroscopePage({ params }: PageProps) {
         </div>
         <SeoInternalLinks title={`More for ${sign.name}`} />
       </Section>
-    </main>
+    </div>
   );
 }

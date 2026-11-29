@@ -27,7 +27,7 @@ export function BlogListContent() {
             </CardHeader>
             <CardContent>
               <p className="text-sm naksh-muted-text">{post.description}</p>
-              <Link className="mt-4 inline-block text-sm font-semibold text-[#01A361]" href={`/blog/${post.slug}`}>
+              <Link className="nx-positive-copy mt-4 inline-block text-sm font-semibold" href={`/blog/${post.slug}`}>
                 {tr("readArticle")}
               </Link>
             </CardContent>

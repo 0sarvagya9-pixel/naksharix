@@ -37,9 +37,9 @@ export function AnalyticsPreferences({googleEnabled=false}:{googleEnabled?:boole
   function chooseGoogle(value:"granted"|"denied"){try{localStorage.setItem(googleConsentKey,value);
     if(value==="denied")sessionStorage.removeItem(googleSessionKey);
   }catch{return;}setGoogle(value);}
-  return <section className="mx-auto max-w-7xl px-5 pb-5 text-sm text-[#573540]" aria-label="Privacy preferences">
+  return <section className="nx-privacy-preferences mx-auto max-w-7xl px-5 pb-5 text-sm" aria-label="Privacy preferences">
     <button type="button" onClick={()=>setExpanded(v=>!v)} aria-expanded={expanded} className="min-h-11 underline underline-offset-4">Analytics privacy preferences</button>
-    {expanded?<div className="max-w-2xl rounded-xl border border-[#dcc1a8] bg-[#fffaf3] p-4">
+    {expanded?<div className="nx-privacy-panel max-w-2xl rounded-xl border border-[#dcc1a8] p-4">
       <p>Optional first-party analytics stores daily counts of public pages and interactions. It does not store your name, account, birth details, private questions, page query strings or visitor identifiers. It is off unless you allow it; Do Not Track and Global Privacy Control are respected.</p>
       <p className="mt-2">Current choice: {choice==="granted"?"allowed":choice==="denied"?"declined":"not enabled"}. Counts are retained for 90 days.</p>
       <div className="mt-3 flex flex-wrap gap-3">

@@ -25,7 +25,7 @@ export function HoroscopePageShell({ kind }: { kind: HoroscopePageKind }) {
   const numerologyPage = kind === "numerology-monthly";
 
   return (
-    <main className="inner-page-shell min-h-screen">
+    <div className="inner-page-shell min-h-screen">
       <Section first>
         {/* Hero panel */}
         <div
@@ -33,14 +33,14 @@ export function HoroscopePageShell({ kind }: { kind: HoroscopePageKind }) {
         >
           <div>
             <p
-              className="text-sm font-semibold uppercase tracking-[0.22em] text-[#c98924]"
+              className="text-sm font-semibold uppercase tracking-[0.22em] nx-accent-copy"
             >
               {labels.eyebrow}
             </p>
-            <h1 className="mt-3 font-cinzel text-4xl font-black text-[#17181d] sm:text-5xl">
+            <h1 className="mt-3 font-cinzel text-4xl font-black nx-copy sm:text-5xl">
               {config.titles[locale]}
             </h1>
-            <p className="mt-4 max-w-3xl text-base leading-8 text-[#525866]">
+            <p className="mt-4 max-w-3xl text-base leading-8 nx-muted-copy">
               {config.subtitles[locale]}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -56,10 +56,10 @@ export function HoroscopePageShell({ kind }: { kind: HoroscopePageKind }) {
           {/* Selector card */}
           <Card className="h-fit">
             <CardContent className="p-5">
-              <CalendarDays className="h-6 w-6 text-[#c98924]" />
+              <CalendarDays className="h-6 w-6 nx-accent-copy" />
               <label
                 htmlFor="horoscope-selector"
-                className="mt-4 block text-sm font-semibold text-[#17181d]"
+                className="mt-4 block text-sm font-semibold nx-copy"
               >
                 {config.selectorLabel[locale]}
               </label>
@@ -67,7 +67,7 @@ export function HoroscopePageShell({ kind }: { kind: HoroscopePageKind }) {
                 id="horoscope-selector"
                 value={selected}
                 onChange={(event) => setSelected(event.target.value)}
-                className="mt-3 w-full rounded-lg px-4 py-3 text-sm font-semibold outline-none transition border border-[rgba(255,255,255,0.50)] bg-[rgba(255,255,255,0.52)] text-[#17181d] focus:border-[#c98924] shadow-sm"
+                className="mt-3 w-full rounded-lg px-4 py-3 text-sm font-semibold outline-none transition border border-[rgba(255,255,255,0.50)] bg-[var(--nx-readable-overlay)] nx-copy focus:border-[#c98924] shadow-sm"
               >
                 {options.map((option) => (
                   <option key={option.slug} value={option.slug}>
@@ -78,9 +78,9 @@ export function HoroscopePageShell({ kind }: { kind: HoroscopePageKind }) {
               <p
                 className="mt-4 rounded-xl p-3 text-xs leading-5"
                 style={{
-                  background: "rgba(255, 255, 255, 0.52)",
+                  background: "var(--nx-readable-overlay)",
                   border: "1px solid rgba(255, 255, 255, 0.50)",
-                  color: "#525866"
+                  color: "var(--nx-readable-muted)"
                 }}
               >
                 {chinesePage ? labels.chineseNote : numerologyPage ? labels.numberNote : labels.zodiacNote}
@@ -96,19 +96,19 @@ export function HoroscopePageShell({ kind }: { kind: HoroscopePageKind }) {
             <div
               className="p-6 md:p-8"
               style={{
-                background: "rgba(255, 255, 255, 0.64)",
+                background: "var(--nx-readable-overlay)",
                 borderBottom: "1px solid rgba(255, 255, 255, 0.56)",
               }}
             >
               <p
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-[#c98924]"
+                className="text-xs font-semibold uppercase tracking-[0.2em] nx-accent-copy"
               >
                 {selectedOption.labels[locale]}
               </p>
-              <h2 className="mt-2 font-cinzel text-3xl font-black text-[#17181d]">
+              <h2 className="mt-2 font-cinzel text-3xl font-black nx-copy">
                 {content.title}
               </h2>
-              <p className="mt-3 max-w-4xl text-sm leading-7 text-[#525866]">
+              <p className="mt-3 max-w-4xl text-sm leading-7 nx-muted-copy">
                 {content.overview}
               </p>
             </div>
@@ -118,12 +118,12 @@ export function HoroscopePageShell({ kind }: { kind: HoroscopePageKind }) {
               {content.sections.map((section) => (
                 <div
                   key={section.title}
-                  className="rounded-xl p-5 border border-[rgba(255,255,255,0.50)] bg-[rgba(255,255,255,0.52)] shadow-sm"
+                  className="rounded-xl p-5 border border-[rgba(255,255,255,0.50)] bg-[var(--nx-readable-overlay)] shadow-sm"
                 >
-                  <h3 className="font-cinzel text-xl font-bold text-[#17181d]">
+                  <h3 className="font-cinzel text-xl font-bold nx-copy">
                     {localSectionTitle(section.title, locale)}
                   </h3>
-                  <p className="mt-3 text-sm leading-7 text-[#525866]">
+                  <p className="mt-3 text-sm leading-7 nx-muted-copy">
                     {section.body}
                   </p>
                 </div>
@@ -154,15 +154,15 @@ export function HoroscopePageShell({ kind }: { kind: HoroscopePageKind }) {
               className="p-6 md:p-8 border-t border-[rgba(255,255,255,0.28)]"
             >
               <div
-                className="rounded-xl p-5 border border-[rgba(255,255,255,0.50)] bg-[rgba(255,255,255,0.52)] shadow-sm"
+                className="rounded-xl p-5 border border-[rgba(255,255,255,0.50)] bg-[var(--nx-readable-overlay)] shadow-sm"
               >
                 <div className="flex items-start gap-3">
-                  <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-[#c98924]" />
+                  <ShieldCheck className="mt-1 h-5 w-5 shrink-0 nx-accent-copy" />
                   <div>
-                    <h3 className="font-cinzel text-xl font-bold text-[#17181d]">
+                    <h3 className="font-cinzel text-xl font-bold nx-copy">
                       {labels.trustTitle}
                     </h3>
-                    <p className="mt-2 text-sm leading-7 text-[#525866]">
+                    <p className="mt-2 text-sm leading-7 nx-muted-copy">
                       {labels.trustNote}
                     </p>
                     <div className="mt-4 flex flex-wrap gap-3">
@@ -180,7 +180,7 @@ export function HoroscopePageShell({ kind }: { kind: HoroscopePageKind }) {
           </CardContent>
         </Card>
       </Section>
-    </main>
+    </div>
   );
 }
 
@@ -189,12 +189,12 @@ function MiniFact({ label, value }: { label: string; value: string }) {
     <div
       className="rounded-xl p-4"
       style={{
-        background: "rgba(255,255,255,0.52)",
+        background: "var(--nx-readable-overlay)",
         border: "1px solid rgba(255,255,255,0.50)"
       }}
     >
-      <p className="text-xs uppercase tracking-[0.18em]" style={{ color: "#525866" }}>{label}</p>
-      <p className="mt-2 font-cinzel text-xl font-bold" style={{ color: "#c98924" }}>{value}</p>
+      <p className="text-xs uppercase tracking-[0.18em] nx-muted-copy">{label}</p>
+      <p className="mt-2 font-cinzel text-xl font-bold nx-accent-copy">{value}</p>
     </div>
   );
 }
@@ -204,17 +204,17 @@ function ListBlock({ title, items, positive = false }: { title: string; items: s
     <div
       className="rounded-xl p-5"
       style={{
-        background: "rgba(255,255,255,0.52)",
+        background: "var(--nx-readable-overlay)",
         border: "1px solid rgba(255,255,255,0.50)"
       }}
     >
-      <h3 className="font-cinzel text-xl font-bold" style={{ color: "#17181d" }}>{title}</h3>
-      <ul className="mt-4 grid gap-3 text-sm" style={{ color: "#525866" }}>
+      <h3 className="font-cinzel text-xl font-bold nx-copy">{title}</h3>
+      <ul className="mt-4 grid gap-3 text-sm nx-muted-copy">
         {items.map((item) => (
           <li key={item} className="flex gap-2">
             <CheckCircle2
               className="mt-0.5 h-4 w-4 shrink-0"
-              style={{ color: positive ? "#16a34a" : "#c98924" }}
+              style={{ color: positive ? "var(--nx-readable-success)" : "var(--nx-readable-accent)" }}
             />
             {item}
           </li>

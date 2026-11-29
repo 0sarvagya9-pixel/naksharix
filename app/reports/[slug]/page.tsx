@@ -64,13 +64,13 @@ export default async function ReportDetailPage({ params }: { params: Params }) {
   const checkoutSuccessHref = `${requestHref}&orderId={paymentId}`;
 
   return (
-    <main className="inner-page-shell star-field pb-28 lg:pb-0">
+    <div className="inner-page-shell star-field pb-28 lg:pb-0">
       <Section>
         <div className="inner-section grid gap-8 rounded-3xl border border-[#263957] p-6 md:p-8 lg:grid-cols-[1fr_0.52fr]">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#dca956]">{report.category}</p>
-            <h1 className="mt-3 font-cinzel text-4xl font-black text-[#f3d382] sm:text-5xl">{report.name[locale]}</h1>
-            <p className="mt-4 max-w-3xl text-lg leading-8 text-[#a8b3c7]">{publicPreview?.summary ?? report.description[locale]}</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-accent-copy">{report.category}</p>
+            <h1 className="mt-3 font-cinzel text-4xl font-black nx-accent-copy sm:text-5xl">{report.name[locale]}</h1>
+            <p className="mt-4 max-w-3xl text-lg leading-8 nx-muted-copy">{publicPreview?.summary ?? report.description[locale]}</p>
             <div id="report-purchase" tabIndex={-1} className="mt-7 flex scroll-mt-28 flex-wrap gap-3">
               {checkout ? (
                 <div className="w-full min-w-0 sm:w-auto sm:min-w-56">
@@ -91,10 +91,10 @@ export default async function ReportDetailPage({ params }: { params: Params }) {
           </div>
           <Card className="inner-card h-fit">
             <CardContent className="p-6">
-              <FileText className="h-6 w-6 text-[#00f5a0]" />
-              <p className="mt-4 text-sm text-[#a8b3c7]">{labels.price}</p>
-              <p className="mt-2 font-cinzel text-3xl font-black text-[#fbc02d]">{checkout?.price ?? manualFee ?? labels.manualReview}</p>
-              <p className="mt-4 text-sm leading-6 text-[#a8b3c7]">{automaticDelivery?autoReportDeliveryMessage(locale):checkout ? labels.paidNote : ownerApprovedManualFee ? "We will confirm the service details and fee before collecting payment." : labels.manualNote}</p>
+              <FileText className="h-6 w-6 nx-positive-copy" />
+              <p className="mt-4 text-sm nx-muted-copy">{labels.price}</p>
+              <p className="mt-2 font-cinzel text-3xl font-black nx-accent-copy">{checkout?.price ?? manualFee ?? labels.manualReview}</p>
+              <p className="mt-4 text-sm leading-6 nx-muted-copy">{automaticDelivery?autoReportDeliveryMessage(locale):checkout ? labels.paidNote : ownerApprovedManualFee ? "We will confirm the service details and fee before collecting payment." : labels.manualNote}</p>
             </CardContent>
           </Card>
         </div>
@@ -109,19 +109,19 @@ export default async function ReportDetailPage({ params }: { params: Params }) {
         <div className="mt-10 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
           <Card className="inner-card">
             <CardContent className="p-6">
-              <Sparkles className="h-6 w-6 text-[#dca956]" />
-              <h2 className="mt-4 font-cinzel text-2xl font-bold text-[#f3d382]">{labels.samplePreview}</h2>
-              <p className="mt-3 text-sm leading-6 text-[#a8b3c7]">{checkout?surface.sampleDescription:report.preview[locale]}</p>
-              {autoReportSlugSet.has(report.slug)&&publicReportSampleAvailable(report.slug,getActiveAstrologyProviderName())?<div className="mt-4 space-y-2"><Button asChild variant="outline"><Link href={`/reports/${report.slug}/sample`} target="_blank" rel="noopener noreferrer">{surface.sample} ({surface.sampleLanguage})</Link></Button><p className="text-xs text-[#a8b3c7]">{surface.sampleNote}</p></div>:null}
+              <Sparkles className="h-6 w-6 nx-accent-copy" />
+              <h2 className="mt-4 font-cinzel text-2xl font-bold nx-accent-copy">{labels.samplePreview}</h2>
+              <p className="mt-3 text-sm leading-6 nx-muted-copy">{checkout?surface.sampleDescription:report.preview[locale]}</p>
+              {autoReportSlugSet.has(report.slug)&&publicReportSampleAvailable(report.slug,getActiveAstrologyProviderName())?<div className="mt-4 space-y-2"><Button asChild variant="outline"><Link href={`/reports/${report.slug}/sample`} target="_blank" rel="noopener noreferrer">{surface.sample} ({surface.sampleLanguage})</Link></Button><p className="text-xs nx-muted-copy">{surface.sampleNote}</p></div>:null}
             </CardContent>
           </Card>
           <Card className="inner-card">
             <CardContent className="p-6">
-              <ShieldCheck className="h-6 w-6 text-[#00f5a0]" />
-              <h2 className="mt-4 font-cinzel text-2xl font-bold text-[#f3d382]">{labels.deliveryProcess}</h2>
-              <ol className="mt-4 grid gap-3 text-sm text-[#dbeafe]">
+              <ShieldCheck className="h-6 w-6 nx-positive-copy" />
+              <h2 className="mt-4 font-cinzel text-2xl font-bold nx-accent-copy">{labels.deliveryProcess}</h2>
+              <ol className="mt-4 grid gap-3 text-sm nx-copy">
                 {(automaticDelivery?[...labels.paidSteps.slice(0,3),autoReportDeliveryMessage(locale),surface.track]:checkout ? labels.paidSteps : labels.manualSteps).map((step, index) => (
-                  <li key={step} className="rounded-lg border border-[#263957] bg-[#142647]/72 p-3"><span className="mr-2 text-[#fbc02d]">{index + 1}.</span>{step}</li>
+                  <li key={step} className="rounded-lg border border-[#263957] nx-subtle-surface p-3"><span className="mr-2 nx-accent-copy">{index + 1}.</span>{step}</li>
                 ))}
               </ol>
             </CardContent>
@@ -130,8 +130,8 @@ export default async function ReportDetailPage({ params }: { params: Params }) {
 
         <Card className="inner-card mt-10">
           <CardContent className="p-6">
-            <h2 className="font-cinzel text-2xl font-bold text-[#f3d382]">{labels.disclaimer}</h2>
-            <p className="mt-3 text-sm leading-6 text-[#a8b3c7]">{labels.disclaimerCopy}</p>
+            <h2 className="font-cinzel text-2xl font-bold nx-accent-copy">{labels.disclaimer}</h2>
+            <p className="mt-3 text-sm leading-6 nx-muted-copy">{labels.disclaimerCopy}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               {checkout ? (
                 <div className="w-full min-w-0 sm:w-auto sm:min-w-56">
@@ -151,7 +151,7 @@ export default async function ReportDetailPage({ params }: { params: Params }) {
             </div>
           </CardContent>
         </Card>
-        <aside className="mt-10 rounded-2xl border border-[#ddc19b] bg-[#fffaf1] p-5 text-[#402a2d]" aria-label={surface.guidance}>
+        <aside className="mt-10 rounded-2xl border border-[#ddc19b] nx-surface-panel p-5 nx-copy" aria-label={surface.guidance}>
           <h2 className="font-cinzel text-xl font-bold">{surface.buying}</h2>
           <p className="mt-2 text-sm leading-7">{surface.buyingDescription}</p>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
@@ -162,8 +162,8 @@ export default async function ReportDetailPage({ params }: { params: Params }) {
           <ProductShareActions name={report.name[locale]} productUrl={publicReportUrl} kind="report" />
         </aside>
       </Section>
-      {checkout?<div data-report-mobile-action className="sticky bottom-0 z-20 border-t border-[#e4cbaa] bg-[#fffdf8] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[#372630] lg:hidden"><div className="mx-auto flex max-w-xl flex-wrap items-center justify-between gap-3"><div className="min-w-0"><p className="text-xs">{locale==="hi"?"एक बार का शुल्क":locale==="hinglish"?"One-time fee":"One-time fee"}</p><p className="font-bold">{checkout.price}</p></div><Button asChild className="h-auto min-h-10 max-w-full whitespace-normal py-2 text-center"><a href="#report-purchase">{locale==="hi"?"विवरण और खरीद":locale==="hinglish"?"Details aur purchase":"Review & continue"}</a></Button></div></div>:null}
-    </main>
+      {checkout?<div data-report-mobile-action className="sticky bottom-0 z-20 border-t border-[#e4cbaa] nx-surface-panel px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] nx-copy lg:hidden"><div className="mx-auto flex max-w-xl flex-wrap items-center justify-between gap-3"><div className="min-w-0"><p className="text-xs">{locale==="hi"?"एक बार का शुल्क":locale==="hinglish"?"One-time fee":"One-time fee"}</p><p className="font-bold">{checkout.price}</p></div><Button asChild className="h-auto min-h-10 max-w-full whitespace-normal py-2 text-center"><a href="#report-purchase">{locale==="hi"?"विवरण और खरीद":locale==="hinglish"?"Details aur purchase":"Review & continue"}</a></Button></div></div>:null}
+    </div>
   );
 }
 
@@ -171,9 +171,9 @@ function InfoSection({ title, items }: { title: string; items: string[] }) {
   return (
     <Card className="inner-card">
       <CardContent className="p-6">
-        <h2 className="font-cinzel text-2xl font-bold text-[#f3d382]">{title}</h2>
-        <ul className="mt-4 grid gap-3 text-sm text-[#dbeafe]">
-          {items.map((item) => <li key={item} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00f5a0]" />{item}</li>)}
+        <h2 className="font-cinzel text-2xl font-bold nx-accent-copy">{title}</h2>
+        <ul className="mt-4 grid gap-3 text-sm nx-copy">
+          {items.map((item) => <li key={item} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 nx-positive-copy" />{item}</li>)}
         </ul>
       </CardContent>
     </Card>

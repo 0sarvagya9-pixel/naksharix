@@ -68,18 +68,18 @@ export async function PublicReadingGuide({ topic }: { topic: keyof typeof resour
   const content = resources[topic][locale];
   return (
     <section aria-labelledby={`reading-guide-${topic}`} className="mx-auto mb-12 max-w-6xl px-4 sm:px-6">
-      <div className="rounded-3xl border border-[#e7cda3] bg-white/90 p-5 text-[#17181d] sm:p-8">
-        <h2 id={`reading-guide-${topic}`} className="font-cinzel text-2xl font-bold text-[#702d3d]">{content.heading}</h2>
-        <p className="mt-4 max-w-4xl leading-7 text-[#525866]">{content.intro}</p>
+      <div className="rounded-3xl border border-[#e7cda3] nx-surface-panel p-5 nx-copy sm:p-8">
+        <h2 id={`reading-guide-${topic}`} className="font-cinzel text-2xl font-bold nx-accent-copy">{content.heading}</h2>
+        <p className="mt-4 max-w-4xl leading-7 nx-muted-copy">{content.intro}</p>
         {content.questions.map(([question, answer]) => (
           <div key={question} className="mt-5 border-t border-[#e7cda3]/70 pt-4">
             <h3 className="text-base font-semibold">{question}</h3>
-            <p className="mt-2 max-w-4xl text-sm leading-7 text-[#525866]">{answer}</p>
+            <p className="mt-2 max-w-4xl text-sm leading-7 nx-muted-copy">{answer}</p>
           </div>
         ))}
         <nav aria-label={({ en: "Related free resources", hi: "संबंधित मुफ्त संसाधन", hinglish: "Related free resources dekhein" } as const)[locale]} className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
           {content.links.map(([href, label]) => (
-            <Link key={href} href={href} className="rounded-lg border border-[#dca956]/45 px-4 py-2 text-[#8c571a] underline">{label}</Link>
+            <Link key={href} href={href} className="rounded-lg border border-[#dca956]/45 px-4 py-2 nx-accent-copy underline">{label}</Link>
           ))}
         </nav>
       </div>

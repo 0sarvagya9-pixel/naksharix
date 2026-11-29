@@ -1,0 +1,34 @@
+import { manualReports, type ShopProduct } from "@/lib/manual-catalogue";
+import { blogPosts } from "@/lib/blog-content";
+import type { PublicSearchEntry, SearchText } from "./public-search";
+
+const text = (en: string, hi: string, hinglish = en): SearchText => ({ en, hi, hinglish });
+const hasSearchText = (value: unknown): value is SearchText => Boolean(value && typeof value === "object"
+  && ["en", "hi", "hinglish"].every(locale => typeof (value as Record<string, unknown>)[locale] === "string"));
+
+export const publicSearchTools: PublicSearchEntry[] = [
+  { href: "/kundli", title: text("Free Kundli", "निःशुल्क कुंडली", "Free Kundli"), description: text("Create a birth chart from your birth details.", "जन्म विवरण से जन्म कुंडली बनाएँ।", "Birth details se janam kundli banayein."), category: "tool", keywords: ["kundali", "janam patri", "birth chart", "कुण्डली"] },
+  { href: "/horoscope/all-signs/today", title: text("Today Horoscope", "आज का राशिफल", "Aaj ka Rashifal"), description: text("Read the daily reference for all twelve signs.", "सभी बारह राशियों का दैनिक संदर्भ पढ़ें।", "Sabhi 12 rashiyon ka daily reference padhein."), category: "tool", keywords: ["zodiac", "rashi", "rashifal"] },
+  { href: "/matchmaking", title: text("Kundli Milan", "कुंडली मिलान"), description: text("Compare two birth charts with traditional matching tools.", "पारंपरिक मिलान टूल से दो जन्म कुंडलियों की तुलना करें।", "Traditional matching tools se do birth charts compare karein."), category: "tool", keywords: ["marriage", "guna", "gun milan", "vivah", "विवाह"] },
+  { href: "/reports", title: text("Premium Reports", "प्रीमियम रिपोर्ट"), description: text("Explore available personalized report topics and details.", "उपलब्ध व्यक्तिगत रिपोर्ट के विषय और विवरण देखें।", "Available personalized reports ke topics aur details dekhein."), category: "tool" },
+  { href: "/chatbot", title: text("AI Astrology Chat", "AI ज्योतिष चैट"), description: text("Explore the AI astrology conversation service.", "AI ज्योतिष संवाद सेवा देखें।", "AI astrology conversation service dekhein."), category: "tool" },
+  { href: "/blog", title: text("Astrology Blog", "ज्योतिष ब्लॉग"), description: text("Read free educational guides and practical explainers.", "निःशुल्क शैक्षिक लेख और उपयोगी जानकारी पढ़ें।", "Free educational guides aur useful explainers padhein."), category: "tool" },
+  { href: "/panchang", title: text("Local Panchang", "स्थानीय पंचांग", "Local Panchang"), description: text("Check the daily calendar for your location.", "अपने स्थान के लिए दैनिक पंचांग देखें।", "Apni location ka daily panchang dekhein."), category: "tool", keywords: ["tithi", "muhurat", "नक्षत्र", "तिथि"] },
+  { href: "/numerology", title: text("Numerology", "अंक ज्योतिष", "Ank Jyotish"), description: text("Explore birth-date and name-based number references.", "जन्म तारीख और नाम पर आधारित अंक संदर्भ देखें।", "Birth date aur naam ke number references dekhein."), category: "tool", keywords: ["moolank", "bhagyank", "मूलांक", "भाग्यांक"] },
+  { href: "/free-calculators", title: text("Free Calculators", "निःशुल्क कैलकुलेटर"), description: text("Find name-number, Lo Shu, Moon-sign and other calculators.", "नामांक, लो शू, चंद्र राशि और अन्य कैलकुलेटर देखें।", "Name number, Lo Shu, Moon sign aur doosre calculators dekhein."), category: "tool" },
+  { href: "/tarot", title: text("Tarot Reading", "टैरो रीडिंग"), description: text("Explore tarot cards as reflective prompts.", "आत्मचिंतन के लिए टैरो कार्ड देखें।", "Reflection ke liye tarot cards dekhein."), category: "tool" },
+  { href: "/consultation", title: text("Consultations", "परामर्श", "Consultation"), description: text("Browse practitioner profiles and consultation availability.", "विशेषज्ञों के प्रोफ़ाइल और परामर्श की उपलब्धता देखें।", "Practitioner profiles aur consultation availability dekhein."), category: "tool" },
+  { href: "/shop", title: text("Spiritual Shop", "आध्यात्मिक दुकान", "Spiritual Shop"), description: text("Browse Rudraksha, yantras, malas and symbolic accessories.", "रुद्राक्ष, यंत्र, माला और प्रतीकात्मक वस्तुएँ देखें।", "Rudraksha, yantra, mala aur symbolic accessories dekhein."), category: "tool" }
+];
+
+export function publicSearchCatalogue(products: readonly ShopProduct[]): PublicSearchEntry[] {
+  return [
+    ...publicSearchTools,
+    ...manualReports.map(report => ({ href: `/reports/${report.slug}`, title: report.name, description: report.description, category: "report" as const, keywords: [report.category, report.slug] })),
+    ...products.filter(product => product && product.status === "active" && typeof product.slug === "string"
+      && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.slug) && hasSearchText(product.name) && hasSearchText(product.shortDescription))
+      .map(product => ({ href: `/shop/${product.slug}`, title: product.name, description: product.shortDescription, category: "product" as const,
+        keywords: [typeof product.category === "string" ? product.category : "", ...(Array.isArray(product.tags) ? product.tags.filter(tag => typeof tag === "string") : [])] })),
+    ...blogPosts.map(post => ({ href: `/blog/${post.slug}`, title: text(post.title, post.title), description: text(post.description, post.description), category: "article" as const, keywords: [post.category, ...post.tags] }))
+  ];
+}

@@ -40,7 +40,7 @@ export default async function BlogCategoryPage({ params }: { params: Promise<{ c
             <CardHeader><CardTitle as="h2">{post.title}</CardTitle></CardHeader>
             <CardContent>
               <p className="text-sm naksh-muted-text">{post.description}</p>
-              <Link className="mt-4 inline-block text-sm font-semibold text-[#01A361]" href={`/blog/${post.slug}`}>Read article</Link>
+              <Link className="nx-positive-copy mt-4 inline-block text-sm font-semibold" href={`/blog/${post.slug}`}>Read article</Link>
             </CardContent>
           </Card>
         ))}

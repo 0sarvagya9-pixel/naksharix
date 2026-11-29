@@ -60,9 +60,9 @@ export default function NameNumberCalculatorPage() {
           <li>Do not change a legal name or make financial decisions solely because a calculated number appears favorable.</li>
         </ul>
         <nav aria-label="Related free numerology resources" className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
-          <Link href="/numerology" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#8c571a] underline">Numerology overview</Link>
-          <Link href="/free-calculators/lo-shu-grid-calculator" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#8c571a] underline">Try the birth-date Lo Shu grid</Link>
-          <Link href="/blog/lo-shu-grid-beginners" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#8c571a] underline">Read the beginner&apos;s guide</Link>
+          <Link href="/numerology" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#785021] underline">Numerology overview</Link>
+          <Link href="/free-calculators/lo-shu-grid-calculator" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#785021] underline">Try the birth-date Lo Shu grid</Link>
+          <Link href="/blog/lo-shu-grid-beginners" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#785021] underline">Read the beginner&apos;s guide</Link>
         </nav>
       </section>
     </>

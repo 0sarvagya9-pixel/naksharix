@@ -112,25 +112,25 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
   }
 
   return (
-    <main className="inner-page-shell star-field min-h-screen">
+    <div className="inner-page-shell star-field min-h-screen">
       <Section first>
-        <div className="inner-section rounded-3xl border border-[#263957] bg-[#0a1224]/88 p-6 md:p-8">
+        <div className="inner-section nx-surface-panel rounded-3xl border border-[#263957] bg-[#0a1224]/88 p-6 md:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-3xl">
               <div className="flex items-center gap-3">
-                <div className="grid h-14 w-14 place-items-center rounded-2xl border border-[#dca956]/35 bg-[#142647] text-[#f3d382]">
+                <div className="grid h-14 w-14 place-items-center rounded-2xl border border-[#dca956]/35 bg-[#142647] nx-inverse-surface nx-accent-copy">
                   <Bot className="h-7 w-7" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#00f5a0]">{labels.eyebrow}</p>
-                  <h1 className="mt-1 font-cinzel text-3xl font-black text-[#f3d382] sm:text-4xl">{labels.title}</h1>
+                  <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-positive-copy">{labels.eyebrow}</p>
+                  <h1 className="mt-1 font-cinzel text-3xl font-black nx-accent-copy sm:text-4xl">{labels.title}</h1>
                 </div>
               </div>
-              <p className="mt-5 text-base leading-7 text-[#cbd5e1]">{labels.subtitle}</p>
+              <p className="mt-5 text-base leading-7 nx-muted-copy">{labels.subtitle}</p>
             </div>
-            <div className="rounded-2xl border border-[#00f5a0]/20 bg-[#00f5a0]/8 p-4 text-sm text-[#cbd5e1] lg:max-w-sm">
+            <div className="rounded-2xl border border-[#00f5a0]/20 bg-[#00f5a0]/8 p-4 text-sm nx-muted-copy lg:max-w-sm">
               <div className="flex items-start gap-3">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#00f5a0]" />
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 nx-positive-copy" />
                 <p>{labels.safety}</p>
               </div>
             </div>
@@ -141,7 +141,7 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
           <Card className="inner-card overflow-hidden border-[#263957] bg-[#071326]/92">
             <CardContent className="p-0">
               <div className="flex items-center justify-between border-b border-[#263957] px-4 py-3 sm:px-5">
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#f3d382]">
+                <div className="flex items-center gap-2 text-sm font-semibold nx-accent-copy">
                   <MessageCircleQuestion className="h-4 w-4" />
                   {labels.chatTitle}
                 </div>
@@ -153,8 +153,8 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
 
               <div className="h-[min(58vh,560px)] min-h-[360px] overflow-y-auto px-4 py-5 sm:px-6" aria-live="polite">
                 {!messages.length ? (
-                  <div className="max-w-2xl rounded-2xl rounded-tl-sm border border-[#dca956]/25 bg-[#142647]/85 p-4 text-sm leading-6 text-[#dbeafe]">
-                    <div className="mb-2 flex items-center gap-2 font-semibold text-[#f3d382]"><Bot className="h-4 w-4" />Naksharix</div>
+                  <div className="max-w-2xl rounded-2xl rounded-tl-sm border border-[#dca956]/25 bg-[#142647]/85 nx-inverse-surface p-4 text-sm leading-6 nx-copy">
+                    <div className="mb-2 flex items-center gap-2 font-semibold nx-accent-copy"><Bot className="h-4 w-4" />Naksharix</div>
                     {labels.welcome}
                   </div>
                 ) : null}
@@ -162,19 +162,19 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
                 <div className="space-y-4">
                   {messages.map((message) => (
                     <div key={message.id} data-chat-message={message.role} className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}>
-                      <div className={`max-w-[88%] rounded-2xl p-4 text-sm leading-6 sm:max-w-[78%] ${message.role === "user" ? "rounded-tr-sm bg-[#b8862e] text-white" : "rounded-tl-sm border border-[#263957] bg-[#142647]/85 text-[#dbeafe]"}`}>
-                        <div className={`mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] ${message.role === "user" ? "text-white/80" : "text-[#f3d382]"}`}>
+                      <div className={`max-w-[88%] rounded-2xl p-4 text-sm leading-6 sm:max-w-[78%] ${message.role === "user" ? "rounded-tr-sm bg-[#70283d] nx-inverse-surface nx-copy" : "rounded-tl-sm border border-[#263957] bg-[#142647]/85 nx-inverse-surface nx-copy"}`}>
+                        <div className={`mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] ${message.role === "user" ? "nx-muted-copy" : "nx-accent-copy"}`}>
                           {message.role === "user" ? <UserRound className="h-3.5 w-3.5" /> : <Bot className="h-3.5 w-3.5" />}
                           {message.role === "user" ? labels.you : "Naksharix"}
                         </div>
-                        <p className="whitespace-pre-wrap break-words">{message.content}</p>
+                        <p className="whitespace-pre-wrap break-words nx-copy">{message.content}</p>
                       </div>
                     </div>
                   ))}
 
                   {loading ? (
                     <div className="flex justify-start">
-                      <div className="flex items-center gap-2 rounded-2xl rounded-tl-sm border border-[#263957] bg-[#142647]/85 px-4 py-3 text-sm text-[#cbd5e1]">
+                      <div className="flex items-center gap-2 rounded-2xl rounded-tl-sm border border-[#263957] bg-[#142647]/85 nx-inverse-surface px-4 py-3 text-sm nx-muted-copy">
                         <Loader2 className="h-4 w-4 animate-spin" />
                         {labels.thinking}
                       </div>
@@ -198,19 +198,19 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
                   className="w-full resize-none rounded-xl border border-[#334b70] bg-[#020b1d] px-4 py-3 text-sm text-white outline-none placeholder:text-[#7f8da3] focus:border-[#dca956] focus:ring-2 focus:ring-[#dca956]/20"
                 />
                 <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs text-[#94a3b8]">{input.length}/2000 · {labels.shortcut}</p>
+                  <p className="text-xs nx-muted-copy">{input.length}/2000 · {labels.shortcut}</p>
                   <Button type="submit" disabled={loading || !input.trim()} className="bg-[#006b50] text-white hover:bg-[#00583f]">
                     {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                     {labels.send}
                   </Button>
                 </div>
-                {!consent ? <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-lg border border-amber-400/40 bg-[#fff8e9] p-3 text-sm font-semibold leading-6 text-[#4b2931]">
+                {!consent ? <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-lg border border-amber-400/40 nx-subtle-surface p-3 text-sm font-semibold leading-6 nx-copy">
                   <input type="checkbox" checked={consent} onChange={(event) => { setConsent(event.target.checked); setStatus(null); }} className="mt-1 h-4 w-4 shrink-0 accent-[#853548]" />
                   {labels.consent}
                 </label> : null}
                 {status?.kind==="signedOut"?<Link className="mt-3 inline-block font-semibold underline" href="/login?redirectTo=%2Fai-astrologer">{recoveryCopy.signIn}</Link>:null}
                 {status?.paid?<Link className="mt-3 inline-block font-semibold underline" href="/dashboard">{recoveryCopy.history}</Link>:null}
-                {status ? <p className="mt-3 rounded-lg border border-amber-300/25 bg-[#fff8e9] px-3 py-2 text-sm font-semibold text-[#6b2e3b]" role="alert">{aiChatNoticeText(status,locale)}</p> : null}
+                {status ? <p className="mt-3 rounded-lg border border-amber-300/25 nx-subtle-surface px-3 py-2 text-sm font-semibold nx-copy" role="alert">{aiChatNoticeText(status,locale)}</p> : null}
               </form>
             </CardContent>
           </Card>
@@ -218,7 +218,7 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
           <div className="space-y-5">
             <Card className="inner-card border-[#263957] bg-[#0f1c3a]/82">
               <CardContent className="p-5">
-                <h2 className="flex items-center gap-2 font-cinzel text-xl font-bold text-[#f3d382]"><Sparkles className="h-5 w-5" />{labels.tryTitle}</h2>
+                <h2 className="flex items-center gap-2 font-cinzel text-xl font-bold nx-accent-copy"><Sparkles className="h-5 w-5" />{labels.tryTitle}</h2>
                 <div className="mt-4 grid gap-2">
                   {labels.suggestions.map((suggestion) => (
                     <button
@@ -226,7 +226,7 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
                       type="button"
                       onClick={() => setInput(suggestion)}
                       disabled={loading}
-                      className="rounded-xl border border-[#263957] bg-[#071326]/75 px-3 py-3 text-left text-sm leading-5 text-[#cbd5e1] transition hover:border-[#dca956]/50 hover:text-white disabled:opacity-60"
+                      className="rounded-xl border border-[#263957] bg-[#071326]/75 nx-inverse-surface px-3 py-3 text-left text-sm leading-5 nx-muted-copy transition hover:border-[#dca956]/50 hover:text-white disabled:opacity-60"
                     >
                       {suggestion}
                     </button>
@@ -238,15 +238,15 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
             {creditFeature?<Card className="inner-card"><CardContent className="p-4"><AiCreditControls account={creditAccount} paid={paid} onPaid={setPaid} busy={loading}/></CardContent></Card>:null}
             <Card className="inner-card border-[#263957] bg-[#0f1c3a]/82">
               <CardContent className="p-5">
-                <p className="text-sm font-semibold leading-6 text-[#f3d382]">{consent ? recoveryCopy.consentAccepted : recoveryCopy.consentNeeded}</p>
-                <p className="mt-4 text-xs leading-5 text-[#94a3b8]">{labels.privacy}</p>
+                <p className="text-sm font-semibold leading-6 nx-accent-copy">{consent ? recoveryCopy.consentAccepted : recoveryCopy.consentNeeded}</p>
+                <p className="mt-4 text-xs leading-5 nx-muted-copy">{labels.privacy}</p>
               </CardContent>
             </Card>
 
             <Card className="inner-card border-[#263957] bg-[#0f1c3a]/82">
               <CardContent className="p-5">
-                <h2 className="font-cinzel text-xl font-bold text-[#f3d382]">{labels.deeperTitle}</h2>
-                <p className="mt-3 text-sm leading-6 text-[#cbd5e1]">{labels.deeperCopy}</p>
+                <h2 className="font-cinzel text-xl font-bold nx-accent-copy">{labels.deeperTitle}</h2>
+                <p className="mt-3 text-sm leading-6 nx-muted-copy">{labels.deeperCopy}</p>
                 <div className="mt-4 grid gap-2">
                   <Button variant="outline" asChild><Link href="/kundli">{labels.openKundli}</Link></Button>
                   <Button variant="outline" asChild><Link href="/consultation">{labels.bookConsultation}</Link></Button>
@@ -256,7 +256,7 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
           </div>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }
 

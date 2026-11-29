@@ -95,7 +95,7 @@ export function SupportTicketsContent({ initialSubject = "" }: { initialSubject?
   }
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -145,6 +145,6 @@ export function SupportTicketsContent({ initialSubject = "" }: { initialSubject?
           </Card>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

@@ -6,6 +6,14 @@ import { sanitizeInput, isUnchangedCredential } from "@/lib/security/sanitize";
 
 export type ApiResult<T> = { data: T } | { error: string; details?: unknown };
 
+/** A client body parsing failure, distinct from an application SyntaxError. */
+export class InvalidJsonBodyError extends Error {
+  constructor() {
+    super("Request body must be valid JSON.");
+    this.name = "InvalidJsonBodyError";
+  }
+}
+
 export function ok<T>(data: T, init?: ResponseInit) {
   const response = NextResponse.json<ApiResult<T>>({ data }, init);
   response.headers.set("Cache-Control", "no-store");
@@ -31,7 +39,13 @@ export async function validateJson<TSchema extends z.ZodTypeAny>(request: Reques
       }
     ]);
   }
-  const raw: unknown = await request.json();
+  let raw: unknown;
+  try {
+    raw = await request.json();
+  } catch (error) {
+    if (error instanceof SyntaxError) throw new InvalidJsonBodyError();
+    throw error;
+  }
   if (raw && typeof raw === "object" && !Array.isArray(raw)) {
     for (const field of unchangedCredentialFields) {
       if (Object.prototype.hasOwnProperty.call(raw, field) && !isUnchangedCredential((raw as Record<string, unknown>)[field])) {
@@ -44,6 +58,9 @@ export async function validateJson<TSchema extends z.ZodTypeAny>(request: Reques
 }
 
 export function handleApiError(error: unknown) {
+  if (error instanceof InvalidJsonBodyError) {
+    return fail(error.message, 400);
+  }
   if (error instanceof ZodError) {
     return fail("Validation failed", 422, error.flatten());
   }

@@ -18,11 +18,11 @@ export default async function EmailUpdatesPage() {
   const copy = marketingPageCopy[uiLocale];
   const eligible = Boolean(account && account.role === "USER" && !user?.isAdminLogin && (account.emailVerifiedAt || account.emailVerified));
   const active = Boolean(eligible && existing && !existing.revokedAt && existing.emailAtConsent === account?.email && existing.consentVersion === marketingConsentVersion);
-  return <main lang={uiLocale === "hi" ? "hi" : uiLocale === "hinglish" ? "hi-Latn" : "en"} className="mx-auto max-w-xl px-4 py-10 sm:py-16">
+  return <div lang={uiLocale === "hi" ? "hi" : uiLocale === "hinglish" ? "hi-Latn" : "en"} className="mx-auto max-w-xl px-4 py-10 sm:py-16">
     <h1 className="font-cinzel text-3xl font-bold text-[#725022]">{copy.title}</h1>
     <p className="mt-4 leading-7">{copy.intro}</p>
     {!user ? <div className="mt-6 rounded-xl border p-5 space-y-3"><p>{copy.verify}</p><Link className="block font-semibold underline" href="/login?redirectTo=%2Femail-updates">{copy.signIn}</Link><Link className="block underline" href="/signup?redirectTo=%2Femail-updates">{copy.signUp}</Link></div> :
     eligible || existing ? <EmailUpdatesForm eligible={eligible} initialSubscribed={active} initialInterest={existing?.interest ?? ""} initialCountry={existing?.country ?? ""} initialLocale={existing?.locale ?? uiLocale} /> : <p className="mt-6">{copy.ineligible}</p>}
     <p className="mt-6 text-sm">{copy.privacyBefore}<Link href="/privacy-policy" className="underline">{copy.privacyLink}</Link>{copy.privacyAfter}</p>
-  </main>;
+  </div>;
 }

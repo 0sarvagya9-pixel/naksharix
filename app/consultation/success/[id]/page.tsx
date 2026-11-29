@@ -41,7 +41,7 @@ export default async function ConsultationSuccessPage({ params }: PageProps) {
       : booking.paymentStatus === "PAID" ? copy.paidAwaitingApproval : copy.pendingBody;
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section className="max-w-2xl">
         <Card className="glass">
           <CardContent className="p-6 space-y-4">
@@ -93,6 +93,6 @@ export default async function ConsultationSuccessPage({ params }: PageProps) {
           </CardContent>
         </Card>
       </Section>
-    </main>
+    </div>
   );
 }

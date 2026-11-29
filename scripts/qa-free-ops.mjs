@@ -40,6 +40,19 @@ assert.equal(active.pujaState,"active");
 const requestOnly=await checkPublicEndpoints(withPuja(requestOnlyPuja,sitemap));
 assert.equal(requestOnly.passed,true,"Owner-enabled unpaid request-only directory must be healthy while noindexed");
 assert.equal(requestOnly.pujaState,"request-only");
+const semanticRequestOnlyPuja=requestOnlyPuja.replace('<main data-puja-mode=', '<main id="main-content"><div data-puja-mode=').replace('</main>', '</div></main>');
+const semanticRequestOnly=await checkPublicEndpoints(withPuja(semanticRequestOnlyPuja,sitemap));
+assert.equal(semanticRequestOnly.passed,true,"The sole-main layout must retain the request-only marker on its actual content div");
+assert.equal(semanticRequestOnly.pujaState,"request-only");
+for(const [label,html] of [
+  ["div unknown mode",semanticRequestOnlyPuja.replace('data-puja-mode="request-only"','data-puja-mode="unknown"')],
+  ["div contradictory mode",semanticRequestOnlyPuja.replace('data-puja-mode="request-only"','data-puja-mode="active"')],
+  ["div duplicate mode",semanticRequestOnlyPuja.replace('<main id="main-content">','<main id="main-content" data-puja-mode="request-only">')],
+  ["div payment CTA",semanticRequestOnlyPuja.replace('</div>', '<button>Pay Now</button></div>')],
+  ["div missing disclosure",semanticRequestOnlyPuja.replace('request date without paying','request date')]
+]) {
+  assert.equal((await checkPublicEndpoints(withPuja(html,sitemap))).passed,false,"Wrongly accepted "+label);
+}
 for (const [label,html,xml,status] of [
   ["legacy direct booking","<html><body>Puja Directory Book Now</body></html>",sitemap,200],
   ["script-only placeholder",'<script>'+pausedPuja+'</script>',sitemap,200],

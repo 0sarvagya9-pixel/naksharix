@@ -15,16 +15,16 @@ export function LearningSelfCheck() {
   const attempted = Object.keys(answers).length;
   const correct = questions.filter((q) => answers[q.id] === q.correct).length;
   return (
-    <section className="mt-8 rounded-2xl border border-[#D4AF37]/25 bg-[#061D3C]/80 p-5 sm:p-7"
+    <section className="nx-inverse-surface mt-8 rounded-2xl border border-[#D4AF37]/25 bg-[#061D3C]/80 p-5 sm:p-7"
       aria-label="Learning self-check">
-      <p className="text-xs font-bold tracking-[0.2em] text-[#FFD700]">PRACTICE QUESTIONS</p>
-      <h2 className="mt-2 font-cinzel text-2xl font-bold">Check your understanding</h2>
-      <p className="mt-3 text-sm leading-7 naksh-muted-text">Four questions based on the lessons. Answers remain on this page. No official examination or certificate is offered.</p>
+      <p className="text-xs font-bold tracking-[0.2em] nx-accent-copy">PRACTICE QUESTIONS</p>
+      <h2 className="mt-2 font-cinzel text-2xl font-bold nx-copy">Check your understanding</h2>
+      <p className="mt-3 text-sm leading-7 nx-muted-copy">Four questions based on the lessons. Answers remain on this page. No official examination or certificate is offered.</p>
       <div className="mt-6 space-y-6">
         {questions.map((item, i) => (
           <fieldset key={item.id} className="rounded-xl border border-[#D4AF37]/20 p-4">
             <legend className="px-2 text-sm font-bold">{i + 1}. {item.title}</legend>
-            <p className="mb-3 text-sm">{item.question}</p>
+            <p className="mb-3 text-sm nx-copy">{item.question}</p>
             <div className="grid gap-2">
               {item.choices.map((choice, index) => (
                 <label className="flex cursor-pointer items-start gap-3 text-sm" key={choice}>
@@ -36,7 +36,7 @@ export function LearningSelfCheck() {
                 </label>
               ))}
             </div>
-            {revealed ? <p role="status" className="mt-3 text-sm leading-6 text-[#f6d6a4]">
+            {revealed ? <p role="status" className="mt-3 text-sm leading-6 nx-accent-copy">
               {answers[item.id] === item.correct ? "Correct. " : "Review: "}{item.explanation}
             </p> : null}
           </fieldset>
@@ -47,8 +47,8 @@ export function LearningSelfCheck() {
         className="mt-5 rounded-lg bg-[#e7b965] px-5 py-3 font-bold text-[#161225] disabled:cursor-not-allowed disabled:opacity-50">
         Check answers
       </button>
-      {revealed ? <p role="status" className="mt-3 text-sm">Self-check: {correct}/{questions.length}. Learning only; not an accredited result.</p>
-        : <p className="mt-3 text-xs naksh-muted-text">Answer all four questions to reveal explanations.</p>}
+      {revealed ? <p role="status" className="mt-3 text-sm nx-copy">Self-check: {correct}/{questions.length}. Learning only; not an accredited result.</p>
+        : <p className="mt-3 text-xs nx-muted-copy">Answer all four questions to reveal explanations.</p>}
     </section>
   );
 }

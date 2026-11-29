@@ -6,4 +6,4 @@ import { requireAdminRole } from "@/lib/auth/roles";
 import { AdminPujaBookings } from "@/components/admin-puja-bookings";
 export const dynamic="force-dynamic";
 export async function generateMetadata():Promise<Metadata>{const copy=fulfilmentCopy(normalizeLocale((await cookies()).get("naksharix-language")?.value));return {title:copy.pujaTitle+" | Naksharix",robots:{index:false,follow:false}};}
-export default async function AdminPujaBookingsPage(){await requireAdminRole();return <main className="min-h-screen bg-[#fffbf4]"><AdminPujaBookings/></main>}
+export default async function AdminPujaBookingsPage(){await requireAdminRole();return <div className="min-h-screen bg-[#fffbf4]"><AdminPujaBookings/></div>}

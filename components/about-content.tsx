@@ -21,7 +21,7 @@ export function AboutContent() {
   const roles = [tr("vedicAdvisor"), tr("aiProductAdvisor"), tr("customerCareLead")];
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <div className="max-w-4xl">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">{tr("aboutEyebrow")}</p>
@@ -46,6 +46,6 @@ export function AboutContent() {
           {roles.map((role) => <Card key={role} className="border-[#D4AF37]/20 bg-[#061D3C]/75"><CardContent className="p-6"><div className="grid h-14 w-14 place-items-center rounded-lg bg-[#D4AF37]/10"><Users className="h-6 w-6 text-[#FFD700]" /></div><h2 className="mt-4 font-cinzel text-lg font-bold">{role}</h2><p className="mt-2 text-sm naksh-muted-text">{tr("advisorPlaceholder")}</p></CardContent></Card>)}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

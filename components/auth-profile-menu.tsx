@@ -12,6 +12,8 @@ import { useLanguage } from "@/components/language-provider";
 import { isAdmin as canOpenAdminPanel } from "@/lib/auth/permissions";
 import { secureFetch } from "@/lib/security/csrf";
 import {disableCurrentPushDevice} from "@/lib/notifications/push-client";
+import type { Locale } from "@/lib/i18n";
+import { accountRoleLabel, accountWorkspaceCopy } from "@/lib/account/workspace-copy";
 
 type SessionUser = {
   id: string;
@@ -26,7 +28,8 @@ type SessionUser = {
 };
 
 export function AuthProfileMenu({ showGalleryLabel = false }: { showGalleryLabel?: boolean } = {}) {
-  const { tr } = useLanguage();
+  const { tr, locale } = useLanguage();
+  const copy = accountWorkspaceCopy(locale);
   const pathname = usePathname();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [user, setUser] = useState<SessionUser | null>(null);
@@ -110,7 +113,7 @@ export function AuthProfileMenu({ showGalleryLabel = false }: { showGalleryLabel
     return (
       <Button variant="ghost" size={showGalleryLabel ? "md" : "icon"} className={showGalleryLabel ? "nx-gallery-account-button inline-flex gap-2" : "inline-flex"} aria-label={tr("myProfile")} disabled>
         <UserRound className="h-5 w-5" />
-        {showGalleryLabel ? <span>My Account</span> : null}
+        {showGalleryLabel ? <span>{copy.myAccount}</span> : null}
       </Button>
     );
   }
@@ -120,15 +123,15 @@ export function AuthProfileMenu({ showGalleryLabel = false }: { showGalleryLabel
       <Button variant="ghost" size={showGalleryLabel ? "md" : "icon"} asChild className={showGalleryLabel ? "nx-gallery-account-button inline-flex gap-2" : "inline-flex"}>
         <Link href="/login" aria-label={tr("login")}>
           <UserRound className="h-5 w-5" />
-          {showGalleryLabel ? <span>My Account</span> : null}
+          {showGalleryLabel ? <span>{copy.myAccount}</span> : null}
         </Link>
       </Button>
     );
   }
 
   const image = safeImageUrl(user.image ?? user.avatarUrl);
-  const displayName = getDisplayName(user);
-  const displayMeta = getDisplayMeta(user);
+  const displayName = getDisplayName(user, locale);
+  const displayMeta = getDisplayMeta(user, locale);
   const initials = getInitials(displayName);
   const showAdminPanel = canOpenAdminPanel(user) || Boolean(user.isAdminLogin);
   const portalRole = user.effectiveRole ?? user.role ?? "USER";
@@ -143,10 +146,10 @@ export function AuthProfileMenu({ showGalleryLabel = false }: { showGalleryLabel
         <Link
           href="/astrologer/dashboard"
           className="hidden min-h-10 items-center gap-2 rounded-xl border border-[#b98656] bg-[#76263b] px-3 py-2 text-xs font-bold text-[#fff8ee] shadow-sm transition hover:border-[#d49b4c] hover:bg-[#5e1b2e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b98656] 2xl:inline-flex"
-          aria-label="Open astrologer dashboard"
+          aria-label={copy.openAstrologerDashboard}
         >
           <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
-          Dashboard
+          {copy.dashboard}
         </Link>
       ) : null}
       <div ref={menuRef} onKeyDown={handleMenuKeys} className="relative min-w-10 flex-shrink-0">
@@ -156,20 +159,20 @@ export function AuthProfileMenu({ showGalleryLabel = false }: { showGalleryLabel
           aria-haspopup="menu"
           aria-controls="naksharix-account-menu"
           aria-expanded={open}
-          aria-label={`Account menu for ${displayName}`}
+          aria-label={`${copy.accountMenu} ${displayName}`}
           onClick={() => setOpen((value) => !value)}
           className={showGalleryLabel ? "nx-gallery-auth-trigger flex h-10 items-center gap-2 rounded-full bg-[#7a1526] px-4 text-sm font-bold text-white" : "grid h-11 w-11 place-items-center rounded-full border-2 border-[#b77d55] bg-[#fff6e9] p-1 text-sm text-[#6b2639] shadow-[0_6px_20px_rgba(92,43,35,0.13)] transition hover:border-[#8a3244] hover:bg-[#fce5c9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a3244]"}
         >
           <span className="grid h-8 w-8 place-items-center overflow-hidden rounded-full border border-[#b88a67] bg-[#f2d8b0] text-xs font-extrabold text-[#662439]">
             <AvatarImage src={image} initials={initials} />
           </span>
-          {showGalleryLabel ? <span className="whitespace-nowrap text-xs">My Account</span> : null}
+          {showGalleryLabel ? <span className="whitespace-nowrap text-xs">{copy.myAccount}</span> : null}
         </button>
         {open ? (
           <div
             role="menu"
             id="naksharix-account-menu"
-            aria-label="Account navigation"
+            aria-label={copy.accountNavigation}
             className={`absolute right-0 z-[100] w-[min(19rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-[#d7b6a0] bg-[#fffaf3] p-2 text-[#45252f] shadow-[0_22px_65px_rgba(49,25,35,.25)] ring-1 ring-white/60 ${pathname.startsWith("/astrologer") ? "bottom-full mb-3" : "top-full mt-3"}`}
           >
             <div className="rounded-xl bg-gradient-to-r from-[#fff0df] to-[#fffaef] px-3 py-3">
@@ -178,8 +181,8 @@ export function AuthProfileMenu({ showGalleryLabel = false }: { showGalleryLabel
             </div>
             {showAstrologerDashboard ? (
               <div className="mt-2 rounded-xl border border-[#e4b875] bg-[#fff1d8] p-1">
-                <ProfileLink href="/astrologer/dashboard" icon={LayoutDashboard} label="Astrologer Dashboard" onClick={() => setOpen(false)} featured />
-                <ProfileLink href="/astrologer/profile" icon={UserRound} label="Professional Profile" onClick={() => setOpen(false)} />
+                <ProfileLink href="/astrologer/dashboard" icon={LayoutDashboard} label={copy.astrologerDashboard} onClick={() => setOpen(false)} featured />
+                <ProfileLink href="/astrologer/profile" icon={UserRound} label={copy.professionalProfile} onClick={() => setOpen(false)} />
               </div>
             ) : (
               <ProfileLink href={portalProfile} icon={UserRound} label={tr("myProfile")} onClick={() => setOpen(false)} />
@@ -262,19 +265,21 @@ function getInitials(value: string) {
     .join("") || "N";
 }
 
-function getDisplayName(user: SessionUser) {
+function getDisplayName(user: SessionUser, locale: Locale) {
+  const copy = accountWorkspaceCopy(locale);
   const rawName = safeDisplayValue(user.name);
   if (rawName) return rawName;
   const email = safeDisplayValue(user.email);
-  if (email) return email.split("@")[0] || "Account";
-  return user.isAdminLogin ? "Naksharix Admin" : "Account";
+  if (email) return email.split("@")[0] || copy.account;
+  return user.isAdminLogin ? copy.adminName : copy.account;
 }
 
-function getDisplayMeta(user: SessionUser) {
-  if (user.isAdminLogin) return "Admin mode";
+function getDisplayMeta(user: SessionUser, locale: Locale) {
+  const copy = accountWorkspaceCopy(locale);
+  if (user.isAdminLogin) return copy.adminMode;
   const role = safeDisplayValue(user.effectiveRole ?? user.role);
-  if (role) return role.toLowerCase().replace(/^\w/, (letter) => letter.toUpperCase());
-  return safeDisplayValue(user.email) || "Naksharix User";
+  if (role) return accountRoleLabel(role, locale);
+  return safeDisplayValue(user.email) || copy.userName;
 }
 
 function safeDisplayValue(value: unknown) {
