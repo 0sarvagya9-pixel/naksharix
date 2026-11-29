@@ -101,6 +101,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx prisma generate
+      - run: npm run typecheck
       - name: Generate complete A44 source and journey review inventory
         env:
           AUTHORED_CONTENT_INVENTORY_OUTPUT: ${{ runner.temp }}/authored-content-inventory.json
@@ -161,7 +162,6 @@ jobs:
       - run: npm run lint
       - name: Check privacy-safe GA4 event and purchase contracts
         run: node --experimental-strip-types scripts/qa-google-analytics.mjs
-      - run: npm run typecheck
       - run: npm run build
       - name: Bootstrap empty disposable PostgreSQL for HTTP smoke
         shell: bash
@@ -428,6 +428,13 @@ jobs:
             test -d "/ms-playwright" || { echo "No browser cache"; exit 1; }
           done
           node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" --version
+      - name: Verify shipped renderer preserves server nodes during hydration replay
+        env:
+          RENDERER_QA_OUTPUT: ${{ runner.temp }}/renderer-hydration.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/qa-renderer-hydration.mjs | tee renderer-hydration.log
       - name: Qualify localized consultation recovery and payment acknowledgements
         shell: bash
         run: |
@@ -518,6 +525,8 @@ jobs:
         with:
           name: browser-release-qa
           path: |
+            renderer-hydration.log
+            ${{ runner.temp }}/renderer-hydration.json
             navigation-accessibility.log
             registration-continuation.log
             account-workspace.log

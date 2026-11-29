@@ -13,6 +13,7 @@ const nextConfig = {
     }
   },
   images: {
+    qualities: [72, 75, 76, 85],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "cdn.pixabay.com" },
