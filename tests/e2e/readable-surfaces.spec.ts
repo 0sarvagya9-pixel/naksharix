@@ -22,6 +22,16 @@ const routes = [
   "/signup"
 ];
 
+const retainedHomeCopy = [
+  ".nx-ed-journey > .nx-ed-container > .nx-ed-section-title > .nx-ed-eyebrow",
+  'section[aria-label="Featured spiritual products"] > .nx-ed-container > .nx-ed-section-title > h2',
+  'section[aria-label="Featured spiritual products"] > .nx-ed-container > .nx-ed-section-title > p',
+  'section[aria-label="Featured Puja topics"] > .nx-ed-container > .nx-ed-section-title > h2',
+  'section[aria-label="Featured Puja topics"] > .nx-ed-container > .nx-ed-section-title > p',
+  ".nx-ed-end-inner > div > h2",
+  ".nx-ed-end-inner > div > p"
+];
+
 async function settledSurfaces(page: Page) {
   await page.evaluate(() => document.fonts.ready);
   await expect.poll(() => page.evaluate(() => document.getAnimations().filter((animation) =>
@@ -69,6 +79,59 @@ async function checkWorkspacePrivacyContrast(page: Page) {
 }
 
 for (const theme of ["light", "dark"] as const) {
+  test(`${theme} retained homepage sections keep readable foregrounds`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.addInitScript((value) => localStorage.setItem("naksharix-theme", value), theme);
+    const response = await page.goto("/", { waitUntil: "domcontentloaded" });
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator("html")).toHaveClass(theme === "dark" ? /\bdark\b/ : /^(?!.*\bdark\b).*$/);
+    const measurements = [];
+    for (const selector of retainedHomeCopy) {
+      const copy = page.locator(selector);
+      await expect(copy, selector).toHaveCount(1);
+      await copy.scrollIntoViewIfNeeded();
+      await expect(copy, selector).toBeVisible();
+      await settledSurfaces(page);
+      const sample = await copy.evaluate((element) => {
+        const rgb = (value: string) => value.match(/[\d.]+/g)!.map(Number);
+        const luminance = (value: number[]) => value.slice(0, 3).map(channel => channel / 255)
+          .map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+          .reduce((total, channel, index) => total + channel * [0.2126, 0.7152, 0.0722][index], 0);
+        const foreground = getComputedStyle(element);
+        let node: Element | null = element;
+        let background: string | undefined;
+        while (node) {
+          const style = getComputedStyle(node), color = rgb(style.backgroundColor), alpha = color[3] ?? 1;
+          if (style.backgroundImage !== "none" || (alpha !== 0 && alpha !== 1)) {
+            throw new Error("Homepage copy needs a gradient/alpha-aware contrast check");
+          }
+          if (alpha === 1) { background = style.backgroundColor; break; }
+          node = node.parentElement;
+        }
+        if (!background) throw new Error("No opaque homepage copy background found");
+        const fontSize = Number.parseFloat(foreground.fontSize), fontWeight = Number.parseInt(foreground.fontWeight, 10);
+        const largeText = fontSize >= 24 || (fontSize >= 18.6666666667 && fontWeight >= 700);
+        const front = luminance(rgb(foreground.color)), back = luminance(rgb(background));
+        return {
+          text: element.textContent?.trim(), foreground: foreground.color, background,
+          fontSize, fontWeight, minimumRatio: largeText ? 3 : 4.5,
+          contrastRatio: (Math.max(front, back) + 0.05) / (Math.min(front, back) + 0.05)
+        };
+      });
+      measurements.push({ selector, ...sample });
+    }
+    await test.info().attach(`${theme}-homepage-computed-contrast.json`, {
+      body: JSON.stringify(measurements, null, 2), contentType: "application/json"
+    });
+    const audit = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+    await test.info().attach(`${theme}-homepage-axe.json`, {
+      body: JSON.stringify({ violations: audit.violations, incomplete: audit.incomplete }, null, 2), contentType: "application/json"
+    });
+    expect(measurements.filter(sample => sample.contrastRatio < sample.minimumRatio), `${theme} retained homepage text`).toEqual([]);
+    expect(audit.violations, `${theme} complete homepage contrast`).toEqual([]);
+  });
+
   test(`${theme} public content keeps one main and readable surfaces`, async ({ page }) => {
     test.setTimeout(180_000);
     await page.addInitScript((value) => localStorage.setItem("naksharix-theme", value), theme);

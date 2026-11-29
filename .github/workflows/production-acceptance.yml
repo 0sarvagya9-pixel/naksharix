@@ -37,6 +37,8 @@ jobs:
                 const actual = body?.data?.commitSha;
                 const expected = process.env.EXPECTED_SHA;
                 if (!actual || actual !== expected) process.exit(1);
+                if (body?.data?.environment !== "production") throw new Error("Release environment is not production");
+                if (body?.data?.branch !== "complete-production-polish") throw new Error("Release branch is not complete-production-polish");
               '; then
                 matched=1
                 break
@@ -101,7 +103,8 @@ jobs:
             if (data?.services?.email?.provider !== "smtp" || data?.services?.email?.enabled !== true) throw new Error("SMTP email readiness is not active");
             if (data?.services?.databaseSchema?.ready !== true || data?.services?.databaseSchema?.missingCount !== 0) throw new Error("Release held: learning/puja tables or indexes missing");
             if (data?.capabilities?.subscriptionsEnabled !== false) throw new Error("Subscriptions unexpectedly active");
-            if (data?.capabilities?.aiReportGeneratorEnabled !== false) throw new Error("AI report generator unexpectedly active");
+            // Preserve the approved production baseline: AI reports are enabled; subscriptions remain disabled.
+            if (data?.capabilities?.aiReportGeneratorEnabled !== true) throw new Error("AI report generator differs from the approved production baseline");
             if (!["market_priced_unpaid_order_requests","razorpay_shop_checkout"].includes(data?.capabilities?.shopMode)) throw new Error("Unknown Shop checkout mode");
             if (data?.privacy?.analyticsQueryStringExcluded !== true) throw new Error("Analytics privacy marker missing");
           '
