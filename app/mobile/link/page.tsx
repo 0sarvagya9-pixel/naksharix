@@ -13,14 +13,14 @@ export default async function MobileLinkPage({searchParams}:{
 }){
   const copy=await labels(),{ticket}=await searchParams;
   if(!ticket||!/^[A-Za-z0-9_-]{43}$/.test(ticket))
-    return <main className="mx-auto max-w-lg p-8"><h1>{copy.mobileInvalid}</h1>
-      <p>{copy.mobileRestart}</p></main>;
+    return <div className="mx-auto max-w-lg p-8"><h1>{copy.mobileInvalid}</h1>
+      <p>{copy.mobileRestart}</p></div>;
   const user=await getCurrentUser();
   if(!user){
     const next="/mobile/link?ticket="+encodeURIComponent(ticket);
     redirect("/login?redirectTo="+encodeURIComponent(next));
   }
-  return <main className="mx-auto max-w-xl px-5 py-12">
+  return <div className="mx-auto max-w-xl px-5 py-12">
     <MobileAccountLinkApproval ticket={ticket} accountName={user.name}/>
-  </main>;
+  </div>;
 }

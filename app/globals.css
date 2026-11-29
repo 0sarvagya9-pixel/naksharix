@@ -451,8 +451,8 @@ header.sticky [aria-current="page"] { color: var(--nx-accent) !important; }
 /* ============================================================
    INNER PAGE CONTENT — offset for sticky header
    ============================================================ */
-main.inner-page-shell > section:first-child,
-main.star-field > section:first-child {
+.inner-page-shell > section:first-child,
+.star-field > section:first-child {
   padding-top: calc(var(--nx-header-height) + 2rem);
 }
 

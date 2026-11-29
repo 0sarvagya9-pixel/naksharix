@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 35
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:17-alpine
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
@@ -147,7 +147,7 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.54.1-noble
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:17-alpine
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
@@ -216,6 +216,8 @@ jobs:
     name: Gate 6 - Mobile companion
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      EXPO_NO_TELEMETRY: "1"
     defaults:
       run:
         working-directory: mobile-app
@@ -227,6 +229,16 @@ jobs:
           cache: npm
           cache-dependency-path: mobile-app/package-lock.json
       - run: npm ci
+      - name: Audit mobile production dependencies
+        run: npm audit --omit=dev --audit-level=high --json > "${{ runner.temp }}/mobile-dependency-audit.json"
+      - name: Preserve mobile dependency audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-dependency-audit
+          path: ${{ runner.temp }}/mobile-dependency-audit.json
+          if-no-files-found: error
+          retention-days: 14
       - run: npx tsc --noEmit
       - name: Verify Expo project health
         shell: bash
@@ -250,6 +262,8 @@ jobs:
             fi
             echo "PASS: Expo Doctor only reported the known CI .expo false-positive; git check-ignore independently proved the path is ignored."
           fi
+      - name: Verify Android, iOS and web bundle compatibility
+        run: npx expo export --platform all --output-dir "${{ runner.temp }}/mobile-export" --clear
 
   package-source:
     name: Package verified source ZIP

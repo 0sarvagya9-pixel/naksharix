@@ -1,0 +1,81 @@
+/* Preserve the approved desktop row until the real text/control widths stop
+   fitting. Native text-only zoom does not change media-query breakpoints. */
+.header[data-header-compact="true"] {
+  height: auto;
+}
+
+:global(html body.naksh-page-bg [data-layout="editorial"] header) .headerRow {
+  min-height: 82px;
+  height: auto !important;
+}
+
+.headerRow [data-header-brand] {
+  min-width: max-content !important;
+  max-width: none !important;
+}
+
+.headerRow :global(.nx-main-primary-nav) > * {
+  flex-shrink: 0;
+}
+
+.desktopActions {
+  flex-shrink: 0;
+  gap: inherit;
+}
+
+/* Keep intrinsic widths measurable while removing the compact layout's
+   desktop controls from display, hit testing and keyboard traversal. */
+.headerRow[data-compact-navigation="true"] :global(.nx-main-primary-nav),
+.headerRow[data-compact-navigation="true"] .desktopActions {
+  position: fixed !important;
+  top: 0;
+  left: -10000px;
+  display: flex !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.headerRow[data-compact-navigation="true"] :global(.nx-main-primary-nav) *,
+.headerRow[data-compact-navigation="true"] .desktopActions * {
+  visibility: hidden !important;
+  transition: none !important;
+}
+
+.headerRow[data-compact-navigation="true"] .menuButton {
+  display: inline-flex;
+}
+
+.navigationDialog::backdrop {
+  background: transparent;
+}
+
+.drawerHeading > a {
+  max-width: 100%;
+  flex-shrink: 1;
+  white-space: normal;
+}
+
+.drawerHeading > a > span:last-child {
+  overflow-wrap: anywhere;
+}
+
+.footerNavigation > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  nav.footerNavigation {
+    /* ch follows actual glyph metrics when Firefox resizes text, allowing
+       columns to reflow before enlarged headings touch the next column. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12ch), 1fr));
+  }
+}
+
+@media (max-width: 1279px) {
+  :global(html body.naksh-page-bg [data-layout="editorial"] header) .headerRow {
+    min-height: 70px;
+  }
+}

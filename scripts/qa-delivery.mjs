@@ -38,6 +38,7 @@ assert(adminActions.includes('/api/admin/report-requests/${requestId}/') &&
 const adminEmailRoute = source("app/api/admin/email-test/route.ts");
 const adminEmailUi = source("components/admin/admin-email-acceptance-test.tsx");
 const adminEmailCopy = source("lib/admin/operations-control-copy.ts");
+const diagnosticEmailCopy = source("lib/admin/diagnostic-email-copy.ts");
 const readinessPage = source("app/admin/readiness/page.tsx");
 assert(adminEmailRoute.includes("getAdminApiUser()") &&
   adminEmailRoute.includes('if (!admin) return fail("Not found", 404)') &&
@@ -55,7 +56,8 @@ assert(adminEmailRoute.includes("getEmailReadiness()") &&
   !adminEmailRoute.includes('import { rateLimit }') &&
   adminEmailRoute.includes("if (!result.sent)") &&
   adminEmailRoute.includes("providerAccepted: true") &&
-  adminEmailRoute.includes('Provider acceptance is not proof of inbox delivery.'), "Email smoke/suite is readiness gated, DB-throttled and truthful about provider acceptance", "no fake delivered state");
+  adminEmailRoute.includes('diagnosticSuiteEmailMessage(language, i+1)') &&
+  diagnosticEmailCopy.includes('Provider acceptance is not proof of inbox delivery.'), "Email smoke/suite is readiness gated, DB-throttled and truthful about provider acceptance", "no fake delivered state");
 assert(adminEmailUi.includes('secureFetch("/api/admin/email-test", {') &&
   adminEmailUi.includes('submit("suite")') &&
   adminEmailUi.includes("operationsControlCopy") && adminEmailCopy.includes("Check your configured Admin mailbox") &&

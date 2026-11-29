@@ -44,7 +44,7 @@ export default async function AstrologerEarningsPage() {
   });
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">Earnings</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black">Astrologer Earnings Dashboard</h1>
@@ -69,7 +69,7 @@ export default async function AstrologerEarningsPage() {
           {!profile?.payouts.length ? <p className="rounded-lg border border-[#D4AF37]/20 bg-[#061D3C]/70 p-4 text-sm naksh-muted-text">No payouts recorded yet.</p> : null}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }
 

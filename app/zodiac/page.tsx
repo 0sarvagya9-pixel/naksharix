@@ -15,9 +15,9 @@ export const metadata: Metadata = seo({
 
 export default function ZodiacPage() {
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">Zodiac SEO Hub</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-accent-copy">Zodiac SEO Hub</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black">Explore Zodiac Signs</h1>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {zodiacSigns.map((sign) => (
@@ -27,7 +27,7 @@ export default function ZodiacPage() {
                   <CardTitle as="h2" className="font-cinzel">{sign.name}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex items-start gap-3 text-sm naksh-muted-text">
-                  <Sparkles className="mt-0.5 h-4 w-4 text-[#FFD700]" />
+                  <Sparkles className="mt-0.5 h-4 w-4 nx-accent-copy" />
                   {sign.element} sign focused on {sign.focus}.
                 </CardContent>
               </Card>
@@ -35,6 +35,6 @@ export default function ZodiacPage() {
           ))}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

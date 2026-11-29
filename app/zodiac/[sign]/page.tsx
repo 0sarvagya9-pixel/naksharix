@@ -41,7 +41,7 @@ export default async function ZodiacSignPage({ params }: PageProps) {
   ];
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">{sign.element} Zodiac Sign</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black">{sign.name} Horoscope and Astrology</h1>
@@ -68,6 +68,6 @@ export default async function ZodiacSignPage({ params }: PageProps) {
           </Button>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

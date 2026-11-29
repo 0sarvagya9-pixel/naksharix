@@ -34,7 +34,7 @@ export default async function UserBookingsPage() {
   }) : [];
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">{copy.dashboard}</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black">{copy.bookingsTitle}</h1>
@@ -130,6 +130,6 @@ export default async function UserBookingsPage() {
           ) : null}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

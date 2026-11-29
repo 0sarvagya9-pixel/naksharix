@@ -13,6 +13,7 @@ const draftProvider = source("lib/ai/report-draft.ts");
 const draftUi = source("components/ai-report-generator-form.tsx");
 const emailAdmin = source("app/api/admin/email-test/route.ts");
 const emailUi = source("components/admin/admin-email-acceptance-test.tsx");
+const diagnosticEmailCopy = source("lib/admin/diagnostic-email-copy.ts");
 const analytics = source("app/api/admin/analytics/route.ts");
 const admin = source("app/admin/page.tsx");
 const env = source("lib/env.ts");
@@ -82,7 +83,8 @@ assert.ok(env.includes('EMAIL_QA_RECIPIENT: z.string().email().optional()') &&
   emailAdmin.includes("await sendEmail({") &&
   emailAdmin.includes("idempotencyKey:") &&
   emailAdmin.includes("categories.entries()") &&
-  emailAdmin.includes("Provider acceptance is not proof of inbox delivery.") &&
+  emailAdmin.includes("diagnosticSuiteEmailMessage(language, i+1)") &&
+  diagnosticEmailCopy.includes("Provider acceptance is not proof of inbox delivery.") &&
   emailUi.includes('submit("suite")'),
   "11-category production Resend acceptance is admin-triggered, bound to configured mailbox and daily bounded");
 const categories = [

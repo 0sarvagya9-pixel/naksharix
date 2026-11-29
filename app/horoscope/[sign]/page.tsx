@@ -51,7 +51,7 @@ export default async function ZodiacDetailPage({ params }: PageProps) {
   const meta = signMetadata[sign.slug] || { modality: "Cardinal", ruler: "Unknown" };
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">
           {sign.element} Sign • {meta.modality} • Ruled by {meta.ruler}
@@ -139,6 +139,6 @@ export default async function ZodiacDetailPage({ params }: PageProps) {
           <strong>Disclaimer:</strong> Astrology suggestions are meant for self-reflection and spiritual guidance. They do not constitute legal, medical, or financial advice. We do not make guaranteed predictions.
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

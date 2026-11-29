@@ -12,14 +12,14 @@ export const metadata:Metadata={title:"Track My Orders | Naksharix",robots:{inde
 const money=(p:number)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(p/100);
 export default async function MyOrdersPage(){
  const user=await getCurrentUser();
- if(!user)return <main className="mx-auto min-h-screen max-w-4xl px-5 py-16"><h1 className="font-cinzel text-3xl">My Orders</h1>
+ if(!user)return <div className="mx-auto min-h-screen max-w-4xl px-5 py-16"><h1 className="font-cinzel text-3xl">My Orders</h1>
    <p className="mt-4">Sign in to securely view your private order history.</p>
-   <Link className="mt-4 inline-block font-bold text-[#812e41] underline" href="/login">Sign in</Link></main>;
+   <Link className="mt-4 inline-block font-bold text-[#812e41] underline" href="/login">Sign in</Link></div>;
  let orders:Awaited<ReturnType<typeof prisma.shopOrder.findMany>>=[];
  let missing=false;
  try{orders=await prisma.shopOrder.findMany({where:{userId:user.id},orderBy:{createdAt:"desc"},take:50});}
  catch(e){if(e instanceof Prisma.PrismaClientKnownRequestError&&e.code==="P2021")missing=true;else throw e}
- return <main className="min-h-screen bg-[#fffbf5] px-5 py-12 text-[#3e2931]">
+ return <div className="min-h-screen bg-[#fffbf5] px-5 py-12 text-[#3e2931]">
   <div className="mx-auto max-w-5xl"><h1 className="font-cinzel text-4xl font-bold">My Orders</h1>
    <p className="mt-4 text-sm text-[#655159]">See your purchases, payment status and shipping updates in one place.</p>
    {missing?<p className="mt-7 rounded-xl border p-5">Order service will be available after the reviewed database migration.</p>:null}
@@ -60,5 +60,5 @@ export default async function MyOrdersPage(){
     </article>)}
    </div>
   </div>
- </main>;
+ </div>;
 }

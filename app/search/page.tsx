@@ -1,47 +1,58 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { Search } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Section } from "@/components/section";
 import { seo } from "@/lib/seo";
+import { normalizeLocale } from "@/lib/i18n";
+import { getShopCatalogue } from "@/lib/shop/catalogue-store";
+import { publicSearchCatalogue, publicSearchTools } from "@/lib/search/public-catalogue";
+import { readSearchQuery, searchCopy, searchPublicEntries } from "@/lib/search/public-search";
 
-export const metadata: Metadata = seo({
-  title: "Search Naksharix Astrology Tools",
-  description: "Search Naksharix astrology tools for horoscope, kundli, numerology, tarot reading, panchang, paid reports, and AI astrology chat.",
-  path: "/search",
-  keywords: ["Astrology Search", "Horoscope", "Kundli", "Tarot"]
-});
+export const metadata: Metadata = {
+  ...seo({ title: "Search Naksharix Astrology Tools", description: "Search public astrology tools, reports, spiritual products and educational articles.", path: "/search" }),
+  robots: { index: false, follow: true }
+};
 
-const results = [
-  ["Today Horoscope", "/horoscope/all-signs/today"],
-  ["Free Kundli", "/kundli"],
-  ["Kundli Milan", "/matchmaking"],
-  ["Premium Reports", "/reports"],
-  ["AI Astrology Chat", "/chatbot"],
-  ["Astrology Blog", "/blog"]
-];
-
-export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const params = await searchParams;
-  const query = params.q?.trim();
+export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+  const [params, cookieStore] = await Promise.all([searchParams, cookies()]);
+  const locale = normalizeLocale(cookieStore.get("naksharix-language")?.value);
+  const copy = searchCopy[locale];
+  const query = readSearchQuery(params.q);
+  const catalogue = query ? await getShopCatalogue().catch(() => ({ products: [], storageReady: false })) : null;
+  const results = query ? searchPublicEntries(publicSearchCatalogue(catalogue?.storageReady ? catalogue.products : []), query, locale) : publicSearchTools.slice(0, 6);
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">Search</p>
-        <h1 className="mt-3 font-cinzel text-4xl font-black">Search Naksharix</h1>
-        <p className="mt-4 max-w-3xl naksh-muted-text">{query ? `Showing recommended astrology tools for "${query}".` : "Explore the most-used Naksharix astrology tools."}</p>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {results.map(([label, href]) => (
-            <Link key={href} href={href}>
+        <p className="nx-accent-copy text-sm font-semibold uppercase tracking-[0.22em]">{copy.submit}</p>
+        <h1 className="mt-3 font-cinzel text-4xl font-black">{copy.title}</h1>
+        <p className="mt-4 max-w-3xl naksh-muted-text">{copy.intro}</p>
+        <form action="/search" method="get" role="search" aria-label={copy.title} className="mt-7 max-w-3xl">
+          <label htmlFor="site-search-query" className="block font-semibold">{copy.label}</label>
+          <div className="mt-2 flex flex-wrap gap-3">
+            <input id="site-search-query" type="search" name="q" defaultValue={query} maxLength={160} placeholder={copy.placeholder} className="min-h-12 min-w-0 flex-1 rounded-xl border border-current bg-transparent px-4" />
+            <button type="submit" className="min-h-12 rounded-xl bg-[#70283d] px-6 py-3 font-semibold text-white">{copy.submit}</button>
+          </div>
+        </form>
+        <h2 className="mt-8 text-xl font-semibold" role="status">{query ? copy.found(results.length, query) : copy.popular}</h2>
+        {catalogue && !catalogue.storageReady ? <p role="note" className="mt-3 naksh-muted-text">{copy.unavailable}</p> : null}
+        {query && results.length === 0 ? <p className="mt-4 naksh-muted-text">{copy.empty}</p> : null}
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-search-results>
+          {results.map(result => (
+            <Link key={result.href} href={result.href}>
               <Card className="glass h-full transition hover:border-[#D4AF37]/55">
-                <CardHeader><CardTitle className="flex items-center gap-2 font-cinzel"><Search className="h-4 w-4 text-[#FFD700]" />{label}</CardTitle></CardHeader>
-                <CardContent className="text-sm naksh-muted-text">Open {label.toLowerCase()} on Naksharix.</CardContent>
+                <CardHeader>
+                  <p className="nx-accent-copy text-xs font-semibold">{copy.categories[result.category]}</p>
+                  <CardTitle className="flex items-center gap-2 font-cinzel"><Search aria-hidden="true" className="nx-accent-copy h-4 w-4 shrink-0" />{result.title[locale]}</CardTitle>
+                </CardHeader>
+                <CardContent className="text-sm naksh-muted-text">{result.description[locale]}</CardContent>
               </Card>
             </Link>
           ))}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }
 

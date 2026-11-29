@@ -11,7 +11,7 @@ import { OptionalReportNextStep } from "@/components/optional-report-next-step";
 export function SeoGrowthPage({ page }: { page: GrowthPage }) {
   const optionalReport = page.slug === "free-kundli" ? "premium-kundli" : page.slug === "kundli-matching" ? "couple-kundli" : null;
   return (
-    <main className="star-field">
+    <div className="star-field">
       <JsonLd
         id={`${page.slug}-faq-schema`}
         data={{
@@ -80,6 +80,6 @@ export function SeoGrowthPage({ page }: { page: GrowthPage }) {
           <EducationalAd placement="kundli-learning" />
         ) : null}
       </Section>
-    </main>
+    </div>
   );
 }

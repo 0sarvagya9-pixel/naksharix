@@ -5,13 +5,17 @@ import { useRouter } from "next/navigation";
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { secureFetch } from "@/lib/security/csrf";
+import { useLanguage } from "@/components/language-provider";
+import { accountWorkspaceCopy, onboardingFailureMessage, type AccountWorkspaceMessage } from "@/lib/account/workspace-copy";
 
 type CurrentUser = { role?: string | null; effectiveRole?: string | null; isAdminLogin?: boolean | null };
 
 export function BecomeAstrologerButton() {
   const router = useRouter();
+  const { locale } = useLanguage();
+  const copy = accountWorkspaceCopy(locale);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<AccountWorkspaceMessage | null>(null);
   const [allowed, setAllowed] = useState(false);
   const [checked, setChecked] = useState(false);
 
@@ -43,7 +47,7 @@ export function BecomeAstrologerButton() {
     const json = await response.json();
     setBusy(false);
     if (!response.ok) {
-      setError(json.error ?? "Unable to start astrologer onboarding.");
+      setError(onboardingFailureMessage(response.status));
       return;
     }
     router.push(json.data?.redirectTo ?? "/astrologer/profile");
@@ -56,9 +60,9 @@ export function BecomeAstrologerButton() {
     <div className="space-y-2">
       <Button type="button" variant="outline" onClick={becomeAstrologer} disabled={busy}>
         <Sparkles className="h-4 w-4" />
-        {busy ? "Preparing profile..." : "Become Astrologer"}
+        {busy ? copy.preparingProfile : copy.becomeAstrologer}
       </Button>
-      {error ? <p className="text-sm text-[#FF4D4F]">{error}</p> : null}
+      {error ? <p className="text-sm text-[#FF4D4F]">{copy[error]}</p> : null}
     </div>
   );
 }

@@ -20,10 +20,10 @@ export default async function BookAstrologerPage({ params }: PageProps) {
   const sessionPrice = getConsultationSessionPrice(Number(astrologer.consultationPrice),
     astrologer.pricePerSession === null ? null : Number(astrologer.pricePerSession));
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section className="max-w-3xl">
         <ConsultationRequestForm sessionPrice={sessionPrice} astrologerId={astrologer.id} astrologerName={astrologer.displayName} userEmail={user?.email} userName={user?.name} slots={astrologer.slots.filter(isBookableConsultationSlot).map((slot) => ({ id: slot.id, dayOfWeek: slot.dayOfWeek, startTime: slot.startTime, endTime: slot.endTime, consultationType: slot.consultationType, isActive: slot.isActive }))} />
       </Section>
-    </main>
+    </div>
   );
 }

@@ -12,6 +12,7 @@ import { useLanguage } from "@/components/language-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import styles from "@/components/navigation-accessibility.module.css";
 
 const navLinks = [
   { label: "Home", href: "/", active: ["/"] },
@@ -103,21 +104,80 @@ export function MainNav() {
   const [mobileUser, setMobileUser] = useState<{ effectiveRole?: string | null; role?: string | null } | null>(null);
   const [mobileAuthReady, setMobileAuthReady] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const headerRowRef = useRef<HTMLDivElement>(null);
+  const brandRef = useRef<HTMLDivElement>(null);
+  const primaryNavRef = useRef<HTMLElement>(null);
+  const desktopActionsRef = useRef<HTMLDivElement>(null);
+  const [compactNavigation, setCompactNavigation] = useState(false);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    const onKey = (event: KeyboardEvent) => {
-      if (open && event.key === "Escape") {
-        setOpen(false);
-        menuButtonRef.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", onKey);
+    if (!open || !dialogRef.current) return;
+    const dialog = dialogRef.current;
+    const opener = menuButtonRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    // showModal supplies native focus containment and makes the rest of the
+    // document inert, including controls in other portals.
+    dialog.showModal();
+    closeButtonRef.current?.focus();
     return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      opener?.focus();
     };
   }, [open]);
+
+  useEffect(() => {
+    const row = headerRowRef.current;
+    const brand = brandRef.current;
+    const nav = primaryNavRef.current;
+    const actions = desktopActionsRef.current;
+    if (!row || !brand || !nav || !actions) return;
+    let frame = 0;
+    const measure = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!window.matchMedia("(min-width: 1280px)").matches) {
+          setCompactNavigation(false);
+          return;
+        }
+        const rowStyle = getComputedStyle(row);
+        const navStyle = getComputedStyle(nav);
+        const items = Array.from(nav.children).filter((element) => getComputedStyle(element).display !== "none");
+        const navWidth = items.reduce((total, element) => total + element.getBoundingClientRect().width, 0)
+          + Math.max(0, items.length - 1) * (parseFloat(navStyle.columnGap) || 0);
+        const available = row.clientWidth - parseFloat(rowStyle.paddingLeft) - parseFloat(rowStyle.paddingRight);
+        const required = brand.getBoundingClientRect().width + navWidth + actions.getBoundingClientRect().width
+          + 2 * (parseFloat(rowStyle.columnGap) || 0);
+        const compact = required > available + 1;
+        setCompactNavigation(compact);
+        if (!compact) setOpen(false);
+      });
+    };
+    // Observe the intrinsic link/action boxes as well as the viewport. Native
+    // text-only zoom enlarges these while leaving the CSS viewport unchanged.
+    const observer = new ResizeObserver(measure);
+    for (const element of [row, brand, actions, ...Array.from(nav.children)]) observer.observe(element);
+    window.addEventListener("resize", measure);
+    document.fonts.addEventListener("loadingdone", measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", measure);
+      document.fonts.removeEventListener("loadingdone", measure);
+    };
+  }, [locale, pathname]);
+
+  useEffect(() => {
+    const nav = primaryNavRef.current;
+    const actions = desktopActionsRef.current;
+    if (compactNavigation && (nav?.contains(document.activeElement) || actions?.contains(document.activeElement))) menuButtonRef.current?.focus();
+    if (nav) nav.inert = compactNavigation;
+    if (actions) actions.inert = compactNavigation;
+  }, [compactNavigation, pathname]);
 
   useEffect(() => {
     // Close the mobile dialog after client-side navigation (including back).
@@ -148,7 +208,8 @@ export function MainNav() {
         <Link href="/learn">{locale === "hi" ? "वैदिक ज्योतिष सीखें" : "Explore free learning"} <span aria-hidden="true">→</span></Link>
       </div>
       <header
-        className="w-full transition-all duration-300"
+        className={cn("w-full transition-all duration-300", styles.header)}
+        data-header-compact={compactNavigation || undefined}
         style={{
           background: "rgba(255, 251, 247, 0.97)",
           backdropFilter: "blur(22px) saturate(145%)",
@@ -157,12 +218,12 @@ export function MainNav() {
           boxShadow: "0 7px 22px rgba(76,32,27,0.07)"
         }}
       >
-        <div className="nx-main-header-row mx-auto flex h-14 w-full min-w-0 items-center gap-2 px-3 sm:gap-4 sm:px-5 lg:px-8">
-          <div className="nx-main-brand flex min-w-0 flex-1 items-center xl:min-w-[10rem] xl:flex-none">
+        <div ref={headerRowRef} data-compact-navigation={compactNavigation || undefined} className={cn("nx-main-header-row mx-auto flex h-14 w-full min-w-0 items-center gap-2 px-3 sm:gap-4 sm:px-5 lg:px-8", styles.headerRow)}>
+          <div ref={brandRef} data-header-brand className="nx-main-brand flex min-w-0 flex-1 items-center xl:min-w-[10rem] xl:flex-none">
             <BrandLogo className="max-w-full" />
           </div>
 
-          <nav className="nx-main-primary-nav hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex" aria-label="Primary navigation">
+          <nav ref={primaryNavRef} className="nx-main-primary-nav hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex" aria-label="Primary navigation" aria-hidden={compactNavigation || undefined}>
             {navLinks.map((item) => item.label === "Horoscope" ? (
               <HoroscopeMenu key={item.href} pathname={pathname} label={navText("Horoscope")} />
             ) : (
@@ -179,6 +240,7 @@ export function MainNav() {
           </nav>
 
           <div className="nx-main-actions ml-auto flex flex-shrink-0 items-center gap-1 border-l border-[rgba(126,39,37,0.15)] pl-2 sm:gap-2 sm:pl-3">
+            <div ref={desktopActionsRef} aria-hidden={compactNavigation || undefined} className={cn("hidden items-center xl:flex", styles.desktopActions)}>
             <div className="nx-header-desktop-actions hidden xl:flex items-center gap-1">
               <LanguageSwitcher className="w-auto min-w-12" />
               <ThemeToggle />
@@ -203,11 +265,12 @@ export function MainNav() {
             >
               {locale === "hi" ? "कुंडली बनाएँ" : "Get Started"}
             </Link>
+            </div>
             <Button
               ref={menuButtonRef}
               variant="outline"
               size="icon"
-              className="border-[rgba(138,43,56,0.28)] bg-[#fff8ee] text-[#852f3c] hover:bg-[#f8e5d4] xl:hidden"
+              className={cn("border-[rgba(138,43,56,0.28)] bg-[#fff8ee] text-[#852f3c] hover:bg-[#f8e5d4] xl:hidden", styles.menuButton)}
               aria-label="Open navigation menu"
               aria-expanded={open}
               aria-controls="naksharix-mobile-sidebar"
@@ -219,11 +282,33 @@ export function MainNav() {
         </div>
 
         {open ? createPortal(
-          <div className="fixed inset-0 z-[200] h-dvh w-screen bg-black/40 backdrop-blur-sm xl:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
-            <aside id="naksharix-mobile-sidebar" className="ml-auto h-full w-[min(88vw,380px)] overflow-y-auto overscroll-contain border-l border-[rgba(20,20,20,0.08)] bg-[rgba(255,255,255,0.98)] p-5 shadow-2xl">
-              <div className="flex items-center justify-between">
-                <BrandLogo className="max-w-[12rem]" />
-                <Button variant="outline" size="icon" className="border-[rgba(20,20,20,0.08)] bg-white text-[#3a3a3c]" aria-label="Close navigation menu" onClick={() => setOpen(false)}>
+          <dialog
+            ref={dialogRef}
+            className={cn("fixed inset-0 z-[200] m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-black/40 p-0 backdrop-blur-sm", styles.navigationDialog)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation menu"
+            onCancel={(event) => { event.preventDefault(); setOpen(false); }}
+            onClick={(event) => { if (event.target === event.currentTarget) setOpen(false); }}
+            onKeyDown={(event) => {
+              if (event.key !== "Tab" || event.defaultPrevented) return;
+              const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), [tabindex]"))
+                .filter((element) => element.tabIndex >= 0 && element.getClientRects().length && getComputedStyle(element).visibility !== "hidden");
+              const first = controls[0], last = controls.at(-1);
+              // Chromium can move from a native modal's final control into
+              // browser chrome. Keep both keyboard directions within this
+              // navigation task; native modality still protects the page.
+              if (event.shiftKey && document.activeElement === first && last) {
+                event.preventDefault(); last.focus();
+              } else if (!event.shiftKey && document.activeElement === last && first) {
+                event.preventDefault(); first.focus();
+              }
+            }}
+          >
+            <aside id="naksharix-mobile-sidebar" className="ml-auto h-full w-[min(88vw,23.75rem)] overflow-y-auto overscroll-contain border-l border-[rgba(20,20,20,0.08)] bg-[rgba(255,255,255,0.98)] p-5 shadow-2xl">
+              <div className={cn("flex flex-wrap items-center justify-between gap-3", styles.drawerHeading)}>
+                <BrandLogo className="max-w-full" />
+                <Button ref={closeButtonRef} variant="outline" size="icon" className="ml-auto shrink-0 border-[rgba(20,20,20,0.08)] bg-white text-[#3a3a3c]" aria-label="Close navigation menu" onClick={() => setOpen(false)}>
                   <X className="h-5 w-5" />
                 </Button>
               </div>
@@ -256,6 +341,7 @@ export function MainNav() {
               </div>
               <div className="mt-3 flex flex-wrap gap-3 rounded-lg bg-[#fff5e8] p-3">
                 <ThemeToggle />
+                <Link href="/search" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-[#792b3d]"><Search size={17}/> {locale === "hi" ? "खोजें" : "Search"}</Link>
                 <Link href="/cart" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-[#792b3d]"><ShoppingCart size={17}/> Cart</Link>
                 <Link href="/orders" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-[#792b3d]">My Orders</Link>
                 <Link href="/puja-bookings" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-[#792b3d]">My Pujas</Link>
@@ -273,7 +359,7 @@ export function MainNav() {
                 ))}
               </div>
             </aside>
-          </div>, document.body
+          </dialog>, document.body
         ) : null}
       </header>
     </div>

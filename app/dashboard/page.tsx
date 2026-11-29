@@ -9,23 +9,27 @@ import { Section } from "@/components/section";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BecomeAstrologerButton } from "@/components/become-astrologer-button";
+import { useLanguage } from "@/components/language-provider";
+import { accountWorkspaceCopy } from "@/lib/account/workspace-copy";
 
 type DashboardUser = { role?: string | null; effectiveRole?: string | null; name?: string | null; email?: string | null };
 
 const activeTools = [
-  { title: "Generate Kundli", href: "/kundli", copy: "Create a free Kundli using complete birth details.", icon: MoonStar },
-  { title: "Use Numerology", href: "/numerology", copy: "Explore deterministic numerology and Lo Shu tools.", icon: Sparkles },
-  { title: "Browse Reports", href: "/reports", copy: "Submit real pending-review report requests without payment at request stage.", icon: ClipboardList },
-  { title: "Today Panchang", href: "/panchang", copy: "Open provider-calculated Panchang with location and timezone notes.", icon: MoonStar },
-  { title: "Transit Snapshot", href: "/transits", copy: "View provider-calculated current Gochar positions without prediction claims.", icon: Sparkles },
-  { title: "Free Calculators", href: "/free-calculators", copy: "Open focused calculators that reuse existing engines.", icon: FileText },
-  { title: "Written Guidance", href: "/ask-astrologer", copy: "Submit a written question for staff review and track it privately.", icon: ClipboardList },
-  { title: "Puja Information", href: "/puja-enquiry", copy: "Ask about traditional puja practices without purchasing a booking.", icon: Sparkles },
-  { title: "Free Learning", href: "/learn", copy: "Study introductory Vedic astrology concepts with real tools.", icon: FileText }
-];
+  { title: "kundli", href: "/kundli", description: "kundliCopy", icon: MoonStar },
+  { title: "numerology", href: "/numerology", description: "numerologyCopy", icon: Sparkles },
+  { title: "reports", href: "/reports", description: "reportsCopy", icon: ClipboardList },
+  { title: "panchang", href: "/panchang", description: "panchangCopy", icon: MoonStar },
+  { title: "transits", href: "/transits", description: "transitsCopy", icon: Sparkles },
+  { title: "calculators", href: "/free-calculators", description: "calculatorsCopy", icon: FileText },
+  { title: "writtenGuidance", href: "/ask-astrologer", description: "writtenGuidanceCopy", icon: ClipboardList },
+  { title: "pujaInfo", href: "/puja-enquiry", description: "pujaInfoCopy", icon: Sparkles },
+  { title: "learning", href: "/learn", description: "learningCopy", icon: FileText }
+] as const;
 
 export default function DashboardPage() {
   const router = useRouter();
+  const { locale } = useLanguage();
+  const copy = accountWorkspaceCopy(locale);
   const [user, setUser] = useState<DashboardUser | null>(null);
   const [checkingRole, setCheckingRole] = useState(true);
 
@@ -57,7 +61,7 @@ export default function DashboardPage() {
   }, [checkingRole, role, router]);
 
   if (checkingRole || role === "ASTROLOGER") {
-    return <Section className="star-field"><p className="text-sm naksh-muted-text">Loading dashboard...</p></Section>;
+    return <Section className="star-field"><p className="text-sm naksh-muted-text">{copy.loadingDashboard}</p></Section>;
   }
 
   if (role === "CONSULTANT") {
@@ -65,9 +69,9 @@ export default function DashboardPage() {
       <Section className="star-field">
         <Card className="glass">
           <CardContent className="p-6">
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">Consultant Portal</p>
-            <h1 className="mt-3 font-cinzel text-3xl font-black">Consultation Is On Hold</h1>
-            <p className="mt-3 naksh-muted-text">The consultation marketplace is not active in this phase. Profile and booking workflows will be completed in a later release.</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">{copy.consultantPortal}</p>
+            <h1 className="mt-3 font-cinzel text-3xl font-black">{copy.consultationHold}</h1>
+            <p className="mt-3 naksh-muted-text">{copy.consultationHoldCopy}</p>
           </CardContent>
         </Card>
       </Section>
@@ -79,16 +83,16 @@ export default function DashboardPage() {
       <div className="relative overflow-hidden rounded-lg border border-[#D4AF37]/25 bg-[linear-gradient(135deg,rgba(72,36,128,0.78),rgba(18,9,31,0.94)_58%,rgba(166,119,42,0.48))] p-6 sm:p-8">
         <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">Naksharix Dashboard</p>
-            <h1 className="mt-3 font-cinzel text-4xl font-black">Your Account Workspace</h1>
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">{copy.dashboardEyebrow}</p>
+            <h1 className="mt-3 font-cinzel text-4xl font-black">{copy.accountWorkspace}</h1>
             <p className="mt-3 max-w-2xl naksh-muted-text">
-              Use active Naksharix tools and review real account activity as backend workflows become available. Future modules stay clearly marked until they are production-ready.
+              {copy.dashboardIntro}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild><Link href="/kundli">Generate Kundli</Link></Button>
-              <Button variant="outline" asChild><Link href="/reports">View Reports</Link></Button>
-              <Button variant="outline" asChild><Link href="/free-calculators">Free Calculators</Link></Button>
-              <Button variant="outline" asChild><Link href="/support">Support Centre</Link></Button>
+              <Button asChild><Link href="/kundli">{copy.kundli}</Link></Button>
+              <Button variant="outline" asChild><Link href="/reports">{copy.viewReports}</Link></Button>
+              <Button variant="outline" asChild><Link href="/free-calculators">{copy.calculators}</Link></Button>
+              <Button variant="outline" asChild><Link href="/support">{copy.supportCentre}</Link></Button>
               {showBecomeAstrologer ? <BecomeAstrologerButton /> : null}
             </div>
           </div>
@@ -99,19 +103,19 @@ export default function DashboardPage() {
       </div>
 
       <div className="mt-8 grid gap-5 md:grid-cols-3">
-        <StatusCard title="Saved Kundli History" copy="Saved Kundli history should show only real generated records. If no saved records exist yet, this section stays as an honest empty state." />
-        <StatusCard title="Report Requests" copy="Report requests are saved as real pending-review records and visible in your profile history." />
-        <StatusCard title="Premium PDF Reports" copy="Admin-reviewed PDF generation is available for real report requests. Downloads appear only when a file exists." />
+        <StatusCard title={copy.savedHistory} copy={copy.savedHistoryCopy} />
+        <StatusCard title={copy.reportRequests} copy={copy.reportRequestsCopy} />
+        <StatusCard title={copy.premiumPdfs} copy={copy.premiumPdfsCopy} />
       </div>
 
       <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {activeTools.map(({ title, href, copy, icon: Icon }) => (
+        {activeTools.map(({ title, href, description, icon: Icon }) => (
           <Card key={title} className="border-[#D4AF37]/20 bg-[#061D3C]/80">
             <CardContent className="p-5">
               <Icon className="h-5 w-5 text-[#FFD700]" />
-              <h2 className="mt-4 font-cinzel text-lg font-bold">{title}</h2>
-              <p className="mt-2 text-sm leading-6 naksh-muted-text">{copy}</p>
-              <Button className="mt-4 w-full" variant="outline" asChild><Link href={href}>Open</Link></Button>
+              <h2 className="mt-4 font-cinzel text-lg font-bold">{copy[title]}</h2>
+              <p className="mt-2 text-sm leading-6 naksh-muted-text">{copy[description]}</p>
+              <Button className="mt-4 w-full" variant="outline" asChild><Link href={href}>{copy.open}</Link></Button>
             </CardContent>
           </Card>
         ))}
@@ -119,21 +123,21 @@ export default function DashboardPage() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <Card className="border-[#D4AF37]/20 bg-[#061D3C]/80">
-          <CardHeader><CardTitle className="font-cinzel">Future Modules</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="font-cinzel">{copy.futureModules}</CardTitle></CardHeader>
           <CardContent className="space-y-3">
-            {["Shop", "Consultation marketplace", "Transit predictions"].map((item) => (
+            {[copy.shop, copy.consultationMarketplace, copy.transitPredictions].map((item) => (
               <div key={item} className="flex items-center justify-between rounded-md border border-[#D4AF37]/20 bg-[#02112C]/60 p-3 text-sm">
                 <span>{item}</span>
-                <span className="rounded-full border border-[#D4AF37]/30 px-2 py-1 text-xs text-[#FFD700]">Coming Soon</span>
+                <span className="rounded-full border border-[#D4AF37]/30 px-2 py-1 text-xs text-[#FFD700]">{copy.comingSoon}</span>
               </div>
             ))}
           </CardContent>
         </Card>
         <Card className="border-[#D4AF37]/20 bg-[#061D3C]/80">
-          <CardHeader><CardTitle className="font-cinzel">Trust Notes</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="font-cinzel">{copy.trustNotes}</CardTitle></CardHeader>
           <CardContent className="space-y-3 text-sm leading-6 naksh-muted-text">
-            <p className="rounded-md border border-[#D4AF37]/20 bg-[#02112C]/60 p-3"><ShieldCheck className="mr-2 inline h-4 w-4 text-[#00f5a0]" />Guidance on Naksharix is for reflection and spiritual insight, not guaranteed outcomes.</p>
-            <p className="rounded-md border border-[#D4AF37]/20 bg-[#02112C]/60 p-3"><History className="mr-2 inline h-4 w-4 text-[#00f5a0]" />History and downloads should appear only from real saved data as workflows are completed.</p>
+            <p className="rounded-md border border-[#D4AF37]/20 bg-[#02112C]/60 p-3"><ShieldCheck className="mr-2 inline h-4 w-4 text-[#00f5a0]" />{copy.guidanceBoundary}</p>
+            <p className="rounded-md border border-[#D4AF37]/20 bg-[#02112C]/60 p-3"><History className="mr-2 inline h-4 w-4 text-[#00f5a0]" />{copy.historyBoundary}</p>
           </CardContent>
         </Card>
       </div>

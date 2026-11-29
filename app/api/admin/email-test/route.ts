@@ -5,6 +5,7 @@ import { getEmailReadiness, sendEmail } from "@/lib/email/email-service";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { EMAIL_TEST_CATEGORIES } from "@/lib/admin/operations-control-copy";
+import { diagnosticEmailLanguage, diagnosticSingleEmailMessage, diagnosticSuiteEmailMessage } from "@/lib/admin/diagnostic-email-copy";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60; // Owner-only 11-mail suite uses provider rate pacing.
@@ -39,7 +40,8 @@ export async function POST(request: Request) {
   const recipientSource = mode === "suite" || !env.ADMIN_EMAIL ? "EMAIL_QA_RECIPIENT" : "ADMIN_EMAIL";
   const targetId = recipientSource === "EMAIL_QA_RECIPIENT" ? "configured-owner-qa-mailbox" : "configured-admin-mailbox";
   const recipient = recipientSource === "EMAIL_QA_RECIPIENT" ? "configured owner acceptance mailbox" : "configured admin mailbox";
-  const transportMetadata = { recipientSource, provider: "resend", configuredProvider: readiness.provider, deliveryMode: readiness.deliveryMode };
+  const language = diagnosticEmailLanguage(request);
+  const transportMetadata = { recipientSource, provider: "resend", configuredProvider: readiness.provider, deliveryMode: readiness.deliveryMode, language };
 
   try {
     // A transaction-scoped Postgres advisory lock serializes the audit count
@@ -77,14 +79,7 @@ export async function POST(request: Request) {
       for (const [i, category] of categories.entries()) {
         const result = await sendEmail({
           to: env.EMAIL_QA_RECIPIENT!,
-          subject: `[NAKSHARIX REAL EMAIL TEST ${i+1}/11] ${category}`,
-          text: [
-            "NAKSHARIX — PRODUCTION TRANSACTIONAL EMAIL RECEIPT TEST",
-            category,
-            "Synthetic template only. No real OTP, order, Puja, appointment, report, payment or customer action occurred.",
-            "Please confirm receipt in Inbox/Promotions/Spam and inspect SPF, DKIM and DMARC in full message headers.",
-            "Provider acceptance is not proof of inbox delivery."
-          ].join("\n"),
+          ...diagnosticSuiteEmailMessage(language, i+1),
           idempotencyKey: `naksharix/admin-acceptance/${day}/${i+1}`,
           requireProviderReceipt: true
         });
@@ -119,8 +114,7 @@ export async function POST(request: Request) {
 
     const result = await sendEmail({
       to: env.ADMIN_EMAIL ?? env.EMAIL_QA_RECIPIENT!,
-      subject: "NAKSHARIX admin email delivery verification",
-      text: "NAKSHARIX administrator-requested email test. If this message reached your inbox, record the date and verify the sender's SPF/DKIM/DMARC alignment. Provider acceptance alone does not prove inbox delivery. This message does not confirm a booking, payment or order.",
+      ...diagnosticSingleEmailMessage(language),
       requireProviderReceipt: true
     });
     const providerAccepted = result.sent && Boolean(result.providerMessageId);

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
 import { useLanguage } from "@/components/language-provider";
 import type { Locale } from "@/lib/i18n";
+import styles from "@/components/navigation-accessibility.module.css";
 
 export function Footer() {
   const { tr, locale } = useLanguage();
@@ -31,7 +32,7 @@ export function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Footer navigation" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          <nav aria-label="Footer navigation" className={`grid gap-6 sm:grid-cols-2 ${styles.footerNavigation}`}>
             {groups.map((group) => (
               <div key={group.title}>
                 <p

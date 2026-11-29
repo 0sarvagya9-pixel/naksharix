@@ -110,7 +110,7 @@ export default async function AdminReadinessPage() {
   const releaseBranch = process.env.VERCEL_GIT_COMMIT_REF || "Not exposed by deployment";
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -205,6 +205,6 @@ export default async function AdminReadinessPage() {
           </CardContent>
         </Card>
       </Section>
-    </main>
+    </div>
   );
 }

@@ -9,7 +9,7 @@ import { useLanguage } from "@/components/language-provider";
 export function AstrologersPageContent({ profiles }: { profiles: MarketplaceAstrologer[] }) {
   const { tr } = useLanguage();
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#735021]">{tr("verifiedGuides")}</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black">{tr("astrologersTitle")}</h1>
@@ -21,6 +21,6 @@ export function AstrologersPageContent({ profiles }: { profiles: MarketplaceAstr
         </div>
         <AstrologerListing profiles={profiles} />
       </Section>
-    </main>
+    </div>
   );
 }

@@ -70,7 +70,7 @@ export default async function AstrologerDashboardPage() {
   const status = activeProfile?.status ?? "DRAFT";
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <div className="relative overflow-hidden rounded-[28px] border border-[#d4af37]/25 bg-gradient-to-br from-[#102d4c] via-[#0b2441] to-[#07172b] p-6 shadow-[0_24px_60px_rgba(2,12,30,.25)] sm:p-8">
           <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[#d4af37]/10 blur-3xl" />
@@ -192,7 +192,7 @@ export default async function AstrologerDashboardPage() {
           </CardContent>
         </Card>
       </Section>
-    </main>
+    </div>
   );
 }
 

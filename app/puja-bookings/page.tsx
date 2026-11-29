@@ -12,9 +12,9 @@ export const dynamic="force-dynamic";
 export const metadata:Metadata={title:"My Puja Requests | Naksharix",robots:{index:false,follow:false}};
 export default async function MyPujas(){
  const user=await getCurrentUser();
- if(!user)return <main className="mx-auto max-w-3xl px-5 py-14"><h1 className="font-cinzel text-3xl">My Puja Requests</h1>
+ if(!user)return <div className="mx-auto max-w-3xl px-5 py-14"><h1 className="font-cinzel text-3xl">My Puja Requests</h1>
    <p className="mt-5">Please sign in to access your private Puja bookings.</p>
-   <Link className="mt-3 inline-block text-[#8c3044] underline" href="/login">Sign in</Link></main>;
+   <Link className="mt-3 inline-block text-[#8c3044] underline" href="/login">Sign in</Link></div>;
  let rows:Awaited<ReturnType<typeof prisma.pujaBookingRequest.findMany>>=[];
  let payments:Awaited<ReturnType<typeof prisma.payment.findMany>>=[];
  let missing=false;
@@ -32,7 +32,7 @@ export default async function MyPujas(){
    select: {id:true,reviewStatus:true,reviewedAt:true,evidenceUrl:true,traditions:true}
  }).catch(() => []) : [];
  const partnersById = new Map(partnerList.map(partner=>[partner.id,partner]));
- return <main className="min-h-screen bg-[#fffbf5] px-5 py-12 text-[#432b34]">
+ return <div className="min-h-screen bg-[#fffbf5] px-5 py-12 text-[#432b34]">
   <div className="mx-auto max-w-4xl"><h1 className="font-cinzel text-4xl font-bold">My Puja Requests</h1>
    <p className="mt-4 text-sm text-[#6b555c]">View your Puja requests, confirmed schedules and verified payments. {intake.enabled
     ? "A new request does not require payment; checkout opens only after your Pandit and ceremony time are confirmed."
@@ -88,5 +88,5 @@ export default async function MyPujas(){
     {row.status==="COMPLETED"&&row.evidenceUrl?<a href={row.evidenceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-bold text-[#7c2a3d] underline">View completion evidence</a>:null}
    </article>)}</div>
   </div>
- </main>;
+ </div>;
 }

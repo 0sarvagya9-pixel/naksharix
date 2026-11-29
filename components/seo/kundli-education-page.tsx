@@ -22,7 +22,7 @@ export function KundliEducationPage({ locale }: { locale: KundliGuideLanguage })
     isPartOf: { "@type": "WebSite", name: "Naksharix", url: canonicalSeoOrigin(env.NEXT_PUBLIC_APP_URL) }
   };
   return (
-    <main className="star-field">
+    <div className="star-field">
       <JsonLd id={"kundli-education-"+locale} data={schema} />
       <Section>
         <article className="mx-auto max-w-5xl" lang={locale}>
@@ -68,6 +68,6 @@ export function KundliEducationPage({ locale }: { locale: KundliGuideLanguage })
           {isIndexable ? <EducationalAd placement="kundli-guide" /> : null}
         </article>
       </Section>
-    </main>
+    </div>
   );
 }

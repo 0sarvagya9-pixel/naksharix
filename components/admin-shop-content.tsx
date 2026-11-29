@@ -69,7 +69,7 @@ export function AdminShopContent(){
   void persist(next,'pricesApplied');
  }
  function resetSeed(){if(inFlight.current||locked||!window.confirm(copy.confirmSeed))return;void persist(shopProducts,'seedRestored');}
- return <main className="inner-page-shell min-h-screen"><section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+ return <div className="inner-page-shell min-h-screen"><section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
   <div className="inner-section rounded-3xl border border-[#263957] p-6 md:p-8"><div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center"><div><p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#dca956]">{copy.adminCatalogue}</p><h1 className="mt-3 font-cinzel text-4xl font-black text-[#f3d382]">{copy.catalogueTitle}</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-[#a8b3c7]">{copy.catalogueIntro}</p></div>
    <div className="flex flex-wrap gap-3"><Button disabled={locked} onClick={startAdd} className="bg-[#009b72] text-white hover:bg-[#008766]"><Plus className="h-4 w-4"/>{copy.addProduct}</Button><Button variant="outline" disabled={locked} onClick={applyMissingMarketPrices}>{copy.fillPrices}</Button><Button variant="outline" disabled={locked} onClick={resetSeed}>{copy.restoreSeed}</Button></div></div>
    <p className="mt-6 rounded-2xl border border-[#263957] bg-[#111f3a]/70 p-4 text-sm text-[#a8b3c7]">{copy.imageGuidance}</p>
@@ -88,7 +88,7 @@ export function AdminShopContent(){
     {loaded&&!filtered.length?<tr><td colSpan={6} className="py-8 text-center text-[#a8b3c7]">{copy.noProducts}</td></tr>:null}
    </tbody></table></div>
   </CardContent></Card><ProductForm editing={editing} setEditing={setEditing} saveProduct={saveProduct} disabled={locked} saving={saving}/></div>
- </section></main>;
+ </section></div>;
 }
 function ProductForm({editing,setEditing,saveProduct,disabled,saving}:{editing:ShopProduct|null;setEditing:(value:ShopProduct|null)=>void;saveProduct:(event:FormEvent<HTMLFormElement>)=>void;disabled:boolean;saving:boolean}){
  const {locale}=useLanguage(),copy=shopAdminCopy(locale),[contentLocale,setContentLocale]=useState<Locale>('en');

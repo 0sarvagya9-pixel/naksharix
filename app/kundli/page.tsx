@@ -15,7 +15,7 @@ export const metadata: Metadata = seo({
 
 export default function KundliPage() {
   return (
-    <main className="inner-page-shell star-field">
+    <div className="inner-page-shell star-field">
       <EditorialServiceBanner eyebrow="HOME / BIRTH CHART" headline="Free Kundli Generator" caption="Enter your birth details for a structured traditional chart. Times, location and ephemeris settings matter." image="/naksharix/editorial-kundli.svg" imageAlt="Original Vedic birth-chart grid illustration" link="/panchang" linkLabel="Explore the Panchang" />
       <Section first>
         <h1 className="nx-gallery-kundli-inner-title font-cinzel text-3xl font-black text-[#14233a]">Kundli Generator</h1>
@@ -44,6 +44,6 @@ export default function KundliPage() {
         </div>
       </Section>
       <RelevantReportDiscovery topic="kundli" />
-    </main>
+    </div>
   );
 }

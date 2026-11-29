@@ -30,12 +30,12 @@ export default function AstrologySeoIndexPage() {
   };
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Script id="astrology-services-schema" type="application/ld+json">
         {JSON.stringify(itemListSchema)}
       </Script>
       <Section>
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">Naksharix SEO Hub</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-accent-copy">Naksharix SEO Hub</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black sm:text-5xl">Astrology Services</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 naksh-muted-text">
           Explore traditional astrology topics and available Kundli, Horoscope, Numerology, Tarot, Panchang and compatibility tools. Paid features and availability are described on their own pages.
@@ -45,10 +45,10 @@ export default function AstrologySeoIndexPage() {
             <Link key={slug} href={path}>
               <Card className="h-full border-[#D4AF37]/20 bg-[#061D3C]/80 transition hover:-translate-y-1 hover:border-[#D4AF37]/55">
                 <CardContent className="p-6">
-                  <Icon className="h-6 w-6 text-[#FFD700]" />
+                  <Icon className="h-6 w-6 nx-accent-copy" />
                   <h2 className="mt-5 font-cinzel text-xl font-bold">{keyword}</h2>
                   <p className="mt-3 text-sm leading-6 naksh-muted-text">{description}</p>
-                  <p className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#FFD700]">
+                  <p className="mt-5 inline-flex items-center gap-2 text-sm font-semibold nx-accent-copy">
                     Explore <ArrowRight className="h-4 w-4" />
                   </p>
                 </CardContent>
@@ -57,6 +57,6 @@ export default function AstrologySeoIndexPage() {
           ))}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

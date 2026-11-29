@@ -1,16 +1,9 @@
 import {z} from "zod";
-import {getAdminApiUser} from "@/lib/auth/roles";
 import {ok,fail,handleApiError,validateJson} from "@/lib/api";
 import {prisma} from "@/lib/db";
-import {env} from "@/lib/env";
+import {getBusinessOwnerAdmin as owner} from "@/lib/business-integrations/owner";
 import {businessEnabled,businessSchemaReady,tenantSelect,createTenant,revokeTenant} from "@/lib/business-integrations/ledger";
 import {tenantSchema} from "@/lib/business-integrations/input";
-async function owner(){
- const admin=await getAdminApiUser();if(!admin)return null;
- if(admin.role==="SUPER_ADMIN"||env.ADMIN_EMAIL?.toLowerCase()===admin.email.toLowerCase())return admin;
- // Match the existing single-owner admin policy; additional admins cannot approve a contract.
- const count=await prisma.user.count({where:{role:{in:["ADMIN","SUPER_ADMIN"]}}});return count===1?admin:null;
-}
 export const dynamic="force-dynamic";
 export async function GET(){
  try{if(!await owner())return fail("Forbidden",403);if(!await businessSchemaReady())return fail("Business registry unavailable.",503);

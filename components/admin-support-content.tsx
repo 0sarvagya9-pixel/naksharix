@@ -71,7 +71,7 @@ export function AdminSupportContent() {
     finally { inFlight.current = false; setSavingId(""); }
   }
 
-  return <main className="star-field"><Section>
+  return <div className="star-field"><Section>
     <div className="flex flex-wrap items-start justify-between gap-4"><div>
       <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">{copy.adminEyebrow}</p>
       <h1 className="mt-3 font-cinzel text-4xl font-black">{copy.adminTitle}</h1>
@@ -100,5 +100,5 @@ export function AdminSupportContent() {
         <p className="mt-3 text-xs naksh-muted-text">{copy.created} {supportDate(ticket.createdAt, locale)}</p>
       </CardContent></Card>;
     })}{known && !loading && tickets.length === 0 ? <p className="rounded-xl border border-[#263957] p-6 naksh-muted-text">{copy.emptyAdmin}</p> : null}</div>
-  </Section></main>;
+  </Section></div>;
 }

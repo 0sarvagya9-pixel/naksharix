@@ -136,7 +136,7 @@ body.naksh-page-bg [data-layout="editorial"] a[data-ui="button"][data-variant="d
   background:#5f1120;
 }
 /* Photo-led Puja and product listings remain real inventory from source data. */
-body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child {
+body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child {
   background-color:#14233a;
 }
 body.naksh-page-bg [data-page-kind="shop"] article,
@@ -304,13 +304,13 @@ body.naksh-page-bg [data-page-kind="consultation"] .star-field .mt-6 > p {
 
 /* Keep the real form/results immediately below the compact approved gallery hero. */
 body.naksh-page-bg [data-layout="editorial"] .nx-ed-inner-banner + section,
-body.naksh-page-bg [data-layout="editorial"] main.inner-page-shell > section:first-child {
+body.naksh-page-bg [data-layout="editorial"] .inner-page-shell > section:first-child {
   padding-top:clamp(22px,3.2vw,43px) !important;
 }
-body.naksh-page-bg [data-page-kind="kundli"] main.inner-page-shell > section :is(.text-slate-300,.text-slate-400) {
+body.naksh-page-bg [data-page-kind="kundli"] .inner-page-shell > section :is(.text-slate-300,.text-slate-400) {
   color:#515b68 !important;
 }
-body.naksh-page-bg [data-page-kind="kundli"] main.inner-page-shell > section h1.text-white {
+body.naksh-page-bg [data-page-kind="kundli"] .inner-page-shell > section h1.text-white {
   color:#14233a !important;
 }
 
@@ -440,25 +440,25 @@ body.naksh-page-bg [data-page-kind="shop"] .nx-gallery-shop-grid img {
 
 /* Puja directory above-the-fold parity with the approved page gallery.
    Keep catalogue, deity grouping, published offer status and checkout intact. */
-body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child > div.mx-auto {
+body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child > div.mx-auto {
   min-height:195px !important;
   padding-top:23px;
   padding-bottom:23px;
 }
-body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child h1 {
+body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child h1 {
   max-width:780px;
   font-family:Georgia,'Times New Roman',serif !important;
   font-size:clamp(30px,3vw,43px) !important;
   line-height:1.1;
   letter-spacing:-.03em;
 }
-body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child p {
+body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child p {
   font-size:12px;
   line-height:1.5;
   max-width:700px;
   margin-top:12px;
 }
-body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child .mt-7 {
+body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child .mt-7 {
   margin-top:15px;
 }
 body.naksh-page-bg [data-page-kind="puja"] #puja-directory {
@@ -474,11 +474,11 @@ body.naksh-page-bg [data-page-kind="puja"] #puja-directory article {
   background:#fffdf8;
 }
 @media(max-width:650px) {
- body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child > div.mx-auto {
+ body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child > div.mx-auto {
    min-height:220px !important;
    padding:22px 16px;
  }
- body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child h1 { font-size:29px !important; }
+ body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child h1 { font-size:29px !important; }
 }
 
 /* Keep genuine offers high on the first page without suppressing checkout data. */
@@ -666,35 +666,35 @@ body.naksh-page-bg [data-page-kind="consultation"] .nx-consultation-gallery-copy
 /* Keep Puja family hero consistent with the exact approved navy reference.
  * All actual ceremony photos, prices and booking actions remain in the directory.
  * The hero's duplicate buttons are surfaced by the live directory/header links. */
-body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child {
+body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child {
   /* globals.css assigns an extra 92px sticky-header offset to ALL first
    * star-field sections. Full-bleed approved hero is already below the header. */
   padding-top:0 !important;
   background:linear-gradient(108deg,#14233a 0%,#263855 74%,#564338 100%) !important;
   color:#fff;
 }
-body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child > img {
+body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child > img {
   opacity:0 !important;
 }
-body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child > div.absolute {
+body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child > div.absolute {
   background:transparent !important;
   background-image:none !important;
 }
-body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child > div.mx-auto {
+body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child > div.mx-auto {
   min-height:190px !important;
   padding:20px clamp(15px,3vw,34px) !important;
 }
-body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child .max-w-2xl {
+body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child .max-w-2xl {
   max-width:850px !important;
 }
-body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child h1 {
+body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child h1 {
   margin-top:7px !important;
   font-family:Georgia,'Times New Roman',serif !important;
   font-size:clamp(30px,3vw,41px) !important;
   line-height:1.12 !important;
   color:#fff !important;
 }
-body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child p.mt-6.max-w-xl {
+body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child p.mt-6.max-w-xl {
   display:-webkit-box;
   -webkit-box-orient:vertical;
   -webkit-line-clamp:2;
@@ -705,16 +705,16 @@ body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:firs
   line-height:1.55;
   color:#e8e6ea;
 }
-body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child .mt-7,
-body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child p.mt-6.flex {
+body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child .mt-7,
+body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child p.mt-6.flex {
   display:none;
 }
 @media(max-width:650px) {
-  body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child > div.mx-auto {
+  body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child > div.mx-auto {
     min-height:197px !important;
     padding:17px 15px !important;
   }
-  body.naksh-page-bg [data-page-kind="puja"] main.nx-puja-directory > section:first-child h1 {
+  body.naksh-page-bg [data-page-kind="puja"] .nx-puja-directory > section:first-child h1 {
     font-size:31px !important;
     line-height:1.13 !important;
   }
@@ -931,4 +931,137 @@ body.naksh-page-bg [data-page-kind="shop"] .nx-gallery-shop-grid > .inner-card:h
 body.naksh-page-bg [data-page-kind="shop"] .nx-gallery-shop-grid a[href="/cart"] {
   position: relative;
   z-index: 2;
+}
+
+
+/* Readable copy belongs to its surface. These opt-in tokens repair legacy
+ * night-palette text inside the approved cream cards, while preserving actual
+ * navy panels and the alternate theme. Scope explicit text helpers to the
+ * root content landmark so unrelated promotional/artwork colors stay intact. */
+body.naksh-page-bg {
+  --nx-readable-text: #282632;
+  --nx-readable-muted: #4d5360;
+  --nx-readable-accent: #785021;
+  --nx-readable-success: #176b3a;
+  --nx-readable-danger: #a31e36;
+  --nx-readable-surface: #fffdf9;
+  --nx-readable-subtle: #f5efe6;
+  --nx-readable-overlay: rgba(255,255,255,.52);
+}
+html.dark body.naksh-page-bg {
+  --nx-readable-text: #faf2e5;
+  --nx-readable-muted: #d0c4c0;
+  --nx-readable-accent: #f7d293;
+  --nx-readable-success: #9be3b5;
+  --nx-readable-danger: #ffb6c2;
+  --nx-readable-surface: #1d344b;
+  --nx-readable-subtle: #263f57;
+  --nx-readable-overlay: rgba(255,255,255,.04);
+}
+body.naksh-page-bg #main-content .nx-inverse-surface {
+  --nx-readable-text: #faf2e5;
+  --nx-readable-muted: #e1d8cf;
+  --nx-readable-accent: #f7d293;
+  --nx-readable-success: #9be3b5;
+  --nx-readable-danger: #ffb6c2;
+  color: var(--nx-readable-text);
+}
+body.naksh-page-bg #main-content .nx-copy { color: var(--nx-readable-text) !important; }
+body.naksh-page-bg #main-content .nx-muted-copy { color: var(--nx-readable-muted) !important; }
+body.naksh-page-bg #main-content .nx-accent-copy { color: var(--nx-readable-accent) !important; }
+body.naksh-page-bg #main-content .nx-positive-copy { color: var(--nx-readable-success) !important; }
+body.naksh-page-bg #main-content .nx-danger-copy { color: var(--nx-readable-danger) !important; }
+body.naksh-page-bg #main-content .nx-surface-panel {
+  background: var(--nx-readable-surface) !important;
+  color: var(--nx-readable-text);
+}
+body.naksh-page-bg #main-content .nx-subtle-surface {
+  background: var(--nx-readable-subtle) !important;
+  color: var(--nx-readable-text);
+}
+html.dark body.naksh-page-bg #main-content .nx-card-surface {
+  background: var(--nx-readable-surface) !important;
+  color: var(--nx-readable-text);
+}
+html.dark body.naksh-page-bg [data-layout="editorial"] header .nx-main-primary-nav > a,
+html.dark body.naksh-page-bg [data-layout="editorial"] header .nx-main-primary-nav > div > a {
+  color: #f3e7d8 !important;
+}
+html.dark body.naksh-page-bg [data-layout="editorial"] header .nx-main-primary-nav a[aria-current="page"],
+html.dark body.naksh-page-bg [data-layout="editorial"] header .nx-main-primary-nav > a:hover,
+html.dark body.naksh-page-bg [data-layout="editorial"] header .nx-main-primary-nav > div > a:hover {
+  color: #f7d293 !important;
+}
+html.dark body.naksh-page-bg #main-content [data-ui="button"][data-variant="outline"] {
+  color: #f7d293;
+  border-color: #ad9270;
+  background: transparent;
+}
+html.dark body.naksh-page-bg #main-content [data-ui="button"][data-variant="outline"]:hover {
+  background: #263f57;
+}
+html.dark body.naksh-page-bg :is(input,textarea)::placeholder {
+  color: #d0c4c0;
+  opacity: 1;
+}
+
+/* Tiny brand copy and the preferences control sit outside main content. */
+html.dark body.naksh-page-bg [data-layout="editorial"] header .naksh-brand-subtitle {
+  color: #e6c79c !important;
+}
+body.naksh-page-bg .nx-privacy-preferences {
+  color: var(--nx-readable-text);
+}
+body.naksh-page-bg .nx-privacy-panel {
+  background: var(--nx-readable-surface);
+  color: var(--nx-readable-text);
+}
+
+/* Ghost controls inherit the text of their verified dark card surface. */
+html.dark body.naksh-page-bg #main-content .nx-card-surface [data-ui="button"][data-variant="ghost"] {
+  color: var(--nx-readable-text);
+}
+html.dark body.naksh-page-bg #main-content .nx-card-surface [data-ui="button"][data-variant="ghost"]:hover {
+  background: var(--nx-readable-subtle);
+}
+
+/* Credential fields use their own paired surface inside the dark auth card.
+ * The professional-type select deliberately retains its explicit cream panel. */
+html.dark body.naksh-page-bg #main-content [data-auth-frame] .naksh-input {
+  background: var(--nx-readable-subtle) !important;
+  color: var(--nx-readable-text) !important;
+  border-color: #71829a;
+}
+html.dark body.naksh-page-bg #main-content [data-auth-frame] .naksh-input::placeholder {
+  color: var(--nx-readable-muted);
+}
+
+/* Account pages share the navy header but use a workspace layout. */
+html.dark body.naksh-page-bg [data-layout="workspace"] header .naksh-brand-subtitle {
+  color: #e6c79c !important;
+}
+html.dark body.naksh-page-bg [data-layout="workspace"] header .nx-gallery-account-button {
+  color: #f3e7d8;
+}
+html.dark body.naksh-page-bg [data-layout="workspace"] header .nx-gallery-account-button:is(:hover,:focus-visible) {
+  background: #263f57;
+  color: #f7d293;
+}
+
+/* Desktop utility icons sit directly on the navy header. The drawer has its
+ * own cream controls, so it is deliberately outside these selectors. */
+html.dark body.naksh-page-bg header .nx-header-desktop-actions button[aria-label="Toggle dark and light mode"],
+html.dark body.naksh-page-bg header .nx-header-cart {
+  color: #f7d293;
+}
+html.dark body.naksh-page-bg header .nx-header-desktop-actions button[aria-label="Toggle dark and light mode"]:is(:hover,:focus-visible),
+html.dark body.naksh-page-bg header .nx-header-cart:is(:hover,:focus-visible) {
+  background: #263f57;
+  color: #f7d293;
+}
+
+/* Inset workspaces keep their approved cream shell in both themes. Only the
+ * bare trigger uses that shell; the expanded preferences panel is self-paired. */
+body.naksh-page-bg [data-layout="workspace"]:not([data-page-kind="astrologer"]) .nx-privacy-preferences > button {
+  color: #282632;
 }

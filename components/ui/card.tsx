@@ -5,7 +5,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        "rounded-xl text-[#17181d] transition-all duration-300",
+        "nx-card-surface rounded-xl text-[var(--nx-text)] transition-all duration-300",
         className
       )}
       style={{
@@ -28,7 +28,7 @@ export function CardTitle({ className, as: Heading = "h3", ...props }: React.HTM
   return (
     <Heading
       className={cn(
-        "font-cinzel text-lg font-bold leading-none tracking-normal text-[#17181d]",
+        "font-cinzel text-lg font-bold leading-none tracking-normal text-inherit",
         className
       )}
       {...props}

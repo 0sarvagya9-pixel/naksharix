@@ -15,7 +15,7 @@ const signs = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "�
 
 export function Theme10ProductionHome() {
   return (
-    <main className="t10flat">
+    <div className="t10flat">
       <Theme10Styles />
       <section className="t10wrap">
         <div className="heroCard">
@@ -30,7 +30,7 @@ export function Theme10ProductionHome() {
         <ToolStrip />
         <InfoGrid />
       </section>
-    </main>
+    </div>
   );
 }
 

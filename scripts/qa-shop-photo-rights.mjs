@@ -116,7 +116,33 @@ assert.ok(homeHero.includes('"/zodiac-signs/"+sign.toLowerCase()+".svg"'),"ZODIA
 assert.ok(heroCss.includes(".nx-ed-cosmos-photo img { object-fit: contain"),"ZODIAC_CROPPING_REGRESSION");
 
 const learningPage=read("app/learn/page.tsx");
-assert.ok(learningPage.includes("bg-[#fffaf3]")&&learningPage.includes("text-[#422a31]")&&learningPage.includes("text-[#5f4b52]"),"LEARN_CARDS_READABILITY_MISSING");
+const readablePalette=read("app/approved-gallery-inner.css");
+assert.ok(learningPage.includes("nx-surface-panel")&&learningPage.includes("nx-muted-copy"),"LEARN_CARDS_READABLE_SURFACE_BINDING_MISSING");
+function readableTokens(selector) {
+  const block=readablePalette.slice(readablePalette.lastIndexOf(selector)).split("}")[0];
+  return Object.fromEntries([...block.matchAll(/--nx-readable-(\w+):\s*(#[0-9a-f]{6})\s*;/g)].map(([,name,value])=>[name,value]));
+}
+function luminance(hex) {
+  const [r,g,b]=hex.slice(1).match(/../g).map(channel=>parseInt(channel,16)/255).map(channel=>channel<=0.04045?channel/12.92:((channel+0.055)/1.055)**2.4);
+  return 0.2126*r+0.7152*g+0.0722*b;
+}
+function requireReadable(foreground,background,label) {
+  assert.ok(foreground&&background,"READABLE_SURFACE_TOKEN_MISSING="+label);
+  const levels=[luminance(foreground),luminance(background)].sort((a,b)=>b-a);
+  assert.ok((levels[0]+0.05)/(levels[1]+0.05)>=4.5,"LEARN_TEXT_CONTRAST_BELOW_4_5="+label);
+}
+for(const [theme,selector] of [["light","\nbody.naksh-page-bg {"],["dark","\nhtml.dark body.naksh-page-bg {"]]) {
+  const tokens=readableTokens(selector);
+  for(const role of ["text","muted","accent"])requireReadable(tokens[role],tokens.surface,theme+" "+role);
+}
+const inverse=readableTokens("body.naksh-page-bg #main-content .nx-inverse-surface {");
+for(const component of ["components/learning-self-check.tsx","components/learning-progress.tsx"]) {
+  const source=read(component);
+  assert.ok(source.includes("nx-inverse-surface")&&source.includes("nx-muted-copy"),"LEARN_NAVY_PANEL_FOREGROUND_MISSING="+component);
+}
+// The previous audit's lightest composite navy background is the stricter
+// case. Runtime axe tests separately cover loading and revealed feedback.
+for(const role of ["text","muted","accent"])requireReadable(inverse[role],"#505e72","navy "+role);
 assert.ok(read("app/consultation/page.tsx").includes("upload.wikimedia.org"),"CONSULTATION_PHOTOGRAPH_MISSING");
 assert.ok(read("components/puja/puja-services-directory.tsx").includes("object-[76%_42%]"),"PUJA_SEAMLESS_FULL_BANNER_MISSING");
 const chatUX=read("components/ai-astrologer-chat.tsx");

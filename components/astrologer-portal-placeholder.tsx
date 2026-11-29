@@ -14,7 +14,7 @@ type AstrologerPortalPlaceholderProps = {
 
 export function AstrologerPortalPlaceholder({ eyebrow, title, description, emptyText, actionHref = "/astrologer/dashboard", actionLabel = "Back to dashboard" }: AstrologerPortalPlaceholderProps) {
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">{eyebrow}</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black">{title}</h1>
@@ -27,6 +27,6 @@ export function AstrologerPortalPlaceholder({ eyebrow, title, description, empty
           </CardContent>
         </Card>
       </Section>
-    </main>
+    </div>
   );
 }

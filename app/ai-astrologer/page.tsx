@@ -34,7 +34,7 @@ const ctaClassName = "mt-auto w-full bg-[#70283d] text-[#fff9f0] hover:bg-[#5420
 
 function AiUnavailablePage() {
   return (
-    <main className="inner-page-shell star-field min-h-screen">
+    <div className="inner-page-shell star-field min-h-screen">
       <Section first>
         <div className="inner-section rounded-3xl border border-[#e6d4bd] bg-[#fffdf8] p-6 text-center md:p-10">
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-[#dac098] bg-[#f5e8d6] text-[#70283d] shadow-[0_0_34px_rgba(0,245,160,0.14)]">
@@ -54,7 +54,7 @@ function AiUnavailablePage() {
           <AlternativeCard icon={ScrollText} title="View Reports" copy="Explore available report workflows and saved Kundli reports." href="/reports" cta="Open Reports" />
         </div>
       </Section>
-    </main>
+    </div>
   );
 }
 

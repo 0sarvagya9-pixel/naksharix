@@ -37,7 +37,7 @@ export default async function PujaTopicPage({params}:Props) {
   // Previously indexed Puja details must never expose an old Book Now button
   // while paused or when a named service has no exact-topic Pandit coverage.
   if (!release.enabled || !topic || !offer) redirect("/pujas");
-  return <main className="min-h-[75vh] bg-[#fffaf4] px-5 py-12 text-[#492d33]">
+  return <div className="min-h-[75vh] bg-[#fffaf4] px-5 py-12 text-[#492d33]">
     <div className="mx-auto max-w-4xl rounded-3xl border border-[#e2c39f] bg-white p-7 md:p-12">
       <p className="text-xs font-bold uppercase tracking-widest text-[#8d5d3e]">NAKSHARIX · Puja coordination</p>
       <h1 className="mt-4 font-cinzel text-3xl font-bold md:text-5xl">{topic.name}</h1>
@@ -58,5 +58,5 @@ export default async function PujaTopicPage({params}:Props) {
       </div>
       <p className="mt-6 text-xs leading-6 text-[#765e65]">Astrological or spiritual outcomes are not guaranteed. The Pandit and ceremony are not booked until explicitly confirmed.</p>
     </div>
-  </main>;
+  </div>;
 }

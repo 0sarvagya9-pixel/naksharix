@@ -28,7 +28,7 @@ export default function AllSignsTodayHoroscopePage() {
   };
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <JsonLd id="all-signs-today-schema" data={schema} />
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">Daily Horoscope</p>
@@ -46,7 +46,7 @@ export default function AllSignsTodayHoroscopePage() {
         </div>
         <SeoInternalLinks title="Popular astrology tools" />
       </Section>
-    </main>
+    </div>
   );
 }
 

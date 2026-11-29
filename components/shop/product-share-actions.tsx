@@ -23,9 +23,9 @@ export function ProductShareActions({ name, productUrl, kind = "product" }: Prop
   }
 
   return (
-    <section className="mt-5 rounded-2xl border border-[#ddc19b] bg-[#fffaf1] p-4" aria-label={`Share this ${subject}`}>
-      <h2 className="font-cinzel text-lg font-bold text-[#702d3d]">Share this {subject}</h2>
-      <p className="mt-1 text-xs leading-5 text-[#69565a]">
+    <section className="mt-5 rounded-2xl border border-[#ddc19b] nx-surface-panel p-4" aria-label={`Share this ${subject}`}>
+      <h2 className="font-cinzel text-lg font-bold nx-accent-copy">Share this {subject}</h2>
+      <p className="mt-1 text-xs leading-5 nx-muted-copy">
         {kind === "report" ? "Share only the public report information page. Your private details and report results are not included." : "Recommend it to someone who may be interested. They can check the current product details and order themselves."}
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -47,7 +47,7 @@ export function ProductShareActions({ name, productUrl, kind = "product" }: Prop
           Copy {subject} link
         </button>
       </div>
-      <p role="status" aria-live="polite" className="mt-2 text-xs text-[#715a61]">{feedback}</p>
+      <p role="status" aria-live="polite" className="mt-2 text-xs nx-muted-copy">{feedback}</p>
     </section>
   );
 }

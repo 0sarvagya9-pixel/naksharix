@@ -17,7 +17,7 @@ export const metadata: Metadata = { ...seo({
 export default async function AskAstrologerPage() {
   const user = await getCurrentUser();
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <div className="mx-auto max-w-3xl space-y-6">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">Written Guidance</p>
@@ -47,6 +47,6 @@ export default async function AskAstrologerPage() {
           </Link>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

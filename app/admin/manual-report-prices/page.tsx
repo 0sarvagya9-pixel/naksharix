@@ -6,4 +6,4 @@ import {normalizeLocale} from "@/lib/i18n";
 import {adminCatalogueCopy} from "@/lib/admin/catalogue-copy";
 export async function generateMetadata():Promise<Metadata>{const copy=adminCatalogueCopy(normalizeLocale((await cookies()).get("naksharix-language")?.value));return {title:copy.manualTitle+" | Naksharix",robots:{index:false,follow:false}};}
 export const dynamic="force-dynamic";
-export default async function AdminReportOffersPage(){await requireAdminRole();return <main className="min-h-screen bg-[#fffbf4]"><AdminManualReportPrices/></main>}
+export default async function AdminReportOffersPage(){await requireAdminRole();return <div className="min-h-screen bg-[#fffbf4]"><AdminManualReportPrices/></div>}

@@ -13,7 +13,7 @@ export default async function PujaLaunchReadinessPage() {
   await requireAdminRole();
   const state = await getPujaLaunchState(true);
   const intake = await getPujaRequestState();
-  return <main className="min-h-[80vh] bg-[#fffaf4] px-5 py-12 text-[#412934]">
+  return <div className="min-h-[80vh] bg-[#fffaf4] px-5 py-12 text-[#412934]">
     <div className="mx-auto max-w-5xl space-y-7">
       <header className="rounded-3xl border border-[#e2c69e] bg-white p-7">
         <p className="text-xs font-bold uppercase tracking-[.2em] text-[#865146]">Naksharix · Internal operations</p>
@@ -63,5 +63,5 @@ export default async function PujaLaunchReadinessPage() {
         <Link className="underline" href="/pujas">Public Coming Soon page</Link>
       </nav>
     </div>
-  </main>;
+  </div>;
 }

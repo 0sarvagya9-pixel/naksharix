@@ -25,7 +25,7 @@ export default async function AstrologerProfilePage() {
   const activeProfile = profile ?? consultantProfile;
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <Card className="glass">
           <CardHeader>
@@ -56,6 +56,6 @@ export default async function AstrologerProfilePage() {
           </CardContent>
         </Card>
       </Section>
-    </main>
+    </div>
   );
 }

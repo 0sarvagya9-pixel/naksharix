@@ -282,7 +282,7 @@
   .nx-ed-inner-banner-body { width: calc(100% - 1.7rem); padding-block: 3rem; }
 }
 
-main.star-field > .nx-ed-inner-banner:first-child { padding-top: 0 !important; }
+.star-field > .nx-ed-inner-banner:first-child { padding-top: 0 !important; }
 
 #naksharix-mobile-sidebar .naksh-brand-subtitle { color: #74391f !important; }
 

@@ -15,7 +15,9 @@ export function classifyPujaPage(html) {
   const noindex = robots.some(tag => /\bcontent=["'][^"']*\bnoindex\b/i.test(tag));
   const paused = rendered.match(/<section\b[^>]*\baria-labelledby=["']puja-coming-soon-heading["'][^>]*>[\s\S]*?<\/section>/i)?.[0] ?? "";
   const active = /\bid=["']puja-catalogue-heading["']/i.test(rendered);
-  const modes=[...rendered.matchAll(/<main\b[^>]*\bdata-puja-mode=["']([^"']+)["']/gi)].map(x=>x[1]);
+  // The page content uses a div beneath the layout's sole main landmark.
+  // Retain legacy main markup support without changing the release-state rules.
+  const modes=[...rendered.matchAll(/<(?:main|div)\b[^>]*\bdata-puja-mode=["']([^"']+)["']/gi)].map(x=>x[1]);
   if(modes.length>1||modes.some(mode=>!["paused","request-only","active"].includes(mode)))return "invalid";
   const mode=modes[0];
   if (paused && !active && noindex && (!mode||mode==="paused") &&

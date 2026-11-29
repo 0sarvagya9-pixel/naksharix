@@ -12,7 +12,7 @@ export function AuthPageShell({mode,googleEnabled,resume,legacy=false,oauthAccou
   const loginPath=legacy?"/auth/login":"/login";
   const signupPath=legacy?"/auth/signup":"/signup";
   const pro=mode==="professional";
-  const linkStyle="text-[#176346] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  const linkStyle="nx-positive-copy underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
   return <AuthFrame title={copy[mode]}>
       {oauthAccountNotLinked?<div role="alert" className="mb-4 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm leading-6">{copy.oauth}</div>:null}
       <AuthForm mode={mode==="signup"?"signup":"login"} googleEnabled={googleEnabled} loginMode={pro?"ASTROLOGER":"USER"} showRoleCards={!pro} resumePath={resume}/>

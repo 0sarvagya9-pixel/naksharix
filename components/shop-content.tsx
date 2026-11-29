@@ -43,7 +43,7 @@ export function ShopContent() {
   }, [catalogueProducts, category, locale, purpose, query]);
 
   return (
-    <main className="inner-page-shell star-field">
+    <div className="inner-page-shell star-field">
       <Section>
         <div className="inner-section grid gap-8 rounded-3xl border border-[#263957] p-6 md:p-8 lg:grid-cols-[1fr_0.72fr]">
           <div>
@@ -104,7 +104,7 @@ export function ShopContent() {
 
         {selected ? <ProductDetails product={selected} labels={labels} locale={locale} onClose={() => setSelected(null)} /> : null}
       </Section>
-    </main>
+    </div>
   );
 }
 

@@ -62,10 +62,10 @@ export function FreeCalculatorsContent() {
   ] as const;
 
   return (
-    <main className="inner-page-shell star-field min-h-screen">
+    <div className="inner-page-shell star-field min-h-screen">
       <Section first>
         <div
-          className="inner-section rounded-3xl p-6 md:p-8"
+          className="inner-section nx-surface-panel rounded-3xl p-6 md:p-8"
           style={{
             background: "rgba(255, 255, 255, 0.74)",
             backdropFilter: "blur(10px) saturate(130%)",
@@ -73,9 +73,9 @@ export function FreeCalculatorsContent() {
             boxShadow: "inset 0 1px 0 rgba(255,255,255,0.72), 0 16px 48px rgba(0,0,0,0.14)"
           }}
         >
-          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#c98924]">{labels.eyebrow}</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-accent-copy">{labels.eyebrow}</p>
           <h1 className="mt-3 font-cinzel text-4xl font-black text-[#17181d] sm:text-5xl">{labels.title}</h1>
-          <p className="mt-4 max-w-4xl text-base leading-8 text-[#525866]">{labels.subtitle}</p>
+          <p className="mt-4 max-w-4xl text-base leading-8 nx-muted-copy">{labels.subtitle}</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {filters.map((item) => (
               <button
@@ -84,8 +84,8 @@ export function FreeCalculatorsContent() {
                 onClick={() => setFilter(item)}
                 className={`rounded-full px-4 py-2 text-sm font-semibold transition-all border ${
                   filter === item
-                    ? "border-[#c98924] bg-[#c98924]/15 text-[#c98924]"
-                    : "border-[rgba(255,255,255,0.50)] bg-[rgba(255,255,255,0.52)] text-[#525866] hover:bg-white/60"
+                    ? "border-[#c98924] bg-[#c98924]/15 text-white"
+                    : "border-[rgba(255,255,255,0.50)] bg-[var(--nx-readable-overlay)] nx-muted-copy hover:bg-[var(--nx-readable-subtle)]"
                 }`}
               >
                 {labels.filters[item]}
@@ -111,7 +111,7 @@ export function FreeCalculatorsContent() {
           })}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }
 
@@ -121,27 +121,27 @@ function CalculatorCard({ item, labels, locale }: { item: CalculatorItem; labels
     <Card className={`inner-card h-full transition-all duration-300 ${item.status === "active" ? "hover:-translate-y-1 hover:border-[#c98924]/45" : "opacity-80"}`}>
       <CardContent className="flex h-full flex-col p-5">
         <div className="flex items-start justify-between gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-xl border border-[rgba(201,137,36,0.25)] bg-[rgba(201,137,36,0.08)] text-[#c98924]">
+          <span className="grid h-11 w-11 place-items-center rounded-xl border border-[rgba(201,137,36,0.25)] bg-[rgba(201,137,36,0.08)] nx-accent-copy">
             <Icon className="h-5 w-5" />
           </span>
-          <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${item.status === "active" ? "border-[rgba(22,163,74,0.35)] bg-[rgba(22,163,74,0.06)] text-[#16a34a]" : "border-[rgba(255,255,255,0.40)] bg-[rgba(255,255,255,0.50)] text-[#525866]"}`}>
+          <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${item.status === "active" ? "border-[rgba(22,163,74,0.35)] bg-[rgba(22,163,74,0.06)] nx-positive-copy" : "border-[rgba(255,255,255,0.40)] bg-[var(--nx-readable-overlay)] nx-muted-copy"}`}>
             {item.status === "active" ? labels.active : labels.comingSoon}
           </span>
         </div>
         <h3 className="mt-4 font-cinzel text-xl font-bold text-[#17181d]">{item.title[locale]}</h3>
-        <p className="mt-2 text-sm leading-6 text-[#525866]">{item.copy[locale]}</p>
+        <p className="mt-2 text-sm leading-6 nx-muted-copy">{item.copy[locale]}</p>
         <div
           className="mt-4 rounded-xl p-3 text-xs leading-5"
           style={{
-            background: "rgba(255, 255, 255, 0.52)",
+            background: "var(--nx-readable-overlay)",
             border: "1px solid rgba(255, 255, 255, 0.50)",
-            color: "#525866"
+            color: "var(--nx-readable-muted)"
           }}
         >
           <p className="font-semibold text-[#17181d]">{labels.requiredDetails}</p>
           <p className="mt-1">{item.required[locale]}</p>
         </div>
-        <p className="mt-3 text-xs text-[#525866]">{labels.engine}: {item.engine}</p>
+        <p className="mt-3 text-xs nx-muted-copy">{labels.engine}: {item.engine}</p>
         <div className="mt-auto pt-5">
           {item.status === "active" && item.href ? (
             <Button className="w-full bg-[#c98924] text-white hover:bg-[#c98924]/90" asChild><Link href={item.href}>{labels.openCalculator}</Link></Button>

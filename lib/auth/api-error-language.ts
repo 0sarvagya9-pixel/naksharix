@@ -1,5 +1,5 @@
 import { ZodError } from "zod";
-import { fail as apiFail, handleApiError as handleCommonError } from "@/lib/api";
+import { fail as apiFail, handleApiError as handleCommonError, InvalidJsonBodyError } from "@/lib/api";
 import { normalizeLocale } from "@/lib/i18n";
 import { authFormCopy } from "@/lib/auth/auth-form-copy";
 import { passwordRecoveryCopy } from "@/lib/auth/password-recovery-copy";
@@ -35,6 +35,7 @@ export function authErrorResponses(request: Request) {
     },
     handleApiError(error: unknown) {
       if (locale === "en") return handleCommonError(error);
+      if (error instanceof InvalidJsonBodyError) return apiFail(auth.input, 400);
       if (error instanceof ZodError) {
         const fields: Record<string, string> = {
           name: auth.name, email: auth.email, code: otp.invalidCode, token: recovery.invalid,

@@ -14,7 +14,7 @@ export const metadata: Metadata = seo({
 
 export default function NakshatraIndexPage() {
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <h1 className="font-cinzel text-4xl font-black">27 Nakshatra Pages</h1>
         <p className="mt-4 max-w-3xl naksh-muted-text">Explore lunar mansion meanings and connect them with Kundli, horoscope, and AI guidance workflows.</p>
@@ -31,6 +31,6 @@ export default function NakshatraIndexPage() {
           ))}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

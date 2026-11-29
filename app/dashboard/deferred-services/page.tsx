@@ -14,5 +14,5 @@ export default async function Page(){
   const user=await getCurrentUser();
   if(!user||user.role!=="USER"||user.isAdminLogin)redirect("/dashboard");
   const c=deferredCopy(await locale());
-  return <main className="mx-auto max-w-2xl p-6"><h1 className="text-2xl font-semibold">{c.pageTitle}</h1><p className="my-4">{c.intro}</p><DeferredServiceRequestForm/>{process.env.DEFERRED_SERVICE_OPERATIONS_ENABLED==='true'?<DeferredServiceAllocations/>:null}</main>;
+  return <div className="mx-auto max-w-2xl p-6"><h1 className="text-2xl font-semibold">{c.pageTitle}</h1><p className="my-4">{c.intro}</p><DeferredServiceRequestForm/>{process.env.DEFERRED_SERVICE_OPERATIONS_ENABLED==='true'?<DeferredServiceAllocations/>:null}</div>;
 }

@@ -31,7 +31,30 @@
   },
   "packageManager": "npm@10.9.3",
   "engines": {
-    "node": ">=20.19.0",
+    "node": ">=20.19.4",
     "npm": ">=10.9.0"
+  },
+  "overrides": {
+    "brace-expansion@^1.1.7": "1.1.22",
+    "@expo/metro-config": {
+      "postcss": "8.5.34"
+    },
+    "metro": "0.83.8",
+    "metro-babel-transformer": "0.83.8",
+    "metro-cache": "0.83.8",
+    "metro-cache-key": "0.83.8",
+    "metro-config": "0.83.8",
+    "metro-core": "0.83.8",
+    "metro-file-map": "0.83.8",
+    "metro-minify-terser": "0.83.8",
+    "metro-resolver": "0.83.8",
+    "metro-runtime": "0.83.8",
+    "metro-source-map": "0.83.8",
+    "metro-symbolicate": "0.83.8",
+    "metro-transform-plugins": "0.83.8",
+    "metro-transform-worker": "0.83.8",
+    "glob@^13.0.0": "14.0.2",
+    "minimatch@^9.0.0": "11.0.1",
+    "minimatch@^10.2.2": "11.0.1"
   }
 }

@@ -11,7 +11,7 @@ export const metadata: Metadata = seo({
 
 export default function AdvertisingPage() {
   return (
-    <main className="mx-auto w-full max-w-4xl px-5 py-14 text-[var(--nx-text)]">
+    <div className="mx-auto w-full max-w-4xl px-5 py-14 text-[var(--nx-text)]">
       <article className="rounded-xl border border-amber-500/20 bg-white/75 p-7 shadow-sm sm:p-10">
         <p className="text-sm font-semibold uppercase tracking-wider">Advertising disclosure</p>
         <h1 className="mt-3 text-3xl font-bold">Advertising and privacy on Naksharix</h1>
@@ -24,6 +24,6 @@ export default function AdvertisingPage() {
         <h2 className="mt-8 text-xl font-semibold">Advertising questions</h2>
         <p className="mt-3 leading-7">Contact <a href="mailto:care@naksharix.com" className="underline">care@naksharix.com</a>. Never send passwords, OTPs or banking credentials.</p>
       </article>
-    </main>
+    </div>
   );
 }

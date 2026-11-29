@@ -35,7 +35,7 @@ export default async function CommerceEnquiryPage({
           note: "India reference date: " + e.date + ". Local tithi and availability must be confirmed." }))
     ];
   return (
-    <main className="star-field min-h-screen bg-[#fffaf3]">
+    <div className="star-field min-h-screen bg-[#fffaf3]">
       <Section>
         <div className="mx-auto max-w-3xl">
           <p className="text-sm uppercase tracking-[0.2em] text-[#8e3442]">Verified operations first</p>
@@ -54,6 +54,6 @@ export default async function CommerceEnquiryPage({
             </div>}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

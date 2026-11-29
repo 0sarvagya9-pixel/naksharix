@@ -46,7 +46,7 @@ export function AdminShippingRates(){
   finally{inFlight.current=false;setBusy(false);}
  }
  const disabled=busy||uncertain||!loaded;
- return <main className="mx-auto max-w-7xl space-y-6 px-5 py-10 text-[#3c2730]">
+ return <div className="mx-auto max-w-7xl space-y-6 px-5 py-10 text-[#3c2730]">
   <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="font-cinzel text-3xl font-bold">{copy.shippingTitle}</h1><Link href="/admin/shop-orders" className="rounded-xl border px-4 py-3 text-sm font-bold">{copy.backOrders}</Link></div>
   <p className="max-w-4xl text-sm leading-6">{copy.shippingIntro}</p>
   <button type="button" disabled={busy||loading} onClick={()=>void refresh()} className="rounded-xl border px-4 py-3 text-sm font-bold">{loading?copy.refreshing:copy.refresh}</button>
@@ -72,5 +72,5 @@ export function AdminShippingRates(){
   </fieldset></form>:null}
   {loaded?<><h2 className="font-cinzel text-xl font-bold">{copy.savedRates} ({rates.length})</h2>{!rates.length?<p className="rounded-xl border bg-white p-5 text-sm">{copy.noRates}</p>:null}
   <div className="grid gap-4 md:grid-cols-2">{rates.map(rate=><article key={rate.id} className="rounded-xl border border-[#e5cfb3] bg-white p-5"><p className="font-bold">{countryName(rate.country)} · {products.find(product=>product.id===rate.productId)?.names?.[locale]||products.find(product=>product.id===rate.productId)?.name||rate.productId}</p><p className="mt-2 text-sm">{copy.postalRegion}: {rate.postalPrefix||copy.wholeCountry} · {rate.maxQuantity} {copy.units}</p><p className="mt-2 text-sm">{money(rate.shippingPaisePerUnit)} {copy.perUnit} · {copy.tax}: {money(rate.taxPaisePerUnit)}</p><p className="mt-2 text-sm">{rate.carrier} · {rate.active&&Date.parse(rate.expiresAt)>Date.now()?copy.published:copy.inactiveExpired} · {copy.expiry}: {fulfilmentDate(rate.expiresAt,locale)}</p><button type="button" disabled={disabled} onClick={()=>edit(rate)} className="mt-3 rounded-lg border px-4 py-2 text-sm font-bold">{copy.editRateAction}</button></article>)}</div></>:null}
- </main>;
+ </div>;
 }

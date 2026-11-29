@@ -13,7 +13,7 @@ export async function generateMetadata():Promise<Metadata>{const copy=await page
 
 export default async function AdminPujaPartnersPage() {
   await requireAdminRole();const copy=await pageCopy();
-  return <main className="star-field"><Section>
+  return <div className="star-field"><Section>
     <div className="max-w-5xl">
       <h1 className="font-cinzel text-3xl font-black">{copy.partnerTitle}</h1>
       <p className="mt-3 text-sm naksh-muted-text">
@@ -21,5 +21,5 @@ export default async function AdminPujaPartnersPage() {
       </p>
       <AdminPujaPartners />
     </div>
-  </Section></main>;
+  </Section></div>;
 }

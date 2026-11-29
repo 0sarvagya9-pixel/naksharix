@@ -86,7 +86,7 @@ export function AdminConsultationsContent({ initialBookings, initialAvailable = 
   }
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">{copy.admin}</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black">{copy.consultationTitle}</h1>
@@ -199,6 +199,6 @@ export function AdminConsultationsContent({ initialBookings, initialAvailable = 
           ) : null}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

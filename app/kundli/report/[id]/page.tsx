@@ -23,7 +23,7 @@ export default async function SavedKundliReportPage({ params }: { params: Params
   const isUnlocked=access==="UNLOCKED";
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <SavedKundliReportView
           report={saved.reportJson as Record<string, unknown>}
@@ -34,6 +34,6 @@ export default async function SavedKundliReportPage({ params }: { params: Params
           paymentReviewRequired={access==="REVIEW"}
         />
       </Section>
-    </main>
+    </div>
   );
 }

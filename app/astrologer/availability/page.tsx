@@ -21,7 +21,7 @@ export default async function AstrologerAvailabilityPage() {
   const profile = await prisma.astrologerProfile.findUnique({ where: { userId: user.id }, include: { slots: { orderBy: [{ dayOfWeek: "asc" }, { startTime: "asc" }] } } });
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <Card className="glass">
           <CardHeader><p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">{copy.availabilityEyebrow}</p><CardTitle className="font-cinzel text-3xl">{copy.availabilityTitle}</CardTitle><p className="text-sm naksh-muted-text">{copy.availabilityIntro}</p></CardHeader>
@@ -32,6 +32,6 @@ export default async function AstrologerAvailabilityPage() {
           </CardContent>
         </Card>
       </Section>
-    </main>
+    </div>
   );
 }

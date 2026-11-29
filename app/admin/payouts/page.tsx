@@ -26,7 +26,7 @@ export default async function AdminPayoutsPage() {
   }).filter((row) => row.pending > 0);
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">Finance Ops</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black">Admin Payout Dashboard</h1>
@@ -57,6 +57,6 @@ export default async function AdminPayoutsPage() {
           ))}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

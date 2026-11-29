@@ -66,9 +66,9 @@ export function middleware(request: NextRequest) {
   // A legacy public application URL must never render the private portal layout.
   // All professional account creation uses the existing verified signup flow.
   if (pathname === "/astrologer/onboarding" || pathname === "/astrologer/onboarding/") {
-    const applicationUrl = request.nextUrl.clone();
-    applicationUrl.pathname = "/join-astrologer";
-    applicationUrl.search = "";
+    const applicationUrl = new URL("/signup", request.url);
+    applicationUrl.searchParams.set("role", "professional");
+    applicationUrl.searchParams.set("redirectTo", "/astrologer/profile");
     return NextResponse.redirect(applicationUrl, 307);
   }
 

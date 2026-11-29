@@ -65,9 +65,9 @@ export default function GunaMilanCalculatorPage() {
           <li>Keep another person&apos;s private birth details confidential, and only use them with permission.</li>
         </ul>
         <nav aria-label="Related matching resources" className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
-          <Link href="/blog/kundli-matching-score" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#8c571a] underline">Read the Guna Milan explanation</Link>
-          <Link href="/kundli-matching" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#8c571a] underline">Explore matching tools</Link>
-          <Link href="/learn/kundli-explained" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#8c571a] underline">Learn about birth charts</Link>
+          <Link href="/blog/kundli-matching-score" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#785021] underline">Read the Guna Milan explanation</Link>
+          <Link href="/kundli-matching" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#785021] underline">Explore matching tools</Link>
+          <Link href="/learn/kundli-explained" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#785021] underline">Learn about birth charts</Link>
         </nav>
       </section>
     </>

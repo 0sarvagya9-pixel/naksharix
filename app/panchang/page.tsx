@@ -69,7 +69,7 @@ export default async function PanchangPage({
   ];
 
   return (
-    <main className="inner-page-shell min-h-screen">
+    <div className="inner-page-shell min-h-screen">
       <Section first>
         {/* Hero header */}
         <div className="glass-panel rounded-3xl p-6 md:p-10 mb-8">
@@ -228,7 +228,7 @@ export default async function PanchangPage({
         </section>
 
       </Section>
-    </main>
+    </div>
   );
 }
 

@@ -61,18 +61,18 @@ export function LearningProgress() {
   }
 
   return (
-    <section aria-label="Personal free lesson progress" className="mt-8 rounded-2xl border border-[#D4AF37]/25 bg-[#061D3C]/70 p-6">
-      <h2 className="font-cinzel text-xl font-bold">Your learning progress</h2>
-      {!loaded ? <p role="status" className="mt-3 text-sm naksh-muted-text">Checking your lessons...</p> : null}
+    <section aria-label="Personal free lesson progress" className="nx-inverse-surface mt-8 rounded-2xl border border-[#D4AF37]/25 bg-[#061D3C]/70 p-6">
+      <h2 className="font-cinzel text-xl font-bold nx-copy">Your learning progress</h2>
+      {!loaded ? <p role="status" className="mt-3 text-sm nx-muted-copy">Checking your lessons...</p> : null}
       {signedOut && loaded ? (
-        <p className="mt-3 text-sm naksh-muted-text">
-          <Link className="font-semibold text-[#FFD700] underline" href="/auth/login?next=%2Flearn">Sign in</Link>
+        <p className="mt-3 text-sm nx-muted-copy">
+          <Link className="font-semibold nx-accent-copy underline" href="/auth/login?next=%2Flearn">Sign in</Link>
           {" "}to save your own lesson completion.
         </p>
       ) : null}
       {!signedOut && loaded && !error ? (
         <div className="mt-4 space-y-3">
-          <p className="text-sm naksh-muted-text">
+          <p className="text-sm nx-muted-copy">
             {completed.length} of {FREE_LESSON_IDS.length} free lessons marked complete.
             These are self-reported checkpoints, not exams or certificates.
           </p>
@@ -87,7 +87,7 @@ export function LearningProgress() {
           <Button size="sm" variant="outline" asChild><Link href="/free-calculators">Explore calculators</Link></Button>
         </div>
       ) : null}
-      {error ? <p role="status" className="mt-3 text-sm text-[#FFD700]">{error}</p> : null}
+      {error ? <p role="status" className="mt-3 text-sm nx-accent-copy">{error}</p> : null}
     </section>
   );
 }

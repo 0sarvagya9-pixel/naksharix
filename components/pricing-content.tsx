@@ -76,7 +76,7 @@ export function PricingContent({ pujaPriceLabel, pujaEnabled }: { pujaPriceLabel
             <CardHeader>
               <Icon className="h-7 w-7 text-[#00f5a0]" />
               <CardTitle as="h2" className="mt-4 font-cinzel">{title}</CardTitle>
-              <p className="cosmic-gold-text text-xl font-black">{id === "pujas" ? pujaPriceLabel : price}</p>
+              <p className="nx-accent-copy text-xl font-black">{id === "pujas" ? pujaPriceLabel : price}</p>
               <p className="text-sm leading-6 naksh-muted-text">{id==="pujas" && !pujaEnabled ? "Puja bookings and online payments are paused until verified Pandits are available. No advance payment is due." : description}</p>
             </CardHeader>
             <CardContent className="flex h-full flex-col">

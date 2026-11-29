@@ -33,7 +33,7 @@ export default function KundliMilanHindiPage() {
     { title: "व्यावहारिक दृष्टिकोण", description: "आपसी संवाद, सम्मान और सहमति को निर्णय में प्राथमिकता दें।" }
   ];
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <JsonLd id="kundli-milan-hi-schema" data={schema} />
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">विवाह और ज्योतिष</p>
@@ -78,6 +78,6 @@ export default function KundliMilanHindiPage() {
         <OptionalReportNextStep reportSlug="couple-kundli" locale="hi" />
         <SeoInternalLinks title="कुंडली और विवाह से जुड़े पेज" />
       </Section>
-    </main>
+    </div>
   );
 }

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Diagnostic transcription of the products used by the two original strict-reference dates. These are not replacement expected strengths or a production mean model.",
+  "source": "https://astrojyotish.info/pdf/graha-bhava-balas.pdf",
+  "sourceTitle": "B. V. Raman, Graha and Bhava Balas",
+  "inspectedOn": "2026-11-29",
+  "locators": {
+    "Sun": {"table": "IV", "physicalPage": 117, "printedPage": 112},
+    "Mars": {"table": "V", "physicalPage": 118, "printedPage": 113},
+    "Jupiter": {"table": "VI", "physicalPage": 119, "printedPage": 114},
+    "Saturn": {"table": "VII", "physicalPage": 120, "printedPage": 115},
+    "Mercury": {"table": "VIII", "physicalPage": 121, "printedPage": 116},
+    "Venus": {"table": "IX", "physicalPage": 122, "printedPage": 117}
+  },
+  "transcriptionPolicy": "Visually read the source PDF pages, retaining inconsistent printed cells. Sun/Mars tens are ten times their printed unit entry, as prescribed by articles 94/96. Fractional days multiply the printed one-day entry. No suspect cell is silently corrected. The Venus correction follows Table IX; article 103 prints a different coefficient, already documented in the existing motional provenance review.",
+  "printedOneDayProduct": {"Sun": 0.9856, "Mars": 0.524, "Jupiter": 0.08, "Saturn": 0.03, "Mercury": 4.09, "Venus": 1.60},
+  "productOrder": [10000, 1000, 100, 10, 1],
+  "fullUnitRoundingOrTruncationBoundDegrees": {"Sun": 0.0015, "Mars": 0.042, "Jupiter": 0.06, "Saturn": 0.06, "Mercury": 0.06, "Venus": 0.06},
+  "boundDerivation": "Conservative full printed-unit error, allowing rounding or truncation: Sun 3*0.0001+10*0.0001+0.0001+0.0001=0.0015; Mars 3*0.01+10*0.001+0.001+0.001=0.042; other planets five 0.01 products plus at most 0.01 for the fractional-day product=0.06. This bounds ordinary precision loss, not inconsistent table entries.",
+  "charts": [
+    {
+      "date": "1979-08-23",
+      "integerDays": 29088,
+      "digits": [2, 9, 0, 8, 8],
+      "products": {
+        "Sun": [272.0531, 230.4239, 0, 78.848, 7.8848],
+        "Mars": [40.39, 36.17, 0, 41.92, 4.192],
+        "Jupiter": [221.96, 78.87, 0, 6.65, 0.66],
+        "Saturn": [308.79, 300.95, 0, 2.68, 0.27],
+        "Mercury": [126.36, 110.86, 0, 327.38, 32.74],
+        "Venus": [2.93, 19.32, 0, 128.17, 12.82]
+      }
+    },
+    {
+      "date": "2025-01-01",
+      "integerDays": 45655,
+      "digits": [4, 5, 6, 5, 5],
+      "products": {
+        "Sun": [184.1062, 248.0133, 231.3616, 49.28, 4.928],
+        "Mars": [80.78, 100.10, 314.41, 26.20, 2.620],
+        "Jupiter": [83.85, 55.48, 42.86, 4.15, 0.41],
+        "Saturn": [257.57, 167.20, 20.06, 1.67, 0.17],
+        "Mercury": [252.72, 301.59, 295.39, 204.62, 20.46],
+        "Venus": [5.86, 90.73, 241.29, 80.11, 8.01]
+      }
+    }
+  ],
+  "admission": {"qualification": "DIAGNOSTIC_ONLY", "replacementExpectedValues": false, "publicEnabled": false, "expertCertified": false}
+}

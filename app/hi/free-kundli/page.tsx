@@ -29,7 +29,7 @@ export default function FreeKundliHindiPage() {
   };
   const topics = ["जन्म विवरण", "ग्रह स्थिति", "लग्न", "दशा और पंचांग"];
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <JsonLd id="free-kundli-hi-schema" data={schema} />
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">फ्री कुंडली</p>
@@ -78,6 +78,6 @@ export default function FreeKundliHindiPage() {
         <OptionalReportNextStep reportSlug="premium-kundli" locale="hi" />
         <SeoInternalLinks title="कुंडली और ज्योतिष के अन्य उपयोगी पेज" />
       </Section>
-    </main>
+    </div>
   );
 }

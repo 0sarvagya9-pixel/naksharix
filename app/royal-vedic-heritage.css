@@ -191,10 +191,10 @@ body.naksh-page-bg .nx-reference-promo a {
 .nx-editorial .nx-ed-text-link { color: var(--royal-wine) !important; }
 
 /* Token-level legibility fixes from the real browser/axe audit. */
-body.naksh-page-bg [data-layout="editorial"] [class*="text-[#b8862e]"] {
+body.naksh-page-bg [data-layout="editorial"] [class~="text-[#b8862e]"] {
   color: #805520 !important;
 }
-body.naksh-page-bg [data-layout="editorial"] [class*="text-[#9b6e36]"] {
+body.naksh-page-bg [data-layout="editorial"] [class~="text-[#9b6e36]"] {
   color: #80531f !important;
 }
 body.naksh-page-bg [data-layout="editorial"] :is(a,button)[class*="bg-[#b8862e]"],
@@ -339,10 +339,10 @@ body.naksh-page-bg [data-layout="editorial"] .nx-ed-inner-banner-copy :is(h1,h3)
   color: #fff9ef !important;
   text-shadow: 0 2px 16px rgba(18, 9, 14, .28);
 }
-body.naksh-page-bg footer .mt-3.text-xs.leading-6[style] {
+html:not(.dark) body.naksh-page-bg footer .mt-3.text-xs.leading-6[style] {
   color: #51454a !important;
 }
-body.naksh-page-bg [data-layout="editorial"] [class*="text-[#c98924]"] {
+body.naksh-page-bg [data-layout="editorial"] [class~="text-[#c98924]"] {
   color: #81551e !important;
 }
 body.naksh-page-bg [data-layout="editorial"] .nx-ed-inner-banner :is(p,span,a) {

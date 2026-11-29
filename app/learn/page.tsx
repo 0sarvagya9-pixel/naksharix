@@ -71,7 +71,7 @@ const lessons = [
 export default async function LearnPage() {
   const course=(await availablePackageOffers()).find(o=>o.key==="astrology-course");
   return (
-    <main className="star-field">
+    <div className="star-field">
       <EditorialServiceBanner eyebrow="THE LEARNING LIBRARY"
         headline="Wisdom starts with curiosity"
         caption="Learn the foundations of Kundli, Panchang, Nakshatras and Dasha in four self-study lessons. No paid course or qualification is implied."
@@ -79,7 +79,7 @@ export default async function LearnPage() {
         link="/free-calculators" linkLabel="Explore the free calculators" />
       <Section>
         <div className="mx-auto max-w-5xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">Free Learning Library</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-accent-copy">Free Learning Library</p>
           <h1 className="mt-3 font-cinzel text-4xl font-black">Understand Vedic Astrology</h1>
           <p className="mt-4 max-w-3xl text-base leading-8 naksh-muted-text">
             Four original, introductory lessons to help you understand the vocabulary,
@@ -89,11 +89,11 @@ export default async function LearnPage() {
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
             {lessons.map((lesson) => (
               <article id={lesson.id} key={lesson.id}
-                className="rounded-2xl border border-[#e4bf86] bg-[#fffaf3] p-6 shadow-sm">
-                <span className="text-xs font-bold tracking-[0.2em] text-[#8d3742]">LESSON {lesson.number}</span>
+                className="rounded-2xl border border-[#e4bf86] nx-surface-panel p-6 shadow-sm">
+                <span className="text-xs font-bold tracking-[0.2em] nx-accent-copy">LESSON {lesson.number}</span>
                 <h2 className="mt-2 font-cinzel text-2xl font-black text-[#422a31]">{lesson.name}</h2>
-                <p className="mt-3 text-sm leading-7 text-[#5f4b52]">{lesson.summary}</p>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-[#5f4b52] marker:text-[#9b3548]">
+                <p className="mt-3 text-sm leading-7 nx-muted-copy">{lesson.summary}</p>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 nx-muted-copy marker:text-[#9b3548]">
                   {lesson.ideas.map((idea) => <li key={idea}>{idea}</li>)}
                 </ul>
                 <Link href={lesson.href} className="mt-5 inline-block rounded-lg bg-[#f4c77c] px-4 py-3 text-sm font-bold text-[#41202b] hover:bg-[#ffdc9f]">
@@ -102,9 +102,9 @@ export default async function LearnPage() {
               </article>
             ))}
           </div>
-          <section className="mt-10 rounded-2xl border border-[#e4bf86] bg-[#fffaf3] p-6" aria-labelledby="deeper-reading">
+          <section className="mt-10 rounded-2xl border border-[#e4bf86] nx-surface-panel p-6" aria-labelledby="deeper-reading">
             <h2 id="deeper-reading" className="font-cinzel text-2xl font-black text-[#422a31]">Explore in-depth free guides</h2>
-            <p className="mt-2 text-sm leading-7 text-[#5f4b52]">
+            <p className="mt-2 text-sm leading-7 nx-muted-copy">
               Start with a question, learn the traditional method, then try its calculator. No account or purchase is required to read these guides.
             </p>
             <ul className="mt-4 grid gap-3 md:grid-cols-2">
@@ -120,12 +120,12 @@ export default async function LearnPage() {
                 { href: "/blog/personalized-astrology-report-delivery-guide", label: "Personalized reports: privacy, review and secure PDF delivery" }
               ].map((guide) => (
                 <li key={guide.href}>
-                  <Link href={guide.href} className="block rounded-xl border border-[#d7ab73] p-4 text-sm font-semibold text-[#532d34] underline underline-offset-4 hover:bg-[#ffefd8]">{guide.label}</Link>
+                  <Link href={guide.href} className="block rounded-xl border border-[#d7ab73] p-4 text-sm font-semibold nx-accent-copy underline underline-offset-4 hover:bg-[#ffefd8]">{guide.label}</Link>
                 </li>
               ))}
             </ul>
           </section>
-          {course?<section className="mt-8 rounded-2xl border border-[#e4bf86] bg-[#fffaf3] p-6 text-[#422a31]"><h2 className="font-cinzel text-2xl font-black">{course.title}</h2><p className="mt-3 leading-7">{course.description}</p><p className="mt-2 font-bold">{new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(course.pricePaise/100)} · One-time purchase</p><Link href="/digital-packages" className="mt-4 inline-block rounded-lg bg-[#70283d] px-4 py-3 font-semibold text-white">Review course package</Link></section>:null}
+          {course?<section className="mt-8 rounded-2xl border border-[#e4bf86] nx-surface-panel p-6 text-[#422a31]"><h2 className="font-cinzel text-2xl font-black">{course.title}</h2><p className="mt-3 leading-7">{course.description}</p><p className="mt-2 font-bold">{new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(course.pricePaise/100)} · One-time purchase</p><Link href="/digital-packages" className="mt-4 inline-block rounded-lg bg-[#70283d] px-4 py-3 font-semibold text-white">Review course package</Link></section>:null}
           <LearningSelfCheck />
           <LearningProgress />
           <div className="mt-8 rounded-xl border border-[#D4AF37]/20 p-5 text-sm leading-7 naksh-muted-text">
@@ -136,6 +136,6 @@ export default async function LearnPage() {
           </div>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

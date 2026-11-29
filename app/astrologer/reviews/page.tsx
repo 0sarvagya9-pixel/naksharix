@@ -50,7 +50,7 @@ export default async function AstrologerReviewsPage() {
   const average = summary?._avg.rating ?? 0;
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <Section>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -120,6 +120,6 @@ export default async function AstrologerReviewsPage() {
           ) : null}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

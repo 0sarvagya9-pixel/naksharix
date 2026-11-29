@@ -39,7 +39,7 @@ export default async function YearlySignPage({ params }: { params: Params }) {
   ];
 
   return (
-    <main className="star-field">
+    <div className="star-field">
       <JsonLd id={`${zodiac.slug}-2026-faq`} data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) }} />
       <Section>
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">Yearly Horoscope 2026</p>
@@ -72,6 +72,6 @@ export default async function YearlySignPage({ params }: { params: Params }) {
           ))}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }
