@@ -1,0 +1,181 @@
+
+/* One scoped overlay. Never change the established page/layout styles. */
+:global(body.naksh-page-bg) .root {
+  position: fixed;
+  z-index: 40;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--astro-keyboard-inset, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  pointer-events: none;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  isolation: isolate;
+  --astro-scheme: light;
+  --astro-bg: #fff9ee;
+  --astro-text: #202331;
+  --astro-muted: #4e4450;
+  --astro-soft: #f3ece2;
+  --astro-line: #cfaa72;
+  --astro-button: #fffaf3;
+  --astro-gold: #84511a;
+  --astro-user: #83152e;
+}
+:global(html.dark) .root {
+  --astro-scheme: dark;
+  --astro-bg: #101b2e;
+  --astro-text: #fff5e9;
+  --astro-muted: #e7d9c9;
+  --astro-soft: #223049;
+  --astro-line: #aa8653;
+  --astro-button: #172740;
+  --astro-gold: #f1d397;
+  --astro-user: #8d2442;
+}
+.root .launcher {
+  pointer-events: auto;
+  width: 190px;
+  height: 72px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  cursor: pointer;
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+  perspective: 600px;
+  -webkit-tap-highlight-color: transparent;
+}
+.wave { width: 100%; height: auto; max-height: 100%; object-fit: contain; transition: transform 260ms ease, filter 260ms ease; }
+.launcher:hover .wave, .launcher:focus-visible .wave {
+  transform: translateY(-3px) rotateX(7deg) scale(1.035);
+  filter: saturate(1.15) brightness(1.04);
+}
+.root button:focus-visible, .root a:focus-visible, .root textarea:focus-visible, .root input:focus-visible {
+  outline: 2px solid #bf8239;
+  outline-offset: 3px;
+}
+.panel {
+  pointer-events: auto;
+  width: min(440px, calc(100vw - 32px));
+  max-height: min(660px, calc(var(--astro-visible-height, 100dvh) - 108px));
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--astro-line);
+  border-radius: 26px;
+  background: var(--astro-bg);
+  color: var(--astro-text);
+  box-shadow: 0 15px 36px #24152d40, 0 2px 6px #46262c30;
+  animation: enter 180ms ease-out both;
+}
+@keyframes enter { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 13px;
+  flex-shrink: 0;
+  min-height: 76px;
+  isolation: isolate;
+  overflow: hidden;
+  /* Opaque, independent title surface: site navigation rules must not affect it. */
+  background-color: #74122f;
+  background-image: none;
+  color: #fff9f1;
+  border-bottom: 1px solid #d7b36f;
+}
+.headerArt {
+  position: absolute; z-index: -1; right: -46px; bottom: -30px;
+  width: 265px; height: 100px; pointer-events: none;
+  background: url("/images/ask-ai-astro-wave.svg") center / contain no-repeat;
+  opacity: .18;
+}
+.logo { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; }
+.titleGroup { min-width: 0; flex: 1; }
+.root .titleGroup h2 { margin: 0; color: #fff9f1; font-size: 18px; font-weight: 750; line-height: 1.2; letter-spacing: .015em; }
+.root .titleGroup p { margin: 4px 0 0; color: #fff5e9; font-size: 12px; line-height: 1.35; }
+.windowActions { display: flex; gap: 4px; flex-shrink: 0; }
+.windowActions button { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #4f0d26; color: #fff; border: 1px solid #d4a37b; cursor: pointer; }
+.windowActions button:hover { background: #37091c; }
+.body { min-height: 88px; flex: 1 1 auto; overflow-y: auto; padding: 14px 13px 9px; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.welcome { display: flex; gap: 9px; align-items: flex-start; }
+.avatar { display: grid; place-items: center; border-radius: 50%; width: 37px; height: 37px; background: radial-gradient(circle at 30% 20%, #bb6a45, #72132c 55%, #2f1020); border: 1px solid #d9b779; flex-shrink: 0; }
+.avatar img { object-fit: contain; }
+.welcome > div { padding: 11px 12px; background: var(--astro-soft); border-radius: 14px; min-width: 0; font-size: 13px; line-height: 1.5; }
+.root .welcome strong, .root .welcome p { color: var(--astro-text); }
+.root .welcome p { margin: 3px 0 0; overflow-wrap: anywhere; }
+.topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 13px 0 12px; }
+.topics button { display: flex; align-items: center; gap: 8px; justify-content: flex-start; text-align: left; min-height: 43px; padding: 8px 10px; border: 1px solid var(--astro-line); background: var(--astro-button); color: var(--astro-text); border-radius: 12px; box-shadow: 0 2px 3px #ad784719; cursor: pointer; font-size: 12px; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+.topics button svg { color: var(--astro-gold); flex-shrink: 0; }
+.topics button:hover { background: var(--astro-soft); }
+.root .hint { border: 1px solid var(--astro-line); border-radius: 12px; padding: 10px 11px; margin: 0 0 6px; background: var(--astro-soft); color: var(--astro-text); font-size: 12px; line-height: 1.5; }
+.messages { display: flex; flex-direction: column; gap: 8px; }
+.messages:not(:empty) { margin-top: 12px; }
+.userMessage, .assistantMessage { max-width: 92%; padding: 10px 12px; border-radius: 14px; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.userMessage { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--astro-user); color: #fff9f1; }
+.assistantMessage { align-self: flex-start; border-bottom-left-radius: 4px; background: var(--astro-soft); color: var(--astro-text); border: 1px solid var(--astro-line); }
+.root .userMessage p { color: #fff9f1; }
+.root .assistantMessage p { color: var(--astro-text); }
+.messages p { margin: 3px 0 0; white-space: pre-wrap; }
+.messages strong { font-size: 11px; font-weight: 750; }
+.root .loading { display: flex; align-items: center; gap: 6px; color: var(--astro-muted); font-size: 12px; }
+.loading svg, .send:disabled svg { animation: none; }
+.form { flex-shrink: 0; padding: 10px 13px 11px; border-top: 1px solid var(--astro-line); background: var(--astro-bg); }
+.statusBar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; font-size: 11px; color: var(--astro-muted); }
+.availability { flex: 1 1 145px; line-height: 1.35; }
+.textButton { display: inline-flex; align-items: center; gap: 4px; border: 0; background: transparent; padding: 4px 1px; min-height: 28px; color: var(--astro-gold); font-size: 11px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.textButton:disabled { opacity: .6; cursor: default; }
+.compose { display: flex; gap: 7px; align-items: center; }
+.fileInput { display: none; }
+.attach, .send, .attachment button { display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; }
+.attach, .attachment button { background: transparent; color: var(--astro-gold); border: 1px solid transparent; }
+.attach:hover, .attachment button:hover { background: var(--astro-soft); }
+.send { background: #82162f; color: #fff; border: 1px solid #a84b65; }
+.send:hover:not(:disabled) { background: #621024; }
+.send:disabled, .attach:disabled { opacity: .52; cursor: not-allowed; }
+.root .composerInput { display: block; color-scheme: var(--astro-scheme); min-width: 0; flex: 1; resize: vertical; min-height: 42px; max-height: 100px; padding: 10px 12px; border: 1px solid var(--astro-line); border-radius: 20px; background: var(--astro-button); color: var(--astro-text); font: inherit; font-size: 16px; line-height: 1.35; }
+:global(body.naksh-page-bg) .root .composerInput::placeholder { color: var(--astro-muted); opacity: 1; }
+.attachment { margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--astro-soft); border-radius: 9px; padding: 3px 9px; color: var(--astro-text); font-size: 12px; overflow-wrap: anywhere; }
+.attachment button { width: 34px; height: 34px; }
+.consent { margin-top: 9px; display: flex; align-items: flex-start; gap: 7px; font-size: 11px; color: var(--astro-text); line-height: 1.45; cursor: pointer; }
+.consent input { margin-top: 2px; width: 16px; height: 16px; flex-shrink: 0; accent-color: #82162f; }
+.root .error { margin: 8px 0 0; background: var(--astro-soft); color: var(--astro-text); border: 1px solid var(--astro-line); border-radius: 9px; padding: 8px; font-size: 12px; line-height: 1.4; }
+.footer { display: flex; align-items: flex-start; gap: 6px; color: var(--astro-muted); font-size: 10.5px; line-height: 1.45; margin-top: 10px; }
+.footer svg { color: var(--astro-gold); flex-shrink: 0; }
+.root .footer a { color: var(--astro-gold); font-weight: 650; text-decoration: underline; }
+@media (max-width: 600px) {
+  :global(body.naksh-page-bg) .root { right: max(10px, env(safe-area-inset-right)); bottom: calc(max(10px, env(safe-area-inset-bottom)) + var(--astro-keyboard-inset, 0px)); max-width: calc(100vw - 20px); }
+  .root .launcher { width: 132px; height: 54px; }
+  .panel { width: min(440px, calc(100vw - 20px)); max-height: min(660px, calc(var(--astro-visible-height, 100dvh) - 76px)); border-radius: 20px; }
+  .header { padding: 11px 10px; gap: 7px; min-height: 67px; }
+  .logo { width: 36px; height: 36px; }
+  .root .titleGroup h2 { font-size: 16px; }
+  .root .titleGroup p { font-size: 11px; }
+  .windowActions button { width: 34px; height: 34px; }
+  .body, .form { padding-left: 10px; padding-right: 10px; }
+  .topics button { min-height: 44px; font-size: 11px; padding: 7px; gap: 5px; }
+}
+@media (max-width: 335px) {
+  .root .titleGroup h2 { font-size: 14px; }
+  .topics button { font-size: 10.5px; }
+  .windowActions { gap: 2px; }
+  .windowActions button { width: 30px; height: 34px; }
+  .logo { width: 30px; height: 30px; }
+}
+@media (max-height: 500px) {
+  .panel { max-height: calc(var(--astro-visible-height, 100dvh) - 78px); }
+  .body { flex-shrink: 0; max-height: 220px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none; }
+  .wave { transition: none; }
+  .launcher:hover .wave, .launcher:focus-visible .wave { transform: none; }
+}

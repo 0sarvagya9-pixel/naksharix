@@ -1,0 +1,177 @@
+import { writeFile } from "node:fs/promises";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+async function setReady(page: Page, ready = true) {
+  await page.route("**/api/ai/status", route => route.fulfill({ json: { data: { enabled: ready, ready } } }));
+}
+
+test("global wave launcher has no visible text button and remains fixed during scroll", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const launcher = page.getByTestId("ask-ai-astro-launcher");
+  await expect(launcher).toBeVisible();
+  await expect(launcher).toHaveAttribute("aria-expanded", "false");
+  await expect(launcher).toHaveText("");
+  await expect(launcher.locator("img")).toHaveAttribute("src", "/images/ask-ai-astro-wave.svg");
+  await expect.poll(() => launcher.locator("img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  await page.screenshot({ path: test.info().outputPath("astro-collapsed.png") });
+  const before = await launcher.boundingBox();
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await expect.poll(async () => Math.abs((await launcher.boundingBox())!.y - before!.y)).toBeLessThan(2);
+  await page.goto("/reports", { waitUntil: "domcontentloaded" });
+  await expect(launcher).toBeVisible();
+  await page.goto("/cart", { waitUntil: "domcontentloaded" });
+  await expect(launcher).toHaveCount(0);
+  await page.goto("/login", { waitUntil: "domcontentloaded" });
+  await expect(launcher).toHaveCount(0);
+});
+
+test("floating chat preserves consent and free API contract, draft on failure and session on minimize", async ({ page, context }) => {
+  await setReady(page);
+  const origin = new URL(test.info().project.use.baseURL as string).origin;
+  await context.addCookies([{ name: "naksharix_csrf", value: "synthetic-astro-csrf", url: origin }]);
+  const requests: { body: Record<string, unknown>; csrf: string | undefined }[] = [];
+  await page.route("**/api/ai/chat", async route => {
+    requests.push({ body: route.request().postDataJSON(), csrf: route.request().headers()["x-csrf-token"] });
+    if (requests.length === 1) return route.fulfill({ status: 503, json: { error: "synthetic unavailable" } });
+    return route.fulfill({ status: 200, json: { data: { answer: "Synthetic fixture: reflective guidance.", memory: "synthetic memory", creditUsed: 0 } } });
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const launcher = page.getByTestId("ask-ai-astro-launcher");
+  await launcher.click();
+  const dialog = page.getByRole("dialog", { name: "ASK AI ASTRO" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText("AI guidance available")).toBeVisible();
+  await dialog.getByRole("button", { name: "Career & Business", exact: true }).click();
+  const input = dialog.getByRole("textbox");
+  await expect(input).toHaveValue("What should I reflect on in my career or business?");
+  await dialog.getByRole("button", { name: "Send question" }).click();
+  await expect(dialog.getByRole("alert")).toContainText("consent");
+  expect(requests).toHaveLength(0);
+  await dialog.getByRole("checkbox").check();
+  await dialog.getByRole("button", { name: "Send question" }).click();
+  await expect(dialog.getByRole("alert")).toContainText("temporarily unavailable");
+  await expect(input).toHaveValue("What should I reflect on in my career or business?");
+  expect(requests).toHaveLength(1);
+  expect(requests[0].csrf).toBe("synthetic-astro-csrf");
+  expect(requests[0].body).toMatchObject({ language: "en", consent: true, billing: "free", messages: [{ role: "user", content: "What should I reflect on in my career or business?" }] });
+  expect(requests[0].body).not.toHaveProperty("creditRequestId");
+  await dialog.getByRole("button", { name: "Send question" }).click();
+  await expect(dialog.getByText("Synthetic fixture: reflective guidance.")).toBeVisible();
+  await dialog.getByRole("button", { name: "Close Ask AI Astro" }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(launcher).toBeFocused();
+  await launcher.click();
+  await expect(dialog.getByText("Synthetic fixture: reflective guidance.")).toBeVisible();
+  await expect(dialog.getByRole("checkbox")).toBeChecked();
+  await dialog.getByRole("link", { name: "Privacy", exact: true }).click();
+  await expect(page).toHaveURL(/\/privacy-policy$/);
+  await expect(dialog.getByText("Synthetic fixture: reflective guidance.")).toBeVisible();
+  await dialog.getByRole("button", { name: "New chat" }).click();
+  await expect(dialog.getByText("Synthetic fixture: reflective guidance.")).toHaveCount(0);
+  await expect(dialog.getByRole("checkbox")).not.toBeChecked();
+  await dialog.getByRole("heading", { name: "ASK AI ASTRO" }).focus();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  expect(requests).toHaveLength(2);
+  const persisted = await page.evaluate(() => Object.values(localStorage).some(value => value.includes("synthetic memory") || value.includes("Synthetic fixture: reflective guidance.")));
+  expect(persisted).toBe(false);
+});
+
+for (const theme of ["light", "dark"] as const) {
+  test(theme + " floating chat fits a narrow viewport and handles unavailable provider", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 700 });
+    await page.addInitScript(value => localStorage.setItem("naksharix-theme", value), theme);
+    await setReady(page, false);
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.getByTestId("ask-ai-astro-launcher").click();
+    const dialog = page.getByRole("dialog", { name: "ASK AI ASTRO" });
+    await expect(dialog.getByText("AI guidance is temporarily unavailable. Your draft is kept.")).toBeVisible();
+    await expect(page.locator("html")).toHaveClass(theme === "dark" ? /\bdark\b/ : /^(?!.*\bdark\b).*$/);
+    await dialog.getByRole("textbox").fill("Synthetic draft");
+    await expect(dialog.getByRole("button", { name: "Send question" })).toBeDisabled();
+    const bounds = await dialog.boundingBox();
+    expect(bounds).not.toBeNull();
+    expect(bounds!.x).toBeGreaterThanOrEqual(0);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(375);
+    expect(bounds!.y).toBeGreaterThanOrEqual(0);
+    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(700);
+    await page.evaluate(() => document.fonts.ready);
+    await expect.poll(() => dialog.evaluate(el => getComputedStyle(el).opacity)).toBe("1");
+    const headerContrast = await dialog.locator("[data-astro-header]").evaluate(header => {
+      const rgb = (color: string) => color.match(/[\d.]+/g)!.map(Number);
+      const lum = (c: number[]) => c.slice(0, 3).map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s,v,i) => s + v * [.2126,.7152,.0722][i], 0);
+      const background = getComputedStyle(header).backgroundColor;
+      const art = header.firstElementChild!;
+      const alpha = Number(getComputedStyle(art).opacity);
+      // Conservatively measure even a fully white decorative ribbon pixel.
+      const worst = rgb(background).slice(0,3).map(v => v * (1-alpha) + 255 * alpha);
+      return [...header.querySelectorAll("h2, p")].map(el => {
+        const foreground = getComputedStyle(el).color;
+        const a = lum(rgb(foreground)), b = lum(worst);
+        return { text: el.textContent, foreground, background, decorativeOpacity: alpha, conservativeContrast: (Math.max(a,b)+.05)/(Math.min(a,b)+.05) };
+      });
+    });
+    expect(headerContrast).toHaveLength(2);
+    for (const sample of headerContrast) expect(sample.conservativeContrast, sample.text || "header").toBeGreaterThanOrEqual(4.5);
+    const composerContrast = await dialog.getByRole("textbox").evaluate(el => {
+      const rgb = (color: string) => color.match(/[\d.]+/g)!.map(Number);
+      const lum = (c: number[]) => c.slice(0, 3).map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s,v,i) => s + v * [.2126,.7152,.0722][i], 0);
+      const style = getComputedStyle(el), placeholder = getComputedStyle(el, "::placeholder");
+      const background = style.backgroundColor, bg = rgb(background), bgLum = lum(bg);
+      const measure = (color: string) => {
+        const l = lum(rgb(color));
+        return (Math.max(l,bgLum)+.05)/(Math.min(l,bgLum)+.05);
+      };
+      return { background, foreground: style.color, placeholder: placeholder.color, placeholderOpacity: Number(placeholder.opacity), backgroundOpaque: bg.length === 3 || bg[3] === 1, typedContrast: measure(style.color), placeholderContrast: measure(placeholder.color), colorScheme: style.colorScheme };
+    });
+    expect(composerContrast.backgroundOpaque).toBe(true);
+    expect(composerContrast.background).toBe(theme === "dark" ? "rgb(23, 39, 64)" : "rgb(255, 250, 243)");
+    expect(composerContrast.colorScheme).toBe(theme);
+    expect(composerContrast.placeholderOpacity).toBe(1);
+    expect(composerContrast.typedContrast).toBeGreaterThanOrEqual(4.5);
+    expect(composerContrast.placeholderContrast).toBeGreaterThanOrEqual(4.5);
+    await writeFile(test.info().outputPath(theme + "-astro-composer-contrast.json"), JSON.stringify(composerContrast, null, 2));
+    await page.screenshot({ path: test.info().outputPath(theme + "-astro-expanded.png") });
+    await writeFile(test.info().outputPath(theme + "-astro-header-contrast.json"), JSON.stringify(headerContrast, null, 2));
+    const audit = await new AxeBuilder({ page }).include('[data-astro-panel]').withRules(["color-contrast", "button-name", "label"]).analyze();
+    await writeFile(test.info().outputPath(theme + "-astro-axe.json"), JSON.stringify({ violations: audit.violations, incomplete: audit.incomplete }, null, 2));
+    expect(audit.violations, JSON.stringify(audit.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })))).toEqual([]);
+    await dialog.getByRole("button", { name: "Close Ask AI Astro" }).click();
+    await page.getByTestId("ask-ai-astro-launcher").click();
+    await expect(dialog.getByRole("textbox")).toHaveValue("Synthetic draft");
+    expect(errors).toEqual([]);
+  });
+}
+
+test("plain-text attachments remain local until explicit consent and can be removed", async ({ page, context }) => {
+  await setReady(page);
+  const origin = new URL(test.info().project.use.baseURL as string).origin;
+  await context.addCookies([{ name: "naksharix_csrf", value: "synthetic-astro-csrf", url: origin }]);
+  const requests: Record<string, unknown>[] = [];
+  await page.route("**/api/ai/chat", route => {
+    requests.push(route.request().postDataJSON());
+    return route.fulfill({ json: { data: { answer: "Synthetic text attachment fixture.", creditUsed: 0 } } });
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.getByTestId("ask-ai-astro-launcher").click();
+  const dialog = page.getByRole("dialog", { name: "ASK AI ASTRO" });
+  await expect(dialog.getByText("AI guidance available")).toBeVisible();
+  const file = dialog.locator('input[type="file"]');
+  await file.setInputFiles({ name: "example.txt", mimeType: "text/plain", buffer: Buffer.from("Synthetic chart note.") });
+  await expect(dialog.getByText("Text attachment: example.txt")).toBeVisible();
+  expect(requests).toHaveLength(0);
+  await dialog.getByRole("button", { name: "Remove attachment" }).click();
+  await expect(dialog.getByText("Text attachment: example.txt")).toHaveCount(0);
+  await file.setInputFiles({ name: "example.txt", mimeType: "text/plain", buffer: Buffer.from("Synthetic chart note.") });
+  await expect(dialog.getByText("Text attachment: example.txt")).toBeVisible();
+  await dialog.getByRole("textbox").fill("Explain the supplied note.");
+  await dialog.getByRole("checkbox").check();
+  await dialog.getByRole("button", { name: "Send question" }).click();
+  await expect(dialog.getByText("Synthetic text attachment fixture.")).toBeVisible();
+  expect(requests).toHaveLength(1);
+  expect(requests[0]).toMatchObject({ consent: true, billing: "free", messages: [{ role: "user", content: "Explain the supplied note.\n\nText attachment:\nSynthetic chart note." }] });
+});
