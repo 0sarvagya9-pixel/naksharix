@@ -1,0 +1,14 @@
+{
+  "enabled": false,
+  "cycleId": "REPLACE-ME",
+  "verifiedAt": null,
+  "expiresAt": null,
+  "remainingCents": 0,
+  "approvedCycleCapCents": 0,
+  "approvedDailyCapCents": 0,
+  "sameLinkedOrganization": false,
+  "autoRechargeOff": false,
+  "noPaidBillingOrBalance": false,
+  "hardSpendLimitConfigured": false,
+  "currentPricingVerified": false
+}

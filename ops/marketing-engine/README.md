@@ -1,0 +1,31 @@
+# NAKSHARIX AI marketing engine — isolated setup
+
+Status: draft-only source implementation, independent of the production website. No automatic publishing, external email sending, ads, price changes, or database writes. No credentials in Git. Existing GSC/OpenSEO, Metricool Instagram, Brevo free account, and payment reconciliation are separate integrations.
+
+## Start
+Node.js 22+; no dependencies. From the repo root:
+
+    node --test ops/marketing-engine/engine.test.mjs
+    node ops/marketing-engine/engine.mjs --dry-run
+
+The campaign queue is based on actual final Search Console data for 31 October–27 November 2026: 29 clicks / 1089 impressions. Existing 10,000 verified paid report purchase target. Not a sales guarantee.
+
+## Safe API activation
+1. Confirm the linked API organization's **active promotional grant, remaining balance, expiry and no separate paid balance/billing** in https://platform.openai.com/settings/organization/billing/overview. No auto recharge, no top-ups. Set an enforced spend limit and retain a buffer. Alerts alone are not limits; external calls by other workloads can consume credits.
+2. Use only the existing owner-authorized project key via a private OS environment or secure secret manager as NAKSHARIX_MARKETING_OPENAI_API_KEY. Never paste it in source or outputs. If a key has been exposed, rotate it before production use; no replacement is created by this setup.
+3. Use a private persistent NX_MARKETING_STATE_DIR directory. Copy grant.example.json there as grant.json. Enter the verified cycle ID, timestamps, remaining cents, caps, and actual confirmations. Do not enable until these are true. Initial proposed maximum: USD 1/day and USD 20/cycle; lower limits are accepted. This is a conservative local reservation cap, not a provider billing guarantee. The owner must verify actual grant and price for the chosen model.
+4. Run one job explicitly, e.g.:
+
+    node ops/marketing-engine/engine.mjs --execute --job seo-numerology-en
+
+The engine reserves budget before the request and never retries automatically. Unknown outcomes retain the reservation and stop all further requests until reviewed. Use one runner and one persistent directory; do not copy/reset the ledger or delete locks without reconciling outstanding requests. For credit-only operation, keep the linked organization on the promotional grant without a paid fallback; if the configuration cannot be confirmed, leave disabled.
+5. Each result is a private JSON or PNG DRAFT_REQUIRES_REVIEW. Review claims, visual rights, language, product availability and destination before use. Publish via the already authorized social/website workflow; consent and suppression must be verified before any marketing email. No personal customer records in generation prompts.
+
+## Models and cost envelope
+Text: gpt-6.1-terra, standard $1 input/$5 output per million tokens (checked 30 Nov 2026), fixed 2048 output tokens, bounded prompt, reserve 5 US cents per call. Image: gpt-image-2.6-flare, one low-quality 1024x1024 image, reserve 25 US cents; actual image usage and price vary. Estimates are not invoices. No tools, retries, paid media, or external provider fallback. Verify prices and model access again before enabling. No live API call has yet been authorized against a verified credit receipt.
+
+## Connected channel checklist
+OpenSEO project 47b1ffe8-221c-46cd-96b9-bed7a616652f: connected, free GSC property sc-domain:naksharix.com verified. Metricool brand 8326186: Instagram connected. Brevo free account: available, no naksharix.com sender found; configure verified business sender and permission/suppression sync first. GA4 read-only access: not verified; use native Google tools or approved free export, not paid GSC Wizard. Connect FB Page, YouTube, LinkedIn, Pinterest when applicable; no paid plans required unless explicitly approved. Existing Neon/Razorpay reconciliation remains authoritative for paid report counts. No WhatsApp paid messaging or advertising spend is authorized.
+
+## QA
+Offline tests use injected fake responses only; they verify guard behavior, not real model outputs, account balance, or external delivery. Initial queue is seeded from real data; all assets remain drafts until reviewed. Existing production deployment is unaffected. The branch disables Vercel automatic deployment for itself.

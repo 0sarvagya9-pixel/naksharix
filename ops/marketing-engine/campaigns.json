@@ -1,0 +1,136 @@
+{
+  "asOf": "2026-11-30",
+  "evidence": {
+    "gscFrom": "2026-10-31",
+    "gscTo": "2026-11-27",
+    "clicks": 29,
+    "impressions": 1089,
+    "source": "OpenSEO connected Search Console, domain property, finalized 28-day date totals",
+    "salesTarget": 10000,
+    "claims": "No guaranteed sales or predictions; independently verify claims and current product availability."
+  },
+  "jobs": [
+    {
+      "id": "seo-numerology-en",
+      "channel": "seo",
+      "locale": "en",
+      "topic": "Numerology reading and Lo Shu grid",
+      "brief": "Draft an educational on-page improvement and FAQ, with search intent and a gentle transition to the relevant paid report. Do not invent numeric calculations.",
+      "landing": "/numerology",
+      "offer": "/reports/numerology-lo-shu-report",
+      "facts": [
+        "Search Console: numerology reading, 5 clicks, 18 impressions; finalized 31 Oct–27 Nov 2026.",
+        "Numerology report is a paid digital report; distinguish free tool from paid report."
+      ]
+    },
+    {
+      "id": "social-love-horoscope",
+      "channel": "social",
+      "locale": "hinglish",
+      "topic": "Weekly love horoscope and reflective relationship guidance",
+      "brief": "Create an Instagram carousel caption and five slide text ideas. Avoid personal promises and manipulative urgency.",
+      "landing": "/weekly-love-horoscope",
+      "offer": "/reports/love-report",
+      "facts": [
+        "Search Console: weekly love horoscope, 4 clicks, 52 impressions, average position 18.5; finalized 31 Oct–27 Nov 2026."
+      ]
+    },
+    {
+      "id": "seo-hindi-kundli",
+      "channel": "seo",
+      "locale": "hi",
+      "topic": "जन्म कुंडली ऑनलाइन",
+      "brief": "Draft natural Hindi useful FAQ and free-to-paid report discovery copy, no claims of guaranteed predictions.",
+      "landing": "/hi/free-kundli",
+      "offer": "/reports/premium-kundli",
+      "facts": [
+        "Existing Hindi free Kundli route and paid Premium Kundli report."
+      ]
+    },
+    {
+      "id": "aeo-dasha-education",
+      "channel": "aeo",
+      "locale": "en",
+      "topic": "What is Vimshottari Dasha?",
+      "brief": "Answer the conceptual question; provide a source-verification checklist for an educational page. Do not invent exact dates or calculations.",
+      "landing": "/blog/vimshottari-dasha-timeline",
+      "offer": "/reports/premium-kundli",
+      "facts": [
+        "Traditional educational topic; independently review calculation claims."
+      ]
+    },
+    {
+      "id": "email-report-discovery",
+      "channel": "email",
+      "locale": "en",
+      "topic": "Discover your existing free Kundli and report options",
+      "brief": "Draft one opt-in newsletter email, with subject, preview text, optional unsubscribing reminder. Do not create recipients, send mail, or promise results.",
+      "landing": "/free-kundli",
+      "offer": "/reports/premium-kundli",
+      "facts": [
+        "Website records voluntary marketing permission; only separately verified consent and suppression state allow sending."
+      ]
+    },
+    {
+      "id": "video-numerology-explainer",
+      "channel": "video",
+      "locale": "hinglish",
+      "topic": "How a Lo Shu grid is traditionally used",
+      "brief": "Draft a short educational Reel/Short script with visual directions and call to action. No invented testimonials.",
+      "landing": "/free-calculators/lo-shu-grid-calculator",
+      "offer": "/reports/numerology-lo-shu-report",
+      "facts": [
+        "Instagram brand connection exists; YouTube and other channels need separate authorization."
+      ]
+    },
+    {
+      "id": "partnership-wedding-editorial",
+      "channel": "partnership",
+      "locale": "en",
+      "topic": "Educational Kundli matching collaboration",
+      "brief": "Draft a one-to-one editorial pitch for an eligible wedding publisher that explicitly invites collaborations. No recipient details or sending, no promised commission.",
+      "landing": "/kundli-matching",
+      "offer": "/reports/couple-kundli",
+      "facts": [
+        "Couple Kundli is an existing paid digital report. Existing outreach deduplication must be checked before any submission."
+      ]
+    },
+    {
+      "id": "conversion-yearly-report",
+      "channel": "conversion",
+      "locale": "en",
+      "topic": "Personalized rolling twelve-month astrology report",
+      "brief": "Draft a product comparison and optional discovery CTA for a user exploring annual astrology. Verify actual report details before publication.",
+      "landing": "/yearly-horoscope",
+      "offer": "/reports/yearly-horoscope-report",
+      "facts": [
+        "Paid report catalogue offers a personalized next twelve months report; no guaranteed event predictions."
+      ]
+    },
+    {
+      "id": "analytics-priority-review",
+      "channel": "analytics",
+      "locale": "en",
+      "topic": "Search-to-report conversion priorities",
+      "brief": "Rank organic experiments using only supplied aggregate evidence. Separate observations from hypotheses and paid sales from clicks.",
+      "landing": "/reports",
+      "offer": "/reports",
+      "facts": [
+        "28 finalized GSC days: 29 clicks and 1089 impressions; do not infer sales or reach.",
+        "Target is 10000 genuine captured non-refunded paid report purchases."
+      ]
+    },
+    {
+      "id": "creative-kundli-editorial",
+      "channel": "image",
+      "locale": "en",
+      "topic": "Premium Kundli educational carousel background",
+      "brief": "Elegant original editorial illustration of an abstract traditional geometric birth chart, paper and warm gold light. No legible text, symbols implying a real personalized calculation, logos, or human figures.",
+      "landing": "/free-kundli",
+      "offer": "/reports/premium-kundli",
+      "facts": [
+        "Review design and overlay the existing approved brand mark separately."
+      ]
+    }
+  ]
+}
