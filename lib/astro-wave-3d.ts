@@ -1,0 +1,166 @@
+// Small dependency-free translucent 3D ribbon renderer. The GPU and CPU paths
+// consume the same animated world-space mesh, normals, camera and depth order.
+const LENGTH = 56;
+const ACROSS = 8;
+const STRANDS = 4;
+const STRIDE = 7; // x, y, z, r, g, b, alpha
+const CAMERA = 5.6;
+const TAU = Math.PI * 2;
+const LIGHT: ReadonlyArray<readonly number[]> = [
+  [.76,.43,.16], [.64,.20,.36], [.46,.33,.69], [.24,.47,.70]
+];
+const DARK: ReadonlyArray<readonly number[]> = [
+  [.98,.72,.35], [.85,.42,.59], [.69,.53,.92], [.40,.68,.89]
+];
+type Quad = { a: number; b: number; c: number; d: number; z: number };
+type RibbonMesh = { vertices: Float32Array; quads: Quad[]; triangles: Float32Array };
+
+export function createRibbonMesh(): RibbonMesh {
+  const perStrand = (LENGTH + 1) * (ACROSS + 1);
+  const vertices = new Float32Array(STRANDS * perStrand * STRIDE);
+  const quads: Quad[] = [];
+  for (let strand=0;strand<STRANDS;strand++) {
+    for(let i=0;i<LENGTH;i++) for(let j=0;j<ACROSS;j++){
+      const a=(strand*perStrand+i*(ACROSS+1)+j)*STRIDE;
+      const b=a+(ACROSS+1)*STRIDE;
+      quads.push({a,b,c:b+STRIDE,d:a+STRIDE,z:0});
+    }
+  }
+  return {vertices,quads,triangles:new Float32Array(quads.length*6*STRIDE)};
+}
+
+function clamp(value: number) { return Math.min(1,Math.max(0,value)); }
+
+// Four independently phased, tapered sheets twist about the x axis.
+// Their transverse vertices have genuine depth; there are no 2D sprites.
+export function updateRibbonMesh(mesh: RibbonMesh, seconds: number, dark: boolean) {
+  const {vertices,quads}=mesh;
+  const palette=dark?DARK:LIGHT;
+  const phase=(seconds*.78)%TAU;
+  const row=(ACROSS+1)*STRIDE;
+  const strandStride=(LENGTH+1)*row;
+  for(let strand=0;strand<STRANDS;strand++){
+    const offset=strand*strandStride;
+    for(let i=0;i<=LENGTH;i++){
+      const u=i/LENGTH;
+      const taper=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.66);
+      const angle=TAU*1.12*u+phase+strand*TAU/STRANDS;
+      const twist=angle*.87+.55*Math.sin(angle*1.7+phase*.5);
+      const width=(.34+.045*Math.sin(angle+.8))*taper+.018;
+      const centerY=.40*taper*Math.sin(angle);
+      const centerZ=.39*taper*Math.cos(angle);
+      for(let j=0;j<=ACROSS;j++){
+        const v=j/ACROSS*2-1, n=offset+i*row+j*STRIDE;
+        const bend=.075*(1-v*v)*taper;
+        const x=(u-.5)*3.82+.085*v*taper*Math.sin(angle);
+        const y=centerY+v*width*Math.cos(twist)+bend*Math.sin(twist);
+        const z=centerZ+v*width*Math.sin(twist)-bend*Math.cos(twist);
+        // A gentle camera pitch and orbit makes the true depth visible.
+        const pitch=.16+.055*Math.sin(phase);
+        vertices[n]=x;
+        vertices[n+1]=y*Math.cos(pitch)-z*Math.sin(pitch);
+        vertices[n+2]=y*Math.sin(pitch)+z*Math.cos(pitch);
+      }
+    }
+    // Central differences yield surface normals and double-sided silk lighting.
+    for(let i=0;i<=LENGTH;i++) for(let j=0;j<=ACROSS;j++){
+      const n=offset+i*row+j*STRIDE;
+      const prev=offset+Math.max(0,i-1)*row+j*STRIDE;
+      const next=offset+Math.min(LENGTH,i+1)*row+j*STRIDE;
+      const left=offset+i*row+Math.max(0,j-1)*STRIDE;
+      const right=offset+i*row+Math.min(ACROSS,j+1)*STRIDE;
+      const ux=vertices[next]-vertices[prev],uy=vertices[next+1]-vertices[prev+1],uz=vertices[next+2]-vertices[prev+2];
+      const vx=vertices[right]-vertices[left],vy=vertices[right+1]-vertices[left+1],vz=vertices[right+2]-vertices[left+2];
+      let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+      const len=Math.hypot(nx,ny,nz)||1,sign=nz<0?-1:1;
+      nx=nx/len*sign;ny=ny/len*sign;nz=nz/len*sign;
+      const v=j/ACROSS*2-1,u=i/LENGTH;
+      const diffuse=clamp(.23*nx+.77*ny+.59*nz);
+      const gloss=Math.pow(clamp(.12*nx+.42*ny+.90*nz),15);
+      const edge=Math.pow(Math.abs(v),7);
+      const shimmer=.5+.5*Math.sin(TAU*u*1.5+phase+strand*.7);
+      const highlight=clamp(.12+.29*diffuse+.43*gloss+.24*edge+.10*shimmer);
+      for(let k=0;k<3;k++){
+        const base=palette[strand][k]*(.78+.22*diffuse);
+        const pearl=[1,.94,.86][k];
+        vertices[n+3+k]=clamp(base*(1-highlight)+pearl*highlight);
+      }
+      const tip=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.24);
+      vertices[n+6]=clamp((.60+.17*diffuse+.13*edge)*tip);
+    }
+  }
+  // Back-to-front ordering by actual world-space depth, not static layer index.
+  for(const q of quads)q.z=(vertices[q.a+2]+vertices[q.b+2]+vertices[q.c+2]+vertices[q.d+2])*.25;
+  quads.sort((a,b)=>a.z-b.z);
+  return mesh;
+}
+
+type Painter = { kind:"webgl"|"software-3d"; draw:(mesh:RibbonMesh)=>void; dispose:()=>void };
+
+export function makeWebGLPainter(canvas: HTMLCanvasElement): Painter | null {
+  const gl=canvas.getContext("webgl",{alpha:true,antialias:true,depth:false,premultipliedAlpha:true,powerPreference:"low-power",preserveDrawingBuffer:false});
+  if(!gl)return null;
+  function shader(type:number,source:string){
+    const s=gl!.createShader(type);
+    if(!s)throw Error("Shader unavailable");
+    gl!.shaderSource(s,source);gl!.compileShader(s);
+    if(!gl!.getShaderParameter(s,gl!.COMPILE_STATUS)){gl!.deleteShader(s);throw Error("Shader compilation failed");}
+    return s;
+  }
+  let vs:WebGLShader|null=null,fs:WebGLShader|null=null,program:WebGLProgram|null=null,buffer:WebGLBuffer|null=null;
+  const dispose=()=>{if(buffer)gl.deleteBuffer(buffer);if(program)gl.deleteProgram(program);if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);};
+  try{
+    vs=shader(gl.VERTEX_SHADER,"attribute vec3 position; attribute vec4 colour; uniform vec2 scale; varying vec4 tint; void main(){ float w=1.0-position.z/5.6; gl_Position=vec4(position.x*scale.x,position.y*scale.y,0.0,w); tint=colour; }");
+    fs=shader(gl.FRAGMENT_SHADER,"precision mediump float; varying vec4 tint; void main(){ gl_FragColor=vec4(tint.rgb*tint.a,tint.a); }");
+    program=gl.createProgram();buffer=gl.createBuffer();
+    if(!program||!buffer)throw Error("GL allocation failed");
+    gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error("GL linking failed");
+    gl.useProgram(program);
+    const p=gl.getAttribLocation(program,"position"),c=gl.getAttribLocation(program,"colour"),scale=gl.getUniformLocation(program,"scale");
+    if(p<0||c<0||!scale)throw Error("GL attributes unavailable");
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,3,gl.FLOAT,false,STRIDE*4,0);
+    gl.enableVertexAttribArray(c);gl.vertexAttribPointer(c,4,gl.FLOAT,false,STRIDE*4,12);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    gl.disable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+    return {kind:"webgl",dispose,draw(mesh){
+      if(gl.isContextLost())throw Error("WebGL context lost");
+      const {vertices,quads,triangles}=mesh;
+      let target=0;
+      for(const q of quads){
+        for(const n of [q.a,q.b,q.c,q.a,q.c,q.d]){
+          for(let k=0;k<STRIDE;k++)triangles[target++]=vertices[n+k];
+        }
+      }
+      const w=canvas.width,h=canvas.height,s=Math.min(w/4.30,h/1.70);
+      gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(scale,2*s/w,2*s/h);
+      gl.bufferData(gl.ARRAY_BUFFER,triangles,gl.DYNAMIC_DRAW);
+      gl.drawArrays(gl.TRIANGLES,0,target/STRIDE);
+    }};
+  }catch{dispose();return null;}
+}
+
+// GPU-disabled browsers still get genuine projected 3D geometry and motion.
+export function makeSoftwarePainter(canvas: HTMLCanvasElement): Painter | null {
+  const ctx=canvas.getContext("2d",{alpha:true});
+  if(!ctx)return null;
+  return {kind:"software-3d",dispose(){},draw(mesh){
+    const {vertices:v,quads}=mesh,w=canvas.width,h=canvas.height,s=Math.min(w/4.30,h/1.70);
+    ctx.clearRect(0,0,w,h);
+    for(const q of quads){
+      const a=q.a,b=q.b,c=q.c,d=q.d;
+      ctx.beginPath();
+      for(const n of [a,b,c,d]){
+        const p=CAMERA/(CAMERA-v[n+2]);
+        const x=w/2+v[n]*s*p,y=h/2-v[n+1]*s*p;
+        if(n===a)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.closePath();
+      const average=(k:number)=>(v[a+k]+v[b+k]+v[c+k]+v[d+k])*.25;
+      ctx.fillStyle="rgba("+Math.round(average(3)*255)+","+Math.round(average(4)*255)+","+Math.round(average(5)*255)+","+average(6).toFixed(3)+")";
+      ctx.fill();
+    }
+  }};
+}

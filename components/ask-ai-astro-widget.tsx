@@ -9,6 +9,7 @@ import { BriefcaseBusiness, CalendarDays, CircleHelp, Flame, Hash, Heart, Layout
 import { useLanguage } from "@/components/language-provider";
 import { secureFetch } from "@/lib/security/csrf";
 import { aiChatFailure, aiChatNoticeText, type AiChatNotice } from "@/lib/ai/chat-customer-copy";
+import { AstroWaveMotion } from "./astro-wave-motion";
 import styles from "./ask-ai-astro-widget.module.css";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -30,21 +31,21 @@ const copy = {
   en: {
     open: "Open Ask AI Astro", minimize: "Minimize Ask AI Astro", close: "Close Ask AI Astro", subtitle: "Your AI astrology guide", greeting: "Namaste!", welcome: "I'm AI Astro, your astrology guide. How can I help you today?",
     hint: "Ask about Kundli, career, marriage, horoscope, numerology, remedies or reports.",
-    placeholder: "Ask your question here…", send: "Send question", consent: "I agree to send my question and any selected text attachment to Gemini for an AI response.",
+    placeholder: "Ask your question here…", send: "Send question", processing: "By sending, you agree to Gemini processing your question and any attached text.", pauseMotion: "Pause motion", resumeMotion: "Resume motion",
     safety: "Reflective AI guidance, not guaranteed predictions or professional advice. Do not share sensitive details.", privacy: "Privacy", available: "AI guidance available", checking: "Checking availability…", unavailable: "AI guidance is temporarily unavailable. Your draft is kept.", retry: "Check again", full: "Full AI chat & credits", clear: "New chat", thinking: "Preparing a response…", you: "You",
     attach: "Attach a plain-text file", remove: "Remove attachment", invalidFile: "Choose a plain-text (.txt) file up to 1,500 bytes.", attachmentTooLong: "Shorten your question or remove the attachment: the combined text must be 2,000 characters or less.", attachmentLabel: "Text attachment"
   },
   hi: {
     open: "AI ज्योतिष चैट खोलें", minimize: "AI ज्योतिष चैट छोटी करें", close: "AI ज्योतिष चैट बंद करें", subtitle: "आपका AI ज्योतिष मार्गदर्शक", greeting: "नमस्ते!", welcome: "मैं AI Astro हूँ। आज मैं आपकी क्या सहायता कर सकता हूँ?",
     hint: "कुंडली, करियर, विवाह, राशिफल, अंक ज्योतिष, उपाय या रिपोर्ट के बारे में पूछें।",
-    placeholder: "अपना प्रश्न लिखें…", send: "प्रश्न भेजें", consent: "मैं AI उत्तर के लिए अपना प्रश्न और चुनी गई टेक्स्ट फ़ाइल Gemini को भेजने की सहमति देता/देती हूँ।",
+    placeholder: "अपना प्रश्न लिखें…", send: "प्रश्न भेजें", processing: "भेजने पर आप अपना प्रश्न और संलग्न टेक्स्ट Gemini द्वारा संसाधित करने की सहमति देते हैं।", pauseMotion: "एनीमेशन रोकें", resumeMotion: "एनीमेशन चलाएँ",
     safety: "AI मार्गदर्शन निश्चित भविष्यवाणी या पेशेवर सलाह नहीं है। संवेदनशील विवरण साझा न करें।", privacy: "गोपनीयता", available: "AI मार्गदर्शन उपलब्ध", checking: "उपलब्धता जाँची जा रही है…", unavailable: "AI मार्गदर्शन फिलहाल उपलब्ध नहीं है। आपका प्रश्न सुरक्षित है।", retry: "फिर जाँचें", full: "पूर्ण AI चैट और क्रेडिट", clear: "नई चैट", thinking: "उत्तर तैयार हो रहा है…", you: "आप",
     attach: "साधारण टेक्स्ट फ़ाइल जोड़ें", remove: "फ़ाइल हटाएँ", invalidFile: "1,500 बाइट तक की साधारण .txt फ़ाइल चुनें।", attachmentTooLong: "प्रश्न छोटा करें या फ़ाइल हटाएँ। कुल टेक्स्ट 2,000 वर्ण तक होना चाहिए।", attachmentLabel: "टेक्स्ट फ़ाइल"
   },
   hinglish: {
     open: "Open Ask AI Astro", minimize: "Minimize Ask AI Astro", close: "Close Ask AI Astro", subtitle: "Your AI astrology guide", greeting: "Namaste!", welcome: "Main AI Astro hoon. Aaj main aapki kaise help karoon?",
     hint: "Kundli, career, marriage, horoscope, numerology, upay ya reports par poochein.",
-    placeholder: "Apna question likhein…", send: "Question send karein", consent: "Main apna question aur chuni hui text file AI answer ke liye Gemini ko bhejne ki sahmati deta/deti hoon.",
+    placeholder: "Apna question likhein…", send: "Question send karein", processing: "Send karne par aap apna question aur attached text Gemini ko process karne ki sahmati dete hain.", pauseMotion: "Pause motion", resumeMotion: "Resume motion",
     safety: "AI guidance guaranteed prediction ya professional advice nahi hai. Sensitive details share na karein.", privacy: "Privacy", available: "AI guidance available", checking: "Availability check ho rahi hai…", unavailable: "AI guidance abhi unavailable hai. Aapka draft rakha hai.", retry: "Check again", full: "Full AI chat & credits", clear: "New chat", thinking: "Answer prepare ho raha hai…", you: "Aap",
     attach: "Plain-text file attach karein", remove: "Attachment hatayein", invalidFile: "1,500 bytes tak ki plain-text (.txt) file chunein.", attachmentTooLong: "Question chhota karein ya attachment hatayein; total text 2,000 characters tak rakhein.", attachmentLabel: "Text attachment"
   }
@@ -75,7 +76,7 @@ export function AskAiAstroWidget() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [memory, setMemory] = useState("");
-  const [consent, setConsent] = useState(false);
+  const [motionPaused, setMotionPaused] = useState(false);
   const [pending, setPending] = useState<string | null>(null);
   const [notice, setNotice] = useState<AiChatNotice | null>(null);
   const [attachment, setAttachment] = useState<{ name: string; text: string } | null>(null);
@@ -101,7 +102,6 @@ export function AskAiAstroWidget() {
     setMessages([]);
     setMemory("");
     setInput("");
-    setConsent(false);
     setPending(null);
     setNotice(null);
     setAttachment(null);
@@ -183,7 +183,6 @@ export function AskAiAstroWidget() {
     setMessages([]);
     setMemory("");
     setInput("");
-    setConsent(false);
     setNotice(null);
     setAttachment(null);
     setAttachmentError(null);
@@ -212,7 +211,7 @@ export function AskAiAstroWidget() {
     event?.preventDefault();
     const question = input.trim();
     if (!question || requestRef.current) return;
-    if (!consent) { setNotice({ kind: "consentRequired", paid: false }); return; }
+    // The disclosed Send action is the affirmative permission; never transmit on typing, topic selection or attachment.
     if (availability !== "ready") { setNotice({ kind: "unavailable", paid: false }); return; }
     const content = attachment ? question + "\n\nText attachment:\n" + attachment.text : question;
     if (content.length > 2000) { setAttachmentError("attachmentTooLong"); return; }
@@ -300,6 +299,7 @@ export function AskAiAstroWidget() {
             <div className={styles.statusBar}>
               <span role="status" className={styles.availability}>{availability === "ready" ? labels.available : availability === "checking" ? labels.checking : labels.unavailable}</span>
               {availability === "unavailable" && <button className={styles.textButton} type="button" onClick={() => setAvailabilityAttempt(n => n + 1)}>{labels.retry}</button>}
+              <button type="button" className={styles.textButton} aria-pressed={motionPaused} onClick={() => setMotionPaused(value => !value)}>{motionPaused ? labels.resumeMotion : labels.pauseMotion}</button>
               <button type="button" className={styles.textButton} disabled={loading} onClick={clearChat}><Trash2 size={13} aria-hidden="true" />{labels.clear}</button>
             </div>
             {attachment && <div className={styles.attachment}><span>{labels.attachmentLabel}: {attachment.name}</span><button type="button" aria-label={labels.remove} disabled={loading} onClick={() => { attachmentVersion.current += 1; setAttachment(null); setAttachmentError(null); }}><X size={15} aria-hidden="true" /></button></div>}
@@ -308,9 +308,9 @@ export function AskAiAstroWidget() {
               <button type="button" className={styles.attach} aria-label={labels.attach} title={labels.attach} onClick={() => fileRef.current?.click()} disabled={loading}><Paperclip size={19} aria-hidden="true" /></button>
               {/* Explicit bg- marker opts out of the legacy global white-input override. */}
               <textarea className={styles.composerInput + " bg-astro-composer"} ref={inputRef} aria-label={labels.placeholder} placeholder={labels.placeholder} value={input} maxLength={2000} rows={1} disabled={loading} onKeyDown={keyDown} onChange={event => { setInput(event.target.value); setNotice(null); setAttachmentError(null); }} />
-              <button className={styles.send} type="submit" aria-label={labels.send} disabled={loading || availability !== "ready" || !input.trim()}>{loading ? <Loader2 size={19} aria-hidden="true" /> : <Send size={19} aria-hidden="true" />}</button>
+              <button className={styles.send} type="submit" aria-label={labels.send} aria-describedby="nx-astro-processing" disabled={loading || availability !== "ready" || !input.trim()}>{loading ? <Loader2 size={19} aria-hidden="true" /> : <Send size={19} aria-hidden="true" />}</button>
             </div>
-            <label className={styles.consent}><input type="checkbox" checked={consent} disabled={loading} onChange={event => { setConsent(event.target.checked); setNotice(null); }} /><span>{labels.consent}</span></label>
+            <p className={styles.processingNotice} id="nx-astro-processing">{labels.processing}</p>
             {attachmentError && <p role="alert" className={styles.error}>{labels[attachmentError]}</p>}
             {notice && <p role="alert" className={styles.error}>{aiChatNoticeText(notice, locale)}</p>}
             <div className={styles.footer}><ShieldCheck size={15} aria-hidden="true" /><span>{labels.safety} <Link href="/privacy-policy">{labels.privacy}</Link> · <Link href="/ai-astrologer">{labels.full}</Link></span></div>
@@ -318,9 +318,9 @@ export function AskAiAstroWidget() {
         </section>
       )}
       <button ref={launcherRef} type="button" className={styles.launcher} data-testid="ask-ai-astro-launcher"
-        aria-label={open ? labels.minimize : labels.open} aria-expanded={open} aria-controls={open ? "nx-astro-panel" : undefined}
+        aria-label={open ? labels.minimize : labels.open} title={open ? labels.minimize : labels.open} aria-expanded={open} aria-controls={open ? "nx-astro-panel" : undefined}
         onClick={() => { if (open) minimize(); else setOpen(true); }}>
-        <Image src="/images/ask-ai-astro-wave.svg" alt="" width={288} height={108} unoptimized draggable={false} className={styles.wave} />
+        <AstroWaveMotion paused={open || motionPaused} />
       </button>
     </div>
   );

@@ -12,8 +12,21 @@ test("global wave launcher has no visible text button and remains fixed during s
   await expect(launcher).toBeVisible();
   await expect(launcher).toHaveAttribute("aria-expanded", "false");
   await expect(launcher).toHaveText("");
-  await expect(launcher.locator("img")).toHaveAttribute("src", "/images/ask-ai-astro-wave.svg");
-  await expect.poll(() => launcher.locator("img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  const wave = launcher.locator("[data-astro-wave]");
+  await expect(wave).toHaveAttribute("data-renderer", /^(webgl|software-3d)$/);
+  await expect(wave).toHaveAttribute("data-mesh-vertices", "2052");
+  await expect(launcher.locator("img, svg")).toHaveCount(0);
+  const canvas = wave.locator("canvas:visible");
+  await expect(canvas).toBeVisible();
+  await expect.poll(() => wave.getAttribute("data-frames").then(Number)).toBeGreaterThan(2);
+  const firstFrame = await canvas.screenshot();
+  await expect.poll(() => wave.getAttribute("data-frames").then(Number)).toBeGreaterThan(5);
+  await expect.poll(async () => !(await canvas.screenshot()).equals(firstFrame)).toBe(true);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(wave).toHaveAttribute("data-motion", "paused");
+  const still = await canvas.screenshot();
+  await page.waitForTimeout(180);
+  expect((await canvas.screenshot()).equals(still)).toBe(true);
   await page.screenshot({ path: test.info().outputPath("astro-collapsed.png") });
   const before = await launcher.boundingBox();
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -27,7 +40,7 @@ test("global wave launcher has no visible text button and remains fixed during s
   await expect(launcher).toHaveCount(0);
 });
 
-test("floating chat preserves consent and free API contract, draft on failure and session on minimize", async ({ page, context }) => {
+test("direct Send grants disclosed processing permission; preserves free API contract, draft and conversation", async ({ page, context }) => {
   await setReady(page);
   const origin = new URL(test.info().project.use.baseURL as string).origin;
   await context.addCookies([{ name: "naksharix_csrf", value: "synthetic-astro-csrf", url: origin }]);
@@ -46,10 +59,9 @@ test("floating chat preserves consent and free API contract, draft on failure an
   await dialog.getByRole("button", { name: "Career & Business", exact: true }).click();
   const input = dialog.getByRole("textbox");
   await expect(input).toHaveValue("What should I reflect on in my career or business?");
-  await dialog.getByRole("button", { name: "Send question" }).click();
-  await expect(dialog.getByRole("alert")).toContainText("consent");
+  await expect(dialog.getByRole("checkbox")).toHaveCount(0);
+  await expect(dialog.getByText("By sending, you agree to Gemini processing your question and any attached text.")).toBeVisible();
   expect(requests).toHaveLength(0);
-  await dialog.getByRole("checkbox").check();
   await dialog.getByRole("button", { name: "Send question" }).click();
   await expect(dialog.getByRole("alert")).toContainText("temporarily unavailable");
   await expect(input).toHaveValue("What should I reflect on in my career or business?");
@@ -64,13 +76,13 @@ test("floating chat preserves consent and free API contract, draft on failure an
   await expect(launcher).toBeFocused();
   await launcher.click();
   await expect(dialog.getByText("Synthetic fixture: reflective guidance.")).toBeVisible();
-  await expect(dialog.getByRole("checkbox")).toBeChecked();
+  await expect(dialog.getByRole("checkbox")).toHaveCount(0);
   await dialog.getByRole("link", { name: "Privacy", exact: true }).click();
   await expect(page).toHaveURL(/\/privacy-policy$/);
   await expect(dialog.getByText("Synthetic fixture: reflective guidance.")).toBeVisible();
   await dialog.getByRole("button", { name: "New chat" }).click();
   await expect(dialog.getByText("Synthetic fixture: reflective guidance.")).toHaveCount(0);
-  await expect(dialog.getByRole("checkbox")).not.toBeChecked();
+  await expect(dialog.getByRole("textbox")).toHaveValue("");
   await dialog.getByRole("heading", { name: "ASK AI ASTRO" }).focus();
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
@@ -147,7 +159,7 @@ for (const theme of ["light", "dark"] as const) {
   });
 }
 
-test("plain-text attachments remain local until explicit consent and can be removed", async ({ page, context }) => {
+test("plain-text attachments remain local until disclosed Send and can be removed", async ({ page, context }) => {
   await setReady(page);
   const origin = new URL(test.info().project.use.baseURL as string).origin;
   await context.addCookies([{ name: "naksharix_csrf", value: "synthetic-astro-csrf", url: origin }]);
@@ -169,9 +181,51 @@ test("plain-text attachments remain local until explicit consent and can be remo
   await file.setInputFiles({ name: "example.txt", mimeType: "text/plain", buffer: Buffer.from("Synthetic chart note.") });
   await expect(dialog.getByText("Text attachment: example.txt")).toBeVisible();
   await dialog.getByRole("textbox").fill("Explain the supplied note.");
-  await dialog.getByRole("checkbox").check();
+  await expect(dialog.getByRole("checkbox")).toHaveCount(0);
+  expect(requests).toHaveLength(0);
   await dialog.getByRole("button", { name: "Send question" }).click();
   await expect(dialog.getByText("Synthetic text attachment fixture.")).toBeVisible();
   expect(requests).toHaveLength(1);
   expect(requests[0]).toMatchObject({ consent: true, billing: "free", messages: [{ role: "user", content: "Explain the supplied note.\n\nText attachment:\nSynthetic chart note." }] });
+});
+
+test("3D software fallback animates, honors pause and theme, and remains keyboard operable", async ({page})=>{
+  await page.addInitScript(()=>{
+    const original=HTMLCanvasElement.prototype.getContext;
+    Object.defineProperty(HTMLCanvasElement.prototype,"getContext",{configurable:true,value:function(this:HTMLCanvasElement,kind:string,...args:unknown[]){
+      if(kind==="webgl" && this.closest("[data-astro-wave]"))return null;
+      return Reflect.apply(original,this,[kind,...args]);
+    }});
+  });
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await setReady(page);
+  await page.goto("/reports",{waitUntil:"domcontentloaded"});
+  const launcher=page.getByTestId("ask-ai-astro-launcher");
+  const wave=launcher.locator("[data-astro-wave]");
+  await expect(wave).toHaveAttribute("data-renderer","software-3d");
+  await expect(wave).toHaveAttribute("data-motion","running");
+  await expect.poll(()=>wave.getAttribute("data-frames").then(Number)).toBeGreaterThan(3);
+  const canvas=wave.locator("canvas:visible");
+  const old=await canvas.screenshot();
+  await expect.poll(async()=>!(await canvas.screenshot()).equals(old)).toBe(true);
+  await launcher.focus();await page.keyboard.press("Enter");
+  const dialog=page.getByRole("dialog",{name:"ASK AI ASTRO"});
+  await expect(dialog).toBeVisible();
+  await expect(wave).toHaveAttribute("data-motion","paused");
+  await dialog.getByRole("button",{name:"Pause motion",exact:true}).click();
+  await dialog.getByRole("button",{name:"Close Ask AI Astro"}).click();
+  await expect(wave).toHaveAttribute("data-motion","paused");
+  await launcher.click();
+  await dialog.getByRole("button",{name:"Resume motion",exact:true}).click();
+  await dialog.getByRole("button",{name:"Close Ask AI Astro"}).click();
+  await expect(wave).toHaveAttribute("data-motion","running");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(wave).toHaveAttribute("data-motion","paused");
+  const frozen=await canvas.screenshot();
+  await page.waitForTimeout(180);
+  expect((await canvas.screenshot()).equals(frozen)).toBe(true);
+  const beforeTheme=await wave.getAttribute("data-theme");
+  await page.evaluate(()=>document.documentElement.classList.toggle("dark"));
+  await expect(wave).toHaveAttribute("data-theme",beforeTheme==="dark"?"light":"dark");
+  expect((await canvas.screenshot()).equals(frozen)).toBe(false);
 });
