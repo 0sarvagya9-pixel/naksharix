@@ -45,14 +45,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           show-progress: false
+          fetch-depth: 0
+          persist-credentials: false
       - name: Bind targeted test to exact reviewed source
         shell: bash
         run: |
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          test "$(git rev-parse HEAD^1)" = "b67690fb6aad19990ab39fdd35cb62dbfcde1b77"
-          test "$(git rev-parse 'HEAD^1^{tree}')" = "4f6dd6eb62b750d9505b8c5d3ce96952d218d120"
-          test "$(git diff --name-only HEAD^1 HEAD)" = ".github/workflows/astro-targeted-acceptance.yml"
+          git merge-base --is-ancestor b67690fb6aad19990ab39fdd35cb62dbfcde1b77 HEAD
+          test "$(git rev-parse 'b67690fb6aad19990ab39fdd35cb62dbfcde1b77^{tree}')" = "4f6dd6eb62b750d9505b8c5d3ce96952d218d120"
+          test "$(git diff --name-only b67690fb6aad19990ab39fdd35cb62dbfcde1b77 HEAD)" = ".github/workflows/astro-targeted-acceptance.yml"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
