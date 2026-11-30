@@ -1,0 +1,108 @@
+name: Astro 3D motion and direct Send cross-browser verification
+
+on:
+  push:
+    branches: [ops/astro-ribbon-targeted-pr165-20261130]
+
+permissions:
+  contents: read
+
+jobs:
+  targeted-widget:
+    if: github.repository == '0sarvagya9-pixel/naksharix'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # Playwright image provides matched Chromium, Firefox and WebKit binaries.
+    # Keep all three project browsers and avoid flaky multi-browser downloads.
+    container:
+      image: mcr.microsoft.com/playwright:v1.54.1-noble
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: naksharix
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/naksharix?schema=public
+      JWT_SECRET: browser-ci-secret-browser-ci-secret-browser-ci-secret
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3000
+      ASTROLOGY_PROVIDER: own_engine
+      AI_ASTROLOGER_ENABLED: "false"
+      AI_REPORT_GENERATOR_ENABLED: "false"
+      ALLOW_AI_DIAGNOSTICS: "false"
+      SUBSCRIPTIONS_ENABLED: "false"
+      EMAIL_PROVIDER: disabled
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          show-progress: false
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind targeted test to exact reviewed source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git merge-base --is-ancestor 5fc7cb76f0b560d043e3bcbe57bf2ef27842b822 HEAD
+          test "$(git rev-parse '5fc7cb76f0b560d043e3bcbe57bf2ef27842b822^{tree}')" = "60b6d5cf78b513df071591d1753645cbd185e5dc"
+          test "$(git diff --name-only 5fc7cb76f0b560d043e3bcbe57bf2ef27842b822 HEAD)" = ".github/workflows/astro-targeted-acceptance.yml"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install isolated browser QA tools
+        shell: bash
+        run: bash scripts/install-browser-qa-tools.sh
+      - name: Verify preinstalled cross-browser binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          for browser in chromium firefox webkit; do
+            test -d "/ms-playwright" || { echo "No browser cache"; exit 1; }
+          done
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" --version
+      - name: Bootstrap isolated browser-test database
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e 'const u = new URL(process.env.DATABASE_URL || ""); if (process.env.CI !== "true" || u.hostname !== "postgres" || u.pathname !== "/naksharix") process.exit(1);'
+          npx prisma db push --skip-generate
+          node scripts/qa-align-disposable-feature-schema.mjs
+      - run: npm run build
+      - name: Run all widget tests on all three browsers
+        shell: bash
+        env:
+          HOME: /root
+        run: |
+          set -euo pipefail
+          npm run start -- -p 3000 > /tmp/astro-targeted-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          READY=0
+          for attempt in {1..45}; do
+            if curl --silent --fail http://127.0.0.1:3000/api/health > /dev/null; then READY=1; break; fi
+            sleep 1
+          done
+          test "$READY" = 1 || { cat /tmp/astro-targeted-server.log; exit 1; }
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts tests/e2e/ask-ai-astro-widget.spec.ts --workers=1 | tee astro-targeted-browser.log
+      - name: Upload actual widget QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-targeted-widget-evidence
+          path: |
+            astro-targeted-browser.log
+            test-results
+            /tmp/astro-targeted-server.log
+          if-no-files-found: warn
+          retention-days: 14
