@@ -233,3 +233,30 @@ test("3D software fallback animates, honors pause and theme, and remains keyboar
   await expect(wave).toHaveAttribute("data-theme",beforeTheme==="dark"?"light":"dark");
   expect((await canvas.screenshot()).equals(frozen)).toBe(false);
 });
+
+test("browser tab advertises the actual Naksharix brand icon across public pages", async ({ page }) => {
+  for (const path of ["/", "/reports"]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    const icon = page.locator('link[rel="icon"]');
+    await expect(icon).toHaveCount(1);
+    await expect(icon).toHaveAttribute("href", "/brand-icon-v1.png");
+    await expect(icon).toHaveAttribute("type", "image/png");
+    await expect(icon).toHaveAttribute("sizes", "96x96");
+  }
+  const response = await page.request.get("/brand-icon-v1.png");
+  expect(response.ok()).toBe(true);
+  expect(response.headers()["content-type"]).toContain("image/png");
+  const actual = await response.body();
+  const sharp = (await import("sharp")).default;
+  const metadata = await sharp(actual).metadata();
+  expect(metadata.format).toBe("png");
+  expect(metadata.width).toBe(96);
+  expect(metadata.height).toBe(96);
+  const source = await page.request.get("/images/naksharix-final-logo-symbol.png");
+  expect(source.ok()).toBe(true);
+  const expected = await sharp(await source.body())
+    .resize(96, 96, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png().toBuffer();
+  expect(actual.equals(expected)).toBe(true);
+  await writeFile(test.info().outputPath("naksharix-brand-icon.png"), actual);
+});
