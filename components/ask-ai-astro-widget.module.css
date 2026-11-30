@@ -4,7 +4,7 @@
   position: fixed;
   z-index: 40;
   right: max(16px, env(safe-area-inset-right));
-  bottom: max(12px, env(safe-area-inset-bottom));
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--astro-keyboard-inset, 0px));
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -61,7 +61,7 @@
 .panel {
   pointer-events: auto;
   width: min(440px, calc(100vw - 32px));
-  max-height: min(660px, calc(100dvh - 108px));
+  max-height: min(660px, calc(var(--astro-visible-height, 100dvh) - 108px));
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -148,9 +148,9 @@
 .footer svg { color: var(--astro-gold); flex-shrink: 0; }
 .root .footer a { color: var(--astro-gold); font-weight: 650; text-decoration: underline; }
 @media (max-width: 600px) {
-  :global(body.naksh-page-bg) .root { right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); max-width: calc(100vw - 20px); }
+  :global(body.naksh-page-bg) .root { right: max(10px, env(safe-area-inset-right)); bottom: calc(max(10px, env(safe-area-inset-bottom)) + var(--astro-keyboard-inset, 0px)); max-width: calc(100vw - 20px); }
   .root .launcher { width: 132px; height: 54px; }
-  .panel { width: min(440px, calc(100vw - 20px)); max-height: min(660px, calc(100dvh - 76px)); border-radius: 20px; }
+  .panel { width: min(440px, calc(100vw - 20px)); max-height: min(660px, calc(var(--astro-visible-height, 100dvh) - 76px)); border-radius: 20px; }
   .header { padding: 11px 10px; gap: 7px; min-height: 67px; }
   .logo { width: 36px; height: 36px; }
   .root .titleGroup h2 { font-size: 16px; }
@@ -167,7 +167,7 @@
   .logo { width: 30px; height: 30px; }
 }
 @media (max-height: 500px) {
-  .panel { max-height: calc(100dvh - 78px); }
+  .panel { max-height: calc(var(--astro-visible-height, 100dvh) - 78px); }
   .body { flex-shrink: 0; max-height: 220px; }
 }
 @media (prefers-reduced-motion: reduce) {

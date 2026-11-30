@@ -5,7 +5,7 @@ import type { ChangeEvent, FormEvent, KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BriefcaseBusiness, CalendarDays, CircleHelp, Flame, Hash, Heart, LayoutGrid, Loader2, MessageCircle, Minus, Paperclip, ScrollText, Send, ShieldCheck, Trash2, X } from "lucide-react";
+import { BriefcaseBusiness, CalendarDays, CircleHelp, Flame, Hash, Heart, LayoutGrid, Loader2, Minus, Paperclip, ScrollText, Send, ShieldCheck, Trash2, X } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { secureFetch } from "@/lib/security/csrf";
 import { aiChatFailure, aiChatNoticeText, type AiChatNotice } from "@/lib/ai/chat-customer-copy";
@@ -131,7 +131,7 @@ export function AskAiAstroWidget() {
   }, [open, visible]);
 
   useEffect(() => {
-    if (open && feedRef.current) feedRef.current.scrollTop = feedRef.current.scrollHeight;
+    if (open && feedRef.current) feedRef.current.scrollTop = messages.length || pending ? feedRef.current.scrollHeight : 0;
   }, [open, messages, pending]);
 
   useEffect(() => {
@@ -150,6 +150,27 @@ export function AskAiAstroWidget() {
     document.addEventListener("focusin", onFocus);
     return () => document.removeEventListener("focusin", onFocus);
   }, [open]);
+
+  // Keep the panel inside the visual viewport when a mobile keyboard appears.
+  useEffect(() => {
+    const root = rootRef.current;
+    const viewport = window.visualViewport;
+    if (!open || !visible || !root || !viewport) return;
+    function resize() {
+      if (!root || !viewport) return;
+      root.style.setProperty("--astro-visible-height", viewport.height + "px");
+      root.style.setProperty("--astro-keyboard-inset", Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) + "px");
+    }
+    resize();
+    viewport.addEventListener("resize", resize);
+    viewport.addEventListener("scroll", resize);
+    return () => {
+      viewport.removeEventListener("resize", resize);
+      viewport.removeEventListener("scroll", resize);
+      root.style.removeProperty("--astro-visible-height");
+      root.style.removeProperty("--astro-keyboard-inset");
+    };
+  }, [open, visible]);
 
   function minimize() {
     setOpen(false);
@@ -175,6 +196,7 @@ export function AskAiAstroWidget() {
     event.target.value = "";
     if (!file) return;
     setAttachmentError(null);
+    setAttachment(null);
     if (!file.name.toLowerCase().endsWith(".txt") || file.size > 1500 || (file.type && file.type !== "text/plain")) {
       setAttachmentError("invalidFile"); return;
     }
@@ -238,7 +260,7 @@ export function AskAiAstroWidget() {
       if (event.key === "Escape" && open) { event.stopPropagation(); minimize(); }
     }}>
       {open && (
-        <section className={styles.panel} data-astro-panel role="dialog" aria-modal="false" aria-labelledby="nx-astro-title">
+        <section id="nx-astro-panel" className={styles.panel} data-astro-panel role="dialog" aria-modal="false" aria-labelledby="nx-astro-title">
           <header className={styles.header}>
             <span className={styles.headerArt} aria-hidden="true" />
             <Image src="/images/naksharix-final-logo-symbol.png" alt="" width={44} height={44} unoptimized className={styles.logo} />
@@ -260,7 +282,7 @@ export function AskAiAstroWidget() {
             {!messages.length && !pending && <>
               <div className={styles.topics}>
                 {topics.map(({ Icon, names, prompts }) => <button key={names[0]} type="button" onClick={() => {
-                  setInput(prompts[index]); setNotice(null); setAttachmentError(null); inputRef.current?.focus();
+                  if (prompts[index]) setInput(prompts[index]); setNotice(null); setAttachmentError(null); inputRef.current?.focus();
                 }}><Icon size={18} aria-hidden="true" /><span>{names[index]}</span></button>)}
               </div>
               <p className={styles.hint}>{labels.hint}</p>
@@ -295,7 +317,7 @@ export function AskAiAstroWidget() {
         </section>
       )}
       <button ref={launcherRef} type="button" className={styles.launcher} data-testid="ask-ai-astro-launcher"
-        aria-label={open ? labels.minimize : labels.open} aria-expanded={open} aria-controls={open ? "nx-astro-title" : undefined}
+        aria-label={open ? labels.minimize : labels.open} aria-expanded={open} aria-controls={open ? "nx-astro-panel" : undefined}
         onClick={() => { if (open) minimize(); else setOpen(true); }}>
         <Image src="/images/ask-ai-astro-wave.svg" alt="" width={288} height={108} unoptimized draggable={false} className={styles.wave} />
       </button>

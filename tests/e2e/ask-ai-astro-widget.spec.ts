@@ -14,6 +14,7 @@ test("global wave launcher has no visible text button and remains fixed during s
   await expect(launcher.locator("img")).toHaveAttribute("src", "/images/ask-ai-astro-wave.svg");
   const before = await launcher.boundingBox();
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await expect.poll(async () => Math.abs((await launcher.boundingBox())!.y - before!.y)).toBeLessThan(2);
   await page.goto("/reports", { waitUntil: "domcontentloaded" });
   await expect(launcher).toBeVisible();
@@ -61,6 +62,9 @@ test("floating chat preserves consent and free API contract, draft on failure an
   await launcher.click();
   await expect(dialog.getByText("Synthetic fixture: reflective guidance.")).toBeVisible();
   await expect(dialog.getByRole("checkbox")).toBeChecked();
+  await dialog.getByRole("link", { name: "Privacy", exact: true }).click();
+  await expect(page).toHaveURL(/\/privacy-policy$/);
+  await expect(dialog.getByText("Synthetic fixture: reflective guidance.")).toBeVisible();
   await dialog.getByRole("button", { name: "New chat" }).click();
   await expect(dialog.getByText("Synthetic fixture: reflective guidance.")).toHaveCount(0);
   await expect(dialog.getByRole("checkbox")).not.toBeChecked();
@@ -100,3 +104,32 @@ for (const theme of ["light", "dark"] as const) {
     expect(errors).toEqual([]);
   });
 }
+
+test("plain-text attachments remain local until explicit consent and can be removed", async ({ page, context }) => {
+  await setReady(page);
+  const origin = new URL(test.info().project.use.baseURL as string).origin;
+  await context.addCookies([{ name: "naksharix_csrf", value: "synthetic-astro-csrf", url: origin }]);
+  const requests: Record<string, unknown>[] = [];
+  await page.route("**/api/ai/chat", route => {
+    requests.push(route.request().postDataJSON());
+    return route.fulfill({ json: { data: { answer: "Synthetic text attachment fixture.", creditUsed: 0 } } });
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.getByTestId("ask-ai-astro-launcher").click();
+  const dialog = page.getByRole("dialog", { name: "ASK AI ASTRO" });
+  await expect(dialog.getByText("AI guidance available")).toBeVisible();
+  const file = dialog.locator('input[type="file"]');
+  await file.setInputFiles({ name: "example.txt", mimeType: "text/plain", buffer: Buffer.from("Synthetic chart note.") });
+  await expect(dialog.getByText("Text attachment: example.txt")).toBeVisible();
+  expect(requests).toHaveLength(0);
+  await dialog.getByRole("button", { name: "Remove attachment" }).click();
+  await expect(dialog.getByText("Text attachment: example.txt")).toHaveCount(0);
+  await file.setInputFiles({ name: "example.txt", mimeType: "text/plain", buffer: Buffer.from("Synthetic chart note.") });
+  await expect(dialog.getByText("Text attachment: example.txt")).toBeVisible();
+  await dialog.getByRole("textbox").fill("Explain the supplied note.");
+  await dialog.getByRole("checkbox").check();
+  await dialog.getByRole("button", { name: "Send question" }).click();
+  await expect(dialog.getByText("Synthetic text attachment fixture.")).toBeVisible();
+  expect(requests).toHaveLength(1);
+  expect(requests[0]).toMatchObject({ consent: true, billing: "free", messages: [{ role: "user", content: "Explain the supplied note.\n\nText attachment:\nSynthetic chart note." }] });
+});
