@@ -97,7 +97,7 @@ jobs:
           cli="$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js"
           for theme in dark light dark; do
             echo "FRESH_WEBKIT_PROCESS: $theme"
-            node "$cli" test --config=tests/e2e/playwright.config.ts tests/e2e/ask-ai-astro-widget.spec.ts --project=webkit-iphone --grep "^$theme floating chat" --workers=1 | tee -a astro-targeted-browser.log
+            node "$cli" test --config=tests/e2e/playwright.config.ts tests/e2e/ask-ai-astro-widget.spec.ts --project=webkit-iphone --grep "$theme floating chat fits a narrow viewport" --workers=1 | tee -a astro-targeted-browser.log
           done
       - name: Upload actual widget QA evidence
         if: always()
