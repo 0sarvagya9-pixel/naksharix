@@ -17,7 +17,10 @@ export function AstroWaveMotion({paused}:{paused:boolean}){
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
     const mesh=createRibbonMesh();
     let painter:ReturnType<typeof makeWebGLPainter>=null;
-    try{painter=makeWebGLPainter(glCanvas);}catch{/* GPU unavailable; use the same mesh in software */}
+    // Mobile/coarse-pointer devices get the same real 3D mesh via the
+    // software path, avoiding scarce WebKit/mobile GPU contexts.
+    const mobile=window.matchMedia("(pointer: coarse), (max-width: 600px)").matches||navigator.maxTouchPoints>0;
+    if(!mobile){try{painter=makeWebGLPainter(glCanvas);}catch{/* GPU unavailable; use the same mesh in software */}}
     if(!painter){try{painter=makeSoftwarePainter(software);}catch{/* Keep launcher accessible without graphics */}}
     let frame=0,elapsed=0,last=0,raf=0,stopped=false,intersecting=true;
     function selectCanvas(){
@@ -65,7 +68,7 @@ export function AstroWaveMotion({paused}:{paused:boolean}){
     function resize(){
       if(!el||!glCanvas||!software)return;
       const bounds=el.getBoundingClientRect();
-      const dpr=Math.min(window.devicePixelRatio||1,1.75);
+      const dpr=Math.min(window.devicePixelRatio||1,mobile?1.5:1.75);
       const w=Math.max(1,Math.round(bounds.width*dpr)),h=Math.max(1,Math.round(bounds.height*dpr));
       for(const canvas of [glCanvas,software]){
         if(canvas.width!==w)canvas.width=w;
@@ -95,7 +98,9 @@ export function AstroWaveMotion({paused}:{paused:boolean}){
       reduced.removeEventListener("change",sync);
       document.removeEventListener("visibilitychange",sync);
       glCanvas.removeEventListener("webglcontextlost",contextLost);
+      const releaseGpu=painter?.kind==="webgl";
       painter?.dispose();
+      if(releaseGpu){try{glCanvas.getContext("webgl")?.getExtension("WEBGL_lose_context")?.loseContext();}catch{/* Context already released */}}
     };
   },[]);
 

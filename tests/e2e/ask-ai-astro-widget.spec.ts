@@ -15,7 +15,9 @@ test("global wave launcher has no visible text button and remains fixed during s
   await expect(launcher).toHaveText("");
   const wave = launcher.locator("[data-astro-wave]");
   await expect(wave).toHaveAttribute("data-renderer", /^(webgl|software-3d)$/);
+  if(test.info().project.name==="webkit-iphone")await expect(wave).toHaveAttribute("data-renderer","software-3d");
   await expect(wave).toHaveAttribute("data-mesh-vertices", "2052");
+  await writeFile(test.info().outputPath("astro-renderer.json"),JSON.stringify({renderer:await wave.getAttribute("data-renderer"),vertices:await wave.getAttribute("data-mesh-vertices")},null,2));
   await expect(launcher.locator("img, svg")).toHaveCount(0);
   const canvas = wave.locator("canvas:visible");
   await expect(canvas).toBeVisible();
