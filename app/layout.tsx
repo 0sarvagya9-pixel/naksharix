@@ -20,6 +20,7 @@ import { PwaRegister } from "@/components/pwa-register";
 import { SchemaMarkup } from "@/components/schema-markup";
 import { LanguageProvider } from "@/components/language-provider";
 import { SiteNotificationCenter } from "@/components/ui/site-notification-center";
+import { AskAiAstroWidget } from "@/components/ask-ai-astro-widget";
 import { cn } from "@/lib/utils";
 import { seo } from "@/lib/seo";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
@@ -87,6 +88,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <AnalyticsPreferences googleEnabled={googleAnalyticsEnabled()} />
           </PremiumGlassShell>
           <SiteNotificationCenter />
+          <AskAiAstroWidget />
         </LanguageProvider>
         <PwaRegister />
         <SchemaMarkup />
