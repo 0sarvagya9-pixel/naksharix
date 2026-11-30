@@ -52,7 +52,8 @@ export const metadata: Metadata = {
   creator: "Naksharix",
   publisher: "Naksharix",
   manifest: "/manifest.json",
-  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }], apple: "/icons/icon-192.svg" },
+  // Use the approved header brand mark, not the retired generic moon icon.
+  icons: { icon: [{ url: "/brand-icon-v1.png", sizes: "96x96", type: "image/png" }], apple: "/icons/icon-192.svg" },
   verification: env.GOOGLE_SITE_VERIFICATION ? { google: env.GOOGLE_SITE_VERIFICATION } : undefined
 };
 
