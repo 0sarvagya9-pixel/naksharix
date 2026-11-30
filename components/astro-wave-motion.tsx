@@ -15,11 +15,11 @@ export function AstroWaveMotion({paused}:{paused:boolean}){
     const el=root.current,glCanvas=gpu.current,software=cpu.current;
     if(!el||!glCanvas||!software)return;
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-    const mesh=createRibbonMesh();
     let painter:ReturnType<typeof makeWebGLPainter>=null;
     // Mobile/coarse-pointer devices get the same real 3D mesh via the
     // software path, avoiding scarce WebKit/mobile GPU contexts.
     const mobile=window.matchMedia("(pointer: coarse), (max-width: 600px)").matches||navigator.maxTouchPoints>0;
+    const mesh=createRibbonMesh(mobile);
     if(!mobile){try{painter=makeWebGLPainter(glCanvas);}catch{/* GPU unavailable; use the same mesh in software */}}
     if(!painter){try{painter=makeSoftwarePainter(software);}catch{/* Keep launcher accessible without graphics */}}
     let frame=0,elapsed=0,last=0,raf=0,stopped=false,intersecting=true;
@@ -52,7 +52,7 @@ export function AstroWaveMotion({paused}:{paused:boolean}){
       if(!running())return;
       if(!last)last=now;
       const delta=now-last;
-      if(delta>=(painter?.kind==="software-3d"?40:32)){
+      if(delta>=(mobile?50:painter?.kind==="software-3d"?40:32)){
         elapsed+=Math.min(delta,100)/1000;
         last=now;draw();
       }
@@ -68,7 +68,7 @@ export function AstroWaveMotion({paused}:{paused:boolean}){
     function resize(){
       if(!el||!glCanvas||!software)return;
       const bounds=el.getBoundingClientRect();
-      const dpr=Math.min(window.devicePixelRatio||1,mobile?1.5:1.75);
+      const dpr=Math.min(window.devicePixelRatio||1,mobile?1:1.75);
       const w=Math.max(1,Math.round(bounds.width*dpr)),h=Math.max(1,Math.round(bounds.height*dpr));
       for(const canvas of [glCanvas,software]){
         if(canvas.width!==w)canvas.width=w;

@@ -13,20 +13,22 @@ const DARK: ReadonlyArray<readonly number[]> = [
   [.98,.72,.35], [.85,.42,.59], [.69,.53,.92], [.40,.68,.89]
 ];
 type Quad = { a: number; b: number; c: number; d: number; z: number };
-type RibbonMesh = { vertices: Float32Array; quads: Quad[]; triangles: Float32Array };
+type RibbonMesh = { length: number; across: number; vertices: Float32Array; quads: Quad[]; triangles: Float32Array };
 
-export function createRibbonMesh(): RibbonMesh {
-  const perStrand = (LENGTH + 1) * (ACROSS + 1);
+export function createRibbonMesh(compact = false): RibbonMesh {
+  // Keep all four surfaces and the same 3D equations at mobile scale.
+  const length = compact ? 40 : LENGTH, across = compact ? 4 : ACROSS;
+  const perStrand = (length + 1) * (across + 1);
   const vertices = new Float32Array(STRANDS * perStrand * STRIDE);
   const quads: Quad[] = [];
   for (let strand=0;strand<STRANDS;strand++) {
-    for(let i=0;i<LENGTH;i++) for(let j=0;j<ACROSS;j++){
-      const a=(strand*perStrand+i*(ACROSS+1)+j)*STRIDE;
-      const b=a+(ACROSS+1)*STRIDE;
+    for(let i=0;i<length;i++) for(let j=0;j<across;j++){
+      const a=(strand*perStrand+i*(across+1)+j)*STRIDE;
+      const b=a+(across+1)*STRIDE;
       quads.push({a,b,c:b+STRIDE,d:a+STRIDE,z:0});
     }
   }
-  return {vertices,quads,triangles:new Float32Array(quads.length*6*STRIDE)};
+  return {length,across,vertices,quads,triangles:new Float32Array(quads.length*6*STRIDE)};
 }
 
 function clamp(value: number) { return Math.min(1,Math.max(0,value)); }
@@ -34,23 +36,23 @@ function clamp(value: number) { return Math.min(1,Math.max(0,value)); }
 // Four independently phased, tapered sheets twist about the x axis.
 // Their transverse vertices have genuine depth; there are no 2D sprites.
 export function updateRibbonMesh(mesh: RibbonMesh, seconds: number, dark: boolean) {
-  const {vertices,quads}=mesh;
+  const {vertices,quads,length,across}=mesh;
   const palette=dark?DARK:LIGHT;
   const phase=seconds*.78; // Continuous time; never jump at a phase wrap.
-  const row=(ACROSS+1)*STRIDE;
-  const strandStride=(LENGTH+1)*row;
+  const row=(across+1)*STRIDE;
+  const strandStride=(length+1)*row;
   for(let strand=0;strand<STRANDS;strand++){
     const offset=strand*strandStride;
-    for(let i=0;i<=LENGTH;i++){
-      const u=i/LENGTH;
+    for(let i=0;i<=length;i++){
+      const u=i/length;
       const taper=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.66);
       const angle=TAU*1.12*u+phase+strand*TAU/STRANDS;
       const twist=angle*.87+.55*Math.sin(angle*1.7+phase*.5);
       const width=(.34+.045*Math.sin(angle+.8))*taper+.018;
       const centerY=.40*taper*Math.sin(angle);
       const centerZ=.39*taper*Math.cos(angle);
-      for(let j=0;j<=ACROSS;j++){
-        const v=j/ACROSS*2-1, n=offset+i*row+j*STRIDE;
+      for(let j=0;j<=across;j++){
+        const v=j/across*2-1, n=offset+i*row+j*STRIDE;
         const bend=.075*(1-v*v)*taper;
         const x=(u-.5)*3.82+.085*v*taper*Math.sin(angle);
         const y=centerY+v*width*Math.cos(twist)+bend*Math.sin(twist);
@@ -63,18 +65,18 @@ export function updateRibbonMesh(mesh: RibbonMesh, seconds: number, dark: boolea
       }
     }
     // Central differences yield surface normals and double-sided silk lighting.
-    for(let i=0;i<=LENGTH;i++) for(let j=0;j<=ACROSS;j++){
+    for(let i=0;i<=length;i++) for(let j=0;j<=across;j++){
       const n=offset+i*row+j*STRIDE;
       const prev=offset+Math.max(0,i-1)*row+j*STRIDE;
-      const next=offset+Math.min(LENGTH,i+1)*row+j*STRIDE;
+      const next=offset+Math.min(length,i+1)*row+j*STRIDE;
       const left=offset+i*row+Math.max(0,j-1)*STRIDE;
-      const right=offset+i*row+Math.min(ACROSS,j+1)*STRIDE;
+      const right=offset+i*row+Math.min(across,j+1)*STRIDE;
       const ux=vertices[next]-vertices[prev],uy=vertices[next+1]-vertices[prev+1],uz=vertices[next+2]-vertices[prev+2];
       const vx=vertices[right]-vertices[left],vy=vertices[right+1]-vertices[left+1],vz=vertices[right+2]-vertices[left+2];
       let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
       const len=Math.hypot(nx,ny,nz)||1,sign=nz<0?-1:1;
       nx=nx/len*sign;ny=ny/len*sign;nz=nz/len*sign;
-      const v=j/ACROSS*2-1,u=i/LENGTH;
+      const v=j/across*2-1,u=i/length;
       const diffuse=clamp(.23*nx+.77*ny+.59*nz);
       const gloss=Math.pow(clamp(.12*nx+.42*ny+.90*nz),15);
       const edge=Math.pow(Math.abs(v),7);

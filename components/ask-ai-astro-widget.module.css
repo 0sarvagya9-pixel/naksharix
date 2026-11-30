@@ -154,7 +154,8 @@
 .root .footer a { color: var(--astro-gold); font-weight: 650; text-decoration: underline; }
 @media (max-width: 600px) {
   :global(body.naksh-page-bg) .root { right: max(10px, env(safe-area-inset-right)); bottom: calc(max(10px, env(safe-area-inset-bottom)) + var(--astro-keyboard-inset, 0px)); max-width: calc(100vw - 20px); }
-  .root .launcher { width: 152px; height: 58px; }
+  .root .launcher { width: 152px; height: 58px; perspective: none; }
+  .root .waveScene, .root .launcher:hover .waveScene, .root .launcher:focus-visible .waveScene, :global(html.dark) .root .waveScene { filter: none; transition: none; }
   .panel { width: min(440px, calc(100vw - 20px)); max-height: min(660px, calc(var(--astro-visible-height, 100dvh) - 84px)); border-radius: 20px; }
   .header { padding: 11px 10px; gap: 7px; min-height: 67px; }
   .logo { width: 36px; height: 36px; }
