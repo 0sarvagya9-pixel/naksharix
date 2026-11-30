@@ -1,0 +1,65 @@
+name: Astro 3D motion live acceptance
+
+on:
+  push:
+    branches: [ops/astro-ribbon-live-pr165-20261130]
+
+permissions:
+  contents: read
+
+jobs:
+  live-widget:
+    if: github.repository == '0sarvagya9-pixel/naksharix'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.54.1-noble
+    env:
+      EXPECTED_TREE: b8dba12eeb177a898c195ea11ca3792e988c9c35
+      REVIEWED_HEAD: 2d90c00ff1dbf81fe8fb1a5d687f5232e9061a70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact reviewed production source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse 'HEAD^1^{tree}')" = "$EXPECTED_TREE"
+          test "$(git rev-parse 'HEAD^1^2')" = "$REVIEWED_HEAD"
+          test "$(git diff --name-only HEAD^1 HEAD | sort)" = "$(printf '%s\n' '.github/verification/pr163/astro-live.cjs' '.github/workflows/astro-live-acceptance.yml' | sort)"
+          echo "EXPECTED_SHA=$(git rev-parse HEAD^1)" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned browser test client
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/astro-live-tools"
+          mkdir -p "$tools"
+          printf '%s\n' '{"name":"astro-live-test","private":true,"version":"1.0.0"}' > "$tools/package.json"
+          npm install --prefix "$tools" --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.54.1
+          echo "NODE_PATH=$tools/node_modules" >> "$GITHUB_ENV"
+      - name: Verify deployed 3D motion, direct Send and one guarded actual AI request
+        env:
+          HOME: /root
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .qa-astro-live
+          node --check .github/verification/pr163/astro-live.cjs
+          node .github/verification/pr163/astro-live.cjs --self-test
+          node .github/verification/pr163/astro-live.cjs | tee .qa-astro-live/run.log
+          test -s .qa-astro-live/receipt.json
+      - name: Upload actual screenshots and acceptance receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ask-ai-astro-live-evidence
+          path: .qa-astro-live/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
