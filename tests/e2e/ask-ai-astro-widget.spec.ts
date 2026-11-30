@@ -285,3 +285,39 @@ test("compact 3D remains compositing-safe at wide viewport and during theme chan
     await expect(page.locator(".nx-approved-home")).toBeVisible();
   }
 });
+
+test("reduced-motion pause and resume stay synchronized when a media change event is missed", async ({page})=>{
+  // Keep the real media-query matches value but deliberately suppress the
+  // notification. The old scheduler froze its frames while reporting running.
+  await page.addInitScript(()=>{
+    const original=window.matchMedia.bind(window);
+    window.matchMedia=(query:string)=>{
+      const media=original(query);
+      if(query==="(prefers-reduced-motion: reduce)"){
+        const add=media.addEventListener.bind(media);
+        Object.defineProperty(media,"addEventListener",{configurable:true,value:(type:string,...args:unknown[])=>{
+          if(type!=="change")Reflect.apply(add,media,[type,...args]);
+        }});
+      }
+      return media;
+    };
+  });
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await setReady(page);
+  await page.goto("/reports",{waitUntil:"domcontentloaded"});
+  const wave=page.getByTestId("ask-ai-astro-launcher").locator("[data-astro-wave]");
+  await expect(wave).toHaveAttribute("data-motion","running");
+  await expect.poll(()=>wave.getAttribute("data-frames").then(Number)).toBeGreaterThan(5);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect.poll(()=>page.evaluate(()=>matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
+  await expect(wave).toHaveAttribute("data-motion","paused");
+  const frozen=await wave.getAttribute("data-frames");
+  const canvas=wave.locator("canvas:visible");
+  const still=await canvas.screenshot();
+  await page.waitForTimeout(400);
+  await expect(wave).toHaveAttribute("data-frames",frozen!);
+  expect((await canvas.screenshot()).equals(still)).toBe(true);
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await expect(wave).toHaveAttribute("data-motion","running");
+  await expect.poll(()=>wave.getAttribute("data-frames").then(Number)).toBeGreaterThan(Number(frozen)+3);
+});

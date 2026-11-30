@@ -22,7 +22,7 @@ export function AstroWaveMotion({paused}:{paused:boolean}){
     const mesh=createRibbonMesh(mobile);
     if(!mobile){try{painter=makeWebGLPainter(glCanvas);}catch{/* GPU unavailable; use the same mesh in software */}}
     if(!painter){try{painter=makeSoftwarePainter(software);}catch{/* Keep launcher accessible without graphics */}}
-    let frame=0,elapsed=0,last=0,raf=0,stopped=false,intersecting=true;
+    let frame=0,elapsed=0,last=0,raf=0,resumeTimer=0,stopped=false,intersecting=true;
     function selectCanvas(){
       if(!el||!glCanvas||!software)return;
       glCanvas.hidden=painter?.kind!=="webgl";
@@ -46,24 +46,44 @@ export function AstroWaveMotion({paused}:{paused:boolean}){
         el.dataset.theme=dark?"dark":"light";
       }
     }
-    function running(){return !stopped&&!!painter&&intersecting&&!document.hidden&&!reduced.matches&&!pauseRef.current;}
+    function eligible(){return !stopped&&!!painter&&intersecting&&!document.hidden&&!pauseRef.current;}
+    function running(){return eligible()&&!reduced.matches;}
+    function cancelScheduled(){
+      if(raf){cancelAnimationFrame(raf);raf=0;}
+      if(resumeTimer){window.clearTimeout(resumeTimer);resumeTimer=0;}
+    }
+    // A media preference may change before its change event arrives. Keep the
+    // reported state in step with the actual scheduling decision on every path.
+    function schedule(){
+      if(!el||stopped)return;
+      const active=running(),state=active?"running":"paused";
+      if(el.dataset.motion!==state)el.dataset.motion=state;
+      if(active){raf=requestAnimationFrame(tick);return;}
+      // While OS-reduced motion is active, check only the preference (no draws).
+      // This also recovers if a browser misses the matching resume event.
+      if(eligible()&&reduced.matches){
+        resumeTimer=window.setTimeout(()=>{
+          resumeTimer=0;
+          if(running())sync();else schedule();
+        },250);
+      }
+    }
     function tick(now:number){
       raf=0;
-      if(!running())return;
+      if(!running()){schedule();return;}
       if(!last)last=now;
       const delta=now-last;
       if(delta>=(mobile?50:painter?.kind==="software-3d"?40:32)){
         elapsed+=Math.min(delta,100)/1000;
         last=now;draw();
       }
-      if(running())raf=requestAnimationFrame(tick);
+      schedule();
     }
     function sync(){
       if(!el||stopped)return;
-      if(raf){cancelAnimationFrame(raf);raf=0;}
+      cancelScheduled();
       last=0;if(!document.hidden&&intersecting)draw();
-      el.dataset.motion=running()?"running":"paused";
-      if(running())raf=requestAnimationFrame(tick);
+      schedule();
     }
     function resize(){
       if(!el||!glCanvas||!software)return;
@@ -94,7 +114,7 @@ export function AstroWaveMotion({paused}:{paused:boolean}){
     resize();
     return()=>{
       stopped=true;syncRef.current=null;
-      if(raf)cancelAnimationFrame(raf);
+      cancelScheduled();
       size.disconnect();theme.disconnect();visibility.disconnect();
       reduced.removeEventListener("change",sync);
       document.removeEventListener("visibilitychange",sync);
