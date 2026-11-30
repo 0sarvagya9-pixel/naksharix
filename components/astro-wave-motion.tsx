@@ -61,7 +61,7 @@ export function AstroWaveMotion({paused}:{paused:boolean}){
     function sync(){
       if(!el||stopped)return;
       if(raf){cancelAnimationFrame(raf);raf=0;}
-      last=0;draw();
+      last=0;if(!document.hidden&&intersecting)draw();
       el.dataset.motion=running()?"running":"paused";
       if(running())raf=requestAnimationFrame(tick);
     }
@@ -71,8 +71,9 @@ export function AstroWaveMotion({paused}:{paused:boolean}){
       const dpr=Math.min(window.devicePixelRatio||1,mobile?1:1.75);
       const w=Math.max(1,Math.round(bounds.width*dpr)),h=Math.max(1,Math.round(bounds.height*dpr));
       for(const canvas of [glCanvas,software]){
-        if(canvas.width!==w)canvas.width=w;
-        if(canvas.height!==h)canvas.height=h;
+        const cw=mobile&&canvas===glCanvas?1:w,ch=mobile&&canvas===glCanvas?1:h;
+        if(canvas.width!==cw)canvas.width=cw;
+        if(canvas.height!==ch)canvas.height=ch;
       }
       sync();
     }
@@ -85,7 +86,7 @@ export function AstroWaveMotion({paused}:{paused:boolean}){
     }
     selectCanvas();syncRef.current=sync;
     const size=new ResizeObserver(resize);size.observe(el);
-    const theme=new MutationObserver(sync);theme.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+    const theme=new MutationObserver(()=>{if(el.dataset.theme!==(document.documentElement.classList.contains("dark")?"dark":"light"))sync();});theme.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
     const visibility=new IntersectionObserver(entries=>{intersecting=entries[0]?.isIntersecting??true;sync();});visibility.observe(el);
     reduced.addEventListener("change",sync);
     document.addEventListener("visibilitychange",sync);
@@ -101,6 +102,7 @@ export function AstroWaveMotion({paused}:{paused:boolean}){
       const releaseGpu=painter?.kind==="webgl";
       painter?.dispose();
       if(releaseGpu){try{glCanvas.getContext("webgl")?.getExtension("WEBGL_lose_context")?.loseContext();}catch{/* Context already released */}}
+      software.width=1;software.height=1;
     };
   },[]);
 

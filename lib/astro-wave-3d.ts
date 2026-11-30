@@ -144,12 +144,70 @@ export function makeWebGLPainter(canvas: HTMLCanvasElement): Painter | null {
   }catch{dispose();return null;}
 }
 
+// Compact devices use a reusable, premultiplied software raster buffer. The
+// same depth-sorted 3D quads are projected and composited here, but only one
+// canvas upload per frame reaches the browser's graphics process.
+function compactRasterizer(ctx: CanvasRenderingContext2D) {
+  const SS = 2;
+  let width = 0, height = 0;
+  let pixels = new Float32Array(0);
+  let projected = new Float32Array(0);
+  let image: ImageData | undefined;
+  function inside(x:number,y:number,ax:number,ay:number,bx:number,by:number,cx:number,cy:number){
+    const area=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
+    if(Math.abs(area)<1e-8)return false;
+    const ab=(bx-ax)*(y-ay)-(by-ay)*(x-ax);
+    const bc=(cx-bx)*(y-by)-(cy-by)*(x-bx);
+    const ca=(ax-cx)*(y-cy)-(ay-cy)*(x-cx);
+    return area>0?ab>=0&&bc>=0&&ca>=0:ab<=0&&bc<=0&&ca<=0;
+  }
+  return (mesh:RibbonMesh,w:number,h:number)=>{
+    if(w!==width||h!==height||!image){
+      width=w;height=h;pixels=new Float32Array(w*h*SS*SS*4);image=ctx.createImageData(w,h);
+    }
+    if(projected.length!==mesh.vertices.length/STRIDE*2)projected=new Float32Array(mesh.vertices.length/STRIDE*2);
+    pixels.fill(0);
+    const v=mesh.vertices,rw=w*SS,rh=h*SS,s=Math.min(w/4.30,h/1.70)*SS;
+    for(let n=0;n<v.length;n+=STRIDE){
+      const i=n/STRIDE*2,p=CAMERA/(CAMERA-v[n+2]);
+      projected[i]=rw/2+v[n]*s*p;projected[i+1]=rh/2-v[n+1]*s*p;
+    }
+    for(const {a,b,c,d} of mesh.quads){
+      const ia=a/STRIDE*2,ib=b/STRIDE*2,ic=c/STRIDE*2,id=d/STRIDE*2;
+      const ax=projected[ia],ay=projected[ia+1],bx=projected[ib],by=projected[ib+1];
+      const cx=projected[ic],cy=projected[ic+1],dx=projected[id],dy=projected[id+1];
+      const x0=Math.max(0,Math.floor(Math.min(ax,bx,cx,dx))),x1=Math.min(rw-1,Math.ceil(Math.max(ax,bx,cx,dx)));
+      const y0=Math.max(0,Math.floor(Math.min(ay,by,cy,dy))),y1=Math.min(rh-1,Math.ceil(Math.max(ay,by,cy,dy)));
+      const average=(k:number)=>(v[a+k]+v[b+k]+v[c+k]+v[d+k])*.25;
+      const alpha=average(6),inv=1-alpha,red=average(3)*alpha,green=average(4)*alpha,blue=average(5)*alpha;
+      if(alpha<=0)continue;
+      for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+        const px=x+.5,py=y+.5;
+        if(!inside(px,py,ax,ay,bx,by,cx,cy)&&!inside(px,py,ax,ay,cx,cy,dx,dy))continue;
+        const i=(y*rw+x)*4;
+        pixels[i]=red+pixels[i]*inv;pixels[i+1]=green+pixels[i+1]*inv;
+        pixels[i+2]=blue+pixels[i+2]*inv;pixels[i+3]=alpha+pixels[i+3]*inv;
+      }
+    }
+    const out=image.data;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const a=(y*SS*rw+x*SS)*4,b=a+4,c=a+rw*4,d=c+4,i=(y*w+x)*4;
+      const alpha=pixels[a+3]+pixels[b+3]+pixels[c+3]+pixels[d+3];
+      out[i+3]=alpha*255/4;
+      for(let k=0;k<3;k++)out[i+k]=alpha>0?(pixels[a+k]+pixels[b+k]+pixels[c+k]+pixels[d+k])*255/alpha:0;
+    }
+    ctx.putImageData(image,0,0);
+  };
+}
+
 // GPU-disabled browsers still get genuine projected 3D geometry and motion.
 export function makeSoftwarePainter(canvas: HTMLCanvasElement): Painter | null {
-  const ctx=canvas.getContext("2d",{alpha:true});
+  const ctx=canvas.getContext("2d",{alpha:true,willReadFrequently:true});
   if(!ctx)return null;
+  const raster=compactRasterizer(ctx);
   return {kind:"software-3d",dispose(){},draw(mesh){
     const {vertices:v,quads}=mesh,w=canvas.width,h=canvas.height,s=Math.min(w/4.30,h/1.70);
+    if(mesh.across===4){raster(mesh,w,h);return;}
     ctx.clearRect(0,0,w,h);
     for(const q of quads){
       const a=q.a,b=q.b,c=q.c,d=q.d;

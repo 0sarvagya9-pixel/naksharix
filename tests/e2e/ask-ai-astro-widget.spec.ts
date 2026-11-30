@@ -260,3 +260,28 @@ test("browser tab advertises the actual Naksharix brand icon across public pages
   expect(actual.equals(expected)).toBe(true);
   await writeFile(test.info().outputPath("naksharix-brand-icon.png"), actual);
 });
+
+test("compact 3D remains compositing-safe at wide viewport and during theme changes", async ({page})=>{
+  await page.addInitScript(()=>{
+    Object.defineProperty(Navigator.prototype,"maxTouchPoints",{configurable:true,get:()=>1});
+  });
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await setReady(page);
+  for(const width of [390,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto("/",{waitUntil:"domcontentloaded"});
+    const launcher=page.getByTestId("ask-ai-astro-launcher");
+    const wave=launcher.locator("[data-astro-wave]");
+    await expect(wave).toHaveAttribute("data-renderer","software-3d");
+    await expect(wave).toHaveAttribute("data-mesh-vertices","820");
+    await expect.poll(()=>wave.getAttribute("data-frames").then(Number)).toBeGreaterThan(3);
+    expect(await wave.evaluate(el=>getComputedStyle(el).filter)).toBe("none");
+    expect(await launcher.evaluate(el=>getComputedStyle(el).perspective)).toBe("none");
+    await page.evaluate(()=>document.documentElement.classList.toggle("dark"));
+    await expect.poll(()=>wave.evaluate(el=>getComputedStyle(el).filter)).toBe("none");
+    await expect.poll(()=>wave.getAttribute("data-theme")).toBe(await page.evaluate(()=>document.documentElement.classList.contains("dark")?"dark":"light"));
+    const frames=Number(await wave.getAttribute("data-frames"));
+    await expect.poll(()=>wave.getAttribute("data-frames").then(Number)).toBeGreaterThan(frames);
+    await expect(page.locator(".nx-approved-home")).toBeVisible();
+  }
+});

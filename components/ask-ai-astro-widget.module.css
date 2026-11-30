@@ -48,7 +48,7 @@
   box-shadow: none;
   display: grid;
   place-items: center;
-  perspective: 600px;
+  /* The mesh camera already supplies perspective; avoid a redundant CSS layer. */
   -webkit-tap-highlight-color: transparent;
 }
 .waveScene { position: relative; display: block; width: 100%; height: 100%; pointer-events: none; overflow: hidden; isolation: isolate; filter: drop-shadow(0 4px 5px #8d54252b); transition: filter 180ms ease; }
@@ -56,6 +56,9 @@
 .waveCanvas[hidden] { display: none !important; }
 .launcher:hover .waveScene, .launcher:focus-visible .waveScene { filter: drop-shadow(0 4px 6px #8d54254d) saturate(1.12) brightness(1.04); }
 :global(html.dark) .waveScene { filter: drop-shadow(0 2px 8px #e7b36a42); }
+/* A touch browser can resize to desktop width. Key this to the real renderer,
+   not just a viewport breakpoint, to avoid filtered animated software canvases. */
+.root .launcher .waveScene[data-renderer="software-3d"] { filter: none; transition: none; }
 .wavePlaceholder { position: absolute; inset: 31% 9%; border-radius: 50%; background: radial-gradient(ellipse at center, #d9a76b70, #ba8ec052 42%, transparent 73%); }
 .waveScene[data-renderer="webgl"] .wavePlaceholder, .waveScene[data-renderer="software-3d"] .wavePlaceholder { display: none; }
 .root button:focus-visible, .root a:focus-visible, .root textarea:focus-visible, .root input:focus-visible {
