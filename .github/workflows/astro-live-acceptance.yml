@@ -27,10 +27,12 @@ jobs:
         run: |
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          test "$(git rev-parse 'HEAD^1^{tree}')" = "$EXPECTED_TREE"
-          test "$(git rev-parse 'HEAD^1^2')" = "$REVIEWED_HEAD"
-          test "$(git diff --name-only HEAD^1 HEAD | sort)" = "$(printf '%s\n' '.github/verification/pr163/astro-live.cjs' '.github/workflows/astro-live-acceptance.yml' | sort)"
-          echo "EXPECTED_SHA=$(git rev-parse HEAD^1)" >> "$GITHUB_ENV"
+          release=f03631f6346728156f03f649aebcd269c9a0658e
+          git merge-base --is-ancestor "$release" HEAD
+          test "$(git rev-parse "$release^{tree}")" = "$EXPECTED_TREE"
+          test "$(git rev-parse "$release^2")" = "$REVIEWED_HEAD"
+          test "$(git diff --name-only "$release" HEAD | sort)" = "$(printf '%s\n' '.github/verification/pr163/astro-live.cjs' '.github/workflows/astro-live-acceptance.yml' | sort)"
+          echo "EXPECTED_SHA=$release" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: 22

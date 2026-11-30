@@ -221,9 +221,23 @@ async function checkMotion(page,launcher,label,manualPause){
     await page.keyboard.press("Escape");
     await poll(()=>panel.count().then(n=>n===0),"Escape did not minimize");
     await poll(async()=>await wave.getAttribute("data-motion")==="paused","Manual pause did not persist");
+    // Focus changes the decorative CSS filter over 180 ms. Test focus
+    // independently and let that finite visual transition finish before
+    // measuring paused geometry, without forcing or altering page state.
+    check("Escape restores launcher focus",await launcher.evaluate(el=>document.activeElement===el));
+    await wave.evaluate(async el=>{
+      await Promise.all(el.getAnimations({subtree:true}).filter(a=>Number.isFinite(a.effect?.getComputedTiming().endTime)).map(a=>a.finished.catch(()=>{})));
+    });
+    const pausedFrame=Number(await wave.getAttribute("data-frames"));
     const manualStill=await canvas.screenshot();
-    await page.waitForTimeout(250);
-    check("Manual pause freezes ribbon pixels and Escape restores launcher focus",manualStill.equals(await canvas.screenshot())&&await launcher.evaluate(el=>document.activeElement===el));
+    await page.waitForTimeout(300);
+    const manualLater=await canvas.screenshot();
+    const laterFrame=Number(await wave.getAttribute("data-frames"));
+    await fs.writeFile(path.join(OUT,label+"-manual-pause-a.png"),manualStill);
+    await fs.writeFile(path.join(OUT,label+"-manual-pause-b.png"),manualLater);
+    check("Manual pause freezes ribbon pixels",manualStill.equals(manualLater),{pausedFrame,laterFrame});
+    check("Manual pause stops frame scheduling",pausedFrame===laterFrame);
+    check("Launcher retains focus during manual pause",await launcher.evaluate(el=>document.activeElement===el));
     await launcher.click();
     await visible(panel);
     await panel.getByRole("button",{name:"Resume motion",exact:true}).click();
