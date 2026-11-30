@@ -306,7 +306,8 @@ export function AskAiAstroWidget() {
             <div className={styles.compose}>
               <input ref={fileRef} type="file" accept=".txt,text/plain" onChange={selectAttachment} className={styles.fileInput} tabIndex={-1} aria-label={labels.attach} />
               <button type="button" className={styles.attach} aria-label={labels.attach} title={labels.attach} onClick={() => fileRef.current?.click()} disabled={loading}><Paperclip size={19} aria-hidden="true" /></button>
-              <textarea ref={inputRef} aria-label={labels.placeholder} placeholder={labels.placeholder} value={input} maxLength={2000} rows={1} disabled={loading} onKeyDown={keyDown} onChange={event => { setInput(event.target.value); setNotice(null); setAttachmentError(null); }} />
+              {/* Explicit bg- marker opts out of the legacy global white-input override. */}
+              <textarea className={styles.composerInput + " bg-astro-composer"} ref={inputRef} aria-label={labels.placeholder} placeholder={labels.placeholder} value={input} maxLength={2000} rows={1} disabled={loading} onKeyDown={keyDown} onChange={event => { setInput(event.target.value); setNotice(null); setAttachmentError(null); }} />
               <button className={styles.send} type="submit" aria-label={labels.send} disabled={loading || availability !== "ready" || !input.trim()}>{loading ? <Loader2 size={19} aria-hidden="true" /> : <Send size={19} aria-hidden="true" />}</button>
             </div>
             <label className={styles.consent}><input type="checkbox" checked={consent} disabled={loading} onChange={event => { setConsent(event.target.checked); setNotice(null); }} /><span>{labels.consent}</span></label>

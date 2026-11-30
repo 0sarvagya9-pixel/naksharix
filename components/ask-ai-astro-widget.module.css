@@ -14,6 +14,7 @@
   pointer-events: none;
   font-family: var(--font-inter), system-ui, sans-serif;
   isolation: isolate;
+  --astro-scheme: light;
   --astro-bg: #fff9ee;
   --astro-text: #202331;
   --astro-muted: #4e4450;
@@ -24,6 +25,7 @@
   --astro-user: #83152e;
 }
 :global(html.dark) .root {
+  --astro-scheme: dark;
   --astro-bg: #101b2e;
   --astro-text: #fff5e9;
   --astro-muted: #e7d9c9;
@@ -139,8 +141,8 @@
 .send { background: #82162f; color: #fff; border: 1px solid #a84b65; }
 .send:hover:not(:disabled) { background: #621024; }
 .send:disabled, .attach:disabled { opacity: .52; cursor: not-allowed; }
-.root textarea { display: block; min-width: 0; flex: 1; resize: vertical; min-height: 42px; max-height: 100px; padding: 10px 12px; border: 1px solid var(--astro-line); border-radius: 20px; background: var(--astro-button); color: var(--astro-text); font: inherit; font-size: 16px; line-height: 1.35; }
-.root textarea::placeholder { color: var(--astro-muted); opacity: 1; }
+.root .composerInput { display: block; color-scheme: var(--astro-scheme); min-width: 0; flex: 1; resize: vertical; min-height: 42px; max-height: 100px; padding: 10px 12px; border: 1px solid var(--astro-line); border-radius: 20px; background: var(--astro-button); color: var(--astro-text); font: inherit; font-size: 16px; line-height: 1.35; }
+:global(body.naksh-page-bg) .root .composerInput::placeholder { color: var(--astro-muted); opacity: 1; }
 .attachment { margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--astro-soft); border-radius: 9px; padding: 3px 9px; color: var(--astro-text); font-size: 12px; overflow-wrap: anywhere; }
 .attachment button { width: 34px; height: 34px; }
 .consent { margin-top: 9px; display: flex; align-items: flex-start; gap: 7px; font-size: 11px; color: var(--astro-text); line-height: 1.45; cursor: pointer; }

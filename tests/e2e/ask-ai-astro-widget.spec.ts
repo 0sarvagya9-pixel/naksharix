@@ -117,6 +117,24 @@ for (const theme of ["light", "dark"] as const) {
     });
     expect(headerContrast).toHaveLength(2);
     for (const sample of headerContrast) expect(sample.conservativeContrast, sample.text || "header").toBeGreaterThanOrEqual(4.5);
+    const composerContrast = await dialog.getByRole("textbox").evaluate(el => {
+      const rgb = (color: string) => color.match(/[\d.]+/g)!.map(Number);
+      const lum = (c: number[]) => c.slice(0, 3).map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s,v,i) => s + v * [.2126,.7152,.0722][i], 0);
+      const style = getComputedStyle(el), placeholder = getComputedStyle(el, "::placeholder");
+      const background = style.backgroundColor, bg = rgb(background), bgLum = lum(bg);
+      const measure = (color: string) => {
+        const l = lum(rgb(color));
+        return (Math.max(l,bgLum)+.05)/(Math.min(l,bgLum)+.05);
+      };
+      return { background, foreground: style.color, placeholder: placeholder.color, placeholderOpacity: Number(placeholder.opacity), backgroundOpaque: bg.length === 3 || bg[3] === 1, typedContrast: measure(style.color), placeholderContrast: measure(placeholder.color), colorScheme: style.colorScheme };
+    });
+    expect(composerContrast.backgroundOpaque).toBe(true);
+    expect(composerContrast.background).toBe(theme === "dark" ? "rgb(23, 39, 64)" : "rgb(255, 250, 243)");
+    expect(composerContrast.colorScheme).toBe(theme);
+    expect(composerContrast.placeholderOpacity).toBe(1);
+    expect(composerContrast.typedContrast).toBeGreaterThanOrEqual(4.5);
+    expect(composerContrast.placeholderContrast).toBeGreaterThanOrEqual(4.5);
+    await writeFile(test.info().outputPath(theme + "-astro-composer-contrast.json"), JSON.stringify(composerContrast, null, 2));
     await page.screenshot({ path: test.info().outputPath(theme + "-astro-expanded.png") });
     await writeFile(test.info().outputPath(theme + "-astro-header-contrast.json"), JSON.stringify(headerContrast, null, 2));
     const audit = await new AxeBuilder({ page }).include('[data-astro-panel]').withRules(["color-contrast", "button-name", "label"]).analyze();
