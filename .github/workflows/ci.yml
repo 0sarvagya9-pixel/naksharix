@@ -441,6 +441,14 @@ jobs:
           set -euo pipefail
           node scripts/qa-renderer-hydration.mjs | tee renderer-hydration.log
           test -s renderer-hydration.json
+      - name: Verify automatic Kumbh promotion respects active AI chat
+        env:
+          HOME: /root
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/qa-astro-promotion-interlock.mjs | tee astro-promotion-interlock.log
+          test -s astro-promotion-interlock.json
       - name: Qualify localized consultation recovery and payment acknowledgements
         shell: bash
         run: |
@@ -534,6 +542,8 @@ jobs:
           path: |
             renderer-hydration.log
             renderer-hydration.json
+            astro-promotion-interlock.log
+            astro-promotion-interlock.json
             navigation-accessibility.log
             registration-continuation.log
             account-workspace.log

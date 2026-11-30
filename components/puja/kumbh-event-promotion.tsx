@@ -68,7 +68,8 @@ export function KumbhHomePromotion({availableIds,initialNow}:{availableIds:strin
     const priorFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
     const restoreFocus=()=>{if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});};
     const timer=window.setTimeout(()=>{
-      if(!el.isConnected||document.visibilityState!=="visible"||document.querySelector("dialog[open], [role=dialog][aria-modal=true]"))return;
+      // An active customer-initiated AI chat is non-modal but must not be interrupted by an automatic promotion.
+      if(!el.isConnected||document.visibilityState!=="visible"||document.querySelector("dialog[open], [role=dialog][aria-modal=true], [data-astro-panel]"))return;
       const active=visibleKumbhEvents().find(e=>e.id===nextId);
       if(!active||!kumbhEventRequestOpen(active))return;
       try{
