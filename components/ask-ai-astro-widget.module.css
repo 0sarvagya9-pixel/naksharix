@@ -84,7 +84,9 @@
   min-height: 76px;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(145deg, #9a1737, #650d2a 70%, #3b1739);
+  /* Opaque, independent title surface: site navigation rules must not affect it. */
+  background-color: #74122f;
+  background-image: none;
   color: #fff9f1;
   border-bottom: 1px solid #d7b36f;
 }
@@ -92,7 +94,7 @@
   position: absolute; z-index: -1; right: -46px; bottom: -30px;
   width: 265px; height: 100px; pointer-events: none;
   background: url("/images/ask-ai-astro-wave.svg") center / contain no-repeat;
-  opacity: .30;
+  opacity: .18;
 }
 .logo { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; }
 .titleGroup { min-width: 0; flex: 1; }

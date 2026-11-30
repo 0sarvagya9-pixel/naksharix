@@ -261,7 +261,7 @@ export function AskAiAstroWidget() {
     }}>
       {open && (
         <section id="nx-astro-panel" className={styles.panel} data-astro-panel role="dialog" aria-modal="false" aria-labelledby="nx-astro-title">
-          <header className={styles.header}>
+          <div className={styles.header} data-astro-header>
             <span className={styles.headerArt} aria-hidden="true" />
             <Image src="/images/naksharix-final-logo-symbol.png" alt="" width={44} height={44} unoptimized className={styles.logo} />
             <div className={styles.titleGroup}>
@@ -272,7 +272,7 @@ export function AskAiAstroWidget() {
               <button type="button" aria-label={labels.minimize} onClick={minimize}><Minus size={19} aria-hidden="true" /></button>
               <button type="button" aria-label={labels.close} onClick={minimize}><X size={19} aria-hidden="true" /></button>
             </div>
-          </header>
+          </div>
 
           <div className={styles.body} ref={feedRef}>
             <div className={styles.welcome}>

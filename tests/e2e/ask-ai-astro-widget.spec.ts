@@ -1,3 +1,4 @@
+import { writeFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -12,6 +13,8 @@ test("global wave launcher has no visible text button and remains fixed during s
   await expect(launcher).toHaveAttribute("aria-expanded", "false");
   await expect(launcher).toHaveText("");
   await expect(launcher.locator("img")).toHaveAttribute("src", "/images/ask-ai-astro-wave.svg");
+  await expect.poll(() => launcher.locator("img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  await page.screenshot({ path: test.info().outputPath("astro-collapsed.png") });
   const before = await launcher.boundingBox();
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
@@ -96,7 +99,28 @@ for (const theme of ["light", "dark"] as const) {
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(375);
     expect(bounds!.y).toBeGreaterThanOrEqual(0);
     expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(700);
+    await page.evaluate(() => document.fonts.ready);
+    await expect.poll(() => dialog.evaluate(el => getComputedStyle(el).opacity)).toBe("1");
+    const headerContrast = await dialog.locator("[data-astro-header]").evaluate(header => {
+      const rgb = (color: string) => color.match(/[\d.]+/g)!.map(Number);
+      const lum = (c: number[]) => c.slice(0, 3).map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s,v,i) => s + v * [.2126,.7152,.0722][i], 0);
+      const background = getComputedStyle(header).backgroundColor;
+      const art = header.firstElementChild!;
+      const alpha = Number(getComputedStyle(art).opacity);
+      // Conservatively measure even a fully white decorative ribbon pixel.
+      const worst = rgb(background).slice(0,3).map(v => v * (1-alpha) + 255 * alpha);
+      return [...header.querySelectorAll("h2, p")].map(el => {
+        const foreground = getComputedStyle(el).color;
+        const a = lum(rgb(foreground)), b = lum(worst);
+        return { text: el.textContent, foreground, background, decorativeOpacity: alpha, conservativeContrast: (Math.max(a,b)+.05)/(Math.min(a,b)+.05) };
+      });
+    });
+    expect(headerContrast).toHaveLength(2);
+    for (const sample of headerContrast) expect(sample.conservativeContrast, sample.text || "header").toBeGreaterThanOrEqual(4.5);
+    await page.screenshot({ path: test.info().outputPath(theme + "-astro-expanded.png") });
+    await writeFile(test.info().outputPath(theme + "-astro-header-contrast.json"), JSON.stringify(headerContrast, null, 2));
     const audit = await new AxeBuilder({ page }).include('[data-astro-panel]').withRules(["color-contrast", "button-name", "label"]).analyze();
+    await writeFile(test.info().outputPath(theme + "-astro-axe.json"), JSON.stringify({ violations: audit.violations, incomplete: audit.incomplete }, null, 2));
     expect(audit.violations, JSON.stringify(audit.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })))).toEqual([]);
     await dialog.getByRole("button", { name: "Close Ask AI Astro" }).click();
     await page.getByTestId("ask-ai-astro-launcher").click();
