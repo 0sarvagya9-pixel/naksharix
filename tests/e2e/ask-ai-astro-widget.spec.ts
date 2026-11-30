@@ -7,6 +7,7 @@ async function setReady(page: Page, ready = true) {
 }
 
 test("global wave launcher has no visible text button and remains fixed during scroll", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const launcher = page.getByTestId("ask-ai-astro-launcher");
   await expect(launcher).toBeVisible();

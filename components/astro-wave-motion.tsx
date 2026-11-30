@@ -49,7 +49,7 @@ export function AstroWaveMotion({paused}:{paused:boolean}){
       if(!running())return;
       if(!last)last=now;
       const delta=now-last;
-      if(delta>=32){
+      if(delta>=(painter?.kind==="software-3d"?40:32)){
         elapsed+=Math.min(delta,100)/1000;
         last=now;draw();
       }

@@ -36,7 +36,7 @@ function clamp(value: number) { return Math.min(1,Math.max(0,value)); }
 export function updateRibbonMesh(mesh: RibbonMesh, seconds: number, dark: boolean) {
   const {vertices,quads}=mesh;
   const palette=dark?DARK:LIGHT;
-  const phase=(seconds*.78)%TAU;
+  const phase=seconds*.78; // Continuous time; never jump at a phase wrap.
   const row=(ACROSS+1)*STRIDE;
   const strandStride=(LENGTH+1)*row;
   for(let strand=0;strand<STRANDS;strand++){
