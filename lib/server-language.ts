@@ -1,5 +1,4 @@
 import { normalizeLocale, requiredMessages, type Locale } from "@/lib/i18n";
-import { resolveRegionalLanguage } from "@/lib/global-languages.mjs";
 
 export type AiLanguage = "English" | "Hindi" | "Hinglish";
 
@@ -31,12 +30,9 @@ export function readLanguageFromRequest(request: Request, explicit?: unknown): L
     try { return normalizeLocale(decodeURIComponent(cookieValue)); }
     catch { return "en"; }
   }
-  return resolveRegionalLanguage({
-    acceptLanguage: request.headers.get("accept-language"),
-    country: request.headers.get("x-vercel-ip-country"),
-    region: request.headers.get("x-vercel-ip-country-region"),
-  }).active;
-}
+  // Without an explicit report language or a saved cookie, preserve the existing
+  // transactional default; public UI detection is handled by the root layout.
+  return "en";}
 
 export function toAiLanguage(locale: Locale): AiLanguage {
   if (locale === "hi") return "Hindi";
