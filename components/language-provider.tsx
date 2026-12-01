@@ -2,9 +2,9 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import {useRouter} from "next/navigation";
-import { requiredMessages, t, type Locale, type TranslationKey } from "@/lib/i18n";
+import { locales, requiredMessages, t, type Locale, type TranslationKey } from "@/lib/i18n";
 import { safeTranslation } from "@/lib/i18n-safe-overrides";
-import { existingLocale, type RegionalRecommendation } from "@/lib/global-languages.mjs";
+import type { RegionalRecommendation } from "@/lib/global-languages.mjs";
 import { secureFetch } from "@/lib/security/csrf";
 import type { LanguagePreview } from "@/lib/localization/preview";
 
@@ -23,6 +23,11 @@ type LanguageContextValue = {
   previewCodes: readonly string[];
   setPreviewLocale: (code: string) => void;
 };
+
+// Keep the established transactional locale contract independent of the global draft registry.
+function existingLocale(value:unknown):Locale|undefined {
+  return typeof value==="string" && locales.includes(value as Locale) ? value as Locale : undefined;
+}
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
