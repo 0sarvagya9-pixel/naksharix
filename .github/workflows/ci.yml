@@ -28,7 +28,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/localization-offline"
           node --input-type=module -e 'import { languageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(languageRegistry));' > "$RUNNER_TEMP/language-registry.json"
       - name: Install isolated CPU inference dependencies
-        run: python -m pip install --disable-pip-version-check --only-binary=:all: ctranslate2==4.6.0 tokenizers==0.21.2 huggingface-hub==0.34.4
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: ctranslate2==4.6.0 tokenizers==0.21.2 huggingface-hub==0.34.4
       - name: Generate actual missing public core and zodiac translation drafts
         env:
           HF_HUB_DISABLE_XET: '1'
