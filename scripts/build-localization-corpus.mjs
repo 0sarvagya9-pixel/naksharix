@@ -1,0 +1,76 @@
+// Export an exact, versioned corpus of authorized public authored UI strings.
+ // No database access, user data, secrets, external provider calls, or activation.
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { createRequire } from "node:module";
+import { languageRegistry } from "../lib/global-languages.mjs";
+const require=createRequire(import.meta.url);
+const ts=require("typescript");
+const hash=value=>crypto.createHash("sha256").update(value).digest("hex");
+const argument=name=>{const i=process.argv.indexOf(name);return i<0?undefined:process.argv[i+1];};
+const output=argument("--out");
+if(!output)throw Error("Use --out PATH");
+const core=JSON.parse(fs.readFileSync("lib/localization/core-language-packs.json","utf8"));
+const sourceHashes={};
+function read(file){const source=fs.readFileSync(file,"utf8");sourceHashes[file]=hash(source);return source;}
+function sourceModule(file){
+ const code=ts.transpileModule(read(file),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+ const mod={exports:{}};
+ // The two explicitly approved source modules have no runtime dependencies.
+ new Function("module","exports","require",code)(mod,mod.exports,name=>{throw Error("Unexpected runtime import "+name);});
+ return mod.exports;
+}
+const {dictionary}=sourceModule("lib/i18n.ts");
+const {safeTranslation}=sourceModule("lib/i18n-safe-overrides.ts");
+const units=new Map();
+function add(id,value,ref){
+ if(typeof value!=="string"||!value.trim()||value.length>12000)return;
+ const source=value.trim();
+ if(units.has(id))throw Error("Duplicate corpus id "+id);
+ units.set(id,{id,source,sourceSha256:hash(source),sourceRef:ref});
+}
+// The safe dictionary values replace unsafe/outdated legacy claim strings.
+for(const key of Object.keys(dictionary.en).sort())add("dictionary."+key,safeTranslation("en",key,dictionary.en[key]),"lib/i18n.ts#"+key);
+for(const key of core.keys)add("core."+key,core.packs.en[key],"lib/localization/core-language-packs.json#"+key);
+read("lib/localization/core-language-packs.json");
+const allowedPublicFiles=[
+ "components/home/approved-gallery-home.tsx","components/home/editorial-home.tsx",
+ "components/main-nav.tsx","components/footer.tsx","app/page.tsx",
+ "app/about/page.tsx","app/learn/page.tsx","app/faq/page.tsx",
+ "app/privacy-policy/page.tsx","app/terms-and-conditions/page.tsx","app/refund-policy/page.tsx",
+ "app/reports/page.tsx","app/shop/page.tsx","app/horoscope/page.tsx","app/panchang/page.tsx",
+ "lib/kundli-education.ts","lib/blog-content.ts"
+];
+const candidateFiles=[];
+for(const file of allowedPublicFiles){
+ if(!fs.existsSync(file))continue;
+ const source=read(file),tree=ts.createSourceFile(file,source,ts.ScriptTarget.Latest,true);
+ if(tree.parseDiagnostics.length)throw Error("Source syntax error: "+file);
+ let count=0;
+ function candidate(node,value){
+   const text=String(value).replace(/\s+/g," ").trim();
+   if(!/[A-Za-z]{2}/.test(text)||text.length<3||text.length>12000)return;
+   // Do not export code-like strings, URLs, identifiers or configuration.
+   if(/^(?:https?:\/\/|\/|#|[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$)/.test(text)||/\b(?:process\.env|API_KEY|SECRET_KEY|PASSWORD)\b/.test(text))return;
+   const position=tree.getLineAndCharacterOfPosition(node.getStart(tree));
+   const id="authored."+hash(file+"\0"+node.getStart(tree)+"\0"+text).slice(0,32);
+   add(id,text,file+":"+(position.line+1));count++;
+ }
+ function visit(node){
+   if(ts.isJsxText(node))candidate(node,node.text);
+   if(ts.isJsxAttribute(node)&&["alt","title","placeholder","aria-label","aria-description"].includes(node.name.getText(tree))&&node.initializer&&ts.isStringLiteral(node.initializer))candidate(node,node.initializer.text);
+   if(ts.isPropertyAssignment(node)&&["title","label","heading","description","copy","subtitle","eyebrow","body","action","desc"].includes(node.name.getText(tree).replace(/["']/g,""))&&ts.isStringLiteral(node.initializer))candidate(node,node.initializer.text);
+   ts.forEachChild(node,visit);
+ }
+ visit(tree);candidateFiles.push({file,count});
+}
+const sorted=[...units.values()].sort((a,b)=>a.id.localeCompare(b.id));
+const corpus={schemaVersion:1,scope:"public authored dictionary and explicitly selected public text candidates; not customer content or complete source coverage",
+ sourceHashes,corpusSha256:hash(JSON.stringify(sorted)),units:sorted,candidateFiles,
+ targetLocales:languageRegistry.map(l=>l.code)};
+const coverage=languageRegistry.map(entry=>({locale:entry.code,coreDraftUnits:Object.hasOwn(core.packs,entry.code)?core.keys.length:0,
+ totalPublicUnits:sorted.length,status:"REVIEW_REQUIRED"}));
+fs.mkdirSync(path.dirname(path.resolve(output)),{recursive:true});
+fs.writeFileSync(output,JSON.stringify({...corpus,coverage},null,2)+"\n");
+console.log(JSON.stringify({units:sorted.length,coreKeys:core.keys.length,corePacks:Object.keys(core.packs).length,candidateFiles:candidateFiles.length,corpusSha256:corpus.corpusSha256,registryLanguages:languageRegistry.length}));
