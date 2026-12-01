@@ -111,6 +111,7 @@ export async function runJob({job,grant,dir,apiKey,fetcher=fetch,now=new Date()}
   const batch=grant.mode==="owner-approved-credit-batch";
   const continuation=grant.mode==="owner-approved-credit-continuation";
   if((oneShot||batch||continuation)&&fetcher===fetch) throw Error("Historical live acceptance permits retired; never replay");
+  if(fetcher===fetch)throw Error("Legacy local-file runtime retired; use the database worker");
   if((oneShot||batch||continuation)&&j.channel!=="image"){req.body.max_output_tokens=1024;req.body.service_tier="default";req.body.reasoning={effort:"none"};}
   if(continuation&&j.channel!=="image"){
     req.body.instructions+=" Keep the final fields concise. Do not include literal URL, email address, currency, price, or the words guaranteed, guarantee, fake reviews, or buy backlinks even in disclaimers or examples. Use the phrase symbolic reflection when describing limitations.";

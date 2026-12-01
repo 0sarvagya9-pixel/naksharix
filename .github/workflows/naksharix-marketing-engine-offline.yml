@@ -16,6 +16,6 @@ jobs:
         with:
           node-version: 22
       - name: Run offline guard and mocked provider tests
-        run: node --test ops/marketing-engine/*.test.mjs
+        run: node --test ops/marketing-engine/*.test.mjs ops/marketing-engine/db-runtime/*.test.mjs
       - name: Verify real seed queue without API access
         run: node ops/marketing-engine/engine.mjs --dry-run
