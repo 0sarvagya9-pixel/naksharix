@@ -16,3 +16,9 @@ export function createPublicCopy(locale:string,preview:LanguagePreview|undefined
   };
   return {tx,attrs};
 }
+
+// Display-only translation of known catalogue labels; unknown dynamic content
+// keeps its original value instead of acquiring an invented translation.
+export function translateDisplayRecord<T extends Record<string,string|string[]>>(record:T,tx:(s:string)=>string):T{
+ return Object.fromEntries(Object.entries(record).map(([k,v])=>[k,Array.isArray(v)?v.map(tx):tx(v)])) as T;
+}

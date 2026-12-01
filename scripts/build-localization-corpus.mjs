@@ -86,7 +86,7 @@ const allowedPublicFiles=[
  "components/ask-ai-astro-widget.tsx","components/ai-astrologer-chat.tsx","app/free-calculators/page.tsx",
  "lib/reports/public-intake.ts","lib/reports/report-request-copy.ts","lib/reports/delivery-copy.ts",
  "lib/notifications/fulfilment-email-copy.ts","lib/auth/transactional-email-copy.ts",
- "lib/reports/editorial-pdf.ts","lib/pdf/kundli-renderer.ts","components/pdf/kundli-report-pdf.tsx"
+ "lib/reports/editorial-pdf.ts","lib/pdf/kundli-renderer.ts","components/pdf/kundli-report-pdf.tsx","lib/manual-catalogue.ts","lib/reports/public-preview.ts"
 ];
 const candidateFiles=[];
 for(const file of allowedPublicFiles){
