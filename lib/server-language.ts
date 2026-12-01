@@ -32,7 +32,8 @@ export function readLanguageFromRequest(request: Request, explicit?: unknown): L
   }
   // Without an explicit report language or a saved cookie, preserve the existing
   // transactional default; public UI detection is handled by the root layout.
-  return "en";}
+  return "en";
+}
 
 export function toAiLanguage(locale: Locale): AiLanguage {
   if (locale === "hi") return "Hindi";
