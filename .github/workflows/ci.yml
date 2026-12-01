@@ -112,6 +112,15 @@ jobs:
         env:
           AUTHORED_CONTENT_INVENTORY_OUTPUT: ${{ runner.temp }}/authored-content-inventory.json
         run: node scripts/inventory-authored-content.mjs
+      - name: Generate global language qualification matrix from the actual inventory
+        run: node scripts/qualify-global-language.mjs --inventory "${{ runner.temp }}/authored-content-inventory.json" --out "${{ runner.temp }}/global-language-qualification.json"
+      - name: Preserve global localization release evidence matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-language-qualification
+          path: ${{ runner.temp }}/global-language-qualification.json
+          retention-days: 14
+          if-no-files-found: error
       - name: Preserve A44 source and journey review inventory
         uses: actions/upload-artifact@v4
         with:
