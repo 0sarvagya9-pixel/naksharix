@@ -38,11 +38,19 @@ SCRIPTS = {
     "or": (0x0B00, 0x0B7F), "hi": (0x0900, 0x097F),
     "mr": (0x0900, 0x097F), "ne": (0x0900, 0x097F),
     "mai": (0x0900, 0x097F), "sa": (0x0900, 0x097F),
+    "ckb": (0x0600, 0x06FF), "ps": (0x0600, 0x06FF),
+    "prs": (0x0600, 0x06FF), "dv": (0x0780, 0x07BF),
+    "km": (0x1780, 0x17FF), "lo": (0x0E80, 0x0EFF),
+    "my": (0x1000, 0x109F), "si": (0x0D80, 0x0DFF),
+    "bo": (0x0F00, 0x0FFF), "dz": (0x0F00, 0x0FFF),
+    "am": (0x1200, 0x137F), "ti": (0x1200, 0x137F),
+    "yi": (0x0590, 0x05FF), "he": (0x0590, 0x05FF),
 }
 PROTECTED = re.compile(r"\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_.-]*\}|%[sdif]|https?://[^\s]+|\b(?:NAKSHARIX|Naksharix|Razorpay|OTP|PDF|UPI|INR|GST|UTC)\b|\d+(?:[.,]\d+)?", re.ASCII)
 CANONICAL = {"Puja", "Panchang"}
 ZODIAC_SOURCE = {"Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"}
-ARTIFACT_NOISE = re.compile(r"(?:\bcity\s+in\b|zodiac\s+sign\s*:|\bkgm\b|\bchina\s*\.)", re.I)
+ARTIFACT_NOISE = re.compile(r"(?:\bcity\s+in\b|zodiac\s+sign\s*:|\bkgm\b|\bchina\s*\.|\b(?:QDialogButtonBox|QCharSelect|QSql|KCharSelect)\b|\bunicode block name\b|select-action|^\s*[@_](?:\s*action\b|\S))", re.I)
+REPEATED_WORD = re.compile(r"(?<!\w)(\w{2,})(?:\s+\1){5,}(?!\w)", re.I)
 
 def sha_text(s):
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
@@ -74,11 +82,15 @@ def valid(unit, result, locale):
         return "INVALID_UNICODE"
     if ARTIFACT_NOISE.search(result):
         return "TEMPLATE_CONTAMINATION"
+    if REPEATED_WORD.search(result):
+        return "REPETITIVE_DEGENERATION"
+    if locale == "ku" and any("\u0600" <= c <= "\u08ff" for c in result):
+        return "WRONG_KURDISH_VARIANT"
     if unit["source"] in CANONICAL and result != unit["source"]:
         return "CANONICAL_TERM_NOT_PRESERVED"
     if unit.get("id", "").startswith("zodiac.") and result in ZODIAC_SOURCE and result != unit["source"]:
         return "INCORRECT_ZODIAC_IDENTITY"
-    if len(result) > max(1000, len(unit["source"]) * 8):
+    if len(result) > max(80, len(unit["source"]) * 8):
         return "EXCESSIVE_LENGTH"
     if protected(result) != protected(unit["source"]):
         return "PROTECTED_TOKEN_MISMATCH"
@@ -139,7 +151,15 @@ def self_test():
     assert [u["id"] for u in unique_missing([a,b,c],{})]==["public.a","zodiac.aries"]
     assert not reusable_entries([a],"fr",[{"public.a":{"sourceSha256":"stale","text":"Bonjour"}}])
     assert not reusable_entries([a],"fr",[{"public.a":{"sourceSha256":a["sourceSha256"],"text":"Hello"}}])
-    print("OFFLINE_TRANSLATION_CONTRACT_PASS 21/21 (no model inference)")
+    assert valid({"source":"Reports"}, "QDialogButtonBox", "ha") == "TEMPLATE_CONTAMINATION"
+    assert valid({"source":"Choose your language"}, "קלײַב אַלץ אױסselect-action", "yi") == "TEMPLATE_CONTAMINATION"
+    assert valid({"source":"Search"}, "_Cari", "su") == "TEMPLATE_CONTAMINATION"
+    assert valid({"source":"Choose language"}, "ئاڵوگۆڕی "*8, "ckb") == "REPETITIVE_DEGENERATION"
+    assert valid({"source":"Home"}, "ماڵ", "ku") == "WRONG_KURDISH_VARIANT"
+    assert valid({"source":"Home"}, "Guriga", "so") is None
+    assert valid({"source":"Home"}, "Home", "am") == "UNCHANGED_SOURCE"
+    assert valid({"source":"Home"}, "a"*90, "fr") == "EXCESSIVE_LENGTH"
+    print("OFFLINE_TRANSLATION_CONTRACT_PASS 29/29 (no model inference)")
 
 def unit_group(unit):
     # Zodiac identity is never deduplicated with an ambiguous ordinary word.
