@@ -5,7 +5,18 @@ on:
     branches: [main, complete-production-polish]
   pull_request:
 
+# Cancel superseded development runs only on this localization PR.
+# Production and other PR concurrency policies remain unchanged.
+concurrency:
+  group: ${{ github.head_ref == 'feat/global-multilingual-regional-engine-20261201' && 'naksharix-global-locale-ci' || github.run_id }}
+  cancel-in-progress: ${{ github.head_ref == 'feat/global-multilingual-regional-engine-20261201' }}
+
 jobs:
+  offline-language-drafts:
+    if: github.event_name == 'pull_request' && github.head_ref == 'feat/global-multilingual-regional-engine-20261201'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/global-localization-offline.yml
   static-audit:
     runs-on: ubuntu-latest
     steps:
