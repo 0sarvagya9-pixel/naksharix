@@ -3,17 +3,9 @@ name: Global Localization Offline Draft Pilot
 # This is not a production release workflow. It uses a standard public-repository
 # CPU runner and never receives deployment credentials or translation API secrets.
 on:
-  pull_request:
-    branches: [complete-production-polish]
-    types: [opened, synchronize, reopened]
-    paths:
-      - scripts/localization-offline-mt.py
-      - .github/workflows/global-localization-offline.yml
+  workflow_call:
 permissions:
   contents: read
-concurrency:
-  group: global-locale-offline-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
 jobs:
   draft-translation:
     runs-on: ubuntu-latest
