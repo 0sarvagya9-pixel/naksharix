@@ -1,11 +1,15 @@
 import data from "@/lib/localization/public-copy.json";
+import expansion from "@/lib/localization/public-copy-expansion.json";
 import type { CorePreviewKey, LanguagePreview } from "@/lib/localization/preview";
 const packs:Readonly<Record<string,Readonly<Record<string,string>>>>=data.packs;
+const draftPacks:Readonly<Record<string,Readonly<Record<string,string>>>>=expansion.packs;
 const aliases:Readonly<Record<string,CorePreviewKey>>={"Kundli":"kundli","Panchang":"panchang","Horoscope":"horoscope","Puja":"puja","Puja & Traditions":"puja","Spiritual Catalogue":"shop","Personal Reports":"reports","Astrologer Consultations":"consultation","Consultation":"consultation","Explore":"explore","Create Free Kundli":"kundli"};
 export function createPublicCopy(locale:string,preview:LanguagePreview|undefined,previewEnabled:boolean){
   const active=preview?.code??(previewEnabled?locale:"en");
   const tx=(source:string)=>{
     if(Object.hasOwn(packs,active)&&Object.hasOwn(packs[active],source))return packs[active][source];
+    // Partial packs are display-only, preview-only, and keyed to exact source text.
+    if(preview&&previewEnabled&&Object.hasOwn(draftPacks,active)&&Object.hasOwn(draftPacks[active],source))return draftPacks[active][source];
     const key=Object.hasOwn(aliases,source)?aliases[source]:undefined;
     return key&&preview?preview.copy[key]:source;
   };

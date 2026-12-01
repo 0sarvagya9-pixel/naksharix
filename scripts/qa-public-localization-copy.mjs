@@ -16,6 +16,21 @@ for(const [locale,copy] of Object.entries(data.packs)){
     entries++;
   }
 }
+const expansion=JSON.parse(read("lib/localization/public-copy-expansion.json"));
+const approvedSources=new Set(Object.values(data.packs).flatMap(pack=>Object.keys(pack)));
+assert.equal(expansion.status,"DRAFT_NATIVE_REVIEW_REQUIRED");
+let expansionCount=0;
+for(const [locale,pack] of Object.entries(expansion.packs)){
+ assert.ok(Object.keys(pack).length>=40,locale);
+ for(const [source,translated] of Object.entries(pack)){
+  assert.ok(approvedSources.has(source),locale+":"+source);
+  assert.ok(translated.trim()&&!/[\u0000-\u0008\uFFFD]/u.test(translated));
+  assert.deepEqual(translated.match(/\d+/g)??[],source.match(/\d+/g)??[]);
+  expansionCount++;
+ }
+}
+assert.ok(read("lib/localization/public-copy.ts").includes("preview&&previewEnabled&&Object.hasOwn(draftPacks,active)"));
+console.log(JSON.stringify({result:"CURATED_PUBLIC_DRAFTS_PASS",locales:Object.keys(expansion.packs).length,entries:expansionCount,independentReview:0}));
 const gallery=read("components/home/approved-gallery-home.tsx"),zodiac=read("components/home/editorial-home.tsx"),footer=read("components/footer.tsx");
 for(const [source,needle] of [[gallery,'tx(card.copy)'],[gallery,'tx("Discover your")'],[gallery,'tx(subtitle)'],[zodiac,'tx(slide.body)'],[zodiac,'tx(item.copy)'],[zodiac,'tx(eyebrow)'],[zodiac,'tx("Discover what the sky")'],[footer,'tx(link.label)']])assert.ok(source.includes(needle),needle);
 const kundli=read("app/kundli/page.tsx"),form=read("components/kundli-form.tsx"),panchang=read("app/panchang/page.tsx"),horoscope=read("app/horoscope/page.tsx");

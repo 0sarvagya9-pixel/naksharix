@@ -70,7 +70,7 @@ export default async function HoroscopeHubPage() {
               <Link key={sign.slug} href={`/horoscope/${sign.slug}`}
                 aria-label={(preview?.signs[sign.slug]??sign.name) + " " + (preview?.copy.horoscope??"horoscope")} className="nx-royal-zodiac-tile">
                 <RoyalZodiacMedallion sign={sign.slug} />
-                <span className="nx-royal-zodiac-label">{preview?.signs[sign.slug]??sign.name}</span>
+                <span className="nx-royal-zodiac-label" lang={preview?(preview.signs[sign.slug]===sign.name?"en":preview.code):undefined} dir={preview?(preview.signs[sign.slug]===sign.name?"ltr":preview.direction):undefined}>{preview?.signs[sign.slug]??sign.name}</span>
                 <span className="nx-royal-zodiac-element">{tx(sign.element+" sign")}</span>
                 <span className="nx-royal-zodiac-action">{tx("Read Sign")} <span aria-hidden="true">→</span></span>
               </Link>

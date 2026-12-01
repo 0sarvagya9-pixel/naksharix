@@ -300,7 +300,7 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
               {zodiacSigns.map((sign) => (
                 <Link href={`/horoscope/${sign.slug}`} key={sign.slug} aria-label={(preview?.signs[sign.slug]??zodiacCopy.signs[sign.slug]) + " " + (preview?.copy.horoscope??zodiacCopy.horoscope)} className="nx-royal-zodiac-tile">
                   <RoyalZodiacMedallion sign={sign.slug} />
-                  <small className="nx-royal-zodiac-label" lang={preview?.code} dir={preview?.direction}>{preview?.signs[sign.slug]??zodiacCopy.signs[sign.slug]}</small>
+                  <small className="nx-royal-zodiac-label" lang={preview?(preview.signs[sign.slug]===sign.name?"en":preview.code):undefined} dir={preview?(preview.signs[sign.slug]===sign.name?"ltr":preview.direction):undefined}>{preview?.signs[sign.slug]??zodiacCopy.signs[sign.slug]}</small>
                 </Link>
               ))}
             </div>

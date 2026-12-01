@@ -5,6 +5,7 @@ on:
       - 'scripts/localization-offline-mt.py'
       - 'scripts/build-localization-corpus.mjs'
       - 'scripts/localization-draft-pipeline.mjs'
+      - 'scripts/build-public-translation-review-queue.py'
       - 'lib/localization/**'
       - '.github/workflows/global-localization-corpus.yml'
   workflow_dispatch:
@@ -80,5 +81,38 @@ jobs:
         with:
           name: public-corpus-drafts-${{ matrix.shard }}-${{ github.sha }}
           path: ${{ runner.temp }}/public-corpus-drafts
+          retention-days: 14
+          if-no-files-found: error
+
+  prepare-review-queue:
+    needs: public-corpus-drafts
+    if: ${{ always() && needs.public-corpus-drafts.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: public-corpus-drafts-*-${{ github.sha }}
+          path: ${{ runner.temp }}/corpus-receipts
+      - name: Reconstruct exact public source and validate candidate receipts
+        run: |
+          npm ci --ignore-scripts
+          node scripts/build-localization-corpus.mjs --out "${{ runner.temp }}/localization-corpus.json"
+          node --input-type=module -e 'import { languageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(languageRegistry));' > "${{ runner.temp }}/language-registry.json"
+          python scripts/build-public-translation-review-queue.py --corpus "${{ runner.temp }}/localization-corpus.json" --registry "${{ runner.temp }}/language-registry.json" --draft-dir "${{ runner.temp }}/corpus-receipts" --out "${{ runner.temp }}/public-review-queue.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-source-bound-review-queue-${{ github.sha }}
+          path: ${{ runner.temp }}/public-review-queue.json
           retention-days: 14
           if-no-files-found: error
