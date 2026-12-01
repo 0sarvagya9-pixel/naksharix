@@ -12,6 +12,10 @@ export function usePublicCopy(){
     const key=Object.hasOwn(aliases,source)?aliases[source]:undefined;
     return key&&preview?preview.copy[key]:source;
   };
-  const attrs=(source:string)=>({lang:tx(source)!==source?active:"en",dir:tx(source)!==source?(preview?.direction??"ltr"):"ltr"} as const);
+  const attrs=(source:string)=>{
+    if(!preview&&!previewEnabled)return {}; // Preserve the legacy document language in production.
+    const translated=(Object.hasOwn(packs,active)&&Object.hasOwn(packs[active],source))||tx(source)!==source;
+    return {lang:translated?active:/[\u0900-\u097F]/u.test(source)?"hi":"en",dir:translated?(preview?.direction??"ltr"):"ltr"} as const;
+  };
   return {tx,attrs};
 }

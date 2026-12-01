@@ -12,6 +12,8 @@ if(!corpusPath||!out)throw Error("Use --corpus PATH --out DIR [--locale CODE] [-
 const corpus=JSON.parse(fs.readFileSync(corpusPath,"utf8"));
 if(corpus.schemaVersion!==1||!Array.isArray(corpus.units)||hash(JSON.stringify(corpus.units))!==corpus.corpusSha256)throw Error("Invalid corpus");
 if(corpus.units.some(u=>typeof u.source!=="string"||u.sourceSha256!==hash(u.source)))throw Error("Stale corpus unit");
+const reusable=corpus.seedTranslations??{};
+if(corpus.seedSha256!==undefined&&hash(JSON.stringify(reusable))!==corpus.seedSha256)throw Error("Stale authored seed catalog");
 const seed=JSON.parse(fs.readFileSync("lib/localization/core-language-packs.json","utf8"));
 const zodiac=JSON.parse(fs.readFileSync("lib/localization/zodiac-language-packs.json","utf8"));
 const glossary=JSON.parse(fs.readFileSync("lib/localization/vedic-terminology.json","utf8"));
@@ -38,7 +40,8 @@ for(const entry of targets){
  const entries=Object.create(null);
  for(const unit of corpus.units){
   const old=Object.hasOwn(previous,unit.id)?previous[unit.id]:undefined;
-  const seedText=unit.id.startsWith("core.")&&Object.hasOwn(seed.packs,entry.code)?seed.packs[entry.code][unit.id.slice(5)]:unit.id.startsWith("zodiac.")&&Object.hasOwn(zodiac.packs,entry.code)?zodiac.packs[entry.code][unit.id.slice(7)]:undefined;
+  const sourceBound=Object.hasOwn(reusable,entry.code)&&Object.hasOwn(reusable[entry.code],unit.id)?reusable[entry.code][unit.id]:undefined;
+  const seedText=sourceBound?.sourceSha256===unit.sourceSha256?sourceBound.text:unit.id.startsWith("core.")&&Object.hasOwn(seed.packs,entry.code)?seed.packs[entry.code][unit.id.slice(5)]:unit.id.startsWith("zodiac.")&&Object.hasOwn(zodiac.packs,entry.code)?zodiac.packs[entry.code][unit.id.slice(7)]:undefined;
   if(old?.sourceSha256===unit.sourceSha256&&valid(unit,old.text))entries[unit.id]={sourceSha256:unit.sourceSha256,text:old.text,reviewStatus:"DRAFT_REVIEW_REQUIRED"};
   else if(entry.code==="en")entries[unit.id]={sourceSha256:unit.sourceSha256,text:unit.source,reviewStatus:"SOURCE"};
   else if(valid(unit,seedText))entries[unit.id]={sourceSha256:unit.sourceSha256,text:seedText,reviewStatus:"DRAFT_REVIEW_REQUIRED"};

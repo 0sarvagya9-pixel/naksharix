@@ -22,8 +22,9 @@ function sourceModule(file){
  return mod.exports;
 }
 const {dictionary}=sourceModule("lib/i18n.ts");
-const {safeTranslation}=sourceModule("lib/i18n-safe-overrides.ts");
+const {safeTranslation,hasSafeTranslationOverride}=sourceModule("lib/i18n-safe-overrides.ts");
 const units=new Map();
+const seedTranslations=Object.create(null);
 function add(id,value,ref){
  if(typeof value!=="string"||!value.trim()||value.length>12000)return;
  const source=value.trim();
@@ -31,7 +32,30 @@ function add(id,value,ref){
  units.set(id,{id,source,sourceSha256:hash(source),sourceRef:ref});
 }
 // The safe dictionary values replace unsafe/outdated legacy claim strings.
-for(const key of Object.keys(dictionary.en).sort())add("dictionary."+key,safeTranslation("en",key,dictionary.en[key]),"lib/i18n.ts#"+key);
+function addSeed(locale,id,value){
+ const unit=units.get(id);
+ if(!unit||typeof value!=="string"||!value.trim()||value.trim()===unit.source)return;
+ seedTranslations[locale]??=Object.create(null);
+ seedTranslations[locale][id]={sourceSha256:unit.sourceSha256,text:value.trim()};
+}
+for(const key of Object.keys(dictionary.en).sort()){
+ const id="dictionary."+key;
+ add(id,safeTranslation("en",key,dictionary.en[key]),"lib/i18n.ts#"+key);
+ for(const locale of ["hi","hinglish"]){
+  if(Object.hasOwn(dictionary[locale],key)||hasSafeTranslationOverride(locale,key)){
+   addSeed(locale,id,safeTranslation(locale,key,dictionary[locale][key]??dictionary.en[key]));
+  }
+ }
+}
+const publicCopy=JSON.parse(read("lib/localization/public-copy.json"));
+const publicSources=[...new Set(Object.values(publicCopy.packs).flatMap(copy=>Object.keys(copy)))].sort();
+for(const source of publicSources){
+ const id="public."+hash(source).slice(0,32);
+ add(id,source,"lib/localization/public-copy.json");
+ for(const [locale,copy] of Object.entries(publicCopy.packs)){
+  if(Object.hasOwn(copy,source))addSeed(locale,id,copy[source]);
+ }
+}
 for(const key of core.keys)add("core."+key,core.packs.en[key],"lib/localization/core-language-packs.json#"+key);
 read("lib/localization/core-language-packs.json");
 const zodiac=JSON.parse(read("lib/localization/zodiac-language-packs.json"));
@@ -63,6 +87,7 @@ for(const file of allowedPublicFiles){
  }
  function visit(node){
    if(ts.isJsxText(node))candidate(node,node.text);
+   if(ts.isCallExpression(node)&&node.expression.getText(tree)==="tx"&&node.arguments.length===1&&ts.isStringLiteral(node.arguments[0]))candidate(node,node.arguments[0].text);
    if(ts.isJsxAttribute(node)&&["alt","title","placeholder","aria-label","aria-description"].includes(node.name.getText(tree))&&node.initializer&&ts.isStringLiteral(node.initializer))candidate(node,node.initializer.text);
    if(ts.isPropertyAssignment(node)&&["title","label","heading","description","copy","subtitle","eyebrow","body","action","desc"].includes(node.name.getText(tree).replace(/["']/g,""))&&ts.isStringLiteral(node.initializer))candidate(node,node.initializer.text);
    ts.forEachChild(node,visit);
@@ -72,6 +97,7 @@ for(const file of allowedPublicFiles){
 const sorted=[...units.values()].sort((a,b)=>a.id.localeCompare(b.id));
 const corpus={schemaVersion:1,scope:"public authored dictionary and explicitly selected public text candidates; not customer content or complete source coverage",
  sourceHashes,corpusSha256:hash(JSON.stringify(sorted)),units:sorted,candidateFiles,
+ seedTranslations,seedSha256:hash(JSON.stringify(seedTranslations)),
  targetLocales:languageRegistry.map(l=>l.code)};
 const coverage=languageRegistry.map(entry=>({locale:entry.code,coreDraftUnits:Object.hasOwn(core.packs,entry.code)?core.keys.length:0,
  totalPublicUnits:sorted.length,status:"REVIEW_REQUIRED"}));

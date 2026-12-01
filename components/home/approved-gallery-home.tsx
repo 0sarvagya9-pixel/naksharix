@@ -64,8 +64,8 @@ export function ApprovedGalleryHome({ pujaEnabled }: { pujaEnabled: boolean }) {
       <section className="nx-a-hero" aria-labelledby="nx-a-heading">
         <div className="nx-a-hero-copy" dir={preview?.direction}>
           <span className="nx-a-eyebrow">{tx("NAKSHARIX · Ancient wisdom for modern life")}</span>
-          <h1 id="nx-a-heading">{tx("Discover your")} <span>{tx("cosmic journey.")}</span></h1>
-          <p>{tx("Naksharix is an online Vedic astrology platform for free Kundli tools, Panchang, horoscopes, spiritual traditions and optional personalized reports.")} <Link href="/about" className="underline underline-offset-4">{tx("About Naksharix")}</Link></p>
+          <h1 id="nx-a-heading" {...attrs("Discover your")}>{tx("Discover your")} <span>{tx("cosmic journey.")}</span></h1>
+          <p {...attrs("Naksharix is an online Vedic astrology platform for free Kundli tools, Panchang, horoscopes, spiritual traditions and optional personalized reports.")}>{tx("Naksharix is an online Vedic astrology platform for free Kundli tools, Panchang, horoscopes, spiritual traditions and optional personalized reports.")} <Link href="/about" className="underline underline-offset-4">{tx("About Naksharix")}</Link></p>
           <div className="nx-a-actions">
             <Link href="/kundli" className="nx-a-button nx-a-primary">
               <MoonStar size={17} aria-hidden="true"/> {tx("Create Free Kundli")} <ArrowRight size={16} aria-hidden="true"/>

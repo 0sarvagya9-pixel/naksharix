@@ -100,11 +100,12 @@ const journeys = [
 ] as const;
 
 function SectionTitle({ eyebrow, title, copy }: { eyebrow: string; title: string; copy?: string }) {
+  const {tx,attrs}=usePublicCopy();
   return (
     <div className="nx-ed-section-title">
-      <span className="nx-ed-eyebrow">{eyebrow}</span>
-      <h2>{title}</h2>
-      {copy ? <p>{copy}</p> : null}
+      <span className="nx-ed-eyebrow" {...attrs(eyebrow)}>{tx(eyebrow)}</span>
+      <h2 {...attrs(title)}>{tx(title)}</h2>
+      {copy ? <p {...attrs(copy)}>{tx(copy)}</p> : null}
     </div>
   );
 }
@@ -158,7 +159,7 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
 
   return (
     <div className="nx-editorial">
-      <section className="nx-ed-hero nx-ed-hero--reference" aria-label="Naksharix featured destinations"
+      <section className="nx-ed-hero nx-ed-hero--reference" aria-label={tx("Naksharix featured destinations")}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocusCapture={() => setPaused(true)}
@@ -177,31 +178,31 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
             sizes="(max-width: 900px) 100vw, 55vw" quality={85} className="nx-ed-hero-wheel-image" />
         </div>
         <div className="nx-ed-container nx-ed-hero-inner">
-          <div className="nx-ed-hero-copy" key={slide.eyebrow}>
+          <div className="nx-ed-hero-copy" key={tx(slide.eyebrow)}>
             <span className="nx-ed-eyebrow nx-ed-eyebrow-on-dark">
-              <Sparkles size={15} aria-hidden="true" /> {slide.eyebrow}
+              <Sparkles size={15} aria-hidden="true" /> {tx(slide.eyebrow)}
             </span>
-            <h2>{slide.heading} <em>{slide.accent}</em></h2>
-            <p>{slide.body}</p>
+            <h2>{tx(slide.heading)} <em>{tx(slide.accent)}</em></h2>
+            <p>{tx(slide.body)}</p>
             <div className="nx-ed-actions">
               <Link className="nx-ed-button nx-ed-button-gold" href={slide.main.href}>
-                {slide.main.label}<ArrowRight aria-hidden="true" size={17}/>
+                {tx(slide.main.label)}<ArrowRight aria-hidden="true" size={17}/>
               </Link>
               <Link className="nx-ed-button nx-ed-button-outline" href={slide.secondary.href}>
-                {slide.secondary.label}
+                {tx(slide.secondary.label)}
               </Link>
             </div>
             <div className="nx-ed-hero-note">
               <ShieldCheck size={17} aria-hidden="true" />
-              Free Vedic tools · Private account features · No guaranteed predictions
+              {tx("Free Vedic tools · Private account features · No guaranteed predictions")}
             </div>
           </div>
           <div className="nx-ed-heritage-card">
             <div className="nx-ed-heritage-card-top">
               <div>
-                <span className="nx-ed-heritage-kicker">YOUR PERSONAL COSMIC GUIDE</span>
-                <h2>Begin with your birth chart.</h2>
-                <p>Enter your birth details securely on the Kundli page to discover your Vedic chart.</p>
+                <span className="nx-ed-heritage-kicker">{tx("YOUR PERSONAL COSMIC GUIDE")}</span>
+                <h2>{tx("Begin with your birth chart.")}</h2>
+                <p>{tx("Enter your birth details securely on the Kundli page to discover your Vedic chart.")}</p>
               </div>
               <span className="nx-ed-heritage-mark"><MoonStar size={25} strokeWidth={1.5} aria-hidden="true"/></span>
             </div>
@@ -209,38 +210,38 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
             <div className="nx-ed-heritage-options">
               <Link href="/kundli" className="nx-ed-heritage-option">
                 <span className="nx-ed-heritage-option-icon"><MoonStar size={21} aria-hidden="true"/></span>
-                <span><strong>Free Birth Kundli</strong><small>Planets, houses and charts</small></span>
+                <span><strong>{tx("Free Birth Kundli")}</strong><small>{tx("Planets, houses and charts")}</small></span>
                 <ArrowRight size={17} aria-hidden="true"/>
               </Link>
               <Link href="/matchmaking" className="nx-ed-heritage-option">
                 <span className="nx-ed-heritage-option-icon"><Heart size={21} aria-hidden="true"/></span>
-                <span><strong>Kundli Matching</strong><small>Traditional compatibility insights</small></span>
+                <span><strong>{tx("Kundli Matching")}</strong><small>{tx("Traditional compatibility insights")}</small></span>
                 <ArrowRight size={17} aria-hidden="true"/>
               </Link>
               <Link href="/panchang" className="nx-ed-heritage-option">
                 <span className="nx-ed-heritage-option-icon"><Sun size={21} aria-hidden="true"/></span>
-                <span><strong>Today&apos;s Panchang</strong><small>Tithi, nakshatra and muhurat</small></span>
+                <span><strong>{tx("Today's Panchang")}</strong><small>{tx("Tithi, nakshatra and muhurat")}</small></span>
                 <ArrowRight size={17} aria-hidden="true"/>
               </Link>
             </div>
             <Link href="/kundli" className="nx-ed-heritage-main-action">
-              Create your free Kundli <ArrowRight size={18} aria-hidden="true"/>
+              {tx("Create your free Kundli")} <ArrowRight size={18} aria-hidden="true"/>
             </Link>
-            <p className="nx-ed-heritage-privacy"><ShieldCheck size={14} aria-hidden="true" /> Your birth details are entered on the dedicated Kundli page.</p>
+            <p className="nx-ed-heritage-privacy"><ShieldCheck size={14} aria-hidden="true" /> {tx("Your birth details are entered on the dedicated Kundli page.")}</p>
           </div>
-          <div className="nx-ed-slider-controls" aria-label="Featured destinations">
-            <button type="button" onClick={() => advance(-1)} aria-label="Previous featured destination"><ArrowLeft size={18}/></button>
+          <div className="nx-ed-slider-controls" aria-label={tx("Featured destinations")}>
+            <button type="button" onClick={() => advance(-1)} aria-label={tx("Previous featured destination")}><ArrowLeft size={18}/></button>
             <div className="nx-ed-slider-dots">
               {heroSlides.map((item, index) => (
-                <button type="button" aria-label={"Show slide " + (index + 1)}
+                <button type="button" aria-label={tx("Show slide") + " " + (index + 1)}
                   aria-current={index === active ? "true" : undefined}
                   className={index === active ? "is-active" : ""}
-                  onClick={() => setActive(index)} key={item.eyebrow}/>
+                  onClick={() => setActive(index)} key={tx(item.eyebrow)}/>
               ))}
             </div>
-            <button type="button" onClick={() => advance(1)} aria-label="Next featured destination"><ArrowRight size={18}/></button>
+            <button type="button" onClick={() => advance(1)} aria-label={tx("Next featured destination")}><ArrowRight size={18}/></button>
             <button type="button" onClick={() => setManuallyPaused((value) => !value)}
-              aria-label={reducedMotion ? "Automatic slideshow disabled by reduced motion" : manuallyPaused ? "Play featured slideshow" : "Pause featured slideshow"}
+              aria-label={tx(reducedMotion ? "Automatic slideshow disabled by reduced motion" : manuallyPaused ? "Play featured slideshow" : "Pause featured slideshow")}
               aria-pressed={manuallyPaused} disabled={reducedMotion}>
               {manuallyPaused ? <Play size={17} aria-hidden="true" /> : <Pause size={17} aria-hidden="true" />}
             </button>
@@ -250,12 +251,12 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
 
       <section className="nx-ed-quick-section" aria-label="Popular astrology tools">
         <div className="nx-ed-container">
-          <div className="nx-ed-quick-heading"><span>DISCOVER IN A CLICK</span><strong>Your cosmic toolkit</strong></div>
+          <div className="nx-ed-quick-heading"><span>{tx("DISCOVER IN A CLICK")}</span><strong>{tx("Your cosmic toolkit")}</strong></div>
           <div className="nx-ed-quick-grid">
             {quickLinks.map(({ label, desc, href, icon: Icon }) => (
               <Link href={href} key={href} className="nx-ed-quick-link">
                 <span className="nx-ed-quick-icon"><Icon size={22} strokeWidth={1.7} aria-hidden="true" /></span>
-                <span className="nx-ed-quick-text"><strong>{label}</strong><small>{desc}</small></span>
+                <span className="nx-ed-quick-text"><strong>{tx(label)}</strong><small>{tx(desc)}</small></span>
                 <ChevronRight size={15} className="nx-ed-arrow" aria-hidden="true"/>
               </Link>
             ))}
@@ -263,21 +264,21 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
         </div>
       </section>
 
-      <section className="nx-ed-section nx-ed-services" aria-label="Featured Naksharix services">
+      <section className="nx-ed-section nx-ed-services" aria-label={tx("Featured Naksharix services")}>
         <div className="nx-ed-container">
           <SectionTitle eyebrow="EXPLORE NAKSHARIX" title="Astrology, made personal." copy="Explore astrology tools and personal guidance at your own pace." />
           <div className="nx-ed-service-grid">
             {displayServices.map((item) => (
               <article className="nx-ed-service-card" key={item.href}>
-                <Link href={item.href} className="nx-ed-card-image" aria-label={item.cta}>
-                  <Image src={item.image} alt={item.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1080px) 50vw, 33vw"
+                <Link href={item.href} className="nx-ed-card-image" aria-label={tx(item.cta)}>
+                  <Image src={item.image} alt={tx(item.alt)} fill sizes="(max-width: 700px) 100vw, (max-width: 1080px) 50vw, 33vw"
                     quality={75} unoptimized />
                   <span className="nx-ed-card-number">{item.number}</span>
                 </Link>
                 <div className="nx-ed-card-body">
-                  <h3>{item.label}</h3>
-                  <p>{item.copy}</p>
-                  <Link href={item.href} className="nx-ed-text-link">{item.cta}<ArrowRight size={17} aria-hidden="true"/></Link>
+                  <h3>{tx(item.label)}</h3>
+                  <p>{tx(item.copy)}</p>
+                  <Link href={item.href} className="nx-ed-text-link">{tx(item.cta)}<ArrowRight size={17} aria-hidden="true"/></Link>
                 </div>
               </article>
             ))}
@@ -314,13 +315,13 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
           <div className="nx-ed-journey-grid">
             {displayJourneys.map((item) => (
               <Link href={item.href} className="nx-ed-journey-card" key={item.href}>
-                <Image src={item.image} alt={item.alt} fill sizes="(max-width: 720px) 100vw, 33vw" quality={72}/>
+                <Image src={item.image} alt={tx(item.alt)} fill sizes="(max-width: 720px) 100vw, 33vw" quality={72}/>
                 <span className="nx-ed-journey-shade" aria-hidden="true"/>
                 <span className="nx-ed-journey-body">
-                  <small>{item.eyebrow}</small>
-                  <strong>{item.label}</strong>
-                  <span>{item.desc}</span>
-                  <b>{item.cta}<ArrowRight size={16} aria-hidden="true"/></b>
+                  <small>{tx(item.eyebrow)}</small>
+                  <strong>{tx(item.label)}</strong>
+                  <span>{tx(item.desc)}</span>
+                  <b>{tx(item.cta)}<ArrowRight size={16} aria-hidden="true"/></b>
                 </span>
               </Link>
             ))}
@@ -329,7 +330,7 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
       </section>
 
 
-      <section className="nx-ed-section" aria-label="Featured spiritual products">
+      <section className="nx-ed-section" aria-label={tx("Featured spiritual products")}>
         <div className="nx-ed-container">
           <SectionTitle eyebrow="SACRED ESSENTIALS" title="Explore the spiritual catalogue."
             copy="Discover spiritual essentials and browse current prices." />
@@ -346,14 +347,14 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
                     width={540} height={390} unoptimized className="aspect-[4/3] w-full object-cover transition duration-300 hover:scale-105"/>
                 </Link>
                 <div className="p-5">
-                  <h3 className="font-cinzel text-lg font-bold">{item.name}</h3>
+                  <h3 className="font-cinzel text-lg font-bold">{tx(item.name)}</h3>
                   {featuredShopPrices[item.id] ? <p className="mt-2 text-xl font-extrabold text-[#f5cc82]">
                     {new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(featuredShopPrices[item.id]!/100)}
-                    <span className="ml-2 text-xs font-medium text-[#e2ced8]">Selling price · secure checkout</span>
-                  </p> : <p className="mt-2 text-xs text-[#e2ced8]">See current selling price in Shop</p>}
+                    <span className="ml-2 text-xs font-medium text-[#e2ced8]">{tx("Selling price · secure checkout")}</span>
+                  </p> : <p className="mt-2 text-xs text-[#e2ced8]">{tx("See current selling price in Shop")}</p>}
                   <Link href={"/shop/"+item.id}
                     className="mt-4 inline-flex items-center gap-2 font-bold text-[#f5cc82]">
-                    View item / Add to Cart <ArrowRight size={16}/>
+                    {tx("View item / Add to Cart")} <ArrowRight size={16}/>
                   </Link>
                 </div>
               </article>
@@ -361,13 +362,13 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
           </div>
           <div className="mt-6 text-right">
             <Link href="/shop" className="inline-flex items-center gap-2 font-bold text-[#724012]">
-              Explore all spiritual products <ArrowRight size={17}/>
+              {tx("Explore all spiritual products")} <ArrowRight size={17}/>
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="nx-ed-section" aria-label="Featured Puja topics">
+      <section className="nx-ed-section" aria-label={tx("Featured Puja topics")}>
         <div className="nx-ed-container">
           <SectionTitle eyebrow="PUJA TRADITIONS" title="Ceremonies for every occasion."
             copy={pujaEnabled
@@ -382,10 +383,10 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
                     width={540} height={335} unoptimized className="aspect-[16/10] w-full object-cover transition duration-300 hover:scale-105" />
                 </Link>
                 <div className="p-5">
-                  <h3 className="font-cinzel text-lg font-bold">{item.name}</h3>
+                  <h3 className="font-cinzel text-lg font-bold">{tx(item.name)}</h3>
                   <Link href="/pujas"
                     className="mt-4 inline-flex items-center gap-2 font-bold text-[#f5cc82]">
-                    {pujaEnabled ? "Request date" : "Coming Soon"} <ArrowRight size={16}/>
+                    {tx(pujaEnabled ? "Request date" : "Coming Soon")} <ArrowRight size={16}/>
                   </Link>
                 </div>
               </article>
@@ -393,10 +394,10 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
           </div>
           <div className="mt-6 flex flex-wrap justify-end gap-5">
             <Link href="/puja-calendar" className="inline-flex items-center gap-2 font-bold text-[#724012]">
-              Upcoming festivals <CalendarDays size={17}/>
+              {tx("Upcoming festivals")} <CalendarDays size={17}/>
             </Link>
             <Link href="/pujas" className="inline-flex items-center gap-2 font-bold text-[#724012]">
-              {pujaEnabled ? "Explore available Pujas" : "Puja Coming Soon"} <ArrowRight size={17}/>
+              {tx(pujaEnabled ? "Explore available Pujas" : "Puja Coming Soon")} <ArrowRight size={17}/>
             </Link>
           </div>
         </div>
@@ -405,22 +406,22 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
       <section className="nx-ed-section nx-ed-why">
         <div className="nx-ed-container nx-ed-why-inner">
           <div>
-            <span className="nx-ed-eyebrow">GUIDANCE WITH CLARITY</span>
-            <h2>Tradition, thoughtfully <em>translated.</em></h2>
-            <p>NAKSHARIX brings together traditional calculation frameworks, account-linked access and clear explanations. We distinguish a published tool from a real human-delivered service.</p>
+            <span className="nx-ed-eyebrow">{tx("GUIDANCE WITH CLARITY")}</span>
+            <h2>{tx("Tradition, thoughtfully")} <em>{tx("translated.")}</em></h2>
+            <p>{tx("NAKSHARIX brings together traditional calculation frameworks, account-linked access and clear explanations. We distinguish a published tool from a real human-delivered service.")}</p>
             <div className="nx-ed-why-points">
-              <span><Compass size={18}/> Calculation-aware tools</span>
-              <span><Users size={18}/> Approved consultation profiles</span>
-              <span><ShieldCheck size={18}/> Clear limitations and privacy</span>
+              <span><Compass size={18}/> {tx("Calculation-aware tools")}</span>
+              <span><Users size={18}/> {tx("Approved consultation profiles")}</span>
+              <span><ShieldCheck size={18}/> {tx("Clear limitations and privacy")}</span>
             </div>
             <div className="nx-ed-actions">
-              <Link href="/about" className="nx-ed-button nx-ed-button-gold">Our approach <ArrowRight size={17}/></Link>
-              <Link href="/disclaimer" className="nx-ed-text-link">How to use results responsibly <ChevronRight size={16}/></Link>
+              <Link href="/about" className="nx-ed-button nx-ed-button-gold">{tx("Our approach")} <ArrowRight size={17}/></Link>
+              <Link href="/disclaimer" className="nx-ed-text-link">{tx("How to use results responsibly")} <ChevronRight size={16}/></Link>
             </div>
           </div>
           <div className="nx-ed-why-art">
             <Image src="/naksharix/ganesh-hero-light-saffron.jpg"
-              alt="Saffron-toned Ganesh artwork illustrating spiritual traditions"
+              alt={tx("Saffron-toned Ganesh artwork illustrating spiritual traditions")}
               fill sizes="(max-width: 920px) 100vw, 44vw" quality={76}/>
           </div>
         </div>
@@ -430,15 +431,15 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
         <div className="nx-ed-container nx-ed-end-inner">
           <span><MoonStar size={25} aria-hidden="true"/></span>
           <div>
-            <h2>Every journey begins with a question.</h2>
-            <p>Explore your birth chart, ask a written question or learn the foundations at your own pace.</p>
+            <h2>{tx("Every journey begins with a question.")}</h2>
+            <p>{tx("Explore your birth chart, ask a written question or learn the foundations at your own pace.")}</p>
           </div>
           <Link className="nx-ed-button nx-ed-button-gold" href="/kundli">
-            Begin with Kundli <ArrowRight size={18} aria-hidden="true"/>
+            {tx("Begin with Kundli")} <ArrowRight size={18} aria-hidden="true"/>
           </Link>
         </div>
       </section>
-      <p className="nx-ed-footnote">Explore traditional guidance, spiritual products and thoughtfully curated Puja services.</p>
+      <p className="nx-ed-footnote">{tx("Explore traditional guidance, spiritual products and thoughtfully curated Puja services.")}</p>
     </div>
   );
 }
