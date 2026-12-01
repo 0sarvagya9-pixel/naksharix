@@ -249,7 +249,7 @@ function PanchangCard({ title, icon, rows, tx }: { title: string; icon: ReactNod
               <p className="text-xs uppercase tracking-[0.16em] text-[#525866]">
                 {tx(label)}
               </p>
-              <p className="mt-1 text-sm font-semibold text-[#17181d]">
+              <p data-panchang-value={label} className="mt-1 text-sm font-semibold text-[#17181d]">
                 {value ?? tx("Unavailable")}
               </p>
             </div>

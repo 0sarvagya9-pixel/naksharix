@@ -45,3 +45,36 @@ test("explicit Hindi SEO route is never replaced by an Arabic preference",async(
  await expect(page.locator("html")).toHaveAttribute("lang","hi");
  await expect(page.getByText(/Draft translation preview:/)).toHaveCount(0);
 });
+
+test("astrology pages translate without changing calculations or selected report language",async({page,context})=>{
+ const url=process.env.PLAYWRIGHT_BASE_URL??"http://127.0.0.1:3011";
+ await context.addCookies([{name:"naksharix-preview-language",value:"ta",url}]);
+ await context.setExtraHTTPHeaders({"Accept-Language":"en-US"});
+ await page.goto("/kundli");
+ await expect(page.getByRole("heading",{name:"ஜாதகக் கணிப்பான்",exact:true})).toBeVisible();
+ await expect(page.getByText("அறிக்கை மொழி",{exact:true})).toBeVisible();
+ const reportLanguage=page.locator('select[data-field="locale"]');
+ await reportLanguage.selectOption("hi");
+ await expect(reportLanguage).toHaveValue("hi");
+ await expect(page.getByText(/Draft translation preview:/)).toContainText("தமிழ்");
+ await expect(page.getByText("தற்போது அறிக்கைகள் ஆங்கிலம், இந்தி மற்றும் ஹிங்லிஷில் கிடைக்கின்றன. இணையதள மாதிரி மொழி தனியானது.")).toBeVisible();
+ await page.goto("/panchang?date=2026-12-01&city=london");
+ await expect(page.locator("h1")).toHaveText("இன்றைய பஞ்சாங்கம்");
+ await expect(page.locator('input[name="date"]')).toHaveValue("2026-12-01");
+ await expect(page.locator('select[name="city"]')).toHaveValue("london");
+ const values=page.locator("[data-panchang-value]");
+ await expect(values).toHaveCount(16);
+ const before=await values.evaluateAll(els=>els.map(el=>({key:el.getAttribute("data-panchang-value"),value:el.textContent?.trim()})));
+ await context.addCookies([{name:"naksharix-preview-language",value:"ar",url}]);
+ await page.reload();
+ await expect(page.locator("h1")).toHaveText("بانتشانغ اليوم");
+ await expect(page.locator('select[name="city"]')).toHaveValue("london");
+ const after=await values.evaluateAll(els=>els.map(el=>({key:el.getAttribute("data-panchang-value"),value:el.textContent?.trim()})));
+ expect(after.map(row=>row.key)).toEqual(before.map(row=>row.key));
+ // Only the explicit localized missing-value placeholder may differ.
+ for(let i=0;i<before.length;i++)if(before[i].value!=="கிடைக்கவில்லை")expect(after[i].value).toEqual(before[i].value);
+ await page.goto("/horoscope");
+ await expect(page.locator("h1")).toHaveText("مركز الأبراج الفيدية");
+ await expect(page.locator('.nx-royal-hub-grid a[href="/horoscope/aries"] .nx-royal-zodiac-label')).toHaveText("الحمل");
+ await expect(page.locator(".nx-royal-hub-grid a")).toHaveCount(12);
+});

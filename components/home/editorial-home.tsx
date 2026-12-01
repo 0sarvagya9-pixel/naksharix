@@ -178,7 +178,7 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
             sizes="(max-width: 900px) 100vw, 55vw" quality={85} className="nx-ed-hero-wheel-image" />
         </div>
         <div className="nx-ed-container nx-ed-hero-inner">
-          <div className="nx-ed-hero-copy" key={tx(slide.eyebrow)}>
+          <div className="nx-ed-hero-copy" key={slide.eyebrow}>
             <span className="nx-ed-eyebrow nx-ed-eyebrow-on-dark">
               <Sparkles size={15} aria-hidden="true" /> {tx(slide.eyebrow)}
             </span>
@@ -236,7 +236,7 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
                 <button type="button" aria-label={tx("Show slide") + " " + (index + 1)}
                   aria-current={index === active ? "true" : undefined}
                   className={index === active ? "is-active" : ""}
-                  onClick={() => setActive(index)} key={tx(item.eyebrow)}/>
+                  onClick={() => setActive(index)} key={item.eyebrow}/>
               ))}
             </div>
             <button type="button" onClick={() => advance(1)} aria-label={tx("Next featured destination")}><ArrowRight size={18}/></button>

@@ -92,6 +92,7 @@ export function KundliForm() {
   const [locationError, setLocationError] = useState<string | undefined>();
   const reportRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
+  const reportLanguageChosen = useRef(false);
   const form = useForm<BirthDetailsInput>({
     resolver: zodResolver(birthDetailsSchema),
     defaultValues: {
@@ -107,7 +108,7 @@ export function KundliForm() {
   });
 
   useEffect(() => {
-    form.setValue("locale", apiLocale, { shouldDirty: true });
+    if(!reportLanguageChosen.current)form.setValue("locale", apiLocale, { shouldDirty: false });
   }, [apiLocale, form]);
 
   useEffect(() => {
@@ -188,9 +189,11 @@ export function KundliForm() {
   }
 
   function updateLanguage(value: Locale) {
+    reportLanguageChosen.current=true;
     form.setValue("locale", value, { shouldDirty: true, shouldValidate: true });
     form.clearErrors("locale");
-    setLocale(value);
+    // The preview UI language and its preference must not be changed by report selection.
+    if(!preview)setLocale(value);
   }
 
   function generateAgain() {
