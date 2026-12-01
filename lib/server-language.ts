@@ -1,4 +1,5 @@
 import { normalizeLocale, requiredMessages, type Locale } from "@/lib/i18n";
+import { resolveRegionalLanguage } from "@/lib/global-languages.mjs";
 
 export type AiLanguage = "English" | "Hindi" | "Hinglish";
 
@@ -23,7 +24,14 @@ export function readLanguageFromRequest(request: Request, explicit?: unknown): L
     .find((part) => part.startsWith("naksharix-language="))
     ?.split("=")[1];
 
-  return normalizeLocale(cookieValue ? decodeURIComponent(cookieValue) : undefined);
+  let saved: string | undefined;
+  try { saved = cookieValue ? decodeURIComponent(cookieValue) : undefined; } catch { /* malformed cookie is ignored */ }
+  return resolveRegionalLanguage({
+    saved,
+    acceptLanguage: request.headers.get("accept-language"),
+    country: request.headers.get("x-vercel-ip-country"),
+    region: request.headers.get("x-vercel-ip-country-region"),
+  }).active;
 }
 
 export function toAiLanguage(locale: Locale): AiLanguage {
