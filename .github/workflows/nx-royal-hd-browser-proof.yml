@@ -1,0 +1,89 @@
+name: Focused royal HD cross-browser qualification
+on:
+  push:
+    branches: [ops/nx-royal-hd-browser-proof-20261201]
+    paths: ['.github/workflows/nx-royal-hd-browser-proof.yml']
+permissions:
+  contents: read
+jobs:
+  royal-hd-browser-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.54.1-noble
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: naksharix
+        ports: [5432]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/naksharix?schema=public
+      JWT_SECRET: browser-ci-secret-browser-ci-secret-browser-ci-secret
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3000
+      ASTROLOGY_PROVIDER: own_engine
+      AI_ASTROLOGER_ENABLED: "false"
+      AI_REPORT_GENERATOR_ENABLED: "false"
+      ALLOW_AI_DIAGNOSTICS: "false"
+      SUBSCRIPTIONS_ENABLED: "false"
+      EMAIL_PROVIDER: disabled
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 90db203fe38be5379b92a1cc95307b1b777b8f32
+          persist-credentials: false
+          show-progress: false
+      - name: Verify exact approved test candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "90db203fe38be5379b92a1cc95307b1b777b8f32"
+          test "$(git rev-parse HEAD^{tree})" = "c561d8874d504812270224ec9aa04d8175a92e12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: bash scripts/install-browser-qa-tools.sh
+      - name: Bootstrap disposable database
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e 'const u=new URL(process.env.DATABASE_URL);if(process.env.CI!=="true"||u.hostname!=="postgres"||u.pathname!=="/naksharix")process.exit(1)'
+          npx prisma db push --skip-generate
+          node scripts/qa-align-disposable-feature-schema.mjs
+      - run: npm run build
+      - name: Exercise nine real royal zodiac cases in all three browsers
+        env:
+          HOME: /root
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start -- -p 3000 > /tmp/nx-hd-proof-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          READY=0
+          for attempt in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:3000/api/health > /dev/null; then READY=1;break;fi
+            sleep 1
+          done
+          test "$READY" = 1
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts royal-zodiac-horoscope.spec.ts --workers=3 | tee /tmp/nx-hd-proof-browser.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-candidate-royal-hd-browser-proof
+          path: |
+            /tmp/nx-hd-proof-server.log
+            /tmp/nx-hd-proof-browser.log
+            test-results
+          if-no-files-found: warn
+          retention-days: 3

@@ -55,7 +55,8 @@
   "git": {
     "deploymentEnabled": {
       "internal-naksharix-development-hold-20261124": false,
-      "release-schema-compatible-20261124": false
+      "release-schema-compatible-20261124": false,
+      "ops/nx-royal-hd-browser-proof-20261201": false
     }
   }
 }
