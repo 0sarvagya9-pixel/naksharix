@@ -42,7 +42,7 @@ SCRIPTS = {
 PROTECTED = re.compile(r"\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_.-]*\}|%[sdif]|https?://[^\s]+|\b(?:NAKSHARIX|Naksharix|Razorpay|OTP|PDF|UPI|INR|GST|UTC)\b|\d+(?:[.,]\d+)?", re.ASCII)
 CANONICAL = {"Puja", "Panchang"}
 ZODIAC_SOURCE = {"Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"}
-ARTIFACT_NOISE = re.compile(r"\b(?:City in|Zodiac sign\s*:|kgm|china\s*\.)\b", re.I)
+ARTIFACT_NOISE = re.compile(r"(?:\bcity\s+in\b|zodiac\s+sign\s*:|\bkgm\b|\bchina\s*\.)", re.I)
 
 def sha_text(s):
     return hashlib.sha256(s.encode("utf-8")).hexdigest()

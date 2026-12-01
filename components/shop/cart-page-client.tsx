@@ -8,7 +8,7 @@ import {SHIPPING_COUNTRIES,SHIPPING_TERMS_VERSION,postalRequired,validPostal,nor
 import { secureFetch } from "@/lib/security/csrf";
 import {categoryLabel,type ShopProduct} from "@/lib/manual-catalogue";
 import {useLanguage} from "@/components/language-provider";
-import {checkoutCopy,checkoutCountryLabel,checkoutPostalHint,type CheckoutCopyKey} from "@/lib/shop/checkout-copy";
+import {checkoutDisplayCopy,checkoutCountryLabel,checkoutPostalHint,type CheckoutCopyKey} from "@/lib/shop/checkout-copy";
 import {cartFingerprint,readCheckoutQuote,readCheckoutOrder,quoteStillCurrent,checkoutErrorKey,checkoutIntentAlreadyUsed,type CheckoutQuote} from "@/lib/shop/checkout-contract";
 import {siteNotice} from "@/lib/ui/site-notification";
 import { readCart, writeCart, reserveCartCheckoutIntent, clearConfirmedCart, SHOP_CART_STORAGE_KEY, type CartLine } from "@/components/shop/quote-cart-controls";
@@ -19,7 +19,7 @@ const money=(paise:number)=>new Intl.NumberFormat("en-IN",{style:"currency",curr
 const inputClass="mt-1 block w-full min-h-11 rounded-xl border border-[#ddc8b5] bg-white px-3 py-2 text-[#372630] focus:border-[#8a3046] focus:outline-none focus:ring-2 focus:ring-[#8a3046]/10";
 export function CartPageClient({products,signedIn,checkoutAvailable}:Props){
  const router=useRouter();
- const {apiLocale}=useLanguage(),copy=checkoutCopy[apiLocale];
+ const {apiLocale,preview}=useLanguage(),copy=checkoutDisplayCopy(apiLocale,preview?.code);
  const inFlight=useRef(false);
  const [uncertain,setUncertain]=useState(false);
  const [serverCheckout,setServerCheckout]=useState(false);
@@ -161,7 +161,7 @@ export function CartPageClient({products,signedIn,checkoutAvailable}:Props){
    {orderId?<section role="status" className="mt-7 max-w-2xl rounded-2xl border border-[#b6d5b8] bg-[#f5fff3] p-6">
       <h2 className="text-2xl font-bold">{orderPayable===null?copy.quoteRequested:copy.orderSaved}</h2>
       <p className="mt-2 text-sm">{copy.reference}: <strong className="break-all">{orderId}</strong></p>
-      <p className="mt-2 text-sm">{copy.destination}: {checkoutCountryLabel(orderCountry,countryName(orderCountry),apiLocale)}</p>
+      <p className="mt-2 text-sm">{copy.destination}: {checkoutCountryLabel(orderCountry,countryName(orderCountry),apiLocale,preview?.code)}</p>
       <p className="mt-2 text-sm">{copy.shipping}: {orderShipping===null?copy.quotePending:money(orderShipping)} · {copy.tax}: {orderTax===null?copy.pending:money(orderTax)}</p>
       <p className="mt-2 text-lg font-bold">{copy.total}: {orderPayable===null?copy.awaiting:money(orderPayable)}</p>
       {checkoutAvailable&&serverCheckout&&orderStatus==="CONFIRMED"&&orderPayable!==null?
@@ -195,7 +195,7 @@ export function CartPageClient({products,signedIn,checkoutAvailable}:Props){
        <h2 className="font-cinzel text-xl font-bold">{copy.summary}</h2>
        <div className="mt-4 flex justify-between text-sm"><span>{copy.items} ({valid.reduce((n,l)=>n+l.quantity,0)})</span><strong>{money(total)}</strong></div>
        <div className="mt-4 rounded-xl border border-[#e2c5a5] bg-white p-3">
-         <label className="block text-sm font-semibold">{copy.country}<select disabled={locked} autoComplete="country" className={inputClass} value={country} onChange={e=>changeCountry(e.target.value)}>{SHIPPING_COUNTRIES.map(c=><option key={c.code} value={c.code}>{checkoutCountryLabel(c.code,c.name,apiLocale)}</option>)}</select></label>
+         <label className="block text-sm font-semibold">{copy.country}<select disabled={locked} autoComplete="country" className={inputClass} value={country} onChange={e=>changeCountry(e.target.value)}>{SHIPPING_COUNTRIES.map(c=><option key={c.code} value={c.code}>{checkoutCountryLabel(c.code,c.name,apiLocale,preview?.code)}</option>)}</select></label>
          <p className="mt-2 text-xs text-[#745e65]">{international?copy.international:copy.domestic}</p>
        </div>
        <div className="mt-4 flex justify-between gap-3 text-sm"><span>{copy.shipping}</span><strong className="text-right">{international?quote?.shippingPaise!=null?money(quote.shippingPaise):quoteBusy?copy.calculating:copy.quoteRequired:copy.included}</strong></div>
@@ -217,7 +217,7 @@ export function CartPageClient({products,signedIn,checkoutAvailable}:Props){
            <label className="block text-sm font-semibold">{copy.city}<input disabled={locked} required autoComplete="address-level2" minLength={2} maxLength={90} className={inputClass} value={city} onChange={e=>setCity(e.target.value)}/></label>
            <label className="block text-sm font-semibold">{international?copy.region:copy.state}<input disabled={locked} required={!international} autoComplete="address-level1" minLength={international?0:2} maxLength={90} className={inputClass} value={stateName} onChange={e=>setStateName(e.target.value)}/></label>
          </div>
-         <label className="block text-sm font-semibold">{international?copy.postal:copy.pin}<input disabled={locked} required={postalRequired(country)} autoComplete="postal-code" pattern={international?undefined:"[1-9][0-9]{5}"} maxLength={international?16:6} inputMode={international?"text":"numeric"} placeholder={checkoutPostalHint(country,postalRequired(country),apiLocale)} className={inputClass} value={postalCode} onChange={e=>changePostal(e.target.value)}/></label>
+         <label className="block text-sm font-semibold">{international?copy.postal:copy.pin}<input disabled={locked} required={postalRequired(country)} autoComplete="postal-code" pattern={international?undefined:"[1-9][0-9]{5}"} maxLength={international?16:6} inputMode={international?"text":"numeric"} placeholder={checkoutPostalHint(country,postalRequired(country),apiLocale,preview?.code)} className={inputClass} value={postalCode} onChange={e=>changePostal(e.target.value)}/></label>
          {postalCode&&!postalOK?<p className="text-xs text-[#8b3043]" role="alert">{copy.validPostal}</p>:null}
          {international&&quoteIssue?<div role="alert" className="text-xs text-[#8b3043]">{copy[quoteIssue]} <button type="button" disabled={locked} className="underline" onClick={()=>{setQuoteIssue(null);setQuoteRevision(n=>n+1);setAcceptedKey(null)}}>{copy.retryQuote}</button></div>:null}
          {international&&quote?<label className="flex items-start gap-2 text-xs leading-5"><input type="checkbox" disabled={locked} required checked={accepted} onChange={e=>setAcceptedKey(e.target.checked?quote.quoteKey:null)} className="mt-1"/>{copy.acceptQuote}</label>:null}
