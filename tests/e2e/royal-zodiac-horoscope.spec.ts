@@ -20,7 +20,17 @@ async function assertGrid(page: Page, selector: string) {
     await expect(tile).toHaveAccessibleName(title(sign)+" horoscope");
     const art=tile.locator(".nx-royal-medallion");
     await expect(art).toHaveAttribute("data-zodiac-sign",sign);
+    // Native lazy images must intersect the viewport before requesting decode.
+    // isVisible() alone does not imply an image is in the viewport. Firefox
+    // rejects a premature decode, and WebKit can await a deferred request.
+    // Exercise the real user scroll; do not mutate loading or src in the test.
+    await art.scrollIntoViewIfNeeded();
     await expect(art).toBeVisible();
+    await expect(art).toBeInViewport({ratio:0.5});
+    await expect.poll(async()=>art.evaluate(el=>{
+      const img=el as HTMLImageElement;
+      return {complete:img.complete,width:img.naturalWidth,height:img.naturalHeight};
+    }),{message:"Actual loaded image for "+sign,timeout:15000}).toEqual({complete:true,width:352,height:352});
     const image=await art.evaluate(async el=>{
       const img=el as HTMLImageElement;await img.decode();
       return {src:img.getAttribute("src"),width:img.naturalWidth,height:img.naturalHeight,rendered:img.getBoundingClientRect().width,background:getComputedStyle(img).backgroundImage};
