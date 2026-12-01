@@ -1,16 +1,10 @@
 name: Global localization corpus recovery
 on:
-  pull_request:
+  push:
+    branches:
+      - 'feat/global-multilingual-regional-engine-20261201'
     paths:
-      - 'scripts/localization-*.py'
-      - 'scripts/build-localization-corpus.mjs'
-      - 'scripts/localization-draft-pipeline.mjs'
-      - 'scripts/build-public-translation-review-queue.py'
-      - 'scripts/reconcile-scoped-localization.py'
-      - 'scripts/plan-localization-scope.mjs'
-      - 'lib/global-languages.mjs'
-      - 'lib/localization/**'
-      - '.github/workflows/global-localization-corpus.yml'
+      - '.github/localization/continue.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare-source:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feat/global-multilingual-regional-engine-20261201'
+    if: github.ref_name == 'feat/global-multilingual-regional-engine-20261201'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -65,10 +59,18 @@ jobs:
           github-token: ${{ github.token }}
           pattern: public-corpus-drafts-*
           path: ${{ runner.temp }}/historical-wave2
+      - name: Recover existing full-scope shard outputs
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 46638494701
+          github-token: ${{ github.token }}
+          pattern: scoped-*-drafts-*
+          path: ${{ runner.temp }}/historical-scoped
       - name: Reconcile source-bound seed memory
         run: |
           python scripts/reconcile-scoped-localization.py --self-test
-          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/historical" --draft-dir "$RUNNER_TEMP/historical-wave2" --out "$RUNNER_TEMP/prepared/recovered"
+          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/historical" --draft-dir "$RUNNER_TEMP/historical-wave2" --draft-dir "$RUNNER_TEMP/historical-scoped" --out "$RUNNER_TEMP/prepared/recovered"
           cp "$RUNNER_TEMP/plan.json" "$RUNNER_TEMP/prepared/plan.json"
       - uses: actions/upload-artifact@v4
         with:

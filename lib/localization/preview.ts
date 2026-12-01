@@ -6,7 +6,7 @@ import { findLanguage, normalizeGlobalLanguage, existingLocale, isDeferredLangua
 
 export type CorePreviewKey = keyof typeof core.packs.en;
 export type CorePreviewCopy = Record<CorePreviewKey, string>;
-export type LanguagePreview = {code:string;direction:"ltr"|"rtl";nativeName:string;copy:CorePreviewCopy;signs:Record<ZodiacSlug,string>};
+export type LanguagePreview = {code:string;direction:"ltr"|"rtl";nativeName:string;copy:CorePreviewCopy;signs:Record<ZodiacSlug,string>;reviewedCheckoutCopy?:Readonly<Record<string,string>>};
 const packs:Readonly<Record<string,CorePreviewCopy>> = core.packs;
 const signs:Readonly<Record<string,Record<ZodiacSlug,string>>> = zodiac.packs;
 

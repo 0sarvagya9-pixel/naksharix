@@ -107,6 +107,7 @@ jobs:
           node scripts/plan-localization-scope.mjs
           python scripts/reconcile-scoped-localization.py --self-test
           python scripts/compile-public-review-packs.py --self-test
+          python scripts/compile-scoped-ui-reviews.py --self-test
       - name: Validate authored public localization and preserved values
         run: node scripts/qa-public-localization-copy.mjs
       - name: Verify checkout preview copy and payment invariants
@@ -168,6 +169,7 @@ jobs:
         run: |
           node scripts/qa-public-review-runtime.mjs
           node scripts/qa-preview-ui-dictionary.mjs
+          node scripts/qa-scoped-ui-review-runtime.mjs
       - run: npx prisma generate
       - run: npm run typecheck
       - name: Preserve supported image paths and requested image qualities

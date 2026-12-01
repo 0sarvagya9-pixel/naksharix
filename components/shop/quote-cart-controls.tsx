@@ -57,7 +57,7 @@ type CartResult="idle"|"added"|"limit"|"full"|"unavailable";
 export function AddToCartButton({productId}:{productId:string}){
   const [result,setResult]=useState<CartResult>("idle");
   const router=useRouter();
-  const {apiLocale,preview}=useLanguage(),copy=checkoutDisplayCopy(apiLocale,preview?.code);
+  const {apiLocale,preview}=useLanguage(),copy=checkoutDisplayCopy(apiLocale,preview?.code,preview?.reviewedCheckoutCopy);
   function add(goToCart=false){
     const list=readCart();
     const index=list.findIndex(line=>line.productId===productId);

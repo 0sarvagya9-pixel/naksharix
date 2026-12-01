@@ -727,15 +727,20 @@ export const checkoutPreviewCopy={
     "withRazorpay": "Razorpay দিয়ে"
   }
 } as const satisfies Record<string,Record<CheckoutCopyKey,string>>;
-export function checkoutDisplayCopy(locale:CheckoutLocale,previewCode?:string):Record<CheckoutCopyKey,string>{
+function validReviewedCheckout(copy?:Readonly<Record<string,string>>):copy is Record<CheckoutCopyKey,string>{
+ const keys=Object.keys(checkoutCopy.en);
+ return Boolean(copy&&Object.keys(copy).length===keys.length&&keys.every(key=>Object.hasOwn(copy,key)&&typeof copy[key]==="string"&&copy[key].trim()));
+}
+export function checkoutDisplayCopy(locale:CheckoutLocale,previewCode?:string,reviewedCopy?:Readonly<Record<string,string>>):Record<CheckoutCopyKey,string>{
+ if(previewCode&&validReviewedCheckout(reviewedCopy))return reviewedCopy;
  return previewCode&&Object.hasOwn(checkoutPreviewCopy,previewCode)?checkoutPreviewCopy[previewCode as keyof typeof checkoutPreviewCopy]:checkoutCopy[locale];
 }
-export function checkoutCountryLabel(code:string,fallback:string,locale:CheckoutLocale,previewCode?:string):string{
- const displayLocale=previewCode&&Object.hasOwn(checkoutPreviewCopy,previewCode)?previewCode:locale;
+export function checkoutCountryLabel(code:string,fallback:string,locale:CheckoutLocale,previewCode?:string,reviewedCopy?:Readonly<Record<string,string>>):string{
+ const displayLocale=previewCode&&(validReviewedCheckout(reviewedCopy)||Object.hasOwn(checkoutPreviewCopy,previewCode))?previewCode:locale;
  if(displayLocale==="en"||displayLocale==="hinglish"||!/^([A-Z]{2})$/.test(code))return fallback;
  try{return new Intl.DisplayNames([displayLocale],{type:"region"}).of(code)??fallback;}catch{return fallback;}
 }
-export function checkoutPostalHint(code:string,required:boolean,locale:CheckoutLocale,previewCode?:string):string{
- const copy=checkoutDisplayCopy(locale,previewCode);
+export function checkoutPostalHint(code:string,required:boolean,locale:CheckoutLocale,previewCode?:string,reviewedCopy?:Readonly<Record<string,string>>):string{
+ const copy=checkoutDisplayCopy(locale,previewCode,reviewedCopy);
  return code==="IN"?copy.pinHint:code==="US"?copy.zipHint:code==="CA"?copy.caHint:code==="GB"?copy.gbHint:required?copy.postal:copy.postalOptional;
 }

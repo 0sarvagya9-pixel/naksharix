@@ -65,7 +65,7 @@ assert.equal(checkoutCountryLabel("IN","India","hi"),"भारत");
 assert.equal(checkoutCountryLabel("not-a-code","Unknown","hi"),"Unknown");
 for(const path of ["components/shop/cart-page-client.tsx","components/shop/shop-order-pay-button.tsx","components/shop/quote-cart-controls.tsx"]){
  const source=readFileSync(path,"utf8");
- assert.ok(source.includes("checkoutDisplayCopy(apiLocale,preview?.code)"),path+" must use selected language");
+ assert.ok(source.includes("checkoutDisplayCopy(apiLocale,preview?.code,preview?.reviewedCheckoutCopy)"),path+" must use selected language");
  for(const match of source.matchAll(/\bcopy\.([A-Za-z][A-Za-z0-9]*)/g))assert.ok(match[1] in checkoutCopy.en,path+" missing copy key "+match[1]);
 }
 console.log("SHOP_CHECKOUT_LOCALIZED_UI_CONTRACT_PASS");

@@ -20,7 +20,8 @@ const reviewed=JSON.parse(fs.readFileSync("lib/localization/public-copy-reviewed
 const {buildPreviewUiDictionary}=load("lib/preview-ui-dictionary.ts",{
  "server-only":{},"@/lib/i18n":i18n,"@/lib/i18n-safe-overrides":safe,"@/lib/global-languages.mjs":registry,
  "@/lib/localization/core-language-packs.json":core,"@/lib/localization/public-copy.json":publicCopy,
- "@/lib/localization/public-copy-expansion.json":curated,"@/lib/localization/public-copy-reviewed.json":reviewed
+ "@/lib/localization/public-copy-expansion.json":curated,"@/lib/localization/public-copy-reviewed.json":reviewed,
+ "@/lib/localization/reviewed-dictionary.json":JSON.parse(fs.readFileSync("lib/localization/reviewed-dictionary.json","utf8"))
 });
 const {resolveUiTranslation}=load("components/language-provider.tsx",{
  react:{createContext:()=>({})},"react/jsx-runtime":{},"next/navigation":{},"@/lib/security/csrf":{},
@@ -33,10 +34,12 @@ for(const row of scoped){
  const p={code:row.code,copy:core.packs[row.code],direction:row.direction};
  const result=buildPreviewUiDictionary(p,true);
  assert.ok(Object.keys(result).length>=9,row.code+" missing core dictionary matches");
+ const reviewedKeys=JSON.parse(fs.readFileSync("lib/localization/reviewed-dictionary.json","utf8"));
+ const keyPack=reviewedKeys.status==="REVIEW_RECEIPTS_VERIFIED_PREVIEW_ONLY"&&reviewedKeys.releaseAuthorized===false?reviewedKeys.packs[row.code]??{}:{};
  const expected={...Object.fromEntries(core.keys.map(k=>[core.packs.en[k],p.copy[k]])),...(curated.packs[row.code]??{}),...(publicCopy.packs[row.code]??{}),...(reviewed.status==="REVIEW_RECEIPTS_VERIFIED_PREVIEW_ONLY"&&reviewed.releaseAuthorized===false?reviewed.packs[row.code]??{}:{})};
  for(const [key,value] of Object.entries(result)){
   const source=safe.safeTranslation("en",key,i18n.dictionary.en[key]);
-  assert.equal(value,expected[source],row.code+":"+key);
+  assert.equal(value,keyPack[key]?.source===source.trim()?keyPack[key].text:expected[source],row.code+":"+key);
   assert.equal(resolveUiTranslation("en",key,undefined,true,p,result),value);
   assert.equal(resolveUiTranslation("hi",key,"en",true,p,result),source);
   assert.equal(resolveUiTranslation("hi",key,undefined,false,p,result),safe.safeTranslation("hi",key,i18n.t("hi",key)));

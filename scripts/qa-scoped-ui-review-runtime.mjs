@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {createRequire} from "node:module";
+import * as registry from "../lib/global-languages.mjs";
+const require=createRequire(import.meta.url),ts=require("typescript");
+const load=(file,deps={})=>{
+ const mod={exports:{}};
+ const code=ts.transpileModule(fs.readFileSync(file,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;
+ new Function("module","exports","require",code)(mod,mod.exports,name=>{if(Object.hasOwn(deps,name))return deps[name];throw Error("Unexpected "+name)});
+ return mod.exports;
+};
+const json=p=>JSON.parse(fs.readFileSync(p,"utf8"));
+const checkout=load("lib/shop/checkout-copy.ts");
+const source=checkout.checkoutCopy.en;
+const full=Object.fromEntries(Object.entries(source).map(([key,value])=>[key,{source:value,text:"Fixture "+value}]));
+const preview={code:"de",direction:"ltr"};
+const loader=(packs)=>load("lib/preview-checkout-copy.ts",{"server-only":{},"@/lib/shop/checkout-copy":checkout,"@/lib/global-languages.mjs":registry,"@/lib/localization/reviewed-checkout.json":{status:"REVIEW_RECEIPTS_VERIFIED_PREVIEW_ONLY",releaseAuthorized:false,packs}}).buildReviewedCheckoutCopy;
+const build=loader({de:full}),copy=build(preview,true);
+assert.equal(Object.keys(copy).length,Object.keys(source).length);
+assert.equal(copy.total,"Fixture "+source.total);
+assert.equal(build(preview,false),undefined);
+assert.equal(build({code:"tcy"},true),undefined);
+assert.equal(loader({de:{total:full.total}})(preview,true),undefined);
+assert.equal(loader({de:{...full,total:{source:"stale",text:"Fixture"}}})(preview,true),undefined);
+assert.deepEqual(checkout.checkoutDisplayCopy("en",undefined,copy),checkout.checkoutCopy.en);
+assert.equal(checkout.checkoutDisplayCopy("en","de",copy).total,copy.total);
+assert.deepEqual(checkout.checkoutDisplayCopy("hi","de",{total:"Fixture"}),checkout.checkoutCopy.hi);
+assert.equal(checkout.checkoutPostalHint("IN",true,"en","de",copy),copy.pinHint);
+const i18n=load("lib/i18n.ts"),safe=load("lib/i18n-safe-overrides.ts"),core=json("lib/localization/core-language-packs.json");
+const sourceHome=safe.safeTranslation("en","navHome",i18n.dictionary.en.navHome);
+const mk=(value)=>load("lib/preview-ui-dictionary.ts",{"server-only":{},"@/lib/i18n":i18n,"@/lib/i18n-safe-overrides":safe,"@/lib/global-languages.mjs":registry,"@/lib/localization/core-language-packs.json":core,"@/lib/localization/public-copy.json":json("lib/localization/public-copy.json"),"@/lib/localization/public-copy-expansion.json":json("lib/localization/public-copy-expansion.json"),"@/lib/localization/public-copy-reviewed.json":json("lib/localization/public-copy-reviewed.json"),"@/lib/localization/reviewed-dictionary.json":{status:"REVIEW_RECEIPTS_VERIFIED_PREVIEW_ONLY",releaseAuthorized:false,packs:{de:{navHome:value}}}}).buildPreviewUiDictionary;
+const p={code:"de",copy:core.packs.de};
+assert.equal(mk({source:sourceHome,text:"Fixture home"})(p,true).navHome,"Fixture home");
+assert.equal(mk({source:"stale",text:"Fixture home"})(p,true).navHome,core.packs.de.home);
+assert.deepEqual(mk({source:sourceHome,text:"Fixture home"})(p,false),{});
+for(const name of ["reviewed-dictionary","reviewed-checkout"]){const r=json("lib/localization/"+name+".json");assert.equal(r.releaseAuthorized,false);}
+console.log("SCOPED_UI_REVIEW_RUNTIME_PASS 15/15 (synthetic fixtures, no native approval)");
