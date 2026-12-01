@@ -86,8 +86,9 @@ const dropdownStyle = {
 
 export function MainNav() {
   const pathname = usePathname();
-  const { locale, tr } = useLanguage();
-  const navText = (label: string) => (label === "Kundli" && locale === "en") ? "Free Kundli" : (label === "Consultation" && locale === "en") ? "Consultations" : label === "Puja"
+  const { locale, tr, preview } = useLanguage();
+  const previewNav: Record<string, keyof NonNullable<typeof preview>["copy"]>={Home:"home",Kundli:"kundli",Horoscope:"horoscope",Panchang:"panchang",Puja:"puja",Reports:"reports",Shop:"shop",Consultation:"consultation"};
+  const navText = (label: string) => (preview && Object.hasOwn(previewNav,label) ? preview.copy[previewNav[label]] : undefined) ?? ((label === "Kundli" && locale === "en") ? "Free Kundli" : (label === "Consultation" && locale === "en") ? "Consultations" : label === "Puja"
     ? locale === "hi" ? "पूजा" : "Puja"
     : ({
         Home: "navHome", Reports: "navReports", Consultation: "consult",
@@ -99,7 +100,7 @@ export function MainNav() {
         Shop: "navShop", Kundli: "navKundli", Horoscope: "horoscope",
         Panchang: "navPanchang", More: "navMore"
       } as Record<string, string>)[label])
-      : label;
+      : label);
   const [open, setOpen] = useState(false);
   const [mobileUser, setMobileUser] = useState<{ effectiveRole?: string | null; role?: string | null } | null>(null);
   const [mobileAuthReady, setMobileAuthReady] = useState(false);
@@ -207,6 +208,7 @@ export function MainNav() {
         <span>{locale === "hi" ? "NAKSHARIX • वैदिक ज्योतिष, पारंपरिक ज्ञान और व्यक्तिगत मार्गदर्शन" : "NAKSHARIX  |  Vedic heritage, thoughtfully designed for today"}</span>
         <Link href="/learn">{locale === "hi" ? "वैदिक ज्योतिष सीखें" : "Explore free learning"} <span aria-hidden="true">→</span></Link>
       </div>
+      {preview?<div role="status" lang="en" className="px-4 py-2 text-xs text-center bg-[#fff4df] text-[#633b28] border-b border-[#d9b99f]">Draft translation preview: {preview.nativeName}. Only selected navigation and public labels are translated; other content, reports, account and payments retain their existing language.</div>:null}
       <header
         className={cn("w-full transition-all duration-300", styles.header)}
         data-header-compact={compactNavigation || undefined}
@@ -223,7 +225,7 @@ export function MainNav() {
             <BrandLogo className="max-w-full" />
           </div>
 
-          <nav ref={primaryNavRef} className="nx-main-primary-nav hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex" aria-label="Primary navigation" aria-hidden={compactNavigation || undefined}>
+          <nav ref={primaryNavRef} className="nx-main-primary-nav hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex" aria-label="Primary navigation" lang={preview?.code} dir={preview?.direction} aria-hidden={compactNavigation || undefined}>
             {navLinks.map((item) => item.label === "Horoscope" ? (
               <HoroscopeMenu key={item.href} pathname={pathname} label={navText("Horoscope")} />
             ) : (
@@ -313,7 +315,7 @@ export function MainNav() {
                 </Button>
               </div>
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e5c5a5] bg-[#fff6e9] p-3">
-                <p className="text-xs font-semibold text-[#794051]">{locale === "hi" ? "भाषा चुनें" : "Choose language"}</p>
+                <p className="text-xs font-semibold text-[#794051]">{preview?.copy.chooseLanguage ?? (locale === "hi" ? "भाषा चुनें" : "Choose language")}</p>
                 <LanguageSwitcher className="!block w-20" />
               </div>
               <div className="mt-4 grid gap-2" aria-label="Mobile account navigation">
@@ -341,7 +343,7 @@ export function MainNav() {
               </div>
               <div className="mt-3 flex flex-wrap gap-3 rounded-lg bg-[#fff5e8] p-3">
                 <ThemeToggle />
-                <Link href="/search" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-[#792b3d]"><Search size={17}/> {locale === "hi" ? "खोजें" : "Search"}</Link>
+                <Link href="/search" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-[#792b3d]"><Search size={17}/> {preview?.copy.search ?? (locale === "hi" ? "खोजें" : "Search")}</Link>
                 <Link href="/cart" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-[#792b3d]"><ShoppingCart size={17}/> Cart</Link>
                 <Link href="/orders" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-[#792b3d]">My Orders</Link>
                 <Link href="/puja-bookings" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-[#792b3d]">My Pujas</Link>
