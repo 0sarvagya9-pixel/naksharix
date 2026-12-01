@@ -1,0 +1,20 @@
+name: Read-only patched dependency registry proof
+on:
+  push:
+    branches: [ops/nx-cross-spawn-registry-proof-20261201]
+    paths: ['.github/workflows/nx-cross-spawn-registry-proof.yml']
+permissions:
+  contents: read
+jobs:
+  registry-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify exact patched package metadata without executing package code
+        run: |
+          set -euo pipefail
+          npm view cross-spawn@7.1.0 --registry=https://registry.npmjs.org/ --json > "$RUNNER_TEMP/cross-spawn-registry.json"
+          node -e 'const fs=require("node:fs");const m=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/cross-spawn-registry.json","utf8"));if(m.name!=="cross-spawn"||m.version!=="7.1.0"||!m.dist?.integrity?.startsWith("sha512-")||m.dist.tarball!=="https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.0.tgz")process.exit(1);console.log("NX_PATCHED_REGISTRY_METADATA "+JSON.stringify({name:m.name,version:m.version,resolved:m.dist.tarball,integrity:m.dist.integrity,license:m.license,dependencies:m.dependencies,optionalDependencies:m.optionalDependencies,peerDependencies:m.peerDependencies,engines:m.engines}))'
