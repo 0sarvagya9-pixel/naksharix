@@ -14,10 +14,15 @@ export function isBlank(value: unknown) {
 export function scrollToFirstError(errors: Record<string, unknown>) {
   const firstKey = Object.keys(errors)[0];
   if (!firstKey) return;
+  // Capture the element before deferring focus. An old validation frame must
+  // never target an identically named field in a newly mounted form.
+  const target = document.querySelector<HTMLElement>(`[data-field="${CSS.escape(firstKey)}"]`);
+  const initialFocus = document.activeElement;
+  if (!target) return;
   requestAnimationFrame(() => {
-    const target = document.querySelector<HTMLElement>(`[data-field="${CSS.escape(firstKey)}"]`);
-    target?.scrollIntoView({ behavior: "smooth", block: "center" });
-    target?.focus?.();
+    if (!target.isConnected || (document.activeElement !== initialFocus && document.activeElement !== target)) return;
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    target.focus();
   });
 }
 

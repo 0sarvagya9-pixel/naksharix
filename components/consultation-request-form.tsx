@@ -41,6 +41,14 @@ export function ConsultationRequestForm({ astrologerId, astrologerName, userEmai
   const busy=useRef(false),reviewRequired=useRef(false);
   const [needsReview,setNeedsReview]=useState(false),[bookingHref,setBookingHref]=useState<string|null>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [question, setQuestion] = useState("");
+  const [bookingDate, setBookingDate] = useState("");
+  function clearFieldError(field: string) {
+    setErrors(current => {
+      if (!current[field]) return current;
+      const next={...current}; delete next[field]; return next;
+    });
+  }
   const [selectedSlot, setSelectedSlot] = useState(slots[0]?.id ?? "");
   const activeSlot = slots.find((slot) => slot.id === selectedSlot) ?? slots[0];
 
@@ -214,7 +222,7 @@ export function ConsultationRequestForm({ astrologerId, astrologerName, userEmai
                 maxLength={80}
                 data-field="customerName"
                 className={errorClass(Boolean(errors.customerName))}
-                onChange={() => setErrors((current) => ({ ...current, customerName: undefined }))}
+                onChange={() => clearFieldError("customerName")}
                 defaultValue={userName ?? ""}
               />
             </Field>
@@ -228,7 +236,8 @@ export function ConsultationRequestForm({ astrologerId, astrologerName, userEmai
                 name="bookingDate"
                 data-field="bookingDate"
                 className={errorClass(Boolean(errors.bookingDate))}
-                onChange={() => setErrors((current) => ({ ...current, bookingDate: undefined }))}
+                value={bookingDate}
+                onChange={(event) => { setBookingDate(event.target.value); clearFieldError("bookingDate"); }}
                 type="date"
               />
             </Field>
@@ -238,7 +247,7 @@ export function ConsultationRequestForm({ astrologerId, astrologerName, userEmai
                 value={selectedSlot}
                 onChange={(event) => {
                   setSelectedSlot(event.target.value);
-                  setErrors((current) => ({ ...current, selectedSlot: undefined }));
+                  clearFieldError("selectedSlot");
                 }}
                 className={`h-10 w-full rounded-md border border-[#D4AF37]/20 bg-[#02112C] px-3 text-sm ${errorClass(Boolean(errors.selectedSlot))}`}
               >
@@ -268,7 +277,8 @@ export function ConsultationRequestForm({ astrologerId, astrologerName, userEmai
               maxLength={800}
               data-field="question"
               className={errorClass(Boolean(errors.question))}
-              onChange={() => setErrors((current) => ({ ...current, question: undefined }))}
+              value={question}
+              onChange={(event) => { setQuestion(event.target.value); clearFieldError("question"); }}
               placeholder={tr("consultationQuestionPlaceholder")}
             />
           </Field>
