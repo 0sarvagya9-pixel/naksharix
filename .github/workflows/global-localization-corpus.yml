@@ -1,0 +1,84 @@
+name: Global localization corpus recovery
+on:
+  pull_request:
+    paths:
+      - 'scripts/localization-offline-mt.py'
+      - 'scripts/build-localization-corpus.mjs'
+      - 'scripts/localization-draft-pipeline.mjs'
+      - 'lib/localization/**'
+      - '.github/workflows/global-localization-corpus.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: global-localization-corpus-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  public-corpus-drafts:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feat/global-multilingual-regional-engine-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - shard: north-india
+            locales: hi,pa,ur,ne,mai,doi,sa,sd,ks
+          - shard: south-india
+            locales: ta,te,kn,ml,kok
+          - shard: east-west-india
+            locales: bn,mr,gu,as,or,bho
+          - shard: international-priority
+            locales: ar,es,fr,de,zh-Hans,ja,pt,ru
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build exact approved public source corpus
+        run: |
+          npm ci --ignore-scripts
+          node scripts/build-localization-corpus.mjs --out "${{ runner.temp }}/localization-corpus.json"
+          node scripts/localization-draft-pipeline.mjs --corpus "${{ runner.temp }}/localization-corpus.json" --out "${{ runner.temp }}/localization-seeds"
+          node --input-type=module -e 'import { languageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(languageRegistry));' > "${{ runner.temp }}/language-registry.json"
+      - name: Recover previously generated source-bound drafts
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/public-corpus-drafts
+          key: global-corpus-draft-v1-${{ matrix.shard }}-${{ github.sha }}
+          restore-keys: |
+            global-corpus-draft-v1-${{ matrix.shard }}-
+      - name: Verify inference contract and install pinned CPU runtime
+        run: |
+          python scripts/localization-offline-mt.py --self-test
+          python -m pip install --disable-pip-version-check --only-binary=:all: ctranslate2==4.6.0 tokenizers==0.21.2 huggingface-hub==0.34.4
+      - name: Translate public source with actual bounded model inference
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+          HF_HUB_ETAG_TIMEOUT: '30'
+          OMP_NUM_THREADS: '2'
+        run: |
+          python scripts/localization-offline-mt.py \
+            --registry "${{ runner.temp }}/language-registry.json" \
+            --corpus "${{ runner.temp }}/localization-corpus.json" \
+            --seed-dir "${{ runner.temp }}/localization-seeds" \
+            --out "${{ runner.temp }}/public-corpus-drafts" \
+            --locales "${{ matrix.locales }}" --max-units 1757 \
+            --seconds 1500 --per-locale-seconds 150 --threads 2
+      - name: Preserve draft texts and real coverage evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-corpus-drafts-${{ matrix.shard }}-${{ github.sha }}
+          path: ${{ runner.temp }}/public-corpus-drafts
+          retention-days: 14
+          if-no-files-found: error

@@ -128,7 +128,66 @@ def self_test():
     assert valid({"id": "zodiac.aries", "source": "Aries"}, "Zodiac sign: Gemini", "brx") == "TEMPLATE_CONTAMINATION"
     assert valid({"id": "zodiac.cancer", "source": "Cancer"}, "Cancer", "fr") is None
     assert valid({"id": "zodiac.cancer", "source": "Cancer"}, "Cancer", "mni") is not None
-    print("OFFLINE_TRANSLATION_CONTRACT_PASS 16/16 (no model inference)")
+    a={"id":"public.a","source":"Hello","sourceSha256":sha_text("Hello")}
+    b={**a,"id":"authored.b"}
+    c={**a,"id":"zodiac.aries"}
+    old={"public.a":{"sourceSha256":a["sourceSha256"],"text":"Bonjour"}}
+    entries=reusable_entries([a,b,c],"fr",[old])
+    assert len(entries)==1
+    reuse_exact_text([a,b,c],entries,"fr")
+    assert entries["authored.b"]["text"]=="Bonjour" and "zodiac.aries" not in entries
+    assert [u["id"] for u in unique_missing([a,b,c],{})]==["public.a","zodiac.aries"]
+    assert not reusable_entries([a],"fr",[{"public.a":{"sourceSha256":"stale","text":"Bonjour"}}])
+    assert not reusable_entries([a],"fr",[{"public.a":{"sourceSha256":a["sourceSha256"],"text":"Hello"}}])
+    print("OFFLINE_TRANSLATION_CONTRACT_PASS 21/21 (no model inference)")
+
+def unit_group(unit):
+    # Zodiac identity is never deduplicated with an ambiguous ordinary word.
+    return ("zodiac", unit["id"]) if unit["id"].startswith("zodiac.") else ("text", unit["sourceSha256"])
+
+def reusable_entries(units, code, candidates):
+    by_id = {u["id"]: u for u in units}
+    chosen = {}
+    for candidate in candidates:
+        for unit_id, entry in candidate.items():
+            unit = by_id.get(unit_id)
+            if unit is None or not isinstance(entry, dict):
+                continue
+            if entry.get("sourceSha256") != unit["sourceSha256"] or valid(unit, entry.get("text"), code):
+                continue
+            chosen[unit_id] = {"sourceSha256":unit["sourceSha256"],"text":entry["text"],"reviewStatus":"DRAFT_NATIVE_REVIEW_REQUIRED"}
+    return chosen
+
+def reuse_exact_text(units, entries, code):
+    groups = {}
+    for unit in units:
+        entry = entries.get(unit["id"])
+        if entry:
+            key = unit_group(unit)
+            groups.setdefault(key, set()).add(entry["text"])
+    for unit in units:
+        if unit["id"] in entries:
+            continue
+        values = groups.get(unit_group(unit), set())
+        # Conflicting draft translations must not be propagated.
+        if len(values) == 1:
+            text = next(iter(values))
+            if valid(unit, text, code) is None:
+                entries[unit["id"]] = {"sourceSha256":unit["sourceSha256"],"text":text,"reviewStatus":"DRAFT_NATIVE_REVIEW_REQUIRED"}
+
+def unique_missing(units, entries):
+    seen = set()
+    pending = []
+    for unit in units:
+        key = unit_group(unit)
+        if unit["id"] not in entries and key not in seen:
+            seen.add(key)
+            pending.append(unit)
+    return pending
+
+def priority(unit):
+    order = {"core":0,"zodiac":1,"public":2,"checkout":3,"dictionary":4,"glossary":5,"authored":6}
+    return (order.get(unit["id"].split(".")[0],99),unit["id"])
 
 def main():
     p = argparse.ArgumentParser()
@@ -136,6 +195,8 @@ def main():
     p.add_argument("--registry")
     p.add_argument("--out")
     p.add_argument("--corpus")
+    p.add_argument("--seed-dir", help="Source-bound authored and previously generated draft entries")
+    p.add_argument("--per-locale-seconds", type=int, default=0)
     p.add_argument("--locales", help="Comma-separated exact registry locale codes")
     p.add_argument("--max-locales", type=int, default=100)
     p.add_argument("--max-units", type=int, default=28)
@@ -152,6 +213,10 @@ def main():
     registry = read(args.registry)
     by_code = {r["code"]: r for r in registry}
     units = load_units(core, zodiac, args.corpus)
+    if args.corpus:
+        units.sort(key=priority)
+    if args.per_locale_seconds and not 30 <= args.per_locale_seconds <= args.seconds:
+        p.error("per-locale seconds must be between 30 and total seconds")
     source_digest = sha_text(json.dumps(units, ensure_ascii=False, separators=(",", ":")))
     if args.locales:
         requested = list(dict.fromkeys(args.locales.split(",")))
@@ -193,12 +258,17 @@ def main():
             write(out / "receipt.json", summary)
             continue
         entries, rejected = {}, []
+        locale_deadline = min(deadline, time.monotonic()+args.per_locale_seconds) if args.per_locale_seconds else deadline
         file = out / (code + ".json")
         previous = read(file) if file.exists() else {}
-        if previous.get("locale") == code and previous.get("sourceSha256") == source_digest:
-            entries = {u["id"]: previous["entries"][u["id"]] for u in units
-                       if u["id"] in previous.get("entries", {}) and previous["entries"][u["id"]]["sourceSha256"] == u["sourceSha256"]
-                       and valid(u, previous["entries"][u["id"]]["text"], code) is None}
+        seed_path = Path(args.seed_dir) / (code + ".json") if args.seed_dir else None
+        seed = read(seed_path) if seed_path and seed_path.is_file() else {}
+        entries = reusable_entries(units, code, [
+            seed.get("entries", {}) if seed.get("locale") == code else {},
+            previous.get("entries", {}) if previous.get("locale") == code else {},
+        ])
+        reuse_exact_text(units, entries, code)
+        reused = len(entries)
         def checkpoint():
             write(file, {"schemaVersion": 1, "locale": code, "sourceSha256": source_digest,
                          "model": REPO, "revision": REVISION, "entries": entries, "rejected": rejected,
@@ -209,9 +279,10 @@ def main():
             if unit["source"] in CANONICAL and unit["id"] not in entries:
                 entries[unit["id"]] = {"sourceSha256": unit["sourceSha256"], "text": unit["source"], "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
         checkpoint()
-        missing = [u for u in units if u["id"] not in entries][:args.max_units]
+        reuse_exact_text(units, entries, code)
+        missing = unique_missing(units, entries)[:args.max_units]
         for i in range(0, len(missing), 8):
-            if time.monotonic() >= deadline:
+            if time.monotonic() >= locale_deadline:
                 break
             batch = missing[i:i+8]
             # Zodiac labels are ambiguous out of context (e.g. Cancer).
@@ -239,6 +310,7 @@ def main():
                 else:
                     entries[unit["id"]] = {"sourceSha256": unit["sourceSha256"], "text": translated,
                                            "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
+            reuse_exact_text(units, entries, code)
             checkpoint()
         # A duplicate zodiac label is not safe even in a draft pack.
         zodiac_ids = [key for key in entries if key.startswith("zodiac.")]
@@ -249,7 +321,8 @@ def main():
                 rejected.append({"id": key, "reason": "DUPLICATE_ZODIAC_LABEL"})
         checkpoint()
         summary["results"].append({"locale": code, "status": "DRAFT_ONLY", "generated": len(entries),
-                                   "rejected": len(rejected), "requestedUnits": len(units)})
+                                   "rejected": len(rejected), "reused": reused, "requestedUnits": len(units),
+                                   "unresolved": len(units)-len(entries)})
         write(out / "receipt.json", summary)
         print(json.dumps(summary["results"][-1], ensure_ascii=False), flush=True)
     summary["status"] = "BOUNDED_RUN_FINISHED"
