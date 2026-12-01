@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 import { publishedDestinationForLocale } from "@/lib/seo-localization";
 
 type Filter = "all" | "india" | "world";
-const groups: {id: LanguageEntry["group"]; label:string}[] = [
-  {id:"popular",label:"English & Hinglish"},
+const groups: {id: LanguageEntry["group"] | "available"; label:string}[] = [
+  {id:"available",label:"Available languages"},
   {id:"scheduled-indian",label:"Indian scheduled languages"},
   {id:"regional-indian",label:"Additional Indian languages"},
   {id:"international",label:"International languages"}
@@ -50,7 +50,11 @@ export function LanguageSwitcher({ className }: { className?: string }) {
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, []);
 
-  useEffect(() => { if(open) searchRef.current?.focus(); }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const selected = menuRef.current?.querySelector<HTMLButtonElement>(`[data-language-option="${locale}"]`);
+    (selected ?? searchRef.current)?.focus();
+  }, [open, locale]);
 
   function close(restoreFocus=false) {
     setOpen(false);
@@ -62,13 +66,17 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       event.preventDefault(); event.stopPropagation(); close(true);
     }
     if(event.key==="ArrowDown" || event.key==="ArrowUp" || event.key==="Home" || event.key==="End") {
-      if(event.target===searchRef.current && event.key!=="ArrowDown") return;
+      if (!(event.target as HTMLElement).matches("[data-language-option]") && !(event.target===searchRef.current && event.key==="ArrowDown")) return;
       const options=Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>("[data-language-option]:not(:disabled)")??[]);
       if(!options.length) return;
       event.preventDefault();
       const index=options.indexOf(document.activeElement as HTMLButtonElement);
       const next=event.key==="Home"?0:event.key==="End"?options.length-1:event.key==="ArrowDown"?(index+1)%options.length:(index<0?options.length-1:(index+options.length-1)%options.length);
       options[next]?.focus();
+    } else if(event.key.length===1 && !event.ctrlKey && !event.metaKey && !event.altKey && (event.target as HTMLElement).matches("[data-language-option]")) {
+      const options=Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>("[data-language-option]:not(:disabled)")??[]);
+      const match=options.find(option=>{ const entry=findLanguage(option.dataset.languageOption); return entry?.name.toLowerCase().startsWith(event.key.toLowerCase()) || entry?.nativeName.toLowerCase().startsWith(event.key.toLowerCase()); });
+      if(match){event.preventDefault();match.focus();}
     }
   }
 
@@ -116,16 +124,17 @@ export function LanguageSwitcher({ className }: { className?: string }) {
               className={cn("flex-1 rounded-md px-1 py-2 text-xs font-semibold",filter===id?"bg-[#7d2735] text-white":"bg-[#f8eadb] text-[#6e2837]")}>{label}</button>)}
         </div>
         <p className="mb-1 text-xs text-[#79564f]" aria-live="polite">{entries.length} languages • Unreleased translations are clearly marked.</p>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#ead6c0] pt-2"><button type="button" onClick={()=>{resetLocale();close(true);}} className="text-xs font-semibold underline underline-offset-2 text-[#7d2735]">Use automatic detection</button><span aria-live="polite" className="text-[11px] text-[#79564f]">{preferenceSync==="synced"?"Saved to account":preferenceSync==="saving"?"Saving preference":preferenceSync==="unavailable"?"Saved on this device only":hasManualPreference?"Manual preference":"Automatic"}</span></div>
         <div role="listbox" aria-label="Language options" className="max-h-[min(45vh,24rem)] overflow-y-auto overscroll-contain pr-1">
           {groups.map(group=>{
-            const list=entries.filter(entry=>entry.group===group.id);
+            const list=group.id==="available" ? ["en","hi","hinglish"].flatMap(code=>entries.filter(entry=>entry.code===code)) : entries.filter(entry=>entry.group===group.id&&!existingLocale(entry.code));
             if(!list.length)return null;
             return <div key={group.id} className="mb-2">
               <p className="px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-[#79564f]">{group.label}</p>
               {list.map(entry=>{
                 const enabled=existingLocale(entry.code);
                 return <button key={entry.code} type="button" data-language-option={entry.code}
-                  role="option" disabled={!enabled} aria-selected={entry.code===locale}
+                  role="option" disabled={!enabled} aria-selected={entry.code===locale} tabIndex={enabled&&entry.code===locale?0:-1}
                   onClick={()=>{if(enabled)choose(enabled);}}
                   className={cn("flex w-full items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-sm transition",entry.code===locale?"bg-[#f8e3d2] font-bold text-[#7d2735]":enabled?"text-[#4b3338] hover:bg-[#fae9dc]":"cursor-not-allowed bg-transparent text-[#69595b]")}>
                   <span className="min-w-0">
@@ -139,7 +148,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           })}
           {!entries.length?<p className="p-3 text-sm" role="status">No matching language.</p>:null}
         </div>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#ead6c0] pt-2"><button type="button" onClick={()=>{resetLocale();close(true);}} className="text-xs font-semibold underline underline-offset-2 text-[#7d2735]">Use automatic detection</button><span aria-live="polite" className="text-[11px] text-[#79564f]">{preferenceSync==="synced"?"Saved to account":preferenceSync==="saving"?"Saving preference":preferenceSync==="unavailable"?"Saved on this device only":hasManualPreference?"Manual preference":"Automatic"}</span></div>
+
         <p className="mt-2 text-[11px] text-[#79564f]">Current UI and report support varies by language. Location does not change your birth details, checkout or shipping address.</p>
       </div>:null}
     </div>
