@@ -105,7 +105,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         {languageCode(locale)}
       </button>
       {open?<div id={popupId} role="dialog" aria-label="Choose your language" onKeyDown={onOptionsKeyDown}
-        className="absolute right-0 top-full z-[90] mt-2 flex w-[min(22rem,calc(100vw-2rem))] flex-col rounded-xl border border-[#e6c6a7] bg-[#fffcf8] p-3 text-[#4b3338] shadow-xl ring-1 ring-[#9b3342]/10 max-sm:right-auto max-sm:left-0">
+        className="absolute right-0 top-full z-[90] mt-2 flex w-[min(22rem,calc(100vw-2rem))] flex-col rounded-xl border border-[#e6c6a7] bg-[#fffcf8] p-3 text-[#4b3338] shadow-xl ring-1 ring-[#9b3342]/10 max-sm:w-[min(19rem,calc(88vw-4rem))]">
         <div className="flex items-center justify-between gap-2">
           <p className="text-sm font-bold text-[#7d2735]">Choose your language</p>
           <button type="button" aria-label="Close language options" onClick={()=>close(true)} className="rounded-md px-2 py-1 text-lg leading-none hover:bg-[#f8e3d2]">×</button>
