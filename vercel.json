@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "node --test ops/marketing-engine/engine.test.mjs && node ops/marketing-engine/live-continuation.mjs",
+  "buildCommand": "node --test ops/marketing-engine/*.test.mjs && node ops/marketing-engine/budget-status.mjs --preview",
   "installCommand": "echo 'Isolated marketing QA; no dependencies'",
   "outputDirectory": "ops/marketing-engine/.acceptance-public",
   "regions": [

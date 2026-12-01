@@ -2,6 +2,7 @@ import { readFile, mkdir, open, rename, writeFile, unlink } from "node:fs/promis
 import { createHash } from "node:crypto";
 import { resolve, join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { validateRecurringLedger } from "./credit-history.mjs";
 const root=dirname(fileURLToPath(import.meta.url));
 export const POLICY=Object.freeze({origin:"https://www.naksharix.com",textModel:"gpt-6.1-terra",imageModel:"gpt-image-2.6-flare",textReserveCents:5,imageReserveCents:25,dailyCapCents:100,cycleCapCents:2000,maxOutputTokens:2048,maxTextBytes:8192});
 const CONTINUATION_PRIOR=["seo-numerology-en","social-love-horoscope","seo-hindi-kundli","aeo-dasha-education","email-report-discovery","video-numerology-explainer"];
@@ -109,6 +110,7 @@ export async function runJob({job,grant,dir,apiKey,fetcher=fetch,now=new Date()}
   const oneShot=grant.mode==="owner-approved-one-shot-credit-test";
   const batch=grant.mode==="owner-approved-credit-batch";
   const continuation=grant.mode==="owner-approved-credit-continuation";
+  if((oneShot||batch||continuation)&&fetcher===fetch) throw Error("Historical live acceptance permits retired; never replay");
   if((oneShot||batch||continuation)&&j.channel!=="image"){req.body.max_output_tokens=1024;req.body.service_tier="default";req.body.reasoning={effort:"none"};}
   if(continuation&&j.channel!=="image"){
     req.body.instructions+=" Keep the final fields concise. Do not include literal URL, email address, currency, price, or the words guaranteed, guarantee, fake reviews, or buy backlinks even in disclaimers or examples. Use the phrase symbolic reflection when describing limitations.";
@@ -119,7 +121,15 @@ export async function runJob({job,grant,dir,apiKey,fetcher=fetch,now=new Date()}
   const lock=join(dir,".lock"),file=join(dir,"ledger.json");
   const handle=await open(lock,"wx",0o600);
   try{
-    const ledger=await readJson(file,[]),entry=reserve(j,grant,ledger,now);
+    const bounded=oneShot||batch||continuation;
+    // Recurring requests cannot initialize a fresh ledger or bypass historical reservations.
+    const ledger=await readJson(file,bounded?[]:undefined);
+    if(!bounded){
+      const audit=validateRecurringLedger(ledger,now);
+      invariant(audit.unresolved.length===0,"Unreconciled prior request; stop");
+      invariant(!ledger.some(e=>e.jobId===j.id),"Historical job already reserved; use a distinct reviewed job");
+    }
+    const entry=reserve(j,grant,ledger,now);
     ledger.push(entry);await atomic(file,ledger);
     try{
       const resp=await fetcher("https://api.openai.com"+req.path,{method:"POST",redirect:"error",headers:{"Authorization":"Bearer "+apiKey,"Content-Type":"application/json"},body:JSON.stringify(req.body),signal:AbortSignal.timeout(j.channel==="image"?180000:90000)});
@@ -161,7 +171,8 @@ async function main(){
   if(!args.includes("--execute")){
     console.log(JSON.stringify({mode:"DRY_RUN_NO_API",jobs:(job?[job]:jobs).map(x=>({id:x.id,channel:x.channel,locale:x.locale,landing:x.landing,offer:x.offer,reserveCents:x.channel==="image"?POLICY.imageReserveCents:POLICY.textReserveCents})),publishing:"disabled",policy:POLICY},null,2));return;
   }
-  invariant(job,"Select one existing job with --job");const grant=await readJson(join(dir,"grant.json"),null);
+  invariant(job,"Select one existing job with --job");
+  invariant(process.env.NX_MARKETING_STATE_DIR&&resolve(process.env.NX_MARKETING_STATE_DIR)===process.env.NX_MARKETING_STATE_DIR,"An explicit absolute persistent state directory is required");const grant=await readJson(join(dir,"grant.json"),null);
   invariant(!["owner-approved-one-shot-credit-test","owner-approved-credit-batch","owner-approved-credit-continuation"].includes(grant?.mode),"Use the isolated bounded acceptance entrypoint; recurring CLI remains strictly gated");
   const result=await runJob({job,grant,dir,apiKey:process.env.NAKSHARIX_MARKETING_OPENAI_API_KEY});console.log(JSON.stringify(result));
 }
