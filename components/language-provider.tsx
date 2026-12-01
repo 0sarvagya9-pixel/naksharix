@@ -83,7 +83,9 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
   // A new device without a manual local choice may restore the signed-in
   // account's preference. Dedicated language URLs are never auto-redirected.
   useEffect(() => {
-    if(!mayBeSignedIn || documentLanguage!=="en")return;
+    // Restore an account default only before any explicit local action. A
+    // separately selected draft UI must not silently change the legacy API locale.
+    if(!mayBeSignedIn || documentLanguage!=="en" || previewManualPreference || manualEpoch.current!==0)return;
     const controller=new AbortController();
     const epoch=manualEpoch.current;
     void fetch("/api/account/language-preference",{cache:"no-store",credentials:"same-origin",signal:controller.signal})
@@ -96,13 +98,14 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
         const cookieLocale=existingLocale(document.cookie.match(/(?:^|;\s*)naksharix-language=([^;]+)/)?.[1]);
         let saved:Locale|undefined;
         try{saved=existingLocale(window.localStorage.getItem("naksharix-language"));}catch{/* storage unavailable */}
-        if(cookieLocale||saved)return;
+        const savedPreview=document.cookie.match(/(?:^|;\s*)naksharix-preview-language=([^;]+)/)?.[1];
+        if(cookieLocale||saved||(previewEnabled&&savedPreview&&previewCodes.includes(savedPreview)))return;
         updateLocale(accountLocale,true);
         setPreferenceSync("synced");
         router.refresh();
       }).catch(()=>{/* A failed preference lookup never blocks the site. */});
     return()=>controller.abort();
-  },[mayBeSignedIn,documentLanguage,router,updateLocale]);
+  },[mayBeSignedIn,documentLanguage,router,updateLocale,previewManualPreference,previewEnabled,previewCodes]);
 
   useEffect(()=>{
     if(routeLocale){updateLocale(routeLocale,false);return;}
@@ -130,6 +133,7 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
   },[]);
   const setPreviewLocale=useCallback((code:string)=>{
     if(!previewEnabled||!previewCodes.includes(code))return;
+    manualEpoch.current++;
     document.cookie=`naksharix-preview-language=${code}; path=/; max-age=31536000; SameSite=Lax${window.location.protocol==="https:"?"; Secure":""}`;
     router.refresh();
   },[previewEnabled,previewCodes,router]);

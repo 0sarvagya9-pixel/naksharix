@@ -45,6 +45,8 @@ SCRIPTS = {
     "bo": (0x0F00, 0x0FFF), "dz": (0x0F00, 0x0FFF),
     "am": (0x1200, 0x137F), "ti": (0x1200, 0x137F),
     "yi": (0x0590, 0x05FF), "he": (0x0590, 0x05FF),
+    # Registry editions of Tulu and Kodava use Kannada script.
+    "tcy": (0x0C80, 0x0CFF), "kfa": (0x0C80, 0x0CFF),
 }
 PROTECTED = re.compile(r"\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_.-]*\}|%[sdif]|https?://[^\s]+|\b(?:NAKSHARIX|Naksharix|Razorpay|OTP|PDF|UPI|INR|GST|UTC)\b|\d+(?:[.,]\d+)?", re.ASCII)
 CANONICAL = {"Puja", "Panchang"}
@@ -75,6 +77,27 @@ def write(file, data):
 def protected(text):
     return sorted(PROTECTED.findall(text))
 
+# Observed contamination in artifact 15479762215 is never accepted as
+# localized copy. Script checks alone cannot distinguish two Latin languages.
+LOW_RESOURCE_KNOWN_BAD = {
+    "trp": {"& automatically detect", "horoskop", "siopa", "konsultasi",
+            "home / my account", "esplora", "a moment for reflection, every day | vikipedi"},
+    "tcy": {"/_ikb", "horoskop", "eksplore"},
+}
+
+def low_resource_script_valid(result, locale):
+    if locale not in ("tcy", "kfa", "grt", "trp"):
+        return True
+    stripped = PROTECTED.sub("", result)
+    for term in ("Kundli", "Panchang", "Puja", "Naksharix", "NAKSHARIX"):
+        stripped = stripped.replace(term, "")
+    letters = [c for c in stripped if unicodedata.category(c).startswith("L")]
+    if not letters:
+        return False
+    if locale in ("tcy", "kfa"):
+        return all(0x0C80 <= ord(c) <= 0x0CFF for c in letters)
+    return all(unicodedata.name(c, "").startswith("LATIN ") for c in letters)
+
 def valid(unit, result, locale):
     if not isinstance(result, str) or not result.strip():
         return "EMPTY"
@@ -84,6 +107,10 @@ def valid(unit, result, locale):
         return "TEMPLATE_CONTAMINATION"
     if REPEATED_WORD.search(result):
         return "REPETITIVE_DEGENERATION"
+    if result.strip().casefold() in LOW_RESOURCE_KNOWN_BAD.get(locale, set()):
+        return "KNOWN_WRONG_LANGUAGE_OUTPUT"
+    if unit["source"] not in CANONICAL and not low_resource_script_valid(result, locale):
+        return "WRONG_OR_UNCONFIRMED_SCRIPT"
     if locale == "ku" and any("\u0600" <= c <= "\u08ff" for c in result):
         return "WRONG_KURDISH_VARIANT"
     if unit["source"] in CANONICAL and result != unit["source"]:
@@ -159,7 +186,16 @@ def self_test():
     assert valid({"source":"Home"}, "Guriga", "so") is None
     assert valid({"source":"Home"}, "Home", "am") == "UNCHANGED_SOURCE"
     assert valid({"source":"Home"}, "a"*90, "fr") == "EXCESSIVE_LENGTH"
-    print("OFFLINE_TRANSLATION_CONTRACT_PASS 29/29 (no model inference)")
+    assert valid({"source":"Home"}, "홈", "tcy") == "WRONG_OR_UNCONFIRMED_SCRIPT"
+    assert valid({"source":"Choose your language"}, "चयनक भाषा", "tcy") == "WRONG_OR_UNCONFIRMED_SCRIPT"
+    assert valid({"source":"Search"}, "ស្វែងរក", "trp") == "WRONG_OR_UNCONFIRMED_SCRIPT"
+    assert valid({"source":"Shop"}, "Siopa", "trp") == "KNOWN_WRONG_LANGUAGE_OUTPUT"
+    assert valid({"source":"Use automatic detection"}, "/_Ikb", "tcy") == "KNOWN_WRONG_LANGUAGE_OUTPUT"
+    assert valid({"source":"My account"}, "Home / My account", "trp") == "KNOWN_WRONG_LANGUAGE_OUTPUT"
+    assert valid({"source":"Home"}, "ಮುಕ್ಯೊ ಪುಟೊ", "tcy") is None
+    assert low_resource_script_valid("A·chik", "grt")
+    assert valid({"source":"Panchang"}, "Panchang", "kfa") is None
+    print("OFFLINE_TRANSLATION_CONTRACT_PASS 38/38 (no model inference)")
 
 def unit_group(unit):
     # Zodiac identity is never deduplicated with an ambiguous ordinary word.

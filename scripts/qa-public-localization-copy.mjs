@@ -29,7 +29,11 @@ for(const [locale,pack] of Object.entries(expansion.packs)){
   expansionCount++;
  }
 }
-assert.ok(read("lib/localization/public-copy.ts").includes("preview&&previewEnabled&&Object.hasOwn(draftPacks,active)"));
+const copyBoundary=read("lib/localization/public-copy.ts");
+assert.ok(copyBoundary.includes("const activePreview=previewEnabled?preview:undefined"));
+assert.ok(copyBoundary.includes("activePreview&&Object.hasOwn(draftPacks,active)"));
+assert.ok(copyBoundary.includes("return key&&activePreview?activePreview.copy[key]:source"));
+for(const code of ["de","fr","pt","ru","ja","zh-Hans","te","kn","ml","pa","ur","ne"])assert.ok(Object.hasOwn(expansion.packs,code),code+" curated draft pack missing");
 console.log(JSON.stringify({result:"CURATED_PUBLIC_DRAFTS_PASS",locales:Object.keys(expansion.packs).length,entries:expansionCount,independentReview:0}));
 const gallery=read("components/home/approved-gallery-home.tsx"),zodiac=read("components/home/editorial-home.tsx"),footer=read("components/footer.tsx");
 for(const [source,needle] of [[gallery,'tx(card.copy)'],[gallery,'tx("Discover your")'],[gallery,'tx(subtitle)'],[zodiac,'tx(slide.body)'],[zodiac,'tx(item.copy)'],[zodiac,'tx(eyebrow)'],[zodiac,'tx("Discover what the sky")'],[footer,'tx(link.label)']])assert.ok(source.includes(needle),needle);

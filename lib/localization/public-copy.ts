@@ -5,18 +5,20 @@ const packs:Readonly<Record<string,Readonly<Record<string,string>>>>=data.packs;
 const draftPacks:Readonly<Record<string,Readonly<Record<string,string>>>>=expansion.packs;
 const aliases:Readonly<Record<string,CorePreviewKey>>={"Kundli":"kundli","Panchang":"panchang","Horoscope":"horoscope","Puja":"puja","Puja & Traditions":"puja","Spiritual Catalogue":"shop","Personal Reports":"reports","Astrologer Consultations":"consultation","Consultation":"consultation","Explore":"explore","Create Free Kundli":"kundli"};
 export function createPublicCopy(locale:string,preview:LanguagePreview|undefined,previewEnabled:boolean){
-  const active=preview?.code??(previewEnabled?locale:"en");
+  // Reject draft props at the copy boundary even if a caller supplies them in production.
+  const activePreview=previewEnabled?preview:undefined;
+  const active=activePreview?.code??(previewEnabled?locale:"en");
   const tx=(source:string)=>{
     if(Object.hasOwn(packs,active)&&Object.hasOwn(packs[active],source))return packs[active][source];
     // Partial packs are display-only, preview-only, and keyed to exact source text.
-    if(preview&&previewEnabled&&Object.hasOwn(draftPacks,active)&&Object.hasOwn(draftPacks[active],source))return draftPacks[active][source];
+    if(activePreview&&Object.hasOwn(draftPacks,active)&&Object.hasOwn(draftPacks[active],source))return draftPacks[active][source];
     const key=Object.hasOwn(aliases,source)?aliases[source]:undefined;
-    return key&&preview?preview.copy[key]:source;
+    return key&&activePreview?activePreview.copy[key]:source;
   };
   const attrs=(source:string)=>{
-    if(!preview&&!previewEnabled)return {}; // Preserve the legacy document language in production.
-    const translated=(Object.hasOwn(packs,active)&&Object.hasOwn(packs[active],source))||tx(source)!==source;
-    return {lang:translated?active:/[\u0900-\u097F]/u.test(source)?"hi":"en",dir:translated?(preview?.direction??"ltr"):"ltr"} as const;
+    if(!previewEnabled)return {}; // Preserve the legacy document language in production.
+    const translated=tx(source)!==source;
+    return {lang:translated?active:/[\u0900-\u097F]/u.test(source)?"hi":"en",dir:translated?(activePreview?.direction??"ltr"):"ltr"} as const;
   };
   return {tx,attrs};
 }

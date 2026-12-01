@@ -87,3 +87,50 @@ test("astrology pages translate without changing calculations or selected report
  await expect(page.locator('.nx-royal-hub-grid a[href="/horoscope/aries"] .nx-royal-zodiac-label')).toHaveText("الحمل");
  await expect(page.locator(".nx-royal-hub-grid a")).toHaveCount(12);
 });
+
+test("a delayed signed-in preference cannot override an explicit draft choice",async({page,context})=>{
+ const url=process.env.PLAYWRIGHT_BASE_URL??"http://127.0.0.1:3000";
+ // Synthetic cookie only triggers the layout's account-preference lookup.
+ // No production session, account mutation or genuine provider request.
+ await context.addCookies([{name:"naksharix_session",value:"synthetic-invalid-session-for-preview-qa",url}]);
+ let release!:()=>void;
+ let completed!:()=>void;
+ const gate=new Promise<void>(resolve=>{release=resolve;});
+ const settled=new Promise<void>(resolve=>{completed=resolve;});
+ let accountCalls=0;
+ await page.route("**/api/account/language-preference",async route=>{
+  if(route.request().method()!=="GET"){await route.abort();return;}
+  accountCalls++;
+  await gate;
+  try{await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({data:{locale:"hi"}})});}catch{/* request canceled by the component */}
+  finally{completed();}
+ });
+ try{
+  await page.goto("/");
+  await expect.poll(()=>accountCalls).toBe(1);
+  const dialog=await menu(page);
+  await dialog.getByRole("searchbox",{name:"Search languages"}).fill("Arabic");
+  await dialog.locator('[data-language-option="ar"]').click();
+  await expect(page.getByText(/Draft translation preview:/)).toContainText("العربية");
+  release();
+  await settled;
+  await page.reload();
+  await expect(page.getByText(/Draft translation preview:/)).toContainText("العربية");
+  const cookies=await context.cookies(url);
+  expect(cookies.find(c=>c.name==="naksharix-preview-language")?.value).toBe("ar");
+  expect(cookies.some(c=>c.name==="naksharix-language")).toBe(false);
+ }finally{release();}
+});
+
+test("new curated German public labels render while report language remains independent",async({page,context})=>{
+ const url=process.env.PLAYWRIGHT_BASE_URL??"http://127.0.0.1:3000";
+ await context.addCookies([{name:"naksharix-preview-language",value:"de",url}]);
+ await page.goto("/");
+ await expect(page.getByText(/Draft translation preview:/)).toContainText("Deutsch");
+ await expect(page.locator("#nx-a-services")).toHaveText("Unsere wichtigsten Angebote");
+ await page.goto("/kundli");
+ await expect(page.locator('select[data-field="locale"]')).toHaveValue("en");
+ await page.locator('select[data-field="locale"]').selectOption("hi");
+ await expect(page.locator('select[data-field="locale"]')).toHaveValue("hi");
+ await expect(page.getByText(/Draft translation preview:/)).toContainText("Deutsch");
+});
