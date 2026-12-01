@@ -41,8 +41,11 @@ def validated(unit, result, code):
     stripped = base.PROTECTED.sub("", result)
     for term in ("Kundli", "Panchang", "Puja", "Naksharix", "NAKSHARIX"):
         stripped = stripped.replace(term, "")
-    letters = [c for c in stripped if unicodedata.category(c).startswith("L")]
-    if not letters or any(not low <= ord(c) <= high for c in letters):
+    # Combining marks are also script-specific (e.g. Odia visarga in
+    # otherwise valid Ol Chiki output). Checking letters alone misses them.
+    script_chars = [c for c in stripped if unicodedata.category(c)[0] in "LMN"]
+    letters = [c for c in script_chars if unicodedata.category(c).startswith("L")]
+    if not letters or any(not low <= ord(c) <= high for c in script_chars):
         return "MIXED_OR_WRONG_SCRIPT"
     return None
 
@@ -52,7 +55,10 @@ def self_test():
     assert validated({"source":"Choose your language"}, "ꯂꯣꯟ ꯈꯜꯂꯨ", "mni") is None
     assert validated({"source":"Panchang"}, "Panchang", "brx") is None
     assert validated({"source":"Your PDF costs 500 INR"}, "PDF 50 INR खार", "brx") == "PROTECTED_TOKEN_MISMATCH"
-    print("INDIC_SCRIPT_VALIDATION_PASS 5/5")
+    assert validated({"source":"Zodiac sign"}, "ᱡᱳᱰᱤᱠଃ", "sat") == "MIXED_OR_WRONG_SCRIPT"
+    assert validated({"source":"Choose language"}, "ꯂꯣꯟा", "mni") == "MIXED_OR_WRONG_SCRIPT"
+    assert validated({"source":"Choose language"}, "गावनि रावखौ", "brx") is None
+    print("INDIC_SCRIPT_VALIDATION_PASS 8/8")
 
 def main():
     p=argparse.ArgumentParser()
@@ -118,7 +124,41 @@ def main():
                     if error:rejected.append({"id":u["id"],"reason":error})
                     else:entries[u["id"]]={"sourceSha256":u["sourceSha256"],"text":v,"reviewStatus":"MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
             save()
-        result={"locale":code,"generated":len(entries),"rejected":len(rejected),"requestedUnits":len(units),"status":"DRAFT_ONLY"}
+        # Retry only rejected zodiac units, with different contextual prompts.
+        # These remain unqualified drafts; never guess missing signs or use a
+        # translation of an ambiguous bare word as a released zodiac label.
+        by_id={u["id"]:u for u in units[:a.max_units]}
+        retry_ids=list(dict.fromkeys(r["id"] for r in rejected if r["id"].startswith("zodiac.")))
+        retry_attempts=0
+        for unit_id in retry_ids:
+            u=by_id.get(unit_id)
+            if not u or unit_id in entries:
+                continue
+            for prompt in ("Astrological zodiac sign: "+u["source"], u["source"]+" (zodiac constellation)"):
+                if time.monotonic()>=deadline:
+                    break
+                retry_attempts+=1
+                try:
+                    values=translate([prompt],tgt=tag)
+                except (ValueError,RuntimeError):
+                    continue
+                if len(values)!=1:
+                    raise RuntimeError("Indic retry response count mismatch")
+                v=values[0]
+                if validated(u,v,code) is None:
+                    entries[unit_id]={"sourceSha256":u["sourceSha256"],"text":v,"reviewStatus":"MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
+                    rejected=[r for r in rejected if r["id"]!=unit_id]
+                    break
+            save()
+        # A distinct source ID must not be accepted with the same sign label.
+        sign_ids=[k for k in entries if k.startswith("zodiac.")]
+        sign_texts=[entries[k]["text"].casefold().strip() for k in sign_ids]
+        for k,v in zip(sign_ids,sign_texts):
+            if sign_texts.count(v)>1:
+                del entries[k]
+                rejected.append({"id":k,"reason":"DUPLICATE_ZODIAC_LABEL"})
+        save()
+        result={"locale":code,"generated":len(entries),"rejected":len(rejected),"retryAttempts":retry_attempts,"requestedUnits":len(units),"status":"DRAFT_ONLY"}
         receipt["results"].append(result);base.write(out/"receipt.json",receipt)
         print(json.dumps(result,ensure_ascii=False),flush=True)
     receipt["status"]="BOUNDED_RUN_FINISHED"
