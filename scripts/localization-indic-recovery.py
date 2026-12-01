@@ -84,6 +84,9 @@ def main():
     for name,expected in HASHES.items():
         if base.sha_file(model/name)!=expected:
             raise RuntimeError("Indic model checksum mismatch: "+name)
+    # Bind the adapter to the already checksum-verified local snapshot.
+    os.environ["BHASHANTAR_MODEL"] = str(model.resolve())
+    os.environ["HF_HUB_OFFLINE"] = "1"
     from bhashantar import translate
     deadline=time.monotonic()+a.seconds
     for code,(tag,_,_) in TARGETS.items():
@@ -105,7 +108,7 @@ def main():
             if pending:
                 # Contextual zodiac phrases remain review drafts, not UI labels.
                 texts=[("Zodiac sign: " if u["id"].startswith("zodiac.") else "")+u["source"] for u in pending]
-                try: results=translate(texts,tgt=tag,model_dir=str(model))
+                try: results=translate(texts,tgt=tag)
                 except (ValueError,RuntimeError) as e:
                     rejected.extend({"id":u["id"],"reason":"INFERENCE_REJECTED_"+type(e).__name__} for u in pending)
                     save();continue
