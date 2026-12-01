@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {createRequire} from "node:module";
+import * as registry from "../lib/global-languages.mjs";
+const require=createRequire(import.meta.url),ts=require("typescript");
+function load(file,dependencies={}){
+ const mod={exports:{}};
+ const compiled=ts.transpileModule(fs.readFileSync(file,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+ new Function("module","exports","require",compiled)(mod,mod.exports,name=>{
+  if(Object.hasOwn(dependencies,name))return dependencies[name];
+  throw Error("Unexpected dependency "+name+" in "+file);
+ });
+ return mod.exports;
+}
+const i18n=load("lib/i18n.ts"),safe=load("lib/i18n-safe-overrides.ts");
+const core=JSON.parse(fs.readFileSync("lib/localization/core-language-packs.json","utf8"));
+const publicCopy=JSON.parse(fs.readFileSync("lib/localization/public-copy.json","utf8"));
+const curated=JSON.parse(fs.readFileSync("lib/localization/public-copy-expansion.json","utf8"));
+const reviewed=JSON.parse(fs.readFileSync("lib/localization/public-copy-reviewed.json","utf8"));
+const {buildPreviewUiDictionary}=load("lib/preview-ui-dictionary.ts",{
+ "server-only":{},"@/lib/i18n":i18n,"@/lib/i18n-safe-overrides":safe,"@/lib/global-languages.mjs":registry,
+ "@/lib/localization/core-language-packs.json":core,"@/lib/localization/public-copy.json":publicCopy,
+ "@/lib/localization/public-copy-expansion.json":curated,"@/lib/localization/public-copy-reviewed.json":reviewed
+});
+const {resolveUiTranslation}=load("components/language-provider.tsx",{
+ react:{createContext:()=>({})},"react/jsx-runtime":{},"next/navigation":{},"@/lib/security/csrf":{},
+ "@/lib/i18n":i18n,"@/lib/i18n-safe-overrides":safe
+});
+let cases=0,localized=0;
+const scoped=registry.inScopeLanguageRegistry.filter(row=>!registry.existingLocale(row.code));
+assert.equal(scoped.length,137);
+for(const row of scoped){
+ const p={code:row.code,copy:core.packs[row.code],direction:row.direction};
+ const result=buildPreviewUiDictionary(p,true);
+ assert.ok(Object.keys(result).length>=9,row.code+" missing core dictionary matches");
+ const expected={...Object.fromEntries(core.keys.map(k=>[core.packs.en[k],p.copy[k]])),...(curated.packs[row.code]??{}),...(publicCopy.packs[row.code]??{}),...(reviewed.status==="REVIEW_RECEIPTS_VERIFIED_PREVIEW_ONLY"&&reviewed.releaseAuthorized===false?reviewed.packs[row.code]??{}:{})};
+ for(const [key,value] of Object.entries(result)){
+  const source=safe.safeTranslation("en",key,i18n.dictionary.en[key]);
+  assert.equal(value,expected[source],row.code+":"+key);
+  assert.equal(resolveUiTranslation("en",key,undefined,true,p,result),value);
+  assert.equal(resolveUiTranslation("hi",key,"en",true,p,result),source);
+  assert.equal(resolveUiTranslation("hi",key,undefined,false,p,result),safe.safeTranslation("hi",key,i18n.t("hi",key)));
+  cases+=4;localized++;
+ }
+ assert.deepEqual(buildPreviewUiDictionary(p,false),{});
+ assert.equal(resolveUiTranslation("en","__proto__",undefined,true,p,result),safe.safeTranslation("en","__proto__",i18n.t("en","__proto__")));
+ cases+=2;
+}
+for(const code of registry.deferredLanguageCodes){assert.deepEqual(buildPreviewUiDictionary({code,copy:core.packs.en},true),{});cases++;}
+assert.deepEqual(buildPreviewUiDictionary(undefined,true),{});cases++;
+const de=buildPreviewUiDictionary({code:"de",copy:core.packs.de},true);
+assert.equal(de.birthPlace,"Geburtsort");assert.equal(de.navHome,"Startseite");cases+=2;
+console.log(JSON.stringify({result:"PREVIEW_UI_DICTIONARY_PASS",locales:scoped.length,exactMatchedDictionaryEntries:localized,assertions:cases,releaseAuthorized:false}));

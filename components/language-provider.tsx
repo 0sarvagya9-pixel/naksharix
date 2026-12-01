@@ -32,7 +32,15 @@ function existingLocale(value:unknown):Locale|undefined {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children, initialLocale = "en", routeLocale, documentLanguage = "en", recommendation, mayBeSignedIn=false, previewEnabled=false, previewCodes=[], preview, previewManualPreference=false }: { children: React.ReactNode; initialLocale?: Locale; routeLocale?: Locale; documentLanguage?: string; recommendation?: RegionalRecommendation; mayBeSignedIn?: boolean; previewEnabled?: boolean; previewCodes?: readonly string[]; preview?: LanguagePreview; previewManualPreference?: boolean }) {
+// Preview copy is supplied by the server after exact-source matching; legacy API
+// locale and explicit English reference strings always stay unchanged.
+export function resolveUiTranslation(locale:Locale,key:TranslationKey,referenceLanguage:"en"|undefined,previewEnabled:boolean,preview:LanguagePreview|undefined,previewDictionary:Readonly<Record<string,string>>|undefined){
+  if(referenceLanguage==="en")return safeTranslation("en",key,t("en",key));
+  if(previewEnabled&&preview&&previewDictionary&&Object.hasOwn(previewDictionary,key))return previewDictionary[key];
+  return safeTranslation(locale, key, t(locale, key));
+}
+
+export function LanguageProvider({ children, initialLocale = "en", routeLocale, documentLanguage = "en", recommendation, mayBeSignedIn=false, previewEnabled=false, previewCodes=[], preview, previewManualPreference=false, previewDictionary }: { children: React.ReactNode; initialLocale?: Locale; routeLocale?: Locale; documentLanguage?: string; recommendation?: RegionalRecommendation; mayBeSignedIn?: boolean; previewEnabled?: boolean; previewCodes?: readonly string[]; preview?: LanguagePreview; previewManualPreference?: boolean; previewDictionary?: Readonly<Record<string,string>> }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const localeRef = useRef<Locale>(initialLocale);
   const [hasManualPreference, setHasManualPreference] = useState(Boolean(recommendation?.hasPreference));
@@ -161,7 +169,7 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
       // Hydration and cross-tab synchronization do not invoke this action.
       if (changed || preview) router.refresh();
     },
-    tr: (key, referenceLanguage) => referenceLanguage === "en" ? safeTranslation("en", key, t("en", key)) : safeTranslation(locale, key, t(locale, key)),
+    tr: (key, referenceLanguage) => resolveUiTranslation(locale,key,referenceLanguage,previewEnabled,preview,previewDictionary),
     requiredMessage: requiredMessages[locale],
     apiLocale: locale,
     recommendation,
@@ -173,7 +181,7 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
     previewEnabled,
     previewCodes,
     setPreviewLocale
-  }), [locale,router,updateLocale,recommendation,hasManualPreference,preferenceSync,resetLocale,saveAccountPreference,preview,previewManualPreference,previewEnabled,previewCodes,setPreviewLocale,clearPreview]);
+  }), [locale,router,updateLocale,recommendation,hasManualPreference,preferenceSync,resetLocale,saveAccountPreference,preview,previewManualPreference,previewEnabled,previewCodes,setPreviewLocale,clearPreview,previewDictionary]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

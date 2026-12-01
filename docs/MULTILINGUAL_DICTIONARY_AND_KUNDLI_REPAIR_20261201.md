@@ -1,0 +1,5 @@
+# Actual display integration and report selection repair
+
+- Fix WebKit report locale selection loss observed in run 46643855857, job 142629784066. The initial SSR select and submit are disabled until the React form effects have initialized. The explicitly chosen report locale is controlled state and separate from the preview UI; the request remains restricted to English, Hindi and Hinglish. The expanded cross-browser test checks each choice and server-rendered disabled markup.
+- Reuse actual core, curated public and source-bound reviewed translations in existing client dictionary calls, matching the current safe English source exactly. No generated machine draft receipt is automatically promoted. All 137 non-legacy in-scope locales are included. Legacy locale contracts, calculations, payment data and production mode remain unchanged.
+- This repair addresses the failing browser case and a real integration gap. It does not certify complete content translation or independent language review. Four owner-deferred languages remain excluded.

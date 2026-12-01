@@ -63,8 +63,14 @@ test("astrology pages translate without changing calculations or selected report
  await expect(page.getByRole("heading",{name:"ஜாதகக் கணிப்பான்",exact:true})).toBeVisible();
  await expect(page.getByText("அறிக்கை மொழி",{exact:true})).toBeVisible();
  const reportLanguage=page.locator('select[data-field="locale"]');
- await reportLanguage.selectOption("hi");
- await expect(reportLanguage).toHaveValue("hi");
+ // The application, not a test-only delay, makes the select safe to interact with.
+ await expect(reportLanguage).toHaveAttribute("data-report-locale-ready","true");
+ await expect(reportLanguage).toBeEnabled();
+ for(const language of ["hi","hinglish","en","hi"]){
+  await reportLanguage.selectOption(language);
+  await expect(reportLanguage).toHaveValue(language);
+ }
+ expect((await context.cookies(url)).find(c=>c.name==="naksharix-preview-language")?.value).toBe("ta");
  await expect(page.getByText(/Draft translation preview:/)).toContainText("தமிழ்");
  await expect(page.getByText("தற்போது அறிக்கைகள் ஆங்கிலம், இந்தி மற்றும் ஹிங்லிஷில் கிடைக்கின்றன. இணையதள மாதிரி மொழி தனியானது.")).toBeVisible();
  await page.goto("/panchang?date=2026-12-01&city=london");
@@ -130,7 +136,18 @@ test("new curated German public labels render while report language remains inde
  await expect(page.locator("#nx-a-services")).toHaveText("Unsere wichtigsten Angebote");
  await page.goto("/kundli");
  await expect(page.locator('select[data-field="locale"]')).toHaveValue("en");
+ await expect(page.locator('select[data-field="locale"]')).toHaveAttribute("data-report-locale-ready","true");
+ await expect(page.locator('select[data-field="locale"]')).toBeEnabled();
  await page.locator('select[data-field="locale"]').selectOption("hi");
  await expect(page.locator('select[data-field="locale"]')).toHaveValue("hi");
  await expect(page.getByText(/Draft translation preview:/)).toContainText("Deutsch");
+});
+
+test("unhydrated report language is disabled in server-rendered HTML",async({request})=>{
+ const response=await request.get("/kundli");
+ expect(response.ok()).toBe(true);
+ const html=await response.text();
+ const tag=html.match(/<select\b[^>]*data-field="locale"[^>]*>/i)?.[0]??"";
+ expect(tag).toContain('data-report-locale-ready="false"');
+ expect(tag).toMatch(/\bdisabled(?:=""|\s|>)/);
 });

@@ -92,6 +92,8 @@ export function KundliForm() {
   const reportRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
   const reportLanguageChosen = useRef(false);
+  const [reportLocaleReady, setReportLocaleReady] = useState(false);
+  const [chosenReportLocale, setChosenReportLocale] = useState<Locale | null>(null);
   const form = useForm<BirthDetailsInput>({
     resolver: zodResolver(birthDetailsSchema),
     defaultValues: {
@@ -108,6 +110,9 @@ export function KundliForm() {
 
   useEffect(() => {
     if(!reportLanguageChosen.current)form.setValue("locale", apiLocale, { shouldDirty: false });
+    // The server-rendered select cannot accept input until React and the form
+    // subscriptions are ready. This prevents the first mobile selection being lost.
+    setReportLocaleReady(true);
   }, [apiLocale, form]);
 
   useEffect(() => {
@@ -124,6 +129,8 @@ export function KundliForm() {
   // Birthplace is a deliberate user input. Current device location and UI locale never update its coordinates.
 
   async function onSubmit(values: BirthDetailsInput) {
+    if(!reportLocaleReady)return;
+    const reportLocale=chosenReportLocale??apiLocale;
     setError(null);
     setResult(null);
     if (!resolvedLocation || resolvedLocation.displayName !== values.birthPlace) {
@@ -141,8 +148,8 @@ export function KundliForm() {
       latitude: resolvedLocation.latitude,
       longitude: resolvedLocation.longitude,
       timezone: resolvedLocation.timezone ?? "Asia/Kolkata",
-      language: values.locale,
-      locale: values.locale
+      language: reportLocale,
+      locale: reportLocale
     };
     try {
       const response = await secureFetch("/api/kundli/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
@@ -188,7 +195,9 @@ export function KundliForm() {
   }
 
   function updateLanguage(value: Locale) {
+    if(!reportLocaleReady||!(value==="en"||value==="hi"||value==="hinglish"))return;
     reportLanguageChosen.current=true;
+    setChosenReportLocale(value);
     form.setValue("locale", value, { shouldDirty: true, shouldValidate: true });
     form.clearErrors("locale");
     // The preview UI language and its preference must not be changed by report selection.
@@ -232,7 +241,10 @@ export function KundliForm() {
             <Field label={preview?tx("Report language"):tr("language")}>
               <select
                 data-field="locale"
-                value={form.watch("locale") ?? apiLocale}
+                data-report-locale-ready={reportLocaleReady?"true":"false"}
+                name="locale"
+                disabled={!reportLocaleReady||generating}
+                value={chosenReportLocale??apiLocale}
                 onChange={(event) => updateLanguage(event.target.value as Locale)}
                 className={`h-10 w-full rounded-xl px-3 text-sm outline-none transition ${errorClass(Boolean(fieldError("locale")))}`}
                 style={{
@@ -272,7 +284,7 @@ export function KundliForm() {
                 <MapPin className="mr-1 inline h-3 w-3" style={{ color: "#c98924" }} />{placeStatus}
               </p>
             </div>
-            <Button className="h-12 sm:col-span-2" disabled={form.formState.isSubmitting || generating} size="lg">
+            <Button className="h-12 sm:col-span-2" disabled={!reportLocaleReady || form.formState.isSubmitting || generating} size="lg">
               <Sparkles className="h-4 w-4" />
               {generating ? ui("generatingKundli") : ui("generateKundliReport")}
             </Button>
