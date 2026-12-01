@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "node --test ops/marketing-engine/engine.test.mjs && node ops/marketing-engine/live-acceptance.mjs",
+  "buildCommand": "node --test ops/marketing-engine/engine.test.mjs && node ops/marketing-engine/live-batch.mjs",
   "installCommand": "echo 'Isolated marketing QA; no dependencies'",
   "outputDirectory": "ops/marketing-engine/.acceptance-public",
   "regions": [

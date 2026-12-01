@@ -19,15 +19,19 @@ export function validateJob(j){
 export function validateGrant(g,now=new Date()){
   invariant(g&&g.enabled===true,"API execution disabled; verify promotional grant first");
   const oneShot=g.mode==="owner-approved-one-shot-credit-test";
+  const batch=g.mode==="owner-approved-credit-batch";
   invariant(g.sameLinkedOrganization===true&&g.autoRechargeOff===true&&g.noPaidBillingOrBalance===true&&g.currentPricingVerified===true,"Credit safeguards not confirmed");
   if(oneShot){
     invariant(g.ownerApprovedOneShot===true&&g.hardSpendLimitConfigured===false&&g.approvedDailyCapCents===5&&g.approvedCycleCapCents===5&&g.allowedJobId==="seo-numerology-en"&&g.observedBilling==="FREE_TRIAL_ADD_PAYMENT_DETAILS","One-shot credit test not authorized");
+  }else if(batch){
+    invariant(g.ownerApprovedBatch===true&&g.hardSpendLimitConfigured===false&&g.approvedDailyCapCents===70&&g.approvedCycleCapCents===70&&g.observedBilling==="FREE_TRIAL_ADD_PAYMENT_DETAILS","Bounded batch not authorized");
+    invariant(Array.isArray(g.allowedJobIds)&&g.allowedJobIds.length===9&&new Set(g.allowedJobIds).size===9&&!g.allowedJobIds.includes("seo-numerology-en"),"Invalid remaining job allowlist");
   }else{
     invariant(g.hardSpendLimitConfigured===true,"Recurring API execution requires verified enforced spending limit");
   }
   invariant(typeof g.cycleId==="string"&&/^[a-zA-Z0-9-]{5,80}$/.test(g.cycleId),"Grant cycle identifier required");
   const checked=Date.parse(g.verifiedAt),expires=Date.parse(g.expiresAt),t=now.getTime();
-  invariant(Number.isFinite(checked)&&checked<=t&&t-checked<=(oneShot?24:6)*3600000&&Number.isFinite(expires)&&expires>t+60000,"Grant evidence stale, future-dated or expiring");
+  invariant(Number.isFinite(checked)&&checked<=t&&t-checked<=((oneShot||batch)?24:6)*3600000&&Number.isFinite(expires)&&expires>t+60000,"Grant evidence stale, future-dated or expiring");
   invariant(Number.isSafeInteger(g.remainingCents)&&g.remainingCents>0&&Number.isSafeInteger(g.approvedCycleCapCents)&&g.approvedCycleCapCents>0&&g.approvedCycleCapCents<=POLICY.cycleCapCents&&Number.isSafeInteger(g.approvedDailyCapCents)&&g.approvedDailyCapCents>0&&g.approvedDailyCapCents<=POLICY.dailyCapCents,"Invalid grant or cap");
   return g;
 }
@@ -36,6 +40,9 @@ export function reserve(j,g,ledger,now=new Date()){
   invariant(Array.isArray(ledger),"Invalid ledger");
   if(g.mode==="owner-approved-one-shot-credit-test"){
     invariant(j.id===g.allowedJobId&&j.channel==="seo"&&ledger.length===0,"One-shot scope or reservation exhausted");
+  }
+  if(g.mode==="owner-approved-credit-batch"){
+    invariant(g.allowedJobIds.includes(j.id)&&ledger.length<9,"Batch scope or reservation exhausted");
   }
   for(const e of ledger)invariant(e&&typeof e.cycleId==="string"&&typeof e.day==="string"&&typeof e.jobId==="string"&&Number.isSafeInteger(e.reservedCents)&&e.reservedCents>0,"Corrupt ledger");
   invariant(!ledger.some(e=>e.jobId===j.id&&e.cycleId===g.cycleId),"Job already reserved; reconcile before any repeat");
@@ -83,7 +90,9 @@ export async function runJob({job,grant,dir,apiKey,fetcher=fetch,now=new Date()}
   invariant(typeof apiKey==="string"&&apiKey.startsWith("sk-")&&apiKey.length>20,"Server-only API secret missing");
   const req=requestFor(j);
   const oneShot=grant.mode==="owner-approved-one-shot-credit-test";
-  if(oneShot){req.body.max_output_tokens=768;req.body.service_tier="default";}
+  const batch=grant.mode==="owner-approved-credit-batch";
+  if((oneShot||batch)&&j.channel!=="image"){req.body.max_output_tokens=1024;req.body.service_tier="default";req.body.reasoning={effort:"none"};}
+  if(oneShot)req.body.max_output_tokens=768;
   await mkdir(dir,{recursive:true,mode:0o700});
   const lock=join(dir,".lock"),file=join(dir,"ledger.json");
   const handle=await open(lock,"wx",0o600);
@@ -98,11 +107,12 @@ export async function runJob({job,grant,dir,apiKey,fetcher=fetch,now=new Date()}
       const id=createHash("sha256").update(grant.cycleId+":"+j.id).digest("hex").slice(0,16);
       const usage=output.usage??null;
       const providerResponseId=typeof output.id==="string"&&/^resp_[a-zA-Z0-9_-]+$/.test(output.id)?output.id:null;
-      if(oneShot){
+      if((oneShot||batch)&&j.channel!=="image"){
         invariant(providerResponseId&&output.model===POLICY.textModel&&Number.isSafeInteger(usage?.input_tokens)&&usage.input_tokens>=0&&Number.isSafeInteger(usage?.output_tokens)&&usage.output_tokens>=0&&usage.output_tokens<=req.body.max_output_tokens,"Actual provider receipt or bounded token usage missing");
       }
       let metadata;
       if(j.channel==="image"){
+        if(batch)invariant(Number.isSafeInteger(usage?.total_tokens)&&usage.total_tokens>0&&Number.isSafeInteger(usage?.output_tokens)&&usage.output_tokens>0,"Image usage evidence missing");
         const image=parseImage(output);await writeFile(join(dir,id+".png"),image,{flag:"wx",mode:0o600});
         metadata={jobId:j.id,status:"DRAFT_REQUIRES_REVIEW",channel:j.channel,locale:j.locale,landing:j.landing,offer:j.offer,asset:id+".png"};
       }else metadata=parseDraft(output,j);
@@ -124,7 +134,7 @@ async function main(){
     console.log(JSON.stringify({mode:"DRY_RUN_NO_API",jobs:(job?[job]:jobs).map(x=>({id:x.id,channel:x.channel,locale:x.locale,landing:x.landing,offer:x.offer,reserveCents:x.channel==="image"?POLICY.imageReserveCents:POLICY.textReserveCents})),publishing:"disabled",policy:POLICY},null,2));return;
   }
   invariant(job,"Select one existing job with --job");const grant=await readJson(join(dir,"grant.json"),null);
-  invariant(grant?.mode!=="owner-approved-one-shot-credit-test","Use the isolated one-shot acceptance entrypoint; recurring CLI remains strictly gated");
+  invariant(!["owner-approved-one-shot-credit-test","owner-approved-credit-batch"].includes(grant?.mode),"Use the isolated bounded acceptance entrypoint; recurring CLI remains strictly gated");
   const result=await runJob({job,grant,dir,apiKey:process.env.NAKSHARIX_MARKETING_OPENAI_API_KEY});console.log(JSON.stringify(result));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e.message);process.exitCode=1;});

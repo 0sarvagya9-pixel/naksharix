@@ -52,3 +52,26 @@ test("one-shot incomplete usage fails closed and retains reservation",async()=>{
     const ledger=JSON.parse(await readFile(join(d,"ledger.json"),"utf8"));assert.equal(ledger[0].status,"unknown");
   }finally{await rm(d,{recursive:true,force:true});}
 });
+
+const batchIds=["social-love-horoscope","seo-hindi-kundli","aeo-dasha-education","email-report-discovery","video-numerology-explainer","partnership-wedding-editorial","conversion-yearly-report","analytics-priority-review","creative-kundli-editorial"];
+const batchGrant={...grant,mode:"owner-approved-credit-batch",ownerApprovedBatch:true,hardSpendLimitConfigured:false,approvedDailyCapCents:70,approvedCycleCapCents:70,observedBilling:"FREE_TRIAL_ADD_PAYMENT_DETAILS",allowedJobIds:batchIds};
+test("bounded batch explicitly excludes completed SEO job and rejects unverified recurring use",()=>{
+  assert.equal(reserve({...job,id:batchIds[0]},batchGrant,[],now).reservedCents,5);
+  assert.equal(reserve({...job,id:batchIds[8],channel:"image"},batchGrant,[],now).reservedCents,25);
+  assert.throws(()=>reserve({...job,id:"seo-numerology-en"},batchGrant,[],now));
+  assert.throws(()=>validateGrant({...batchGrant,approvedCycleCapCents:71},now));
+  assert.throws(()=>validateGrant({...batchGrant,ownerApprovedBatch:false},now));
+  assert.throws(()=>validateGrant({...batchGrant,noPaidBillingOrBalance:false},now));
+  assert.throws(()=>validateGrant({...batchGrant,mode:"recurring"},now));
+});
+test("batch records one live-shaped text receipt; repeat and failure block extra calls",async()=>{
+  const d=await mkdtemp(join(tmpdir(),"nx-credit-batch-"));let calls=0;
+  try{
+    const fake=async(url,opts)=>{calls++;assert.equal(JSON.parse(opts.body).max_output_tokens,1024);return {ok:true,json:async()=>({...good,id:"resp_batch_fixture",model:"gpt-6.1-terra"})};};
+    const j={...job,id:batchIds[0]};
+    const r=await runJob({job:j,grant:batchGrant,dir:d,apiKey:key,fetcher:fake,now});
+    assert.equal(r.reservedCents,5);
+    await assert.rejects(()=>runJob({job:j,grant:batchGrant,dir:d,apiKey:key,fetcher:fake,now}));
+    assert.equal(calls,1);
+  }finally{await rm(d,{recursive:true,force:true});}
+});
