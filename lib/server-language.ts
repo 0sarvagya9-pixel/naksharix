@@ -24,10 +24,14 @@ export function readLanguageFromRequest(request: Request, explicit?: unknown): L
     .find((part) => part.startsWith("naksharix-language="))
     ?.split("=")[1];
 
-  let saved: string | undefined;
-  try { saved = cookieValue ? decodeURIComponent(cookieValue) : undefined; } catch { /* malformed cookie is ignored */ }
+  // Transactional and diagnostic locale retains its exact legacy contract:
+  // an explicitly present but invalid cookie must fail to English, not silently
+  // reinterpret it as a different purchased report or email language.
+  if (cookieValue !== undefined) {
+    try { return normalizeLocale(decodeURIComponent(cookieValue)); }
+    catch { return "en"; }
+  }
   return resolveRegionalLanguage({
-    saved,
     acceptLanguage: request.headers.get("accept-language"),
     country: request.headers.get("x-vercel-ip-country"),
     region: request.headers.get("x-vercel-ip-country-region"),
