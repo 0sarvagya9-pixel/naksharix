@@ -1,0 +1,29 @@
+import "server-only";
+import core from "./core-language-packs.json";
+import { findLanguage, normalizeGlobalLanguage, existingLocale } from "@/lib/global-languages.mjs";
+
+export type CorePreviewKey = keyof typeof core.packs.en;
+export type CorePreviewCopy = Record<CorePreviewKey, string>;
+export type LanguagePreview = {code:string;direction:"ltr"|"rtl";nativeName:string;copy:CorePreviewCopy};
+const packs:Readonly<Record<string,CorePreviewCopy>> = core.packs;
+
+/** Draft translations are opt-in on preview/local environments only. Never
+ * change the full production locale allowlist or the PDF/report language. */
+export function languagePreviewEnabled() {
+  return process.env.VERCEL_ENV !== "production" &&
+    (process.env.VERCEL_ENV === "preview" || process.env.GLOBAL_LANGUAGE_PREVIEW === "true" || process.env.NODE_ENV === "development");
+}
+
+export function corePreviewCodes():string[] {
+  return Object.keys(packs).filter(code=>!existingLocale(code)&&Boolean(findLanguage(code)));
+}
+
+export function getCoreLanguagePreview(value:unknown):LanguagePreview|undefined {
+  const code=normalizeGlobalLanguage(value);
+  if(!code||existingLocale(code)||!Object.hasOwn(packs,code))return undefined;
+  const entry=findLanguage(code);
+  if(!entry)return undefined;
+  const copy=packs[code];
+  if(!core.keys.every(key=>typeof copy[key as CorePreviewKey]==="string"&&copy[key as CorePreviewKey].trim()))return undefined;
+  return {code,direction:entry.direction,nativeName:entry.nativeName,copy};
+}
