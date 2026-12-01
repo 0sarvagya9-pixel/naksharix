@@ -83,6 +83,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const documentLanguage = routeLanguage ?? "en";
   const routeLocale = routeLanguage ? existingLocale(routeLanguage) : undefined;
   const initialLocale = recommendation.active;
+  const mayBeSignedIn = [
+    "__Host-naksharix_session", "naksharix_session",
+    "authjs.session-token", "__Secure-authjs.session-token",
+    "next-auth.session-token", "__Secure-next-auth.session-token",
+  ].some(name => Boolean(cookieStore.get(name)?.value));
   // The editorial English page contains English source text even when parts of
   // the shell use a legacy translated dictionary. Do not mislabel its content.
   const htmlLang = documentLanguage;
@@ -91,7 +96,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={htmlLang} suppressHydrationWarning>
       <body className={cn("naksh-page-bg font-sans", cinzel.variable, cinzelDecorative.variable, poppins.variable, inter.variable)}>
         <a href="#main-content" className="sr-only fixed left-4 top-4 z-[9999] rounded-lg bg-white px-4 py-3 font-semibold text-[#72273a] shadow-lg focus:not-sr-only focus:outline focus:outline-2 focus:outline-offset-2">Skip to main content</a>
-        <LanguageProvider initialLocale={initialLocale} routeLocale={routeLocale} documentLanguage={documentLanguage} recommendation={recommendation}>
+        <LanguageProvider initialLocale={initialLocale} routeLocale={routeLocale} documentLanguage={documentLanguage} recommendation={recommendation} mayBeSignedIn={mayBeSignedIn}>
           <AppBackgroundScene />
           <PremiumGlassShell>
             <MainNav />
