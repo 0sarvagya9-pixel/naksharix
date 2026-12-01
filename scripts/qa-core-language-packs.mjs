@@ -19,9 +19,9 @@ for(const [locale,copy] of Object.entries(core.packs)){
  if(locale!=="en")assert.notEqual(copy.chooseLanguage,english.chooseLanguage,locale+" untranslated language picker");
 }
 const previewLocales=Object.keys(core.packs).filter(code=>!existingLocale(code));
-assert.equal(previewLocales.length,41);
-assert.equal(checked,688);
-for(const locale of ["ta","bn","mr","te","gu","kn","ml","pa","as","or","ur","ar","he","fa","ja","zh-Hans","zh-Hant"]){
+assert.ok(previewLocales.length>=59, "Do not regress the authored preview coverage");
+assert.equal(checked,Object.keys(core.packs).length*16);
+for(const locale of ["ta","bn","mr","te","gu","kn","ml","pa","as","or","ur","ar","he","fa","ja","zh-Hans","zh-Hant","kok","doi","sd","ks","cs","sk","hu","bg","da","fi","nb","nn","hr","sr","sl","et","lv","lt"]){
  assert.ok(Object.hasOwn(core.packs,locale),locale+" missing seed pack");
  assert.ok(core.packs[locale].disclaimer.length>20,locale+" missing disclaimer");
 }
@@ -35,5 +35,5 @@ for(const [locale,copy] of Object.entries(zodiac.packs)){
  assert.equal(new Set(Object.values(copy)).size,12,locale+" duplicate zodiac names");
  for(const sign of zodiac.signs){assert.ok(typeof copy[sign]==="string"&&copy[sign].trim()&&!copy[sign].includes("\uFFFD"));zodiacNames++;}
 }
-assert.equal(zodiacNames,516);
+assert.equal(zodiacNames,Object.keys(core.packs).length*12);
 console.log(JSON.stringify({zodiacNames,result:"CORE_PACK_STRUCTURE_PASS",packs:Object.keys(core.packs).length,previewLocales:previewLocales.length,checkedStrings:checked,independentNativeReview:0}));
