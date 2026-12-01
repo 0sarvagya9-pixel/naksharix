@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { RoyalZodiacMedallion } from "@/components/horoscope/royal-zodiac-medallion";
+import { zodiacSigns } from "@/lib/zodiac";
 import { referencePhotoForProduct } from "@/lib/shop/real-photo-seeds";
 import { pujaEditorialImage } from "@/lib/puja/editorial-photos";
 import {
@@ -68,11 +70,7 @@ const services = [
   }
 ] as const;
 
-const zodiac = [
-  ["Aries", "♈"], ["Taurus", "♉"], ["Gemini", "♊"], ["Cancer", "♋"],
-  ["Leo", "♌"], ["Virgo", "♍"], ["Libra", "♎"], ["Scorpio", "♏"],
-  ["Sagittarius", "♐"], ["Capricorn", "♑"], ["Aquarius", "♒"], ["Pisces", "♓"]
-] as const;
+
 
 const journeys = [
   {
@@ -292,9 +290,10 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
             <h2 id="nx-ed-horoscope-title">Discover what the sky <em>symbolizes.</em></h2>
             <p>Read your sign’s traditional horoscope or explore the Panchang based on the place and date you choose.</p>
             <div className="nx-ed-zodiac-grid" aria-label="Choose your zodiac sign">
-              {zodiac.map(([sign, glyph]) => (
-                <Link href={"/horoscope/" + sign.toLowerCase()} key={sign} aria-label={sign + " horoscope"}>
-                  <Image src={"/zodiac-signs/"+sign.toLowerCase()+".svg"} alt="" aria-hidden="true" width={50} height={50} unoptimized /><small>{sign}</small>
+              {zodiacSigns.map((sign) => (
+                <Link href={`/horoscope/${sign.slug}`} key={sign.slug} aria-label={sign.name + " horoscope"} className="nx-royal-zodiac-tile">
+                  <RoyalZodiacMedallion sign={sign.slug} />
+                  <small className="nx-royal-zodiac-label">{sign.name}</small>
                 </Link>
               ))}
             </div>

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarDays, Gem, Shield, Sparkles } from "lucide-react";
+import { BookOpen, Briefcase, CalendarDays, Heart, Leaf, Shield, Sunrise, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { RoyalZodiacMedallion } from "@/components/horoscope/royal-zodiac-medallion";
 import { Section } from "@/components/section";
 import { getZodiacSign, zodiacSigns } from "@/lib/zodiac";
 import { seo } from "@/lib/seo";
@@ -50,94 +50,82 @@ export default async function ZodiacDetailPage({ params }: PageProps) {
 
   const meta = signMetadata[sign.slug] || { modality: "Cardinal", ruler: "Unknown" };
 
+  // Keep the established general sign-based guidance and destinations.
+  // The approved redesign changes presentation, not astrology calculations.
+  const periods = [
+    { title: "Daily Insight", icon: Sunrise, text: "Focus on grounding today. Small, practical actions will support your natural drive and create steady progress." },
+    { title: "Weekly Theme", icon: CalendarDays, text: "This week emphasizes building consistency. Refine active plans rather than launching raw, unchecked concepts." },
+    { title: "Yearly Overview", icon: TrendingUp, text: "2026 demands patient planning and structural growth. Consolidate your resources to secure professional stability." }
+  ];
+  const lifeAreas = [
+    { title: "Love & Relationships", tone: "love", icon: Heart, text: "Leaning on emotional clarity and realistic expectations keeps bonds stable. Avoid rushing responses or testing connections." },
+    { title: "Career & Finance", tone: "career", icon: Briefcase, text: "Leaning on structure and slow diligence gets recognized. Impulsive money choices are best avoided; keep records detailed." },
+    { title: "Wellbeing & Routine", tone: "wellbeing", icon: Leaf, text: "Hydration, steady rest, and mindful movement build resilience. This serves as a reminder for physical check-ins." },
+    { title: "Spiritual Guidance", tone: "spiritual", icon: null, text: "Take three quiet minutes before important choices. Self-observation offers more clarity than external advice." }
+  ] as const;
+
   return (
-    <div className="star-field">
-      <Section>
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">
-          {sign.element} Sign • {meta.modality} • Ruled by {meta.ruler}
-        </p>
-        <h1 className="mt-3 font-cinzel text-4xl font-black text-white">{sign.name} Horoscope & Zodiac Overview</h1>
-        <p className="mt-4 max-w-3xl naksh-muted-text">
-          {sign.name} is centered on {sign.focus}. Reflect on your current alignment below, and verify details with a personalized chart.
-        </p>
-
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Card className="glass">
-            <CardContent className="pt-6 space-y-3">
-              <Sparkles className="h-5 w-5 text-[#FFD700]" />
-              <h2 className="font-cinzel text-lg font-bold text-white">Daily Insight</h2>
-              <p className="text-sm naksh-muted-text">
-                Focus on grounding today. Small, practical actions will support your natural drive and create steady progress.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="glass">
-            <CardContent className="pt-6 space-y-3">
-              <CalendarDays className="h-5 w-5 text-[#FFD700]" />
-              <h2 className="font-cinzel text-lg font-bold text-white">Weekly Theme</h2>
-              <p className="text-sm naksh-muted-text">
-                This week emphasizes building consistency. Refine active plans rather than launching raw, unchecked concepts.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="glass">
-            <CardContent className="pt-6 space-y-3">
-              <Gem className="h-5 w-5 text-[#FFD700]" />
-              <h2 className="font-cinzel text-lg font-bold text-white">Yearly Overview</h2>
-              <p className="text-sm naksh-muted-text">
-                2026 demands patient planning and structural growth. Consolidate your resources to secure professional stability.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="mt-8 space-y-6">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-[rgba(255,255,255,0.15)] bg-[rgba(10,14,26,0.64)] p-6">
-              <h3 className="font-cinzel text-xl font-bold text-[#fffaf0] mb-3">Love & Relationships</h3>
-              <p className="text-sm naksh-muted-text leading-6">
-                Leaning on emotional clarity and realistic expectations keeps bonds stable. Avoid rushing responses or testing connections.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-[rgba(255,255,255,0.15)] bg-[rgba(10,14,26,0.64)] p-6">
-              <h3 className="font-cinzel text-xl font-bold text-[#fffaf0] mb-3">Career & Finance</h3>
-              <p className="text-sm naksh-muted-text leading-6">
-                Leaning on structure and slow diligence gets recognized. Impulsive money choices are best avoided; keep records detailed.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-[rgba(255,255,255,0.15)] bg-[rgba(10,14,26,0.64)] p-6">
-              <h3 className="font-cinzel text-xl font-bold text-[#fffaf0] mb-3">Wellbeing & Routine</h3>
-              <p className="text-sm naksh-muted-text leading-6">
-                Hydration, steady rest, and mindful movement build resilience. This serves as a reminder for physical check-ins.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-[rgba(255,255,255,0.15)] bg-[rgba(10,14,26,0.64)] p-6">
-              <h3 className="font-cinzel text-xl font-bold text-[#fffaf0] mb-3">Spiritual Guidance</h3>
-              <p className="text-sm naksh-muted-text leading-6">
-                Take three quiet minutes before important choices. Self-observation offers more clarity than external advice.
-              </p>
-            </div>
+    <div className="nx-horoscope-detail" data-horoscope-sign={sign.slug}>
+      <Section className="nx-horoscope-section">
+        <div className="nx-horoscope-hero">
+          <div className="nx-horoscope-hero-emblem">
+            <RoyalZodiacMedallion sign={sign.slug} large />
+          </div>
+          <div className="nx-horoscope-hero-copy">
+            <nav aria-label="Breadcrumb" className="nx-horoscope-breadcrumb">
+              <Link href="/horoscope">Horoscope</Link><span aria-hidden="true">›</span>
+              <span aria-current="page">{sign.name}</span>
+            </nav>
+            <h1><span>{sign.name}</span> Horoscope</h1>
+            <p className="nx-horoscope-sign-meta">{sign.element} Sign <span aria-hidden="true">·</span> {meta.modality} <span aria-hidden="true">·</span> Ruled by {meta.ruler}</p>
+            <p className="nx-horoscope-intro">
+              {sign.name} is centered on {sign.focus}. Reflect on your current alignment below, and verify details with a personalized chart.
+            </p>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild>
-            <Link href="/kundli">Generate Free Kundli Report</Link>
-          </Button>
-          <Button variant="outline" asChild>
-            <Link href="/horoscope">Back to Horoscope Hub</Link>
-          </Button>
+        <div className="nx-horoscope-periods" aria-label="Daily, weekly and yearly horoscope">
+          {periods.map(({ title, icon: Icon, text }) => (
+            <article key={title} className="nx-horo-card nx-horo-period">
+              <span className="nx-horo-period-icon"><Icon aria-hidden="true" size={30} strokeWidth={1.7} /></span>
+              <div className="nx-horo-card-copy">
+                <h2>{title}</h2>
+                <p>{text}</p>
+              </div>
+            </article>
+          ))}
         </div>
 
-        <div className="mt-8 rounded-xl border border-blue-500/25 bg-blue-500/5 p-4 text-xs naksh-muted-text leading-5">
-          <Shield className="h-4 w-4 text-blue-400 mr-2 inline" />
-          <strong>Disclaimer:</strong> Astrology suggestions are meant for self-reflection and spiritual guidance. They do not constitute legal, medical, or financial advice. We do not make guaranteed predictions.
+        <div className="nx-horo-guide">
+          <BookOpen aria-hidden="true" size={28} strokeWidth={1.6} />
+          <h2>How to read this horoscope:</h2>
+          <p>This page combines general sign-based guidance for relationships, career, wellbeing and spirituality for {sign.name}.</p>
         </div>
+
+        <div className="nx-horoscope-life-areas" aria-label="Life areas">
+          {lifeAreas.map(({ title, tone, icon: Icon, text }) => (
+            <article key={title} className="nx-horo-card nx-horo-life-card" data-tone={tone}>
+              <div className="nx-horo-life-heading">
+                <span className="nx-horo-life-icon">
+                  {Icon ? <Icon aria-hidden="true" size={30} strokeWidth={1.7} /> : <span aria-hidden="true" className="nx-horo-om">ॐ</span>}
+                </span>
+                <h2>{title}</h2>
+              </div>
+              <div className="nx-horo-life-rule" aria-hidden="true" />
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="nx-horoscope-actions">
+          <Button asChild><Link href="/kundli">Generate Free Kundli Report</Link></Button>
+          <Button variant="outline" asChild><Link href="/horoscope">Back to Horoscope Hub</Link></Button>
+        </div>
+
+        <aside className="nx-horoscope-disclaimer">
+          <Shield aria-hidden="true" size={18} />
+          <p><strong>Disclaimer:</strong> Astrology suggestions are meant for self-reflection and spiritual guidance. They do not constitute legal, medical, or financial advice. We do not make guaranteed predictions.</p>
+        </aside>
       </Section>
     </div>
   );

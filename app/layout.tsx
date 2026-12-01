@@ -11,6 +11,7 @@ import "@/app/home-reference-fidelity.css";
 import "@/app/approved-gallery-theme.css";
 import "@/app/approved-gallery-inner.css";
 import "@/app/site-notifications.css";
+import "@/app/royal-zodiac-horoscope.css";
 import { env, validateProductionEnv } from "@/lib/env";
 import { MainNav } from "@/components/main-nav";
 import { Footer } from "@/components/footer";

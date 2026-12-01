@@ -1,0 +1,302 @@
+/* Owner-approved 1 Dec 2026 zodiac and horoscope redesign.
+ * Scope to the existing homepage zodiac section and horoscope navigation/detail.
+ * Text remains live HTML; artwork is a self-hosted, 768 x 256 JPEG atlas.
+ */
+.nx-royal-medallion {
+  display:block;
+  flex:none;
+  width:100%;
+  max-width:112px;
+  aspect-ratio:1;
+  border-radius:50%;
+  background-color:#f8eedc;
+  background-image:url('/zodiac-signs/royal-medallions-v1.jpg');
+  background-repeat:no-repeat;
+  background-size:600% 200%;
+  background-position:var(--nx-zodiac-x,0%) var(--nx-zodiac-y,0%);
+  box-shadow:0 3px 8px rgba(91,53,22,.19);
+}
+.nx-royal-medallion[data-zodiac-sign="aries"] {--nx-zodiac-x:0%;--nx-zodiac-y:0%}
+.nx-royal-medallion[data-zodiac-sign="taurus"] {--nx-zodiac-x:20%;--nx-zodiac-y:0%}
+.nx-royal-medallion[data-zodiac-sign="gemini"] {--nx-zodiac-x:40%;--nx-zodiac-y:0%}
+.nx-royal-medallion[data-zodiac-sign="cancer"] {--nx-zodiac-x:60%;--nx-zodiac-y:0%}
+.nx-royal-medallion[data-zodiac-sign="leo"] {--nx-zodiac-x:80%;--nx-zodiac-y:0%}
+.nx-royal-medallion[data-zodiac-sign="virgo"] {--nx-zodiac-x:100%;--nx-zodiac-y:0%}
+.nx-royal-medallion[data-zodiac-sign="libra"] {--nx-zodiac-x:0%;--nx-zodiac-y:100%}
+.nx-royal-medallion[data-zodiac-sign="scorpio"] {--nx-zodiac-x:20%;--nx-zodiac-y:100%}
+.nx-royal-medallion[data-zodiac-sign="sagittarius"] {--nx-zodiac-x:40%;--nx-zodiac-y:100%}
+.nx-royal-medallion[data-zodiac-sign="capricorn"] {--nx-zodiac-x:60%;--nx-zodiac-y:100%}
+.nx-royal-medallion[data-zodiac-sign="aquarius"] {--nx-zodiac-x:80%;--nx-zodiac-y:100%}
+.nx-royal-medallion[data-zodiac-sign="pisces"] {--nx-zodiac-x:100%;--nx-zodiac-y:100%}
+.nx-royal-medallion.nx-royal-medallion-large {max-width:216px}
+body.naksh-page-bg #main-content .nx-royal-zodiac-tile {
+  position:relative;
+  isolation:isolate;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:8px 5px 12px;
+  background:#fff7e9;
+  border:1px solid #d5ad70;
+  border-radius:14px;
+  color:#641d34;
+  box-shadow:inset 0 0 0 2px #fffdf5,inset 0 0 0 3px #efd9b9,0 4px 9px rgba(104,58,21,.15);
+  text-align:center;
+  text-decoration:none;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+body.naksh-page-bg #main-content .nx-royal-zodiac-tile::before {
+  content:"";
+  position:absolute;
+  inset:5px;
+  border:1px solid #e9cc9e;
+  border-radius:9px;
+  pointer-events:none;
+  z-index:-1;
+}
+body.naksh-page-bg #main-content .nx-royal-zodiac-tile::after {
+  content:"";
+  width:42%;
+  max-width:54px;
+  height:1px;
+  background:#bb8647;
+  margin-top:2px;
+}
+body.naksh-page-bg #main-content .nx-royal-zodiac-tile:is(:hover,:focus-visible) {
+  border-color:#a87536;
+  background:#fffdf5;
+  box-shadow:inset 0 0 0 2px #fffdf5,0 7px 15px rgba(100,55,20,.21);
+  transform:translateY(-2px);
+}
+body.naksh-page-bg #main-content .nx-royal-zodiac-tile:focus-visible {
+  outline:3px solid #8b3044;
+  outline-offset:3px;
+}
+body.naksh-page-bg #main-content .nx-royal-zodiac-tile .nx-royal-zodiac-label {
+  display:block;
+  color:#641d34 !important;
+  font:700 clamp(12px,.9vw,16px)/1.25 Georgia,"Times New Roman",serif;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+body.naksh-page-bg #main-content .nx-royal-zodiac-element {color:#69513c !important;font-size:12px;line-height:1.35}
+body.naksh-page-bg #main-content .nx-royal-zodiac-action {color:#742037 !important;font-size:12px;font-weight:650;margin-top:4px}
+body.naksh-page-bg #main-content .nx-ed-zodiac-grid {gap:clamp(8px,.75vw,13px);margin-block:24px 28px}
+body.naksh-page-bg #main-content .nx-ed-zodiac-grid .nx-royal-medallion {max-width:104px}
+body.naksh-page-bg #main-content .nx-royal-hub-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+body.naksh-page-bg #main-content .nx-royal-hub-grid .nx-royal-zodiac-tile {padding:16px 12px}
+body.naksh-page-bg #main-content .nx-royal-hub-grid .nx-royal-zodiac-label {font-size:18px}
+html.dark body.naksh-page-bg #main-content .nx-royal-zodiac-tile {
+  background:#253b51;border-color:#947b5c;color:#fff0d6;
+  box-shadow:inset 0 0 0 2px #2f4356,inset 0 0 0 3px #6f604e,0 4px 9px rgba(0,0,0,.18);
+}
+html.dark body.naksh-page-bg #main-content .nx-royal-zodiac-tile::before {border-color:#6f604e}
+html.dark body.naksh-page-bg #main-content .nx-royal-zodiac-tile::after {background:#d6ab6c}
+html.dark body.naksh-page-bg #main-content .nx-royal-zodiac-tile:is(:hover,:focus-visible) {background:#304b60;border-color:#f1cd93}
+html.dark body.naksh-page-bg #main-content .nx-royal-zodiac-tile:focus-visible {outline-color:#f4d198}
+html.dark body.naksh-page-bg #main-content .nx-royal-zodiac-tile :is(.nx-royal-zodiac-label,.nx-royal-zodiac-element,.nx-royal-zodiac-action) {color:#fff0d6 !important}
+html.dark body.naksh-page-bg #main-content .nx-editorial .nx-ed-cosmos-split {background:#192b40 !important}
+html.dark body.naksh-page-bg #main-content .nx-ed-cosmos-copy :is(h2,p,.nx-ed-eyebrow,.nx-ed-text-link) {color:#faebd8 !important}
+html.dark body.naksh-page-bg #main-content .nx-ed-cosmos-copy h2 em {color:#f5cf91 !important}
+
+.nx-horoscope-detail {
+  --nx-horo-page:#fbf6ef;
+  --nx-horo-surface:#fffaf4;
+  --nx-horo-hero:#fbefe1;
+  --nx-horo-heading:#771a30;
+  --nx-horo-text:#332b35;
+  --nx-horo-muted:#55474b;
+  --nx-horo-line:#dfc6ac;
+  --nx-horo-guide:#f9ebe4;
+  --nx-horo-accent:#8e411e;
+  --nx-horo-icon:#f9e1cc;
+  min-height:100vh;
+  background:var(--nx-horo-page);
+  color:var(--nx-horo-text);
+}
+html.dark .nx-horoscope-detail {
+  --nx-horo-page:#122338;
+  --nx-horo-surface:#21384e;
+  --nx-horo-hero:#192e43;
+  --nx-horo-heading:#ffe0ac;
+  --nx-horo-text:#f9ede3;
+  --nx-horo-muted:#ded1c8;
+  --nx-horo-line:#697786;
+  --nx-horo-guide:#293e53;
+  --nx-horo-accent:#f7cf95;
+  --nx-horo-icon:#3b4d5e;
+}
+body.naksh-page-bg #main-content .nx-horoscope-detail .nx-horoscope-section {
+  max-width:1540px;
+  padding:clamp(20px,2.4vw,42px) clamp(16px,3.1vw,48px) clamp(32px,4vw,64px);
+}
+.nx-horoscope-hero {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(150px, .28fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(24px,3.8vw,62px);
+  padding:clamp(20px,2.5vw,42px);
+  margin-bottom:24px;
+  border-radius:18px;
+  background:var(--nx-horo-hero);
+  border:1px solid var(--nx-horo-line);
+  overflow:hidden;
+}
+.nx-horoscope-hero::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;right:0;bottom:0;
+  width:35%;
+  background:url('/zodiac-signs/horoscope-temple-vignette-v1.jpg') center right/cover no-repeat;
+  mask-image:linear-gradient(to right,transparent 0%,#000 75%);
+  pointer-events:none;
+  opacity:.7;
+}
+html.dark .nx-horoscope-hero::after {opacity:.10}
+.nx-horoscope-hero-emblem {
+  display:grid;
+  place-items:center;
+  min-width:0;
+  min-height:140px;
+}
+.nx-horoscope-hero-copy {position:relative;max-width:850px;min-width:0}
+.nx-horoscope-breadcrumb {display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:650;margin-bottom:12px}
+body.naksh-page-bg #main-content .nx-horoscope-detail .nx-horoscope-breadcrumb :is(a,span) {color:var(--nx-horo-heading) !important}
+.nx-horoscope-breadcrumb a {text-decoration:underline;text-underline-offset:3px}
+body.naksh-page-bg #main-content .nx-horoscope-detail h1 {
+  font-family:var(--font-cinzel),Georgia,serif;
+  font-size:clamp(28px,3.7vw,57px);
+  font-weight:650;
+  line-height:1.13;
+  letter-spacing:-.025em;
+  color:var(--nx-horo-text) !important;
+  overflow-wrap:anywhere;
+  margin:0 0 10px;
+}
+body.naksh-page-bg #main-content .nx-horoscope-detail h1 > span {color:var(--nx-horo-heading) !important}
+body.naksh-page-bg #main-content .nx-horoscope-detail p {
+  margin:0;
+  font-size:clamp(15px,1.05vw,17px);
+  line-height:1.72;
+  color:var(--nx-horo-text) !important;
+  overflow-wrap:anywhere;
+}
+body.naksh-page-bg #main-content .nx-horoscope-detail .nx-horoscope-sign-meta {
+  font-size:clamp(13px,1.02vw,16px);font-weight:650;margin-bottom:12px;
+}
+.nx-horoscope-sign-meta span {margin-inline:8px;color:var(--nx-horo-accent)}
+body.naksh-page-bg #main-content .nx-horoscope-detail .nx-horoscope-intro {color:var(--nx-horo-muted) !important;max-width:680px}
+.nx-horoscope-periods,.nx-horoscope-life-areas {display:grid;gap:clamp(12px,1.5vw,24px)}
+.nx-horoscope-periods {grid-template-columns:repeat(3,minmax(0,1fr))}
+.nx-horoscope-life-areas {grid-template-columns:repeat(4,minmax(0,1fr))}
+.nx-horo-card {
+  min-width:0;
+  padding:clamp(17px,1.55vw,26px);
+  background:var(--nx-horo-surface);
+  border:1px solid var(--nx-horo-line);
+  border-radius:16px;
+  box-shadow:0 6px 19px rgba(94,62,36,.07);
+}
+.nx-horo-period {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:clamp(12px,1.2vw,18px)}
+.nx-horo-card-copy {min-width:0}
+.nx-horo-period-icon,.nx-horo-life-icon {
+  display:grid;
+  place-items:center;
+  width:clamp(46px,3.8vw,62px);
+  height:clamp(46px,3.8vw,62px);
+  flex:none;
+  background:var(--nx-horo-icon);
+  color:var(--nx-horo-accent);
+  border:1px solid var(--nx-horo-line);
+  border-radius:13px;
+}
+body.naksh-page-bg #main-content .nx-horoscope-detail :is(.nx-horo-card,.nx-horo-guide) h2 {
+  margin:0 0 9px;
+  color:var(--nx-horo-heading) !important;
+  font:700 clamp(19px,1.55vw,25px)/1.23 Georgia,"Times New Roman",serif;
+  letter-spacing:-.025em;
+  overflow-wrap:anywhere;
+}
+.nx-horo-guide {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  padding:16px 22px;
+  margin:24px 0;
+  border:1px solid var(--nx-horo-line);
+  background:var(--nx-horo-guide);
+  border-radius:13px;
+  color:var(--nx-horo-heading);
+}
+.nx-horo-guide svg {flex:none}
+body.naksh-page-bg #main-content .nx-horoscope-detail .nx-horo-guide h2 {margin:0;font-size:clamp(19px,1.5vw,23px)}
+.nx-horo-guide p {flex:1 1 280px;min-width:0}
+.nx-horo-life-card {
+  --nx-area-bg:#fdf0eb;--nx-area-border:#e9b7a8;--nx-area-icon:#f9d8cf;--nx-area-accent:#8c2034;
+  background:var(--nx-area-bg);
+  border-color:var(--nx-area-border);
+}
+.nx-horo-life-card[data-tone="career"] {--nx-area-bg:#fff6e7;--nx-area-border:#e8c28b;--nx-area-icon:#fbe6bd;--nx-area-accent:#754018}
+.nx-horo-life-card[data-tone="wellbeing"] {--nx-area-bg:#f4f5ed;--nx-area-border:#c8d3b5;--nx-area-icon:#e0e8d2;--nx-area-accent:#455d37}
+.nx-horo-life-card[data-tone="spiritual"] {--nx-area-bg:#f8eff7;--nx-area-border:#dac0d8;--nx-area-icon:#ecd7e8;--nx-area-accent:#702e61}
+html.dark .nx-horo-life-card {--nx-area-bg:#302c40;--nx-area-border:#846478;--nx-area-icon:#593b50;--nx-area-accent:#ffc9cf}
+html.dark .nx-horo-life-card[data-tone="career"] {--nx-area-bg:#343342;--nx-area-border:#8d785c;--nx-area-icon:#534a3c;--nx-area-accent:#ffe0a3}
+html.dark .nx-horo-life-card[data-tone="wellbeing"] {--nx-area-bg:#273b40;--nx-area-border:#647c70;--nx-area-icon:#354e45;--nx-area-accent:#d3ebbf}
+html.dark .nx-horo-life-card[data-tone="spiritual"] {--nx-area-bg:#332d45;--nx-area-border:#8b7299;--nx-area-icon:#4b3a58;--nx-area-accent:#eec4f0}
+.nx-horo-life-heading {display:flex;align-items:center;gap:12px}
+.nx-horo-life-heading h2 {min-width:0}
+body.naksh-page-bg #main-content .nx-horoscope-detail .nx-horo-life-heading h2 {margin:0}
+.nx-horo-life-icon {border-radius:50%;background:var(--nx-area-icon);color:var(--nx-area-accent);border-color:var(--nx-area-border)}
+.nx-horo-om {font:500 32px/1 Georgia,serif;color:var(--nx-area-accent)}
+.nx-horo-life-rule {height:2px;width:48px;background:var(--nx-area-accent);margin:14px 0}
+.nx-horoscope-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:28px 0}
+.nx-horoscope-actions a {min-height:44px}
+.nx-horoscope-disclaimer {
+  display:flex;align-items:flex-start;gap:10px;
+  border:1px solid var(--nx-horo-line);
+  border-radius:10px;
+  background:var(--nx-horo-surface);
+  padding:14px 18px;
+  color:var(--nx-horo-accent);
+}
+.nx-horoscope-disclaimer svg {flex:none;margin-top:2px}
+body.naksh-page-bg #main-content .nx-horoscope-detail .nx-horoscope-disclaimer p {font-size:13px;color:var(--nx-horo-muted) !important}
+.nx-horoscope-detail a:focus-visible {outline:3px solid var(--nx-horo-heading);outline-offset:3px}
+@media(max-width:1200px) {
+  body.naksh-page-bg #main-content .nx-ed-zodiac-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nx-horoscope-life-areas {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:960px) {
+  body.naksh-page-bg #main-content .nx-royal-hub-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .nx-horoscope-periods {grid-template-columns:1fr}
+  .nx-horo-period {grid-template-columns:auto minmax(0,1fr)}
+  .nx-horoscope-hero::after {display:none}
+}
+@media(max-width:600px) {
+  body.naksh-page-bg #main-content .nx-royal-hub-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  body.naksh-page-bg #main-content .nx-royal-hub-grid .nx-royal-zodiac-tile {padding:8px 5px 10px}
+  body.naksh-page-bg #main-content .nx-royal-hub-grid .nx-royal-zodiac-label {font-size:14px}
+  .nx-horoscope-hero {grid-template-columns:1fr;text-align:center;gap:12px;padding:20px 14px}
+  .nx-horoscope-hero-emblem {min-height:0}
+  .nx-royal-medallion.nx-royal-medallion-large {max-width:144px}
+  .nx-horoscope-breadcrumb {justify-content:center}
+  .nx-horoscope-life-areas {grid-template-columns:1fr}
+  .nx-horo-guide {gap:10px;padding:15px}
+  .nx-horo-guide p {flex-basis:100%}
+  .nx-horoscope-actions {align-items:stretch;flex-direction:column}
+  .nx-horoscope-actions a {white-space:normal;text-align:center}
+}
+@media(max-width:350px) {
+  body.naksh-page-bg #main-content :is(.nx-ed-zodiac-grid,.nx-royal-hub-grid) {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce) {
+  body.naksh-page-bg #main-content .nx-royal-zodiac-tile {transition:none}
+  body.naksh-page-bg #main-content .nx-royal-zodiac-tile:is(:hover,:focus-visible) {transform:none}
+}

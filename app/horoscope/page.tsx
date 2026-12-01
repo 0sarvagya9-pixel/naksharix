@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Section } from "@/components/section";
 import { seo } from "@/lib/seo";
 import { zodiacSigns } from "@/lib/zodiac";
+import { RoyalZodiacMedallion } from "@/components/horoscope/royal-zodiac-medallion";
 
 export const metadata: Metadata = seo({
   title: "Vedic Horoscope: Daily, Weekly & Yearly",
@@ -32,7 +33,7 @@ export default function HoroscopeHubPage() {
       <Section first>
         <div className="text-center max-w-3xl mx-auto mb-12">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-accent-copy">Cosmic Insights</p>
-          <h1 className="mt-3 font-cinzel text-5xl font-black text-[#48282f]">Vedic Horoscope Hub</h1>
+          <h1 className="mt-3 font-cinzel text-5xl font-black nx-copy">Vedic Horoscope Hub</h1>
           <p className="mt-4 text-base naksh-muted-text">
             Gain reflective clarity on love, career, wellbeing, and professional momentum. Select a timeframe or click on your zodiac sign below.
           </p>
@@ -62,22 +63,15 @@ export default function HoroscopeHubPage() {
             <Compass className="h-5 w-5 nx-accent-copy" />
             <h2 className="font-cinzel text-2xl font-black">Choose Your Zodiac Sign</h2>
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+          <div className="nx-royal-hub-grid" aria-label="Choose your zodiac sign">
             {zodiacSigns.map((sign) => (
-              <Card key={sign.slug} className="glass hover:border-[#D4AF37]/40 transition duration-300">
-                <CardContent className="p-4 text-center space-y-3">
-                  <div className="mx-auto h-8 w-8 rounded-full bg-[#D4AF37]/10 flex items-center justify-center text-xs font-bold nx-accent-copy">
-                    {sign.name.slice(0, 2)}
-                  </div>
-                  <div>
-                    <p className="font-cinzel text-sm font-bold text-[#fffaf0]">{sign.name}</p>
-                    <p className="text-[10px] nx-accent-copy uppercase tracking-widest">{sign.element}</p>
-                  </div>
-                  <Button asChild size="sm" variant="ghost" className="w-full text-xs">
-                    <Link href={`/horoscope/${sign.slug}`}>Read Sign</Link>
-                  </Button>
-                </CardContent>
-              </Card>
+              <Link key={sign.slug} href={`/horoscope/${sign.slug}`}
+                aria-label={sign.name + " horoscope"} className="nx-royal-zodiac-tile">
+                <RoyalZodiacMedallion sign={sign.slug} />
+                <span className="nx-royal-zodiac-label">{sign.name}</span>
+                <span className="nx-royal-zodiac-element">{sign.element} sign</span>
+                <span className="nx-royal-zodiac-action">Read Sign <span aria-hidden="true">→</span></span>
+              </Link>
             ))}
           </div>
         </div>
