@@ -6,6 +6,7 @@ import { requiredMessages, t, type Locale, type TranslationKey } from "@/lib/i18
 import { safeTranslation } from "@/lib/i18n-safe-overrides";
 import { existingLocale, type RegionalRecommendation } from "@/lib/global-languages.mjs";
 import { secureFetch } from "@/lib/security/csrf";
+import type { LanguagePreview } from "@/lib/localization/preview";
 
 type LanguageContextValue = {
   locale: Locale;
@@ -17,11 +18,15 @@ type LanguageContextValue = {
   hasManualPreference: boolean;
   preferenceSync: "local" | "saving" | "synced" | "unavailable";
   resetLocale: () => void;
+  preview?: LanguagePreview;
+  previewEnabled: boolean;
+  previewCodes: readonly string[];
+  setPreviewLocale: (code: string) => void;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children, initialLocale = "en", routeLocale, documentLanguage = "en", recommendation, mayBeSignedIn=false }: { children: React.ReactNode; initialLocale?: Locale; routeLocale?: Locale; documentLanguage?: string; recommendation?: RegionalRecommendation; mayBeSignedIn?: boolean }) {
+export function LanguageProvider({ children, initialLocale = "en", routeLocale, documentLanguage = "en", recommendation, mayBeSignedIn=false, previewEnabled=false, previewCodes=[], preview }: { children: React.ReactNode; initialLocale?: Locale; routeLocale?: Locale; documentLanguage?: string; recommendation?: RegionalRecommendation; mayBeSignedIn?: boolean; previewEnabled?: boolean; previewCodes?: readonly string[]; preview?: LanguagePreview }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const localeRef = useRef<Locale>(initialLocale);
   const [hasManualPreference, setHasManualPreference] = useState(Boolean(recommendation?.hasPreference));
@@ -114,7 +119,17 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
     });
   },[mayBeSignedIn]);
 
+  const clearPreview=useCallback(()=>{
+    document.cookie="naksharix-preview-language=; path=/; max-age=0; SameSite=Lax"+(window.location.protocol==="https:"?"; Secure":"");
+  },[]);
+  const setPreviewLocale=useCallback((code:string)=>{
+    if(!previewEnabled||!previewCodes.includes(code))return;
+    document.cookie=`naksharix-preview-language=${code}; path=/; max-age=31536000; SameSite=Lax${window.location.protocol==="https:"?"; Secure":""}`;
+    router.refresh();
+  },[previewEnabled,previewCodes,router]);
+
   const resetLocale=useCallback(()=>{
+    clearPreview();
     manualEpoch.current++;
     try{window.localStorage.removeItem("naksharix-language");}catch{/* storage unavailable */}
     document.cookie="naksharix-language=; path=/; max-age=0; SameSite=Lax"+(window.location.protocol==="https:"?"; Secure":"");
@@ -122,18 +137,19 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
     setPreferenceSync("local");
     saveAccountPreference(null);
     router.refresh();
-  },[router,saveAccountPreference]);
+  },[router,saveAccountPreference,clearPreview]);
 
   const value = useMemo<LanguageContextValue>(() => ({
     locale,
     setLocale: (nextLocale) => {
       manualEpoch.current++;
+      clearPreview();
       const changed = nextLocale !== localeRef.current;
       updateLocale(nextLocale);
       saveAccountPreference(nextLocale);
       // Server-rendered account and purchase status uses the saved language.
       // Hydration and cross-tab synchronization do not invoke this action.
-      if (changed) router.refresh();
+      if (changed || preview) router.refresh();
     },
     tr: (key) => safeTranslation(locale, key, t(locale, key)),
     requiredMessage: requiredMessages[locale],
@@ -141,8 +157,12 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
     recommendation,
     hasManualPreference,
     preferenceSync,
-    resetLocale
-  }), [locale,router,updateLocale,recommendation,hasManualPreference,preferenceSync,resetLocale,saveAccountPreference]);
+    resetLocale,
+    preview,
+    previewEnabled,
+    previewCodes,
+    setPreviewLocale
+  }), [locale,router,updateLocale,recommendation,hasManualPreference,preferenceSync,resetLocale,saveAccountPreference,preview,previewEnabled,previewCodes,setPreviewLocale,clearPreview]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
