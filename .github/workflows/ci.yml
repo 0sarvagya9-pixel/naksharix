@@ -164,6 +164,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Exercise reviewed public copy in the actual runtime
+        run: node scripts/qa-public-review-runtime.mjs
       - run: npx prisma generate
       - run: npm run typecheck
       - name: Preserve supported image paths and requested image qualities
