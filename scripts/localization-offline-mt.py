@@ -178,6 +178,7 @@ def self_test():
     assert [u["id"] for u in unique_missing([a,b,c],{})]==["public.a","zodiac.aries"]
     assert not reusable_entries([a],"fr",[{"public.a":{"sourceSha256":"stale","text":"Bonjour"}}])
     assert not reusable_entries([a],"fr",[{"public.a":{"sourceSha256":a["sourceSha256"],"text":"Hello"}}])
+    assert reusable_entries([a],"fr",[old,{"public.a":{"sourceSha256":a["sourceSha256"],"text":"Salut"}}])["public.a"]["text"]=="Bonjour"
     assert valid({"source":"Reports"}, "QDialogButtonBox", "ha") == "TEMPLATE_CONTAMINATION"
     assert valid({"source":"Choose your language"}, "קלײַב אַלץ אױסselect-action", "yi") == "TEMPLATE_CONTAMINATION"
     assert valid({"source":"Search"}, "_Cari", "su") == "TEMPLATE_CONTAMINATION"
@@ -195,7 +196,7 @@ def self_test():
     assert valid({"source":"Home"}, "ಮುಕ್ಯೊ ಪುಟೊ", "tcy") is None
     assert low_resource_script_valid("A·chik", "grt")
     assert valid({"source":"Panchang"}, "Panchang", "kfa") is None
-    print("OFFLINE_TRANSLATION_CONTRACT_PASS 38/38 (no model inference)")
+    print("OFFLINE_TRANSLATION_CONTRACT_PASS 39/39 (no model inference)")
 
 def unit_group(unit):
     # Zodiac identity is never deduplicated with an ambiguous ordinary word.
@@ -207,7 +208,7 @@ def reusable_entries(units, code, candidates):
     for candidate in candidates:
         for unit_id, entry in candidate.items():
             unit = by_id.get(unit_id)
-            if unit is None or not isinstance(entry, dict):
+            if unit_id in chosen or unit is None or not isinstance(entry, dict):
                 continue
             if entry.get("sourceSha256") != unit["sourceSha256"] or valid(unit, entry.get("text"), code):
                 continue
@@ -267,7 +268,11 @@ def main():
     core = read("lib/localization/core-language-packs.json")
     zodiac = read("lib/localization/zodiac-language-packs.json")
     registry = read(args.registry)
+    deferred = {"tcy","kfa","grt","trp"}
+    registry = [r for r in registry if r["code"] not in deferred]
     by_code = {r["code"]: r for r in registry}
+    if args.corpus and set(read(args.corpus).get("targetLocales", [])) != set(by_code):
+        p.error("Corpus and active registry differ")
     units = load_units(core, zodiac, args.corpus)
     if args.corpus:
         units.sort(key=priority)
@@ -289,6 +294,12 @@ def main():
                "sourceSha256": source_digest, "requested": requested, "results": [], "providerCalls": 0,
                "nativeReviewPassed": 0, "releaseAuthorized": False, "status": "STARTED"}
     write(out / "receipt.json", summary)
+    if not requested:
+        summary["status"] = "NO_IN_SCOPE_CORE_GAPS"
+        summary["generated"] = 0
+        write(out / "receipt.json", summary)
+        print("NO_IN_SCOPE_CORE_GAPS", json.dumps({"deferred": sorted(deferred), "providerCalls":0,"nativeReviewPassed":0}))
+        return
     from huggingface_hub import snapshot_download
     from tokenizers import Tokenizer
     import ctranslate2
@@ -320,8 +331,8 @@ def main():
         seed_path = Path(args.seed_dir) / (code + ".json") if args.seed_dir else None
         seed = read(seed_path) if seed_path and seed_path.is_file() else {}
         entries = reusable_entries(units, code, [
-            seed.get("entries", {}) if seed.get("locale") == code else {},
-            previous.get("entries", {}) if previous.get("locale") == code else {},
+            seed.get("entries", {}) if seed.get("locale") == code and seed.get("releaseAuthorized") is False else {},
+            previous.get("entries", {}) if previous.get("locale") == code and previous.get("releaseAuthorized") is False else {},
         ])
         reuse_exact_text(units, entries, code)
         reused = len(entries)

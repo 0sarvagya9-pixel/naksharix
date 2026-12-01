@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
-import { languageRegistry } from "../lib/global-languages.mjs";
+import { languageRegistry, inScopeLanguageRegistry, deferredLanguageCodes } from "../lib/global-languages.mjs";
 const require=createRequire(import.meta.url);
 const ts=require("typescript");
 const hash=value=>crypto.createHash("sha256").update(value).digest("hex");
@@ -122,16 +122,26 @@ for(const file of allowedPublicFiles){
 }
 // Reuse a translation only when its exact English source and hash match.
 for(const copy of Object.values(seedTranslations)){
- const exact=new Map(Object.entries(copy).map(([id,v])=>[units.get(id)?.source,v]));
- for(const [source,ids] of bySource){const seed=exact.get(source);if(!seed)continue;for(const id of ids)if(!Object.hasOwn(copy,id))copy[id]=seed;}
+ const exact=new Map();
+ for(const [id,value] of Object.entries(copy)){
+  const unit=units.get(id);
+  if(!unit||id.startsWith("zodiac."))continue;
+  const group=exact.get(unit.source)??new Map();
+  group.set(value.text,value);exact.set(unit.source,group);
+ }
+ for(const [source,ids] of bySource){
+  const group=exact.get(source);if(group?.size!==1)continue;
+  const seed=group.values().next().value;
+  for(const id of ids)if(!id.startsWith("zodiac.")&&!Object.hasOwn(copy,id))copy[id]=seed;
+ }
 }
 const sorted=[...units.values()].sort((a,b)=>a.id.localeCompare(b.id));
 const corpus={schemaVersion:1,scope:"public authored dictionary and explicitly selected public text candidates; not customer content or complete source coverage",
  sourceHashes,corpusSha256:hash(JSON.stringify(sorted)),units:sorted,candidateFiles,
  seedTranslations,seedSha256:hash(JSON.stringify(seedTranslations)),
- targetLocales:languageRegistry.map(l=>l.code)};
-const coverage=languageRegistry.map(entry=>({locale:entry.code,coreDraftUnits:Object.hasOwn(core.packs,entry.code)?core.keys.length:0,
+ targetLocales:inScopeLanguageRegistry.map(l=>l.code),deferredLocales:deferredLanguageCodes};
+const coverage=inScopeLanguageRegistry.map(entry=>({locale:entry.code,coreDraftUnits:Object.hasOwn(core.packs,entry.code)?core.keys.length:0,
  totalPublicUnits:sorted.length,status:"REVIEW_REQUIRED"}));
 fs.mkdirSync(path.dirname(path.resolve(output)),{recursive:true});
 fs.writeFileSync(output,JSON.stringify({...corpus,coverage},null,2)+"\n");
-console.log(JSON.stringify({units:sorted.length,coreKeys:core.keys.length,corePacks:Object.keys(core.packs).length,candidateFiles:candidateFiles.length,corpusSha256:corpus.corpusSha256,registryLanguages:languageRegistry.length}));
+console.log(JSON.stringify({units:sorted.length,coreKeys:core.keys.length,corePacks:Object.keys(core.packs).length,candidateFiles:candidateFiles.length,corpusSha256:corpus.corpusSha256,registryLanguages:languageRegistry.length,targetLanguages:inScopeLanguageRegistry.length,deferred:deferredLanguageCodes}));

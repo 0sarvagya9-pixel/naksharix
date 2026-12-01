@@ -2,36 +2,30 @@ name: Global localization corpus recovery
 on:
   pull_request:
     paths:
-      - 'scripts/localization-offline-mt.py'
+      - 'scripts/localization-*.py'
       - 'scripts/build-localization-corpus.mjs'
       - 'scripts/localization-draft-pipeline.mjs'
       - 'scripts/build-public-translation-review-queue.py'
+      - 'scripts/reconcile-scoped-localization.py'
+      - 'scripts/plan-localization-scope.mjs'
+      - 'lib/global-languages.mjs'
       - 'lib/localization/**'
       - '.github/workflows/global-localization-corpus.yml'
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: global-localization-corpus-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  public-corpus-drafts:
+  prepare-source:
     if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feat/global-multilingual-regional-engine-20261201'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        include:
-          - shard: north-india
-            locales: hi,pa,ur,ne,mai,doi,sa,sd,ks
-          - shard: south-india
-            locales: ta,te,kn,ml,kok
-          - shard: east-west-india
-            locales: bn,mr,gu,as,or,bho
-          - shard: international-priority
-            locales: ar,es,fr,de,zh-Hans,ja,pt,ru
+    timeout-minutes: 15
+    outputs:
+      standard: ${{ steps.plan.outputs.standard }}
+      indic: ${{ steps.plan.outputs.indic }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,19 +37,62 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Build exact approved public source corpus
+      - name: Plan exactly the owner-authorized languages
+        id: plan
+        run: |
+          node scripts/plan-localization-scope.mjs > "$RUNNER_TEMP/plan.json"
+          node -e 'const p=require(process.argv[1]); console.log("standard="+JSON.stringify(p.standardMatrix));console.log("indic="+JSON.stringify(p.indicMatrix));' "$RUNNER_TEMP/plan.json" >> "$GITHUB_OUTPUT"
+      - name: Reconstruct the public corpus and authored seeds
         run: |
           npm ci --ignore-scripts
-          node scripts/build-localization-corpus.mjs --out "${{ runner.temp }}/localization-corpus.json"
-          node scripts/localization-draft-pipeline.mjs --corpus "${{ runner.temp }}/localization-corpus.json" --out "${{ runner.temp }}/localization-seeds"
-          node --input-type=module -e 'import { languageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(languageRegistry));' > "${{ runner.temp }}/language-registry.json"
-      - name: Recover previously generated source-bound drafts
-        uses: actions/cache@v4
+          mkdir -p "$RUNNER_TEMP/prepared" "$RUNNER_TEMP/historical"
+          node scripts/build-localization-corpus.mjs --out "$RUNNER_TEMP/prepared/corpus.json"
+          node scripts/localization-draft-pipeline.mjs --corpus "$RUNNER_TEMP/prepared/corpus.json" --out "$RUNNER_TEMP/prepared/authored"
+          node --input-type=module -e 'import { inScopeLanguageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(inScopeLanguageRegistry));' > "$RUNNER_TEMP/prepared/registry.json"
+      - name: Recover previously successful public corpus artifacts
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 46628920224
+          github-token: ${{ github.token }}
+          pattern: public-corpus-drafts-*
+          path: ${{ runner.temp }}/historical
+      - name: Reconcile source-bound seed memory
+        run: |
+          python scripts/reconcile-scoped-localization.py --self-test
+          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/historical" --out "$RUNNER_TEMP/prepared/recovered"
+          cp "$RUNNER_TEMP/plan.json" "$RUNNER_TEMP/prepared/plan.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scoped-source-input-${{ github.sha }}
+          path: ${{ runner.temp }}/prepared
+          retention-days: 14
+          if-no-files-found: error
+  public-corpus-drafts:
+    needs: prepare-source
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.prepare-source.outputs.standard) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: scoped-source-input-${{ github.sha }}
+          path: ${{ runner.temp }}/prepared
+      - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/public-corpus-drafts
-          key: global-corpus-draft-v1-${{ matrix.shard }}-${{ github.sha }}
+          key: global-corpus-draft-v2-${{ matrix.shard }}-${{ github.sha }}
           restore-keys: |
-            global-corpus-draft-v1-${{ matrix.shard }}-
+            global-corpus-draft-v2-${{ matrix.shard }}-
       - name: Verify inference contract and install pinned CPU runtime
         run: |
           python scripts/localization-offline-mt.py --self-test
@@ -69,50 +106,98 @@ jobs:
           OMP_NUM_THREADS: '2'
         run: |
           python scripts/localization-offline-mt.py \
-            --registry "${{ runner.temp }}/language-registry.json" \
-            --corpus "${{ runner.temp }}/localization-corpus.json" \
-            --seed-dir "${{ runner.temp }}/localization-seeds" \
+            --registry "$RUNNER_TEMP/prepared/registry.json" \
+            --corpus "$RUNNER_TEMP/prepared/corpus.json" \
+            --seed-dir "$RUNNER_TEMP/prepared/recovered" \
             --out "${{ runner.temp }}/public-corpus-drafts" \
-            --locales "${{ matrix.locales }}" --max-units 1757 \
-            --seconds 1500 --per-locale-seconds 150 --threads 2
+            --locales "${{ matrix.locales }}" --max-units 3000 \
+            --seconds 1650 --per-locale-seconds 150 --threads 2
       - name: Preserve draft texts and real coverage evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: public-corpus-drafts-${{ matrix.shard }}-${{ github.sha }}
+          name: scoped-corpus-drafts-${{ matrix.shard }}-${{ github.sha }}
           path: ${{ runner.temp }}/public-corpus-drafts
           retention-days: 14
           if-no-files-found: error
 
-  prepare-review-queue:
-    needs: public-corpus-drafts
-    if: ${{ always() && needs.public-corpus-drafts.result != 'skipped' }}
+  indic-corpus-drafts:
+    needs: prepare-source
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.prepare-source.outputs.indic) }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - uses: actions/download-artifact@v4
         with:
-          pattern: public-corpus-drafts-*-${{ github.sha }}
-          path: ${{ runner.temp }}/corpus-receipts
-      - name: Reconstruct exact public source and validate candidate receipts
+          name: scoped-source-input-${{ github.sha }}
+          path: ${{ runner.temp }}/prepared
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/indic-corpus-drafts
+          key: indic-scoped-draft-v1-${{ matrix.locale }}-${{ github.sha }}
+          restore-keys: |
+            indic-scoped-draft-v1-${{ matrix.locale }}-
+      - name: Verify script and install pinned Indic adapter
         run: |
-          npm ci --ignore-scripts
-          node scripts/build-localization-corpus.mjs --out "${{ runner.temp }}/localization-corpus.json"
-          node --input-type=module -e 'import { languageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(languageRegistry));' > "${{ runner.temp }}/language-registry.json"
-          python scripts/build-public-translation-review-queue.py --corpus "${{ runner.temp }}/localization-corpus.json" --registry "${{ runner.temp }}/language-registry.json" --draft-dir "${{ runner.temp }}/corpus-receipts" --out "${{ runner.temp }}/public-review-queue.json"
+          python scripts/localization-indic-recovery.py --self-test
+          python -m pip install --disable-pip-version-check ctranslate2==4.6.0 sentencepiece==0.2.1 sacremoses==0.1.1 regex==2025.11.3 huggingface-hub==0.34.4
+          python -m pip download --only-binary=:all: --no-deps bhashantar==0.1.1 -d "$RUNNER_TEMP/indic-wheel"
+          echo "5c192b66a2a354470f31c7757e53806bd5d709f3553f01245fedbc4b34e89f67  $RUNNER_TEMP/indic-wheel/bhashantar-0.1.1-py3-none-any.whl" | sha256sum -c -
+          python -m pip install --no-deps "$RUNNER_TEMP/indic-wheel/bhashantar-0.1.1-py3-none-any.whl"
+      - name: Translate selected public source with isolated Indic inference
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+          OMP_NUM_THREADS: '2'
+          INDIC_LOCALE: ${{ matrix.locale }}
+        run: |
+          python scripts/localization-indic-recovery.py --out "$RUNNER_TEMP/indic-corpus-drafts" --corpus "$RUNNER_TEMP/prepared/corpus.json" --seed-dir "$RUNNER_TEMP/prepared/recovered" --locale "$INDIC_LOCALE" --max-units 3000 --seconds 1500
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scoped-indic-drafts-${{ matrix.locale }}-${{ github.sha }}
+          path: ${{ runner.temp }}/indic-corpus-drafts
+          retention-days: 14
+          if-no-files-found: error
+  prepare-review-queue:
+    needs: [prepare-source, public-corpus-drafts, indic-corpus-drafts]
+    if: ${{ always() && needs.prepare-source.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: scoped-source-input-${{ github.sha }}
+          path: ${{ runner.temp }}/prepared
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scoped-*-drafts-*-${{ github.sha }}
+          path: ${{ runner.temp }}/new-drafts
+      - name: Reconcile actual scope coverage and separate public review candidates
+        run: |
+          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/prepared/recovered" --draft-dir "$RUNNER_TEMP/new-drafts" --out "$RUNNER_TEMP/scoped-review-memory"
+          python scripts/build-public-translation-review-queue.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --draft-dir "$RUNNER_TEMP/scoped-review-memory" --out "$RUNNER_TEMP/scoped-public-review-queue.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: public-source-bound-review-queue-${{ github.sha }}
-          path: ${{ runner.temp }}/public-review-queue.json
+          name: scoped-language-review-evidence-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/scoped-review-memory
+            ${{ runner.temp }}/scoped-public-review-queue.json
           retention-days: 14
           if-no-files-found: error

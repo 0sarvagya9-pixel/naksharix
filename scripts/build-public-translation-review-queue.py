@@ -28,6 +28,7 @@ def build(corpus,registry,folders):
         if u["id"] in units or sha(u["source"])!=u["sourceSha256"]:
             raise ValueError("Invalid source unit")
         units[u["id"]]=u
+    registry = registry.intersection(set(corpus.get("targetLocales", [])))
     eligible={key:u for key,u in units.items() if key.startswith("public.")}
     candidates={}
     rejected=0

@@ -2,7 +2,7 @@ import "server-only";
 import core from "./core-language-packs.json";
 import zodiac from "./zodiac-language-packs.json";
 import type { ZodiacSlug } from "@/lib/zodiac";
-import { findLanguage, normalizeGlobalLanguage, existingLocale } from "@/lib/global-languages.mjs";
+import { findLanguage, normalizeGlobalLanguage, existingLocale, isDeferredLanguage } from "@/lib/global-languages.mjs";
 
 export type CorePreviewKey = keyof typeof core.packs.en;
 export type CorePreviewCopy = Record<CorePreviewKey, string>;
@@ -18,12 +18,12 @@ export function languagePreviewEnabled() {
 }
 
 export function corePreviewCodes():string[] {
-  return Object.keys(packs).filter(code=>!existingLocale(code)&&Boolean(findLanguage(code)));
+  return Object.keys(packs).filter(code=>!existingLocale(code)&&!isDeferredLanguage(code)&&Boolean(findLanguage(code)));
 }
 
 export function getCoreLanguagePreview(value:unknown):LanguagePreview|undefined {
   const code=normalizeGlobalLanguage(value);
-  if(!code||existingLocale(code)||!Object.hasOwn(packs,code))return undefined;
+  if(!code||existingLocale(code)||isDeferredLanguage(code)||!Object.hasOwn(packs,code))return undefined;
   const entry=findLanguage(code);
   if(!entry)return undefined;
   const copy=packs[code];

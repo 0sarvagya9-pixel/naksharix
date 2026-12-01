@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { languageRegistry, existingLocale } from "../lib/global-languages.mjs";
+import { languageRegistry, existingLocale, inScopeLanguageRegistry, isDeferredLanguage } from "../lib/global-languages.mjs";
 const core=JSON.parse(fs.readFileSync("lib/localization/core-language-packs.json","utf8"));
 assert.equal(core.schemaVersion,1);
 assert.equal(core.reviewStatus,"DRAFT_NATIVE_REVIEW_REQUIRED");
@@ -18,7 +18,9 @@ for(const [locale,copy] of Object.entries(core.packs)){
  }
  if(locale!=="en")assert.notEqual(copy.chooseLanguage,english.chooseLanguage,locale+" untranslated language picker");
 }
-const previewLocales=Object.keys(core.packs).filter(code=>!existingLocale(code));
+const previewLocales=Object.keys(core.packs).filter(code=>!existingLocale(code)&&!isDeferredLanguage(code));
+const missingInScope=inScopeLanguageRegistry.filter(entry=>!existingLocale(entry.code)&&!Object.hasOwn(core.packs,entry.code));
+assert.deepEqual(missingInScope,[], "Every in-scope non-legacy language requires a core draft");
 assert.ok(previewLocales.length>=137, "Do not regress the authored preview coverage");
 for(const entry of languageRegistry.filter(row=>row.group==="scheduled-indian"))assert.ok(Object.hasOwn(core.packs,entry.code),entry.code+" scheduled Indian draft missing");
 assert.equal(checked,Object.keys(core.packs).length*16);

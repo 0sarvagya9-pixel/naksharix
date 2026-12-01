@@ -65,6 +65,8 @@ def main():
     p.add_argument("--self-test", action="store_true")
     p.add_argument("--out")
     p.add_argument("--corpus")
+    p.add_argument("--seed-dir")
+    p.add_argument("--locale", choices=sorted(TARGETS))
     p.add_argument("--max-units", type=int, default=300)
     p.add_argument("--seconds", type=int, default=900)
     a=p.parse_args()
@@ -77,7 +79,7 @@ def main():
     zodiac=base.read("lib/localization/zodiac-language-packs.json")
     units=base.load_units(core,zodiac,a.corpus)
     # Core labels first, then actual public strings. Never truncate long text.
-    units.sort(key=lambda u:(not u["id"].startswith(("core.","zodiac.")), u["id"]))
+    units.sort(key=base.priority)
     digest=base.sha_text(json.dumps(units,ensure_ascii=False,separators=(",",":")))
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
     receipt={"schemaVersion":1,"model":MODEL,"revision":REV,"license":"MIT",
@@ -96,14 +98,26 @@ def main():
     from bhashantar import translate
     deadline=time.monotonic()+a.seconds
     for code,(tag,_,_) in TARGETS.items():
-        entries={};rejected=[];file=out/(code+".json")
+        if a.locale and code != a.locale: continue
+        rejected=[];file=out/(code+".json")
+        previous=base.read(file) if file.is_file() else {}
+        seed_path=Path(a.seed_dir)/(code+".json") if a.seed_dir else None
+        seed=base.read(seed_path) if seed_path and seed_path.is_file() else {}
+        by_id={u["id"]:u for u in units}
+        entries=base.reusable_entries(units,code,[
+            seed.get("entries",{}) if seed.get("locale")==code and seed.get("releaseAuthorized") is False else {},
+            previous.get("entries",{}) if previous.get("locale")==code and previous.get("releaseAuthorized") is False else {},
+        ])
+        entries={k:v for k,v in entries.items() if validated(by_id[k],v["text"],code) is None}
+        reused=len(entries)
+        missing=base.unique_missing(units,entries)[:a.max_units]
         def save():
             base.write(file,{"schemaVersion":1,"locale":code,"sourceSha256":digest,
                 "model":MODEL,"revision":REV,"entries":entries,"rejected":rejected,
                 "complete":len(entries)==len(units),"releaseAuthorized":False})
-        for start in range(0,min(len(units),a.max_units),8):
+        for start in range(0,len(missing),8):
             if time.monotonic()>=deadline:break
-            batch=units[start:min(start+8,a.max_units)]
+            batch=missing[start:start+8]
             pending=[]
             for u in batch:
                 if u["source"] in base.CANONICAL:
@@ -127,7 +141,7 @@ def main():
         # Retry only rejected zodiac units, with different contextual prompts.
         # These remain unqualified drafts; never guess missing signs or use a
         # translation of an ambiguous bare word as a released zodiac label.
-        by_id={u["id"]:u for u in units[:a.max_units]}
+        by_id={u["id"]:u for u in units}
         retry_ids=list(dict.fromkeys(r["id"] for r in rejected if r["id"].startswith("zodiac.")))
         retry_attempts=0
         for unit_id in retry_ids:
@@ -158,7 +172,7 @@ def main():
                 del entries[k]
                 rejected.append({"id":k,"reason":"DUPLICATE_ZODIAC_LABEL"})
         save()
-        result={"locale":code,"generated":len(entries),"rejected":len(rejected),"retryAttempts":retry_attempts,"requestedUnits":len(units),"status":"DRAFT_ONLY"}
+        result={"locale":code,"generated":len(entries),"reused":reused,"rejected":len(rejected),"retryAttempts":retry_attempts,"requestedUnits":len(units),"unresolved":len(units)-len(entries),"status":"DRAFT_ONLY"}
         receipt["results"].append(result);base.write(out/"receipt.json",receipt)
         print(json.dumps(result,ensure_ascii=False),flush=True)
     receipt["status"]="BOUNDED_RUN_FINISHED"

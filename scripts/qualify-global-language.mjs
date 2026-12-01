@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { languageRegistry, existingLocale } from "../lib/global-languages.mjs";
+import { languageRegistry, existingLocale, deferredLanguageCodes, isDeferredLanguage, inScopeLanguageRegistry } from "../lib/global-languages.mjs";
 
 const hash=value=>crypto.createHash("sha256").update(value).digest("hex");
 const requiredChecks=[
@@ -60,9 +60,9 @@ function qualify(code) {
   return {eligible:issues.length===0,issues};
 }
 if(candidate&&!languageRegistry.some(e=>e.code===candidate))throw Error("Unknown locale candidate");
-const rows=languageRegistry.map(entry=>({code:entry.code,group:entry.group,currentUi: Boolean(existingLocale(entry.code)),...qualify(entry.code)}));
+const rows=languageRegistry.map(entry=>({code:entry.code,group:entry.group,currentUi: Boolean(existingLocale(entry.code)),deferred:isDeferredLanguage(entry.code),...(isDeferredLanguage(entry.code)?{eligible:false,issues:["Owner-deferred on 2026-12-01; excluded from current release, not passed"]}:qualify(entry.code))}));
 const result={sourceManifestSha256:digest,contentModuleCount:modules.size,routePatternCount:routes.size,
-  requiredChecks,registryCount:rows.length,existingUiCount:active.length,
+  requiredChecks,registryCount:rows.length,inScopeCount:inScopeLanguageRegistry.length,deferredLocales:deferredLanguageCodes,existingUiCount:active.length,
   evidenceQualifiedCount:rows.filter(x=>x.eligible).length,
   note:"Evidence completeness is not a substitute for independent review, release authorization, actual translation or production testing. This script never activates a locale.",
   languages:rows};

@@ -26,22 +26,11 @@ jobs:
         run: |
           python scripts/localization-offline-mt.py --self-test
           mkdir -p "$RUNNER_TEMP/localization-offline"
-          node --input-type=module -e 'import { languageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(languageRegistry));' > "$RUNNER_TEMP/language-registry.json"
-      - name: Install isolated CPU inference dependencies
+          node --input-type=module -e 'import { inScopeLanguageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(inScopeLanguageRegistry));' > "$RUNNER_TEMP/language-registry.json"
+      - name: Verify no in-scope missing core drafts without downloading a model
         run: |
-          python -m pip install --disable-pip-version-check --only-binary=:all: ctranslate2==4.6.0 tokenizers==0.21.2 huggingface-hub==0.34.4
-      - name: Generate actual missing public core and zodiac translation drafts
-        env:
-          HF_HUB_DISABLE_XET: '1'
-          HF_HUB_DISABLE_TELEMETRY: '1'
-          HF_HUB_DOWNLOAD_TIMEOUT: '120'
-          HF_HUB_ETAG_TIMEOUT: '30'
-          OMP_NUM_THREADS: '2'
-        run: |
-          python scripts/localization-offline-mt.py \
-            --registry "$RUNNER_TEMP/language-registry.json" \
-            --out "$RUNNER_TEMP/localization-offline" \
-            --max-locales 100 --max-units 28 --seconds 1200 --threads 2
+          node scripts/qa-core-language-packs.mjs
+          python scripts/localization-offline-mt.py --registry "$RUNNER_TEMP/language-registry.json" --out "$RUNNER_TEMP/localization-offline" --max-locales 100 --max-units 28 --seconds 1200 --threads 2
       - name: Preserve generated drafts and actual coverage receipt
         if: always()
         uses: actions/upload-artifact@v4
@@ -65,28 +54,9 @@ jobs:
           python-version: '3.11'
       - name: Validate Indic script isolation
         run: python scripts/localization-indic-recovery.py --self-test
-      - name: Install isolated pinned translation adapter
-        run: |
-          python -m pip install --disable-pip-version-check ctranslate2==4.6.0 sentencepiece==0.2.1 sacremoses==0.1.1 regex==2025.11.3 huggingface-hub==0.34.4
-          python -m pip download --only-binary=:all: --no-deps bhashantar==0.1.1 -d "$RUNNER_TEMP/indic-wheel"
-          echo "5c192b66a2a354470f31c7757e53806bd5d709f3553f01245fedbc4b34e89f67  $RUNNER_TEMP/indic-wheel/bhashantar-0.1.1-py3-none-any.whl" | sha256sum -c -
-          python -m pip install --no-deps "$RUNNER_TEMP/indic-wheel/bhashantar-0.1.1-py3-none-any.whl"
-      - name: Generate source-bound Bodo Santali Manipuri drafts
-        env:
-          HF_HUB_DISABLE_XET: '1'
-          HF_HUB_DISABLE_TELEMETRY: '1'
-          HF_HUB_DOWNLOAD_TIMEOUT: '120'
-          OMP_NUM_THREADS: '2'
-        run: |
-          python scripts/localization-indic-recovery.py --out "$RUNNER_TEMP/indic-recovery" --max-units 28 --seconds 900
-      - name: Preserve exact generated Indic language receipts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: indic-three-language-recovery-${{ github.sha }}
-          path: ${{ runner.temp }}/indic-recovery
-          retention-days: 14
-          if-no-files-found: warn
+      - name: Verify all scheduled-language core drafts exist
+        run: node scripts/qa-core-language-packs.mjs
+      # Full Indic inference runs in the scoped corpus workflow.
   static-audit:
     runs-on: ubuntu-latest
     steps:
@@ -132,6 +102,10 @@ jobs:
         run: node scripts/qa-global-languages.mjs
       - name: Validate actual core translation packs
         run: node scripts/qa-core-language-packs.mjs
+      - name: Validate scope and resumable review pipeline
+        run: |
+          node scripts/plan-localization-scope.mjs
+          python scripts/reconcile-scoped-localization.py --self-test
       - name: Validate authored public localization and preserved values
         run: node scripts/qa-public-localization-copy.mjs
       - name: Verify checkout preview copy and payment invariants

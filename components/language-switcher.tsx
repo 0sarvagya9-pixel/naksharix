@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
-import { existingLocale, findLanguage, languageRegistry, type LanguageEntry } from "@/lib/global-languages.mjs";
+import { existingLocale, findLanguage, languageRegistry, isDeferredLanguage, type LanguageEntry } from "@/lib/global-languages.mjs";
 import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
 import { publishedDestinationForLocale } from "@/lib/seo-localization";
@@ -134,7 +134,8 @@ export function LanguageSwitcher({ className }: { className?: string }) {
               <p className="px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-[#79564f]">{group.label}</p>
               {list.map(entry=>{
                 const enabled=existingLocale(entry.code);
-                const canPreview=previewEnabled&&previewCodes.includes(entry.code);
+                const deferred=isDeferredLanguage(entry.code);
+                const canPreview=!deferred&&previewEnabled&&previewCodes.includes(entry.code);
                 const active=entry.code===selectedCode;
                 return <button key={entry.code} type="button" data-language-option={entry.code}
                   role="option" disabled={!enabled&&!canPreview} aria-selected={active} tabIndex={(enabled||canPreview)&&active?0:-1}
@@ -144,7 +145,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
                     <span className="block break-words font-semibold" lang={entry.code==="hinglish"?"hi-Latn":entry.code} dir={entry.direction}>{entry.nativeName}</span>
                     {entry.name!==entry.nativeName?<span className="block text-xs font-normal">{entry.name}</span>:null}
                   </span>
-                  <span className="shrink-0 text-[10px] text-[#79564f]">{enabled?(active?"Selected":entry.code.toUpperCase()):canPreview?(active?"Preview selected":"Draft preview"):"Not released"}</span>
+                  <span className="shrink-0 text-[10px] text-[#79564f]">{enabled?(active?"Selected":entry.code.toUpperCase()):canPreview?(active?"Preview selected":"Draft preview"):deferred?"Deferred":"Not released"}</span>
                 </button>;
               })}
             </div>;
