@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useLanguage } from "@/components/language-provider";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, HeartHandshake, Hash, MoonStar, Sparkles, SunMedium } from "lucide-react";
 
@@ -52,6 +55,9 @@ const cards = [
 ];
 
 export function ApprovedGalleryHome({ pujaEnabled }: { pujaEnabled: boolean }) {
+  const {preview}=useLanguage();
+  const core=preview?.copy;
+  const titles:Record<string,string|undefined>={"/kundli":core?.kundli,"/panchang":core?.panchang,"/horoscope":core?.horoscope,"/pujas":core?.puja,"/reports":core?.reports,"/shop":core?.shop,"/consultation":core?.consultation};
   return (
     <div className="nx-approved-home" data-visual-source="NAKSHARIX_DESIGN_APPROVAL_20261106">
       <link rel="preload" as="image" href="/approved-gallery/hero-astrolabe.jpg" fetchPriority="high" />
@@ -62,7 +68,7 @@ export function ApprovedGalleryHome({ pujaEnabled }: { pujaEnabled: boolean }) {
           <p>Naksharix is an online Vedic astrology platform for free Kundli tools, Panchang, horoscopes, spiritual traditions and optional personalized reports. <Link href="/about" className="underline underline-offset-4">About Naksharix</Link></p>
           <div className="nx-a-actions">
             <Link href="/kundli" className="nx-a-button nx-a-primary">
-              <MoonStar size={17} aria-hidden="true"/> Create Free Kundli <ArrowRight size={16} aria-hidden="true"/>
+              <MoonStar size={17} aria-hidden="true"/> {core?.kundli ?? "Create Free Kundli"} <ArrowRight size={16} aria-hidden="true"/>
             </Link>
             <Link href="/free-calculators" className="nx-a-button">
               Explore Free Tools <ArrowRight size={16} aria-hidden="true"/>
@@ -76,7 +82,7 @@ export function ApprovedGalleryHome({ pujaEnabled }: { pujaEnabled: boolean }) {
           {tools.map(({ title, subtitle, href, icon: Icon }) => (
             <Link href={href} key={href} className="nx-a-tool">
               <Icon size={30} strokeWidth={1.45} aria-hidden="true"/>
-              <strong>{title}</strong>
+              <strong lang={titles[href]?preview?.code:undefined} dir={titles[href]?preview?.direction:undefined}>{titles[href]??title}</strong>
               <small>{subtitle}</small>
             </Link>
           ))}
@@ -100,9 +106,9 @@ export function ApprovedGalleryHome({ pujaEnabled }: { pujaEnabled: boolean }) {
                     unoptimized className="nx-a-card-image"/>
                 </Link>
                 <div className="nx-a-card-copy">
-                  <h3>{card.title}</h3>
+                  <h3 lang={titles[card.href]?preview?.code:undefined} dir={titles[card.href]?preview?.direction:undefined}>{titles[card.href]??card.title}</h3>
                   <p>{card.copy}</p>
-                  <Link href={card.href}>{card.action} <ArrowRight size={14} aria-hidden="true"/></Link>
+                  <Link href={card.href}>{core?.explore??card.action} <ArrowRight size={14} aria-hidden="true"/></Link>
                 </div>
               </article>
             ))}
