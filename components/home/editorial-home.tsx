@@ -111,7 +111,7 @@ function SectionTitle({ eyebrow, title, copy }: { eyebrow: string; title: string
 export function EditorialHome({featuredShopPrices={},pujaEnabled=false,availablePujaIds=[]}: {
  featuredShopPrices?: Record<string,number|null>;pujaEnabled?:boolean;availablePujaIds?:string[];
 }) {
-  const {locale}=useLanguage();
+  const {locale,preview}=useLanguage();
   const zodiacCopy=zodiacHomeCopy[locale];
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -287,10 +287,10 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
         <div className="nx-ed-container nx-ed-cosmos-inner">
           <div className="nx-ed-cosmos-photo">
             <Image src={GOLDEN_HORIZON} alt={zodiacCopy.artworkAlt} fill sizes="(max-width: 850px) 100vw, 45vw" quality={85} />
-            <div className="nx-ed-cosmos-photo-label"><Sun size={18} aria-hidden="true"/> {zodiacCopy.reflection}</div>
+            <div className="nx-ed-cosmos-photo-label"><Sun size={18} aria-hidden="true"/> <span lang={preview?.code} dir={preview?.direction}>{preview?.copy.reflection??zodiacCopy.reflection}</span></div>
           </div>
           <div className="nx-ed-cosmos-copy">
-            <span className="nx-ed-eyebrow">{zodiacCopy.eyebrow}</span>
+            <span className="nx-ed-eyebrow" lang={preview?.code} dir={preview?.direction}>{preview?.copy.todayZodiac??zodiacCopy.eyebrow}</span>
             <h2 id="nx-ed-horoscope-title">{zodiacCopy.title} <em>{zodiacCopy.accent}</em></h2>
             <p>{zodiacCopy.description}</p>
             <div className="nx-ed-zodiac-grid" aria-label={zodiacCopy.gridLabel}>
