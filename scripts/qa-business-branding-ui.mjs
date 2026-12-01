@@ -13,7 +13,7 @@ function locate(spec, from) {
 }
 function bundle(file) {
   if (file.startsWith("external:") || modules.has(file)) return;
-  const raw = readFileSync(file, "utf8"), source = /\.tsx?$/.test(file) ? ts.transpileModule(raw, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.React, esModuleInterop: true } }).outputText : raw;
+  const raw = readFileSync(file, "utf8"), source = /\.(?:tsx?|mjs)$/.test(file) ? ts.transpileModule(raw, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.React, esModuleInterop: true } }).outputText : raw;
   const item = { source, deps: {} }; modules.set(file, item);
   for (const match of source.matchAll(/\brequire\(["']([^"']+)["']\)/g)) { const target = locate(match[1], file); item.deps[match[1]] = target; bundle(target); }
 }
