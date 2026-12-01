@@ -149,6 +149,7 @@ model User {
   avatarUrl                    String?
   phone                        String?
   locale                       String                @default("en")
+  preferredUiLocale            String?
   role                         Role                  @default(USER)
   emailVerified                DateTime?
   emailVerifiedAt              DateTime?
