@@ -95,6 +95,8 @@ jobs:
         run: node scripts/qa-global-languages.mjs
       - name: Validate actual core translation packs
         run: node scripts/qa-core-language-packs.mjs
+      - name: Validate authored public localization and preserved values
+        run: node scripts/qa-public-localization-copy.mjs
       - name: Verify Puja Coming Soon and API checkout closure
         run: node scripts/qa-puja-coming-soon.mjs
       - name: Upload static audit log
