@@ -114,23 +114,24 @@ const homeHero=read("components/home/editorial-home.tsx");
 const heroCss=read("app/editorial-home.css");
 assert.ok(!homeHero.includes("ANCIENT FRAMEWORKS")&&!homeHero.includes('className="nx-ed-hero-aside"'),"HERO_FLOATING_WHEEL_NOT_REMOVED");
 for(const title of ["SACRED TRADITIONS","BIRTH CHART","PERSONAL GUIDANCE","SPIRITUAL SHOP","PANCHANG"])assert.ok(homeHero.includes(title),"HERO_MISSING_SERVICE="+title);
-// Owner-approved royal artwork replaces platform-dependent glyph icons.
+// New native separate WebP files retain source integrity and per-sign mapping.
 const royalComponent=read("components/horoscope/royal-zodiac-medallion.tsx");
 const royalCss=read("app/royal-zodiac-horoscope.css");
-const royalArt=fs.readFileSync("public/zodiac-signs/royal-medallions-v1.jpg");
-const royalBlobHash=createHash("sha1").update("blob "+royalArt.length+"\0").update(royalArt).digest("hex");
-assert.equal(royalBlobHash,"c787373d926bf968208a8b2cb0655af799cacce6","ZODIAC_APPROVED_ART_INTEGRITY_MISMATCH");
-const royalDimensions=await sharp(royalArt).metadata();
-assert.equal(royalDimensions.width,768,"ZODIAC_ART_WIDTH");
-assert.equal(royalDimensions.height,256,"ZODIAC_ART_HEIGHT");
-assert.ok(homeHero.includes("<RoyalZodiacMedallion sign={sign.slug}")&&homeHero.includes("zodiacSigns.map((sign)")&&royalComponent.includes("data-zodiac-sign={sign}")&&royalComponent.includes('aria-hidden="true"')&&royalCss.includes("url('/zodiac-signs/royal-medallions-v1.jpg')")&&royalCss.includes("background-size:600% 200%"),"ZODIAC_SYMBOL_ART_MISSING");
+const {prepareRoyalZodiac}=await import("./prepare-royal-zodiac-hd.mjs");
+const royal=await prepareRoyalZodiac();
 const royalSigns=["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
-for(const [i,sign] of royalSigns.entries()){
-  const mapping='[data-zodiac-sign="'+sign+'"] {--nx-zodiac-x:'+(i%6*20)+'%;--nx-zodiac-y:'+(i<6?0:100)+'%}';
-  assert.ok(royalCss.includes(mapping),"ZODIAC_ART_MAPPING_MISSING="+sign);
+assert.deepEqual(royal.assets.map(x=>x.sign),royalSigns,"ROYAL_ZODIAC_ORDER");
+assert.equal(new Set(royal.assets.map(x=>x.sha256)).size,12);
+assert.ok(homeHero.includes("<RoyalZodiacMedallion sign={sign.slug}")&&homeHero.includes("zodiacSigns.map((sign)")&&royalComponent.includes("data-zodiac-sign={sign}")&&royalComponent.includes('aria-hidden="true"')&&royalComponent.includes("/zodiac-signs/royal-v2/")&&royalComponent.includes("width={352}")&&royalComponent.includes("unoptimized")&&!royalCss.includes("background-size:600% 200%"),"ZODIAC_SYMBOL_ART_MISSING");
+for(const a of royal.assets){
+  const meta=await sharp("public"+a.path).metadata();
+  assert.ok(meta.width===352&&meta.height===352&&meta.format==="webp"&&meta.hasAlpha,"ZODIAC_NATIVE_FILE_INVALID="+a.sign);
+  assert.equal(a.sourceCrop.width,a.nativeWidth,"ZODIAC_NO_UPSCALING");
 }
+assert.ok(royal.temple.width===1672&&royal.temple.height===941&&royalCss.includes("/zodiac-signs/royal-v2/temple.webp"),"ZODIAC_TEMPLE_ASSET");
+assert.ok(royalCss.includes("white-space:nowrap")&&royalCss.includes("max-width:176px"),"ZODIAC_HD_DENSITY_OR_LABEL_GUARD");
 assert.ok(read("app/horoscope/page.tsx").includes("<RoyalZodiacMedallion sign={sign.slug}")&&read("app/horoscope/[sign]/page.tsx").includes("<RoyalZodiacMedallion sign={sign.slug} large"),"ZODIAC_ART_NOT_SHARED");
-console.log("ROYAL_ZODIAC_ART_QA=PASS;APPROVED_JPEG_INTEGRITY=PASS;ALL_12_MAPPINGS=PASS");
+console.log("ROYAL_ZODIAC_ART_QA=PASS;NATIVE_352PX_WEBP=12;UNIQUE_ASSETS=12;SOURCE_INTEGRITY=PASS;NO_UPSCALING=PASS");
 assert.ok(heroCss.includes(".nx-ed-cosmos-photo img { object-fit: contain"),"ZODIAC_CROPPING_REGRESSION");
 
 const learningPage=read("app/learn/page.tsx");
