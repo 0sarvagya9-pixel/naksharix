@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "node --test ops/marketing-engine/*.test.mjs ops/marketing-engine/db-runtime/*.test.mjs && node ops/marketing-engine/db-runtime/acceptance.mjs",
+  "buildCommand": "node --test ops/marketing-engine/*.test.mjs ops/marketing-engine/db-runtime/*.test.mjs && node ops/marketing-engine/db-runtime/build-select.mjs",
   "installCommand": "npm --prefix ops/marketing-engine/db-runtime install --ignore-scripts --no-audit --no-fund",
   "outputDirectory": "ops/marketing-engine/.acceptance-public",
   "regions": [
