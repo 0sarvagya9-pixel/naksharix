@@ -51,11 +51,19 @@ for(const key of Object.keys(dictionary.en).sort()){
  }
 }
 const publicCopy=JSON.parse(read("lib/localization/public-copy.json"));
+const curated=JSON.parse(read("lib/localization/public-copy-expansion.json"));
+if(curated.status!=="DRAFT_NATIVE_REVIEW_REQUIRED")throw Error("Invalid curated draft status");
 const publicSources=[...new Set(Object.values(publicCopy.packs).flatMap(copy=>Object.keys(copy)))].sort();
+const knownPublicSources=new Set(publicSources);
+for(const [locale,copy] of Object.entries(curated.packs)){
+ if(!languageRegistry.some(entry=>entry.code===locale)||Object.keys(copy).some(key=>!knownPublicSources.has(key)))throw Error("Unknown curated public source: "+locale);
+}
+const authoredPublicPacks={...publicCopy.packs};
+for(const [locale,copy] of Object.entries(curated.packs))authoredPublicPacks[locale]={...copy,...(publicCopy.packs[locale]??{})};
 for(const source of publicSources){
  const id="public."+hash(source).slice(0,32);
  add(id,source,"lib/localization/public-copy.json");
- for(const [locale,copy] of Object.entries(publicCopy.packs)){
+ for(const [locale,copy] of Object.entries(authoredPublicPacks)){
   if(Object.hasOwn(copy,source))addSeed(locale,id,copy[source]);
  }
 }

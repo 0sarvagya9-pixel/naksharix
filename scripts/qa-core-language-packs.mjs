@@ -19,7 +19,8 @@ for(const [locale,copy] of Object.entries(core.packs)){
  if(locale!=="en")assert.notEqual(copy.chooseLanguage,english.chooseLanguage,locale+" untranslated language picker");
 }
 const previewLocales=Object.keys(core.packs).filter(code=>!existingLocale(code));
-assert.ok(previewLocales.length>=59, "Do not regress the authored preview coverage");
+assert.ok(previewLocales.length>=137, "Do not regress the authored preview coverage");
+for(const entry of languageRegistry.filter(row=>row.group==="scheduled-indian"))assert.ok(Object.hasOwn(core.packs,entry.code),entry.code+" scheduled Indian draft missing");
 assert.equal(checked,Object.keys(core.packs).length*16);
 for(const locale of ["ta","bn","mr","te","gu","kn","ml","pa","as","or","ur","ar","he","fa","ja","zh-Hans","zh-Hant","kok","doi","sd","ks","cs","sk","hu","bg","da","fi","nb","nn","hr","sr","sl","et","lv","lt"]){
  assert.ok(Object.hasOwn(core.packs,locale),locale+" missing seed pack");
