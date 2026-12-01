@@ -24,12 +24,15 @@ function sourceModule(file){
 const {dictionary}=sourceModule("lib/i18n.ts");
 const {safeTranslation,hasSafeTranslationOverride}=sourceModule("lib/i18n-safe-overrides.ts");
 const units=new Map();
+const bySource=new Map();
 const seedTranslations=Object.create(null);
 function add(id,value,ref){
  if(typeof value!=="string"||!value.trim()||value.length>12000)return;
  const source=value.trim();
  if(units.has(id))throw Error("Duplicate corpus id "+id);
  units.set(id,{id,source,sourceSha256:hash(source),sourceRef:ref});
+ if(!bySource.has(source))bySource.set(source,[]);
+ bySource.get(source).push(id);
 }
 // The safe dictionary values replace unsafe/outdated legacy claim strings.
 function addSeed(locale,id,value){
@@ -62,13 +65,28 @@ const zodiac=JSON.parse(read("lib/localization/zodiac-language-packs.json"));
 for(const sign of zodiac.signs)add("zodiac."+sign,zodiac.packs.en[sign],"lib/localization/zodiac-language-packs.json#"+sign);
 const glossary=JSON.parse(read("lib/localization/vedic-terminology.json"));
 for(const term of glossary.entries)add("glossary."+term.id,term.definition,"lib/localization/vedic-terminology.json#"+term.id);
+// Exact checkout values, including placeholders, safety and availability notices.
+const checkoutSource=read("lib/shop/checkout-copy.ts");
+const checkoutBase=JSON.parse(checkoutSource.slice(checkoutSource.indexOf("export const checkoutCopy=")+"export const checkoutCopy=".length,checkoutSource.indexOf(" as const;")));
+const previewStart=checkoutSource.indexOf("export const checkoutPreviewCopy=")+"export const checkoutPreviewCopy=".length;
+const checkoutPreview=JSON.parse(checkoutSource.slice(previewStart,checkoutSource.indexOf(" as const satisfies",previewStart)));
+for(const [key,source] of Object.entries(checkoutBase.en)){
+ const id="checkout."+key;add(id,source,"lib/shop/checkout-copy.ts#"+key);
+ for(const [locale,copy] of Object.entries({...checkoutBase,...checkoutPreview}))if(locale!=="en")addSeed(locale,id,copy[key]);
+}
 const allowedPublicFiles=[
  "components/home/approved-gallery-home.tsx","components/home/editorial-home.tsx",
  "components/main-nav.tsx","components/footer.tsx","app/page.tsx",
  "app/about/page.tsx","app/learn/page.tsx","app/faq/page.tsx",
  "app/privacy-policy/page.tsx","app/terms-and-conditions/page.tsx","app/refund-policy/page.tsx",
  "app/reports/page.tsx","app/shop/page.tsx","app/horoscope/page.tsx","app/panchang/page.tsx",
- "lib/kundli-education.ts","lib/blog-content.ts"
+ "lib/kundli-education.ts","lib/blog-content.ts",
+ "app/kundli/page.tsx","components/kundli-form.tsx","components/reports-content.tsx",
+ "components/shop-coming-soon-content.tsx","app/cart/page.tsx","components/shop/cart-page-client.tsx",
+ "components/ask-ai-astro-widget.tsx","components/ai-astrologer-chat.tsx","app/free-calculators/page.tsx",
+ "lib/reports/public-intake.ts","lib/reports/report-request-copy.ts","lib/reports/delivery-copy.ts",
+ "lib/notifications/fulfilment-email-copy.ts","lib/auth/transactional-email-copy.ts",
+ "lib/reports/editorial-pdf.ts","lib/pdf/kundli-renderer.ts","components/pdf/kundli-report-pdf.tsx"
 ];
 const candidateFiles=[];
 for(const file of allowedPublicFiles){
@@ -93,6 +111,11 @@ for(const file of allowedPublicFiles){
    ts.forEachChild(node,visit);
  }
  visit(tree);candidateFiles.push({file,count});
+}
+// Reuse a translation only when its exact English source and hash match.
+for(const copy of Object.values(seedTranslations)){
+ const exact=new Map(Object.entries(copy).map(([id,v])=>[units.get(id)?.source,v]));
+ for(const [source,ids] of bySource){const seed=exact.get(source);if(!seed)continue;for(const id of ids)if(!Object.hasOwn(copy,id))copy[id]=seed;}
 }
 const sorted=[...units.values()].sort((a,b)=>a.id.localeCompare(b.id));
 const corpus={schemaVersion:1,scope:"public authored dictionary and explicitly selected public text candidates; not customer content or complete source coverage",

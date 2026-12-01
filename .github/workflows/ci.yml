@@ -50,6 +50,43 @@ jobs:
           path: ${{ runner.temp }}/localization-offline
           retention-days: 14
           if-no-files-found: warn
+  indic-language-recovery:
+    if: github.event_name == 'pull_request' && github.head_ref == 'feat/global-multilingual-regional-engine-20261201'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate Indic script isolation
+        run: python scripts/localization-indic-recovery.py --self-test
+      - name: Install isolated pinned translation adapter
+        run: |
+          python -m pip install --disable-pip-version-check ctranslate2==4.6.0 sentencepiece==0.2.1 sacremoses==0.1.1 regex==2025.11.3 huggingface-hub==0.34.4
+          python -m pip download --only-binary=:all: --no-deps bhashantar==0.1.1 -d "$RUNNER_TEMP/indic-wheel"
+          echo "5c192b66a2a354470f31c7757e53806bd5d709f3553f01245fedbc4b34e89f67  $RUNNER_TEMP/indic-wheel/bhashantar-0.1.1-py3-none-any.whl" | sha256sum -c -
+          python -m pip install --no-deps "$RUNNER_TEMP/indic-wheel/bhashantar-0.1.1-py3-none-any.whl"
+      - name: Generate source-bound Bodo Santali Manipuri drafts
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+          OMP_NUM_THREADS: '2'
+        run: |
+          python scripts/localization-indic-recovery.py --out "$RUNNER_TEMP/indic-recovery" --max-units 28 --seconds 900
+      - name: Preserve exact generated Indic language receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: indic-three-language-recovery-${{ github.sha }}
+          path: ${{ runner.temp }}/indic-recovery
+          retention-days: 14
+          if-no-files-found: warn
   static-audit:
     runs-on: ubuntu-latest
     steps:
