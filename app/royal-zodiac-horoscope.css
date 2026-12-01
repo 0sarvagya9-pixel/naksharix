@@ -297,3 +297,45 @@ body.naksh-page-bg #main-content .nx-horoscope-detail .nx-horoscope-disclaimer p
   body.naksh-page-bg #main-content .nx-royal-zodiac-tile {transition:none}
   body.naksh-page-bg #main-content .nx-royal-zodiac-tile:is(:hover,:focus-visible) {transform:none}
 }
+
+/* Keep the complete HD zodiac artwork visible while filling the taller editorial panel.
+   A soft extension of the SAME artwork fills aspect-ratio differences: no solid gold
+   bands, no distortion, no cutting off the foreground wheel, no hover crop. */
+body.naksh-page-bg #main-content .nx-editorial .nx-ed-cosmos-photo {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #b9803b;
+}
+body.naksh-page-bg #main-content .nx-editorial .nx-ed-cosmos-photo::before {
+  content: "";
+  position: absolute;
+  inset: -42px;
+  z-index: 0;
+  background: url('/naksharix/zodiac-wheel-gold.jpg') center / cover no-repeat;
+  filter: blur(28px);
+  opacity: .96;
+  pointer-events: none;
+}
+body.naksh-page-bg #main-content .nx-editorial .nx-ed-cosmos-photo > img {
+  z-index: 1;
+  object-fit: contain;
+  object-position: center;
+  transform: none !important;
+}
+body.naksh-page-bg #main-content .nx-editorial .nx-ed-cosmos-photo-label {
+  z-index: 2;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: fit-content;
+  max-width: calc(100% - 2.5rem);
+  margin-inline: auto;
+  text-align: center;
+  justify-content: center;
+}
+@media (max-width: 850px) {
+  body.naksh-page-bg #main-content .nx-editorial .nx-ed-cosmos-photo {
+    min-height: clamp(300px, 56vw, 510px);
+  }
+}
