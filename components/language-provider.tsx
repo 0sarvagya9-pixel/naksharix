@@ -94,7 +94,9 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
   },[mayBeSignedIn,documentLanguage,router,updateLocale]);
 
   useEffect(()=>{
-    if(!hasManualPreference && !routeLocale && documentLanguage==="en")updateLocale(initialLocale,false);
+    if(routeLocale){updateLocale(routeLocale,false);return;}
+    if(documentLanguage!=="en"){updateLocale(initialLocale,false);return;}
+    if(!hasManualPreference)updateLocale(initialLocale,false);
   },[initialLocale,hasManualPreference,routeLocale,documentLanguage,updateLocale]);
 
   const saveAccountPreference=useCallback((next:Locale|null)=>{
@@ -105,7 +107,7 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
     saveQueue.current=saveQueue.current.catch(()=>{}).then(async()=>{
       try{
         const response=await secureFetch("/api/account/language-preference",{
-          method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({locale:next}),silent:true,
+          method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({locale:next}),silent:true,keepalive:true,
         });
         if(manualEpoch.current===epoch)setPreferenceSync(response.ok?"synced":"unavailable");
       }catch{if(manualEpoch.current===epoch)setPreferenceSync("unavailable");}
