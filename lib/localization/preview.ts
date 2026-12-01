@@ -1,11 +1,14 @@
 import "server-only";
 import core from "./core-language-packs.json";
+import zodiac from "./zodiac-language-packs.json";
+import type { ZodiacSlug } from "@/lib/zodiac";
 import { findLanguage, normalizeGlobalLanguage, existingLocale } from "@/lib/global-languages.mjs";
 
 export type CorePreviewKey = keyof typeof core.packs.en;
 export type CorePreviewCopy = Record<CorePreviewKey, string>;
-export type LanguagePreview = {code:string;direction:"ltr"|"rtl";nativeName:string;copy:CorePreviewCopy};
+export type LanguagePreview = {code:string;direction:"ltr"|"rtl";nativeName:string;copy:CorePreviewCopy;signs:Record<ZodiacSlug,string>};
 const packs:Readonly<Record<string,CorePreviewCopy>> = core.packs;
+const signs:Readonly<Record<string,Record<ZodiacSlug,string>>> = zodiac.packs;
 
 /** Draft translations are opt-in on preview/local environments only. Never
  * change the full production locale allowlist or the PDF/report language. */
@@ -25,5 +28,6 @@ export function getCoreLanguagePreview(value:unknown):LanguagePreview|undefined 
   if(!entry)return undefined;
   const copy=packs[code];
   if(!core.keys.every(key=>typeof copy[key as CorePreviewKey]==="string"&&copy[key as CorePreviewKey].trim()))return undefined;
-  return {code,direction:entry.direction,nativeName:entry.nativeName,copy};
+  if(!Object.hasOwn(signs,code)||!zodiac.signs.every(sign=>Boolean(signs[code][sign as ZodiacSlug])))return undefined;
+  return {code,direction:entry.direction,nativeName:entry.nativeName,copy,signs:signs[code]};
 }
