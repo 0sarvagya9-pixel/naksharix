@@ -1,0 +1,235 @@
+"""CPU-only draft translation of public Naksharix source. Never promotes a locale.
+
+Model: Google MADLAD-400-3B-MT (Apache-2.0), CTranslate2 INT8 data conversion.
+https://huggingface.co/google/madlad400-3b-mt
+https://huggingface.co/cstr/madlad400-3b-ct2-int8/tree/724392861bbe8d3d43fc0407ca1e4975f80a3e57
+
+No customer data, production credentials, remote executable model code, or paid
+inference APIs. Unknown language/script or incomplete translation fails closed.
+"""
+import argparse
+import hashlib
+import json
+import re
+import sys
+import time
+import unicodedata
+from pathlib import Path
+
+REPO = "cstr/madlad400-3b-ct2-int8"
+REVISION = "724392861bbe8d3d43fc0407ca1e4975f80a3e57"
+CHECKSUMS = {
+    "model.bin": "890ed3b7e4654dcf1b9e7f2ce6ce641447462e782881e81aac443568eb1ca702",
+    "tokenizer.json": "a2799ccc696b752ba00c34f58726bfe253a04921ceb6cfc620400f560474790b",
+}
+MODEL_FILES = ["config.json", "model.bin", "shared_vocabulary.json", "tokenizer.json"]
+ALIASES = {"kok": "gom", "nb": "no", "he": "iw", "zh-Hans": "zh", "zh-Hant": "zh_Hant"}
+# Explicit scripts matter especially for low-resource Indian languages.
+SCRIPTS = {
+    "brx": (0x0900, 0x097F), "doi": (0x0900, 0x097F),
+    "kok": (0x0900, 0x097F), "ks": (0x0600, 0x06FF),
+    "sd": (0x0600, 0x06FF), "sat": (0x1C50, 0x1C7F),
+    "mni": (0xABC0, 0xABFF), "ar": (0x0600, 0x06FF),
+    "ur": (0x0600, 0x06FF), "fa": (0x0600, 0x06FF),
+    "ta": (0x0B80, 0x0BFF), "te": (0x0C00, 0x0C7F),
+    "kn": (0x0C80, 0x0CFF), "ml": (0x0D00, 0x0D7F),
+    "bn": (0x0980, 0x09FF), "as": (0x0980, 0x09FF),
+    "pa": (0x0A00, 0x0A7F), "gu": (0x0A80, 0x0AFF),
+    "or": (0x0B00, 0x0B7F), "hi": (0x0900, 0x097F),
+    "mr": (0x0900, 0x097F), "ne": (0x0900, 0x097F),
+    "mai": (0x0900, 0x097F), "sa": (0x0900, 0x097F),
+}
+PROTECTED = re.compile(r"\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_.-]*\}|%[sdif]|https?://[^\s]+|\b(?:NAKSHARIX|Naksharix|Razorpay|OTP|PDF|UPI|INR|GST|UTC)\b|\d+(?:[.,]\d+)?", re.ASCII)
+CANONICAL = {"Puja", "Panchang", "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"}
+
+def sha_text(s):
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+def sha_file(file):
+    h = hashlib.sha256()
+    with open(file, "rb") as stream:
+        for block in iter(lambda: stream.read(8 * 1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+def read(file):
+    return json.loads(Path(file).read_text(encoding="utf-8"))
+
+def write(file, data):
+    file = Path(file)
+    file.parent.mkdir(parents=True, exist_ok=True)
+    tmp = file.with_suffix(file.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(file)
+
+def protected(text):
+    return sorted(PROTECTED.findall(text))
+
+def valid(unit, result, locale):
+    if not isinstance(result, str) or not result.strip():
+        return "EMPTY"
+    if "\ufffd" in result or any(unicodedata.category(c) == "Cc" and c not in "\t\n" for c in result):
+        return "INVALID_UNICODE"
+    if len(result) > max(1000, len(unit["source"]) * 8):
+        return "EXCESSIVE_LENGTH"
+    if protected(result) != protected(unit["source"]):
+        return "PROTECTED_TOKEN_MISMATCH"
+    if locale != "en" and result.casefold() == unit["source"].casefold() and unit["source"] not in CANONICAL:
+        return "UNCHANGED_SOURCE"
+    # Do not silently use another writing system for a script-specific edition.
+    if locale in SCRIPTS and unit["source"] not in CANONICAL:
+        start, end = SCRIPTS[locale]
+        if not any(start <= ord(c) <= end for c in result):
+            return "WRONG_OR_UNCONFIRMED_SCRIPT"
+    return None
+
+def load_units(core, zodiac, corpus=None):
+    if corpus is None:
+        units = [{"id": "core." + k, "source": core["packs"]["en"][k]} for k in core["keys"]]
+        units += [{"id": "zodiac." + k, "source": zodiac["packs"]["en"][k]} for k in zodiac["signs"]]
+        return [{**u, "sourceSha256": sha_text(u["source"])} for u in units]
+    data = read(corpus)
+    units = data["units"]
+    if data.get("schemaVersion") != 1:
+        raise ValueError("Unsupported corpus")
+    encoded = json.dumps(units, ensure_ascii=False, separators=(",", ":"))
+    if sha_text(encoded) != data["corpusSha256"]:
+        raise ValueError("Corpus checksum mismatch")
+    seen = set()
+    for unit in units:
+        if unit["id"] in seen or sha_text(unit["source"]) != unit["sourceSha256"]:
+            raise ValueError("Invalid or duplicate source")
+        seen.add(unit["id"])
+    return units
+
+def self_test():
+    unit = {"source": "Your PDF costs 500 INR"}
+    assert valid(unit, "PDF की कीमत 500 INR है", "hi") is None
+    assert valid(unit, "PDF की कीमत 50 INR है", "hi") == "PROTECTED_TOKEN_MISMATCH"
+    assert valid({"source": "Choose your language"}, "Choose your language", "ta") == "UNCHANGED_SOURCE"
+    assert valid({"source": "Choose your language"}, "আপনার ভাষা বেছে নিন", "mni") == "WRONG_OR_UNCONFIRMED_SCRIPT"
+    assert valid({"source": "Choose your language"}, "ꯂꯣꯟ ꯈꯜꯂꯨ", "mni") is None
+    assert valid({"source": "Choose your language"}, "ᱟᱹᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱵᱟᱪᱷᱟᱣ ᱢᱮ", "sat") is None
+    assert valid({"source": "Please use {name}"}, "Por favor, usa {name}", "es") is None
+    assert valid({"source": "Please use {name}"}, "Por favor, usa {nombre}", "es") == "PROTECTED_TOKEN_MISMATCH"
+    assert valid({"source": "Panchang"}, "Panchang", "fr") is None
+    assert valid({"source": "Hello"}, "\ufffd", "fr") == "INVALID_UNICODE"
+    print("OFFLINE_TRANSLATION_CONTRACT_PASS 10/10 (no model inference)")
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--self-test", action="store_true")
+    p.add_argument("--registry")
+    p.add_argument("--out")
+    p.add_argument("--corpus")
+    p.add_argument("--locales", help="Comma-separated exact registry locale codes")
+    p.add_argument("--max-locales", type=int, default=100)
+    p.add_argument("--max-units", type=int, default=28)
+    p.add_argument("--seconds", type=int, default=1200)
+    p.add_argument("--threads", type=int, default=2)
+    args = p.parse_args()
+    if args.self_test:
+        self_test()
+        return
+    if not args.registry or not args.out or not (1 <= args.max_locales <= 144 and 1 <= args.max_units <= 3000 and 60 <= args.seconds <= 1800 and 1 <= args.threads <= 4):
+        p.error("bounded registry, output, limits and CPU threads required")
+    core = read("lib/localization/core-language-packs.json")
+    zodiac = read("lib/localization/zodiac-language-packs.json")
+    registry = read(args.registry)
+    by_code = {r["code"]: r for r in registry}
+    units = load_units(core, zodiac, args.corpus)
+    source_digest = sha_text(json.dumps(units, ensure_ascii=False, separators=(",", ":")))
+    if args.locales:
+        requested = list(dict.fromkeys(args.locales.split(",")))
+        if any(code not in by_code or code in ("en", "hinglish") for code in requested):
+            p.error("Unsupported requested locale")
+    else:
+        # Finish the missing scheduled Indian languages before world expansion.
+        requested = [r["code"] for r in registry if r["code"] not in core["packs"] and r["code"] not in ("en", "hinglish")]
+        requested.sort(key=lambda code: (by_code[code]["group"] != "scheduled-indian", code))
+    requested = requested[:args.max_locales]
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    summary = {"schemaVersion": 1, "model": REPO, "revision": REVISION, "license": "Apache-2.0",
+               "sourceSha256": source_digest, "requested": requested, "results": [], "providerCalls": 0,
+               "nativeReviewPassed": 0, "releaseAuthorized": False, "status": "STARTED"}
+    write(out / "receipt.json", summary)
+    from huggingface_hub import snapshot_download
+    from tokenizers import Tokenizer
+    import ctranslate2
+    model_path = Path(snapshot_download(REPO, revision=REVISION, allow_patterns=MODEL_FILES,
+                                        token=False, max_workers=2))
+    for name, expected in CHECKSUMS.items():
+        if sha_file(model_path / name) != expected:
+            raise RuntimeError("Model artifact checksum mismatch: " + name)
+    tok = Tokenizer.from_file(str(model_path / "tokenizer.json"))
+    translator = ctranslate2.Translator(str(model_path), device="cpu", compute_type="int8",
+                                       inter_threads=1, intra_threads=args.threads)
+    summary["status"] = "MODEL_LOADED"
+    write(out / "receipt.json", summary)
+    deadline = time.monotonic() + args.seconds
+    for code in requested:
+        if time.monotonic() >= deadline:
+            break
+        model_code = ALIASES.get(code, code)
+        tag = "<2" + model_code + ">"
+        vocab = tok.get_vocab()
+        if tag not in vocab and ("▁" + tag) not in vocab:
+            summary["results"].append({"locale": code, "status": "MODEL_TAG_UNSUPPORTED", "generated": 0})
+            write(out / "receipt.json", summary)
+            continue
+        entries, rejected = {}, []
+        file = out / (code + ".json")
+        previous = read(file) if file.exists() else {}
+        if previous.get("locale") == code and previous.get("sourceSha256") == source_digest:
+            entries = {u["id"]: previous["entries"][u["id"]] for u in units
+                       if u["id"] in previous.get("entries", {}) and previous["entries"][u["id"]]["sourceSha256"] == u["sourceSha256"]
+                       and valid(u, previous["entries"][u["id"]]["text"], code) is None}
+        def checkpoint():
+            write(file, {"schemaVersion": 1, "locale": code, "sourceSha256": source_digest,
+                         "model": REPO, "revision": REVISION, "entries": entries, "rejected": rejected,
+                         "complete": len(entries) == len(units), "releaseAuthorized": False})
+        missing = [u for u in units if u["id"] not in entries][:args.max_units]
+        for i in range(0, len(missing), 8):
+            if time.monotonic() >= deadline:
+                break
+            batch = missing[i:i+8]
+            # Zodiac labels are ambiguous out of context (e.g. Cancer).
+            # The added source cue is retained in machine output for later review.
+            prompts = [tag + " " + ("Zodiac sign: " if u["id"].startswith("zodiac.") else "") + u["source"] for u in batch]
+            encoded = [tok.encode(text).tokens for text in prompts]
+            selected = [(u, t) for u, t in zip(batch, encoded) if len(t) <= 384]
+            rejected.extend({"id": u["id"], "reason": "SOURCE_TOO_LONG"} for u,t in zip(batch,encoded) if len(t)>384)
+            if not selected:
+                checkpoint()
+                continue
+            results = translator.translate_batch([t for _, t in selected], beam_size=1, max_batch_size=8,
+                                                 max_input_length=384, max_decoding_length=384, disable_unk=True)
+            if len(results) != len(selected):
+                raise RuntimeError("Model response count mismatch")
+            for (unit, _), result in zip(selected, results):
+                ids = [tok.token_to_id(t) for t in result.hypotheses[0]]
+                if None in ids:
+                    rejected.append({"id": unit["id"], "reason": "UNKNOWN_TOKEN"})
+                    continue
+                translated = tok.decode(ids, skip_special_tokens=True).strip()
+                reason = valid(unit, translated, code)
+                if reason:
+                    rejected.append({"id": unit["id"], "reason": reason})
+                else:
+                    entries[unit["id"]] = {"sourceSha256": unit["sourceSha256"], "text": translated,
+                                           "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
+            checkpoint()
+        summary["results"].append({"locale": code, "status": "DRAFT_ONLY", "generated": len(entries),
+                                   "rejected": len(rejected), "requestedUnits": len(units)})
+        write(out / "receipt.json", summary)
+        print(json.dumps(summary["results"][-1], ensure_ascii=False), flush=True)
+    summary["status"] = "BOUNDED_RUN_FINISHED"
+    summary["generated"] = sum(r["generated"] for r in summary["results"])
+    write(out / "receipt.json", summary)
+    print("OFFLINE_MODEL_DRAFTS", json.dumps({"generated": summary["generated"], "localesAttempted": len(summary["results"]), "nativeReviewPassed": 0}))
+    if summary["generated"] == 0:
+        sys.exit("No translation units were generated")
+
+if __name__ == "__main__":
+    main()
