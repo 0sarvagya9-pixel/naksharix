@@ -17,7 +17,7 @@ for (const term of ['kind: z.literal("SHOP")', 'kind: z.literal("PUJA")',
 assert.ok(!/razorpay|providerOrderId|checkout|payment\.create|booking\.create|card(number)?/i.test(route), "ENQUIRY_MUST_NEVER_COLLECT_PAYMENT");
 assert.ok(shop.includes("AddToCartButton"), "SHOP_CART_CTA_MISSING");
 assert.ok(read("components/shop/cart-page-client.tsx").includes('secureFetch("/api/commerce/orders"') &&
- read("components/shop/cart-page-client.tsx").includes('copy=checkoutDisplayCopy(apiLocale,preview?.code)') &&
+ read("components/shop/cart-page-client.tsx").includes('copy=checkoutDisplayCopy(apiLocale,preview?.code,preview?.reviewedCheckoutCopy)') &&
  read("components/shop/cart-page-client.tsx").includes('{!signedIn?') &&
  read("components/shop/cart-page-client.tsx").includes('{copy.signInTitle}') &&
  read("components/shop/cart-page-client.tsx").includes('href="/login?redirectTo=%2Fcart"') &&
