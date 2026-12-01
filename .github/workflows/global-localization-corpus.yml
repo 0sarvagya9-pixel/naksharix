@@ -57,10 +57,18 @@ jobs:
           github-token: ${{ github.token }}
           pattern: public-corpus-drafts-*
           path: ${{ runner.temp }}/historical
+      - name: Recover the second completed public corpus wave
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 46635059740
+          github-token: ${{ github.token }}
+          pattern: public-corpus-drafts-*
+          path: ${{ runner.temp }}/historical-wave2
       - name: Reconcile source-bound seed memory
         run: |
           python scripts/reconcile-scoped-localization.py --self-test
-          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/historical" --out "$RUNNER_TEMP/prepared/recovered"
+          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/historical" --draft-dir "$RUNNER_TEMP/historical-wave2" --out "$RUNNER_TEMP/prepared/recovered"
           cp "$RUNNER_TEMP/plan.json" "$RUNNER_TEMP/prepared/plan.json"
       - uses: actions/upload-artifact@v4
         with:
