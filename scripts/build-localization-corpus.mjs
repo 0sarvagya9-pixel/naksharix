@@ -34,6 +34,10 @@ function add(id,value,ref){
 for(const key of Object.keys(dictionary.en).sort())add("dictionary."+key,safeTranslation("en",key,dictionary.en[key]),"lib/i18n.ts#"+key);
 for(const key of core.keys)add("core."+key,core.packs.en[key],"lib/localization/core-language-packs.json#"+key);
 read("lib/localization/core-language-packs.json");
+const zodiac=JSON.parse(read("lib/localization/zodiac-language-packs.json"));
+for(const sign of zodiac.signs)add("zodiac."+sign,zodiac.packs.en[sign],"lib/localization/zodiac-language-packs.json#"+sign);
+const glossary=JSON.parse(read("lib/localization/vedic-terminology.json"));
+for(const term of glossary.entries)add("glossary."+term.id,term.definition,"lib/localization/vedic-terminology.json#"+term.id);
 const allowedPublicFiles=[
  "components/home/approved-gallery-home.tsx","components/home/editorial-home.tsx",
  "components/main-nav.tsx","components/footer.tsx","app/page.tsx",
