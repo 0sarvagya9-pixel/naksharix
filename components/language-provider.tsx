@@ -5,6 +5,7 @@ import {useRouter} from "next/navigation";
 import { requiredMessages, t, type Locale, type TranslationKey } from "@/lib/i18n";
 import { safeTranslation } from "@/lib/i18n-safe-overrides";
 import { existingLocale, type RegionalRecommendation } from "@/lib/global-languages.mjs";
+import { secureFetch } from "@/lib/security/csrf";
 
 type LanguageContextValue = {
   locale: Locale;
@@ -14,14 +15,19 @@ type LanguageContextValue = {
   apiLocale: "en" | "hi" | "hinglish";
   recommendation?: RegionalRecommendation;
   hasManualPreference: boolean;
+  preferenceSync: "local" | "saving" | "synced" | "unavailable";
+  resetLocale: () => void;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children, initialLocale = "en", routeLocale, documentLanguage = "en", recommendation }: { children: React.ReactNode; initialLocale?: Locale; routeLocale?: Locale; documentLanguage?: string; recommendation?: RegionalRecommendation }) {
+export function LanguageProvider({ children, initialLocale = "en", routeLocale, documentLanguage = "en", recommendation, mayBeSignedIn=false }: { children: React.ReactNode; initialLocale?: Locale; routeLocale?: Locale; documentLanguage?: string; recommendation?: RegionalRecommendation; mayBeSignedIn?: boolean }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const localeRef = useRef<Locale>(initialLocale);
   const [hasManualPreference, setHasManualPreference] = useState(Boolean(recommendation?.hasPreference));
+  const [preferenceSync,setPreferenceSync] = useState<LanguageContextValue["preferenceSync"]>("local");
+  const manualEpoch=useRef(0);
+  const saveQueue=useRef<Promise<void>>(Promise.resolve());
   const router = useRouter();
 
   useEffect(() => {
@@ -63,11 +69,66 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
     }
   }, [documentLanguage]);
 
+  // A new device without a manual local choice may restore the signed-in
+  // account's preference. Dedicated language URLs are never auto-redirected.
+  useEffect(() => {
+    if(!mayBeSignedIn || documentLanguage!=="en")return;
+    const controller=new AbortController();
+    const epoch=manualEpoch.current;
+    void fetch("/api/account/language-preference",{cache:"no-store",credentials:"same-origin",signal:controller.signal})
+      .then(async response=>{
+        if(!response.ok)return;
+        const data=await response.json();
+        if(controller.signal.aborted||manualEpoch.current!==epoch)return;
+        const accountLocale=existingLocale(data?.data?.locale);
+        if(!accountLocale)return;
+        const cookieLocale=existingLocale(document.cookie.match(/(?:^|;\s*)naksharix-language=([^;]+)/)?.[1]);
+        let saved:Locale|undefined;
+        try{saved=existingLocale(window.localStorage.getItem("naksharix-language"));}catch{/* storage unavailable */}
+        if(cookieLocale||saved)return;
+        updateLocale(accountLocale,true);
+        setPreferenceSync("synced");
+        router.refresh();
+      }).catch(()=>{/* A failed preference lookup never blocks the site. */});
+    return()=>controller.abort();
+  },[mayBeSignedIn,documentLanguage,router,updateLocale]);
+
+  useEffect(()=>{
+    if(!hasManualPreference && !routeLocale && documentLanguage==="en")updateLocale(initialLocale,false);
+  },[initialLocale,hasManualPreference,routeLocale,documentLanguage,updateLocale]);
+
+  const saveAccountPreference=useCallback((next:Locale|null)=>{
+    if(!mayBeSignedIn)return;
+    setPreferenceSync("saving");
+    const epoch=manualEpoch.current;
+    // Preserve mutation ordering if a customer changes language rapidly.
+    saveQueue.current=saveQueue.current.catch(()=>{}).then(async()=>{
+      try{
+        const response=await secureFetch("/api/account/language-preference",{
+          method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({locale:next}),silent:true,
+        });
+        if(manualEpoch.current===epoch)setPreferenceSync(response.ok?"synced":"unavailable");
+      }catch{if(manualEpoch.current===epoch)setPreferenceSync("unavailable");}
+    });
+  },[mayBeSignedIn]);
+
+  const resetLocale=useCallback(()=>{
+    manualEpoch.current++;
+    try{window.localStorage.removeItem("naksharix-language");}catch{/* storage unavailable */}
+    document.cookie="naksharix-language=; path=/; max-age=0; SameSite=Lax"+(window.location.protocol==="https:"?"; Secure":"");
+    setHasManualPreference(false);
+    setPreferenceSync("local");
+    saveAccountPreference(null);
+    router.refresh();
+  },[router,saveAccountPreference]);
+
   const value = useMemo<LanguageContextValue>(() => ({
     locale,
     setLocale: (nextLocale) => {
+      manualEpoch.current++;
       const changed = nextLocale !== localeRef.current;
       updateLocale(nextLocale);
+      saveAccountPreference(nextLocale);
       // Server-rendered account and purchase status uses the saved language.
       // Hydration and cross-tab synchronization do not invoke this action.
       if (changed) router.refresh();
@@ -76,8 +137,10 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
     requiredMessage: requiredMessages[locale],
     apiLocale: locale,
     recommendation,
-    hasManualPreference
-  }), [locale,router,updateLocale,recommendation,hasManualPreference]);
+    hasManualPreference,
+    preferenceSync,
+    resetLocale
+  }), [locale,router,updateLocale,recommendation,hasManualPreference,preferenceSync,resetLocale,saveAccountPreference]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
