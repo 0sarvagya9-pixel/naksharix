@@ -15,7 +15,6 @@ import { Input } from "@/components/ui/input";
 import { secureFetch } from "@/lib/security/csrf";
 import { useLanguage } from "@/components/language-provider";
 import { usePublicCopy } from "@/components/localized-public-copy";
-import { t } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import { errorClass, scrollToFirstError } from "@/lib/form-validation";
 import { LocationAutocomplete, type ResolvedLocation } from "@/components/location-autocomplete";
@@ -82,7 +81,7 @@ const reportStorageKey = "naksharix-latest-kundli-report";
 export function KundliForm() {
   const { apiLocale, setLocale, requiredMessage, tr, preview } = useLanguage();
   const {tx}=usePublicCopy();
-  const ui=(key:string)=>{const source=t("en",key);const translated=tx(source);return preview&&translated!==source?translated:tr(key);};
+  const ui=(key:string)=>{const source=tr(key,"en");const translated=tx(source);return preview&&translated!==source?translated:tr(key);};
   const fieldRequired=preview?tx("This field is required"):requiredMessage;
   const [result, setResult] = useState<KundliResult | null>(null);
   const [error, setError] = useState<string | null>(null);

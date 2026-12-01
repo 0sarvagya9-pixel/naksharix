@@ -11,7 +11,7 @@ import type { LanguagePreview } from "@/lib/localization/preview";
 type LanguageContextValue = {
   locale: Locale;
   setLocale: (locale: Locale) => void;
-  tr: (key: TranslationKey) => string;
+  tr: (key: TranslationKey, referenceLanguage?: "en") => string;
   requiredMessage: string;
   apiLocale: "en" | "hi" | "hinglish";
   recommendation?: RegionalRecommendation;
@@ -156,7 +156,7 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
       // Hydration and cross-tab synchronization do not invoke this action.
       if (changed || preview) router.refresh();
     },
-    tr: (key) => safeTranslation(locale, key, t(locale, key)),
+    tr: (key, referenceLanguage) => referenceLanguage === "en" ? safeTranslation("en", key, t("en", key)) : safeTranslation(locale, key, t(locale, key)),
     requiredMessage: requiredMessages[locale],
     apiLocale: locale,
     recommendation,

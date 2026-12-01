@@ -40,7 +40,9 @@ SCRIPTS = {
     "mai": (0x0900, 0x097F), "sa": (0x0900, 0x097F),
 }
 PROTECTED = re.compile(r"\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_.-]*\}|%[sdif]|https?://[^\s]+|\b(?:NAKSHARIX|Naksharix|Razorpay|OTP|PDF|UPI|INR|GST|UTC)\b|\d+(?:[.,]\d+)?", re.ASCII)
-CANONICAL = {"Puja", "Panchang", "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"}
+CANONICAL = {"Puja", "Panchang"}
+ZODIAC_SOURCE = {"Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"}
+ARTIFACT_NOISE = re.compile(r"\b(?:City in|Zodiac sign\s*:|kgm|china\s*\.)\b", re.I)
 
 def sha_text(s):
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
@@ -70,11 +72,17 @@ def valid(unit, result, locale):
         return "EMPTY"
     if "\ufffd" in result or any(unicodedata.category(c) == "Cc" and c not in "\t\n" for c in result):
         return "INVALID_UNICODE"
+    if ARTIFACT_NOISE.search(result):
+        return "TEMPLATE_CONTAMINATION"
+    if unit["source"] in CANONICAL and result != unit["source"]:
+        return "CANONICAL_TERM_NOT_PRESERVED"
+    if unit.get("id", "").startswith("zodiac.") and result in ZODIAC_SOURCE and result != unit["source"]:
+        return "INCORRECT_ZODIAC_IDENTITY"
     if len(result) > max(1000, len(unit["source"]) * 8):
         return "EXCESSIVE_LENGTH"
     if protected(result) != protected(unit["source"]):
         return "PROTECTED_TOKEN_MISMATCH"
-    if locale != "en" and result.casefold() == unit["source"].casefold() and unit["source"] not in CANONICAL:
+    if locale != "en" and result.casefold() == unit["source"].casefold() and unit["source"] not in CANONICAL and not (unit.get("id", "").startswith("zodiac.") and locale not in SCRIPTS):
         return "UNCHANGED_SOURCE"
     # Do not silently use another writing system for a script-specific edition.
     if locale in SCRIPTS and unit["source"] not in CANONICAL:
@@ -114,7 +122,13 @@ def self_test():
     assert valid({"source": "Please use {name}"}, "Por favor, usa {nombre}", "es") == "PROTECTED_TOKEN_MISMATCH"
     assert valid({"source": "Panchang"}, "Panchang", "fr") is None
     assert valid({"source": "Hello"}, "\ufffd", "fr") == "INVALID_UNICODE"
-    print("OFFLINE_TRANSLATION_CONTRACT_PASS 10/10 (no model inference)")
+    assert valid({"source": "Panchang"}, "AdaCity in China", "af") in ("TEMPLATE_CONTAMINATION", "CANONICAL_TERM_NOT_PRESERVED")
+    assert valid({"source": "Puja"}, "Upload", "fr") == "CANONICAL_TERM_NOT_PRESERVED"
+    assert valid({"id": "zodiac.aries", "source": "Aries"}, "Gemini", "brx") == "INCORRECT_ZODIAC_IDENTITY"
+    assert valid({"id": "zodiac.aries", "source": "Aries"}, "Zodiac sign: Gemini", "brx") == "TEMPLATE_CONTAMINATION"
+    assert valid({"id": "zodiac.cancer", "source": "Cancer"}, "Cancer", "fr") is None
+    assert valid({"id": "zodiac.cancer", "source": "Cancer"}, "Cancer", "mni") is not None
+    print("OFFLINE_TRANSLATION_CONTRACT_PASS 16/16 (no model inference)")
 
 def main():
     p = argparse.ArgumentParser()
@@ -189,6 +203,12 @@ def main():
             write(file, {"schemaVersion": 1, "locale": code, "sourceSha256": source_digest,
                          "model": REPO, "revision": REVISION, "entries": entries, "rejected": rejected,
                          "complete": len(entries) == len(units), "releaseAuthorized": False})
+        # Preserve domain terms as explicitly identified, untranslated canonical labels.
+        # These remain drafts; localized transliteration requires language review.
+        for unit in units:
+            if unit["source"] in CANONICAL and unit["id"] not in entries:
+                entries[unit["id"]] = {"sourceSha256": unit["sourceSha256"], "text": unit["source"], "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
+        checkpoint()
         missing = [u for u in units if u["id"] not in entries][:args.max_units]
         for i in range(0, len(missing), 8):
             if time.monotonic() >= deadline:
@@ -220,6 +240,14 @@ def main():
                     entries[unit["id"]] = {"sourceSha256": unit["sourceSha256"], "text": translated,
                                            "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
             checkpoint()
+        # A duplicate zodiac label is not safe even in a draft pack.
+        zodiac_ids = [key for key in entries if key.startswith("zodiac.")]
+        duplicates = {entries[key]["text"].casefold().strip() for key in zodiac_ids if sum(entries[other]["text"].casefold().strip() == entries[key]["text"].casefold().strip() for other in zodiac_ids) > 1}
+        for key in zodiac_ids:
+            if entries[key]["text"].casefold().strip() in duplicates:
+                del entries[key]
+                rejected.append({"id": key, "reason": "DUPLICATE_ZODIAC_LABEL"})
+        checkpoint()
         summary["results"].append({"locale": code, "status": "DRAFT_ONLY", "generated": len(entries),
                                    "rejected": len(rejected), "requestedUnits": len(units)})
         write(out / "receipt.json", summary)
