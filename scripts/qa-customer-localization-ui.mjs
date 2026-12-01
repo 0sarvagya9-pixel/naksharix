@@ -6,7 +6,7 @@ const require=createRequire(import.meta.url),ts=require("typescript");
 const {chromium}=require("playwright"),{expect}=require("@playwright/test");
 const files=[
  "components/razorpay-checkout-button.tsx","components/payment-history.tsx","components/report-request/automatic-report-progress.tsx",
- "components/ui/site-notification-center.tsx","components/language-provider.tsx","lib/i18n.ts","lib/i18n-safe-overrides.ts","lib/i18n-copy.ts",
+ "components/ui/site-notification-center.tsx","components/language-provider.tsx","lib/global-languages.mjs","lib/i18n.ts","lib/i18n-safe-overrides.ts","lib/i18n-copy.ts",
  "lib/payments/customer-copy.ts","lib/payments/client-checkout-contract.ts","lib/reports/delivery-copy.ts",
  "lib/ui/notification-copy.ts","lib/ui/site-notification.ts","lib/security/csrf.ts","lib/puja/fee-terms.ts","lib/auth/permissions.ts",
  "lib/reports/checkout-catalogue.ts","lib/paid-reports.ts","lib/manual-catalogue.ts","lib/shop/real-photo-seeds.ts","lib/shop/market-price-seeds.ts"
