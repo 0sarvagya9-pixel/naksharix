@@ -2,8 +2,9 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import {useRouter} from "next/navigation";
-import { normalizeLocale, requiredMessages, t, type Locale, type TranslationKey } from "@/lib/i18n";
+import { requiredMessages, t, type Locale, type TranslationKey } from "@/lib/i18n";
 import { safeTranslation } from "@/lib/i18n-safe-overrides";
+import { existingLocale, type RegionalRecommendation } from "@/lib/global-languages.mjs";
 
 type LanguageContextValue = {
   locale: Locale;
@@ -11,29 +12,38 @@ type LanguageContextValue = {
   tr: (key: TranslationKey) => string;
   requiredMessage: string;
   apiLocale: "en" | "hi" | "hinglish";
+  recommendation?: RegionalRecommendation;
+  hasManualPreference: boolean;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children, initialLocale = "en", routeLocale, documentLanguage = "en" }: { children: React.ReactNode; initialLocale?: Locale; routeLocale?: Locale; documentLanguage?: string }) {
+export function LanguageProvider({ children, initialLocale = "en", routeLocale, documentLanguage = "en", recommendation }: { children: React.ReactNode; initialLocale?: Locale; routeLocale?: Locale; documentLanguage?: string; recommendation?: RegionalRecommendation }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const localeRef = useRef<Locale>(initialLocale);
+  const [hasManualPreference, setHasManualPreference] = useState(Boolean(recommendation?.hasPreference));
   const router = useRouter();
 
   useEffect(() => {
-    const cookieLocale = document.cookie.match(/(?:^|;\s*)naksharix-language=([^;]+)/)?.[1];
-    const savedLocale = window.localStorage.getItem("naksharix-language");
-    const nextLocale = routeLocale ?? normalizeLocale(cookieLocale ?? savedLocale ?? initialLocale);
-
-    updateLocale(nextLocale, !cookieLocale && !routeLocale);
-    if (!routeLocale) window.localStorage.setItem("naksharix-language", nextLocale);
+    const cookieLocale = existingLocale(document.cookie.match(/(?:^|;\s*)naksharix-language=([^;]+)/)?.[1]);
+    let savedLocale: Locale | undefined;
+    try { savedLocale = existingLocale(window.localStorage.getItem("naksharix-language")); } catch { /* storage unavailable */ }
+    const manualLocale = cookieLocale ?? savedLocale;
+    const dedicatedPage = documentLanguage !== "en";
+    const nextLocale = routeLocale ?? (dedicatedPage ? initialLocale : manualLocale ?? initialLocale);
+    setHasManualPreference(Boolean(manualLocale));
+    // Automatic detection is not a permanent manual choice.
+    updateLocale(nextLocale, false);
 
     const listener = (event: StorageEvent) => {
-      if (!routeLocale && event.key === "naksharix-language") updateLocale(normalizeLocale(event.newValue), true);
+      if (dedicatedPage || event.key !== "naksharix-language") return;
+      const next = existingLocale(event.newValue);
+      setHasManualPreference(Boolean(next));
+      updateLocale(next ?? initialLocale, false);
     };
     window.addEventListener("storage", listener);
     return () => window.removeEventListener("storage", listener);
-    // Run once after hydration so the first client render matches the server cookie locale.
+    // Initial browser state is reconciled once, without overwriting a dedicated route.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -46,8 +56,9 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
       ? (nextLocale === "hi" ? "hi" : nextLocale === "hinglish" ? "hi-Latn" : "en")
       : documentLanguage;
     if (persist) {
-      window.localStorage.setItem("naksharix-language", nextLocale);
-      document.cookie = `naksharix-language=${nextLocale}; path=/; max-age=31536000; SameSite=Lax`;
+      setHasManualPreference(true);
+      try { window.localStorage.setItem("naksharix-language", nextLocale); } catch { /* storage unavailable */ }
+      document.cookie = `naksharix-language=${nextLocale}; path=/; max-age=31536000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
       window.dispatchEvent(new CustomEvent("naksharix-language-change", { detail: nextLocale }));
     }
   }, [documentLanguage]);
@@ -55,16 +66,18 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
   const value = useMemo<LanguageContextValue>(() => ({
     locale,
     setLocale: (nextLocale) => {
-      if(nextLocale===localeRef.current)return;
+      const changed = nextLocale !== localeRef.current;
       updateLocale(nextLocale);
       // Server-rendered account and purchase status uses the saved language.
       // Hydration and cross-tab synchronization do not invoke this action.
-      router.refresh();
+      if (changed) router.refresh();
     },
     tr: (key) => safeTranslation(locale, key, t(locale, key)),
     requiredMessage: requiredMessages[locale],
-    apiLocale: locale
-  }), [locale,router,updateLocale]);
+    apiLocale: locale,
+    recommendation,
+    hasManualPreference
+  }), [locale,router,updateLocale,recommendation,hasManualPreference]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
