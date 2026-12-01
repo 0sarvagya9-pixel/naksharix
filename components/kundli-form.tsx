@@ -14,6 +14,8 @@ import { Input } from "@/components/ui/input";
 
 import { secureFetch } from "@/lib/security/csrf";
 import { useLanguage } from "@/components/language-provider";
+import { usePublicCopy } from "@/components/localized-public-copy";
+import { t } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import { errorClass, scrollToFirstError } from "@/lib/form-validation";
 import { LocationAutocomplete, type ResolvedLocation } from "@/components/location-autocomplete";
@@ -78,7 +80,10 @@ const defaultPlace: ResolvedLocation = { displayName: "Delhi, India", city: "Del
 const reportStorageKey = "naksharix-latest-kundli-report";
 
 export function KundliForm() {
-  const { apiLocale, setLocale, requiredMessage, tr } = useLanguage();
+  const { apiLocale, setLocale, requiredMessage, tr, preview } = useLanguage();
+  const {tx}=usePublicCopy();
+  const ui=(key:string)=>{const source=t("en",key);const translated=tx(source);return preview&&translated!==source?translated:tr(key);};
+  const fieldRequired=preview?tx("This field is required"):requiredMessage;
   const [result, setResult] = useState<KundliResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
@@ -116,20 +121,7 @@ export function KundliForm() {
     if (result) window.setTimeout(() => reportRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
   }, [result]);
 
-  useEffect(() => {
-    if (!("geolocation" in navigator)) return;
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        const latitude = round(position.coords.latitude);
-        const longitude = round(position.coords.longitude);
-        form.setValue("latitude", latitude);
-        form.setValue("longitude", longitude);
-        setPlaceStatus(tr("detectedLocationNote"));
-      },
-      () => undefined,
-      { enableHighAccuracy: false, timeout: 5000, maximumAge: 600000 }
-    );
-  }, [form, tr]);
+  // Birthplace is a deliberate user input. Current device location and UI locale never update its coordinates.
 
   async function onSubmit(values: BirthDetailsInput) {
     setError(null);
@@ -170,11 +162,11 @@ export function KundliForm() {
   }
 
   function onInvalid(errors: typeof form.formState.errors) {
-    scrollToFirstError(Object.fromEntries(Object.keys(errors).map((key) => [key, requiredMessage])));
+    scrollToFirstError(Object.fromEntries(Object.keys(errors).map((key) => [key, fieldRequired])));
   }
 
   function fieldError(name: keyof BirthDetailsInput) {
-    return form.formState.errors[name] ? requiredMessage : undefined;
+    return form.formState.errors[name] ? fieldRequired : undefined;
   }
 
   function updateLocation(value: string) {
@@ -213,13 +205,13 @@ export function KundliForm() {
       <div ref={formRef} className="mx-auto max-w-4xl">
       <Card className="glass">
         <CardHeader>
-          <CardTitle as="h2" className="font-cinzel text-2xl">{tr("generateKundliReport")}</CardTitle>
-          <p className="text-sm naksh-muted-text">{tr("kundliIntro")}</p>
+          <CardTitle as="h2" className="font-cinzel text-2xl">{ui("generateKundliReport")}</CardTitle>
+          <p className="text-sm naksh-muted-text">{ui("kundliIntro")}</p>
         </CardHeader>
         <CardContent>
           <form onSubmit={form.handleSubmit(onSubmit, onInvalid)} className="grid gap-4 sm:grid-cols-2">
-            <Field label={tr("name")} error={fieldError("name")}><Input data-field="name" className={errorClass(Boolean(fieldError("name")))} {...form.register("name", { onChange: () => form.clearErrors("name") })} /></Field>
-            <Field label={tr("gender")}>
+            <Field label={ui("name")} error={fieldError("name")}><Input data-field="name" className={errorClass(Boolean(fieldError("name")))} {...form.register("name", { onChange: () => form.clearErrors("name") })} /></Field>
+            <Field label={ui("gender")}>
               <select
                 {...form.register("gender")}
                 className="h-10 w-full rounded-xl px-3 text-sm outline-none transition"
@@ -229,13 +221,13 @@ export function KundliForm() {
                   color: "#17181d"
                 }}
               >
-                <option value="Prefer not to say">{tr("genderPreferNotToSay")}</option>
-                <option value="Female">{tr("genderFemale")}</option>
-                <option value="Male">{tr("genderMale")}</option>
-                <option value="Other">{tr("genderOther")}</option>
+                <option value="Prefer not to say">{ui("genderPreferNotToSay")}</option>
+                <option value="Female">{ui("genderFemale")}</option>
+                <option value="Male">{ui("genderMale")}</option>
+                <option value="Other">{ui("genderOther")}</option>
               </select>
             </Field>
-            <Field label={tr("language")}>
+            <Field label={preview?tx("Report language"):tr("language")}>
               <select
                 data-field="locale"
                 value={form.watch("locale") ?? apiLocale}
@@ -251,19 +243,20 @@ export function KundliForm() {
                 <option value="hi">{languageOptionLabel("hi", apiLocale)}</option>
                 <option value="hinglish">{languageOptionLabel("hinglish", apiLocale)}</option>
               </select>
+              {preview?<p className="text-xs naksh-muted-text">{tx("Report generation currently supports English, Hindi and Hinglish. The website preview language is separate.")}</p>:null}
               {fieldError("locale") ? <p className="text-sm text-[#FF4D4F]">{fieldError("locale")}</p> : null}
             </Field>
-            <Field label={tr("dateOfBirth")} error={fieldError("birthDate")}><Input type="date" data-field="birthDate" className={errorClass(Boolean(fieldError("birthDate")))} {...form.register("birthDate", { onChange: () => form.clearErrors("birthDate") })} /></Field>
-            <Field label={tr("timeOfBirth")} error={fieldError("birthTime")}><Input type="time" data-field="birthTime" className={errorClass(Boolean(fieldError("birthTime")))} {...form.register("birthTime", { onChange: () => form.clearErrors("birthTime") })} /></Field>
+            <Field label={ui("dateOfBirth")} error={fieldError("birthDate")}><Input type="date" data-field="birthDate" className={errorClass(Boolean(fieldError("birthDate")))} {...form.register("birthDate", { onChange: () => form.clearErrors("birthDate") })} /></Field>
+            <Field label={ui("timeOfBirth")} error={fieldError("birthTime")}><Input type="time" data-field="birthTime" className={errorClass(Boolean(fieldError("birthTime")))} {...form.register("birthTime", { onChange: () => form.clearErrors("birthTime") })} /></Field>
             <LocationAutocomplete
-              label={tr("birthPlace")}
+              label={ui("birthPlace")}
               required
               dataField="birthPlace"
               value={form.watch("birthPlace") ?? ""}
               onChange={updateLocation}
               onResolvedLocation={resolveLocation}
               error={fieldError("birthPlace") ?? locationError}
-              placeholder={tr("searchLocationPlaceholder")}
+              placeholder={ui("searchLocationPlaceholder")}
             />
             <div className="flex items-end">
               <p
@@ -279,7 +272,7 @@ export function KundliForm() {
             </div>
             <Button className="h-12 sm:col-span-2" disabled={form.formState.isSubmitting || generating} size="lg">
               <Sparkles className="h-4 w-4" />
-              {generating ? tr("generatingKundli") : tr("generateKundliReport")}
+              {generating ? ui("generatingKundli") : ui("generateKundliReport")}
             </Button>
           </form>
           {error ? <p className="mt-4 rounded-lg border border-[#FF4D4F]/30 bg-[#FF4D4F]/10 p-3 text-sm text-[#FF4D4F]">{error}</p> : null}
@@ -702,9 +695,6 @@ function InfoPanel({ title, children }: { title: string; children: React.ReactNo
   );
 }
 
-function round(value: number) {
-  return Number(value.toFixed(6));
-}
 
 function toFriendlyError(message: string | undefined, fallback: string) {
   if (!message || /server|unexpected|database|prisma|validation/i.test(message)) return fallback;
