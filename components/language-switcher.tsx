@@ -21,7 +21,8 @@ function languageCode(locale: Locale) {
 }
 
 export function LanguageSwitcher({ className }: { className?: string }) {
-  const { locale, setLocale, recommendation, hasManualPreference, preferenceSync, resetLocale } = useLanguage();
+  const { locale, setLocale, recommendation, hasManualPreference, preferenceSync, resetLocale, preview, previewEnabled, previewCodes, setPreviewLocale } = useLanguage();
+  const selectedCode=preview?.code??locale;
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -31,8 +32,8 @@ export function LanguageSwitcher({ className }: { className?: string }) {
   const searchRef = useRef<HTMLInputElement>(null);
   const popupId = useId();
   const searchId = useId();
-  const detected = !hasManualPreference && recommendation?.source !== "route" ? findLanguage(recommendation?.suggested) : undefined;
-  const regional = !hasManualPreference && recommendation?.source !== "route" ? findLanguage(recommendation?.regional) : undefined;
+  const detected = !preview && !hasManualPreference && recommendation?.source !== "route" ? findLanguage(recommendation?.suggested) : undefined;
+  const regional = !preview && !hasManualPreference && recommendation?.source !== "route" ? findLanguage(recommendation?.regional) : undefined;
   const entries = useMemo(() => {
     const q=query.trim().toLowerCase();
     return languageRegistry.filter(entry => {
@@ -52,9 +53,9 @@ export function LanguageSwitcher({ className }: { className?: string }) {
 
   useEffect(() => {
     if (!open) return;
-    const selected = menuRef.current?.querySelector<HTMLButtonElement>(`[data-language-option="${locale}"]`);
+    const selected = menuRef.current?.querySelector<HTMLButtonElement>(`[data-language-option="${selectedCode}"]`);
     (selected ?? searchRef.current)?.focus();
-  }, [open, locale]);
+  }, [open, selectedCode]);
 
   function close(restoreFocus=false) {
     setOpen(false);
@@ -102,12 +103,12 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         onClick={()=>open?close():openOptions()}
         onKeyDown={event=>{if(event.key==="ArrowDown"||event.key==="ArrowUp"){event.preventDefault();openOptions();}}}
         className="flex h-9 w-full min-w-12 items-center justify-center rounded-md border border-[#d9b99f] bg-[#fff8ee] px-2 text-xs font-bold text-[#6e2837] outline-none transition hover:border-[#9b3342] hover:bg-[#f8eadb] focus:border-[#9b3342] focus:ring-2 focus:ring-[#9b3342]/20">
-        {languageCode(locale)}
+        {preview ? preview.code.toUpperCase() : languageCode(locale)}
       </button>
       {open?<div id={popupId} role="dialog" aria-label="Choose your language" onKeyDown={onOptionsKeyDown}
         className="absolute right-0 top-full z-[90] mt-2 flex w-[min(22rem,calc(100vw-2rem))] flex-col rounded-xl border border-[#e6c6a7] bg-[#fffcf8] p-3 text-[#4b3338] shadow-xl ring-1 ring-[#9b3342]/10 max-sm:w-[min(19rem,calc(88vw-4rem))]">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-sm font-bold text-[#7d2735]">Choose your language</p>
+          <p className="text-sm font-bold text-[#7d2735]" lang={preview?.code} dir={preview?.direction}>{preview?.copy.chooseLanguage??"Choose your language"}</p>
           <button type="button" aria-label="Close language options" onClick={()=>close(true)} className="rounded-md px-2 py-1 text-lg leading-none hover:bg-[#f8e3d2]">×</button>
         </div>
         {detected?<div className="mb-2 rounded-lg bg-[#f8eadb] p-2 text-xs">
@@ -124,7 +125,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
               className={cn("flex-1 rounded-md px-1 py-2 text-xs font-semibold",filter===id?"bg-[#7d2735] text-white":"bg-[#f8eadb] text-[#6e2837]")}>{label}</button>)}
         </div>
         <p className="mb-1 text-xs text-[#79564f]" aria-live="polite">{entries.length} languages • Unreleased translations are clearly marked.</p>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#ead6c0] pt-2"><button type="button" onClick={()=>{resetLocale();close(true);}} className="text-xs font-semibold underline underline-offset-2 text-[#7d2735]">Use automatic detection</button><span aria-live="polite" className="text-[11px] text-[#79564f]">{preferenceSync==="synced"?"Saved to account":preferenceSync==="saving"?"Saving preference":preferenceSync==="unavailable"?"Saved on this device only":hasManualPreference?"Manual preference":"Automatic"}</span></div>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#ead6c0] pt-2"><button type="button" onClick={()=>{resetLocale();close(true);}} className="text-xs font-semibold underline underline-offset-2 text-[#7d2735]" lang={preview?.code} dir={preview?.direction}>{preview?.copy.automaticLanguage??"Use automatic detection"}</button><span aria-live="polite" className="text-[11px] text-[#79564f]">{preferenceSync==="synced"?"Saved to account":preferenceSync==="saving"?"Saving preference":preferenceSync==="unavailable"?"Saved on this device only":hasManualPreference?"Manual preference":"Automatic"}</span></div>
         <div role="listbox" aria-label="Language options" className="max-h-[min(45vh,24rem)] overflow-y-auto overscroll-contain pr-1">
           {groups.map(group=>{
             const list=group.id==="available" ? ["en","hi","hinglish"].flatMap(code=>entries.filter(entry=>entry.code===code)) : entries.filter(entry=>entry.group===group.id&&!existingLocale(entry.code));
@@ -133,15 +134,17 @@ export function LanguageSwitcher({ className }: { className?: string }) {
               <p className="px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-[#79564f]">{group.label}</p>
               {list.map(entry=>{
                 const enabled=existingLocale(entry.code);
+                const canPreview=previewEnabled&&previewCodes.includes(entry.code);
+                const active=entry.code===selectedCode;
                 return <button key={entry.code} type="button" data-language-option={entry.code}
-                  role="option" disabled={!enabled} aria-selected={entry.code===locale} tabIndex={enabled&&entry.code===locale?0:-1}
-                  onClick={()=>{if(enabled)choose(enabled);}}
-                  className={cn("flex w-full items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-sm transition",entry.code===locale?"bg-[#f8e3d2] font-bold text-[#7d2735]":enabled?"text-[#4b3338] hover:bg-[#fae9dc]":"cursor-not-allowed bg-transparent text-[#69595b]")}>
+                  role="option" disabled={!enabled&&!canPreview} aria-selected={active} tabIndex={(enabled||canPreview)&&active?0:-1}
+                  onClick={()=>{if(enabled)choose(enabled);else if(canPreview){setPreviewLocale(entry.code);close(true);}}}
+                  className={cn("flex w-full items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-sm transition",active?"bg-[#f8e3d2] font-bold text-[#7d2735]":enabled||canPreview?"text-[#4b3338] hover:bg-[#fae9dc]":"cursor-not-allowed bg-transparent text-[#69595b]")}>
                   <span className="min-w-0">
                     <span className="block break-words font-semibold" lang={entry.code==="hinglish"?"hi-Latn":entry.code} dir={entry.direction}>{entry.nativeName}</span>
                     {entry.name!==entry.nativeName?<span className="block text-xs font-normal">{entry.name}</span>:null}
                   </span>
-                  <span className="shrink-0 text-[10px] text-[#79564f]">{enabled?(entry.code===locale?"Selected":entry.code.toUpperCase()):"Not released"}</span>
+                  <span className="shrink-0 text-[10px] text-[#79564f]">{enabled?(active?"Selected":entry.code.toUpperCase()):canPreview?(active?"Preview selected":"Draft preview"):"Not released"}</span>
                 </button>;
               })}
             </div>;
