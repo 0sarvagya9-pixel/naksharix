@@ -45,8 +45,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "90db203fe38be5379b92a1cc95307b1b777b8f32"
-          test "$(git rev-parse HEAD^{tree})" = "c561d8874d504812270224ec9aa04d8175a92e12"
+          test "$(git -c safe.directory="$GITHUB_WORKSPACE" rev-parse HEAD)" = "90db203fe38be5379b92a1cc95307b1b777b8f32"
+          test "$(git -c safe.directory="$GITHUB_WORKSPACE" rev-parse HEAD^{tree})" = "c561d8874d504812270224ec9aa04d8175a92e12"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
