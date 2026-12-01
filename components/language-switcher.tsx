@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import type { Locale } from "@/lib/i18n";
+import { useRouter } from "next/navigation";
 import { existingLocale, findLanguage, languageRegistry, type LanguageEntry } from "@/lib/global-languages.mjs";
 import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
@@ -20,7 +21,8 @@ function languageCode(locale: Locale) {
 }
 
 export function LanguageSwitcher({ className }: { className?: string }) {
-  const { locale, setLocale, recommendation, hasManualPreference } = useLanguage();
+  const { locale, setLocale, recommendation, hasManualPreference, preferenceSync, resetLocale } = useLanguage();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
@@ -78,7 +80,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
     const destination=publishedRoute;
     setLocale(nextLocale);
     if(destination && destination!==path) {
-      window.location.assign(destination+window.location.search+window.location.hash);
+      router.push(destination+window.location.search+window.location.hash);
       return;
     }
     triggerRef.current?.focus();
@@ -94,7 +96,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         className="flex h-9 w-full min-w-12 items-center justify-center rounded-md border border-[#d9b99f] bg-[#fff8ee] px-2 text-xs font-bold text-[#6e2837] outline-none transition hover:border-[#9b3342] hover:bg-[#f8eadb] focus:border-[#9b3342] focus:ring-2 focus:ring-[#9b3342]/20">
         {languageCode(locale)}
       </button>
-      {open?<div id={popupId} role="dialog" aria-label="Language options" onKeyDown={onOptionsKeyDown}
+      {open?<div id={popupId} role="dialog" aria-label="Choose your language" onKeyDown={onOptionsKeyDown}
         className="absolute right-0 top-full z-[90] mt-2 flex w-[min(22rem,calc(100vw-2rem))] flex-col rounded-xl border border-[#e6c6a7] bg-[#fffcf8] p-3 text-[#4b3338] shadow-xl ring-1 ring-[#9b3342]/10 max-sm:right-auto max-sm:left-0">
         <div className="flex items-center justify-between gap-2">
           <p className="text-sm font-bold text-[#7d2735]">Choose your language</p>
@@ -114,7 +116,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
               className={cn("flex-1 rounded-md px-1 py-2 text-xs font-semibold",filter===id?"bg-[#7d2735] text-white":"bg-[#f8eadb] text-[#6e2837]")}>{label}</button>)}
         </div>
         <p className="mb-1 text-xs text-[#79564f]" aria-live="polite">{entries.length} languages • Unreleased translations are clearly marked.</p>
-        <div className="max-h-[min(45vh,24rem)] overflow-y-auto overscroll-contain pr-1">
+        <div role="listbox" aria-label="Language options" className="max-h-[min(45vh,24rem)] overflow-y-auto overscroll-contain pr-1">
           {groups.map(group=>{
             const list=entries.filter(entry=>entry.group===group.id);
             if(!list.length)return null;
@@ -123,7 +125,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
               {list.map(entry=>{
                 const enabled=existingLocale(entry.code);
                 return <button key={entry.code} type="button" data-language-option={entry.code}
-                  disabled={!enabled} aria-pressed={entry.code===locale}
+                  role="option" disabled={!enabled} aria-selected={entry.code===locale}
                   onClick={()=>{if(enabled)choose(enabled);}}
                   className={cn("flex w-full items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-sm transition",entry.code===locale?"bg-[#f8e3d2] font-bold text-[#7d2735]":enabled?"text-[#4b3338] hover:bg-[#fae9dc]":"cursor-not-allowed bg-transparent text-[#69595b]")}>
                   <span className="min-w-0">
@@ -137,6 +139,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           })}
           {!entries.length?<p className="p-3 text-sm" role="status">No matching language.</p>:null}
         </div>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#ead6c0] pt-2"><button type="button" onClick={()=>{resetLocale();close(true);}} className="text-xs font-semibold underline underline-offset-2 text-[#7d2735]">Use automatic detection</button><span aria-live="polite" className="text-[11px] text-[#79564f]">{preferenceSync==="synced"?"Saved to account":preferenceSync==="saving"?"Saving preference":preferenceSync==="unavailable"?"Saved on this device only":hasManualPreference?"Manual preference":"Automatic"}</span></div>
         <p className="mt-2 text-[11px] text-[#79564f]">Current UI and report support varies by language. Location does not change your birth details, checkout or shipping address.</p>
       </div>:null}
     </div>
