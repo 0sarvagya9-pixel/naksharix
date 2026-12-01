@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "scope": "canonical Vedic terminology for translation; independent astrology and native-language review required",
+  "entries": [
+    {
+      "id": "lagna",
+      "canonical": "Lagna",
+      "devanagari": "लग्न",
+      "definition": "Ascendant: the rising sign determined from the recorded birth time and place.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "rashi",
+      "canonical": "Rashi",
+      "devanagari": "राशि",
+      "definition": "Zodiac sign; identify the referenced graha or chart instead of assuming the Sun sign.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "nakshatra",
+      "canonical": "Nakshatra",
+      "devanagari": "नक्षत्र",
+      "definition": "Traditional lunar mansion; do not confuse it with a zodiac sign or a modern constellation boundary.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "bhava",
+      "canonical": "Bhava",
+      "devanagari": "भाव",
+      "definition": "Astrological house in the stated house system.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "graha",
+      "canonical": "Graha",
+      "devanagari": "ग्रह",
+      "definition": "Traditional astrological body or point; Rahu and Ketu are lunar nodes rather than physical planets.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "mahadasha",
+      "canonical": "Mahadasha",
+      "devanagari": "महादशा",
+      "definition": "Major period in the stated dasha system.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "antardasha",
+      "canonical": "Antardasha",
+      "devanagari": "अंतर्दशा",
+      "definition": "Sub-period within the stated major period.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "gochara",
+      "canonical": "Gochara",
+      "devanagari": "गोचर",
+      "definition": "Transit: the position of an astrological body or point at the specified reference time.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "rahu",
+      "canonical": "Rahu",
+      "devanagari": "राहु",
+      "definition": "North lunar node; preserve the calculated mean or true node convention.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "ketu",
+      "canonical": "Ketu",
+      "devanagari": "केतु",
+      "definition": "South lunar node; preserve the calculated mean or true node convention.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "manglik",
+      "canonical": "Manglik Dosha",
+      "devanagari": "मांगलिक दोष",
+      "definition": "Traditional interpretive classification; not a diagnosis or guaranteed relationship outcome.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "sade-sati",
+      "canonical": "Sade Sati",
+      "devanagari": "साढ़ेसाती",
+      "definition": "Traditional Saturn transit period relative to the natal Moon sign; not a guaranteed prediction.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "navamsha",
+      "canonical": "Navamsha (D9)",
+      "devanagari": "नवांश",
+      "definition": "Ninth divisional chart; preserve the calculation and chart identifier.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "panchang",
+      "canonical": "Panchang",
+      "devanagari": "पंचांग",
+      "definition": "Traditional calendar with five elements: tithi, vara, nakshatra, yoga and karana.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "tithi",
+      "canonical": "Tithi",
+      "devanagari": "तिथि",
+      "definition": "Traditional lunar day, determined from the Sun–Moon angular separation.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "vara",
+      "canonical": "Vara",
+      "devanagari": "वार",
+      "definition": "Weekday in the selected local calendar convention.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "yoga",
+      "canonical": "Nitya Yoga",
+      "devanagari": "नित्य योग",
+      "definition": "Panchang element based on the combined Sun and Moon longitudes; distinguish from a chart combination.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    },
+    {
+      "id": "karana",
+      "canonical": "Karana",
+      "devanagari": "करण",
+      "definition": "Half of a tithi in traditional Panchang calculation.",
+      "rule": "Keep the canonical ID, values, time system, chart identity and uncertainty unchanged; use a reviewed local equivalent or retain the original term."
+    }
+  ]
+}
