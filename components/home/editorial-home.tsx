@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { RoyalZodiacMedallion } from "@/components/horoscope/royal-zodiac-medallion";
 import { zodiacSigns } from "@/lib/zodiac";
+import { useLanguage } from "@/components/language-provider";
+import { zodiacHomeCopy } from "@/lib/zodiac-home-copy";
 import { referencePhotoForProduct } from "@/lib/shop/real-photo-seeds";
 import { pujaEditorialImage } from "@/lib/puja/editorial-photos";
 import {
@@ -109,6 +111,8 @@ function SectionTitle({ eyebrow, title, copy }: { eyebrow: string; title: string
 export function EditorialHome({featuredShopPrices={},pujaEnabled=false,availablePujaIds=[]}: {
  featuredShopPrices?: Record<string,number|null>;pujaEnabled?:boolean;availablePujaIds?:string[];
 }) {
+  const {locale}=useLanguage();
+  const zodiacCopy=zodiacHomeCopy[locale];
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [manuallyPaused, setManuallyPaused] = useState(true);
@@ -282,22 +286,22 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
       <section className="nx-ed-cosmos-split" aria-labelledby="nx-ed-horoscope-title">
         <div className="nx-ed-container nx-ed-cosmos-inner">
           <div className="nx-ed-cosmos-photo">
-            <Image src={GOLDEN_HORIZON} alt="Complete golden zodiac wheel" fill sizes="(max-width: 850px) 100vw, 45vw" quality={85} />
-            <div className="nx-ed-cosmos-photo-label"><Sun size={18} aria-hidden="true"/> A moment for reflection, every day</div>
+            <Image src={GOLDEN_HORIZON} alt={zodiacCopy.artworkAlt} fill sizes="(max-width: 850px) 100vw, 45vw" quality={85} />
+            <div className="nx-ed-cosmos-photo-label"><Sun size={18} aria-hidden="true"/> {zodiacCopy.reflection}</div>
           </div>
           <div className="nx-ed-cosmos-copy">
-            <span className="nx-ed-eyebrow">TODAY & THE ZODIAC</span>
-            <h2 id="nx-ed-horoscope-title">Discover what the sky <em>symbolizes.</em></h2>
-            <p>Read your sign’s traditional horoscope or explore the Panchang based on the place and date you choose.</p>
-            <div className="nx-ed-zodiac-grid" aria-label="Choose your zodiac sign">
+            <span className="nx-ed-eyebrow">{zodiacCopy.eyebrow}</span>
+            <h2 id="nx-ed-horoscope-title">{zodiacCopy.title} <em>{zodiacCopy.accent}</em></h2>
+            <p>{zodiacCopy.description}</p>
+            <div className="nx-ed-zodiac-grid" aria-label={zodiacCopy.gridLabel}>
               {zodiacSigns.map((sign) => (
-                <Link href={`/horoscope/${sign.slug}`} key={sign.slug} aria-label={sign.name + " horoscope"} className="nx-royal-zodiac-tile">
+                <Link href={`/horoscope/${sign.slug}`} key={sign.slug} aria-label={zodiacCopy.signs[sign.slug] + " " + zodiacCopy.horoscope} className="nx-royal-zodiac-tile">
                   <RoyalZodiacMedallion sign={sign.slug} />
-                  <small className="nx-royal-zodiac-label">{sign.name}</small>
+                  <small className="nx-royal-zodiac-label">{zodiacCopy.signs[sign.slug]}</small>
                 </Link>
               ))}
             </div>
-            <Link className="nx-ed-text-link" href="/panchang">Explore the Panchang <ArrowRight size={17} aria-hidden="true"/></Link>
+            <Link className="nx-ed-text-link" href="/panchang">{zodiacCopy.panchang} <ArrowRight size={17} aria-hidden="true"/></Link>
           </div>
         </div>
       </section>
