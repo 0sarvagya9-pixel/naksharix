@@ -25,8 +25,13 @@ assert.ok(layout.includes("alternates: {}"), "Accidental inherited homepage cano
 assert.ok(layout.includes('requestHeaders.get("x-naksharix-route-locale")') &&
   middleware.includes('requestHeaders.set("x-naksharix-route-locale", languageMatch[1])') &&
   middleware.includes('"/hi/:path*"'), "Hindi route lang not guaranteed at SSR");
-assert.ok(provider.includes("routeLocale ?? normalizeLocale(") &&
-  switcher.includes("publishedDestinationForLocale("), "Wrong client locale navigation");
+// Keep the original invariant, but exercise the new resolver instead of requiring
+// the obsolete normalizeLocale expression to appear literally in the provider.
+const { resolveRegionalLanguage } = await import("../lib/global-languages.mjs");
+assert.equal(resolveRegionalLanguage({route:"hi",saved:"en",acceptLanguage:"en",country:"US"}).active,"hi","Explicit native page must win");
+assert.equal(resolveRegionalLanguage({saved:"hi",acceptLanguage:"en",country:"US"}).active,"hi","Manual language must win");
+assert.ok(provider.includes("routeLocale ?? (dedicatedPage ? initialLocale : manualLocale ?? initialLocale)") &&
+  switcher.includes("publishedDestinationForLocale(") && switcher.includes("router.push(destination+window.location.search+window.location.hash)"), "Wrong client locale navigation");
 
 const growth = read("lib/growth-pages.ts");
 const growthView = read("components/seo-growth-page.tsx");
