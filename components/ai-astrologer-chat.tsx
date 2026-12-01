@@ -19,7 +19,7 @@ type ChatMessage = {
 };
 
 export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}={}) {
-  const { locale, apiLocale } = useLanguage();
+  const { locale, apiLocale, preview } = useLanguage();
   const labels = chatLabels(locale), recoveryCopy=aiChatCustomerCopy(locale);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -65,6 +65,7 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
         body: JSON.stringify({
           messages: outbound,
           language: apiLocale,
+          responseLocale:paidForRequest?undefined:preview?.code,
           kundliContext: memory || undefined,
           consent,
           billing:paidForRequest?"credit":"free",
@@ -167,7 +168,7 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
                           {message.role === "user" ? <UserRound className="h-3.5 w-3.5" /> : <Bot className="h-3.5 w-3.5" />}
                           {message.role === "user" ? labels.you : "Naksharix"}
                         </div>
-                        <p className="whitespace-pre-wrap break-words nx-copy">{message.content}</p>
+                        <p dir="auto" className="whitespace-pre-wrap break-words nx-copy">{message.content}</p>
                       </div>
                     </div>
                   ))}
@@ -185,6 +186,7 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
               </div>
 
               <form onSubmit={submit} className="border-t border-[#263957] p-4 sm:p-5">
+                {preview?<p className="mb-2 text-xs nx-muted-copy">Free preview response language: <span lang={preview.code} dir={preview.direction}>{preview.nativeName}</span>. Model language quality is not independently verified. Paid responses retain the existing supported language.</p>:null}
                 <label htmlFor="ai-astrologer-message" className="sr-only">{labels.inputLabel}</label>
                 <textarea
                   id="ai-astrologer-message"

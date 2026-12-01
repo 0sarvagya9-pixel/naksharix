@@ -33,7 +33,7 @@ const profileKey = "naksharix-ai-birth-profile";
 const emptyProfile: BirthProfile = { name: "", gender: "", dateOfBirth: "", timeOfBirth: "", birthPlace: "", category: "", selectedLanguage: "English" };
 
 export function AiChatbot() {
-  const { apiLocale, requiredMessage, tr } = useLanguage();
+  const { apiLocale, requiredMessage, tr, preview } = useLanguage();
   const selectedLanguage = activeLanguage(apiLocale);
   const labels = chatLabels(selectedLanguage);
   const [flow, setFlow] = useState<FlowState>("setup");
@@ -167,7 +167,7 @@ export function AiChatbot() {
       const response = await secureFetch("/api/ai/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: nextMessages.slice(-14), language: selectedLanguage, kundliContext: memoryPayload })
+        body: JSON.stringify({ messages: nextMessages.slice(-14), language: selectedLanguage, responseLocale:preview?.code, kundliContext: memoryPayload })
       });
       const json = await response.json();
       if (response.ok && typeof json.data?.memory === "string") setHiddenContext(json.data.memory);

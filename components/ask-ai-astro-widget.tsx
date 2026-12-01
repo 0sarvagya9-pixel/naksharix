@@ -63,7 +63,7 @@ function routeParts(pathname: string) {
 }
 
 export function AskAiAstroWidget() {
-  const { locale, apiLocale } = useLanguage();
+  const { locale, apiLocale, preview } = useLanguage();
   const labels = copy[locale];
   const index = locale === "hi" ? 1 : locale === "hinglish" ? 2 : 0;
   const pathname = usePathname() || "/";
@@ -225,7 +225,7 @@ export function AskAiAstroWidget() {
     try {
       const response = await secureFetch("/api/ai/chat", {
         method: "POST", headers: { "Content-Type": "application/json" }, silent: true, signal: controller.signal,
-        body: JSON.stringify({ messages: outbound.slice(-24).map(m => ({ role: m.role, content: m.content.slice(0, 2000) })), language: apiLocale, kundliContext: memory || undefined, consent: true, billing: "free" })
+        body: JSON.stringify({ messages: outbound.slice(-24).map(m => ({ role: m.role, content: m.content.slice(0, 2000) })), language: apiLocale, responseLocale:preview?.code, kundliContext: memory || undefined, consent: true, billing: "free" })
       });
       const json = await response.json().catch(() => null);
       if (requestRef.current !== controller) return;
@@ -288,7 +288,7 @@ export function AskAiAstroWidget() {
             </>}
             <div role="log" aria-live="polite" aria-relevant="additions text" className={styles.messages}>
               {messages.map((message, i) => <div key={i} data-astro-message={message.role} className={message.role === "user" ? styles.userMessage : styles.assistantMessage}>
-                <strong>{message.role === "user" ? labels.you : "AI Astro"}</strong><p>{message.content}</p>
+                <strong>{message.role === "user" ? labels.you : "AI Astro"}</strong><p dir="auto">{message.content}</p>
               </div>)}
               {pending !== null && <div className={styles.userMessage}><strong>{labels.you}</strong><p>{pending}</p></div>}
               {loading && <p className={styles.loading}><Loader2 size={16} aria-hidden="true" />{labels.thinking}</p>}
@@ -311,6 +311,7 @@ export function AskAiAstroWidget() {
               <button className={styles.send} type="submit" aria-label={labels.send} aria-describedby="nx-astro-processing" disabled={loading || availability !== "ready" || !input.trim()}>{loading ? <Loader2 size={19} aria-hidden="true" /> : <Send size={19} aria-hidden="true" />}</button>
             </div>
             <p className={styles.processingNotice} id="nx-astro-processing">{labels.processing}</p>
+            {preview?<p className={styles.processingNotice}>Free preview response language: <span lang={preview.code} dir={preview.direction}>{preview.nativeName}</span>. Model language quality is not independently verified.</p>:null}
             {attachmentError && <p role="alert" className={styles.error}>{labels[attachmentError]}</p>}
             {notice && <p role="alert" className={styles.error}>{aiChatNoticeText(notice, locale)}</p>}
             <div className={styles.footer}><ShieldCheck size={15} aria-hidden="true" /><span>{labels.safety} <Link href="/privacy-policy">{labels.privacy}</Link> · <Link href="/ai-astrologer">{labels.full}</Link></span></div>
