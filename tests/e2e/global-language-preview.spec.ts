@@ -23,6 +23,8 @@ test("Tamil regional preview is rendered in the actual header and home, with man
  await expect(page.getByText(/Draft translation preview:/)).toContainText("العربية");
  await expect(page.locator(".nx-a-actions").getByRole("link").first()).toContainText("خريطة ميلاد مجانية");
  await expect(page.locator(".nx-ed-cosmos-copy .nx-ed-eyebrow")).toHaveText("اليوم ودائرة الأبراج");
+ await expect(page.locator('.nx-ed-zodiac-grid a[href="/horoscope/aries"] .nx-royal-zodiac-label')).toHaveText("الحمل");
+ await expect(page.locator('.nx-ed-zodiac-grid a[href="/horoscope/pisces"] .nx-royal-zodiac-label')).toHaveText("الحوت");
  await page.reload();
  await expect(page.getByText(/Draft translation preview:/)).toContainText("العربية");
  const reopened=await menu(page);
