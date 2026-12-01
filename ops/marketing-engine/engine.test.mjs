@@ -19,3 +19,36 @@ test("image header checked",()=>{const b=Buffer.alloc(25);Buffer.from([137,80,78
 test("mocked execution persists draft and ledger; duplicate never calls provider",async()=>{const d=await mkdtemp(join(tmpdir(),"nx-marketing-"));let calls=0;const fake=async(url,opts)=>{calls++;assert.equal(url,"https://api.openai.com/v1/responses");assert.equal(opts.redirect,"error");return {ok:true,json:async()=>good};};try{const out=await runJob({job,grant,dir:d,apiKey:key,fetcher:fake,now});const draft=JSON.parse(await readFile(join(d,out.id+".json"),"utf8"));assert.equal(draft.status,"DRAFT_REQUIRES_REVIEW");assert.equal(draft.usage.input_tokens,400);assert.ok(!(await readFile(join(d,"ledger.json"),"utf8")).includes(key));await assert.rejects(()=>runJob({job,grant,dir:d,apiKey:key,fetcher:fake,now}));assert.equal(calls,1);}finally{await rm(d,{recursive:true,force:true});}});
 test("HTTP failure locks reserve without leaking raw response and forbids another job",async()=>{const d=await mkdtemp(join(tmpdir(),"nx-marketing-"));let calls=0;const fake=async()=>{calls++;return {ok:false,status:429,json:async()=>{throw Error("should not read");}};};try{await assert.rejects(()=>runJob({job,grant,dir:d,apiKey:key,fetcher:fake,now}),/OpenAI HTTP 429/);const l=JSON.parse(await readFile(join(d,"ledger.json"),"utf8"));assert.equal(l[0].status,"unknown");await assert.rejects(()=>runJob({job:{...job,id:"qa-two"},grant,dir:d,apiKey:key,fetcher:fake,now}),/Unreconciled/);assert.equal(calls,1);}finally{await rm(d,{recursive:true,force:true});}});
 test("missing approval makes zero network calls",async()=>{const d=await mkdtemp(join(tmpdir(),"nx-marketing-"));let calls=0;try{await assert.rejects(()=>runJob({job,grant:{...grant,enabled:false},dir:d,apiKey:key,fetcher:async()=>{calls++;},now}));assert.equal(calls,0);}finally{await rm(d,{recursive:true,force:true});}});
+
+const single={...grant,mode:"owner-approved-one-shot-credit-test",ownerApprovedOneShot:true,hardSpendLimitConfigured:false,approvedDailyCapCents:5,approvedCycleCapCents:5,allowedJobId:"seo-numerology-en",observedBilling:"FREE_TRIAL_ADD_PAYMENT_DETAILS"};
+const singleJob={...job,id:"seo-numerology-en"};
+test("single credit acceptance limited to one exact SEO job and five-cent reserve",()=>{
+  const e=reserve(singleJob,single,[],now);
+  assert.equal(e.reservedCents,5);
+  assert.throws(()=>reserve(job,single,[],now));
+  assert.throws(()=>reserve({...singleJob,channel:"image"},single,[],now));
+  assert.throws(()=>reserve(singleJob,single,[{...e,status:"completed"}],now));
+  assert.throws(()=>validateGrant({...single,approvedDailyCapCents:6},now));
+  assert.throws(()=>validateGrant({...single,noPaidBillingOrBalance:false},now));
+  assert.throws(()=>validateGrant({...single,verifiedAt:"2026-11-29T00:00:00Z"},now));
+  assert.throws(()=>validateGrant({...single,mode:"recurring"},now));
+});
+test("one-shot actual-shape response records provider id and limits inference, duplicate stops before network",async()=>{
+  const d=await mkdtemp(join(tmpdir(),"nx-credit-one-shot-"));let calls=0;
+  const actualShape={...good,id:"resp_test_fixture",model:"gpt-6.1-terra"};
+  try{
+    const fake=async(url,opts)=>{calls++;const b=JSON.parse(opts.body);assert.equal(b.max_output_tokens,768);assert.equal(b.service_tier,"default");assert.equal(b.tools,undefined);assert.equal(b.store,false);return {ok:true,json:async()=>actualShape};};
+    const out=await runJob({job:singleJob,grant:single,dir:d,apiKey:key,fetcher:fake,now});
+    const result=JSON.parse(await readFile(join(d,out.id+".json"),"utf8"));
+    assert.equal(result.providerResponseId,"resp_test_fixture");
+    await assert.rejects(()=>runJob({job:singleJob,grant:single,dir:d,apiKey:key,fetcher:fake,now}));
+    assert.equal(calls,1);
+  }finally{await rm(d,{recursive:true,force:true});}
+});
+test("one-shot incomplete usage fails closed and retains reservation",async()=>{
+  const d=await mkdtemp(join(tmpdir(),"nx-credit-fail-"));
+  try{
+    await assert.rejects(()=>runJob({job:singleJob,grant:single,dir:d,apiKey:key,fetcher:async()=>({ok:true,json:async()=>({...good,id:"resp_test_fixture",model:"gpt-6.1-terra",usage:{input_tokens:400,output_tokens:769}})}),now}));
+    const ledger=JSON.parse(await readFile(join(d,"ledger.json"),"utf8"));assert.equal(ledger[0].status,"unknown");
+  }finally{await rm(d,{recursive:true,force:true});}
+});

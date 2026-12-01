@@ -1,16 +1,11 @@
 {
-  "framework": "nextjs",
-  "buildCommand": "prisma generate && next build",
-  "installCommand": "npm ci",
-  "outputDirectory": ".next",
+  "framework": null,
+  "buildCommand": "node --test ops/marketing-engine/engine.test.mjs && node ops/marketing-engine/live-acceptance.mjs",
+  "installCommand": "echo 'Isolated marketing QA; no dependencies'",
+  "outputDirectory": "ops/marketing-engine/.acceptance-public",
   "regions": [
     "bom1"
   ],
-  "env": {
-    "NEXT_PUBLIC_APP_NAME": "Naksharix",
-    "NEXT_PUBLIC_APP_URL": "https://www.naksharix.com",
-    "AI_ASTROLOGER_ENABLED": "true"
-  },
   "headers": [
     {
       "source": "/(.*)",
@@ -32,24 +27,6 @@
           "value": "camera=(), microphone=(self), geolocation=(self)"
         }
       ]
-    }
-  ],
-  "crons": [
-    {
-      "path": "/api/panchang",
-      "schedule": "0 0 * * *"
-    },
-    {
-      "path": "/api/cron/production-health",
-      "schedule": "17 4 * * *"
-    },
-    {
-      "path": "/api/cron/daily-recovery",
-      "schedule": "23 3 * * *"
-    },
-    {
-      "path": "/api/cron/report-delivery",
-      "schedule": "7 2 * * *"
     }
   ],
   "git": {

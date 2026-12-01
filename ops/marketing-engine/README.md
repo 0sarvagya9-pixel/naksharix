@@ -29,3 +29,6 @@ OpenSEO project 47b1ffe8-221c-46cd-96b9-bed7a616652f: connected, free GSC proper
 
 ## QA
 Offline tests use injected fake responses only; they verify guard behavior, not real model outputs, account balance, or external delivery. Initial queue is seeded from real data; all assets remain drafts until reviewed. Existing production deployment is unaffected. The branch disables Vercel automatic deployment for itself.
+
+## Single live acceptance (01 Dec 2026)
+The owner provided a $22 free-trial grant screenshot (expiry 04 Dec 2026), and separately verified the existing key with a successful direct Responses API call. The spending-limit switch was absent. A distinct manual preview-only text acceptance is allowed with one fixed SEO job, five-cent local reserve, current standard prices, 768 output tokens, no tools, no retry, and exact SHA permit. It uses the existing sensitive branch-scoped environment variable. The test is not a general spend-limit bypass; normal recurring jobs remain blocked without verified hard-limit or a separately approved and verified replacement policy. The permit must be disabled after the one deployment. No secrets or marketing drafts are published by this build. Actual grant deductions are not proven by token estimates. The ledger is private to the single build; do not reuse/redeploy the live permit.
