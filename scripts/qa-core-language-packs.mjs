@@ -25,4 +25,15 @@ for(const locale of ["ta","bn","mr","te","gu","kn","ml","pa","as","or","ur","ar"
  assert.ok(Object.hasOwn(core.packs,locale),locale+" missing seed pack");
  assert.ok(core.packs[locale].disclaimer.length>20,locale+" missing disclaimer");
 }
-console.log(JSON.stringify({result:"CORE_PACK_STRUCTURE_PASS",packs:Object.keys(core.packs).length,previewLocales:previewLocales.length,checkedStrings:checked,independentNativeReview:0}));
+const zodiac=JSON.parse(fs.readFileSync("lib/localization/zodiac-language-packs.json","utf8"));
+assert.equal(zodiac.reviewStatus,"DRAFT_NATIVE_REVIEW_REQUIRED");
+assert.deepEqual(Object.keys(zodiac.packs).sort(),Object.keys(core.packs).sort());
+assert.equal(new Set(zodiac.signs).size,12);
+let zodiacNames=0;
+for(const [locale,copy] of Object.entries(zodiac.packs)){
+ assert.deepEqual(Object.keys(copy).sort(),[...zodiac.signs].sort(),locale);
+ assert.equal(new Set(Object.values(copy)).size,12,locale+" duplicate zodiac names");
+ for(const sign of zodiac.signs){assert.ok(typeof copy[sign]==="string"&&copy[sign].trim()&&!copy[sign].includes("\uFFFD"));zodiacNames++;}
+}
+assert.equal(zodiacNames,516);
+console.log(JSON.stringify({zodiacNames,result:"CORE_PACK_STRUCTURE_PASS",packs:Object.keys(core.packs).length,previewLocales:previewLocales.length,checkedStrings:checked,independentNativeReview:0}));
