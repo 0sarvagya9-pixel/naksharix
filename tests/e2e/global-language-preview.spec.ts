@@ -11,9 +11,13 @@ async function menu(page:Page){
   return page.getByRole("dialog",{name:"Choose your language"});
 }
 
-test("Tamil regional preview is rendered in the actual header and home, with manual Arabic override",async({page,context})=>{
- await context.setExtraHTTPHeaders({"Accept-Language":"ta-IN, en;q=0.4","x-vercel-ip-country":"IN","x-vercel-ip-country-region":"TN"});
+test.describe("Tamil browser locale",()=>{
+ test.use({locale:"ta-IN"});
+ test("Tamil regional preview is rendered in the actual header and home, with manual Arabic override",async({page,context})=>{
+ await context.setExtraHTTPHeaders({"x-vercel-ip-country":"IN","x-vercel-ip-country-region":"TN"});
+ await context.addCookies([{name:"naksharix-preview-language",value:"invalid-old-locale",url:process.env.PLAYWRIGHT_BASE_URL??"http://127.0.0.1:3000"}]);
  await page.goto("/");
+ expect(await page.evaluate(()=>navigator.language)).toBe("ta-IN");
  await expect(page.getByText(/Draft translation preview:/)).toContainText("தமிழ்");
  await expect(page.locator(".nx-a-actions").getByRole("link").first()).toContainText("இலவச ஜாதகத்தை உருவாக்குங்கள்");
  const dialog=await menu(page);
@@ -32,11 +36,16 @@ test("Tamil regional preview is rendered in the actual header and home, with man
  await page.reload();
  await expect(page.getByText(/Draft translation preview:/)).toContainText("العربية");
  const reopened=await menu(page);
+ await expect(reopened.getByText("Draft preference on this device",{exact:true})).toBeVisible();
  await reopened.getByRole("searchbox",{name:"Search languages"}).fill("English");
  await reopened.locator('[data-language-option="en"]').click();
  await expect(page.getByText(/Draft translation preview:/)).toHaveCount(0);
  await expect(page.locator(".nx-a-actions").getByRole("link").first()).toContainText("Create Free Kundli");
  await expect(page.locator(".nx-ed-zodiac-grid a")).toHaveCount(12);
+ const reset=await menu(page);
+ await reset.getByRole("button",{name:"Use automatic detection",exact:true}).click();
+ await expect(page.getByText(/Draft translation preview:/)).toContainText("தமிழ்");
+ });
 });
 
 test("explicit Hindi SEO route is never replaced by an Arabic preference",async({page,context})=>{

@@ -21,7 +21,7 @@ function languageCode(locale: Locale) {
 }
 
 export function LanguageSwitcher({ className }: { className?: string }) {
-  const { locale, setLocale, recommendation, hasManualPreference, preferenceSync, resetLocale, preview, previewEnabled, previewCodes, setPreviewLocale } = useLanguage();
+  const { locale, setLocale, recommendation, hasManualPreference, preferenceSync, resetLocale, preview, previewManualPreference, previewEnabled, previewCodes, setPreviewLocale } = useLanguage();
   const selectedCode=preview?.code??locale;
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -125,7 +125,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
               className={cn("flex-1 rounded-md px-1 py-2 text-xs font-semibold",filter===id?"bg-[#7d2735] text-white":"bg-[#f8eadb] text-[#6e2837]")}>{label}</button>)}
         </div>
         <p className="mb-1 text-xs text-[#79564f]" aria-live="polite">{entries.length} languages • Unreleased translations are clearly marked.</p>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#ead6c0] pt-2"><button type="button" onClick={()=>{resetLocale();close(true);}} className="text-xs font-semibold underline underline-offset-2 text-[#7d2735]" lang={preview?.code} dir={preview?.direction}>{preview?.copy.automaticLanguage??"Use automatic detection"}</button><span aria-live="polite" className="text-[11px] text-[#79564f]">{preferenceSync==="synced"?"Saved to account":preferenceSync==="saving"?"Saving preference":preferenceSync==="unavailable"?"Saved on this device only":hasManualPreference?"Manual preference":"Automatic"}</span></div>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#ead6c0] pt-2"><button type="button" onClick={()=>{resetLocale();close(true);}} className="text-xs font-semibold underline underline-offset-2 text-[#7d2735]" lang={preview?.code} dir={preview?.direction}>{preview?.copy.automaticLanguage??"Use automatic detection"}</button><span aria-live="polite" className="text-[11px] text-[#79564f]">{preview?(previewManualPreference?"Draft preference on this device":"Automatic draft preview"):preferenceSync==="synced"?"Saved to account":preferenceSync==="saving"?"Saving preference":preferenceSync==="unavailable"?"Saved on this device only":hasManualPreference?"Manual preference":"Automatic"}</span></div>
         <div role="listbox" aria-label="Language options" className="max-h-[min(45vh,24rem)] overflow-y-auto overscroll-contain pr-1">
           {groups.map(group=>{
             const list=group.id==="available" ? ["en","hi","hinglish"].flatMap(code=>entries.filter(entry=>entry.code===code)) : entries.filter(entry=>entry.group===group.id&&!existingLocale(entry.code));

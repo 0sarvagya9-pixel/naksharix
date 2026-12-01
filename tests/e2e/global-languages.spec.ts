@@ -1,5 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
+// Browser locale controls the real Accept-Language header and navigator.language.
+test.use({ locale: "hi-IN" });
+
 async function openLanguage(page:Page) {
   let trigger=page.getByRole("button",{name:"Language",exact:true}).filter({visible:true});
   if(!await trigger.count()) {
@@ -14,8 +17,9 @@ async function openLanguage(page:Page) {
 }
 
 test("regional recommendation, complete catalog, manual override and persistence",async({page,context})=>{
-  await context.setExtraHTTPHeaders({"Accept-Language":"hi-IN, en;q=0.8","x-vercel-ip-country":"IN","x-vercel-ip-country-region":"MP"});
+  await context.setExtraHTTPHeaders({"x-vercel-ip-country":"IN","x-vercel-ip-country-region":"MP"});
   await page.goto("/reports");
+  expect(await page.evaluate(()=>navigator.language)).toBe("hi-IN");
   const dialog=await openLanguage(page);
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText("144 languages • Unreleased translations are clearly marked.",{exact:true})).toBeVisible();
@@ -55,9 +59,9 @@ test("zodiac artwork retains its full original image and uses artwork extension 
   await info.attach("zodiac-panel",{body:await panel.screenshot(),contentType:"image/png"});
 });
 
-test("Hindi zodiac section changes labels but preserves all sign destinations",async({page,context})=>{
-  await context.setExtraHTTPHeaders({"Accept-Language":"hi-IN"});
+test("Hindi zodiac section changes labels but preserves all sign destinations",async({page})=>{
   await page.goto("/");
+  expect(await page.evaluate(()=>navigator.language)).toBe("hi-IN");
   const grid=page.locator(".nx-ed-zodiac-grid");
   await expect(grid.locator('a[href="/horoscope/aries"]')).toHaveAccessibleName("मेष राशिफल");
   await expect(grid.locator('a[href="/horoscope/pisces"]')).toHaveAccessibleName("मीन राशिफल");

@@ -19,6 +19,7 @@ type LanguageContextValue = {
   preferenceSync: "local" | "saving" | "synced" | "unavailable";
   resetLocale: () => void;
   preview?: LanguagePreview;
+  previewManualPreference: boolean;
   previewEnabled: boolean;
   previewCodes: readonly string[];
   setPreviewLocale: (code: string) => void;
@@ -31,7 +32,7 @@ function existingLocale(value:unknown):Locale|undefined {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children, initialLocale = "en", routeLocale, documentLanguage = "en", recommendation, mayBeSignedIn=false, previewEnabled=false, previewCodes=[], preview }: { children: React.ReactNode; initialLocale?: Locale; routeLocale?: Locale; documentLanguage?: string; recommendation?: RegionalRecommendation; mayBeSignedIn?: boolean; previewEnabled?: boolean; previewCodes?: readonly string[]; preview?: LanguagePreview }) {
+export function LanguageProvider({ children, initialLocale = "en", routeLocale, documentLanguage = "en", recommendation, mayBeSignedIn=false, previewEnabled=false, previewCodes=[], preview, previewManualPreference=false }: { children: React.ReactNode; initialLocale?: Locale; routeLocale?: Locale; documentLanguage?: string; recommendation?: RegionalRecommendation; mayBeSignedIn?: boolean; previewEnabled?: boolean; previewCodes?: readonly string[]; preview?: LanguagePreview; previewManualPreference?: boolean }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const localeRef = useRef<Locale>(initialLocale);
   const [hasManualPreference, setHasManualPreference] = useState(Boolean(recommendation?.hasPreference));
@@ -164,10 +165,11 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
     preferenceSync,
     resetLocale,
     preview,
+    previewManualPreference,
     previewEnabled,
     previewCodes,
     setPreviewLocale
-  }), [locale,router,updateLocale,recommendation,hasManualPreference,preferenceSync,resetLocale,saveAccountPreference,preview,previewEnabled,previewCodes,setPreviewLocale,clearPreview]);
+  }), [locale,router,updateLocale,recommendation,hasManualPreference,preferenceSync,resetLocale,saveAccountPreference,preview,previewManualPreference,previewEnabled,previewCodes,setPreviewLocale,clearPreview]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

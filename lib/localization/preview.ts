@@ -31,3 +31,12 @@ export function getCoreLanguagePreview(value:unknown):LanguagePreview|undefined 
   if(!Object.hasOwn(signs,code)||!zodiac.signs.every(sign=>Boolean(signs[code][sign as ZodiacSlug])))return undefined;
   return {code,direction:entry.direction,nativeName:entry.nativeName,copy,signs:signs[code]};
 }
+
+/** One shared resolver for layout and server content. A stale draft cookie must not
+ * suppress automatic regional detection. Published routes remain authoritative. */
+export function resolveCoreLanguagePreview(input:{enabled:boolean;dedicated:boolean;savedPreview?:string;suggested?:string;hasPreference:boolean}){
+  if(!input.enabled||input.dedicated)return {preview:undefined,manual:false};
+  const explicit=getCoreLanguagePreview(input.savedPreview);
+  if(explicit)return {preview:explicit,manual:true};
+  return {preview:input.hasPreference?undefined:getCoreLanguagePreview(input.suggested),manual:false};
+}
