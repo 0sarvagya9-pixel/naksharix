@@ -22,7 +22,7 @@ export function createPublicCopy(locale:string,preview:LanguagePreview|undefined
   const attrs=(source:string)=>{
     if(!previewEnabled)return {}; // Preserve the legacy document language in production.
     const translated=tx(source)!==source;
-    return {lang:translated?active:/[\u0900-\u097F]/u.test(source)?"hi":"en",dir:translated?(activePreview?.direction??"ltr"):"ltr"} as const;
+    return {lang:translated?(active==="hinglish"?"hi-Latn":active):/[\u0900-\u097F]/u.test(source)?"hi":"en",dir:translated?(activePreview?.direction??"ltr"):"ltr"} as const;
   };
   return {tx,attrs};
 }

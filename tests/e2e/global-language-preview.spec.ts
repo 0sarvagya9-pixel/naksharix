@@ -151,3 +151,18 @@ test("unhydrated report language is disabled in server-rendered HTML",async({req
  expect(tag).toContain('data-report-locale-ready="false"');
  expect(tag).toMatch(/\bdisabled(?:=""|\s|>)/);
 });
+
+test("Hinglish public copy appears across homepage, Kundli and reports in preview",async({page,context})=>{
+ const url=process.env.PLAYWRIGHT_BASE_URL??"http://127.0.0.1:3000";
+ await context.addCookies([{name:"naksharix-language",value:"hinglish",url}]);
+ await page.goto("/");
+ await expect(page.locator("#nx-a-services")).toHaveText("Hamari mukhya services");
+ await page.goto("/kundli");
+ await expect(page.locator("h1")).toHaveText("Free Kundli Generator");
+ const reportLanguage=page.locator('select[data-field="locale"]');
+ await expect(reportLanguage).toHaveAttribute("data-report-locale-ready","true");
+ await expect(reportLanguage).toHaveValue("hinglish");
+ await page.goto("/reports");
+ await expect(page.locator("h1")).toHaveText("Premium Jyotish Reports");
+ await expect(page.getByText("Teen reports tak compare karein",{exact:true})).toBeVisible();
+});

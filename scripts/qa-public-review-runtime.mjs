@@ -23,3 +23,15 @@ assert.equal(mod.exports.createPublicCopy("en",preview,false).tx("Explore more")
 assert.equal(mod.exports.createPublicCopy("en",undefined,true).tx("Explore more"),"Explore more");
 assert.equal(mod.exports.createPublicCopy("en",preview,true).tx("Unknown source label"),"Unknown source label");
 console.log(JSON.stringify({result:"PUBLIC_REVIEW_RUNTIME_PASS",syntheticChecks:4,reviewedEntries:reviewedCount,releaseAuthorized:false}));
+
+const hinglish=mod.exports.createPublicCopy("hinglish",undefined,true);
+const legacyProduction=mod.exports.createPublicCopy("hinglish",undefined,false);
+for(const [source,translated] of Object.entries(data.packs.hinglish)){
+ assert.equal(hinglish.tx(source),translated);
+ assert.equal(legacyProduction.tx(source),source);
+ if(translated!==source)assert.equal(hinglish.attrs(source).lang,"hi-Latn");
+}
+assert.equal(hinglish.tx("Our key services"),"Hamari mukhya services");
+assert.equal(hinglish.tx("Report language"),"Report ki bhasha");
+assert.equal(hinglish.tx("Unknown dynamic content"),"Unknown dynamic content");
+console.log(JSON.stringify({result:"HINGLISH_PUBLIC_RUNTIME_PASS",sourceKeys:Object.keys(data.packs.hinglish).length,productionDraftLeak:false}));

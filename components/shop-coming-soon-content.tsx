@@ -14,9 +14,10 @@ import {createPublicCopy,translateDisplayRecord} from "@/lib/localization/public
 import { categoryLabel, shopCategories, type ShopProduct } from "@/lib/manual-catalogue";
 
 export function ShopComingSoonContent({ initialProducts }: { initialProducts: ShopProduct[] }) {
-  const { locale,preview } = useLanguage();
-  const {tx}=createPublicCopy(locale,preview,Boolean(preview));
-  const labels = translateDisplayRecord(shopLabels(preview?"en":locale),tx);
+  const { locale,preview,previewEnabled } = useLanguage();
+  const draftDisplay=Boolean(preview)||(previewEnabled&&locale==="hinglish");
+  const {tx}=createPublicCopy(locale,preview,previewEnabled);
+  const labels = translateDisplayRecord(shopLabels(draftDisplay?"en":locale),tx);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
 
@@ -36,7 +37,7 @@ export function ShopComingSoonContent({ initialProducts }: { initialProducts: Sh
         <div className="nx-gallery-shop-intro">
           <p>{tx("BROWSE BY INTENTION & CATEGORY")}</p>
           <h1>{labels.title}</h1>
-          <h2>{preview?tx("Discover spiritual essentials"):locale === "hi" ? "आध्यात्मिक वस्तुएँ देखें" : "Discover spiritual essentials"}</h2>
+          <h2>{draftDisplay?tx("Discover spiritual essentials"):locale === "hi" ? "आध्यात्मिक वस्तुएँ देखें" : "Discover spiritual essentials"}</h2>
           <a href="#shop-information">{tx("Buying guidance")}</a>
         </div>
         <div id="catalogue" className="mt-8 rounded-2xl border border-[#ecd7c3] bg-white p-4">
@@ -47,7 +48,7 @@ export function ShopComingSoonContent({ initialProducts }: { initialProducts: Sh
             </div>
             <select aria-label={labels.categoryLabel} value={category} onChange={(event) => setCategory(event.target.value)} className="h-10 rounded-md border border-[#ecd7c3] bg-white px-3 text-sm text-[#402831]">
               <option value="all">{labels.allCategories}</option>
-              {shopCategories.map((item) => <option key={item.key} value={item.key}>{preview?tx(item.en):item[locale]}</option>)}
+              {shopCategories.map((item) => <option key={item.key} value={item.key}>{draftDisplay?tx(item.en):item[locale]}</option>)}
             </select>
           </div>
         </div>
@@ -67,7 +68,7 @@ export function ShopComingSoonContent({ initialProducts }: { initialProducts: Sh
                 </div>
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8c2e3b]">{preview?tx(categoryLabel(product.category,"en")):categoryLabel(product.category, locale)}</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8c2e3b]">{draftDisplay?tx(categoryLabel(product.category,"en")):categoryLabel(product.category, locale)}</p>
                     <h2 className="mt-2 font-cinzel text-2xl font-bold text-[#402831]"><Link href={"/shop/"+encodeURIComponent(product.slug)} className="hover:text-[#f4c87d]">{product.name[locale]}</Link></h2>
                   </div>
                   <PackageSearch className="h-6 w-6 shrink-0 text-[#8c2e3b]" />

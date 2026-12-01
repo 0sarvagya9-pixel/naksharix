@@ -18,6 +18,12 @@ for(const [locale,copy] of Object.entries(data.packs)){
     entries++;
   }
 }
+const hinglish=data.packs.hinglish;
+assert.deepEqual(Object.keys(hinglish).sort(),Object.keys(data.packs.hi).sort(),"Complete exact public Hinglish source inventory");
+assert.ok(Object.values(hinglish).every(text=>!/[\u0900-\u097F]/u.test(text)),"Hinglish public copy must use Roman script");
+const hinglishChanged=Object.keys(hinglish).filter(key=>hinglish[key]!==key).length;
+assert.ok(hinglishChanged>=350,"Hinglish must be actual authored copy, not English identity fill");
+console.log(JSON.stringify({result:"HINGLISH_PUBLIC_SOURCE_COVERAGE_PASS",sourceKeys:Object.keys(hinglish).length,changed:hinglishChanged,retainedTerms:Object.keys(hinglish).length-hinglishChanged,independentNativeReview:0}));
 const expansion=JSON.parse(read("lib/localization/public-copy-expansion.json"));
 const approvedSources=new Set(Object.values(data.packs).flatMap(pack=>Object.keys(pack)));
 assert.equal(expansion.status,"DRAFT_NATIVE_REVIEW_REQUIRED");

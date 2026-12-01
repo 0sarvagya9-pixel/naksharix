@@ -18,9 +18,10 @@ import { automaticReportPublicPreview } from "@/lib/reports/public-preview";
 import { ReportComparison } from "@/components/report-comparison";
 import {reportSurfaceCopy} from "@/lib/reports/public-intake";
 export function ReportsContent({manualOfferings,automaticDelivery=false}:{automaticDelivery?:boolean;manualOfferings:Record<string,{pricePaise:number;deliveryDays:number|null;note:string}>}) {
-  const { locale,preview } = useLanguage();
-  const {tx}=createPublicCopy(locale,preview,Boolean(preview));
-  const baseLocale=preview?"en":locale;
+  const { locale,preview,previewEnabled } = useLanguage();
+  const draftDisplay=Boolean(preview)||(previewEnabled&&locale==="hinglish");
+  const {tx}=createPublicCopy(locale,preview,previewEnabled);
+  const baseLocale=draftDisplay?"en":locale;
   const [comparisonHydrated,setComparisonHydrated]=useState(false);
   useEffect(()=>setComparisonHydrated(true),[]);
   const labels = translateDisplayRecord(reportLabels(baseLocale),tx),surface=translateDisplayRecord(reportSurfaceCopy[baseLocale],tx);
@@ -37,7 +38,7 @@ export function ReportsContent({manualOfferings,automaticDelivery=false}:{automa
           <a href="#report-information">{surface.how}</a>
         </div>
         <details className="mt-2 rounded-xl border border-[#e7d8be] bg-white px-3 py-2 sm:px-4" id="compare-reports" data-hydrated={comparisonHydrated ? "true" : "false"}>
-          <summary tabIndex={0} className="min-h-10 cursor-pointer py-2 text-sm font-semibold text-[#70283d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{preview?tx("Compare up to three reports"):locale === "hi" ? "अधिकतम तीन रिपोर्ट की तुलना करें" : locale==="hinglish"?"Teen reports tak compare karein":"Compare up to three reports"}</summary>
+          <summary tabIndex={0} className="min-h-10 cursor-pointer py-2 text-sm font-semibold text-[#70283d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{draftDisplay?tx("Compare up to three reports"):locale === "hi" ? "अधिकतम तीन रिपोर्ट की तुलना करें" : locale==="hinglish"?"Teen reports tak compare karein":"Compare up to three reports"}</summary>
           <ReportComparison/>
         </details>
         <div id="report-catalogue" className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -59,7 +60,7 @@ export function ReportsContent({manualOfferings,automaticDelivery=false}:{automa
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#b8862e]">{report.category}</p>
-                      <h2 className="mt-2 font-cinzel text-2xl font-bold text-[#372630]">{preview?tx(report.name.en):report.name[locale]}</h2>
+                      <h2 className="mt-2 font-cinzel text-2xl font-bold text-[#372630]">{draftDisplay?tx(report.name.en):report.name[locale]}</h2>
                     </div>
                     <FileText className="h-5 w-5 shrink-0 text-[#b8862e]" />
                   </div>
