@@ -75,3 +75,24 @@ test("batch records one live-shaped text receipt; repeat and failure block extra
     assert.equal(calls,1);
   }finally{await rm(d,{recursive:true,force:true});}
 });
+
+const continuationIds=["partnership-wedding-editorial","conversion-yearly-report","analytics-priority-review","video-numerology-explainer-rev1","creative-kundli-editorial"];
+const prior=["seo-numerology-en","social-love-horoscope","seo-hindi-kundli","aeo-dasha-education","email-report-discovery","video-numerology-explainer"];
+const continuationGrant={...grant,mode:"owner-approved-credit-continuation",ownerApprovedContinuation:true,hardSpendLimitConfigured:false,approvedDailyCapCents:75,approvedCycleCapCents:75,observedBilling:"FREE_TRIAL_ADD_PAYMENT_DETAILS",allowedJobIds:continuationIds,priorEvidence:"dpl_CXcjnFdbf7EyUHwAgXkGBpkpDiok"};
+const inherited=prior.map((jobId,i)=>({cycleId:grant.cycleId,day:"2026-11-30",jobId,reservedCents:5,status:i===5?"unknown":"completed",inherited:true}));
+test("continuation retains prior 30-cent reserve and quarantines original failure",()=>{
+  const next={...job,id:continuationIds[0]};
+  assert.equal(reserve(next,continuationGrant,inherited,now).reservedCents,5);
+  assert.throws(()=>reserve({...job,id:prior[5]},continuationGrant,inherited,now));
+  assert.throws(()=>reserve(next,continuationGrant,inherited.slice(0,5),now));
+  assert.throws(()=>reserve(next,continuationGrant,inherited.map((e,i)=>i===5?{...e,reservedCents:1}:e),now));
+  assert.throws(()=>reserve(next,continuationGrant,[...inherited,{...inherited[0],jobId:continuationIds[1],status:"unknown"}],now));
+  assert.throws(()=>validateGrant({...continuationGrant,priorEvidence:"wrong"},now));
+  assert.throws(()=>validateGrant({...continuationGrant,mode:"recurring"},now));
+});
+test("continuation maximum 75 cents includes uncertain old reservation",()=>{
+  const done=continuationIds.slice(0,4).map(jobId=>({...inherited[0],jobId,inherited:false,status:"completed"}));
+  const next={...job,id:continuationIds[4],channel:"image"};
+  assert.equal(reserve(next,continuationGrant,[...inherited,...done],now).reservedCents,25);
+  assert.throws(()=>reserve(next,{...continuationGrant,remainingCents:74},[...inherited,...done],now));
+});
