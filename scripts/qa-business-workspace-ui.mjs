@@ -9,7 +9,7 @@ const {chromium}=require("playwright"),{expect}=require("@playwright/test");
 const baseline=process.env.BUSINESS_UI_BASELINE;
 if(baseline&&!/^[a-f0-9]{7,40}$/.test(baseline))throw Error("Use an immutable local Git revision");
 const changed=["components/business-workspace.tsx","components/admin-business-integrations.tsx","components/admin-portal-sidebar.tsx","app/business-workspace/page.tsx","app/admin/business-integrations/page.tsx"];
-const files=[...changed,"components/ui/input.tsx","components/language-provider.tsx","lib/i18n.ts","lib/i18n-safe-overrides.ts","lib/business-integrations/contract.ts","lib/business-integrations/workspace-copy.ts"];
+const files=[...changed,"components/ui/input.tsx","components/language-provider.tsx","lib/global-languages.mjs","lib/i18n.ts","lib/i18n-safe-overrides.ts","lib/business-integrations/contract.ts","lib/business-integrations/workspace-copy.ts"];
 const modules=files.map(file=>{
  const source=baseline&&changed.includes(file)?execFileSync("git",["show",baseline+":"+file],{encoding:"utf8"}):readFileSync(file,"utf8");
  const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;
