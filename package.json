@@ -8,8 +8,8 @@
     "npm": ">=10.0.0"
   },
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "prisma generate --schema=./prisma/schema.prisma && next build --webpack",
+    "dev": "node scripts/prepare-royal-zodiac-hd.mjs && next dev --webpack",
+    "build": "node scripts/prepare-royal-zodiac-hd.mjs && prisma generate --schema=./prisma/schema.prisma && next build --webpack",
     "start": "next start",
     "start:standalone": "node .next/standalone/server.js",
     "start:prod": "npm run start:standalone",
@@ -59,7 +59,7 @@
     "db:migrate:dev-only": "prisma migrate dev",
     "db:deploy:reviewed-only": "prisma migrate deploy",
     "db:studio": "prisma studio",
-    "postinstall": "prisma generate",
+    "postinstall": "prisma generate && node scripts/prepare-royal-zodiac-hd.mjs",
     "qa:consultation-time": "node --experimental-strip-types scripts/qa-consultation-time.mjs",
     "qa:auth-redirect": "node --experimental-strip-types scripts/qa-auth-redirect.mjs",
     "qa:mobile-native": "node scripts/qa-mobile-native.mjs",
@@ -120,7 +120,8 @@
     "qa:business-white-label-migration": "node scripts/qa-business-white-label-migration.mjs",
     "qa:business-white-label-runtime": "node scripts/qa-business-white-label-runtime.mjs",
     "qa:business-white-label-defaults": "node scripts/qa-business-white-label-defaults.mjs",
-    "qa:business-white-label-pdfs": "node scripts/qa-business-white-label-pdfs.mjs"
+    "qa:business-white-label-pdfs": "node scripts/qa-business-white-label-pdfs.mjs",
+    "prepare:royal-zodiac": "node scripts/prepare-royal-zodiac-hd.mjs"
   },
   "dependencies": {
     "@auth/prisma-adapter": "2.11.3",

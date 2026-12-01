@@ -23,3 +23,5 @@ node_modules
 # Visual Studio local workspace/cache
 .vs/
 /artifacts/language-review/
+# Generated from hash-locked original native artwork before build
+/public/zodiac-signs/royal-v2/

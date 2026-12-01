@@ -20,12 +20,35 @@ async function assertGrid(page: Page, selector: string) {
     await expect(tile).toHaveAccessibleName(title(sign)+" horoscope");
     const art=tile.locator(".nx-royal-medallion");
     await expect(art).toHaveAttribute("data-zodiac-sign",sign);
+    // Native lazy images must intersect the viewport before requesting decode.
+    // isVisible() alone does not imply an image is in the viewport. Firefox
+    // rejects a premature decode, and WebKit can await a deferred request.
+    // Exercise the real user scroll; do not mutate loading or src in the test.
+    await art.scrollIntoViewIfNeeded();
     await expect(art).toBeVisible();
-    const sprite=await art.evaluate(el=>{const s=getComputedStyle(el);return {image:s.backgroundImage,size:s.backgroundSize,position:s.backgroundPosition,width:el.getBoundingClientRect().width}});
-    expect(sprite.image).toContain("/zodiac-signs/royal-medallions-v1.jpg");
-    expect(sprite.size).toBe("600% 200%");
-    expect(sprite.position).toBe(`${(i%6)*20}% ${i<6?0:100}%`);
-    expect(sprite.width).toBeGreaterThanOrEqual(30);
+    await expect(art).toBeInViewport({ratio:0.5});
+    await expect.poll(async()=>art.evaluate(el=>{
+      const img=el as HTMLImageElement;
+      return {complete:img.complete,width:img.naturalWidth,height:img.naturalHeight};
+    }),{message:"Actual loaded image for "+sign,timeout:15000}).toEqual({complete:true,width:352,height:352});
+    const image=await art.evaluate(async el=>{
+      const img=el as HTMLImageElement;await img.decode();
+      return {src:img.getAttribute("src"),width:img.naturalWidth,height:img.naturalHeight,rendered:img.getBoundingClientRect().width,background:getComputedStyle(img).backgroundImage};
+    });
+    expect(image.src).toBe("/zodiac-signs/royal-v2/"+sign+".webp");
+    expect([image.width,image.height]).toEqual([352,352]);
+    expect(image.background).toBe("none");
+    expect(image.rendered).toBeGreaterThanOrEqual(30);
+    expect(image.width/image.rendered).toBeGreaterThanOrEqual(2);
+    const label=tile.locator(".nx-royal-zodiac-label");
+    await expect(label).toHaveText(title(sign));
+    const metrics=await label.evaluate(el=>{
+      const range=document.createRange();range.selectNodeContents(el);
+      const rects=Array.from(range.getClientRects()).filter(r=>r.width>0&&r.height>0);
+      const tile=el.closest("a")!.getBoundingClientRect();
+      return {lines:rects.length,inside:rects.every(r=>r.left>=tile.left-1&&r.right<=tile.right+1),whiteSpace:getComputedStyle(el).whiteSpace};
+    });
+    expect(metrics,sign).toEqual({lines:1,inside:true,whiteSpace:"nowrap"});
     expect(await tile.locator("img[src$='.svg']").count()).toBe(0);
   }
 }
@@ -48,8 +71,8 @@ for(const theme of ["light","dark"] as const){
     const errors:string[]=[];page.on("pageerror",error=>errors.push(error.message));
     expect((await page.goto("/",{waitUntil:"domcontentloaded"}))?.status()).toBe(200);
     await themeReady(page,theme);await assertGrid(page,".nx-ed-zodiac-grid");
-    const asset=await page.evaluate(async()=>{const img=new Image();img.src="/zodiac-signs/royal-medallions-v1.jpg";await img.decode();return [img.naturalWidth,img.naturalHeight]});
-    expect(asset).toEqual([768,256]);
+    const asset=await page.evaluate(async()=>{const img=new Image();img.src="/zodiac-signs/royal-v2/temple.webp";await img.decode();return [img.naturalWidth,img.naturalHeight]});
+    expect(asset).toEqual([1672,941]);
     const homeShot=test.info().outputPath(`royal-home-${theme}.png`);
     await page.locator(".nx-ed-cosmos-split").screenshot({path:homeShot});
     await test.info().attach("royal-home",{path:homeShot,contentType:"image/png"});
@@ -64,7 +87,12 @@ for(const theme of ["light","dark"] as const){
       const root=page.locator(".nx-horoscope-detail");
       await expect(root).toHaveAttribute("data-horoscope-sign",sign);
       await expect(root.getByRole("heading",{level:1})).toHaveText(title(sign)+" Horoscope");
-      await expect(root.locator(".nx-horoscope-hero .nx-royal-medallion")).toHaveAttribute("data-zodiac-sign",sign);
+      const hero=root.locator(".nx-horoscope-hero .nx-royal-medallion");
+      await expect(hero).toHaveAttribute("data-zodiac-sign",sign);
+      const heroImage=await hero.evaluate(async el=>{const img=el as HTMLImageElement;await img.decode();return {width:img.naturalWidth,height:img.naturalHeight,rendered:img.getBoundingClientRect().width,src:img.getAttribute("src")}});
+      expect(heroImage.src).toBe("/zodiac-signs/royal-v2/"+sign+".webp");
+      expect([heroImage.width,heroImage.height]).toEqual([352,352]);
+      expect(heroImage.width/heroImage.rendered).toBeGreaterThanOrEqual(2);
       await expect(root.locator(".nx-horo-card")).toHaveCount(7);
       for(const name of names)await expect(root.getByRole("heading",{name,exact:true})).toBeVisible();
       await expect(root.getByRole("link",{name:"Generate Free Kundli Report"})).toHaveAttribute("href","/kundli");
@@ -89,3 +117,23 @@ for(const theme of ["light","dark"] as const){
     expect(errors).toEqual([]);
   });
 }
+
+test("HD artwork and uninterrupted sign names at Full HD and narrow viewports",async({page},info)=>{
+  test.setTimeout(180_000);
+  await page.addInitScript(()=>localStorage.setItem("naksharix-theme","light"));
+  const mobile=info.project.name==="webkit-iphone";
+  const sizes=mobile?[{width:390,height:844},{width:320,height:568}]:[{width:1920,height:1080},{width:1440,height:900},{width:1280,height:720}];
+  for(const size of sizes){
+    await page.setViewportSize(size);
+    expect((await page.goto("/",{waitUntil:"domcontentloaded"}))?.status()).toBe(200);
+    await themeReady(page,"light");await assertGrid(page,".nx-ed-zodiac-grid");
+    expect((await page.goto("/horoscope",{waitUntil:"domcontentloaded"}))?.status()).toBe(200);
+    await themeReady(page,"light");await assertGrid(page,".nx-royal-hub-grid");
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2)).toBe(true);
+    if(size.width===1920){
+      const shot=info.outputPath("full-hd-hub.png");
+      await page.locator(".nx-royal-hub-grid").screenshot({path:shot});
+      await info.attach("full-hd-zodiac-hub",{path:shot,contentType:"image/png"});
+    }
+  }
+});
