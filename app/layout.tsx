@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 import { seo } from "@/lib/seo";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
 import { resolveRegionalLanguage, existingLocale } from "@/lib/global-languages.mjs";
+import { languagePreviewEnabled, corePreviewCodes, getCoreLanguagePreview } from "@/lib/localization/preview";
 
 if (process.env.VERCEL_ENV === "production") validateProductionEnv();
 
@@ -83,6 +84,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const documentLanguage = routeLanguage ?? "en";
   const routeLocale = routeLanguage ? existingLocale(routeLanguage) : undefined;
   const initialLocale = recommendation.active;
+  const previewEnabled=languagePreviewEnabled();
+  const previewPreference=cookieStore.get("naksharix-preview-language")?.value;
+  const preview=!routeLanguage&&previewEnabled ? getCoreLanguagePreview(previewPreference ?? (recommendation.hasPreference ? undefined : recommendation.suggested)) : undefined;
   const mayBeSignedIn = [
     "__Host-naksharix_session", "naksharix_session",
     "authjs.session-token", "__Secure-authjs.session-token",
@@ -96,7 +100,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={htmlLang} suppressHydrationWarning>
       <body className={cn("naksh-page-bg font-sans", cinzel.variable, cinzelDecorative.variable, poppins.variable, inter.variable)}>
         <a href="#main-content" className="sr-only fixed left-4 top-4 z-[9999] rounded-lg bg-white px-4 py-3 font-semibold text-[#72273a] shadow-lg focus:not-sr-only focus:outline focus:outline-2 focus:outline-offset-2">Skip to main content</a>
-        <LanguageProvider initialLocale={initialLocale} routeLocale={routeLocale} documentLanguage={documentLanguage} recommendation={recommendation} mayBeSignedIn={mayBeSignedIn}>
+        <LanguageProvider initialLocale={initialLocale} routeLocale={routeLocale} documentLanguage={documentLanguage} recommendation={recommendation} mayBeSignedIn={mayBeSignedIn} previewEnabled={previewEnabled} previewCodes={previewEnabled?corePreviewCodes():[]} preview={preview}>
           <AppBackgroundScene />
           <PremiumGlassShell>
             <MainNav />
