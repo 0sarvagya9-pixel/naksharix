@@ -732,19 +732,49 @@ const expansionRules:Record<string,[string,string,string,string]>={
     "सूखा रखें और मुद्रित सतह व अन्य वस्तुएँ सुरक्षित रखें।"
   ]
 };
+/** Generated design concepts, never evidence of supplier inventory or stock. */
+export const shopConceptReferenceImages:Record<string,string[]>={
+  "nx-rose-quartz-bracelet": [
+    "/shop/concept-reference/rose-quartz-bracelet/01-hero.jpg",
+    "/shop/concept-reference/rose-quartz-bracelet/02-angle.jpg",
+    "/shop/concept-reference/rose-quartz-bracelet/03-pink-background.jpg",
+    "/shop/concept-reference/rose-quartz-bracelet/04-directional-light.jpg",
+    "/shop/concept-reference/rose-quartz-bracelet/05-warm-studio.jpg"
+  ],
+  "nx-tiger-eye-bracelet": [
+    "/shop/concept-reference/tiger-eye-bracelet/01-hero.jpg",
+    "/shop/concept-reference/tiger-eye-bracelet/02-angle.jpg",
+    "/shop/concept-reference/tiger-eye-bracelet/03-marble.jpg",
+    "/shop/concept-reference/tiger-eye-bracelet/04-studio.jpg",
+    "/shop/concept-reference/tiger-eye-bracelet/05-styled.jpg"
+  ],
+  "nx-green-aventurine-bracelet": [
+    "/shop/concept-reference/green-aventurine-bracelet/01-hero.jpg",
+    "/shop/concept-reference/green-aventurine-bracelet/02-angle.jpg",
+    "/shop/concept-reference/green-aventurine-bracelet/03-detail.jpg",
+    "/shop/concept-reference/green-aventurine-bracelet/04-alt.jpg",
+    "/shop/concept-reference/green-aventurine-bracelet/05-alt.jpg"
+  ],
+  "nx-7-chakra-bracelet": [
+    "/shop/concept-reference/7-chakra-bracelet/01-hero.jpg",
+    "/shop/concept-reference/7-chakra-bracelet/02-angle.jpg"
+  ]
+};
+export function hasConceptReferenceImage(product:Pick<ShopProduct,"imageUrl"|"galleryImages">){return [product.imageUrl,...(product.galleryImages||[]).map(photo=>photo.url)].some(url=>url.includes("/shop/concept-reference/"));}
 export const plannedShopProducts:ShopProduct[]=expansionGroups.flatMap(([category,purpose,items])=>items.map(([en,hi,description])=>{
  const slug="nx-"+en.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const rule=expansionRules[category],date="2026-12-02T00:00:00.000Z";
+ const references:ProductGalleryImage[]=(shopConceptReferenceImages[slug]||[]).map((url,index)=>({url,alt:"AI-generated "+en+" design reference "+(index+1)+"; not actual supplier inventory",imageRights:"OWNED",evidenceUrl:""}));
  return {id:"nx-exp-"+slug.slice(3),slug,category,purpose,name:{en,hi,hinglish:en},
  shortDescription:{en:"Planned "+description+".",hi:hi+" — प्रस्तावित उत्पाद।",hinglish:description+" — planned product."},
  longDescription:{en:"Planned catalogue item: "+description+". "+rule[0]+" Supplier specifications, exact photos, final price and availability must be confirmed before sale.",hi:hi+" — प्रस्तावित उत्पाद। "+rule[1]+" बिक्री से पहले वास्तविक फोटो, विक्रेता विवरण, कीमत और उपलब्धता की पुष्टि आवश्यक है।",hinglish:description+". "+rule[0]+" Sale se pehle actual photo, supplier details, final price aur availability verify karein."},
- imageUrl:"/shop/"+placeholderImageForCategory(category)+".svg",imageAlt:{en:"Illustrative category reference; exact "+en+" photo pending",hi:hi+" की वास्तविक फोटो बाकी है",hinglish:en+" actual photo pending"},
- galleryImages:[],unitPricePaise:null,priceLabel:{en:"Price pending",hi:"कीमत बाकी है",hinglish:"Price pending"},status:"inactive" as const,featured:false,tags:[category,"planned-launch"],
+ imageUrl:references[0]?.url||"/shop/"+placeholderImageForCategory(category)+".svg",imageAlt:{en:"Illustrative category reference; exact "+en+" photo pending",hi:hi+" की वास्तविक फोटो बाकी है",hinglish:en+" actual photo pending"},
+ galleryImages:references,unitPricePaise:null,priceLabel:{en:"Price pending",hi:"कीमत बाकी है",hinglish:"Price pending"},status:"inactive" as const,featured:false,tags:[category,"planned-launch"],
  howToUse:{en:rule[0],hi:rule[1],hinglish:rule[0]},careNote:{en:rule[2],hi:rule[3],hinglish:rule[2]},disclaimer:productDisclaimer(),createdAt:date,updatedAt:date};
 }));
 export function isExpansionProduct(product:Pick<ShopProduct,"id">){return product.id.startsWith("nx-exp-");}
 export function isPublicShopProduct(product:ShopProduct){return product.status==="active"||(isExpansionProduct(product)&&product.status==="inactive");}
-export function isOrderableShopProduct(product:ShopProduct){return product.status==="active"&&Number.isSafeInteger(product.unitPricePaise)&&(product.unitPricePaise??0)>=100&&(!isExpansionProduct(product)||validMerchantListing(product.merchantListing));}
+export function isOrderableShopProduct(product:ShopProduct){return product.status==="active"&&Number.isSafeInteger(product.unitPricePaise)&&(product.unitPricePaise??0)>=100&&(!isExpansionProduct(product)||(!hasConceptReferenceImage(product)&&validMerchantListing(product.merchantListing)));}
 export function mergePlannedShopProducts(existing:ShopProduct[]):ShopProduct[]{const ids=new Set(existing.map(item=>item.id)),slugs=new Set(existing.map(item=>item.slug));return [...existing,...plannedShopProducts.filter(item=>!ids.has(item.id)&&!slugs.has(item.slug))];}
 
 export const manualReports: ManualReport[] = [

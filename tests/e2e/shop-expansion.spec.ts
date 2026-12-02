@@ -28,6 +28,10 @@ test("planned item searchable, never orderable; existing SKU uses quantity, gall
  await planned.getByRole("heading",{name:"Rose Quartz Bracelet",exact:true}).getByRole("link").click();
  await expect(page).toHaveURL(/\/shop\/nx-rose-quartz-bracelet$/);
  await expect(page.getByText("Purchase unavailable",{exact:true})).toBeVisible();
+ await expect(page.getByRole("button",{name:/Show product image /})).toHaveCount(5);
+ await expect(page.getByText(/AI-generated reference images, not actual supplier photos/)).toBeVisible();
+ await page.getByRole("button",{name:"Show product image 2",exact:true}).click();
+ await expect(page.getByRole("button",{name:"Show product image 2",exact:true})).toHaveAttribute("aria-pressed","true");
  await expect(page.getByRole("button",{name:"Add to cart",exact:true})).toHaveCount(0);
  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content",/noindex/);
  await expect(page.locator("#shop-product-nx-rose-quartz-bracelet")).toHaveCount(0);

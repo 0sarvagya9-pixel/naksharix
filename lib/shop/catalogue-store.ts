@@ -2,7 +2,7 @@ import "server-only";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { isTransientDatabaseError, retryTransientDatabaseRead } from "@/lib/db-transient";
-import { shopProducts, plannedShopProducts, isExpansionProduct, type ShopProduct } from "@/lib/manual-catalogue";
+import { shopProducts, plannedShopProducts, isExpansionProduct, hasConceptReferenceImage, type ShopProduct } from "@/lib/manual-catalogue";
 import { eligibleProductImage } from "@/lib/shop/organic-discovery";
 import { merchantFeedItem } from "@/lib/shop/merchant-feed.mjs";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
@@ -31,7 +31,7 @@ export async function getShopCatalogue(): Promise<ShopCatalogueState> {
     }));
     if (!snapshot) return { products: shopProducts.concat(plannedShopProducts), version: 0, storageReady: true };
     if (!Array.isArray(snapshot.products)) throw new Error("Invalid saved shop catalogue shape");
-    return { products: (snapshot.products as unknown as ShopProduct[]).map(photoFallbackForLegacySeed).map(product => isExpansionProduct(product) && product.status === "active" && !merchantFeedItem(product, canonicalSeoOrigin(env.NEXT_PUBLIC_APP_URL), eligibleProductImage) ? {...product,status:"inactive" as const,merchantListing:undefined} : product), version: snapshot.version, storageReady: true };
+    return { products: (snapshot.products as unknown as ShopProduct[]).map(photoFallbackForLegacySeed).map(product => isExpansionProduct(product) && product.status === "active" && (hasConceptReferenceImage(product)||!merchantFeedItem(product, canonicalSeoOrigin(env.NEXT_PUBLIC_APP_URL), eligibleProductImage)) ? {...product,status:"inactive" as const,merchantListing:undefined} : product), version: snapshot.version, storageReady: true };
   } catch (error) {
     // Preserve existing public seed catalogue until the production DB migration is approved.
     // Admin writes fail closed while storage is not provisioned; never fall back to localStorage.

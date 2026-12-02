@@ -11,6 +11,7 @@ export function ProductGallery({initialSrc,initialAlt,photos,mainImageRights,ite
  useEffect(()=>{const node=dialog.current;if(zoom&&!node?.open)node?.showModal();else if(!zoom&&node?.open)node.close();},[zoom]);
  const change=(n:number)=>setActive(i=>(i+n+entries.length)%entries.length);
  const chosen=entries[Math.min(active,entries.length-1)];
+ const concept=entries.some(entry=>entry.src.includes("/shop/concept-reference/"));
  return <div className="overflow-hidden rounded-2xl border border-[#d3ab76]/45 bg-white p-3">
    <div className="relative overflow-hidden rounded-xl bg-[#fff8ed]">
     <button ref={trigger} type="button" aria-label="Enlarge product image" className="nx-shop-gallery-zoom block w-full cursor-zoom-in" onClick={()=>setZoom(true)}>
@@ -26,6 +27,6 @@ export function ProductGallery({initialSrc,initialAlt,photos,mainImageRights,ite
        <ResilientShopPhoto src={entry.src} alt={entry.alt} width={200} height={160} className="aspect-[4/3] w-full rounded-lg object-cover"/>
      </button>)}
    </div>:null}
-   <p className="mt-3 px-1 text-xs leading-5 text-[#584550]">{itemPhotoVerified ? "Seller-provided product photos for this listing. Check specifications before ordering." : "Product images are for reference. Please review specifications before purchase."}</p>
+   <p className="mt-3 px-1 text-xs leading-5 text-[#584550]">{concept?"AI-generated reference images, not actual supplier photos. Final design and specifications await confirmation.":itemPhotoVerified ? "Seller-provided product photos for this listing. Check specifications before ordering." : "Product images are for reference. Please review specifications before purchase."}</p>
  </div>
 }
