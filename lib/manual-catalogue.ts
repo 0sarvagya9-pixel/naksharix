@@ -734,6 +734,9 @@ const expansionRules:Record<string,[string,string,string,string]>={
 };
 /** Generated design concepts, never evidence of supplier inventory or stock. */
 export const shopConceptReferenceImages:Record<string,string[]>={
+  "nx-lava-stone-bracelet": [
+    "/shop/concept-reference/lava-stone-bracelet/01-hero.jpg"
+  ],
   "nx-pyrite-bracelet": [
     "/shop/concept-reference/pyrite-bracelet/01-hero.jpg",
     "/shop/concept-reference/pyrite-bracelet/02-angle.jpg",

@@ -3,3 +3,6 @@
 
 ## Batch 02 — Pyrite Bracelet
 Five distinct AI reference views (hero, angle, detail, side and styled), generated after owner authorization and split from one 1536×1024 source contact sheet. Original crop dimensions: 756×548, 756×548, 499×451, 498×451, 497×451. Exported as 1024×1024 padded/resampled JPEGs via Adobe preview transfer; **not native HD/4K**. This batch is only concept gallery coverage, not resolution acceptance, inventory evidence, or supplier confirmation. Previous 17 assets unchanged. Target slots: 22/560 covered, 538 still empty; native image-quality qualification separately open. No original 12 product records, price, stock, purchase or merchant eligibility changed.
+
+## Batch 03 — Lava Stone Bracelet hero
+One independently generated square AI reference view, isolated white studio background, porous charcoal-black beads. Transferred as a 1248×1248 JPEG, 255311 bytes, source image native square resolution (no collage crop); not 4K or actual seller inventory evidence. Prior 22 references preserved. Planned galleries: 23/500 slots; 477 empty. Original 112-product target: 23/560 generated reference slots, excluding existing original product imagery. Other generated variants and collage outputs were rejected and not uploaded. No stock, price, activation, or merchant changes.

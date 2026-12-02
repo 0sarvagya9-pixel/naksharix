@@ -16,12 +16,14 @@ assert.equal(mergePlannedShopProducts(all).length,112);
 const changed={...plannedShopProducts[0],name:{...plannedShopProducts[0].name,en:"Admin-edited name"}};
 assert.equal(mergePlannedShopProducts([changed])[0],changed);
 for(const p of plannedShopProducts){assert.equal(p.status,"inactive");assert.equal(p.unitPricePaise,null);assert.equal(p.merchantListing,undefined);assert.ok(p.galleryImages.length<=5);assert.ok(p.galleryImages.every(img=>img.url.startsWith("/shop/concept-reference/")&&img.alt.includes("not actual supplier inventory")&&!img.evidenceUrl));assert.ok(isPublicShopProduct(p));assert.ok(!isOrderableShopProduct(p));assert.ok(!isOrderableShopProduct({...p,status:"active",unitPricePaise:12300}));assert.ok(shopCategories.some(c=>c.key===p.category));for(const k of ["en","hi","hinglish"]){assert.ok(p.name[k]&&p.shortDescription[k]&&p.longDescription[k]&&p.howToUse[k]&&p.careNote[k]&&p.disclaimer[k]);assert.ok(p.longDescription[k].length<=1200);}}
-const assets=plannedShopProducts.flatMap(product=>product.galleryImages);assert.equal(assets.length,22);
+const assets=plannedShopProducts.flatMap(product=>product.galleryImages);assert.equal(assets.length,23);
+const lava=plannedShopProducts.find(product=>product.slug==='nx-lava-stone-bracelet');
+assert.ok(lava);assert.equal(lava.galleryImages.length,1);assert.equal(lava.imageUrl,'/shop/concept-reference/lava-stone-bracelet/01-hero.jpg');
 const pyrite=plannedShopProducts.find(product=>product.slug==='nx-pyrite-bracelet');
 assert.ok(pyrite);assert.equal(pyrite.galleryImages.length,5);assert.equal(pyrite.imageUrl,pyrite.galleryImages[0].url);
 assert.ok(pyrite.galleryImages.every(image=>image.url.startsWith('/shop/concept-reference/pyrite-bracelet/')));
 const hashes=new Set();for(const asset of assets){const bytes=fs.readFileSync(path.join(root,"public",asset.url));const meta=await sharp(bytes).metadata();assert.equal(meta.format,"jpeg");assert.ok(meta.width>=800&&meta.height>=600,"Concept image too small: "+asset.url);hashes.add(createHash("sha256").update(bytes).digest("hex"));}
-assert.equal(hashes.size,22,"Distinct image bytes required");
+assert.equal(hashes.size,23,"Distinct image bytes required");
 const conceptProduct=plannedShopProducts.find(p=>p.galleryImages.length>0);assert.ok(!isOrderableShopProduct({...conceptProduct,status:"active",unitPricePaise:12300,merchantListing:{confirmed:true,identifiers:"none"}}));
 assert.equal(renderMerchantFeed(plannedShopProducts,"https://www.naksharix.com",()=>null).count,0);
 assert.ok(shopProducts.every(isOrderableShopProduct));
@@ -30,4 +32,4 @@ assert.ok(read("components/shop-coming-soon-content.tsx").includes("2xl:grid-col
 assert.ok(read("components/shop-coming-soon-content.tsx").includes("isOrderableShopProduct(product)"));
 assert.ok(read("app/shop/[slug]/page.tsx").includes("isPublicShopProduct(p)")&&read("app/shop/[slug]/page.tsx").includes("orderable?<")&&read("app/shop/[slug]/page.tsx").includes("index:false,follow:true"));
 assert.ok(read("app/api/admin/shop-catalogue/route.ts").includes("isExpansionProduct(item) && item.status")&&read("lib/shop/catalogue-store.ts").includes("!merchantFeedItem(product"));
-console.log("SHOP_EXPANSION_SOURCE_QA=PASS;ORIGINAL=12;PLANNED=100;UNIQUE=112;NO_INVENTED_STOCK_OR_PRICE=YES;MERCHANT_DRAFT_EXCLUDED=YES;REFERENCE_ASSETS=22");
+console.log("SHOP_EXPANSION_SOURCE_QA=PASS;ORIGINAL=12;PLANNED=100;UNIQUE=112;NO_INVENTED_STOCK_OR_PRICE=YES;MERCHANT_DRAFT_EXCLUDED=YES;REFERENCE_ASSETS=23");
