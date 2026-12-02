@@ -10,7 +10,7 @@ import {availablePackageOffers} from "@/lib/digital-packages/ledger";
 
 export const metadata: Metadata = seo({
   title: "Premium Astrology Reports | Kundli, Match Making, Numerology & Career Reports",
-  description: "Explore detailed astrology reports including Kundli, match making, numerology, Lo Shu, career, wealth, love, Sade Sati, Manglik, and transit reports from Naksharix.",
+  description: "Compare premium reports for Kundli, chart matching, numerology, Lo Shu and planetary transits. Check each report’s scope and availability before ordering.",
   path: "/reports",
   keywords: ["Premium Astrology Reports", "Kundli Report", "Match Making Report", "Numerology Report", "Lo Shu Report"]
 });

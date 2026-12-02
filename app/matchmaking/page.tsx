@@ -6,7 +6,7 @@ import { RelevantReportDiscovery } from "@/components/relevant-report-discovery"
 
 export const metadata: Metadata = seo({
   title: "Guna Milan Calculator | Kundli Matching Score out of 36",
-  description: "Enter two people's birth dates, times and places to calculate their Gun Milan score out of 36. See the eight Ashtakoota factors and the separate Manglik assessment.",
+  description: "For Kundli Milan, enter both partners' birth dates, times and places. See their Gun Milan score out of 36, the eight Ashtakoota factors and the Manglik assessment.",
   path: "/matchmaking",
   keywords: ["Kundli Matching", "Gun Milan", "Marriage Compatibility", "Manglik Matching"]
 });

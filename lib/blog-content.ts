@@ -563,7 +563,7 @@ export const blogPosts = [
       {
         "heading": "How personalized astrology reports work",
         "paragraphs": [
-          "Different report names cover distinct topics: a Kundli explanation, compatibility summary, transit overview and numerology reflection are not interchangeable. Read the description and expected components before ordering instead of choosing solely by a dramatic headline.",
+          "Before ordering a personalized astrology report, check which question it covers. A Kundli report explains one birth chart, while a compatibility report compares two. The description lists what your chosen report includes.",
           "A published fee should be visible before checkout. If your goal is simply to understand chart vocabulary, free educational guides and calculators may be sufficient; purchasing is not necessary to learn the basics."
         ]
       },

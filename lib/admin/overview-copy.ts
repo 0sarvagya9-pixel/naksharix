@@ -17,7 +17,7 @@ const words = {
   reportPrices: ["Manual Report Prices", "मैन्युअल रिपोर्ट के शुल्क", "Manual reports ke daam"],
   operationsLink: ["Operations, Recovery & Traffic", "संचालन, बहाली और वेबसाइट ट्रैफ़िक", "Operations, recovery aur site traffic"],
   users: ["users", "उपयोगकर्ता", "Users"],
-  revenue: ["revenue", "राजस्व", "Revenue"],
+  revenue: ["Payments marked paid", "भुगतान किए गए के रूप में दर्ज राशि", "Paid darj hui rakam"],
   appointments: ["appointments", "परामर्श बुकिंग", "Consultation bookings"],
   posts: ["posts", "पोस्ट", "Posts"],
   metricsLabel: ["Actual non-payment operational metrics", "भुगतान से अलग संचालन के वास्तविक आँकड़े", "Payment ke alawa operations ke asli aankde"],

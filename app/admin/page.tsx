@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/language-provider";
 import { adminOverviewCopy, profileApprovalLabel } from "@/lib/admin/overview-copy";
-import { fulfilmentDate, fulfilmentState } from "@/lib/admin/fulfilment-copy";
+import { fulfilmentCopy, fulfilmentDate, fulfilmentState } from "@/lib/admin/fulfilment-copy";
 import { accountPlanLabel, accountReportStatusLabel } from "@/lib/account/workspace-copy";
 import { paymentStatusLabel } from "@/lib/payments/customer-copy";
 import Link from "next/link";
@@ -15,6 +15,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 type AdminAnalytics = {
   users: number;
   revenue: number;
+  paidByCurrency: { currency: string; amount: number }[];
   appointments: number;
   posts: number;
   operational?: {
@@ -83,23 +84,51 @@ const operations = [
   { title: "support", copy: "supportInfo", icon: Ticket }
 ] as const;
 
+function useOverviewData<T>(url: string, field?: string) {
+  const [value, setValue] = useState<T | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      try {
+        const response = await fetch(url, { signal: controller.signal, cache: "no-store" });
+        if (!response.ok) throw new Error();
+        const { data } = await response.json();
+        const result = field ? data?.[field] : data;
+        if (field ? !Array.isArray(result) : !result || !Array.isArray(result.paidByCurrency)) throw new Error();
+        if (!controller.signal.aborted) setValue(result);
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      }
+    }
+    void load();
+    return () => controller.abort();
+  }, [url, field, attempt]);
+  return { value, failed, retry: () => { setFailed(false); setAttempt(current => current + 1); } };
+}
+
 export default function AdminPage() {
   const { locale } = useLanguage();
   const copy = adminOverviewCopy(locale);
   const regional = locale === "hi" ? "hi-IN" : "en-IN";
   const numbers = new Intl.NumberFormat(regional);
   const currency = new Intl.NumberFormat(regional, { style: "currency", currency: "INR", maximumFractionDigits: 2, minimumFractionDigits: 0 });
-  const [analytics, setAnalytics] = useState<AdminAnalytics | null>(null);
-  const [reportRequests, setReportRequests] = useState<ReportRequestRow[]>([]);
-  const [astrologerApprovals, setAstrologerApprovals] = useState<AstrologerApprovalRow[]>([]);
-  const [bookings, setBookings] = useState<ConsultationBookingRow[]>([]);
-
-  useEffect(() => {
-    fetch("/api/admin/analytics").then((r) => r.json()).then((json) => setAnalytics(json.data)).catch(() => setAnalytics(null));
-    fetch("/api/admin/report-requests").then((r) => r.json()).then((json) => setReportRequests(json.data?.reportRequests ?? [])).catch(() => setReportRequests([]));
-    fetch("/api/admin/astrologers").then((r) => r.json()).then((json) => setAstrologerApprovals(json.data?.profiles ?? [])).catch(() => setAstrologerApprovals([]));
-    fetch("/api/admin/bookings").then((r) => r.json()).then((json) => setBookings(json.data?.bookings ?? [])).catch(() => setBookings([]));
-  }, []);
+  const messages = fulfilmentCopy(locale);
+  const metrics = useOverviewData<AdminAnalytics>("/api/admin/analytics");
+  const reports = useOverviewData<ReportRequestRow[]>("/api/admin/report-requests", "reportRequests");
+  const approvals = useOverviewData<AstrologerApprovalRow[]>("/api/admin/astrologers", "profiles");
+  const requests = useOverviewData<ConsultationBookingRow[]>("/api/admin/bookings", "bookings");
+  const analytics = metrics.value;
+  const paidAmounts = analytics?.paidByCurrency.map(row => {
+    if (!/^[A-Z]{3}$/.test(row.currency)) return numbers.format(row.amount) + " " + row.currency;
+    return new Intl.NumberFormat(regional, { style: "currency", currency: row.currency }).format(row.amount);
+  }).join(" · ");
+  function loadMessage(state: { failed: boolean; retry: () => void }) {
+    return state.failed
+      ? <span role="alert">{messages.unavailable} <button type="button" className="underline" onClick={state.retry}>{messages.refresh}</button></span>
+      : <span role="status">{messages.loading}</span>;
+  }
 
   return (
     <Section lang={locale === "hinglish" ? "hi-Latn" : locale}>
@@ -138,11 +167,12 @@ export default function AdminPage() {
           <Link href="/admin/operations">{copy.operationsLink}</Link>
         </Button>
       </div>
+      {!analytics && <p className="mt-6">{loadMessage(metrics)}</p>}
       <div className="mt-8 grid gap-5 md:grid-cols-4">
         {adminMetricKeys.map((key) => (
           <Card key={key}>
             <CardContent className="pt-5">
-              <p className="text-2xl font-black">{analytics ? (key === "revenue" ? currency : numbers).format(analytics[key]) : "—"}</p>
+              <p className="text-2xl font-black">{analytics ? (key === "revenue" ? paidAmounts || currency.format(0) : numbers.format(analytics[key])) : "—"}</p>
               <p className="capitalize text-sm naksh-muted-text">{copy[key]}</p>
             </CardContent>
           </Card>
@@ -187,7 +217,7 @@ export default function AdminPage() {
               </tr>
             </thead>
             <tbody>
-              {astrologerApprovals.map((profile) => (
+              {approvals.value?.map((profile) => (
                 <tr key={profile.id} className="border-b border-[#D4AF37]/15 naksh-muted-text">
                   <td className="py-3 pr-4">{fulfilmentDate(profile.createdAt, locale)}</td>
                   <td className="py-3 pr-4 text-[#FFFFFF]">{profile.displayName}</td>
@@ -200,7 +230,7 @@ export default function AdminPage() {
                   <td className="py-3 pr-4"><Link className="text-[#FFD700] hover:underline" href="/admin/astrologers">{copy.review}</Link></td>
                 </tr>
               ))}
-              {!astrologerApprovals.length ? <tr><td colSpan={9} className="py-6 text-center naksh-muted-text">{copy.noAstrologers}</td></tr> : null}
+              {!approvals.value?.length ? <tr><td colSpan={9} className="py-6 text-center naksh-muted-text">{approvals.value ? copy.noAstrologers : loadMessage(approvals)}</td></tr> : null}
             </tbody>
           </table>
         </CardContent>
@@ -225,7 +255,7 @@ export default function AdminPage() {
               </tr>
             </thead>
             <tbody>
-              {bookings.map((booking) => {
+              {requests.value?.map((booking) => {
                 const metadata = booking.metadata ?? {};
                 const customerName = String(metadata.customerName ?? booking.user?.name ?? "-");
                 const customerEmail = String(metadata.customerEmail ?? booking.user?.email ?? "-");
@@ -245,7 +275,7 @@ export default function AdminPage() {
                   </tr>
                 );
               })}
-              {!bookings.length ? <tr><td colSpan={11} className="py-6 text-center naksh-muted-text">{copy.noBookings}</td></tr> : null}
+              {!requests.value?.length ? <tr><td colSpan={11} className="py-6 text-center naksh-muted-text">{requests.value ? copy.noBookings : loadMessage(requests)}</td></tr> : null}
             </tbody>
           </table>
         </CardContent>
@@ -271,7 +301,7 @@ export default function AdminPage() {
               </tr>
             </thead>
             <tbody>
-              {reportRequests.map((request) => (
+              {reports.value?.map((request) => (
                 <tr key={request.id} className="border-b border-[#D4AF37]/15 naksh-muted-text">
                   <td className="py-3 pr-4">{fulfilmentDate(request.createdAt, locale)}</td>
                   <td className="py-3 pr-4 text-[#FFFFFF]">{request.fullName}</td>
@@ -287,7 +317,7 @@ export default function AdminPage() {
                   <td className="py-3 pr-4"><Link className="text-[#FFD700] hover:underline" href={`/admin/report-requests/${request.id}`}>{copy.details}</Link></td>
                 </tr>
               ))}
-              {!reportRequests.length ? <tr><td colSpan={12} className="py-6 text-center naksh-muted-text">{copy.noReports}</td></tr> : null}
+              {!reports.value?.length ? <tr><td colSpan={12} className="py-6 text-center naksh-muted-text">{reports.value ? copy.noReports : loadMessage(reports)}</td></tr> : null}
             </tbody>
           </table>
         </CardContent>

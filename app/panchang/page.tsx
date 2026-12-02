@@ -13,7 +13,7 @@ import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = seo({
   title: "Aaj Ka Panchang - Today's Tithi & Nakshatra",
-  description: "Check Panchang for your chosen date and city: Tithi, Nakshatra, Yoga, Karana, sunrise, Rahu Kaal and Muhurat timings. Locations and conventions matter.",
+  description: "Check the local Panchang for your city and date. Find sunrise, Tithi, Nakshatra, Yoga, Karana, Rahu Kaal and Muhurat timings for that location.",
   path: "/panchang",
   keywords: ["Panchang", "Today Panchang", "Tithi", "Rahu Kaal", "Abhijit Muhurat"]
 });
