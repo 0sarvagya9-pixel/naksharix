@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import {inScopeLanguageRegistry,deferredLanguageCodes,languageRegistry} from "../lib/global-languages.mjs";
-const indicTargets=new Set(["brx","sat","mni","doi"]);
+// Missing-only inference: use the licensed IndicTrans2 engine for all scheduled languages.
+const indicTargets=new Set(["hi","bn","te","mr","ta","ur","gu","kn","or","ml","pa","as","mai","sa","ne","ks","sd","brx","sat","mni","doi","kok"]);
+assert.equal(indicTargets.size,22);
+assert.deepEqual([...indicTargets].sort(),inScopeLanguageRegistry.filter(x=>x.group==="scheduled-indian").map(x=>x.code).sort());
 const special=new Set(["en","hinglish",...indicTargets]);
 const standard=inScopeLanguageRegistry.filter(x=>!special.has(x.code));
 const indic=inScopeLanguageRegistry.filter(x=>indicTargets.has(x.code));
