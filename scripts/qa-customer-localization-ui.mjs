@@ -9,7 +9,7 @@ const files=[
  "components/ui/site-notification-center.tsx","components/language-provider.tsx","lib/i18n.ts","lib/i18n-safe-overrides.ts","lib/i18n-copy.ts",
  "lib/payments/customer-copy.ts","lib/payments/client-checkout-contract.ts","lib/reports/delivery-copy.ts",
  "lib/ui/notification-copy.ts","lib/ui/site-notification.ts","lib/security/csrf.ts","lib/puja/fee-terms.ts","lib/auth/permissions.ts",
- "lib/reports/checkout-catalogue.ts","lib/paid-reports.ts","lib/manual-catalogue.ts","lib/shop/real-photo-seeds.ts","lib/shop/market-price-seeds.ts"
+ "lib/reports/checkout-catalogue.ts","lib/paid-reports.ts","lib/manual-catalogue.ts","lib/shop/real-photo-seeds.ts","lib/shop/market-price-seeds.ts", "lib/shop/merchant-feed.mjs"
 ];
 const modules=files.map(file=>{
  const compiled=ts.transpileModule(readFileSync(file,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;
