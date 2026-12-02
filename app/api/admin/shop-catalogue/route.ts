@@ -5,6 +5,10 @@ import { getAdminApiUser } from "@/lib/auth/roles";
 import { prisma } from "@/lib/db";
 import { getShopCatalogue, SHOP_CATALOGUE_ID } from "@/lib/shop/catalogue-store";
 import { matchesExternalPhotoProof } from "@/lib/shop/photo-rights";
+import { validMerchantListing, merchantFeedItem } from "@/lib/shop/merchant-feed.mjs";
+import { eligibleProductImage } from "@/lib/shop/organic-discovery";
+import { canonicalSeoOrigin } from "@/lib/seo-origin";
+import { env } from "@/lib/env";
 
 const text = z.string().max(1200);
 const localized = z.object({
@@ -38,6 +42,7 @@ const product = z.object({
   imageEvidenceUrl: z.string().url().max(500).optional(),
   priceLabel: localized,
   unitPricePaise: z.number().int().min(100).max(100000000).nullable().optional(),
+  merchantListing: z.object({confirmed:z.literal(true),identifiers:z.enum(["assigned","none"]),brand:z.string().max(70).optional(),mpn:z.string().max(70).optional(),gtin:z.string().max(14).optional()}).strict().refine(validMerchantListing).optional(),
   status: z.enum(["active", "inactive"]),
   featured: z.boolean(),
   tags: z.array(z.string().max(100)).max(24),
@@ -100,6 +105,9 @@ export async function PUT(request: Request) {
             !matchesExternalPhotoProof(image.url, image.evidenceUrl, image.imageRights))
           return fail("Gallery image and rights proof must match.", 422);
       }
+    }
+    for(const item of products) {
+      if(item.merchantListing && !merchantFeedItem(item,canonicalSeoOrigin(env.NEXT_PUBLIC_APP_URL),eligibleProductImage)) return fail("Google listing requires a verified physical product, valid price, exact authorized photo and correct identifiers.",422);
     }
     const ids = new Set(products.map((p) => p.id));
     const slugs = new Set(products.map((p) => p.slug));

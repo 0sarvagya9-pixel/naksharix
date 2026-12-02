@@ -1,5 +1,17 @@
 import type {Locale} from "@/lib/i18n";
 const messages={
+ merchantTitle:["Google free listings","Google की निःशुल्क लिस्टिंग","Google free listings"],
+ merchantConfirm:["I confirm this exact new physical item is in stock, deliverable in India, and its photos, identifiers and policies are accurate.","मैं पुष्टि करता हूँ कि यह वास्तविक नया भौतिक उत्पाद स्टॉक में है, भारत में भेजा जा सकता है और इसकी फोटो, पहचान व नीतियाँ सही हैं।","Main confirm karta hoon ki yeh exact new physical item stock mein hai, India mein deliverable hai aur photos, identifiers aur policies sahi hain."],
+ merchantHelp:["Approved listings sync automatically. Turn off before stock runs out; deactivate unavailable items in the shop. Never use a reference photo or invented identifier.","स्वीकृत लिस्टिंग स्वतः अपडेट होगी। स्टॉक समाप्त होने पर बंद करें और अनुपलब्ध उत्पाद निष्क्रिय करें। संदर्भ फोटो या काल्पनिक पहचान न दें।","Approved listings auto sync hongi. Stock khatam hone par band karein aur unavailable item deactivate karein. Reference photo ya fake identifier na dein."],
+ merchantIdentifiers:["Manufacturer identifiers","निर्माता की पहचान","Manufacturer identifiers"],
+ merchantAssigned:["Assigned — GTIN or brand + MPN","निर्धारित — GTIN या ब्रांड + MPN","Assigned — GTIN ya brand + MPN"],
+ merchantNone:["No qualifying identifiers were assigned (verified)","निर्धारित योग्य पहचान नहीं है (सत्यापित)","Koi qualifying identifier assigned nahi hai (verified)"],
+ merchantBrand:["Actual manufacturer brand","वास्तविक निर्माता ब्रांड","Actual manufacturer brand"],
+ merchantMpn:["Actual manufacturer part number (MPN)","वास्तविक निर्माता पार्ट नंबर (MPN)","Actual manufacturer part number (MPN)"],
+ merchantGtin:["Actual barcode (GTIN)","वास्तविक बारकोड (GTIN)","Actual barcode (GTIN)"],
+ merchantInvalid:["Check Google listing confirmation, identifiers, English description, price and actual product photo.","Google लिस्टिंग पुष्टि, पहचान, अंग्रेजी विवरण, कीमत और वास्तविक उत्पाद फोटो जाँचें।","Google listing confirmation, identifiers, English description, price aur actual photo check karein."],
+ merchantEnabled:["Google listing enabled","Google लिस्टिंग चालू","Google listing enabled"],
+ merchantHeld:["Google listing not enabled","Google लिस्टिंग बंद","Google listing not enabled"],
  shippingTitle:["International shipping rates","अंतरराष्ट्रीय डिलीवरी दरें","International shipping rates"],
  shippingIntro:["India standard delivery remains included. Overseas rates require the exact product and postal region. Missing or expired rates produce a quote request with no payment. These are merchant-verified rates, not live courier estimates.","भारत में सामान्य डिलीवरी शामिल है। विदेश की दर के लिए सही उत्पाद और डाक क्षेत्र आवश्यक हैं। दर न मिले या समाप्त हो तो बिना भुगतान का दर-अनुरोध बनता है। ये विक्रेता द्वारा सत्यापित दरें हैं, लाइव कूरियर अनुमान नहीं।","India ki standard delivery included hai. Overseas rate ke liye exact product aur postal region chahiye. Missing ya expired rates par bina payment quote request banti hai. Yeh merchant-verified rates hain, live courier estimates nahi."],
  backOrders:["Back to Shop Orders","दुकान ऑर्डर पर लौटें","Shop orders par lautein"],

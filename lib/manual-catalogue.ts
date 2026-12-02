@@ -1,11 +1,15 @@
 import type { Locale } from "@/lib/i18n";
 import { referencePhotoForProduct } from "@/lib/shop/real-photo-seeds";
 import { marketPriceForSeed, formatSeedPrice } from "@/lib/shop/market-price-seeds";
+import { validMerchantListing } from "@/lib/shop/merchant-feed.mjs";
 
 export type CatalogueText = Record<Locale, string>;
 export type ProductStatus = "active" | "inactive";
 export type ProductGalleryImage = { url: string; alt: string; imageRights: "OWNED" | "LICENSED" | "SUPPLIER_AUTHORIZED"; evidenceUrl: string; credit?:string; licenseName?:string; licenseUrl?:string; };
+export type MerchantListing = { confirmed: true; identifiers: "assigned" | "none"; brand?: string; mpn?: string; gtin?: string };
 export type ShopProduct = {
+  /** Administrator attests an exact, new, currently orderable physical item. */
+  merchantListing?: MerchantListing;
   id: string;
   slug: string;
   category: string;
@@ -224,6 +228,7 @@ function normalizeShopProduct(item: unknown): ShopProduct | null {
       : [],
     priceLabel: priceLabel.en ? priceLabel : text("Price on request"),
     unitPricePaise: Number.isSafeInteger(source.unitPricePaise) && (source.unitPricePaise as number) > 0 && (source.unitPricePaise as number) <= 100000000 ? source.unitPricePaise : null,
+    merchantListing: source.status !== "inactive" && validMerchantListing(source.merchantListing) ? source.merchantListing : undefined,
     status: source.status === "inactive" ? "inactive" : "active",
     featured: Boolean(source.featured),
     tags: Array.isArray(source.tags) ? source.tags.map((tag) => safeString(tag)).filter(Boolean) : [],
