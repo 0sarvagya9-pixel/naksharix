@@ -1,0 +1,77 @@
+name: Mobile tar patch candidate verification
+
+on:
+  pull_request:
+    branches:
+      - complete-production-polish
+    paths:
+      - ".github/workflows/mobile-tar-patch-candidate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.head_ref == 'feat/global-multilingual-regional-engine-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: mobile-app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Resolve narrowly scoped fixed version from official npm registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const p = JSON.parse(fs.readFileSync('package.json','utf8'));
+          assert.equal(p.dependencies.expo, '54.0.37');
+          assert.equal(p.overrides['@expo/cli'].tar, '8.0.0');
+          p.overrides['@expo/cli'].tar = '8.0.2';
+          fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');
+          NODE
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const l = JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          const tar = Object.entries(l.packages).filter(([k])=> k.endsWith('/tar'));
+          assert.ok(tar.length);
+          for (const [k,v] of tar) {
+            assert.equal(v.version,'8.0.2',k);
+            assert.match(v.integrity,/^sha512-/);
+            assert.match(v.resolved,/^https:\/\/registry\.npmjs\.org\/tar\//);
+          }
+          assert.equal(l.packages['node_modules/expo'].version,'54.0.37');
+          console.log('LOCKFILE_PATCH_CANDIDATE_VALID');
+          NODE
+      - name: Clean install and production dependency audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --omit=dev --audit-level=high --json > mobile-patch-audit.json
+      - name: TypeScript and Expo compatibility
+        run: |
+          npm run qa:native
+          node scripts/expo-tar8-compat.cjs
+          npx expo export --platform all --output-dir "${{ runner.temp }}/mobile-patch-export" --clear
+      - name: Save candidate and actual audit result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-tar-patch-candidate
+          path: |
+            mobile-app/package.json
+            mobile-app/package-lock.json
+            mobile-app/mobile-patch-audit.json
+          if-no-files-found: error
+          retention-days: 7
