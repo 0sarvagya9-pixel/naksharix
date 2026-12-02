@@ -3,7 +3,7 @@ import { brotliDecompressSync } from "node:zlib";
 import { EclipticGeoMoon, type AstroTime } from "astronomy-engine";
 import grid from "@/fixtures/astrology/jpl-de440s-lunar-corrections.json";
 import { apparentTropicalToMeanLahiri, terrestrialTimeForCivilEphemeris } from "../own-engine/lahiri-reference";
-import { normalizeDegrees } from "../own-engine/time";
+import { normalizeBirthDate, normalizeDegrees } from "../own-engine/time";
 import { calculateInternalChart, type InternalChartInput } from "../premium-engine/chart";
 
 let offsets: Int16Array | undefined;
@@ -42,7 +42,7 @@ function de440sMoonLongitude(time: AstroTime): number {
 export function calculateDe440sLunarChart(input: InternalChartInput) {
   if (input.ayanamsa && input.ayanamsa !== "lahiri") throw RangeError("DE440s lunar qualification requires Lahiri.");
   const chart = calculateInternalChart(input, de440sMoonLongitude);
-  const year = Number(chart.normalizedInput.dateOfBirth.slice(0, 4));
+  const year = Number(normalizeBirthDate(chart.normalizedInput.dateOfBirth).slice(0, 4));
   if (year < 1900 || year > 2099) throw RangeError("DE440s lunar qualification supports civil years 1900 through 2099.");
   chart.metadata.calculationMode += "_de440s_lunar_grid";
   chart.metadata.limitations = [

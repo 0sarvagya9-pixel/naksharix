@@ -192,6 +192,10 @@ for (const test of jplFixture.cases) {
   assert.deepEqual(candidate.ascendant,baseline.ascendant);
   assert.deepEqual(candidate.planets.filter(p=>p.planet!=="Moon"),baseline.planets.filter(p=>p.planet!=="Moon"));
 }
+const canonicalDateString = calculateDe440sLunarChart(guardInput);
+const canonicalDateObject = calculateDe440sLunarChart({ ...guardInput, dateOfBirth: new Date("2000-01-01T00:00:00Z") });
+assert.equal(canonicalDateObject.normalizedInput.dateOfBirth, canonicalDateString.normalizedInput.dateOfBirth);
+assert.deepEqual(canonicalDateObject.moon, canonicalDateString.moon);
 for (const date of ["1899-12-31","2100-01-01"]) {
   assert.throws(()=>calculateDe440sLunarChart({date,time:"12:00",timezone:"+00:00",latitude:0,longitude:0}),/supports civil years/);
 }
