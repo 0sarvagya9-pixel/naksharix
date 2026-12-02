@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "zh-Hans",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.pujaStatus.REQUESTED": {
+      "sourceSha256": "8ea73161ba1fcd9c2215f49ed6813b370c728fb99a2010dae9bf8426c088fd4e",
+      "text": "我们已收到您的普迦仪式申请。您首选的日期尚未预留，也尚无祭司确认主持仪式，目前无需付款。",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.widget.invalidFile": {
+      "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+      "text": "请选择不超过 1500 字节的纯文本（.txt）文件。",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "bn",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.signIn": {
+      "sourceSha256": "41eae53d2575e7972865b16afea358b0c221c1064e5f0eec2bb30c8b09194d60",
+      "text": "আপনার সেশনের মেয়াদ শেষ হয়ে থাকতে পারে। আবার সাইন ইন করুন। অর্থ পরিশোধের আগে পেমেন্টের ইতিহাস দেখে নিন।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

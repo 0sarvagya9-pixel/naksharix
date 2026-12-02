@@ -69,6 +69,8 @@ export function captureAuthoritativeTables(read,add,addSeed){
    emit(prefix+"."+key,file,variable,key,val);
   }
  }
+ byKey("admin.overview","lib/admin/overview-copy.ts","words",true);
+ byKey("system.error","app/error.tsx","messages",true);
  byLocale("pdf.kundliServer","lib/pdf/kundli-renderer.ts","labels");
  byKey("pdf.kundliClient","components/pdf/kundli-report-pdf.tsx","labels");
  byKey("pdf.downloadError","lib/kundli/download-copy.ts","pdfErrors",true);

@@ -12,7 +12,7 @@ const box=tag=>function FixtureBox({children,asChild,...props}){return asChild?c
 const state={locale:"en",user:{id:"owned-account",name:"Synthetic Person",email:"person@example.invalid",role:"USER"},authorized:true,reads:[],roles:[],reports:[],kundlis:[],flags:{}};
 const stubs={
   "next/link":{__esModule:true,default:box("a")},
-  "next/headers":{cookies:async()=>({get:name=>name==="naksharix-language"?{value:state.locale}:undefined})},
+  "@/components/language-provider":{useLanguage:()=>({locale:["en","hi","hinglish"].includes(state.locale)?state.locale:"en"})},
   "@/components/section":{Section:box("section")},
   "@/components/ui/card":{Card:box("section"),CardContent:box("div"),CardHeader:box("header"),CardTitle:box("h2")},
   "@/components/push-preferences":{PushPreferences:()=>null},
@@ -46,7 +46,13 @@ for(const locale of ["en","hi","hinglish"]){
     state.kundlis=[{id:"owned-chart",name:"Synthetic Chart",birthPlace:"Delhi",dateOfBirth:new Date("2000-01-02T00:00:00Z"),timeOfBirth:"00:15"}];
     const html=await profileHtml();
     assert.deepEqual(state.roles,[["USER","ASTROLOGER","CONSULTANT","ADMIN","SUPER_ADMIN"]]);
-    assert.deepEqual(state.reads,[{model:"reports",query:{where:{userId:"owned-account"},orderBy:{createdAt:"desc"},take:10}},{model:"kundlis",query:{where:{userId:"owned-account"},orderBy:{createdAt:"desc"},take:6}}]);
+    const selected = keys => Object.fromEntries(keys.map(key => [key, true]));
+    assert.deepEqual(state.reads, [
+      {model: "reports", query: {where: {userId: "owned-account"}, orderBy: {createdAt: "desc"}, take: 10,
+        select: selected(["id","createdAt","planType","status","paymentStatus","deliveryStatus","deliveryEmail","generatedPdfSize","reportSlug","concern"])}},
+      {model: "kundlis", query: {where: {userId: "owned-account"}, orderBy: {createdAt: "desc"}, take: 6,
+        select: selected(["id","name","birthPlace","dateOfBirth","timeOfBirth"])}},
+    ]);
     for(const text of [copy.profileTitle,copy.name,copy.email,copy.ordersRequests,copy.savedHistory,copy.emailAccepted,copy.autoProcessing,copy.manualProcessing,copy.unknownStatus,accountRoleLabel("USER",locale),accountReportStatusLabel("READY_FOR_DELIVERY",locale),paymentStatusLabel("PAID",locale),accountDate(baseReport.createdAt,locale),"2000-01-02 00:15","Synthetic Person","delivery@example.invalid"])assert.ok(html.includes(text),text);
     assert.ok(!html.includes("RAW_UNKNOWN_"));
     assert.equal((html.match(/\/api\/report-requests\/[^\"]+\/download/g)??[]).length,1);

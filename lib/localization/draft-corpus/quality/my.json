@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "locale": "my",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "zodiac.aries": {
+      "sourceSha256": "611aa421f617bdf032ec56eaf2fa7d083aa9feff90e52d592b6a1bf8271bcac7",
+      "text": "မိဿ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♈; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/my.xml",
+        "xmlSha256": "334f438de3464c151d57fa26aeb25adba7939cd845f40def40478485debc7b3d",
+        "wikidata": [
+          {
+            "external_entity": "Q32067",
+            "external_revision": 2564834106,
+            "provenance_url": "https://www.wikidata.org/wiki/Q32067",
+            "kind": "canonical",
+            "display_text": "မိဿ",
+            "evidence_license": "CC0-1.0"
+          }
+        ]
+      }
+    },
+    "zodiac.taurus": {
+      "sourceSha256": "9ccc525b843a15c12c13e771e11193a9f24a36aa10400f3c9dcf4d3a4e7f6cf4",
+      "text": "ပြိဿ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♉; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/my.xml",
+        "xmlSha256": "334f438de3464c151d57fa26aeb25adba7939cd845f40def40478485debc7b3d",
+        "wikidata": [
+          {
+            "external_entity": "Q164016",
+            "external_revision": 2563632656,
+            "provenance_url": "https://www.wikidata.org/wiki/Q164016",
+            "kind": "canonical",
+            "display_text": "ပြိဿ",
+            "evidence_license": "CC0-1.0"
+          }
+        ]
+      }
+    },
+    "zodiac.gemini": {
+      "sourceSha256": "f6ece80b88d6dfbd2f65dad5ccde8e5ec2a0d4dbfadc2fe87bdf58642f17e446",
+      "text": "မေထုန်",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♊; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/my.xml",
+        "xmlSha256": "334f438de3464c151d57fa26aeb25adba7939cd845f40def40478485debc7b3d",
+        "wikidata": [
+          {
+            "external_entity": "Q129214",
+            "external_revision": 2574298141,
+            "provenance_url": "https://www.wikidata.org/wiki/Q129214",
+            "kind": "canonical",
+            "display_text": "မေထုန်",
+            "evidence_license": "CC0-1.0"
+          }
+        ]
+      }
+    },
+    "zodiac.cancer": {
+      "sourceSha256": "f2c28b5295d9ad14e2e24f8467e0dab646338858d7f11d5267b094e875e36edb",
+      "text": "ကရကဋ်",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♋; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/my.xml",
+        "xmlSha256": "334f438de3464c151d57fa26aeb25adba7939cd845f40def40478485debc7b3d",
+        "wikidata": [
+          {
+            "external_entity": "Q161701",
+            "external_revision": 2572398751,
+            "provenance_url": "https://www.wikidata.org/wiki/Q161701",
+            "kind": "canonical",
+            "display_text": "ကရကဋ်",
+            "evidence_license": "CC0-1.0"
+          }
+        ]
+      }
+    },
+    "zodiac.leo": {
+      "sourceSha256": "5bc426e8d81e2f4136a562fac893c2229e3faa99d97df09ab604a2f8a0c0a60c",
+      "text": "သိဟ်",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♌; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/my.xml",
+        "xmlSha256": "334f438de3464c151d57fa26aeb25adba7939cd845f40def40478485debc7b3d",
+        "wikidata": [
+          {
+            "external_entity": "Q159816",
+            "external_revision": 2573338678,
+            "provenance_url": "https://www.wikidata.org/wiki/Q159816",
+            "kind": "canonical",
+            "display_text": "သိဟ်",
+            "evidence_license": "CC0-1.0"
+          }
+        ]
+      }
+    },
+    "zodiac.virgo": {
+      "sourceSha256": "a17905941e7921762bedfe68b4d4af57a8c2a51750f7bd3c15f8c63861edf0eb",
+      "text": "ကန်",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♍; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/my.xml",
+        "xmlSha256": "334f438de3464c151d57fa26aeb25adba7939cd845f40def40478485debc7b3d",
+        "wikidata": [
+          {
+            "external_entity": "Q134061",
+            "external_revision": 2576412968,
+            "provenance_url": "https://www.wikidata.org/wiki/Q134061",
+            "kind": "canonical",
+            "display_text": "ကန်",
+            "evidence_license": "CC0-1.0"
+          }
+        ]
+      }
+    },
+    "zodiac.libra": {
+      "sourceSha256": "28fb1f3f9675e8f3311ad6cd7f9f62c86bff8c42239cad3060285e076ef98f2c",
+      "text": "တူ ရာသီ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♎; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/my.xml",
+        "xmlSha256": "334f438de3464c151d57fa26aeb25adba7939cd845f40def40478485debc7b3d",
+        "wikidata": [
+          {
+            "external_entity": "Q134394",
+            "external_revision": 2545523904,
+            "provenance_url": "https://www.wikidata.org/wiki/Q134394",
+            "kind": "canonical",
+            "display_text": "တူ",
+            "evidence_license": "CC0-1.0"
+          },
+          {
+            "external_entity": "Q134394",
+            "external_revision": 2545523904,
+            "provenance_url": "https://www.wikidata.org/wiki/Q134394",
+            "kind": "external_alias",
+            "display_text": "တူ(ဗေဒင်)",
+            "evidence_license": "CC0-1.0"
+          }
+        ]
+      }
+    },
+    "zodiac.scorpio": {
+      "sourceSha256": "1dc262fefd7b6f85b2a6bced38821e7ac406dc082a0e0d5d45dc3f7548674e6c",
+      "text": "ဗြိစ္ဆာ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♏; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/my.xml",
+        "xmlSha256": "334f438de3464c151d57fa26aeb25adba7939cd845f40def40478485debc7b3d",
+        "wikidata": [
+          {
+            "external_entity": "Q134398",
+            "external_revision": 2563649479,
+            "provenance_url": "https://www.wikidata.org/wiki/Q134398",
+            "kind": "canonical",
+            "display_text": "ဗြိစ္ဆာ",
+            "evidence_license": "CC0-1.0"
+          }
+        ]
+      }
+    },
+    "zodiac.sagittarius": {
+      "sourceSha256": "96c3ee48c543220faa5b967432e5d4bc77bb102378fe797160e9a8842d73bd96",
+      "text": "ဓနု",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♐; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/my.xml",
+        "xmlSha256": "334f438de3464c151d57fa26aeb25adba7939cd845f40def40478485debc7b3d",
+        "wikidata": [
+          {
+            "external_entity": "Q2194186",
+            "external_revision": 2573965138,
+            "provenance_url": "https://www.wikidata.org/wiki/Q2194186",
+            "kind": "canonical",
+            "display_text": "ဓနု",
+            "evidence_license": "CC0-1.0"
+          }
+        ]
+      }
+    },
+    "zodiac.capricorn": {
+      "sourceSha256": "d15a3290f5f106ca68ed8fabf39448526ba64801ad6d84e56d20cc0969a34b09",
+      "text": "မကရ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♑; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/my.xml",
+        "xmlSha256": "334f438de3464c151d57fa26aeb25adba7939cd845f40def40478485debc7b3d",
+        "wikidata": [
+          {
+            "external_entity": "Q164272",
+            "external_revision": 2572426359,
+            "provenance_url": "https://www.wikidata.org/wiki/Q164272",
+            "kind": "canonical",
+            "display_text": "မကာရ",
+            "evidence_license": "CC0-1.0"
+          }
+        ]
+      }
+    },
+    "zodiac.aquarius": {
+      "sourceSha256": "192d78959bbea6e88d3dfc8ff4283b2689725895532200f2c78fcb267ce7bc28",
+      "text": "ကုံ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♒; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/my.xml",
+        "xmlSha256": "334f438de3464c151d57fa26aeb25adba7939cd845f40def40478485debc7b3d",
+        "wikidata": [
+          {
+            "external_entity": "Q162119",
+            "external_revision": 2568003356,
+            "provenance_url": "https://www.wikidata.org/wiki/Q162119",
+            "kind": "canonical",
+            "display_text": "ကုံ",
+            "evidence_license": "CC0-1.0"
+          }
+        ]
+      }
+    },
+    "zodiac.pisces": {
+      "sourceSha256": "30961ce222dbd2ef50c2b1df95464603d41511d58444a30c71f480af1b46df40",
+      "text": "မိန်",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♓; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/my.xml",
+        "xmlSha256": "334f438de3464c151d57fa26aeb25adba7939cd845f40def40478485debc7b3d",
+        "wikidata": [
+          {
+            "external_entity": "Q1254190",
+            "external_revision": 2573838684,
+            "provenance_url": "https://www.wikidata.org/wiki/Q1254190",
+            "kind": "canonical",
+            "display_text": "မိန်",
+            "evidence_license": "CC0-1.0"
+          }
+        ]
+      }
+    }
+  }
+}

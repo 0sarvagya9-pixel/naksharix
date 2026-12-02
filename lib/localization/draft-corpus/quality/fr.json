@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "locale": "fr",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.membership.refreshed": {
+      "sourceSha256": "b016f6df3917509eaa36b37f642d04b93a063067a562d9a40b47a2fd5b8cd475",
+      "text": "Le statut du prestataire a été actualisé. Les crédits nécessitent la vérification d’un paiement effectivement encaissé pour le cycle de facturation.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.verifiedIntro": {
+      "sourceSha256": "c3cfec1d79698fac06759e52ce30601055f3be2ec4c5019626f4d4cb23659657",
+      "text": "Votre paiement a été vérifié. Saisissez vos renseignements de naissance exacts pour créer votre demande de rapport payant.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.membershipTerms": {
+      "sourceSha256": "0a7c42e0e7872edbe9ba7e127b03be449068f221d1c449291caf4dfc46db303f",
+      "text": "Les crédits d'adhésion inutilisés expirent à la fin de chaque période de facturation payée. Les crédits uniques existants restent séparés. Les crédits ne sont utilisés que lorsque vous sélectionnez le mode de réponse payé. La limite de tentative quotidienne s'applique. Le fournisseur collecte les frais mensuels futurs en vertu de votre mandat autorisé. Annulez ici ou contactez le support ; le fournisseur doit confirmer l'annulation. La résiliation met fin aux prélèvements futurs et ne rembourse pas automatiquement un paiement déjà encaissé.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.widget.invalidFile": {
+      "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+      "text": "Choisissez un fichier texte brut (.txt) de 1500 octets au maximum.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

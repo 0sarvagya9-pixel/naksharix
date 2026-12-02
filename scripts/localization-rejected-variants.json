@@ -1,0 +1,394 @@
+[
+  {
+    "locale": "hi",
+    "id": "report.request.pagePrivacy",
+    "sourceSha256": "49daf05d8da8e5cdbfa43a4eef96cc377d1b1847daafe246852cdfb4fb2adf1a",
+    "draftSha256": "1bc04e9879d8e9a1cb1b9c32d58e20d9d516df889b0465c4eb7ee7c41360e080",
+    "errorClass": "OMITTED_RETENTION_PURPOSE"
+  },
+  {
+    "locale": "hi",
+    "id": "report.request.manualIntro",
+    "sourceSha256": "23a427d7efce0208c73b3d8ed20c21bd2f8fcf25bcb6fd994c815bf29012dc0d",
+    "draftSha256": "5f4ea63b0549f7dba9949abbd517a64e0bb4a3690bdcba345ec2624074c2e113",
+    "errorClass": "OMITTED_MANUAL_REVIEW"
+  },
+  {
+    "locale": "bn",
+    "id": "report.request.signIn",
+    "sourceSha256": "41eae53d2575e7972865b16afea358b0c221c1064e5f0eec2bb30c8b09194d60",
+    "draftSha256": "5c6a7defcdd29559c999d5d075293a8e096a91065ca0d19ebfe84706952132c4",
+    "errorClass": "MODAL_CERTAINTY"
+  },
+  {
+    "locale": "es",
+    "id": "report.pujaStatus.CANCELED",
+    "sourceSha256": "6d4a07b5f428285fb217768c96fdb35c501f1fe7f31c5ecc14392f50367d9904",
+    "draftSha256": "82652ad00cf25c378d6b427650615ef925b4fbd0fa96b007854876569041cc3a",
+    "errorClass": "UNSUPPORTED_REFUND_PROMISE_AND_OMITTED_CANCELLATION"
+  },
+  {
+    "locale": "es",
+    "id": "ai.membership.actionUnconfirmed",
+    "sourceSha256": "666cb5b7e4568452118ce4ba1b67755f9ad85f68be343db7ab0c2d00e86b7303",
+    "draftSha256": "c1c0e043aef7e86e224ac7a3ff06bfe20a9de1ee33849cdf322e6c210e0986b9",
+    "errorClass": "OMITTED_UNCONFIRMED_PROVIDER_STATUS"
+  },
+  {
+    "locale": "es",
+    "id": "ai.membership.pendingCredit",
+    "sourceSha256": "dae46a5a5009d7108ad8efe17b49fc9a7a9d5e2e9f3a7cdbead398d17f143395",
+    "draftSha256": "db41cdcc221e5fa74c60251c49c962a4e9e4a2eddd2c1e45a89d41cf79831312",
+    "errorClass": "OMITTED_PAYMENT_RECONCILIATION"
+  },
+  {
+    "locale": "fr",
+    "id": "ai.membership.refreshed",
+    "sourceSha256": "b016f6df3917509eaa36b37f642d04b93a063067a562d9a40b47a2fd5b8cd475",
+    "draftSha256": "3f2a0b4ca6fc90397ca37be165b75cbc6a45518f5ac8c03092ddf84134b46444",
+    "errorClass": "OMITTED_PROVIDER_REFRESH"
+  },
+  {
+    "locale": "fr",
+    "id": "report.request.verifiedIntro",
+    "sourceSha256": "c3cfec1d79698fac06759e52ce30601055f3be2ec4c5019626f4d4cb23659657",
+    "draftSha256": "fa3c8908cda6b9d7edee0ead6c467dc198e7e782275d37505882173b6937fcc1",
+    "errorClass": "OMITTED_VERIFIED_PAYMENT_STATUS"
+  },
+  {
+    "locale": "fr",
+    "id": "ai.membership.membershipTerms",
+    "sourceSha256": "0a7c42e0e7872edbe9ba7e127b03be449068f221d1c449291caf4dfc46db303f",
+    "draftSha256": "b847dc01b04231d4501c349d19f9da75e1d7f1bdb6f1314188d10c911a08c21e",
+    "errorClass": "OMITTED_FUTURE_CHARGES_AND_REFUND_CONDITION"
+  },
+  {
+    "locale": "de",
+    "id": "ai.membership.pendingCredit",
+    "sourceSha256": "dae46a5a5009d7108ad8efe17b49fc9a7a9d5e2e9f3a7cdbead398d17f143395",
+    "draftSha256": "0a9d43506cd9d14185d102fef362a25b9d5f5d245454f1261e01d8f7b49dad07",
+    "errorClass": "OMITTED_PAYMENT_RECONCILIATION"
+  },
+  {
+    "locale": "de",
+    "id": "checkout.uncertain",
+    "sourceSha256": "9c9daa54d6de13c95c0e94c301541ae39901881889a443129a834c4e9bb3f92e",
+    "draftSha256": "e9d569596ee2c3555018451ba1912d0b15249de193057dd9f4bc8af217a6173b",
+    "errorClass": "OMITTED_UNAVAILABLE_ORDER_CONFIRMATION"
+  },
+  {
+    "locale": "nl",
+    "id": "report.pujaStatus.CANCELED",
+    "sourceSha256": "6d4a07b5f428285fb217768c96fdb35c501f1fe7f31c5ecc14392f50367d9904",
+    "draftSha256": "35e2295edacee006ad2daff48b4dede4d9de2400e0cd20112ad1e6a1eb642d04",
+    "errorClass": "OMITTED_CANCELED_REQUEST"
+  },
+  {
+    "locale": "pt",
+    "id": "email.shop.CANCELED",
+    "sourceSha256": "a1df5bee5d31708cbd824880ba9749ce8be623f6acd67d169001e1a4d27bce4b",
+    "draftSha256": "f296ebdc047f19904acb7c99168e38b75250144222ef006fe2ef3dfab17e9217",
+    "errorClass": "OMITTED_CANCELED_ORDER"
+  },
+  {
+    "locale": "pt",
+    "id": "ai.membership.pendingCredit",
+    "sourceSha256": "dae46a5a5009d7108ad8efe17b49fc9a7a9d5e2e9f3a7cdbead398d17f143395",
+    "draftSha256": "82b9147393821b9aa7700aa653875f489a126d13d04455096010a6be61b00f11",
+    "errorClass": "OMITTED_PAYMENT_RECONCILIATION"
+  },
+  {
+    "locale": "ru",
+    "id": "report.pujaStatus.REJECTED",
+    "sourceSha256": "d93d06de8a7558055a54c424c1793e5a83033e4f6308a75b4c053c5152fe51dd",
+    "draftSha256": "47d513800723bd9622e0207813244c54a52573fc53c91ae8882776f9995ce5d5",
+    "errorClass": "PAYMENT_OBLIGATION_SHIFT"
+  },
+  {
+    "locale": "ru",
+    "id": "checkout.noPaymentUntil",
+    "sourceSha256": "4123eec9b9ff3f7a817f58772bb1a89a79ac68d44a6a4ce112c739512fedc968",
+    "draftSha256": "a7dc0ddbd812790eb9ab8c6dc068e3cf3214c3f94029f2a2b82ff25aff07f05e",
+    "errorClass": "SUBJECT_VERB_AGREEMENT"
+  },
+  {
+    "locale": "ar",
+    "id": "report.delivery.paidReview",
+    "sourceSha256": "18f8860741497606bdc0d3c411ec6db031d52d46e4f563a942602d3218346bcf",
+    "draftSha256": "c3c3034b0fef0db51f9e3071362233620a9aa1916d32d2fb71927419f4c4bc2a",
+    "errorClass": "VERIFICATION_STATUS_SHIFT"
+  },
+  {
+    "locale": "ar",
+    "id": "report.request.review",
+    "sourceSha256": "32c66b9a33dbbf324ee9c263720fb5d3fcfd5421205dd917d80f7cd0a727c583",
+    "draftSha256": "9c99ae75ebb8311b4658f2fbde4992436f14f4cefb51aad65c3ea9c517020737",
+    "errorClass": "VALIDATION_STATUS_SHIFT"
+  },
+  {
+    "locale": "ar",
+    "id": "ai.chatStatus.empty",
+    "sourceSha256": "9d790bcecc02f48f25ead9a766846b7aae0d00b00d2b3151a1bdd89f4e3112d4",
+    "draftSha256": "a457d653f93a7a22a3c74b6f62633d9d1c85dab784b8fe63fe40440b0466d710",
+    "errorClass": "SENTENCE_SPACING"
+  },
+  {
+    "locale": "id",
+    "id": "report.request.expiry",
+    "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+    "draftSha256": "053ff9d63d8027a576544128b7eb37fa0902d95db9bfb13345bc01ccfeeb82e3",
+    "errorClass": "UI_VERB_AND_GRAMMAR"
+  },
+  {
+    "locale": "es",
+    "id": "ai.widget.invalidFile",
+    "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+    "draftSha256": "24398a545cf47a431822f3656c738d10cbc78c63656c667e64764bcb4b87ffab",
+    "errorClass": "AMBIGUOUS_FILE_SIZE_GROUPING"
+  },
+  {
+    "locale": "fr",
+    "id": "ai.widget.invalidFile",
+    "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+    "draftSha256": "e115214250a294fc398f03ba5dfa830069d85a85bed6c8e12e17aeefe630def3",
+    "errorClass": "AMBIGUOUS_FILE_SIZE_GROUPING"
+  },
+  {
+    "locale": "sq",
+    "id": "ai.widget.invalidFile",
+    "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+    "draftSha256": "f5dd350ad129317898d02fc81f015c073dace646734adb24ce4c15970f7b59b4",
+    "errorClass": "AMBIGUOUS_FILE_SIZE_GROUPING"
+  },
+  {
+    "locale": "tk",
+    "id": "ai.widget.invalidFile",
+    "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+    "draftSha256": "ef7bf425e68c8ed751e4c1bf9e2bbf75de776c4c9d2d5879ec3a913fb9956b17",
+    "errorClass": "AMBIGUOUS_FILE_SIZE_GROUPING"
+  },
+  {
+    "locale": "id",
+    "id": "ai.widget.invalidFile",
+    "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+    "draftSha256": "7a91e620ab74bcaf713189ab94e75c67707be4324acdb0140a6ed3bffb4a30d9",
+    "errorClass": "AMBIGUOUS_FILE_SIZE_GROUPING"
+  },
+  {
+    "locale": "lo",
+    "id": "ai.widget.invalidFile",
+    "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+    "draftSha256": "d2980a6144d80b4839f52867b05f18851f028b7d33e532f9be76b178ca42c9dd",
+    "errorClass": "AMBIGUOUS_FILE_SIZE_GROUPING"
+  },
+  {
+    "locale": "af",
+    "id": "ai.widget.invalidFile",
+    "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+    "draftSha256": "00990124201b04419a3fec64111492daa35091bb9a919003e6a7806dbd6e429d",
+    "errorClass": "AMBIGUOUS_FILE_SIZE_GROUPING"
+  },
+  {
+    "locale": "jv",
+    "id": "ai.widget.invalidFile",
+    "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+    "draftSha256": "a279c7518797b58a21ac26f3440cef9bcb2a81d0de25f82b79b8a51c3e70fe44",
+    "errorClass": "AMBIGUOUS_FILE_SIZE_GROUPING"
+  },
+  {
+    "locale": "ur",
+    "id": "report.delivery.refunded",
+    "sourceSha256": "8f6f7b85f26ce68513186bf0cca329c5f07a9502f8ecb423ae649c5c6ec5ac67",
+    "draftSha256": "40a4f0e193df76ef6f7c35e8e46e952b127dd1b4f1c213fc125b0e7fb9d1b74a",
+    "errorClass": "WRONG_REFUND_SUBJECT"
+  },
+  {
+    "locale": "ur",
+    "id": "ai.membership.pendingCredit",
+    "sourceSha256": "dae46a5a5009d7108ad8efe17b49fc9a7a9d5e2e9f3a7cdbead398d17f143395",
+    "draftSha256": "3cfc3288c8253297381691386a901696924456381df557cffd63bfb38e9a4670",
+    "errorClass": "WRONG_SUPPORT_AND_RECONCILIATION_TERMS"
+  },
+  {
+    "locale": "nl",
+    "id": "report.request.completeAfterPayment",
+    "sourceSha256": "dbe563e9a0e66176f595f47c6428d142bae37a72ccd43dc48eddf5e26f68d221",
+    "draftSha256": "1d202cbc761e37a3f88f2890890eee8ef270b23e66d34e07c633fcc938d2f905",
+    "errorClass": "SENTENCE_SPACING"
+  },
+  {
+    "locale": "sv",
+    "id": "report.delivery.sent",
+    "sourceSha256": "9498db7a64a83aa3f9ca8d8f12a81278d9042f85124370b39607c4e43a1e9e56",
+    "draftSha256": "be5e7ffb0e80e17b0aa7d98c4847ce236b5b875a13ba44f2088591829002f900",
+    "errorClass": "SENTENCE_SPACING"
+  },
+  {
+    "locale": "nb",
+    "id": "report.pujaStatus.CANCELED",
+    "sourceSha256": "6d4a07b5f428285fb217768c96fdb35c501f1fe7f31c5ecc14392f50367d9904",
+    "draftSha256": "9242f7d86fdcc0d20211c92e889a16c0b8461973ef1663b886738e8c49a04e9d",
+    "errorClass": "OMITTED_CANCELED_REQUEST"
+  },
+  {
+    "locale": "da",
+    "id": "ai.membership.pendingCredit",
+    "sourceSha256": "dae46a5a5009d7108ad8efe17b49fc9a7a9d5e2e9f3a7cdbead398d17f143395",
+    "draftSha256": "1fa8445cecb271cd6cd0ec1a9db8ea61a83a2ab2e52358ad0153fe452e12918d",
+    "errorClass": "OMITTED_PAYMENT_RECONCILIATION"
+  },
+  {
+    "locale": "uk",
+    "id": "report.request.interrupted",
+    "sourceSha256": "881082560d992145ca6cdb4bc1af30bbb494f84daf28cebff45f6860e55fbf24",
+    "draftSha256": "e253f3231117c8bcbae33e4b71d4a3f213e8b51c98008f676ed609482cbf5bd9",
+    "errorClass": "BROKEN_APOSTROPHE"
+  },
+  {
+    "locale": "uk",
+    "id": "report.request.expiry",
+    "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+    "draftSha256": "983c90d87bfbb0e551e4e17b983d84d7b9dff1732915ff1de27e52ceb9966826",
+    "errorClass": "DEBIT_CHANGED_TO_CANCELLATION"
+  },
+  {
+    "locale": "pl",
+    "id": "ai.membership.actionUnconfirmed",
+    "sourceSha256": "666cb5b7e4568452118ce4ba1b67755f9ad85f68be343db7ab0c2d00e86b7303",
+    "draftSha256": "640d7664a0efa425eb9d74e54d0bf10513dd434615f60481f0e22df371e42fa5",
+    "errorClass": "OMITTED_UNCONFIRMED_PROVIDER_STATUS"
+  },
+  {
+    "locale": "cs",
+    "id": "report.delivery.emailUncertain",
+    "sourceSha256": "e482749385c842a61e59eb21e16dda8566c40b74246a5201536464019699eea9",
+    "draftSha256": "0e7b3295087144b440e719f6dc8313371bb59fdb063c359aed1fa039a373010b",
+    "errorClass": "OMITTED_NO_DUPLICATE_PAYMENT"
+  },
+  {
+    "locale": "ro",
+    "id": "report.pujaStatus.COMPLETED",
+    "sourceSha256": "1c4315815bd74988f6bc5830efbe45aa2e7b54d36c5255e41cb64cae066e773e",
+    "draftSha256": "fd7a2b032fca69c4321c952129c56bf3f08f02c74be879bdd6e8e58dace934f0",
+    "errorClass": "SENTENCE_SPACING"
+  },
+  {
+    "locale": "el",
+    "id": "ai.membership.authorizeEnd",
+    "sourceSha256": "c5fcd64eab3f97952c46d5634a47ec1f16a4460efd48b3ae4a1ffc2812fe5fe2",
+    "draftSha256": "62865fa25a627f8445611b4d09e25173a8d2f61efa94f601b57ddc1d8f89ee18",
+    "errorClass": "CAPTURED_PAYMENT_LITERAL"
+  },
+  {
+    "locale": "el",
+    "id": "report.delivery.retryNotEligible",
+    "sourceSha256": "2eb9494dab834225dacd98d7a0d1eb702f0cb06245c8f39a91397f61f95bef8f",
+    "draftSha256": "bb4c7ba76dfb923dcdca3c6dc970a0fb2a2545d69492ae75322cf6844f933073",
+    "errorClass": "SENTENCE_SPACING"
+  },
+  {
+    "locale": "el",
+    "id": "checkout.paymentLater",
+    "sourceSha256": "f6b2ae2cf0e34fe8943bd941bd29af89e956795cb996fc5577ba170c11d6cf16",
+    "draftSha256": "12827bf64e9abc57fc93d27a2cda9f5b30f95013f4abe5461843e6fc067cca3a",
+    "errorClass": "SPACING_AND_ARTICLE"
+  },
+  {
+    "locale": "fa",
+    "id": "report.surface.buyingDescription",
+    "sourceSha256": "9683efd44651f9f8ac141ec148d928987cf1fdfc373e6e70710a9b1e2b2dee15",
+    "draftSha256": "46a92e0c040f92330e08f6e23352c21793946a26c59fbeb0d69c0f6ef347c866",
+    "errorClass": "POLICY_OBLIGATION_SHIFT"
+  },
+  {
+    "locale": "fa",
+    "id": "report.pujaStatus.REJECTED",
+    "sourceSha256": "d93d06de8a7558055a54c424c1793e5a83033e4f6308a75b4c053c5152fe51dd",
+    "draftSha256": "1f7a374dd9b44b709cc981d521c40ded1ea2129c39b42f399affe00ceab4c508",
+    "errorClass": "PAYMENT_OBLIGATION_SHIFT"
+  },
+  {
+    "locale": "tr",
+    "id": "report.request.preflightFailed",
+    "sourceSha256": "20dadb747fa1b2e6e9541e517955f0b160c30a372bde1a8446783812c2c88b15",
+    "draftSha256": "41252d13e26236851e219472bcda0cc70721d457b00f2265ce8a8d45baeb0614",
+    "errorClass": "PAYMENT_CHANGED_TO_CALCULATION"
+  },
+  {
+    "locale": "tr",
+    "id": "ai.membership.actionUnconfirmed",
+    "sourceSha256": "666cb5b7e4568452118ce4ba1b67755f9ad85f68be343db7ab0c2d00e86b7303",
+    "draftSha256": "19469416d3f150eb7a5d815667bed587e98b9bba098141c1e11502e6994a927c",
+    "errorClass": "ASSERTION_CHANGED_TO_QUESTION"
+  },
+  {
+    "locale": "tr",
+    "id": "ai.chatStatus.empty",
+    "sourceSha256": "9d790bcecc02f48f25ead9a766846b7aae0d00b00d2b3151a1bdd89f4e3112d4",
+    "draftSha256": "6bb831da8aa7871e6d38fe71e06638069e48d40ba7b9ba9b592f3af1638bfd22",
+    "errorClass": "WRONG_BALANCE_TERM"
+  },
+  {
+    "locale": "tr",
+    "id": "report.request.expiry",
+    "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+    "draftSha256": "6516c0ba833f528984a0b4e87183bebd5652b56487c17682f3fee9b04bc2cc70",
+    "errorClass": "VALIDATION_AND_HISTORY_TERMS"
+  },
+  {
+    "locale": "zh-Hans",
+    "id": "report.pujaStatus.REQUESTED",
+    "sourceSha256": "8ea73161ba1fcd9c2215f49ed6813b370c728fb99a2010dae9bf8426c088fd4e",
+    "draftSha256": "6b9e3c09910fb70333939d94beae54f11e80033df01cb73490917ef55af80ddf",
+    "errorClass": "IMPRECISE_CEREMONY_AND_OBLIGATION"
+  },
+  {
+    "locale": "zh-Hans",
+    "id": "ai.widget.invalidFile",
+    "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+    "draftSha256": "b36019c9c6406063559dc05ad38741e3baf34a3380d81d85dcfe816691043a76",
+    "errorClass": "MALFORMED_FILE_EXTENSION"
+  },
+  {
+    "locale": "zh-Hant",
+    "id": "ai.membership.cycleQuantity",
+    "sourceSha256": "6b1ba915785154aaa9d5d7db21504f58ded08cba23480b5e1a581a2f4f3070b7",
+    "draftSha256": "0488657f597b42ba8bcc0441be2cdb485e00d0e23e3735930da652791fc0bd6a",
+    "errorClass": "CAPTURED_PAYMENT_LITERAL"
+  },
+  {
+    "locale": "zh-Hant",
+    "id": "ai.widget.invalidFile",
+    "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+    "draftSha256": "3ca458c0d493f1680abd66868b57de43e0d73965eff9d5fbfa087d27f08e9ee6",
+    "errorClass": "MALFORMED_FILE_EXTENSION"
+  },
+  {
+    "locale": "ja",
+    "id": "report.request.verifiedIntro",
+    "sourceSha256": "c3cfec1d79698fac06759e52ce30601055f3be2ec4c5019626f4d4cb23659657",
+    "draftSha256": "e1796b77d2e455cb291e4e610502319fe20a5f0a322a2ef1ba51e04da4aa7dd8",
+    "errorClass": "WRONG_PAID_REPORT_SUBJECT"
+  },
+  {
+    "locale": "ja",
+    "id": "report.pujaStatus.REJECTED",
+    "sourceSha256": "d93d06de8a7558055a54c424c1793e5a83033e4f6308a75b4c053c5152fe51dd",
+    "draftSha256": "8c2bea1147970b1149ee67e1032b0cd038178386112ac0eb90898ef693518bbf",
+    "errorClass": "PAYMENT_OBLIGATION_SHIFT"
+  },
+  {
+    "locale": "ja",
+    "id": "report.delivery.verifyEmail",
+    "sourceSha256": "2567263b7074eaf79b94dc36d4349133aca18c047aba330c55a33d3d634133f4",
+    "draftSha256": "cfbf715fbae2bc30906aecf4360466cfd1cfb325626cae9b29ed583323195014",
+    "errorClass": "OMITTED_SUPPORT_REFERENCE"
+  },
+  {
+    "locale": "ms",
+    "id": "ai.widget.unavailable",
+    "sourceSha256": "a7fa184f0dfe1f7a851fa54d045b94cfa1640c672c9f5135cbcba4fecbabc6ad",
+    "draftSha256": "e9227f73982abb98f89d2c45f4f0d645327eb8b3404c69b666bfdfba99ab30c4",
+    "errorClass": "GUIDANCE_CHANGED_TO_DRIVER"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "ur",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.delivery.refunded": {
+      "sourceSha256": "8f6f7b85f26ce68513186bf0cca329c5f07a9502f8ecb423ae649c5c6ec5ac67",
+      "text": "اس خریداری کی رقم واپس کر دی گئی ہے۔ اب بامعاوضہ پی ڈی ایف تک رسائی دستیاب نہیں ہے۔",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.pendingCredit": {
+      "sourceSha256": "dae46a5a5009d7108ad8efe17b49fc9a7a9d5e2e9f3a7cdbead398d17f143395",
+      "text": "کریڈٹ کی ایک سابقہ خریداری کے حساب کی جانچ ضروری ہے۔ دوبارہ ادائیگی کرنے سے پہلے ادائیگیوں کی سابقہ تفصیل دیکھیں یا ہماری معاونت ٹیم سے رابطہ کریں۔",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

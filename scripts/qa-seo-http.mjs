@@ -85,6 +85,11 @@ for (const locale of nativeGuides) {
     assert.ok(!html.includes('property="og:locale:alternate"'), "Draft advertises a share-card language alternate");
   }
 }
+for (const locale of ["zz", "en"]) {
+  const response = await fetch(base + "/" + locale + "/learn/kundli-explained", { method: "HEAD" });
+  assert.equal(response.status, 404, "Unknown or noncanonical guide prefix resolved as a live page: " + locale);
+  assert.match(response.headers.get("x-robots-tag") || "", /noindex/i);
+}
 const sellers = await fetch(base + "/ads.txt");
 assert.equal(sellers.status, 200, "Google AdSense ads.txt unavailable at public root");
 assert.equal(sellers.headers.get("content-type")?.includes("text/plain"), true, "ads.txt must be plaintext");

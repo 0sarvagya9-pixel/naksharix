@@ -107,7 +107,7 @@ export async function runDailyRecovery() {
       // raw pg_dump stderr, connection strings, SQL or customer data.
       const code=(await dump.stderr()).match(/BACKUP_EXPORT_CODE=([A-Z_]+)/)?.[1] || 'UNKNOWN';
       const allowed=new Set(['CONNECTION_URL','HOST_MISMATCH','CLIENT_MISSING','AUTH','PERMISSION','DNS',
-        'NETWORK','TLS','LOCK_TIMEOUT','QUERY_TIMEOUT','CLIENT_TIMEOUT','CONNECT_PROBE','READONLY_GUARD',
+        'NETWORK','PROBE_NETWORK','DUMP_NETWORK','TLS','LOCK_TIMEOUT','QUERY_TIMEOUT','CLIENT_TIMEOUT','CONNECT_PROBE','READONLY_GUARD',
         'VERSION','PG_OPTIONS','PG_DUMP','ARCHIVE_FILE','ARCHIVE_SIZE','UNKNOWN']);
       throw new Error('EXPORT_FAILED_'+(allowed.has(code)?code:'UNKNOWN'));
     }

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "pt",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "email.shop.CANCELED": {
+      "sourceSha256": "a1df5bee5d31708cbd824880ba9749ce8be623f6acd67d169001e1a4d27bce4b",
+      "text": "Seu pedido foi cancelado. Se tiver dúvidas, consulte sua conta ou entre em contato com o suporte.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.pendingCredit": {
+      "sourceSha256": "dae46a5a5009d7108ad8efe17b49fc9a7a9d5e2e9f3a7cdbead398d17f143395",
+      "text": "Uma compra anterior de créditos precisa ser conciliada. Consulte o histórico de pagamentos ou entre em contato com o suporte antes de fazer outro pagamento.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

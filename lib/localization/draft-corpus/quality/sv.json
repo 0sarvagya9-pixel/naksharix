@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "sv",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.delivery.sent": {
+      "sourceSha256": "9498db7a64a83aa3f9ca8d8f12a81278d9042f85124370b39607c4e43a1e9e56",
+      "text": "Din rapport är klar och e-postmeddelandet har godkänts av leverantören. Om det inte finns i din inkorg, använd den säkra nedladdningen nedan.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

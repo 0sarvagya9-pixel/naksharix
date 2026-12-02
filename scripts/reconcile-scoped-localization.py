@@ -131,7 +131,7 @@ def merge(corpus,registry,seed_dir,folders,out):
         entries={}
         for uid,entry in seed.get("entries",{}).items():
             u=byid.get(uid)
-            if not u or not isinstance(entry,dict) or entry.get("sourceSha256")!=u["sourceSha256"] or not isinstance(entry.get("text"),str) or not entry["text"].strip() or mt.protected(entry["text"])!=mt.protected(u["source"]) or not mt.regional_script_valid(u["source"],entry["text"],code):
+            if not u or not isinstance(entry,dict) or entry.get("sourceSha256")!=u["sourceSha256"] or not isinstance(entry.get("text"),str) or not entry["text"].strip() or not mt.protected_tokens_match(u,entry["text"]) or mt.quality_exclusion(u,entry["text"],code) or not mt.regional_script_valid(u["source"],entry["text"],code):
                 rejects+=1;continue
             entries[uid]={"sourceSha256":u["sourceSha256"],"text":entry["text"],"reviewStatus":"SOURCE" if code=="en" else "DRAFT_NATIVE_REVIEW_REQUIRED"}
         seeded_ids=set(entries)

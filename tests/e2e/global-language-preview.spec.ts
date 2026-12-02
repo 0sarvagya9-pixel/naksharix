@@ -1,13 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
 test.skip(process.env.GLOBAL_LANGUAGE_PREVIEW!=="true","Separate draft-preview server required");
-async function menu(page:Page){
+async function menu(page:Page, name="Choose your language"){
   const trigger=page.locator("[data-language-trigger]").filter({visible:true});
   if(!await trigger.count()){
     await page.getByRole("button",{name:"Open navigation menu",exact:true}).click();
   }
   await trigger.first().click();
-  return page.getByRole("dialog",{name:"Choose your language"});
+  return page.getByRole("dialog",{name,exact:true});
 }
 
 test.describe("Tamil browser locale",()=>{
@@ -19,7 +19,7 @@ test.describe("Tamil browser locale",()=>{
  expect(await page.evaluate(()=>navigator.language)).toBe("ta-IN");
  await expect(page.getByText(/Draft translation preview:/)).toContainText("தமிழ்");
  await expect(page.locator(".nx-a-actions").getByRole("link").first()).toContainText("இலவச ஜாதகத்தை உருவாக்குங்கள்");
- const dialog=await menu(page);
+ const dialog=await menu(page,"உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்");
  await dialog.getByRole("searchbox",{name:"Search languages"}).fill("Arabic");
  await expect(dialog.locator('[data-language-option="ar"]')).toBeEnabled();
  await dialog.locator('[data-language-option="ar"]').click();
@@ -34,7 +34,7 @@ test.describe("Tamil browser locale",()=>{
  await expect(page.locator('.nx-ed-zodiac-grid a[href="/horoscope/pisces"] .nx-royal-zodiac-label')).toHaveText("الحوت");
  await page.reload();
  await expect(page.getByText(/Draft translation preview:/)).toContainText("العربية");
- const reopened=await menu(page);
+ const reopened=await menu(page,"اختر لغتك");
  await expect(reopened.getByText("Draft preference on this device",{exact:true})).toBeVisible();
  await reopened.getByRole("searchbox",{name:"Search languages"}).fill("English");
  await reopened.locator('[data-language-option="en"]').click();

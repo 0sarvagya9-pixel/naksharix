@@ -33,6 +33,7 @@ export function LanguageSwitcher({ className, drawerLabel }: { className?: strin
   const searchRef = useRef<HTMLInputElement>(null);
   const popupId = useId();
   const searchId = useId();
+  const headingId = useId();
   const detected = !preview && !hasManualPreference && recommendation?.source !== "route" ? findLanguage(recommendation?.suggested) : undefined;
   const regional = !preview && !hasManualPreference && recommendation?.source !== "route" ? findLanguage(recommendation?.regional) : undefined;
   const entries = useMemo(() => {
@@ -107,11 +108,13 @@ export function LanguageSwitcher({ className, drawerLabel }: { className?: strin
         className={cn("flex h-9 min-w-12 items-center justify-center rounded-md border border-[#d9b99f] bg-[#fff8ee] px-2 text-xs font-bold text-[#6e2837] outline-none transition hover:border-[#9b3342] hover:bg-[#f8eadb] focus:border-[#9b3342] focus:ring-2 focus:ring-[#9b3342]/20", drawerLabel ? "w-20" : "w-full")}>
         {visibleCode}
       </button>
-      {open?<div id={popupId} role="dialog" aria-label="Choose your language" onKeyDown={onOptionsKeyDown}
+      {open?<div id={popupId} role="dialog" aria-labelledby={headingId} onKeyDown={onOptionsKeyDown}
         className={cn("flex flex-col rounded-xl border border-[#e6c6a7] bg-[#fffcf8] p-3 text-[#4b3338] shadow-xl ring-1 ring-[#9b3342]/10",
           drawerLabel ? "w-full basis-full" : "absolute right-0 top-full z-[90] mt-2 w-[min(22rem,calc(100vw-2rem))] max-sm:w-[min(19rem,calc(88vw-4rem))]")}>
         <div className="flex items-center justify-between gap-2">
-          <p className="text-sm font-bold text-[#7d2735]" lang={preview?.code} dir={preview?.direction}>{preview?.copy.chooseLanguage??"Choose your language"}</p>
+          <p id={headingId} className="text-sm font-bold text-[#7d2735]" lang={preview?.code ?? (locale === "hi" ? "hi" : "en")} dir={preview?.direction}>
+            {preview?.copy.chooseLanguage ?? (locale === "hi" ? tr("language") : "Choose your language")}
+          </p>
           <button type="button" aria-label="Close language options" onClick={()=>close(true)} className="rounded-md px-2 py-1 text-lg leading-none hover:bg-[#f8e3d2]">×</button>
         </div>
         {detected?<div className="mb-2 rounded-lg bg-[#f8eadb] p-2 text-xs">

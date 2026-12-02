@@ -291,16 +291,38 @@ try {
             );
         }
       }
+      const degrees =
+        new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(
+          chart.moon.degree,
+        ) + "°";
+      const expectedFields = [
+        ["H1", birth, true],
+        ["TH", date, true],
+        ["TD", input.dateOfBirth, false],
+        ...(time
+          ? [
+              ["TH", time, true],
+              ["TD", input.timeOfBirth, false],
+            ]
+          : []),
+        ["TH", timezone, true],
+        ["TD", input.timezone, false],
+        ["H2", moon, true],
+        ["TH", moon, true],
+        ["TD", sign, true],
+        ["TH", degree, true],
+        ["TD", degrees, false],
+      ].map(([role, text, label]) => ({ role, text, label }));
       const row = (labelText, value, direction = "ltr") =>
-        `<div><dt>${escaped(labelText)}</dt><dd><bdi dir="${direction}">${escaped(value)}</bdi></dd></div>`;
+        `<div role="row"><dt role="rowheader">${escaped(labelText)}</dt><dd role="cell"><bdi dir="${direction}">${escaped(value)}</bdi></dd></div>`;
       const html = `<!doctype html><html lang="${locale}" dir="${entry.direction}"><meta charset="utf-8"><title>Naksharix · ${locale} · draft</title>
       <style>
       @font-face{font-family:DraftScript;src:url(${fontUri(scriptBytes, font.mime)})} @font-face{font-family:DraftLatin;src:url(${fontUri(latinBytes)})}
       @page{size:A4;margin:20mm}html{font-family:DraftScript,DraftLatin,sans-serif;color:#2b2034}body{margin:0}aside{font-family:DraftLatin,sans-serif;border:2px solid #865061;padding:10px 14px;font-size:12px;color:#681d37;background:#fff4e8}
       main{padding-block:24px}h1{font-size:32px;margin:0 0 24px}h2{font-size:24px;margin-block:26px 10px}dl{margin:0}dl>div{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:14px;border-bottom:1px solid #e9d2b6;padding:14px 4px;font-size:20px}dt,dd{margin:0;overflow-wrap:anywhere}footer{font-family:DraftLatin,sans-serif;margin-top:30px;border-top:1px solid #e9d2b6;padding-top:10px;font-size:11px}
       </style><aside lang="en" dir="ltr"><strong>DRAFT · INTERNAL LANGUAGE REVIEW</strong><br>Synthetic Kundli excerpt · ${selected.size} source-bound strings · Native-language approval pending</aside>
-      <main><h1>${escaped(birth)}</h1><dl>${row(date, input.dateOfBirth)}${time ? row(time, input.timeOfBirth) : ""}${row(timezone, input.timezone)}</dl>
-      <h2>${escaped(moon)}</h2><dl>${row(moon, sign, entry.direction)}${row(degree, new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(chart.moon.degree) + "°")}</dl></main>
+      <main><h1>${escaped(birth)}</h1><dl role="table">${row(date, input.dateOfBirth)}${time ? row(time, input.timeOfBirth) : ""}${row(timezone, input.timezone)}</dl>
+      <h2>${escaped(moon)}</h2><dl role="table">${row(moon, sign, entry.direction)}${row(degree, degrees)}</dl></main>
       <footer lang="en" dir="ltr">Selected birth and Moon sections only · ${locale} · ${corpus.corpusSha256.slice(0, 12)}</footer></html>`;
       if (!browser) browser = await launch();
       const page = await browser.newPage();
@@ -310,6 +332,10 @@ try {
         await document.fonts.ready;
         const main = document.querySelector("main");
         return {
+          fields: Array.from(main.querySelectorAll("h1,h2,dt,dd"), (node) => ({
+            role: { H1: "H1", H2: "H2", DT: "TH", DD: "TD" }[node.tagName],
+            text: node.textContent,
+          })),
           direction: getComputedStyle(main).direction,
           width: main.clientWidth,
           contentWidth: main.scrollWidth,
@@ -317,17 +343,35 @@ try {
         };
       });
       assert.deepEqual(layout.direction, entry.direction);
+      assert.deepEqual(
+        layout.fields,
+        expectedFields.map(({ role, text }) => ({ role, text })),
+      );
       assert.ok(
         layout.localFontLoaded && layout.contentWidth <= layout.width,
         `${locale} unloaded font or horizontal clipping: ${JSON.stringify(layout)}`,
       );
       const file = path.join(output, `${locale}-kundli-draft-specimen.pdf`);
-      const bytes = await page.pdf({
+      await page.pdf({
         path: file,
         preferCSSPageSize: true,
         printBackground: true,
         tagged: true,
       });
+      const readingOrder = JSON.parse(
+        execFileSync(
+          "python3",
+          ["scripts/qa-localization-pdf-reading-order.py", file],
+          {
+            input: JSON.stringify({
+              fields: expectedFields,
+              direction: entry.direction,
+            }),
+            encoding: "utf8",
+          },
+        ),
+      );
+      const bytes = readFileSync(file);
       const pdf = await PDFDocument.load(bytes);
       assert.equal(pdf.getPageCount(), 1);
       const fontList = execFileSync("pdffonts", [file], { encoding: "utf8" });
@@ -353,6 +397,7 @@ try {
         locale,
         direction: entry.direction,
         renderer: "Chromium print",
+        readingOrder,
         script,
         fontName: font.name,
         fontSha256: sha256(scriptBytes),

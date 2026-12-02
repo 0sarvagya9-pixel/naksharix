@@ -168,11 +168,42 @@ def low_resource_script_valid(result, locale):
         return all(0x0C80 <= ord(c) <= 0x0CFF for c in letters)
     return all(unicodedata.name(c, "").startswith("LATIN ") for c in letters)
 
+def quality_exclusion(unit, result, locale):
+    if "unit-format" in result.casefold() and "unit-format" not in unit["source"].casefold():
+        return "TEMPLATE_CONTAMINATION"
+    if (unit.get("id", "").startswith("zodiac.") and locale in SCRIPTS
+            and result.casefold() == unit["source"].casefold()):
+        return "UNLOCALIZED_ZODIAC_LABEL"
+    key = (locale, unit.get("id"), unit.get("sourceSha256"))
+    variants = REJECTED_VARIANTS.get(key)
+    if variants and sha_text(result) in variants:
+        return "SOURCE_BOUND_REJECTED_VARIANT"
+    return None
+
+
+def protected_tokens_match(unit, result):
+    # This file-size limit is an integer. A comma is the decimal separator in
+    # many editions. Only the exact verified source admits its ungrouped form.
+    if (unit.get("id") == "ai.widget.invalidFile" and
+            unit["source"] == "Choose a plain-text (.txt) file up to 1,500 bytes."):
+        return protected(result) in (protected(unit["source"]), ["1500"])
+    return protected(result) == protected(unit["source"])
+
+
+REJECTED_VARIANTS = {}
+for rejected_variant in read(Path(__file__).with_name("localization-rejected-variants.json")):
+    variant_key = tuple(rejected_variant[k] for k in ("locale", "id", "sourceSha256"))
+    REJECTED_VARIANTS.setdefault(variant_key, set()).add(rejected_variant["draftSha256"])
+
+
 def valid(unit, result, locale):
     if not isinstance(result, str) or not result.strip():
         return "EMPTY"
     if "\ufffd" in result or any(unicodedata.category(c) == "Cc" and c not in "\t\n" for c in result):
         return "INVALID_UNICODE"
+    exclusion = quality_exclusion(unit, result, locale)
+    if exclusion:
+        return exclusion
     if ARTIFACT_NOISE.search(result):
         return "TEMPLATE_CONTAMINATION"
     if REPEATED_WORD.search(result):
@@ -189,7 +220,7 @@ def valid(unit, result, locale):
         return "INCORRECT_ZODIAC_IDENTITY"
     if len(result) > max(80, len(unit["source"]) * 8):
         return "EXCESSIVE_LENGTH"
-    if protected(result) != protected(unit["source"]):
+    if not protected_tokens_match(unit, result):
         return "PROTECTED_TOKEN_MISMATCH"
     if locale != "en" and result.casefold() == unit["source"].casefold() and unit["source"] not in CANONICAL and not (unit.get("id", "").startswith("zodiac.") and locale not in SCRIPTS):
         return "UNCHANGED_SOURCE"
@@ -271,6 +302,13 @@ def self_test():
     assert valid({"source":"Total payable (INR)"}, "Жалпы төлөнүүчү (INR)", "su") == "WRONG_OR_UNCONFIRMED_SCRIPT"
     assert valid({"source":"Total"}, "Jumlah", "su") is None
     assert valid({"source":"Love Clarity"}, "Love Clearness", "ky") == "WRONG_OR_UNCONFIRMED_SCRIPT"
+    assert valid({"id":"zodiac.aries","source":"Aries"}, "Aries", "lo") == "UNLOCALIZED_ZODIAC_LABEL"
+    assert valid({"source":"Degree"}, "ଡିଗ୍ରୀunit-format", "or") == "TEMPLATE_CONTAMINATION"
+    file_unit = {"id":"ai.widget.invalidFile","source":"Choose a plain-text (.txt) file up to 1,500 bytes."}
+    assert protected_tokens_match(file_unit, "Máximo 1500 bytes")
+    assert not protected_tokens_match(file_unit, "Máximo 150 bytes")
+    assert not protected_tokens_match(file_unit, "Máximo 1500.5 bytes")
+    assert not protected_tokens_match(file_unit, "Máximo 1500 bytes {otro}")
     assert valid({"source":"View report"}, "See report", "hy") == "WRONG_OR_UNCONFIRMED_SCRIPT"
     assert valid({"source":"View report"}, "Տեսնել զեկույցը", "hy") is None
     assert valid({"source":"View report"}, "Отчетту көрүү", "ky") is None

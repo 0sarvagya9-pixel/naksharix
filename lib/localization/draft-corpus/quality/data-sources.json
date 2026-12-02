@@ -1,0 +1,9 @@
+{
+  "unicodeArchive": "https://www.unicode.org/Public/cldr/48/core.zip",
+  "unicodeLicense": "Unicode-3.0 (see Unicode-LICENSE.txt)",
+  "wikidataLicense": "CC0-1.0 (https://www.wikidata.org/wiki/Wikidata:Licensing)",
+  "directUnicodeAnnotationsOnly": true,
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "qualification": "Zodiac glyph names are sign-identity evidence. They do not establish canonical Vedic terminology for the edition or equivalence of sidereal and tropical calculations."
+}

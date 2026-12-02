@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 // Browser locale controls the real Accept-Language header and navigator.language.
 test.use({ locale: "hi-IN" });
 
-async function openLanguage(page:Page) {
+async function openLanguage(page:Page, name: string) {
   const trigger=page.locator("[data-language-trigger]").filter({visible:true});
   if(!await trigger.count()) {
     const opener=page.locator("header button[aria-expanded='false']").filter({visible:true});
@@ -12,14 +12,14 @@ async function openLanguage(page:Page) {
     else if(await opener.count()) await opener.first().click();
   }
   await trigger.first().click();
-  return page.getByRole("dialog",{name:"Choose your language",exact:true});
+  return page.getByRole("dialog",{name,exact:true});
 }
 
 test("regional recommendation, complete catalog, manual override and persistence",async({page,context})=>{
   await context.setExtraHTTPHeaders({"x-vercel-ip-country":"IN","x-vercel-ip-country-region":"MP"});
   await page.goto("/reports");
   expect(await page.evaluate(()=>navigator.language)).toBe("hi-IN");
-  const dialog=await openLanguage(page);
+  const dialog=await openLanguage(page,"भाषा");
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText("144 languages • Unreleased translations are clearly marked.",{exact:true})).toBeVisible();
   await expect(dialog.getByRole("option")).toHaveCount(144);
@@ -33,7 +33,7 @@ test("regional recommendation, complete catalog, manual override and persistence
   await dialog.locator('[data-language-option="en"]').click();
   await expect.poll(async()=>page.evaluate(()=>document.cookie.includes("naksharix-language=en"))).toBe(true);
   await page.reload();
-  const reopened=await openLanguage(page);
+  const reopened=await openLanguage(page,"Choose your language");
   await expect(reopened.locator('[data-language-option="en"]')).toHaveAttribute("aria-selected","true");
   await reopened.getByRole("button",{name:"Use automatic detection"}).click();
   await expect.poll(async()=>page.evaluate(()=>document.cookie.includes("naksharix-language="))).toBe(false);

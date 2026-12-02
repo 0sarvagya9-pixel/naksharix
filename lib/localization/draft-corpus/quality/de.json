@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "de",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.membership.pendingCredit": {
+      "sourceSha256": "dae46a5a5009d7108ad8efe17b49fc9a7a9d5e2e9f3a7cdbead398d17f143395",
+      "text": "Ein früherer Kauf von Antwortguthaben muss noch abgeglichen werden. Prüfen Sie vor einer weiteren Zahlung den Zahlungsverlauf oder wenden Sie sich an den Support.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.uncertain": {
+      "sourceSha256": "9c9daa54d6de13c95c0e94c301541ae39901881889a443129a834c4e9bb3f92e",
+      "text": "Die Bestätigung Ihrer Bestellung ist derzeit nicht verfügbar. Prüfen Sie „Meine Bestellungen“, bevor Sie eine weitere Bestellung aufgeben. Zahlen Sie nicht zweimal und senden Sie die Bestellung nicht doppelt ab.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}
