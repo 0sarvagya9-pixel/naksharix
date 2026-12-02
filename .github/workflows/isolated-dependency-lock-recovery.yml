@@ -28,10 +28,22 @@ jobs:
           const root=JSON.parse(fs.readFileSync(r,"utf8")),mobile=JSON.parse(fs.readFileSync(m,"utf8"));
           if(root.dependencies.ws!=="8.21.1"||mobile.overrides["glob@^13.0.0"]!=="14.0.2")throw Error("Unexpected baseline");
           root.dependencies.ws="8.23.1";
-          mobile.overrides["glob@^13.0.0"]="14.0.6";
-          mobile.overrides["minimatch@^9.0.0"]="11.0.9";
-          mobile.overrides["minimatch@^10.2.2"]="11.0.9";
-          mobile.overrides["ws@^8.0.0"]="8.23.1";
+          delete mobile.overrides["glob@^13.0.0"];
+          delete mobile.overrides["minimatch@^9.0.0"];
+          delete mobile.overrides["minimatch@^10.2.2"];
+          for(const parent of ["@expo/config","@expo/config-plugins","@expo/fingerprint","@expo/metro-config","@expo/cli"]){
+            mobile.overrides[parent]={...(mobile.overrides[parent]??{}),glob:"14.0.6"};
+          }
+          mobile.overrides["@expo/fingerprint"].minimatch="11.0.9";
+          Object.assign(mobile.overrides["@expo/cli"],{minimatch:"11.0.9",tar:"8.0.0",ws:"8.23.1"});
+          mobile.overrides["terser"]="5.51.3";
+          // Remove only stale vulnerable lock records before registry resolution.
+          // Unrelated packages retain their previously reviewed versions.
+          const lockPath="mobile-app/package-lock.json",lock=JSON.parse(fs.readFileSync(lockPath,"utf8"));
+          for(const [key,entry] of Object.entries(lock.packages)){
+            if(key.endsWith("/glob")&&/^1[34]\./.test(entry.version)||key.endsWith("/minimatch")&&/^(9|10|11)\./.test(entry.version)||key.endsWith("/ws")&&/^8\./.test(entry.version)||key.endsWith("/tar")||key.endsWith("/terser"))delete lock.packages[key];
+          }
+          fs.writeFileSync(lockPath,JSON.stringify(lock,null,2)+"\n");
           for(const [file,data] of [[r,root],[m,mobile]])fs.writeFileSync(file,JSON.stringify(data,null,2)+"\n");
           JS
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
@@ -51,6 +63,13 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npm audit --omit=dev --audit-level=high --json > "$RUNNER_TEMP/lock-recovery/root-audit.json"
           (cd mobile-app && npm ci --ignore-scripts --no-audit --no-fund && npm audit --omit=dev --audit-level=high --json > "$RUNNER_TEMP/lock-recovery/mobile-audit.json")
+      - name: Verify Expo CLI and actual mobile typecheck without native release
+        if: success()
+        working-directory: mobile-app
+        run: |
+          npm run qa:native
+          node node_modules/expo/bin/cli --version
+          EXPO_NO_TELEMETRY=1 npx expo export --platform web --output-dir "$RUNNER_TEMP/mobile-web-export"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
