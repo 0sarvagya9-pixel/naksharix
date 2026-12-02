@@ -325,6 +325,10 @@ jobs:
             node scripts/qa-local-http-load.mjs >> http-smoke.log 2>&1
             SMOKE_EXIT=$?
           fi
+          if [ "$SMOKE_EXIT" -eq 0 ]; then
+            node scripts/qa-merchant-feed-http.mjs >> http-smoke.log 2>&1
+            SMOKE_EXIT=$?
+          fi
           cat http-smoke.log
           exit "$SMOKE_EXIT"
       - name: Verify automatic-report public landing copy on isolated HTTP runtime
