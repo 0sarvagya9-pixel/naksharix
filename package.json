@@ -62,7 +62,7 @@
     "postinstall": "prisma generate && node scripts/prepare-royal-zodiac-hd.mjs",
     "qa:consultation-time": "node --experimental-strip-types scripts/qa-consultation-time.mjs",
     "qa:auth-redirect": "node --experimental-strip-types scripts/qa-auth-redirect.mjs",
-    "qa:mobile-native": "node scripts/qa-mobile-native.mjs && node scripts/qa-short-horoscope-locales.mjs && node scripts/qa-mobile-ui-language.mjs && node scripts/qa-mobile-ui-language.mjs",
+    "qa:mobile-native": "node scripts/qa-mobile-native.mjs && node scripts/qa-short-horoscope-locales.mjs && node scripts/qa-mobile-ui-language.mjs",
     "qa:predeploy-bundle": "node scripts/qa-predeploy-bundle.mjs",
     "qa:site-notifications": "node scripts/qa-site-notifications.mjs",
     "qa:puja-calendar": "node --experimental-strip-types scripts/qa-puja-calendar.mjs",

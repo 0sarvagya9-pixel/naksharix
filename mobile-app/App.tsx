@@ -39,7 +39,7 @@ function Application(){
     <SafeAreaView style={styles.root} edges={["top","bottom"]}>
       <StatusBar style="dark" backgroundColor={colors.background}/>
       <View style={styles.languages} accessibilityRole="radiogroup" accessibilityLabel={text("App language")}>
-        {Object.entries(appLanguages).map(([code, label]) => <Pressable key={code} accessibilityRole="radio" accessibilityState={{checked: locale === code}}
+        {Object.entries(appLanguages).map(([code, label]) => <Pressable key={code} accessibilityRole="radio" aria-checked={locale === code} accessibilityState={{checked: locale === code}}
           onPress={() => setLocale(code as AppLocale)} style={[styles.languageChoice, locale === code && styles.navActive]}>
           <Text style={[styles.languageText, locale === code && styles.activeText]}>{label}</Text>
         </Pressable>)}

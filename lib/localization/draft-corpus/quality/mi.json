@@ -16,6 +16,23 @@
       "sourceSha256": "d347fea251ba23d77558b75a6ce2c1ae9e0c88edfd229f2b815b69f99645f549",
       "text": "Whakamahia ngā taipitopito i tirohia e koe i mua i te utu hei waihanga i tō tono pūrongo tūmataiti.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.chatStatus.empty": {
+      "sourceSha256": "9d790bcecc02f48f25ead9a766846b7aae0d00b00d2b3151a1bdd89f4e3112d4",
+      "text": "Kāore he whiwhinga kua utua e wātea ana hei whakamahi. Tirohia ō whiwhinga e toe ana me tō hītori utu i mua i te kōwhiri i tētahi whakautu utu.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://maoridictionary.co.nz/word/7752"
+      ]
+    },
+    "report.request.expiry": {
+      "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+      "text": "Ka whai mana te manatoko mō te 20 meneti. Ki te pau taua wā, utaina anō tēnei whārangi ka manatoko anō. Mēnā kua tangohia he moni i tō pūkete, tirohia te hītori utu i te tuatahi.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://maoridictionary.co.nz/word/5345",
+        "https://maoridictionary.co.nz/search?keywords=wh%C4%81rangi"
+      ]
     }
   }
 }

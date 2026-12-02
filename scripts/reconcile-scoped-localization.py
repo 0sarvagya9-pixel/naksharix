@@ -32,6 +32,37 @@ def canonical_alternate(unit,text,reason):
             and len(text)<=max(80,len(unit["source"])*8)
             and mt.protected(text)==mt.protected(unit["source"]))
 
+PDF_BIRTH_REVIEW = mt.read(Path(__file__).with_name("localization-pdf-birth-labels.json"))["pairs"]
+
+
+def apply_reviewed_pdf_birth_pair(locale, units, entries, conflicts):
+    """Choose a private display form only for the exact researched date/clock pair."""
+    review = PDF_BIRTH_REVIEW.get(locale)
+    if not review:
+        return
+    for uid, field in review["fields"].items():
+        unit = units.get(uid)
+        choice = field["preferred"]
+        if not unit or unit["sourceSha256"] != field["sourceSha256"] or mt.valid(unit, choice, locale):
+            return
+        entry = entries.get(uid, {})
+        dispute = conflicts.get(uid)
+        if dispute is None and entry.get("text") == choice:
+            continue
+        if not dispute or dispute.get("existingRetained"):
+            return
+        if set(dispute["candidates"]) != set(field["observedForms"]):
+            return
+    for uid, field in review["fields"].items():
+        conflicts.pop(uid, None)
+        entries[uid] = {
+            "sourceSha256": field["sourceSha256"],
+            "text": field["preferred"],
+            "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+            "privateTerminologyRecord": "localization-pdf-birth-labels.json#" + locale,
+        }
+
+
 def quarantine_birth_field_collision(units, entries, conflicts):
     """Date and clock time distinguish two PDF input fields in the same table."""
     date_id = "pdf.kundliServer.dob"
@@ -184,6 +215,7 @@ def merge(corpus,registry,seed_dir,folders,out):
                 else:
                     conflict["classification"]="POSSIBLE_CANONICAL_PLACEHOLDER"
             conflicts[uid]=conflict
+        apply_reviewed_pdf_birth_pair(code,byid,entries,conflicts)
         quarantine_birth_field_collision(byid,entries,conflicts)
         seed_count=len(seeded_ids.intersection(entries))
         missing=[u["id"] for u in units if u["id"] not in entries]
@@ -198,6 +230,31 @@ def merge(corpus,registry,seed_dir,folders,out):
     return result
 
 def self_test():
+    for locale, review in PDF_BIRTH_REVIEW.items():
+        units = {uid: {"id": uid, "source": "Date of Birth" if uid.endswith(".dob") else "Time of Birth",
+                       "sourceSha256": field["sourceSha256"]} for uid, field in review["fields"].items()}
+        assert all(mt.sha_text(unit["source"]) == unit["sourceSha256"] for unit in units.values())
+        def disputes():
+            return {uid: {"existingRetained": False, "candidates": list(field["observedForms"])}
+                    for uid, field in review["fields"].items()}
+        for changed in ("new_form", "changed_source", "retained", "missing_clock"):
+            pending, source, picked = disputes(), {k: dict(v) for k,v in units.items()}, {}
+            clock = "pdf.kundliServer.tob"
+            if changed == "new_form": pending[clock]["candidates"].append("unknown competing form")
+            if changed == "changed_source": source[clock]["sourceSha256"] = mt.sha_text("New clock")
+            if changed == "retained": pending[clock]["existingRetained"] = True
+            if changed == "missing_clock": del pending[clock]
+            before = json.dumps(pending)
+            apply_reviewed_pdf_birth_pair(locale, source, picked, pending)
+            assert not picked and json.dumps(pending) == before
+        pending, picked = disputes(), {}
+        apply_reviewed_pdf_birth_pair(locale, units, picked, pending)
+        assert not pending and len(picked) == 2
+        assert all(picked[uid]["text"] == field["preferred"] for uid, field in review["fields"].items())
+        before = json.dumps(picked)
+        apply_reviewed_pdf_birth_pair(locale, units, picked, pending)
+        assert json.dumps(picked) == before
+
     source="Home"
     h=mt.sha_text(source)
     units=[{"id":"public.home","source":source,"sourceSha256":h}]

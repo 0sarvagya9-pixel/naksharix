@@ -21,6 +21,14 @@
       "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
       "text": "Die verifikasie is 20 minute geldig. As dit verstryk het, herlaai hierdie bladsy en verifieer weer. As geld afgetrek is, gaan eers jou betalingsgeskiedenis na.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.membershipTerms": {
+      "sourceSha256": "0a7c42e0e7872edbe9ba7e127b03be449068f221d1c449291caf4dfc46db303f",
+      "text": "Ongebruikte lidmaatskapkrediete verval aan die einde van elke betaalde faktuurtydperk. Bestaande eenmalige krediete bly apart. Krediete word slegs gebruik wanneer jy die betaalde antwoordmodus kies. Die daaglikse limiet op pogings geld. Die verskaffer vorder toekomstige maandelikse bedrae volgens jou gemagtigde mandaat in. Kanselleer hier of kontak ondersteuning. Die verskaffer moet die kansellasie bevestig. Kansellasie stop toekomstige heffings en lei nie outomaties tot ’n terugbetaling van geld wat reeds ingevorder is nie.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://puzzlefoundry.com/media/Afrikaans_English.pdf#page=170"
+      ]
     }
   }
 }

@@ -11,6 +11,14 @@
       "sourceSha256": "49daf05d8da8e5cdbfa43a4eef96cc377d1b1847daafe246852cdfb4fb2adf1a",
       "text": "Lapho uqala ukukhokha, imininingwane oyibuyekezile igcinwa iyimfihlo kuze kube yizinsuku eziyisikhombisa ukuze i-oda eliphazamisekile likwazi ukutholwa futhi. Lapho isicelo sombiko wakho sesidaliwe, le mininingwane iyasuswa ekhophi yesikhashana.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.expiry": {
+      "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+      "text": "Ukuqinisekisa kusebenza imizuzu engu-20. Uma leso sikhathi sesiphelile, layisha kabusha leli khasi bese uqinisekisa futhi. Uma imali idonsiwe ku-akhawunti yakho, qala uhlole umlando wezinkokhelo.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://fhya.uct.ac.za/public_files/Colenso_Zulu_English_dictionary.pdf#page=80"
+      ]
     }
   }
 }

@@ -1,0 +1,84 @@
+{
+  "inputRevision": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "humanApprovals": 0,
+  "releaseAuthorized": false,
+  "pairs": {
+    "tr": {
+      "fields": {
+        "pdf.kundliServer.dob": {
+          "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+          "preferred": "Doğum Tarihi",
+          "observedForms": [
+            "Doğum Tarihi",
+            "Doğum tarihi"
+          ]
+        },
+        "pdf.kundliServer.tob": {
+          "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+          "preferred": "Doğum saati",
+          "observedForms": [
+            "Doğum Tarihi",
+            "Doğum saati"
+          ]
+        }
+      },
+      "comparison": "The health ministry pairs date and clock fields. Date variants differ in capitalization. The date word on the clock field is a different concept.",
+      "references": [
+        "https://hsgm.saglik.gov.tr/depo/birimler/cocuk-ergen-sagligi-db/Dokumanlar/Diger/Saglik_personeli_yardimi_ile_dogumlarda_ISM_ce_duzenlenecek_dogum_raporu.pdf",
+        "https://hsgm.saglik.gov.tr/depo/birimler/cocuk-ergen-sagligi-db/Dokumanlar/Kitaplar/TYDB_kitap.pdf"
+      ]
+    },
+    "fi": {
+      "fields": {
+        "pdf.kundliServer.dob": {
+          "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+          "preferred": "Syntymäaika",
+          "observedForms": [
+            "Syntymäaika",
+            "Syntymäpäivämäärä"
+          ]
+        },
+        "pdf.kundliServer.tob": {
+          "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+          "preferred": "Syntymäkellonaika",
+          "observedForms": [
+            "Syntymäaika",
+            "Syntymäkellonaika"
+          ]
+        }
+      },
+      "comparison": "The civil register uses the first term for a birth date and explicitly excludes clock time. The domain reference attests the clock-specific second term.",
+      "references": [
+        "https://todistukset.dvv.fi/",
+        "https://www.astro.fi/default/birthtime_help",
+        "https://www.kirjastot.fi/kysy/mihin-kellonaikaan-olen-syntynyt-1?language_content_entity=fi"
+      ]
+    },
+    "et": {
+      "fields": {
+        "pdf.kundliServer.dob": {
+          "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+          "preferred": "Sünnikuupäev",
+          "observedForms": [
+            "Sünniaeg",
+            "Sünnikuupäev"
+          ]
+        },
+        "pdf.kundliServer.tob": {
+          "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+          "preferred": "Sünni kellaaeg",
+          "observedForms": [
+            "Sünni kellaaeg",
+            "Sünniaeg"
+          ]
+        }
+      },
+      "comparison": "The state publication uses the specific compound for the calendar date. The EKI dictionary gives the broader alternative a year/date sense. Explicit clock wording distinguishes the hour of birth.",
+      "references": [
+        "https://www.riigiteataja.ee/akt/108042025002.pdf",
+        "https://arhiiv.eki.ee/dict/ekss/index.cgi?Q=s%C3%BCnniaeg",
+        "https://www.riigiteataja.ee/akt/121112025005"
+      ]
+    }
+  }
+}

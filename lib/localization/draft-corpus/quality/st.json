@@ -16,6 +16,15 @@
       "sourceSha256": "49daf05d8da8e5cdbfa43a4eef96cc377d1b1847daafe246852cdfb4fb2adf1a",
       "text": "Ha u qala ho lefa, lintlha tseo u li hlahlobileng li bolokoa e le lekunutu nako e sa feteng matsatsi a supileng, e le hore odara e ileng ea sitisoa e ka fumanoa hape. Lintlha tsena li tlosoa koping ea nakoana ha kopo ea tlaleho ea hao e etsoa.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.expiry": {
+      "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+      "text": "Netefatso e sebetsa metsotso e 20. Ha nako e felile, bula leqephe lena hape ’me u netefatse hape. Haeba chelete e ntšitsoe akhaonteng ea hao, sheba histori ea litefo pele.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://studyres.com/doc/7894910/the-sesotho-book---friends-of-lesotho?page=57",
+        "https://admin.opentran.net/pdf/upload/st-en.pdf#page=136"
+      ]
     }
   }
 }
