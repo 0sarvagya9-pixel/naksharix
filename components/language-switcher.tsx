@@ -20,7 +20,7 @@ function languageCode(locale: Locale) {
   return locale === "hinglish" ? "HIN" : locale.toUpperCase();
 }
 
-export function LanguageSwitcher({ className }: { className?: string }) {
+export function LanguageSwitcher({ className, drawerLabel }: { className?: string; drawerLabel?: string }) {
   const { locale, setLocale, recommendation, hasManualPreference, preferenceSync, resetLocale, preview, previewManualPreference, previewEnabled, previewCodes, setPreviewLocale } = useLanguage();
   const selectedCode=preview?.code??locale;
   const router = useRouter();
@@ -96,17 +96,19 @@ export function LanguageSwitcher({ className }: { className?: string }) {
   }
 
   return (
-    <div ref={menuRef} className={cn("relative hidden flex-shrink-0 sm:block", className)}
+    <div ref={menuRef} className={cn("relative flex-shrink-0", drawerLabel ? "flex w-full flex-wrap items-center justify-between gap-3" : "hidden sm:block", className)}
       onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setOpen(false);}}>
+      {drawerLabel ? <p className="text-xs font-semibold text-[#794051]" dir={preview?.direction}>{drawerLabel}</p> : null}
       <button ref={triggerRef} type="button" aria-label="Language" aria-haspopup="dialog" aria-expanded={open}
         aria-controls={open?popupId:undefined} title={detected?"Suggested: "+detected.name:"Change language"}
         onClick={()=>open?close():openOptions()}
         onKeyDown={event=>{if(event.key==="ArrowDown"||event.key==="ArrowUp"){event.preventDefault();openOptions();}}}
-        className="flex h-9 w-full min-w-12 items-center justify-center rounded-md border border-[#d9b99f] bg-[#fff8ee] px-2 text-xs font-bold text-[#6e2837] outline-none transition hover:border-[#9b3342] hover:bg-[#f8eadb] focus:border-[#9b3342] focus:ring-2 focus:ring-[#9b3342]/20">
+        className={cn("flex h-9 min-w-12 items-center justify-center rounded-md border border-[#d9b99f] bg-[#fff8ee] px-2 text-xs font-bold text-[#6e2837] outline-none transition hover:border-[#9b3342] hover:bg-[#f8eadb] focus:border-[#9b3342] focus:ring-2 focus:ring-[#9b3342]/20", drawerLabel ? "w-20" : "w-full")}>
         {preview ? preview.code.toUpperCase() : languageCode(locale)}
       </button>
       {open?<div id={popupId} role="dialog" aria-label="Choose your language" onKeyDown={onOptionsKeyDown}
-        className="absolute right-0 top-full z-[90] mt-2 flex w-[min(22rem,calc(100vw-2rem))] flex-col rounded-xl border border-[#e6c6a7] bg-[#fffcf8] p-3 text-[#4b3338] shadow-xl ring-1 ring-[#9b3342]/10 max-sm:w-[min(19rem,calc(88vw-4rem))]">
+        className={cn("flex flex-col rounded-xl border border-[#e6c6a7] bg-[#fffcf8] p-3 text-[#4b3338] shadow-xl ring-1 ring-[#9b3342]/10",
+          drawerLabel ? "w-full basis-full" : "absolute right-0 top-full z-[90] mt-2 w-[min(22rem,calc(100vw-2rem))] max-sm:w-[min(19rem,calc(88vw-4rem))]")}>
         <div className="flex items-center justify-between gap-2">
           <p className="text-sm font-bold text-[#7d2735]" lang={preview?.code} dir={preview?.direction}>{preview?.copy.chooseLanguage??"Choose your language"}</p>
           <button type="button" aria-label="Close language options" onClick={()=>close(true)} className="rounded-md px-2 py-1 text-lg leading-none hover:bg-[#f8e3d2]">×</button>

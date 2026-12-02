@@ -332,9 +332,8 @@ export function MainNav() {
                   <X className="h-5 w-5" />
                 </Button>
               </div>
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e5c5a5] bg-[#fff6e9] p-3">
-                <p className="text-xs font-semibold text-[#794051]">{preview?.copy.chooseLanguage ?? (locale === "hi" ? "भाषा चुनें" : "Choose language")}</p>
-                <LanguageSwitcher className="!block w-20" />
+              <div className="mt-6 rounded-xl border border-[#e5c5a5] bg-[#fff6e9] p-3">
+                <LanguageSwitcher drawerLabel={preview?.copy.chooseLanguage ?? (locale === "hi" ? "भाषा चुनें" : "Choose language")} />
               </div>
               <div className="mt-4 grid gap-2" aria-label="Mobile account navigation">
                 {!mobileAuthReady ? (
