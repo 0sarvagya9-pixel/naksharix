@@ -12,7 +12,8 @@ const sourceExtensions = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", 
 const ignoredPrefixes = ["docs/", "public/", "tests/", ".next/", "node_modules/"];
 const ignoredFiles = new Set(["package-lock.json", "scripts/qa-source-hygiene.mjs"]);
 const markerPatterns = [
-  { name: "TODO", pattern: /\bTODO\b/i },
+  // ASCII word boundaries misread the Spanish/Portuguese word método as a marker.
+  { name: "TODO", pattern: /(?<![\p{L}\p{M}\p{N}_])TODO(?![\p{L}\p{M}\p{N}_])/iu },
   { name: "FIXME", pattern: /\bFIXME\b/i },
   { name: "HACK", pattern: /\bHACK\b/i },
   { name: "XXX", pattern: /\bXXX\b/ },
