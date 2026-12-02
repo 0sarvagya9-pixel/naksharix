@@ -38,9 +38,8 @@ assert.ok(read("app/api/admin/shop-catalogue/route.ts").includes("isExpansionPro
  // commercial fields are authoritative and must never be replaced.
  const seeded=plannedShopProducts.find(p=>p.slug==="nx-rose-quartz-bracelet");
  assert.ok(seeded && seeded.galleryImages.length===5);
- const placeholder=plannedShopProducts.find(p=>p.category===seeded.category && !p.galleryImages.length);
- assert.ok(placeholder);
- const blankDraft={...seeded,imageUrl:placeholder.imageUrl,galleryImages:[],unitPricePaise:45600,priceLabel:{...seeded.priceLabel,en:"Owner draft price"},updatedAt:"2026-12-01T00:00:00.000Z"};
+ // Use the actual stable category placeholder rather than relying on an unfinished SKU.
+ const blankDraft={...seeded,imageUrl:"/shop/bracelet-placeholder.svg",galleryImages:[],unitPricePaise:45600,priceLabel:{...seeded.priceLabel,en:"Owner draft price"},updatedAt:"2026-12-01T00:00:00.000Z"};
  const hydrated=refreshPlannedReferenceGallery(blankDraft);
  assert.notEqual(hydrated,blankDraft);
  assert.deepEqual(hydrated.galleryImages,seeded.galleryImages);
