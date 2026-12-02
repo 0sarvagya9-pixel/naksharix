@@ -1,0 +1,46 @@
+import {expect,test} from "@playwright/test";
+
+const gridId="compact-shop-grid";
+test("compact catalogue has real responsive density and no clipped width",async({page})=>{
+ await page.goto("/shop",{waitUntil:"domcontentloaded"});
+ const grid=page.getByTestId(gridId);
+ await expect(grid).toBeVisible();
+ await expect(grid.locator("article")).toHaveCount(24);
+ for(const [width,columns] of [[390,2],[768,3],[1200,4],[1440,5],[1720,6]]){
+  await page.setViewportSize({width,height:900});
+  await expect.poll(()=>grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length)).toBe(columns);
+  const actual=await grid.evaluate(el=>({page:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth,card:el.firstElementChild?.getBoundingClientRect().height??999}));
+  expect(actual.page).toBeLessThanOrEqual(actual.viewport+2);
+  if(width===1720)expect(actual.card).toBeLessThanOrEqual(380);
+ }
+ await page.screenshot({path:test.info().outputPath("shop-compact-desktop.png"),fullPage:false});
+ await page.setViewportSize({width:390,height:844});
+ await page.screenshot({path:test.info().outputPath("shop-compact-mobile.png"),fullPage:false});
+});
+
+test("planned item searchable, never orderable; existing SKU uses quantity, gallery and real cart",async({page})=>{
+ await page.goto("/shop",{waitUntil:"domcontentloaded"});
+ const search=page.getByPlaceholder("Search products...");
+ await search.fill("Rose Quartz Bracelet");
+ const planned=page.getByTestId(gridId).locator('article[data-product-id="nx-exp-rose-quartz-bracelet"]');
+ await expect(planned).toBeVisible();
+ await expect(planned.getByRole("button",{name:"Add to cart",exact:true})).toHaveCount(0);
+ await planned.getByRole("heading",{name:"Rose Quartz Bracelet",exact:true}).getByRole("link").click();
+ await expect(page).toHaveURL(/\/shop\/nx-rose-quartz-bracelet$/);
+ await expect(page.getByText("Purchase unavailable",{exact:true})).toBeVisible();
+ await expect(page.getByRole("button",{name:"Add to cart",exact:true})).toHaveCount(0);
+ await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content",/noindex/);
+ await expect(page.locator("#shop-product-nx-rose-quartz-bracelet")).toHaveCount(0);
+ await page.goto("/shop/5-mukhi-rudraksha",{waitUntil:"domcontentloaded"});
+ const zoom=page.getByRole("button",{name:"Enlarge product image"});
+ await zoom.click();
+ await expect(page.getByRole("dialog",{name:"Product image enlargement"})).toBeVisible();
+ await page.getByRole("dialog",{name:"Product image enlargement"}).getByRole("button",{name:"Close",exact:true}).click();
+ await expect(page.getByRole("dialog",{name:"Product image enlargement"})).toBeHidden();
+ await page.getByLabel("Quantity",{exact:true}).selectOption("3");
+ await page.getByRole("button",{name:"Add to cart",exact:true}).click();
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem("naksharix-product-cart-v1")||"[]").find((p:{productId:string})=>p.productId==="5-mukhi-rudraksha")?.quantity)).toBe(3);
+ await page.goto("/cart",{waitUntil:"domcontentloaded"});
+ await expect(page.getByRole("link",{name:"5 Mukhi Rudraksha",exact:true})).toBeVisible();
+ await expect(page.getByRole("link",{name:"Sign in and continue"})).toBeVisible();
+});
