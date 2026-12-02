@@ -20,8 +20,11 @@ test("compact catalogue has real responsive density and no clipped width",async(
 
 test("planned item searchable, never orderable; existing SKU uses quantity, gallery and real cart",async({page})=>{
  await page.goto("/shop",{waitUntil:"domcontentloaded"});
+ await expect(page.locator("[data-shop-ready]")).toHaveAttribute("data-shop-ready","true",{timeout:20000});
  const search=page.getByPlaceholder("Search products...");
+ await expect(search).toBeEnabled();
  await search.fill("Rose Quartz Bracelet");
+ await expect(search).toHaveValue("Rose Quartz Bracelet");
  const planned=page.getByTestId(gridId).locator('article[data-product-id="nx-exp-rose-quartz-bracelet"]');
  await expect(planned).toBeVisible();
  await expect(planned.getByRole("button",{name:"Add to cart",exact:true})).toHaveCount(0);
