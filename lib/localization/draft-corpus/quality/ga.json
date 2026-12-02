@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "ga",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.expiry": {
+      "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+      "text": "Tá an bailíochtú bailí ar feadh 20 nóiméad. Má tá sé imithe in éag, athluchtaigh an leathanach seo agus bailíochtaigh arís. Má baineadh airgead de do chuntas, seiceáil stair na n-íocaíochtaí ar dtús.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.chatStatus.empty": {
+      "sourceSha256": "9d790bcecc02f48f25ead9a766846b7aae0d00b00d2b3151a1bdd89f4e3112d4",
+      "text": "Níl aon chreidmheasanna íoctha inúsáidte ar fáil. Seiceáil do chothromaíocht agus stair íocaíochta sula roghnaíonn tú freagra íoctha.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

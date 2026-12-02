@@ -6,6 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Section } from "@/components/section";
 import { seo } from "@/lib/seo";
 import { resolveRegionalLanguage } from "@/lib/global-languages.mjs";
+import sitemap from "@/app/sitemap";
+import { publishedSearchEntries, verifiedSearchDocuments } from "@/lib/search/verified-placements";
 import { getShopCatalogue } from "@/lib/shop/catalogue-store";
 import { publicSearchCatalogue, publicSearchTools } from "@/lib/search/public-catalogue";
 import { readSearchQuery, searchCopy, searchPublicEntries } from "@/lib/search/public-search";
@@ -25,8 +27,15 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   });
   const copy = searchCopy[locale];
   const query = readSearchQuery(params.q);
-  const catalogue = query ? await getShopCatalogue().catch(() => ({ products: [], storageReady: false })) : null;
-  const results = query ? searchPublicEntries(publicSearchCatalogue(catalogue?.storageReady ? catalogue.products : []), query, locale) : publicSearchTools.slice(0, 6);
+  const [catalogue, placements] = query ? await Promise.all([
+    getShopCatalogue().catch(() => ({ products: [], storageReady: false })),
+    verifiedSearchDocuments(query, locale),
+  ]) : [null, []];
+  const entries = query ? await publishedSearchEntries(
+    publicSearchCatalogue(catalogue?.storageReady ? catalogue.products : []), placements,
+    async () => new Set((await sitemap()).map(entry => new URL(entry.url).pathname)),
+  ) : [];
+  const results = query ? searchPublicEntries(entries, query, locale, new Set(placements.map(row => row.path))) : publicSearchTools.slice(0, 6);
   return (
     <div className="star-field">
       <Section>

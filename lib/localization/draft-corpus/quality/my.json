@@ -266,6 +266,36 @@
           }
         ]
       }
+    },
+    "public.4d81da6be785924efeeb2bf94d2b5e2e": {
+      "sourceSha256": "4d81da6be785924efeeb2bf94d2b5e2ed525d4a19a73f1c84b46ced4f85ae552",
+      "text": "ဒီနေ့အတွက် Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.1ae5c6d6a2b51d231013fbf7ba73fbcf": {
+      "sourceSha256": "4d81da6be785924efeeb2bf94d2b5e2ed525d4a19a73f1c84b46ced4f85ae552",
+      "text": "ဒီနေ့အတွက် Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.15bc42831ec702244456555e3269a0b8": {
+      "sourceSha256": "4d81da6be785924efeeb2bf94d2b5e2ed525d4a19a73f1c84b46ced4f85ae552",
+      "text": "ဒီနေ့အတွက် Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.f0a08668dc112fcdfbc514d93fbb3b0d": {
+      "sourceSha256": "4d81da6be785924efeeb2bf94d2b5e2ed525d4a19a73f1c84b46ced4f85ae552",
+      "text": "ဒီနေ့အတွက် Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.a9dfd10b99416605bd74d9c6dce399fe": {
+      "sourceSha256": "a9dfd10b99416605bd74d9c6dce399fe68b2daf5f032241b06a56988f030f6ef",
+      "text": "နေ့စဉ် Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.bd6e32057de5004c3927e4a8ba4362ce": {
+      "sourceSha256": "a9dfd10b99416605bd74d9c6dce399fe68b2daf5f032241b06a56988f030f6ef",
+      "text": "နေ့စဉ် Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

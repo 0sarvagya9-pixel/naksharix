@@ -115,8 +115,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </PremiumGlassShell>
           <SiteNotificationCenter />
           <AskAiAstroWidget />
+          <PwaRegister />
         </LanguageProvider>
-        <PwaRegister />
         <SchemaMarkup />
       </body>
     </html>

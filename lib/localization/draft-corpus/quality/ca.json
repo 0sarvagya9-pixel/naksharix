@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "ca",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.requestUnconfirmed": {
+      "sourceSha256": "58a0844d55fa798bcc80814950b10b4f51e78642c43bd8c1dffefb045061f2bb",
+      "text": "No s'ha pogut confirmar la petició. Comproveu l'historial de pagaments abans de tornar-ho a provar.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.expiry": {
+      "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+      "text": "La validació és vàlida durant 20 minuts. Si ha caducat, torneu a carregar aquesta pàgina i torneu a validar. Si s'han deduït diners, comproveu primer l'Historial de pagaments.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

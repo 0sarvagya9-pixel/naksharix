@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "ne",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.pujaStatus.REJECTED": {
+      "sourceSha256": "d93d06de8a7558055a54c424c1793e5a83033e4f6308a75b4c053c5152fe51dd",
+      "text": "हामीले यो पूजाको अनुरोध स्वीकार गर्न सकेनौँ। कुनै नयाँ भुक्तानी गर्नु पर्दैन। सहायता चाहिएमा सहयोग टोलीलाई सम्पर्क गर्नुहोस्।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.noPaymentUntil": {
+      "sourceSha256": "4123eec9b9ff3f7a817f58772bb1a89a79ac68d44a6a4ce112c739512fedc968",
+      "text": "ढुवानीको अन्तिम लागतको प्रस्ताव प्राप्त गरी स्वीकार नगरेसम्म कुनै भुक्तानी गर्नु पर्दैन।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "bg",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.delivery.reconciliation": {
+      "sourceSha256": "896ddffcf5384b83bd1afe55d47a762b31a70e64e40e9a19d3a490e72da28c75",
+      "text": "Данните за плащането трябва да бъдат сверени. Не плащайте отново; свържете се с поддръжката с номера на съществуващата ви заявка.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.completeAfterPayment": {
+      "sourceSha256": "dbe563e9a0e66176f595f47c6428d142bae37a72ccd43dc48eddf5e26f68d221",
+      "text": "Попълнете данните си по-долу и потвърдете регистрирания си имейл адрес. Плащането ви вече е регистрирано; не е необходимо да плащате отново.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

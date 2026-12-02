@@ -405,7 +405,12 @@ def infer_texts(prompts, tok, translator):
     return outputs
 
 def priority(unit):
-    order = {"core":0,"zodiac":1,"public":2,"pdf":3,"ai":4,"report":5,"checkout":6,"email":7,"dictionary":8,"glossary":9,"authored":10}
+    # Keep the established ordering of older surfaces. Service status, payments
+    # and account access take precedence over administrative and editorial copy.
+    order = {"core":0,"zodiac":1,"public":2,"pdf":3,"ai":4,"report":5,
+             "checkout":6,"payment":6,"auth":6,"consultation":6,"support":6,
+             "email":7,"account":7,"notice":7,"package":7,"system":7,"birth":7,
+             "dictionary":8,"expert":8,"glossary":9,"admin":9,"learning":9,"authored":10}
     return (order.get(unit["id"].split(".")[0],99),unit["id"])
 
 def main():

@@ -141,12 +141,14 @@ jobs:
             --out "${{ runner.temp }}/public-corpus-drafts" \
             --locales "${{ matrix.locales }}" --max-units 3000 \
             --seconds 1800 --per-locale-seconds 180 --threads 2
+      - name: Isolate packs named by this inference receipt
+        run: python scripts/export-current-translation-shard.py "$RUNNER_TEMP/public-corpus-drafts" "$RUNNER_TEMP/current-public-drafts"
       - name: Preserve draft texts and real coverage evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: scoped-corpus-drafts-${{ matrix.shard }}-${{ github.sha }}
-          path: ${{ runner.temp }}/public-corpus-drafts
+          path: ${{ runner.temp }}/current-public-drafts
           retention-days: 14
           if-no-files-found: error
 

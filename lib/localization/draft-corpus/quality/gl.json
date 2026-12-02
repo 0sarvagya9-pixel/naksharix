@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "gl",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "checkout.renew": {
+      "sourceSha256": "f5b5d1faad26a5b1266ed68bf489d80b96bbd68bcc349f20b7ddfbfbabc59fc8",
+      "text": "Cómpre renovar o orzamento do envío internacional. Antes de pagar, contacta co servizo de asistencia.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

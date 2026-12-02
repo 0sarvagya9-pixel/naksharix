@@ -13,6 +13,10 @@ const account = { id: "synthetic-user", email: "customer@example.invalid" };
 const booking = { id: "synthetic-booking", status: "SCHEDULED" };
 const chart = { profile: { name: "Fixture" }, birthDetails: { dateOfBirth: "1990-01-15", timeOfBirth: "10:30", birthPlace: "Delhi, India" } };
 const prisma = {
+  supportTicket: { findUnique: async ({where}) => {
+    assert.equal(where.id, "synthetic-ticket");
+    return {user: {email: account.email, locale: state.locale}};
+  } },
   user: { findUnique: async (query) => {
     assert.equal(query.where.id, account.id);
     assert.deepEqual(query.select, { email: true, locale: true });
@@ -44,7 +48,7 @@ const stubs = {
     if (report.profile.name === "RENDER_ERROR") throw new Error("Synthetic renderer failure");
     return Buffer.from(`%PDF-1.4\n${locale} ${type} ${report.profile.name}`);
   } },
-  "@/lib/email/email-service": { sendEmail: async (input) => { mail.push(input); return { sent: true }; } },
+  "@/lib/email/email-service": { getEmailReadiness: () => ({emailEnabled: true}), sendEmail: async (input) => { mail.push(input); return { sent: true }; } },
   "@/lib/monitoring/logger": { logger: { info() {}, warn() {} } },
   "@/lib/ai/gemini": { buildMemory: () => "", isGeminiConfigured: () => true, parseAstrologyChat: () => ({}) },
   "@/lib/ai/gemini-chat": { chatWithAstrologerAIStrict: async (request) => { provider.push(request); return "An isolated, complete response."; } },
@@ -151,6 +155,37 @@ for (const [locale, subjects] of Object.entries({
     assert.ok(receipt.text.includes(locale === "hi" ? "दिसंबर" : "December"));
     emailCases++;
   }
+}
+
+const { reportDeliveryMessage, sendReportDeliveryEmail } = require("@/lib/reports/report-delivery-service");
+const { notifyCustomerOfSupportReply } = require("@/lib/notifications/support-updates");
+for (const [locale, title, supportSubject] of [
+  ["en", "Personalized Astrology Report", "Naksharix Support: New response to your ticket"],
+  ["hi", "व्यक्तिगत ज्योतिष रिपोर्ट", "Naksharix सहायता: आपके अनुरोध का नया उत्तर"],
+  ["hinglish", "Aapki personalized jyotish report", "Naksharix Support: Aapki request ka naya reply"],
+]) {
+  state.locale = locale;
+  mail.length = 0;
+  const message = reportDeliveryMessage({
+    id: "synthetic-report", reportSlug: "retired-synthetic-product", language: locale, fullName: "<Synthetic>",
+  }, account.email);
+  await sendReportDeliveryEmail(message);
+  assert.equal(mail.length, 1);
+  assert.equal(message.reportName, title);
+  assert.ok(mail[0].text.includes(title) && mail[0].text.includes(message.downloadUrl));
+  assert.ok(mail[0].html.includes(title) && mail[0].html.includes("&lt;Synthetic&gt;"));
+  assert.ok(mail[0].html.includes(`lang="${locale === "hinglish" ? "hi-Latn" : locale}"`));
+  assert.equal(mail[0].idempotencyKey, "naksharix/report-delivery/synthetic-report");
+  assert.equal(mail[0].requireProviderReceipt, true);
+  emailCases++;
+  mail.length = 0;
+  assert.equal(await notifyCustomerOfSupportReply("synthetic-ticket", "one"), "provider_accepted");
+  assert.equal(mail.length, 1);
+  assert.equal(mail[0].subject, supportSubject);
+  assert.ok(mail[0].text.includes("synthetic-ticket") && mail[0].text.includes("https://www.naksharix.com/support"));
+  assert.equal(mail[0].idempotencyKey, "naksharix/support-reply/synthetic-ticket/one");
+  assert.ok(!mail[0].text.includes(account.email));
+  emailCases++;
 }
 
 const chatMessages = (content) => [{ role: "user", content }];

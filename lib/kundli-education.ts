@@ -1,12 +1,14 @@
 import type { KundliGuideLanguage } from "./kundli-guide-routes";
 
+const englishGuideTitle = "What Is a Kundli? Birth Chart, Lagna, Rashi and Dasha Guide";
+
 /** Published and private preview text. Client navigation imports only the route manifest. */
 export const kundliEducation = {
   "en": {
     "label": "English",
-    "title": "What Is a Kundli? Birth Chart, Lagna, Rashi and Dasha Guide",
+    "title": englishGuideTitle,
     "description": "Learn how a Vedic Kundli is structured, what birth date, time and place change, and how to read lagna, rashi, nakshatra, houses and dasha responsibly.",
-    "heading": "Kundli explained: understand a Vedic birth chart",
+    "heading": englishGuideTitle,
     "intro": "A Kundli, also called Janam Kundali, Janmapatri or a Vedic birth chart, is a traditional map of planetary positions for a person's reported birth moment and birthplace. People use it to explore cultural ideas about personality, timing and life themes. It is an interpretive tradition; it cannot establish facts about someone's future.",
     "sections": [
       [

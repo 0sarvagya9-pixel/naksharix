@@ -16,7 +16,7 @@ export default async function AdminPayoutsPage() {
   await requireAdminRole();
   const [payouts, profiles] = await Promise.all([
     prisma.payout.findMany({ orderBy: { createdAt: "desc" }, select: { id: true, amount: true, status: true, createdAt: true, astrologerProfile: { select: { displayName: true } } }, take: 50 }),
-    prisma.astrologerProfile.findMany({ select: { id: true, displayName: true, bookings: { where: { status: "COMPLETED" }, select: { amount: true } }, payouts: { where: { status: "PAID" }, select: { amount: true } } } })
+    prisma.astrologerProfile.findMany({ select: { id: true, displayName: true, bookings: { where: { status: "COMPLETED", paymentStatus: "PAID" }, select: { amount: true } }, payouts: { where: { status: { in: ["PAID", "COMPLETED"] } }, select: { amount: true } } } })
   ]);
   const pendingRows = profiles.map((profile) => {
     const gross = profile.bookings.reduce((sum, booking) => sum + Number(booking.amount), 0);

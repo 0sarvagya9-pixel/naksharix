@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "ml",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.saveInterrupted": {
+      "sourceSha256": "daad2583b68ea4dd81c221f6fa11eeccafbc60f48405e70e1b1d99e09d44d399",
+      "text": "പണമടച്ചതായി സ്ഥിരീകരിച്ചു. റിപ്പോർട്ട് സമർപ്പിക്കുന്നതിനിടെ തടസ്സം നേരിട്ടു. പേയ്‌മെന്റ് ചരിത്രത്തിൽനിന്ന് തുടരുക.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

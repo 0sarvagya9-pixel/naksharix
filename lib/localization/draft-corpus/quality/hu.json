@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "hu",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.membership.refreshed": {
+      "sourceSha256": "b016f6df3917509eaa36b37f642d04b93a063067a562d9a40b47a2fd5b8cd475",
+      "text": "A szolgáltató állapota frissült. A kreditek jóváírásához igazolni kell, hogy a számlázási ciklus díját beszedték.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.interrupted": {
+      "sourceSha256": "881082560d992145ca6cdb4bc1af30bbb494f84daf28cebff45f6860e55fbf24",
+      "text": "A kapcsolat megszakadt. Ellenőrizze a Fizetési előzményeket, ne fizessen újra.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

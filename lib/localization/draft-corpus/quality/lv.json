@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "lv",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.delivery.emailUncertain": {
+      "sourceSha256": "e482749385c842a61e59eb21e16dda8566c40b74246a5201536464019699eea9",
+      "text": "E-pasta pakalpojumu sniedzēja atbilde ir neskaidra. Izmantojiet drošo lejupielādi, ja tā ir pieejama, vai sazinieties ar atbalsta dienestu. Nemaksājiet vēlreiz.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

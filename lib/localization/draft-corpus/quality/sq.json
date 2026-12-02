@@ -11,6 +11,11 @@
       "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
       "text": "Zgjidh një file me tekst të thjeshtë (.txt) deri në 1500 byte.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.pujaStatus.REJECTED": {
+      "sourceSha256": "d93d06de8a7558055a54c424c1793e5a83033e4f6308a75b4c053c5152fe51dd",
+      "text": "Nuk mund ta pranonim këtë kërkesë për Puja. Nuk ju kërkohet asnjë pagesë e re. Nëse keni nevojë për ndihmë, kontaktoni ekipin e mbështetjes.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

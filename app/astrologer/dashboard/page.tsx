@@ -59,7 +59,7 @@ export default async function AstrologerDashboardPage() {
       }),
       prisma.consultationBooking.aggregate({
         where: { ...bookingScope, status: "COMPLETED",
-          paymentStatus: { in: ["PAID", "ADMIN_BYPASS", "FREE"] } },
+          paymentStatus: "PAID" },
         _sum: { amount: true }
       }).then(result => Number(result._sum.amount ?? 0))
     ]) : [0, 0, 0, 0, 0];

@@ -114,6 +114,9 @@ export function captureAuthoritativeTables(read,add,addSeed){
  byKey("email.shop","lib/notifications/fulfilment-email-copy.ts","shopMessages",true);
  byKey("email.status","lib/notifications/fulfilment-email-copy.ts","statusNames",true);
  byKey("email.fulfilment","lib/notifications/fulfilment-email-copy.ts","common",true);
+ byKey("email.supportReply","lib/support/email-copy.ts","messages",true);
+ byKey("email.reportDelivery","lib/reports/report-email-copy.ts","messages",true);
+ byKey("notification.push","public/sw.js","accountUpdateMessages",true);
  byKey("email.consultation","lib/consultations/booking-email.ts","messages",true);
  byKey("email.pujaTransaction","lib/puja/transaction-email-copy.ts","messages",true);
  byKey("report.pujaStatus","lib/puja/customer-notices.ts","PUJA_STATUS_NOTICES");

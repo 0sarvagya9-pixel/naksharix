@@ -16,6 +16,11 @@
       "sourceSha256": "9c9daa54d6de13c95c0e94c301541ae39901881889a443129a834c4e9bb3f92e",
       "text": "Die Bestätigung Ihrer Bestellung ist derzeit nicht verfügbar. Prüfen Sie „Meine Bestellungen“, bevor Sie eine weitere Bestellung aufgeben. Zahlen Sie nicht zweimal und senden Sie die Bestellung nicht doppelt ab.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.existingPayment": {
+      "sourceSha256": "6a24f8ec333334162537028db24603568c7d8645ad904abf8cfc5d7d35c8faee",
+      "text": "Vorhandene Zahlung für Antwortguthaben prüfen",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

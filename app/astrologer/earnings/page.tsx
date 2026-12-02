@@ -26,7 +26,7 @@ export default async function AstrologerEarningsPage() {
   // summary consistent with the professional dashboard acceptance gate.
   const completed = bookings.filter(booking =>
     booking.status === "COMPLETED" &&
-    ["PAID", "ADMIN_BYPASS", "FREE"].includes(booking.paymentStatus));
+    booking.paymentStatus === "PAID");
   const gross = completed.reduce((sum, booking) => sum + Number(booking.amount), 0);
   const paid = (profile?.payouts ?? [])
     .filter(payout => payout.status === "PAID" || payout.status === "COMPLETED")

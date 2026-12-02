@@ -1522,3 +1522,33 @@ model DeferredServiceReceipt {
   @@unique([allocationId,evidenceRef])
   @@index([allocationId,occurredAt])
 }
+
+model PublicSearchSource {
+  path       String   @id
+  runId      String
+  checkedAt  DateTime @db.Timestamptz(6)
+  pageHash   String
+  placements PublicSearchPlacement[]
+  document   PublicSearchDocument?
+}
+
+model PublicSearchPlacement {
+  locale String
+  term   String
+  path   String
+  field  String
+  source PublicSearchSource @relation(fields: [path], references: [path], onDelete: Cascade, onUpdate: Cascade)
+
+  @@id([locale, term, path])
+  @@index([path])
+}
+
+model PublicSearchDocument {
+  path      String @id
+  runId     String
+  locale    String
+  title     String
+  summary   String
+  domHash   String
+  source    PublicSearchSource @relation(fields: [path], references: [path], onDelete: Cascade, onUpdate: Cascade)
+}

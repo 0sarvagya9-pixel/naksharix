@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "bho",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.membership.membershipError": {
+      "sourceSha256": "533ae18b43611b49b3b11874a71db13e9ce67b5b29a7cde65d7a23cc82c1e725",
+      "text": "सदस्यता के स्थिति अभी उपलब्ध नइखे। अपने खाता से अपने-आप पइसा काटे के दोसर अनुमति देवे से पहिले रिकार्ड फेर से देख लीं।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}
