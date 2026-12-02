@@ -9,7 +9,7 @@ let r=renderMerchantFeed([approved],site,photo);
 ok(r.count===1&&r.withheld===0,"eligible item");
 ok(r.xml.includes("Mala &amp; beads &lt;new&gt;"),"escaped XML");
 ok(r.xml.includes("<g:price>899.00 INR</g:price>"),"exact INR price");
-ok(r.xml.includes("<g:price>0.00 INR</g:price>")&&r.xml.includes("<g:country>IN</g:country>"),"domestic shipping");
+ok(!r.xml.includes("<g:shipping>")&&!r.xml.includes("<g:min_handling_time>")&&!r.xml.includes("<g:max_transit_time>"),"preserve configured account shipping, including time");
 ok(r.xml.includes("<g:included_destination>Free_listings</g:included_destination>")&&r.xml.includes("<g:excluded_destination>Shopping_ads</g:excluded_destination>"),"no paid ads");
 ok(r.xml.includes("<g:availability>in_stock</g:availability>"),"confirmed availability");
 const future={...approved,id:"new-product",slug:"new-product",unitPricePaise:129900};

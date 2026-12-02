@@ -34,6 +34,6 @@ jobs:
           for item in items:
               for field in ('id','title','description','link','image_link','price','availability','condition'):
                   assert item.findtext('g:'+field,namespaces=ns)
-              assert item.findtext('g:shipping/g:price',namespaces=ns)=='0.00 INR'
+              assert item.find('g:shipping',ns) is None
           print('RSS_XML_PARSE=PASS;ITEMS=2;SYNTHETIC_ONLY=YES')
           PY
