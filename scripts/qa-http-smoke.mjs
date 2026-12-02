@@ -294,6 +294,16 @@ if (productSlugs.length !== 12 || new Set(productSlugs).size !== 12) {
 } else {
   pass("complete Shop source inventory", "12 unique seed products");
 }
+const plannedStart = shopSource.indexOf("const expansionGroups:");
+let plannedSlugs = [];
+try {
+  const start=shopSource.indexOf("=",plannedStart),end=shopSource.indexOf(";\nconst expansionRules:",start);
+  if(plannedStart<0||end<0)throw Error("Planned catalogue block missing");
+  const groups=JSON.parse(shopSource.slice(start+1,end));
+  plannedSlugs=groups.flatMap(group=>group[2].map(([name])=>"nx-"+name.toLowerCase().replace(/[’\']/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")));
+  if(plannedSlugs.length!==100||new Set(plannedSlugs).size!==100)throw Error("Expected 100 unique planned items");
+  pass("complete Shop planned inventory","100 unique non-orderable product entries");
+}catch(error){fail("complete Shop planned inventory",String(error));}
 const assetPaths = [...new Set([
   ...topicRecords.map(item => item.graphic),
   ...productSlugs.map(slug => "/shop/" + slug + "-illustration.svg")
@@ -301,6 +311,7 @@ const assetPaths = [...new Set([
 const catalogueChecks = [
   ...topicRecords.map(item => ({ path: "/pujas/" + encodeURIComponent(item.id), kind: "puja", marker: item.name })),
   ...productSlugs.map(slug => ({ path: "/shop/" + encodeURIComponent(slug), kind: "shop", marker: "Listed selling price includes delivery." })),
+  ...plannedSlugs.map(slug => ({path:"/shop/"+encodeURIComponent(slug),kind:"planned-shop",marker:"Purchase unavailable"})),
   {path:"/cart",kind:"cart",marker:"Shopping cart"},
   ...assetPaths.map(path => ({ path, kind: "svg", marker: "<svg" }))
 ];
@@ -317,7 +328,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
       const body = await response.text();
       const correct = item.kind === "puja"
         ? (body.includes("Coming Soon") || body.includes("जल्द आ रही हैं")) && !body.includes("Book Now")
-        : body.includes(item.marker);
+        : item.kind === "planned-shop" ? body.includes(item.marker) && !body.includes("Listed selling price includes delivery.") && !body.includes('id="shop-product-') && /<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(body) : body.includes(item.marker);
       if (!correct) {
         fail("catalogue integrity " + item.path, "Expected archived Puja redirect or live " + item.kind + " content");
       } else {
