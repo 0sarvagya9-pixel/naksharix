@@ -198,14 +198,16 @@
       ]
     },
     "gn": {
-      "draft": null,
-      "basis": "QUARANTINE_WITHOUT_REPLACEMENT",
-      "finding": "The old pair leaves out the Guaraní Moon noun documented in the provincial education material. A complete Guaraní zodiac label requires further evidence.",
+      "draft": "Jasy rechaukaha",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old phrase omits the Guaraní Moon word. The Guaraní Rashi glossary supplies the phrase, with independent educational and dictionary support for the components.",
       "rejectedSha256": [
         "a05a3317f3230080d14c70fd7e361dc5c7bb1211edd90b3b5d5d3e92ef9ae292"
       ],
       "references": [
-        "https://www.mec.gob.ar/descargas/Documentos/Educacion%20Intercultural%20Bilingue/GUARANI/avane-Diccionario-Guarani-Esp-Esp-Guarani.pdf#page=215"
+        "https://astrool.com/gn/glossary/rashi/",
+        "https://www.mec.gob.ar/descargas/Documentos/Educacion%20Intercultural%20Bilingue/GUARANI/avane-Diccionario-Guarani-Esp-Esp-Guarani.pdf#page=215",
+        "https://www.mec.gob.ar/descargas/Documentos/Educacion%20Intercultural%20Bilingue/GUARANI/avane-Diccionario-Guarani-Esp-Esp-Guarani.pdf#page=198"
       ]
     },
     "gu": {
@@ -358,15 +360,16 @@
       ]
     },
     "ln": {
-      "draft": null,
-      "basis": "QUARANTINE_WITHOUT_REPLACEMENT",
-      "finding": "The old label leaves the core English Moon Sign phrase intact. The reviewed Lingala references did not establish a reliable complete label.",
+      "draft": "Elembo ya Sanza",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old field retains English Moon Sign. The Lingala Rashi glossary supplies the full phrase; the bilingual dictionary verifies the sign noun.",
       "rejectedSha256": [
         "e9ede4d7dbff42b1bf699aec3364ab14ec854ebb85773552725865de5778546f"
       ],
       "references": [
-        "https://www.astrool.com/ln/glossary/natal-chart/",
-        "https://astrool.com/ln/glossary/kundli/"
+        "https://astrool.com/ln/glossary/rashi/",
+        "https://dic.lingala.be/fr/elembu",
+        "https://www.astrool.com/ln/glossary/natal-chart/"
       ]
     },
     "mi": {
@@ -632,13 +635,14 @@
       ]
     },
     "tk": {
-      "draft": null,
-      "basis": "QUARANTINE_WITHOUT_REPLACEMENT",
-      "finding": "The old field is the single noun Moon or month. The available Turkmen evidence distinguishes zodiac terminology but does not attest a complete field label.",
+      "draft": "Aý belgisi",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old field names only the Moon. The Turkmen Rashi glossary gives the natal compound and local sources distinguish the zodiac from the celestial body.",
       "rejectedSha256": [
         "fb96e68890f0e37e14612659b9fb59f6583d6491202b503aa1e484290a26d5e9"
       ],
       "references": [
+        "https://astrool.com/tk/glossary/rashi/",
         "https://www.ztarihdergisi.org/tk/post/osmanlylarda-astrologiya-we-burclar/",
         "https://tk.wiktionary.org/wiki/a%C3%BD"
       ]

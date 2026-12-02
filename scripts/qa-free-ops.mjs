@@ -24,7 +24,7 @@ const fakeFetch = async url => {
   if (path === "/sitemap.xml") return healthy(sitemap);
   if (path === "/shop") return healthy("<html><body>Spiritual Catalogue Add to cart</body></html>");
   if (path === "/pujas") return healthy(pausedPuja);
-  if (path === "/reports") return healthy("<html><body>Premium Astrology Reports 15 clearly priced personalized reports</body></html>");
+  if (path === "/reports") return healthy("<html><body>Premium Astrology Reports Compare 15 personalized report topics</body></html>");
   return healthy("<html><body>"+("Naksharix authentic educational content ".repeat(35))+"</body></html>");
 };
 const paused = await checkPublicEndpoints(fakeFetch);

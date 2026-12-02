@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "locale": "mn",
+  "sourceCommit": "cf29fc48bf69add567754af6fc7e232c1e3f8252",
+  "corpusSha256": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "method": "Unicode CLDR 48 locale date-field zone displayName; private review candidate.",
+  "entries": {
+    "dictionary.timezone": {
+      "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+      "text": "цагийн бүс",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.unicode.org/cldr/charts/48/summary/mn.html",
+        "https://www.unicode.org/Public/cldr/48/core.zip#common/main/mn.xml .//field[@type='zone']/displayName"
+      ]
+    },
+    "pdf.kundliClient.timezone": {
+      "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+      "text": "цагийн бүс",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.unicode.org/cldr/charts/48/summary/mn.html",
+        "https://www.unicode.org/Public/cldr/48/core.zip#common/main/mn.xml .//field[@type='zone']/displayName"
+      ]
+    },
+    "pdf.kundliServer.timezone": {
+      "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+      "text": "цагийн бүс",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.unicode.org/cldr/charts/48/summary/mn.html",
+        "https://www.unicode.org/Public/cldr/48/core.zip#common/main/mn.xml .//field[@type='zone']/displayName"
+      ]
+    },
+    "public.4ceca1d52cede44de32f74ad326272e3": {
+      "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+      "text": "цагийн бүс",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.unicode.org/cldr/charts/48/summary/mn.html",
+        "https://www.unicode.org/Public/cldr/48/core.zip#common/main/mn.xml .//field[@type='zone']/displayName"
+      ]
+    }
+  }
+}

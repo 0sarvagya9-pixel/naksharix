@@ -91,7 +91,7 @@ export async function checkPublicEndpoints(fetcher = fetch, base = BASE_URL) {
             pujaState === "active" ? pujaRoot : false);
         } else if (path === "/reports") {
           passed = body.includes("Premium Astrology Reports") &&
-            body.includes("15 clearly priced personalized reports");
+            (body.includes("Compare 15 personalized report topics") || body.includes("15 clearly priced personalized reports"));
         } else if (path === "/pujas") {
           pujaState = classifyPujaPage(body);
           passed = pujaState !== "invalid";

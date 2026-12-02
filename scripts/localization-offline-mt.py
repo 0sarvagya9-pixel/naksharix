@@ -54,6 +54,28 @@ ZODIAC_SOURCE = {"Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra",
 ARTIFACT_NOISE = re.compile(r"(?:\bcity\s+in\b|zodiac\s+sign\s*:|\bkgm\b|\bchina\s*\.|\b(?:QDialogButtonBox|QCharSelect|QSql|KCharSelect)\b|\bunicode block name\b|select-action|^\s*[@_](?:\s*action\b|\S))", re.I)
 REPEATED_WORD = re.compile(r"(?<!\w)(\w{2,})(?:\s+\1){5,}(?!\w)", re.I)
 
+# Model output can cycle across several words, including combining marks that
+# Python's word character class does not consume as part of a single token.
+REPEATED_PHRASE = re.compile(r"(?<!\S)(\S+(?: \S+){0,5}?) (?:\1 ){4,}\1(?=$| )")
+TOKEN_PUNCTUATION = ".,;:?!()\"“”।،؛۔"
+
+
+def repeated_cycles(text, minimum_phrase_tokens):
+    repeated = 0
+    for match in REPEATED_WORD.finditer(text):
+        if any(char.isalpha() for char in match[1]):
+            repeated = max(repeated, len(match[0].split()))
+    if len(text.split(None, minimum_phrase_tokens - 1)) < minimum_phrase_tokens:
+        return repeated
+    tokens = (word.casefold().strip(TOKEN_PUNCTUATION) for word in text.split())
+    normalized = " ".join(token for token in tokens if token)
+    for match in REPEATED_PHRASE.finditer(normalized):
+        run_size = len(match[0].split())
+        if run_size >= minimum_phrase_tokens and any(char.isalpha() for char in match[1]):
+            repeated = max(repeated, run_size // len(match[1].split()))
+    return repeated
+
+
 def sha_text(s):
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
@@ -176,6 +198,12 @@ BROWSER_BRAND_TOKEN = re.compile(r"\b(?:vendor|brand)(?:Short|Full)Name\b")
 
 
 def quality_exclusion(unit, result, locale):
+    # Compare cycles, rather than word counts, since a translated label may
+    # contain a different number of words. Numeric sequences stay under the
+    # existing protected-token check. This gate also runs on imported seeds.
+    repetitions = repeated_cycles(result, 24)
+    if repetitions and repetitions > repeated_cycles(unit["source"], 6):
+        return "REPETITIVE_DEGENERATION"
     for marker in (DESKTOP_FIELDS, BROWSER_BRAND_TOKEN):
         if marker.search(result) and not marker.search(unit["source"]):
             return "UNRELATED_PRODUCT_TEMPLATE"
@@ -239,6 +267,18 @@ def known_sign_dispute(locale, unit, candidates):
     return all(sha_text(s) in known for s in candidates)
 
 
+# Roman Hindi shares exact spellings with English for specific place names,
+# original Indic terms and non-linguistic display literals. A private list of
+# candidate identities binds each one to an exact unit and exact source hash.
+HINGLISH_SHARED_LABELS = read(Path(__file__).resolve().parents[1] /
+    "lib/localization/draft-corpus/quality/hinglish-shared-spellings.json")["entries"]
+
+def listed_hinglish_spelling(unit, result, locale):
+    if locale != "hinglish" or result != unit["source"]:
+        return False
+    label = HINGLISH_SHARED_LABELS.get(unit.get("id"))
+    return bool(label and label["text"] == result and label["sourceSha256"] == unit.get("sourceSha256"))
+
 def valid(unit, result, locale):
     if not isinstance(result, str) or not result.strip():
         return "EMPTY"
@@ -249,8 +289,6 @@ def valid(unit, result, locale):
         return exclusion
     if ARTIFACT_NOISE.search(result):
         return "TEMPLATE_CONTAMINATION"
-    if REPEATED_WORD.search(result):
-        return "REPETITIVE_DEGENERATION"
     if result.strip().casefold() in LOW_RESOURCE_KNOWN_BAD.get(locale, set()):
         return "KNOWN_WRONG_LANGUAGE_OUTPUT"
     if not regional_script_valid(unit["source"], result, locale) or (unit["source"] not in CANONICAL and not low_resource_script_valid(result, locale)):
@@ -265,8 +303,10 @@ def valid(unit, result, locale):
         return "EXCESSIVE_LENGTH"
     if not protected_tokens_match(unit, result):
         return "PROTECTED_TOKEN_MISMATCH"
-    if locale != "en" and result.casefold() == unit["source"].casefold() and unit["source"] not in CANONICAL and not (unit.get("id", "").startswith("zodiac.") and locale not in SCRIPTS):
-        return "UNCHANGED_SOURCE"
+    if locale != "en" and result.casefold() == unit["source"].casefold():
+        shared_sign = unit.get("id", "").startswith("zodiac.") and locale not in SCRIPTS
+        if unit["source"] not in CANONICAL and not shared_sign and not listed_hinglish_spelling(unit, result, locale):
+            return "UNCHANGED_SOURCE"
     # Do not silently use another writing system for a script-specific edition.
     if locale in SCRIPTS and unit["source"] not in CANONICAL:
         start, end = SCRIPTS[locale]
@@ -316,6 +356,11 @@ def self_test():
     assert valid({"id": "zodiac.aries", "source": "Aries"}, "Zodiac sign: Gemini", "brx") == "TEMPLATE_CONTAMINATION"
     assert valid({"id": "zodiac.cancer", "source": "Cancer"}, "Cancer", "fr") is None
     assert valid({"id": "zodiac.cancer", "source": "Cancer"}, "Cancer", "mni") is not None
+    city={"id":"mobile.shell.labelMumbai","source":"Mumbai","sourceSha256":sha_text("Mumbai")}
+    assert valid(city,"Mumbai","hinglish") is None
+    assert valid(city,"Mumbai","fr")=="UNCHANGED_SOURCE"
+    assert valid({**city,"id":"unlisted.city"},"Mumbai","hinglish")=="UNCHANGED_SOURCE"
+    assert valid({**city,"sourceSha256":"stale"},"Mumbai","hinglish")=="UNCHANGED_SOURCE"
     a={"id":"public.a","source":"Hello","sourceSha256":sha_text("Hello")}
     b={**a,"id":"authored.b"}
     c={**a,"id":"zodiac.aries"}
@@ -332,6 +377,13 @@ def self_test():
     assert valid({"source":"Choose your language"}, "קלײַב אַלץ אױסselect-action", "yi") == "TEMPLATE_CONTAMINATION"
     assert valid({"source":"Search"}, "_Cari", "su") == "TEMPLATE_CONTAMINATION"
     assert valid({"source":"Choose language"}, "ئاڵوگۆڕی "*8, "ckb") == "REPETITIVE_DEGENERATION"
+    assert valid({"source":"Review your monthly price"}, "का नाम " * 12, "hi") == "REPETITIVE_DEGENERATION"
+    assert quality_exclusion({"source":"Check transaction history"}, "ka jingïoh, " * 12, "kha") == "REPETITIVE_DEGENERATION"
+    assert valid({"source":"Day night " * 12}, "दिन रात " * 12, "hi") is None
+    assert valid({"source":"Daily label " * 6}, "यह दिन का नाम " * 6, "hi") is None
+    assert valid({"source":"Review the names"}, "姓名" * 3, "zh-Hans") is None
+    assert valid({"source":"Amounts: " + "10 " * 24}, "Montants : " + "10 " * 24, "fr") is None
+    assert not quality_exclusion({"source":"Confirm payment"}, "oui oui, oui oui", "fr")
     assert valid({"source":"Home"}, "ماڵ", "ku") == "WRONG_KURDISH_VARIANT"
     assert valid({"source":"Home"}, "Guriga", "so") is None
     assert valid({"source":"Home"}, "Home", "am") == "UNCHANGED_SOURCE"

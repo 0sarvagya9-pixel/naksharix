@@ -276,7 +276,7 @@ test.describe("Naksharix release browser QA", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Premium Astrology Reports" })).toBeVisible();
     await expect(page.getByRole("button", { name: /^Validate details INR [0-9,]+$/ })).toHaveCount(15);
     await expect(page.getByText("Fee confirmation required")).toHaveCount(0);
-    await expect(page.getByText("15 clearly priced personalized reports")).toBeVisible();
+    await expect(page.getByText("Compare 15 personalized report topics")).toBeVisible();
     let orderRequests = 0;
     await page.route("**/api/payments/razorpay/order", async route => { orderRequests++; await route.abort(); });
     const babyCard=page.locator("#report-catalogue > *").filter({has:page.locator('a[href="/reports/baby-name-report"]')});

@@ -110,6 +110,15 @@ export function captureAuthoritativeTables(read,add,addSeed){
  byLocale("ai.widget","components/ask-ai-astro-widget.tsx","copy");
  byLocale("report.request","lib/reports/report-request-copy.ts","reportRequestCopy");
  byLocale("report.correction","lib/reports/report-correction-copy.ts","correctionCopy");
+ for(const variable of ["basic","partner"]){
+  const file="lib/reports/public-intake.ts",data=table(file,variable);
+  if(!Array.isArray(data.en)||locales.some(code=>!Array.isArray(data[code])||data[code].length!==data.en.length))throw Error("Unaligned report intake list: "+variable);
+  for(const index of data.en.keys()){
+   const values=Object.fromEntries(locales.map(code=>[code,data[code][index]]));
+   if(Object.values(values).some(value=>typeof value!=="string"||!value.trim()))throw Error("Invalid report intake item: "+variable+"."+index);
+   emit("report.intake."+variable+"."+index,file,variable,String(index),values);
+  }
+ }
  byLocale("report.surface","lib/reports/public-intake.ts","reportSurfaceCopy");
  byKey("report.delivery","lib/reports/delivery-copy.ts","dictionary",true);
  byLocale("email.auth","lib/auth/transactional-email-copy.ts","copy",true);

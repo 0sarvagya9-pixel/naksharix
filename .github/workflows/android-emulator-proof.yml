@@ -1,0 +1,90 @@
+name: Android emulator language and numerology proof
+
+on:
+  push:
+    branches: [feat/global-multilingual-regional-engine-20261201]
+    paths:
+      - ".github/workflows/android-emulator-proof.yml"
+      - "scripts/qa-android-emulator.py"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: android-emulator-proof-pr168
+  cancel-in-progress: true
+
+jobs:
+  installed-app:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      APK_RUN: "46862621670"
+      APK_ARTIFACT: "15593753099"
+      APK_HEAD: e8003cb74449d035bacb1f32ff06ce7f33dbe845
+      # PR merge checkout observed in the successful APK job 143396381721.
+      APK_CHECKOUT: defbbaa362e8d8043808377879b8c1b87e4a906f
+      ARCHIVE_SHA256: 072793db66c654eedf153358ae14e974b61e8297185ec05ee7f321c6611bc43f
+      APK_SHA256: 8d4bf933bec61e1cb722ee95bb10afd4fa13fa608f09e8496914958ac5baf623
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the existing APK and match its mobile build inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p proof
+          api="repos/$GITHUB_REPOSITORY"
+          gh api "$api/actions/artifacts/$APK_ARTIFACT" > proof/artifact.json
+          jq -e --arg archive "sha256:$ARCHIVE_SHA256" --arg sha "$APK_HEAD" --arg run "$APK_RUN" '
+            .expired == false and .digest == $archive and .workflow_run.head_sha == $sha
+            and (.workflow_run.id | tostring) == $run and .name == "naksharix-android-v2-INTERNAL-TESTING-APK"
+          ' proof/artifact.json > /dev/null
+          tree=$(gh api "$api/git/commits/$APK_CHECKOUT" --jq '.tree.sha')
+          apk_mobile_tree=$(gh api "$api/git/trees/$tree" --jq '.tree[] | select(.path == "mobile-app") | .sha')
+          apk_build_workflow=$(gh api "$api/contents/.github/workflows/android-native-build.yml?ref=$APK_CHECKOUT" --jq '.sha')
+          test "$apk_mobile_tree" = "$(git rev-parse HEAD:mobile-app)"
+          test "$apk_build_workflow" = "$(git rev-parse HEAD:.github/workflows/android-native-build.yml)"
+          jq -n --arg commit "$GITHUB_SHA" --arg build "$APK_CHECKOUT" --arg mobile "$apk_mobile_tree" \
+            --arg workflow "$apk_build_workflow" --arg binary "$APK_SHA256" \
+            '{candidate:$commit,apkBuildCheckout:$build,identicalMobileTree:$mobile,identicalBuildWorkflow:$workflow,apkSha256:$binary}' > proof/build-inputs.json
+          gh api "$api/actions/artifacts/$APK_ARTIFACT/zip" > "$RUNNER_TEMP/android.zip"
+          echo "$ARCHIVE_SHA256  $RUNNER_TEMP/android.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/android.zip" app-release.apk > "$RUNNER_TEMP/naksharix.apk"
+          echo "$APK_SHA256  $RUNNER_TEMP/naksharix.apk" | sha256sum -c -
+          python scripts/qa-android-emulator.py --self-test
+      - name: Install and exercise the app on an Android 34 emulator
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          sdkmanager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          avdmanager="$sdk/cmdline-tools/latest/bin/avdmanager"
+          export PATH="$sdk/platform-tools:$sdk/emulator:$PATH"
+          test -c /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          "$sdkmanager" --install "platform-tools" "emulator" "system-images;android-34;default;x86_64"
+          "$avdmanager" create avd -n naksharix-proof -k "system-images;android-34;default;x86_64" --force <<< no
+          emulator -avd naksharix-proof -accel on -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 2048 > proof/emulator.log 2>&1 &
+          emulator_pid=$!
+          trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
+          timeout 120 adb -e wait-for-device
+          timeout 240 bash -c 'until test "$(adb -e shell getprop sys.boot_completed | tr -d "\r")" = 1; do sleep 2; done'
+          adb -e shell input keyevent KEYCODE_WAKEUP
+          adb -e shell wm dismiss-keyguard
+          adb -e shell wm size 1080x1920
+          adb -e shell wm density 360
+          adb -e shell settings put global window_animation_scale 0
+          adb -e shell settings put global transition_animation_scale 0
+          adb -e shell settings put global animator_duration_scale 0
+          python scripts/qa-android-emulator.py --apk "$RUNNER_TEMP/naksharix.apk" --out proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-emulator-language-and-numerology
+          path: proof/
+          if-no-files-found: error
+          retention-days: 7

@@ -51,7 +51,10 @@ assert.ok(details.includes("RazorpayCheckoutButton")&&details.includes("checkout
 assert.ok(order.includes('getPaidReport(body.reportId)')&&order.includes("amount: report.amount"),"Razorpay must charge canonical server amount");
 assert.ok(request.includes("payment.status === PaymentStatus.PAID")&&request.includes("metadata.reportId === checkout.reportId"),"Paid detail form must bind order to report");
 assert.ok(create.includes("payment.status === PaymentStatus.PAID")&&create.includes("metadata.reportId === checkout.reportId"),"Creation must verify capture ownership");
-assert.ok(index.includes("15 clearly priced personalized reports"),"English customer message advertises accurate count");
+assert.ok(index.includes(`Compare ${published.length} personalized report topics`),"Customer message matches the count of actual report topics");
+for(const text of ["request a quote before paying","भुगतान से पहले उसका अनुमान माँगें","payment se pehle quote maangein"]){
+ assert.ok(index.includes(text),"Quote-first instructions exist in each customer edition: "+text);
+}
 const payButton=read("components/razorpay-checkout-button.tsx");
 const authForm=read("components/auth-form.tsx");
 assert.ok(payButton.includes("userResponse?.status === 401") &&

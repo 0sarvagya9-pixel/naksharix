@@ -5,6 +5,8 @@ import { Section } from "@/components/section";
 import { JsonLd } from "@/components/seo/json-ld";
 import { SeoInternalLinks } from "@/components/seo/internal-links";
 import { getBlogPost, blogPosts } from "@/lib/blog-content";
+import { findHindiBlogGuide } from "@/lib/blog-guides-hi";
+import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
 import { seo } from "@/lib/seo";
 import { env } from "@/lib/env";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
@@ -58,6 +60,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         <Link href="/blog">Free guides</Link><span aria-hidden="true"> / </span>
         <span aria-current="page">{post.title}</span>
       </nav>
+      {languagePreviewEnabled() && findHindiBlogGuide(slug) && (
+        <p className="mt-4 text-sm"><Link href={`/hi/blog/${slug}`} lang="hi" hrefLang="hi" className="underline underline-offset-4">यह लेख हिंदी में पढ़ें</Link></p>
+      )}
       <article className="mt-8">
         <Link href={`/blog/category/${post.category}`} className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9c5d18] underline">
           {post.category}

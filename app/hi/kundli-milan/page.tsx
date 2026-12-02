@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { SeoInternalLinks } from "@/components/seo/internal-links";
 import { OptionalReportNextStep } from "@/components/optional-report-next-step";
 import { env } from "@/lib/env";
+import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
 import { seo } from "@/lib/seo";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
 
@@ -72,7 +73,7 @@ export default function KundliMilanHindiPage() {
             ))}
           </div>
           <p className="mt-5 leading-7 naksh-muted-text">
-            गुणों के पारंपरिक हिसाब को विस्तार से समझने के लिए <Link href="/blog/kundli-matching-score" className="font-semibold underline underline-offset-4">36 गुणों की मार्गदर्शिका</Link> देखें।
+            गुणों के पारंपरिक हिसाब को विस्तार से समझने के लिए <Link href={languagePreviewEnabled() ? "/hi/blog/kundli-matching-score" : "/blog/kundli-matching-score"} className="font-semibold underline underline-offset-4">36 गुणों की मार्गदर्शिका</Link> देखें।
           </p>
         </section>
         <OptionalReportNextStep reportSlug="couple-kundli" locale="hi" />

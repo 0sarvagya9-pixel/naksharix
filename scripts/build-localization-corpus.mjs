@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
+import {authoredSentence, captureBlogParagraphs, captureCustomerFunction, captureKundliGuide, decodeJsxText, localeBranches, selectedLocale} from "./localization-authored-context.mjs";
 import {captureAuthoritativeTables} from "./localization-authoritative-tables.mjs";
 import { languageRegistry, inScopeLanguageRegistry, deferredLanguageCodes } from "../lib/global-languages.mjs";
 const require=createRequire(import.meta.url);
@@ -56,12 +57,19 @@ const curated=JSON.parse(read("lib/localization/public-copy-expansion.json"));
 if(curated.status!=="DRAFT_NATIVE_REVIEW_REQUIRED")throw Error("Invalid curated draft status");
 const publicSources=[...new Set(Object.values(publicCopy.packs).flatMap(copy=>Object.keys(copy)))].sort();
 const knownPublicSources=new Set(publicSources);
+// Keep legacy dictionary lookups compatible. The current report catalogue has
+// replaced these two lookup keys in all three consumer editions.
+const retiredPublicSources=new Map([
+ ["Choose from 15 clearly priced personalized reports. Validate your birth details first, then pay securely through the single Razorpay checkout.","report.catalogue.subtitle"],
+ ["All published reports show their exact one-time payable price before secure checkout.","report.catalogue.stepOneCopy"]
+]);
 for(const [locale,copy] of Object.entries(curated.packs)){
  if(!languageRegistry.some(entry=>entry.code===locale)||Object.keys(copy).some(key=>!knownPublicSources.has(key)))throw Error("Unknown curated public source: "+locale);
 }
 const authoredPublicPacks={...publicCopy.packs};
 for(const [locale,copy] of Object.entries(curated.packs))authoredPublicPacks[locale]={...copy,...(publicCopy.packs[locale]??{})};
 for(const source of publicSources){
+ if(retiredPublicSources.has(source))continue;
  const id="public."+hash(source).slice(0,32);
  add(id,source,"lib/localization/public-copy.json");
  for(const [locale,copy] of Object.entries(authoredPublicPacks)){
@@ -99,12 +107,17 @@ const allowedPublicFiles=[
  "lib/reports/editorial-pdf.ts","lib/pdf/kundli-renderer.ts","components/pdf/kundli-report-pdf.tsx","lib/manual-catalogue.ts","lib/reports/public-preview.ts"
 ];
 const candidateFiles=[];
+const extractionEvidence={editorialCounterparts:[],languageNames:[],localeContainers:[],sentenceContexts:[],unresolvedJsx:[],unusedCustomerFields:[],localeGuardBranches:[],supersededPublicKeys:[]};
+const localeCodes=new Set(languageRegistry.map(entry=>entry.code));
+for(const file of ["scripts/build-localization-corpus.mjs","scripts/localization-authored-context.mjs","scripts/localization-authoritative-tables.mjs"])read(file);
 const zodiacNavigationLabels=new Map();
 for(const file of allowedPublicFiles){
  if(!fs.existsSync(file))continue;
  const source=read(file),tree=ts.createSourceFile(file,source,ts.ScriptTarget.Latest,true);
  if(tree.parseDiagnostics.length)throw Error("Source syntax error: "+file);
  let count=0;
+ const consumed=new Set();
+ function reference(node){return file+":"+(tree.getLineAndCharacterOfPosition(node.getStart(tree)).line+1);}
  function candidate(node,value){
    const text=String(value).replace(/\s+/g," ").trim();
    if(!/[A-Za-z]{2}/.test(text)||text.length<3||text.length>12000)return;
@@ -116,9 +129,57 @@ for(const file of allowedPublicFiles){
    return id;
  }
  function visit(node){
-   if(ts.isJsxText(node))candidate(node,node.text);
+   if(file==="lib/blog-content.ts"&&ts.isVariableDeclaration(node)&&node.name.getText(tree)==="blogPosts")count+=captureBlogParagraphs(tree,node,add);
+   if(ts.isFunctionDeclaration(node)){
+     const added=captureCustomerFunction(tree,node,localeCodes,add,extractionEvidence);
+     if(added!==undefined){count+=added;return;}
+   }
+   if(ts.isIfStatement(node)||ts.isConditionalExpression(node)){
+     const locale=selectedLocale(ts.isIfStatement(node)?node.expression:node.condition,localeCodes);
+     if(locale&&locale!=="en"){
+       extractionEvidence.localeGuardBranches.push({sourceRef:reference(node),locale});
+       const alternative=ts.isIfStatement(node)?node.elseStatement:node.whenFalse;
+       if(alternative)visit(alternative);
+       return;
+     }
+   }
+   const branches=localeBranches(node,localeCodes);
+   if(branches){
+     extractionEvidence.localeContainers.push({sourceRef:reference(node),locales:[...branches]});
+     let owner=node.parent;
+     while(ts.isAsExpression(owner)||ts.isSatisfiesExpression(owner)||ts.isParenthesizedExpression(owner))owner=owner.parent;
+     if(file==="lib/kundli-education.ts"&&ts.isVariableDeclaration(owner)&&owner.name.getText(tree)==="kundliEducation"){
+       const before=units.size;
+       captureKundliGuide(tree,node,branches,add,addSeed,extractionEvidence);
+       count+=units.size-before;
+       return;
+     }
+     // The complete registered tables have already been captured above. The generic
+     // visitor may inspect the English and metadata branches, never translated siblings.
+     for(const prop of node.properties){
+       if(!ts.isPropertyAssignment(prop)||prop.name.text==="en"||!branches.has(prop.name.text))visit(prop);
+     }
+     return;
+   }
+   if(consumed.has(node))return;
+   const sentence=authoredSentence(node);
+   if(sentence){
+     const id=candidate(node,sentence.text);
+     if(id){
+       const fragments=[];
+       for(const part of sentence.consumed){
+         consumed.add(part);
+         const source=ts.isCallExpression(part)?part.arguments[0].text:ts.isJsxText(part)?decodeJsxText(part.text):undefined;
+         if(source?.trim())fragments.push(source.replace(/\s+/g," ").trim());
+       }
+       extractionEvidence.sentenceContexts.push({id,sourceRef:reference(node),expressions:sentence.expressions,links:sentence.links,fragments});
+     }
+   }else if(ts.isJsxElement(node)&&["p","li","dd","dt"].includes(node.openingElement.tagName.getText(tree))&&node.children.some(child=>ts.isJsxText(child)&&/\p{L}/u.test(child.text))&&node.children.some(child=>ts.isJsxExpression(child)||ts.isJsxElement(child))){
+     extractionEvidence.unresolvedJsx.push({sourceRef:reference(node),reason:"Mixed JSX requires branch or component context; constituent source literals are retained."});
+   }
+   if(ts.isJsxText(node))candidate(node,decodeJsxText(node.text));
    if(ts.isCallExpression(node)&&node.expression.getText(tree)==="tx"&&node.arguments.length===1&&ts.isStringLiteral(node.arguments[0]))candidate(node,node.arguments[0].text);
-   if(ts.isJsxAttribute(node)&&["alt","title","placeholder","aria-label","aria-description"].includes(node.name.getText(tree))&&node.initializer&&ts.isStringLiteral(node.initializer))candidate(node,node.initializer.text);
+   if(ts.isJsxAttribute(node)&&["alt","title","placeholder","aria-label","aria-description"].includes(node.name.getText(tree))&&node.initializer&&ts.isStringLiteral(node.initializer))candidate(node,decodeJsxText(node.initializer.text));
    if(ts.isPropertyAssignment(node)&&["title","label","heading","description","copy","subtitle","eyebrow","body","action","desc"].includes(node.name.getText(tree).replace(/["']/g,""))&&ts.isStringLiteral(node.initializer)){
      const id=candidate(node,node.initializer.text);
      if(id&&file==="components/main-nav.tsx"&&node.name.getText(tree)==="label"&&ts.isObjectLiteralExpression(node.parent)){
@@ -155,9 +216,21 @@ for(const [id,sign] of zodiacNavigationLabels){
   if(!seedTranslations[locale]?.[id])addSeed(locale,id,copy[sign]);
  }
 }
+for(const [source,id] of retiredPublicSources){
+ const replacement=units.get(id);
+ if(!replacement||source===replacement.source||bySource.has(source))throw Error("Invalid superseded report lookup: "+id);
+ extractionEvidence.supersededPublicKeys.push({source,previousId:"public."+hash(source).slice(0,32),replacementId:id,replacementSha256:replacement.sourceSha256});
+}
+for(const row of extractionEvidence.editorialCounterparts)row.sourceSha256=units.get(row.id).sourceSha256;
+for(const row of extractionEvidence.sentenceContexts){
+ row.sourceSha256=units.get(row.id).sourceSha256;
+ // Fragment keys can also be independent runtime public-copy entries. Retain them
+ // and expose the enclosing sentence rather than treating either as full coverage.
+ row.retainedFragmentIds=[...new Set(row.fragments.flatMap(source=>bySource.get(source)??[]))].filter(id=>id!==row.id);
+}
 const sorted=[...units.values()].sort((a,b)=>a.id.localeCompare(b.id));
 const corpus={schemaVersion:1,scope:"public authored dictionary and explicitly selected public text candidates; not customer content or complete source coverage",
- sourceHashes,corpusSha256:hash(JSON.stringify(sorted)),units:sorted,candidateFiles,authoritativeTableUnits:authoritativeTables.length,
+ sourceHashes,extractionEvidence,extractionEvidenceSha256:hash(JSON.stringify(extractionEvidence)),corpusSha256:hash(JSON.stringify(sorted)),units:sorted,candidateFiles,authoritativeTableUnits:authoritativeTables.length,
  seedTranslations,seedSha256:hash(JSON.stringify(seedTranslations)),
  targetLocales:inScopeLanguageRegistry.map(l=>l.code),deferredLocales:deferredLanguageCodes};
 const coverage=inScopeLanguageRegistry.map(entry=>({locale:entry.code,coreDraftUnits:Object.hasOwn(core.packs,entry.code)?core.keys.length:0,

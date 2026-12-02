@@ -1993,5 +1993,166 @@
     "sourceSha256": "6edb48cfccbd641ce5d602448eecf786fb668a4cace2dbedb30554019acb0778",
     "draftSha256": "8efeead23c3d4d675f03005127af3ab685282d6ac4f459fcc5c67f5cd513be19",
     "errorClass": "NAKSHATRA_REPLACED_WITH_LITERAL_HOUSE"
+  },
+  {
+    "locale": "yi",
+    "id": "admin.reportOperations.birthDate",
+    "sourceSha256": "eb4c4e239122d42d1ca7a7af175d6fe393926cb14aaab56b7ab7fc056b2ccb86",
+    "draftSha256": "bfa5b1994666d5bd6a8318909ea546d54d57050fb6423929f8628c6c5bf05ed6",
+    "errorClass": "VERB_REPLACED_CIVIL_DATE_OF_BIRTH"
+  },
+  {
+    "locale": "yi",
+    "id": "admin.reportOperations.birthTime",
+    "sourceSha256": "4a72dd92c0aede0540eaf4620d1f695ed9ec33e828884a0d22a095a2b97689f3",
+    "draftSha256": "bfa5b1994666d5bd6a8318909ea546d54d57050fb6423929f8628c6c5bf05ed6",
+    "errorClass": "VERB_REPLACED_BIRTH_CLOCK_TIME"
+  },
+  {
+    "locale": "yi",
+    "id": "consultation.booking.dateOfBirth",
+    "sourceSha256": "eb4c4e239122d42d1ca7a7af175d6fe393926cb14aaab56b7ab7fc056b2ccb86",
+    "draftSha256": "bfa5b1994666d5bd6a8318909ea546d54d57050fb6423929f8628c6c5bf05ed6",
+    "errorClass": "VERB_REPLACED_CIVIL_DATE_OF_BIRTH"
+  },
+  {
+    "locale": "yi",
+    "id": "dictionary.dateOfBirth",
+    "sourceSha256": "eb4c4e239122d42d1ca7a7af175d6fe393926cb14aaab56b7ab7fc056b2ccb86",
+    "draftSha256": "bfa5b1994666d5bd6a8318909ea546d54d57050fb6423929f8628c6c5bf05ed6",
+    "errorClass": "VERB_REPLACED_CIVIL_DATE_OF_BIRTH"
+  },
+  {
+    "locale": "yi",
+    "id": "dictionary.timeOfBirth",
+    "sourceSha256": "4a72dd92c0aede0540eaf4620d1f695ed9ec33e828884a0d22a095a2b97689f3",
+    "draftSha256": "bfa5b1994666d5bd6a8318909ea546d54d57050fb6423929f8628c6c5bf05ed6",
+    "errorClass": "VERB_REPLACED_BIRTH_CLOCK_TIME"
+  },
+  {
+    "locale": "yi",
+    "id": "pdf.kundliClient.degree",
+    "sourceSha256": "719738a85289bde89782cdc9f92288606868fbb05dddad5a18b8b4c8fb7a3937",
+    "draftSha256": "67169d3f810b0b7905633cc796a586929c9ce7a3699628d2198f0d3b49cee94d",
+    "errorClass": "SIZE_REPLACED_ANGULAR_UNIT"
+  },
+  {
+    "locale": "yi",
+    "id": "pdf.kundliClient.timeOfBirth",
+    "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+    "draftSha256": "bfa5b1994666d5bd6a8318909ea546d54d57050fb6423929f8628c6c5bf05ed6",
+    "errorClass": "VERB_REPLACED_BIRTH_CLOCK_TIME"
+  },
+  {
+    "locale": "yi",
+    "id": "pdf.kundliServer.degree",
+    "sourceSha256": "719738a85289bde89782cdc9f92288606868fbb05dddad5a18b8b4c8fb7a3937",
+    "draftSha256": "67169d3f810b0b7905633cc796a586929c9ce7a3699628d2198f0d3b49cee94d",
+    "errorClass": "SIZE_REPLACED_ANGULAR_UNIT"
+  },
+  {
+    "locale": "yi",
+    "id": "pdf.kundliServer.tob",
+    "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+    "draftSha256": "bfa5b1994666d5bd6a8318909ea546d54d57050fb6423929f8628c6c5bf05ed6",
+    "errorClass": "VERB_REPLACED_BIRTH_CLOCK_TIME"
+  },
+  {
+    "locale": "yi",
+    "id": "public.4a72dd92c0aede0540eaf4620d1f695e",
+    "sourceSha256": "4a72dd92c0aede0540eaf4620d1f695ed9ec33e828884a0d22a095a2b97689f3",
+    "draftSha256": "bfa5b1994666d5bd6a8318909ea546d54d57050fb6423929f8628c6c5bf05ed6",
+    "errorClass": "VERB_REPLACED_BIRTH_CLOCK_TIME"
+  },
+  {
+    "locale": "yi",
+    "id": "public.eb4c4e239122d42d1ca7a7af175d6fe3",
+    "sourceSha256": "eb4c4e239122d42d1ca7a7af175d6fe393926cb14aaab56b7ab7fc056b2ccb86",
+    "draftSha256": "bfa5b1994666d5bd6a8318909ea546d54d57050fb6423929f8628c6c5bf05ed6",
+    "errorClass": "VERB_REPLACED_CIVIL_DATE_OF_BIRTH"
+  },
+  {
+    "locale": "mn",
+    "id": "dictionary.timezone",
+    "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+    "draftSha256": "ca90fdbe08060b4c2445b7e622a3643add1ebbd5abc66fb8f5ca490961180eed",
+    "errorClass": "TIME_ZONE_REPLACED_BY_CLOCK_OR_HOUR"
+  },
+  {
+    "locale": "mn",
+    "id": "pdf.kundliClient.timezone",
+    "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+    "draftSha256": "ca90fdbe08060b4c2445b7e622a3643add1ebbd5abc66fb8f5ca490961180eed",
+    "errorClass": "TIME_ZONE_REPLACED_BY_CLOCK_OR_HOUR"
+  },
+  {
+    "locale": "mn",
+    "id": "pdf.kundliServer.timezone",
+    "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+    "draftSha256": "ca90fdbe08060b4c2445b7e622a3643add1ebbd5abc66fb8f5ca490961180eed",
+    "errorClass": "TIME_ZONE_REPLACED_BY_CLOCK_OR_HOUR"
+  },
+  {
+    "locale": "mn",
+    "id": "public.4ceca1d52cede44de32f74ad326272e3",
+    "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+    "draftSha256": "ca90fdbe08060b4c2445b7e622a3643add1ebbd5abc66fb8f5ca490961180eed",
+    "errorClass": "TIME_ZONE_REPLACED_BY_CLOCK_OR_HOUR"
+  },
+  {
+    "locale": "ks",
+    "id": "dictionary.timezone",
+    "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+    "draftSha256": "a67b6409c22e049d569ad0935e3b9cd817b30cdb1b04b6ad6638601e61468567",
+    "errorClass": "TIME_ZONE_REPLACED_BY_CLOCK_OR_HOUR"
+  },
+  {
+    "locale": "ks",
+    "id": "pdf.kundliClient.timezone",
+    "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+    "draftSha256": "a67b6409c22e049d569ad0935e3b9cd817b30cdb1b04b6ad6638601e61468567",
+    "errorClass": "TIME_ZONE_REPLACED_BY_CLOCK_OR_HOUR"
+  },
+  {
+    "locale": "ks",
+    "id": "pdf.kundliServer.timezone",
+    "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+    "draftSha256": "a67b6409c22e049d569ad0935e3b9cd817b30cdb1b04b6ad6638601e61468567",
+    "errorClass": "TIME_ZONE_REPLACED_BY_CLOCK_OR_HOUR"
+  },
+  {
+    "locale": "ks",
+    "id": "public.4ceca1d52cede44de32f74ad326272e3",
+    "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+    "draftSha256": "a67b6409c22e049d569ad0935e3b9cd817b30cdb1b04b6ad6638601e61468567",
+    "errorClass": "TIME_ZONE_REPLACED_BY_CLOCK_OR_HOUR"
+  },
+  {
+    "locale": "dz",
+    "id": "dictionary.timezone",
+    "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+    "draftSha256": "2416e5ce7147856fde7b36c62d0c5050dff36fe01c80216e465a22f66714c841",
+    "errorClass": "TIME_ZONE_REPLACED_BY_ROOM_OR_CLOCK"
+  },
+  {
+    "locale": "dz",
+    "id": "pdf.kundliClient.timezone",
+    "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+    "draftSha256": "2416e5ce7147856fde7b36c62d0c5050dff36fe01c80216e465a22f66714c841",
+    "errorClass": "TIME_ZONE_REPLACED_BY_ROOM_OR_CLOCK"
+  },
+  {
+    "locale": "dz",
+    "id": "pdf.kundliServer.timezone",
+    "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+    "draftSha256": "2416e5ce7147856fde7b36c62d0c5050dff36fe01c80216e465a22f66714c841",
+    "errorClass": "TIME_ZONE_REPLACED_BY_ROOM_OR_CLOCK"
+  },
+  {
+    "locale": "dz",
+    "id": "public.4ceca1d52cede44de32f74ad326272e3",
+    "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+    "draftSha256": "2416e5ce7147856fde7b36c62d0c5050dff36fe01c80216e465a22f66714c841",
+    "errorClass": "TIME_ZONE_REPLACED_BY_ROOM_OR_CLOCK"
   }
 ]
