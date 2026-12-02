@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
 // Payloadless account-update signals. Never show private birth, payment, order,
 // support or practitioner details on a lock screen. No marketing pushes.
 const accountUpdateMessages = {
-  title: ["Naksharix account update", "नक्षरिक्स खाते में नई सूचना", "Naksharix account mein naya update"],
+  title: ["Naksharix account update", "Naksharix खाते में नई सूचना", "Naksharix account mein naya update"],
   body: ["Sign in to check your account for an update.", "अपने खाते में नई सूचना देखने के लिए साइन इन करें।", "Apne account ka update dekhne ke liye sign in karein."],
 };
 const pushLocales = ["en", "hi", "hinglish"];

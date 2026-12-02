@@ -130,6 +130,15 @@
         "sense": "Pisces as one of the 12 solar zodiac signs",
         "displayTextSha256": "d1ea81b92dcbe2b5cf64b8650e1614cc6c9b83f905e60f5d3479c717fe0e07c4"
       }
+    },
+    "ai.widget.safety": {
+      "sourceSha256": "b7fc644fde63048ea9b842abf1e246a419574cbc121851fdde7ff1b36bfe09f2",
+      "text": "ការណែនាំពី AI នេះគឺសម្រាប់ការពិចារណាផ្ទាល់ខ្លួន។ វាមិនធានាលទ្ធផលនៃការព្យាករណ៍ទេ ហើយក៏មិនមែនជាដំបូន្មានពីអ្នកជំនាញដែរ។ កុំចែករំលែកព័ត៌មានរសើប។",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://admin.opentran.net/pdf/upload/en-km.pdf#page=107",
+        "https://www2.census.gov/programs-surveys/decennial/2020/resources/language-materials/glossaries/Khmer-Glossary.pdf#page=5"
+      ]
     }
   }
 }

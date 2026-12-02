@@ -11,6 +11,15 @@
       "sourceSha256": "ebeb44a5352a8d12bd8c8b4173078fad89f41daa8057e55cdfef8b1c2a0447ba",
       "text": "د نړیوال لېږد د لګښت اټکل وغواړئ.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.pendingCredit": {
+      "sourceSha256": "dae46a5a5009d7108ad8efe17b49fc9a7a9d5e2e9f3a7cdbead398d17f143395",
+      "text": "د کریډیټ د پخواني پېر ثبت باید د تادیې له ثبت سره پرتله او سم شي. د بلې تادیې تر کولو مخکې د تادیاتو مخینه وګورئ یا د مرستې له څانګې سره اړیکه ونیسئ.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://thepashto.com/word.php?pashto=%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%AA",
+        "https://admin.opentran.net/pdf/upload/ps-en.pdf#page=137"
+      ]
     }
   }
 }

@@ -3,6 +3,14 @@ import os from "node:os";
 import path from "node:path";
 import {spawnSync} from "node:child_process";
 import assert from "node:assert/strict";
+import {backupSourceUrl} from "../lib/ops/backup-worker.ts";
+
+const applicationUrls = { DIRECT_URL: "direct-fixture", DATABASE_URL: "pooled-fixture" };
+assert.equal(backupSourceUrl({...applicationUrls, BACKUP_DATABASE_URL: "dedicated-fixture"}), "dedicated-fixture");
+assert.equal(backupSourceUrl(applicationUrls), "direct-fixture");
+assert.equal(backupSourceUrl({DATABASE_URL: "pooled-fixture"}), "pooled-fixture");
+assert.equal(backupSourceUrl({}), undefined);
+console.log("BACKUP_SOURCE_PRECEDENCE_FIXTURES=4/4_PASS");
 const raw=fs.readFileSync("lib/ops/backup-worker.ts","utf8"),tick=String.fromCharCode(96);
 const start=raw.indexOf("export const EXPORT_WORKER = String.raw"+tick);
 const end=raw.indexOf(tick+";\nexport const RESTORE_WORKER",start);

@@ -165,6 +165,15 @@
       "sourceSha256": "6695bf4dc9cb94d28d860f9c10dc21a267e36fb884d7c8aa92fbc163615e25bc",
       "text": "ຍັງຢືນຢັນການສ້າງຄຳອະນຸຍາດຫັກເງິນບໍ່ໄດ້. ກ່ອນລອງໃໝ່ ໃຫ້ໂຫຼດຂໍ້ມູນລ່າສຸດ. ຄຳຮ້ອງເດີມຍັງຖືກເກັບໄວ້.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.chatStatus.paidReview": {
+      "sourceSha256": "3d75b903cc5a4d3a66949da79c138e14f231ebab31ea5a4df33a5d7f7de654d5",
+      "text": "ກ່ອນເລືອກຄຳຕອບແບບເສຍຄ່າອີກຄັ້ງ, ໃຫ້ກວດເບິ່ງຍອດເຄຣດິດທີ່ອັບເດດແລ້ວ ແລະ ປະຫວັດການຊຳລະເງິນ. ໜ້າຈໍນີ້ບໍ່ສາມາດຢືນຢັນໄດ້ວ່າຄຳຂໍທີ່ຂາດຕອນໄດ້ໃຊ້ເຄຣດິດໜຶ່ງໜ່ວຍຫຼືບໍ່.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://files.eric.ed.gov/fulltext/ED193927.pdf#page=110",
+        "https://irp.cdn-website.com/355068d0/files/uploaded/LAO-ENG%20L3%20Core%20Terminology%20OCT%202021.pdf#page=4"
+      ]
     }
   }
 }

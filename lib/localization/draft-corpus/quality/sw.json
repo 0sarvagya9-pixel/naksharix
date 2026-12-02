@@ -21,6 +21,34 @@
       "sourceSha256": "485f7c3ce210c07ed130b718b2aefa396a7668b6644441145de9bf62817d1aec",
       "text": "Usimtumie mtu mwingine kiungo hiki. Ikiwa hukuomba kuweka nenosiri jipya, puuza barua pepe hii. Nenosiri lako halijabadilishwa.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.thursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "Alhamisi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "source": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "license": "Unicode-3.0",
+        "xmlMember": "common/main/sw.xml",
+        "xmlSha256": "ed39e7bc4e9a06fa5ff6fa0222161b26e856d31eba9fddd4e156f707cf2d02a3",
+        "correctSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='thu']",
+        "wrongSenseSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='sun']",
+        "wrongWeekday": "Sunday"
+      }
+    },
+    "mobile.shell.labelThursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "Alhamisi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "source": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "license": "Unicode-3.0",
+        "xmlMember": "common/main/sw.xml",
+        "xmlSha256": "ed39e7bc4e9a06fa5ff6fa0222161b26e856d31eba9fddd4e156f707cf2d02a3",
+        "correctSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='thu']",
+        "wrongSenseSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='sun']",
+        "wrongWeekday": "Sunday"
+      }
     }
   }
 }

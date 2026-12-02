@@ -201,6 +201,13 @@ def protected_tokens_match(unit, result):
     if (unit.get("id") == "ai.widget.invalidFile" and
             unit["source"] == "Choose a plain-text (.txt) file up to 1,500 bytes."):
         return protected(result) in (protected(unit["source"]), ["1500"])
+    # Hindi and many other languages keep these Latin abbreviations singular
+    # after a number. Preserve one acronym per mention, including plural English.
+    plurals = r"\b(PDF|OTP)s\b"
+    if re.search(plurals, unit["source"]):
+        source = re.sub(plurals, r"\1", unit["source"])
+        translated = re.sub(plurals, r"\1", result)
+        return protected(translated) == protected(source)
     return protected(result) == protected(unit["source"])
 
 
@@ -213,6 +220,14 @@ for rejected_variant in read(Path(__file__).with_name("localization-rejected-var
         if not variant_key[1].startswith("zodiac.") or rejected_variant["errorClass"]!="DIFFERENT_REFERENT_VERIFIED":
             raise ValueError("Qualified lexical alternative requires exact sign evidence")
         QUALIFIED_SIGN_ALTERNATIVES.setdefault(variant_key,set()).add(rejected_variant["replacementSha256"])
+
+# Both PDF renderers use the same English field and zodiac referent. Keep each
+# rejection scoped to its exact locale, field ID, English digest and variant.
+PDF_MOON_SIGN = read(Path(__file__).with_name("localization-pdf-moon-sign.json"))
+for moon_locale, review in PDF_MOON_SIGN["locales"].items():
+    for uid in PDF_MOON_SIGN["ids"]:
+        key = (moon_locale, uid, PDF_MOON_SIGN["sourceSha256"])
+        REJECTED_VARIANTS.setdefault(key, set()).update(review["rejectedSha256"])
 
 
 def known_sign_dispute(locale, unit, candidates):
@@ -282,6 +297,11 @@ def self_test():
     unit = {"source": "Your PDF costs 500 INR"}
     assert valid(unit, "PDF की कीमत 500 INR है", "hi") is None
     assert valid(unit, "PDF की कीमत 50 INR है", "hi") == "PROTECTED_TOKEN_MISMATCH"
+    assert protected_tokens_match({"source":"Do not share OTPs"}, "OTP साझा न करें।")
+    assert protected_tokens_match({"source":"Three PDFs"}, "तीन PDF")
+    assert not protected_tokens_match({"source":"Do not share OTPs"}, "अपना पासवर्ड साझा करें।")
+    assert not protected_tokens_match({"source":"Three PDFs"}, "तीन PDF और PDF")
+
     assert valid({"source": "Choose your language"}, "Choose your language", "ta") == "UNCHANGED_SOURCE"
     assert valid({"source": "Choose your language"}, "আপনার ভাষা বেছে নিন", "mni") == "WRONG_OR_UNCONFIRMED_SCRIPT"
     assert valid({"source": "Choose your language"}, "ꯂꯣꯟ ꯈꯜꯂꯨ", "mni") is None

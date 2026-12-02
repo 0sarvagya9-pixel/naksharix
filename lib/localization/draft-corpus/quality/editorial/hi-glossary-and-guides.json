@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "locale": "hi",
+  "corpusSha256": "3fe0571b76365e372ac65cd78a7a82eb93e46b69c086fecd7bc034bdf32ba19c",
+  "sourceCommit": "971cc3a8657ec7a62641b0fc3e4ed045e764117e",
+  "method": "AI-assisted source-by-source Hindi editorial review. University references identify the traditional terminology. Each guide retains the scope of the original product text. Citations are evidence of usage, not human approval.",
+  "independentNativeReviews": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "glossary.antardasha": {
+      "sourceSha256": "32301849954ed0e504e03a7434720157b20fcb101863c41f21e9abc1c2708e5d",
+      "text": "बताई गई महादशा के भीतर की छोटी अवधि को अंतर्दशा कहते हैं।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "reference": "https://egyankosh.ac.in/bitstream/123456789/81141/1/Unit-4.pdf"
+    },
+    "glossary.rashi": {
+      "sourceSha256": "8e880d69f4d4192f775b26a6f1e30af8f7d1b8b26af0c903ed8f81c7d0d04343",
+      "text": "राशि राशिचक्र के बारह भागों में से एक है। देखें कि यहाँ किस ग्रह या किस कुंडली की राशि बताई गई है। इसे अपने आप सूर्य राशि न मानें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "reference": "https://www.cfilt.iitb.ac.in/hindishabdamitra/advanced/राशिचक्र"
+    },
+    "authored.00023d91e1885749a0c792dbff8419aa": {
+      "sourceSha256": "a7e34bb67856e2a4451115ba5bb156af79d33bcfb70e1edd3a822e1ada8c537d",
+      "text": "टैरो में कार्ड निकालकर व्यावहारिक सवालों पर सिलसिलेवार विचार करें। निकला हुआ कार्ड भविष्य की घटनाओं का पक्का प्रमाण नहीं है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "reference": "lib/blog-content.ts:125"
+    },
+    "authored.008bdfcf1dc2f0f1a36b2b64e0525f5f": {
+      "sourceSha256": "fe917a15959e2ca961d782710617b564a268342afd1f8e65a7d906936686647a",
+      "text": "जानें कि पारंपरिक अष्टकूट गुण मिलान में कुल अंक कैसे बनते हैं, 36 में से प्राप्त अंक आपसी अनुकूलता का केवल एक पहलू क्यों हैं और आप दोनों किन बातों पर चर्चा कर सकते हैं।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "reference": "https://uou.ac.in/sites/default/files/slm/BASL%28N%29-221.pdf"
+    },
+    "authored.0488e6db6b8e2a67cb4532de386f18f2": {
+      "sourceSha256": "1814879a422de6bb03b6b671ec5574c159ac4da6fdd34d9a5769da8c28439813",
+      "text": "आज का पंचांग - आज की तिथि और नक्षत्र",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "reference": "app/panchang/page.tsx:15"
+    },
+    "authored.7e505dcaaf4c32633512a90088dc15d5": {
+      "sourceSha256": "8ff05324f12911a009c4231806ec6714374eb870c0b614eae142abcfc6f69b04",
+      "text": "अपनी जन्म कुंडली मुफ़्त बनाएँ। जन्मतिथि के साथ जन्मस्थान और वहाँ का स्थानीय जन्म समय दर्ज करें। फिर अपना लग्न, ग्रहों की स्थिति और दशा देखें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "reference": "app/kundli/page.tsx:12"
+    },
+    "authored.8559176066067f7b0f5a4694bd5a87b8": {
+      "sourceSha256": "3407bccaf7e40eb65bb4b27c056fa9336ed1579f36da120ac660c652ba4cf69d",
+      "text": "प्रीमियम कुंडली रिपोर्ट देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "reference": "app/reports/page.tsx:32"
+    }
+  }
+}

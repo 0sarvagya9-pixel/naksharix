@@ -11,6 +11,34 @@
       "sourceSha256": "0a7c42e0e7872edbe9ba7e127b03be449068f221d1c449291caf4dfc46db303f",
       "text": "Қолданбаған абоненттік кредиттер әрбір төлем кезеңінің соңында бітеді. Бар бір реттік кредиттер бөлек қалады. Кредиттер тек төлемді жауап режімін таңдаған кезде ғана қолданылады. Күнделікті әрекеттер шектеуі қолданылады. Провайдер сіздің рұқсатыңыз бойынша ай сайынғы төлемдерді жинап алады. Мұнда тоқтатуды таңдаңыз немесе қолдау қызметіне хабарласыңыз; тоқтатуды провайдер растауы керек. Жазылымнан бас тарту болашақ төлемдерді тоқтатады, бірақ бұрын алынған төлем автоматты түрде қайтарылмайды.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.thursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "бейсенбі",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "source": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "license": "Unicode-3.0",
+        "xmlMember": "common/main/kk.xml",
+        "xmlSha256": "4ece361265053cb1c28e55f5386126beac3faae4ca5b501a6fb871cc2da31fbf",
+        "correctSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='thu']",
+        "wrongSenseSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='mon']",
+        "wrongWeekday": "Monday"
+      }
+    },
+    "mobile.shell.labelThursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "бейсенбі",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "source": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "license": "Unicode-3.0",
+        "xmlMember": "common/main/kk.xml",
+        "xmlSha256": "4ece361265053cb1c28e55f5386126beac3faae4ca5b501a6fb871cc2da31fbf",
+        "correctSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='thu']",
+        "wrongSenseSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='mon']",
+        "wrongWeekday": "Monday"
+      }
     }
   }
 }

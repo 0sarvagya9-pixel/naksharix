@@ -11,6 +11,14 @@
       "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
       "text": "Manan-kery mandritra ny 20 minitra ny fanamarinana. Raha tapitra io fotoana io, avereno sokafana ity pejy ity ary hamarino indray. Raha efa nisy vola nalaina tao amin’ny kaontinao, jereo aloha ny tantaran’ny fandoavam-bola.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.pujaStatus.CANCELED": {
+      "sourceSha256": "6d4a07b5f428285fb217768c96fdb35c501f1fe7f31c5ecc14392f50367d9904",
+      "text": "Nofoanana ny fangatahanao Puja. Raha efa nandoa ianao, jereo ao amin’ny kaontinao ny satan’ny famerenam-bola ary mifandraisa amin’ny sampana mpanampy mba hampitahana ny firaketana momba ny fandoavanao.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://malagasyword.org/bins/teny1/mpisolovava?w=mpisolovava"
+      ]
     }
   }
 }

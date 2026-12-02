@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "locale": "dz",
+  "sourceCommit": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "method": "Government form BCRS-BR-01 (2024) shows adjacent calendar and clock fields. The earlier identical wording for both fields collapsed this distinction. The printed page and its matching English edition were checked.",
+  "entries": {
+    "pdf.kundliServer.dob": {
+      "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+      "text": "སྐྱེས་ཚེས་",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://dcrc.moha.gov.bt/wp-content/uploads/2024/08/Birth-Registration-Form-Dzongkha.pdf",
+        "https://dcrc.moha.gov.bt/wp-content/uploads/2024/08/Birth-Registration-Form-English.pdf"
+      ]
+    },
+    "pdf.kundliServer.tob": {
+      "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+      "text": "སྐྱེས་བའི་དུས་ཚོད་",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://dcrc.moha.gov.bt/wp-content/uploads/2024/08/Birth-Registration-Form-Dzongkha.pdf",
+        "https://dcrc.moha.gov.bt/wp-content/uploads/2024/08/Birth-Registration-Form-English.pdf"
+      ]
+    }
+  }
+}

@@ -1,3 +1,7 @@
+export function backupSourceUrl(env: Readonly<Record<string, string | undefined>>) {
+  return env.BACKUP_DATABASE_URL || env.DIRECT_URL || env.DATABASE_URL;
+}
+
 /** Fixed reviewed worker: no user-supplied commands, paths, hostnames or SQL. */
 export const EXPORT_WORKER = String.raw`
 import { spawnSync } from 'node:child_process';

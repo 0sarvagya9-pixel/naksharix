@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "locale": "oc",
+  "corpusSha256": "3fe0571b76365e372ac65cd78a7a82eb93e46b69c086fecd7bc034bdf32ba19c",
+  "sourceCommit": "971cc3a8657ec7a62641b0fc3e4ed045e764117e",
+  "method": "Hash-bound calendar and editorial correction candidates",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "dictionary.thursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "dijòus",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "source": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "license": "Unicode-3.0",
+        "xmlMember": "common/main/oc.xml",
+        "xmlSha256": "54236beaa54da4d7ab911d2a185a8a9e63e3982c705899d8a27d84ea472cc7af",
+        "correctSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='thu']",
+        "wrongSenseSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='sun']",
+        "wrongWeekday": "Sunday"
+      }
+    },
+    "mobile.shell.labelThursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "dijòus",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "source": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "license": "Unicode-3.0",
+        "xmlMember": "common/main/oc.xml",
+        "xmlSha256": "54236beaa54da4d7ab911d2a185a8a9e63e3982c705899d8a27d84ea472cc7af",
+        "correctSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='thu']",
+        "wrongSenseSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='sun']",
+        "wrongWeekday": "Sunday"
+      }
+    }
+  }
+}

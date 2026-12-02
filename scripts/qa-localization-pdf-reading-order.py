@@ -9,6 +9,7 @@ import unicodedata
 
 import pymupdf
 from pypdf import PdfReader, PdfWriter
+from pypdf._cmap import get_encoding
 from pypdf.generic import ArrayObject, ByteStringObject, DictionaryObject, NameObject, NumberObject
 
 
@@ -121,6 +122,147 @@ def replace_spans(stream, mapping):
     stream.operations = operators
 
 
+def pdf_string(text):
+    return ByteStringObject(b"\xfe\xff" + text.encode("utf-16be"))
+
+
+def glyph_span(text, paint):
+    props = DictionaryObject({NameObject("/ActualText"): pdf_string(text)})
+    return [([NameObject("/Span"), props], b"BDC"), paint, ([], b"EMC")]
+
+
+# These Hebrew presentation characters have a canonical Unicode decomposition.
+# Compatibility-only ligatures, including Arabic lam–alef, are ineligible.
+HEBREW_CANONICAL_FORMS = {
+    unicodedata.normalize("NFD", char): char for char in map(chr, range(0xFB1D, 0xFB50))
+    if unicodedata.decomposition(char) and "<" not in unicodedata.decomposition(char)
+}
+
+
+def marked_glyphs(cluster, source, operators, font, maps):
+    """Use only individually mapped painted glyphs whose combined text matches the source."""
+    if unicodedata.normalize("NFC", cluster) not in unicodedata.normalize("NFC", source):
+        return None
+    paints = []
+    for index, (args, op) in enumerate(operators):
+        if op == b"Tf":
+            font = str(args[0])
+        elif op == b"Tj" and font in maps:
+            width, cmap = maps[font]
+            code = args[0].original_bytes
+            if len(code) != width:
+                return None
+            value = cmap.get(chr(int.from_bytes(code, "big")))
+            if not isinstance(value, str):
+                return None
+            value = unicodedata.normalize("NFKC", value)
+            if len(value) != 1:
+                return None
+            paints.append((index, value))
+        elif op not in (b"Td", b"Tm"):
+            return None
+    # Chromium draws marks first and the base last in these RTL clusters.
+    logical = "".join(value for _, value in reversed(paints))
+    if len(paints) < 2 or unicodedata.normalize("NFC", logical) != unicodedata.normalize("NFC", cluster):
+        return None
+    if unicodedata.combining(logical[0]) or not all(unicodedata.combining(c) for c in logical[1:]):
+        return None
+    replacements = dict(paints)
+    canonical = HEBREW_CANONICAL_FORMS.get(unicodedata.normalize("NFD", cluster))
+    if canonical is not None:
+        assert unicodedata.normalize("NFC", canonical) == unicodedata.normalize("NFC", cluster)
+        # Anchor the complete grapheme to its full-width base. Its separate,
+        # zero-advance vowel drawings remain present and add no duplicate text.
+        replacements = {index: "" for index, _ in paints}
+        replacements[paints[-1][0]] = canonical
+    result = []
+    for index, paint in enumerate(operators):
+        result.extend(glyph_span(replacements[index], paint) if index in replacements else [paint])
+    return result
+
+
+def repair_rtl_marks(page, sources):
+    font_maps = {}
+    for name, font in page["/Resources"]["/Font"].items():
+        obj = font.get_object()
+        if "/ToUnicode" in obj:
+            width = 2 if obj.get("/Subtype") == "/Type0" and obj.get("/Encoding") == "/Identity-H" else 1
+            font_maps[str(name)] = (width, get_encoding(obj)[1])
+    stream = page.get_contents()
+    ops = stream.operations
+    output = []
+    stack = []
+    font = None
+    count = 0
+    index = 0
+    while index < len(ops):
+        args, op = ops[index]
+        index += 1
+        if op == b"Tf":
+            font = str(args[0])
+        elif op in (b"BMC", b"BDC"):
+            props = args[1] if op == b"BDC" and isinstance(args[1], DictionaryObject) else {}
+            cluster = props.get("/ActualText")
+            source = stack[-1] if stack else None
+            if source and args[0] == "/Span" and isinstance(cluster, str) and len(cluster) > 1:
+                end = index
+                while end < len(ops) and ops[end][1] not in (b"BMC", b"BDC", b"EMC"):
+                    end += 1
+                if end < len(ops) and ops[end][1] == b"EMC":
+                    run = ops[index:end]
+                    fixed = marked_glyphs(cluster, source, run, font, font_maps)
+                    if fixed is not None:
+                        output.extend(fixed)
+                        for operands, operator in run:
+                            if operator == b"Tf":
+                                font = str(operands[0])
+                        count += 1
+                        index = end + 1
+                        continue
+            stack.append(sources.get(int(props["/MCID"])) if "/MCID" in props else source)
+        elif op == b"EMC":
+            stack.pop()
+        output.append((args, op))
+    assert not stack
+    if count:
+        stream.operations = output
+        page.replace_contents(stream)
+    return count
+
+
+def drawing_operators(page):
+    return [(args, op) for args, op in page.get_contents().operations if op not in (b"BDC", b"BMC", b"EMC")]
+
+
+def missing_plain_label(found, index):
+    return not found["default"][index] or not found["mupdf"][index]
+
+
+def improve_rtl_semantics(writer, candidate, structure, labels, sources):
+    """Keep a logical leaf replacement if every measured reader retains all earlier hits."""
+    writer.write(candidate)
+    current, _ = metrics(candidate, labels)
+    accepted = {}
+    for index, label in enumerate(labels):
+        if not missing_plain_label(current, index):
+            continue
+        leaves = [(mcid, leaf, sources[mcid]) for _, mcid, leaf, _ in structure
+                  if mcid in sources and normalize(sources[mcid]) == label]
+        for _, leaf, source in leaves:
+            leaf[NameObject("/S")] = NameObject("/Span")
+            leaf[NameObject("/ActualText")] = pdf_string(source)
+        writer.write(candidate)
+        found, _ = metrics(candidate, labels)
+        if found != current and all(not was or now for mode in found for was, now in zip(current[mode], found[mode])):
+            accepted.update((mcid, source) for mcid, _, source in leaves)
+            current = found
+        else:
+            for _, leaf, _ in leaves:
+                leaf[NameObject("/S")] = NameObject("/NonStruct")
+                del leaf["/ActualText"]
+    return accepted
+
+
 def update(path, fields, direction):
     source = [field["text"] for field in fields]
     labels = list(dict.fromkeys(normalize(field["text"]) for field in fields if field["label"]))
@@ -131,14 +273,18 @@ def update(path, fields, direction):
     structure = fields_for(writer._root_object, page)
     assert [role for role, _, _, _ in structure] == [field["role"] for field in fields]
     replacements = {}
+    repair_rtl = direction == "rtl" and any(missing_plain_label(old, i) for i in range(len(labels)))
+    rtl_sources = {}
     for (_, mcid, leaf, element), field in zip(structure, fields):
         assert leaf["/S"] == "/NonStruct"
-        actual = ByteStringObject(b"\xfe\xff" + field["text"].encode("utf-16be"))
+        actual = pdf_string(field["text"])
         # A structure title identifies its heading/header/cell in the tag tree.
         # It does not replace the document's text for ordinary text extraction.
         element[NameObject("/T")] = actual
         # Preserve native RTL drawing and glyph order. Several extractors reverse
         # replacement strings in RTL regions even when the source is already logical.
+        if repair_rtl and field["label"]:
+            rtl_sources[mcid] = field["text"]
         if repair_ltr and field["label"]:
             leaf[NameObject("/S")] = NameObject("/Span")
             replacements[mcid] = actual
@@ -146,12 +292,18 @@ def update(path, fields, direction):
         stream = page.get_contents()
         replace_spans(stream, replacements)
         page.replace_contents(stream)
+    original_paint = drawing_operators(page) if repair_rtl else None
+    repaired_marks = repair_rtl_marks(page, rtl_sources) if repair_rtl else 0
     with TemporaryDirectory(dir=path.parent) as tmp:
         candidate = Path(tmp) / "tagged.pdf"
+        semantic_leaves = improve_rtl_semantics(writer, candidate, structure, labels, rtl_sources) if repair_rtl else {}
         writer.write(candidate)
         reopened = PdfReader(candidate)
+        if repair_rtl:
+            assert drawing_operators(reopened.pages[0]) == original_paint, "An RTL glyph or its position changed"
         final_fields = fields_for(reopened.trailer["/Root"], reopened.pages[0])
         assert [str(element["/T"]) for _, _, _, element in final_fields] == source
+        assert {mcid: str(leaf["/ActualText"]) for _, mcid, leaf, _ in final_fields if "/ActualText" in leaf} == semantic_leaves
         written_spans = {
             int(args[1]["/MCID"]): str(args[1]["/ActualText"])
             for args, op in reopened.pages[0].get_contents().operations
@@ -180,6 +332,8 @@ def update(path, fields, direction):
         "after": {k: sum(v) for k, v in new.items()},
         "uniqueLabels": len(labels),
         "replacementRuns": len(replacements),
+        "rtlVerifiedMarkClusters": repaired_marks,
+        "rtlSemanticLeafReplacements": len(semantic_leaves),
         "glyphRasterSha256": pixels,
         "unchangedRaster": True,
     }

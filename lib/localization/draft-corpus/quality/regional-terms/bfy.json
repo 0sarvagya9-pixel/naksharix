@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "locale": "bfy",
+  "corpusSha256": "dac37b5d00ba9270fe69b0ae7bda608d1aef52bf61d21b865065c762311b1461",
+  "sourceCommit": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "method": "Source-bound lexical candidates, checked against named target-language field records or direct native spellings",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "account.workspace.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://scert.cg.gov.in/pdf/textbook-dwibhashik-2024-25/Reduced_Class-2-Bagheli%20-%202024-25.pdf",
+        "locator": "Bagheli Class 2, exercise 3 on printed page 20; parallel Hindi exercise on p. 21",
+        "scope": "The Bagheli exercise asks pupils to write their friends’ names and directly spells the noun नाम."
+      }
+    },
+    "consultation.booking.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://scert.cg.gov.in/pdf/textbook-dwibhashik-2024-25/Reduced_Class-2-Bagheli%20-%202024-25.pdf",
+        "locator": "Bagheli Class 2, exercise 3 on printed page 20; parallel Hindi exercise on p. 21",
+        "scope": "The Bagheli exercise asks pupils to write their friends’ names and directly spells the noun नाम."
+      }
+    },
+    "mobile.accountExplore.dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://scert.cg.gov.in/pdf/textbook-dwibhashik-2024-25/Reduced_Class-2-Bagheli%20-%202024-25.pdf",
+        "locator": "Bagheli Class 2, exercise 3 on printed page 20; parallel Hindi exercise on p. 21",
+        "scope": "The Bagheli exercise asks pupils to write their friends’ names and directly spells the noun नाम."
+      }
+    },
+    "package.customer.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://scert.cg.gov.in/pdf/textbook-dwibhashik-2024-25/Reduced_Class-2-Bagheli%20-%202024-25.pdf",
+        "locator": "Bagheli Class 2, exercise 3 on printed page 20; parallel Hindi exercise on p. 21",
+        "scope": "The Bagheli exercise asks pupils to write their friends’ names and directly spells the noun नाम."
+      }
+    },
+    "pdf.kundliClient.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://scert.cg.gov.in/pdf/textbook-dwibhashik-2024-25/Reduced_Class-2-Bagheli%20-%202024-25.pdf",
+        "locator": "Bagheli Class 2, exercise 3 on printed page 20; parallel Hindi exercise on p. 21",
+        "scope": "The Bagheli exercise asks pupils to write their friends’ names and directly spells the noun नाम."
+      }
+    },
+    "pdf.kundliServer.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://scert.cg.gov.in/pdf/textbook-dwibhashik-2024-25/Reduced_Class-2-Bagheli%20-%202024-25.pdf",
+        "locator": "Bagheli Class 2, exercise 3 on printed page 20; parallel Hindi exercise on p. 21",
+        "scope": "The Bagheli exercise asks pupils to write their friends’ names and directly spells the noun नाम."
+      }
+    },
+    "public.dcd1d5223f73b3a965c07e3ff5dbee3e": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://scert.cg.gov.in/pdf/textbook-dwibhashik-2024-25/Reduced_Class-2-Bagheli%20-%202024-25.pdf",
+        "locator": "Bagheli Class 2, exercise 3 on printed page 20; parallel Hindi exercise on p. 21",
+        "scope": "The Bagheli exercise asks pupils to write their friends’ names and directly spells the noun नाम."
+      }
+    }
+  }
+}

@@ -31,6 +31,34 @@
       "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
       "text": "ଯାଞ୍ଚ 20 ମିନିଟ୍ ପାଇଁ ବୈଧ ରହେ। ସମୟ ଶେଷ ହୋଇଗଲେ ଏହି ପୃଷ୍ଠାକୁ ପୁଣି ଲୋଡ୍ କରନ୍ତୁ ଓ ଆଉ ଥରେ ଯାଞ୍ଚ କରନ୍ତୁ। ଯଦି ଖାତାରୁ ଟଙ୍କା କଟିଛି, ପ୍ରଥମେ ପେମେଣ୍ଟ ଇତିହାସ ଦେଖନ୍ତୁ।",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.thursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "ଗୁରୁବାର",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "source": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "license": "Unicode-3.0",
+        "xmlMember": "common/main/or.xml",
+        "xmlSha256": "fdeb945bc7ffe05745df342f72f1682045b40a48b31583f3c6910cb5262254c4",
+        "correctSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='thu']",
+        "wrongSenseSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='wed']",
+        "wrongWeekday": "Wednesday"
+      }
+    },
+    "mobile.shell.labelThursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "ଗୁରୁବାର",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "source": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "license": "Unicode-3.0",
+        "xmlMember": "common/main/or.xml",
+        "xmlSha256": "fdeb945bc7ffe05745df342f72f1682045b40a48b31583f3c6910cb5262254c4",
+        "correctSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='thu']",
+        "wrongSenseSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='wed']",
+        "wrongWeekday": "Wednesday"
+      }
     }
   }
 }

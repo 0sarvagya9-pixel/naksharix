@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "locale": "gn",
+  "sourceCommit": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "method": "The Paraguayan electoral authority pairs the approved birth-date field with Spanish. The clock field is a project-authored parallel construction using the Guaraní hour term. The previous Spanish-Guaraní hybrid was used for both fields.",
+  "entries": {
+    "pdf.kundliServer.dob": {
+      "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+      "text": "Ára reñói",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.tsje.gov.py/pdf/formulario-AIP-TSJE.pdf",
+        "https://aravo.intn.gov.py/",
+        "https://mec.gob.ar/descargas/Documentos/Educacion%20Intercultural%20Bilingue/GUARANI/avane-Diccionario-Guarani-Esp-Esp-Guarani.pdf"
+      ]
+    },
+    "pdf.kundliServer.tob": {
+      "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+      "text": "Aravo reñói",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.tsje.gov.py/pdf/formulario-AIP-TSJE.pdf",
+        "https://aravo.intn.gov.py/",
+        "https://mec.gob.ar/descargas/Documentos/Educacion%20Intercultural%20Bilingue/GUARANI/avane-Diccionario-Guarani-Esp-Esp-Guarani.pdf"
+      ]
+    }
+  }
+}

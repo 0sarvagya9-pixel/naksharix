@@ -3,7 +3,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { Sandbox } from "@vercel/sandbox";
 import { get, put, list, del, head } from "@vercel/blob";
 import { backupChecksum, MAX_BACKUP_BYTES, openBackup, sealBackup } from "@/lib/ops/backup-crypto";
-import { EXPORT_WORKER, RESTORE_WORKER } from "@/lib/ops/backup-worker";
+import { backupSourceUrl, EXPORT_WORKER, RESTORE_WORKER } from "@/lib/ops/backup-worker";
 import { sendEmail } from "@/lib/email/email-service";
 import {verifyRecoveryReceipt,receiptIsFresh,readRestoreCounts,sameRecoveryProof,type RecoveryReceipt} from "@/lib/ops/recovery-receipt";
 
@@ -12,7 +12,7 @@ const EXPECTED_PROJECT="prj_hB0nIWZqcOeBstlRVHuNKUs27RP5";
 export function dailyRecoveryConfigured() {
   return process.env.BACKUP_ENABLED === "true" && Boolean(process.env.BLOB_READ_WRITE_TOKEN) &&
     /^[a-f0-9]{64}$/i.test(process.env.BACKUP_ENCRYPTION_KEY||'') && Boolean(process.env.CRON_SECRET) &&
-    Boolean(process.env.DIRECT_URL || process.env.DATABASE_URL) && Boolean(process.env.BACKUP_EXPECTED_SOURCE_HOST);
+    Boolean(backupSourceUrl(process.env)) && Boolean(process.env.BACKUP_EXPECTED_SOURCE_HOST);
 }
 export function authorizedRecoveryRequest(request: Request) {
   const secret=process.env.CRON_SECRET;
@@ -99,7 +99,7 @@ export async function runDailyRecovery() {
       {path:'/tmp/naksh-restore.sh',content:RESTORE_WORKER,mode:0o700}]);
     stage='readonly_export';
     const dump=await sandbox.runCommand({cmd:'node',args:['/tmp/naksh-export.mjs'],timeoutMs:150000,env:{
-      BACKUP_DATABASE_URL:process.env.DIRECT_URL||process.env.DATABASE_URL!,
+      BACKUP_DATABASE_URL:backupSourceUrl(process.env)!,
       BACKUP_EXPECTED_SOURCE_HOST:process.env.BACKUP_EXPECTED_SOURCE_HOST!
     }});
     if(dump.exitCode!==0) {

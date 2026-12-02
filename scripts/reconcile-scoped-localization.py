@@ -107,6 +107,16 @@ def merge(corpus,registry,seed_dir,folders,out):
     contested={c:set() for c in codes}
     unqualified={c:{} for c in codes}
     rejects=0
+    # Research-backed PDF terms are private candidates. The ordinary merge
+    # still retains current authored forms and reports unresolved alternatives.
+    for code, review in mt.PDF_MOON_SIGN["locales"].items():
+        if code not in pools or not review["draft"]:
+            continue
+        for uid in mt.PDF_MOON_SIGN["ids"]:
+            unit = byid.get(uid)
+            if (unit and unit["sourceSha256"] == mt.PDF_MOON_SIGN["sourceSha256"]
+                    and not mt.valid(unit, review["draft"], code)):
+                add_candidate(pools[code], uid, review["draft"], OTHER)
     for folder in folders:
         for file in sorted(Path(folder).rglob("*.json")):
             obj=mt.read(file)
@@ -230,6 +240,20 @@ def merge(corpus,registry,seed_dir,folders,out):
     return result
 
 def self_test():
+    moon = mt.PDF_MOON_SIGN
+    assert moon["sourceSha256"] == mt.sha_text("Moon Sign")
+    assert set(moon["ids"]) == {"pdf.kundliClient.moonSign", "pdf.kundliServer.moonSign"}
+    assert moon["nativeReviewPassed"] == 0 and moon["releaseAuthorized"] is False
+    for code, review in moon["locales"].items():
+        assert review["references"] and all(url.startswith("https://") for url in review["references"])
+        for uid in moon["ids"]:
+            unit = {"id": uid, "source": moon["source"], "sourceSha256": moon["sourceSha256"]}
+            if review["draft"]:
+                assert mt.valid(unit, review["draft"], code) is None
+            if code == "ko":
+                assert mt.quality_exclusion(unit, "달 표시", code) == "SOURCE_BOUND_REJECTED_VARIANT"
+                assert mt.quality_exclusion(dict(unit, sourceSha256=mt.sha_text("New label")), "달 표시", code) is None
+                assert mt.quality_exclusion(dict(unit, id="other.moon"), "달 표시", code) is None
     for locale, review in PDF_BIRTH_REVIEW.items():
         units = {uid: {"id": uid, "source": "Date of Birth" if uid.endswith(".dob") else "Time of Birth",
                        "sourceSha256": field["sourceSha256"]} for uid, field in review["fields"].items()}

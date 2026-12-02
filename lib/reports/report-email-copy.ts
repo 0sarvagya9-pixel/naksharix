@@ -2,7 +2,7 @@ import { selectCopy, type LocalizedCopy } from "@/lib/i18n-copy";
 import type { Locale } from "@/lib/i18n";
 
 const messages = {
-  ready: ["Your personalized report is ready for secure download. Sign in to your Naksharix account to access your private PDF.", "आपकी व्यक्तिगत रिपोर्ट तैयार है। सुरक्षित PDF डाउनलोड करने के लिए अपने नक्षरिक्ष खाते में साइन इन करें।", "Aapki personalized report ready hai. Secure PDF download ke liye apne Naksharix account mein sign in karein."],
+  ready: ["Your personalized report is ready for secure download. Sign in to your Naksharix account to access your private PDF.", "आपकी व्यक्तिगत रिपोर्ट तैयार है। सुरक्षित PDF डाउनलोड करने के लिए अपने Naksharix खाते में साइन इन करें।", "Aapki personalized report ready hai. Secure PDF download ke liye apne Naksharix account mein sign in karein."],
   button: ["Download your PDF report", "अपनी PDF रिपोर्ट डाउनलोड करें", "Apni PDF report download karein"],
   subject: ["Your Naksharix report is ready", "आपकी नक्षरिक्ष रिपोर्ट तैयार है", "Aapki Naksharix report ready hai"],
   tagline: ["Personalized reports · Private & secure", "व्यक्तिगत रिपोर्ट · निजी और सुरक्षित", "Aapki personal report · Private aur surakshit"],

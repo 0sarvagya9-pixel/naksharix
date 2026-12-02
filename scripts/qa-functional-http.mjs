@@ -270,10 +270,20 @@ await verify("A22 2027 web and mobile APIs match independent monthly references 
   guides++;
  }
  assert.equal(guides,36);
- for(const period of ["daily","weekly","monthly"]){
-  const response=await request("/api/mobile/horoscope?"+new URLSearchParams({zodiac:"aries",period,locale:"hi"}));
-  assert.equal(response.headers.get("content-language"),"en");
-  assert.equal((await expectData(response,"general mobile guidance")).contentLocale,"en");
+ for (const period of ["daily", "weekly", "monthly"]) {
+  const overviews = new Set();
+  for (const [locale, language] of [["en", "en"], ["hi", "hi"], ["hinglish", "hi-Latn"]]) {
+   const query = new URLSearchParams({ zodiac: "aries", period, locale });
+   const response = await request("/api/mobile/horoscope?" + query);
+   assert.equal(response.headers.get("content-language"), language);
+   const content = await expectData(response, `${period} mobile guidance in ${locale}`);
+   assert.equal(content.contentLocale, locale);
+   assert.ok(content.title.trim() && content.overview.trim());
+   assert.ok(content.sections.length && content.sections.every(section => section.body.trim()));
+   assert.equal(/\p{Script=Devanagari}/u.test(content.overview), locale === "hi");
+   overviews.add(content.overview);
+  }
+  assert.equal(overviews.size, 3, `${period} guidance has distinct localized content`);
  }
  assert.equal((await post("/api/horoscope",{zodiac:"aries",period:"daily",category:"general",year:2027})).status,422);
  assert.equal((await request("/api/mobile/horoscope?zodiac=aries&period=daily&year=2027")).status,422);

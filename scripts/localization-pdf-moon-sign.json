@@ -1,0 +1,748 @@
+{
+  "source": "Moon Sign",
+  "sourceSha256": "84bdea84a8589322859cd1956e2af1663f70570766b0cad4267af2279586f21d",
+  "ids": [
+    "pdf.kundliClient.moonSign",
+    "pdf.kundliServer.moonSign"
+  ],
+  "referenceMeaning": "The zodiac sign occupied by the Moon at birth in the chart system used by the report.",
+  "inputRevision": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "locales": {
+    "am": {
+      "draft": "የጨረቃ ምልክት",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old form uses the word for a calendar month. The dictionary distinguishes the celestial Moon. Local astrological usage differentiates lunar and solar signs.",
+      "rejectedSha256": [
+        "7a18b33404f7debb66c722ded0ee6ed9a9a3496104042808730a2d841c1fce08"
+      ],
+      "references": [
+        "https://lojs.org/wp-content/uploads/2019/11/Concise-Amharic-Dictionary-Amharic-to-English-English-to-Amharic.pdf#page=411",
+        "https://t.me/s/zodiac_ethio?before=463"
+      ]
+    },
+    "anp": {
+      "draft": "चंद्र राशि",
+      "basis": "PROJECT_AUTHORED_SAME_LOCALE_EXACT_SOURCE",
+      "finding": "The two renderers label the same natal zodiac field. Exactly one has this same-locale, project-authored source-bound term. Preserve that wording for private native review.",
+      "rejectedSha256": [],
+      "references": [
+        "https://github.com/0sarvagya9-pixel/naksharix/blob/18182519a63561339ed56615183303d74ced7f72/lib/localization/draft-corpus/anp.json"
+      ]
+    },
+    "ar": {
+      "draft": "البرج القمري",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old words mean a generic mark of the Moon. The astrology sources identify the zodiac term.",
+      "rejectedSha256": [
+        "c49f7d2979e56eeb355d345afe17d797099b40aa5e6937514bbbebf45e44fcfc"
+      ],
+      "references": [
+        "https://www.ammonnews.net/article/789133",
+        "https://elnathia.com/ar/%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84/%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D8%AD%D8%B3%D8%A7%D8%A8-%D8%A7%D9%84%D8%A8%D8%B1%D8%AC-%D8%A7%D9%84%D9%82%D9%85%D8%B1%D9%8A"
+      ]
+    },
+    "as": {
+      "draft": "চন্দ্ৰ ৰাশি",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old wording uses a generic mark or a nonstandard compound. The cited same-language material identifies the zodiac sign occupied by the Moon.",
+      "rejectedSha256": [
+        "023d0c41944f98ca76062659ef4416602af9c1763afb1b775916825b872537c1"
+      ],
+      "references": [
+        "https://astrool.com/as/glossary/rashi/"
+      ]
+    },
+    "bfy": {
+      "draft": "चंदा क राशि",
+      "basis": "PROJECT_AUTHORED_SAME_LOCALE_EXACT_SOURCE",
+      "finding": "The two renderers label the same natal zodiac field. Exactly one has this same-locale, project-authored source-bound term. Preserve that wording for private native review.",
+      "rejectedSha256": [],
+      "references": [
+        "https://github.com/0sarvagya9-pixel/naksharix/blob/2e3defe16fffe735a347e5c920c334886b1429fe/lib/localization/draft-corpus/bfy.json"
+      ]
+    },
+    "bgc": {
+      "draft": "चाँद की राशि",
+      "basis": "PROJECT_AUTHORED_SAME_LOCALE_EXACT_SOURCE",
+      "finding": "The two renderers label the same natal zodiac field. Exactly one has this same-locale, project-authored source-bound term. Preserve that wording for private native review.",
+      "rejectedSha256": [],
+      "references": [
+        "https://github.com/0sarvagya9-pixel/naksharix/blob/2e3defe16fffe735a347e5c920c334886b1429fe/lib/localization/draft-corpus/bgc.json"
+      ]
+    },
+    "bn": {
+      "draft": "চন্দ্র রাশি",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old wording uses a generic mark or a nonstandard compound. The cited same-language material identifies the zodiac sign occupied by the Moon.",
+      "rejectedSha256": [
+        "c822a571122aceaaecac593f0bfa699f9a34b880fae8db17fca6dd3928a86e83"
+      ],
+      "references": [
+        "https://www.bangladatetoday.com/bn/birth-rashi-nakshatra",
+        "https://bhagyaudayastro.com/tools/bn/moon-sign"
+      ]
+    },
+    "bns": {
+      "draft": "चंदा की राशि",
+      "basis": "PROJECT_AUTHORED_SAME_LOCALE_EXACT_SOURCE",
+      "finding": "The two renderers label the same natal zodiac field. Exactly one has this same-locale, project-authored source-bound term. Preserve that wording for private native review.",
+      "rejectedSha256": [],
+      "references": [
+        "https://github.com/0sarvagya9-pixel/naksharix/blob/2e3defe16fffe735a347e5c920c334886b1429fe/lib/localization/draft-corpus/bns.json"
+      ]
+    },
+    "bo": {
+      "draft": null,
+      "basis": "QUARANTINE_WITHOUT_REPLACEMENT",
+      "finding": "The old label uses a roundness word. The published astrological terminology distinguishes zodiac signs, lunar mansions, and the Moon, without verifying a concise full label here.",
+      "rejectedSha256": [
+        "334d39b0b945509706f6256c43881f7f3f066338ebb636f24d0433a933d2057f"
+      ],
+      "references": [
+        "https://lacito.cnrs.fr/wp-content/uploads/2023/09/TibeticLangV1_Part3-App12.pdf#page=99",
+        "https://84000.co/pdf-redirect/toh543_84000-the-root-manual-of-the-rites-of-manjusri.pdf#page=1632",
+        "https://studybuddhism.com/en/advanced-studies/history-culture/tibetan-astrology/tibetan-english-glossary-of-astrology-terms"
+      ]
+    },
+    "bra": {
+      "draft": "चंद की रासि",
+      "basis": "PROJECT_AUTHORED_SAME_LOCALE_EXACT_SOURCE",
+      "finding": "The two renderers label the same natal zodiac field. Exactly one has this same-locale, project-authored source-bound term. Preserve that wording for private native review.",
+      "rejectedSha256": [],
+      "references": [
+        "https://github.com/0sarvagya9-pixel/naksharix/blob/2e3defe16fffe735a347e5c920c334886b1429fe/lib/localization/draft-corpus/bra.json"
+      ]
+    },
+    "brx": {
+      "draft": null,
+      "basis": "QUARANTINE_WITHOUT_REPLACEMENT",
+      "finding": "The old Bodo noun denotes a star. The local census vocabulary and dictionary do not establish the complete natal lunar-sign label.",
+      "rejectedSha256": [
+        "16c71ff12d0358ace412087e5b607fbdb5f9621f0906e46633a175ebd27ba4fa"
+      ],
+      "references": [
+        "https://censusindia.gov.in/nada/index.php/catalog/34826/download/38514/LSI_WB_PART_I.pdf#page=778",
+        "https://www.ethunlai.com/public/words/Planet"
+      ]
+    },
+    "ceb": {
+      "draft": "Ilhanan sa Bulan sa pagkatawo",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old fragment says around the Moon Sign and retains an English phrase. The Cebuano Rashi definition supplies the sign of the Moon at birth.",
+      "rejectedSha256": [
+        "8ae2903854ed9da8e1eef2282242f54d7bf6dbd60f60f7d155c1b50d8762105b"
+      ],
+      "references": [
+        "https://astrool.com/ceb/glossary/rashi/",
+        "https://www.translate.com/dictionary/cebuano-english/sa-palibot-1878156"
+      ]
+    },
+    "cy": {
+      "draft": "Arwydd y Lleuad",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old phrase means the eye of the Moon. The native-language astrology entry names the lunar sign.",
+      "rejectedSha256": [
+        "6621048e3f30d164fd1c09e9111bf44bc63bccfd72ade353171fd4939fcf5a09"
+      ],
+      "references": [
+        "https://www.astrool.com/cy/glossary/moon-sign/",
+        "https://upload.wikimedia.org/wikipedia/commons/5/5d/Geiriadur_Cymraeg_a_Saesneg_Byr%2C_Cyfres_y_Fil.pdf#page=96"
+      ]
+    },
+    "dv": {
+      "draft": "ހަނދުގެ ރާހި",
+      "basis": "COMPOSED_FROM_LEXICAL_EVIDENCE",
+      "finding": "The second word of the old label is Arabic script and a generic mark. This genitive combines the recorded Dhivehi Moon word with the dictionary headword for an astrological sign.",
+      "rejectedSha256": [
+        "84d68a6a736269a132a93469c7efcefc8e0881a0ffe2c92fe49d4202a4f951f5"
+      ],
+      "references": [
+        "https://stellarmaldives.com/sky-culture",
+        "https://en.wiktionary.org/wiki/%DE%83%DE%A7%DE%80%DE%A8"
+      ]
+    },
+    "fil": {
+      "draft": "Tanda ng Buwan sa pagsilang",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old label is wholly English. The Filipino Rashi definition supplies the descriptive phrase and identifies the time as birth.",
+      "rejectedSha256": [
+        "9bce5c35ec13defbb2b23cb8cd6ed0d2e99b2c7872c0d9bdcbb223466209908f"
+      ],
+      "references": [
+        "https://www.astrool.com/fil/glossary/rashi/",
+        "https://findyourfate.com/astrology/moon-astrology/philipino/moonsigns-philipino.html"
+      ]
+    },
+    "fj": {
+      "draft": null,
+      "basis": "QUARANTINE_WITHOUT_REPLACEMENT",
+      "finding": "The old text asks the reader to think about the Moon. The Fijian dictionary supports the celestial noun but the complete zodiac label remains unresolved.",
+      "rejectedSha256": [
+        "17d4d7ace86be0f9dd934dc470f3defd3c2a3d438b17892ff0ca9aa3e9f0db92"
+      ],
+      "references": [
+        "https://www.folksong.org.nz/isa_lei/Fijian-English_Dictionary.pdf#page=314",
+        "https://www.ndmo.gov.fj/wp-content/uploads/2024/04/CBDRM-Training-Manual.pdf#page=137"
+      ]
+    },
+    "fo": {
+      "draft": "Stjørnutekn mánans",
+      "basis": "COMPOSED_FROM_LEXICAL_EVIDENCE",
+      "finding": "Previously missing in both renderers. The Faroese education materials document zodiac signs and the Moon; this phrase combines those components.",
+      "rejectedSha256": [],
+      "references": [
+        "https://snar.fo/uploads/tx_tcresources/grein22.pdf#page=1",
+        "https://snar.fo/fileadmin/00_filagoymsla/01_filar/04_Tema_og_tvoergreinalig_evni/solarmyrking/tilfar/Nakrar_stjoernumyndir.pdf#page=8"
+      ]
+    },
+    "gn": {
+      "draft": null,
+      "basis": "QUARANTINE_WITHOUT_REPLACEMENT",
+      "finding": "The old pair leaves out the Guaraní Moon noun documented in the provincial education material. A complete Guaraní zodiac label requires further evidence.",
+      "rejectedSha256": [
+        "a05a3317f3230080d14c70fd7e361dc5c7bb1211edd90b3b5d5d3e92ef9ae292"
+      ],
+      "references": [
+        "https://www.mec.gob.ar/descargas/Documentos/Educacion%20Intercultural%20Bilingue/GUARANI/avane-Diccionario-Guarani-Esp-Esp-Guarani.pdf#page=215"
+      ]
+    },
+    "gu": {
+      "draft": "ચંદ્ર રાશિ",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old wording uses a generic mark or a nonstandard compound. The cited same-language material identifies the zodiac sign occupied by the Moon.",
+      "rejectedSha256": [
+        "8692d6f570055e5a160b2ecfa343ea3035e54c1daf82b82d484b8da3a6bdbb4b"
+      ],
+      "references": [
+        "https://www.astrool.com/gu/glossary/rashi/",
+        "https://www.adityadrishti.com/gu/free-tools/moon-sign"
+      ]
+    },
+    "ha": {
+      "draft": "Alamar Wata",
+      "basis": "PUBLISHED_TERM",
+      "finding": "Previously missing in both renderers. The cited same-language publisher explicitly names the sign of the Moon in a natal chart.",
+      "rejectedSha256": [],
+      "references": [
+        "https://ha.postposmo.com/horoscope-na-lunar/",
+        "https://hausa.alinjil.me/2020/01/19/virgo-the-zodiac-as-signs-for-my-life/"
+      ]
+    },
+    "he": {
+      "draft": "מזל הירח",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old form uses a generic sign word. The native birth-chart and lunar-sign resources use the zodiac noun.",
+      "rejectedSha256": [
+        "53534b4d009c6c8f5e8f6662c28d6b7385bd7672510a2078c9d841928fd04dc9"
+      ],
+      "references": [
+        "https://www.lunatheque.com/astrology/natal-chart",
+        "https://stellune.de/he/calculators"
+      ]
+    },
+    "ht": {
+      "draft": "Siy Lalin",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old entry is the numeral five. The Haitian Creole astrology text identifies the lunar sign.",
+      "rejectedSha256": [
+        "8280bf9db88d519f95788cf436962fd3ceca9394c50b9b1bb448dc3e0117ba2a"
+      ],
+      "references": [
+        "https://ht.eferrit.com/enfliyans-lalin-lan-sou-siy-astrolojik-ou/",
+        "https://ht.eferrit.com/lore-lalin-nan-ak-siyifikasyon-nan-astwoloji/"
+      ]
+    },
+    "hy": {
+      "draft": "Լուսնի նշան",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old label names the solar sign. The Armenian term identifies the Moon as the body.",
+      "rejectedSha256": [
+        "cfdccdb5f483c847513495557cb7587ff9553091255fe7593760557692abeae0"
+      ],
+      "references": [
+        "https://www.astrool.com/hy/glossary/rashi/",
+        "https://www.astrool.com/hy/glossary/moon-sign/"
+      ]
+    },
+    "ig": {
+      "draft": "Akara ọnwa",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old entry is a weekday name. The Igbo Rashi glossary identifies the natal sign.",
+      "rejectedSha256": [
+        "e6952225708c4e6be87c8a5e48ee448c78a866fcb3d10d8e1a7ef513753bfd7a"
+      ],
+      "references": [
+        "https://elias.unix.fas.harvard.edu/languages/igbo/beginning/11/days-weeks-and-months-year",
+        "https://www.astrool.com/ig/glossary/rashi/"
+      ]
+    },
+    "is": {
+      "draft": "Tunglmerki",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old entry names only the Moon. Icelandic distinguishes the phase of the Moon from this zodiac term.",
+      "rejectedSha256": [
+        "a95dcef17b8f047bddb65f5609ffd975e7b3c2f13b2c6baaa8d70d77a8aaf8ae"
+      ],
+      "references": [
+        "https://kosmoapp.com/is/new/moon-phase-vs-moon-sign",
+        "https://www.astrool.com/is/glossary/rashi/"
+      ]
+    },
+    "ka": {
+      "draft": "მთვარის ნიშანი",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old entry names only the Moon. The Georgian glossary names the natal sign.",
+      "rejectedSha256": [
+        "526fc1e43de262aaf3319057922054411726485e62248cdc8e38d7b731d19a64"
+      ],
+      "references": [
+        "https://astrool.com/ka/glossary/rashi/",
+        "https://www.vivida.ge/"
+      ]
+    },
+    "kfy": {
+      "draft": "जूनक राशि",
+      "basis": "PROJECT_AUTHORED_SAME_LOCALE_EXACT_SOURCE",
+      "finding": "The two renderers label the same natal zodiac field. Exactly one has this same-locale, project-authored source-bound term. Preserve that wording for private native review.",
+      "rejectedSha256": [],
+      "references": [
+        "https://github.com/0sarvagya9-pixel/naksharix/blob/2e3defe16fffe735a347e5c920c334886b1429fe/lib/localization/draft-corpus/kfy.json"
+      ]
+    },
+    "kn": {
+      "draft": "ಚಂದ್ರ ರಾಶಿ",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old wording uses a generic mark or a nonstandard compound. The cited same-language material identifies the zodiac sign occupied by the Moon.",
+      "rejectedSha256": [
+        "3561525442cb8fc9660574b5bce1729d8ef496ff70d52b3a7687bcb9d898cff6"
+      ],
+      "references": [
+        "https://www.adityadrishti.com/kn/free-tools/moon-sign",
+        "https://www.onlinejyotish.com/kannada-astrology/"
+      ]
+    },
+    "ko": {
+      "draft": "달 별자리",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old label reads as a display or mark. Korean natal glossaries use the zodiac-specific compound.",
+      "rejectedSha256": [
+        "6efce65523f875dc15b1b12b6993df964dfbe620acbbe0bddcf1bac72008b39a"
+      ],
+      "references": [
+        "https://astrome.kr/guide/moon-rising",
+        "https://www.astrool.com/ko/glossary/rashi/"
+      ]
+    },
+    "kok": {
+      "draft": "चंद्रराशी",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old client wording uses generic signs or marks and the server field is empty. The Konkani encyclopaedia distinguishes solar and lunar zodiac signs and the local-language editor uses this singular term.",
+      "rejectedSha256": [
+        "1e281771855183ba6f7de2a4e947af15cc630d6b8bf03b28eb6fe67b47d860a1"
+      ],
+      "references": [
+        "https://wikisource.org/wiki/Page%3AKonkani_Vishwakosh_-_Volume_4_Released.pdf/272",
+        "https://grahvaani.in/kok/horoscope/virgo/"
+      ]
+    },
+    "ku": {
+      "draft": "Burca Heyvê",
+      "basis": "PUBLISHED_TERM",
+      "finding": "Previously missing in both renderers. The cited same-language publisher explicitly names the sign of the Moon in a natal chart.",
+      "rejectedSha256": [],
+      "references": [
+        "https://faltastik.com/ku/sternasi/ferheng/heyv",
+        "https://acikerisim.bingol.edu.tr/bitstream/handle/20.500.12898/5155/648014.pdf?isAllowed=y&sequence=1#page=191"
+      ]
+    },
+    "ln": {
+      "draft": null,
+      "basis": "QUARANTINE_WITHOUT_REPLACEMENT",
+      "finding": "The old label leaves the core English Moon Sign phrase intact. The reviewed Lingala references did not establish a reliable complete label.",
+      "rejectedSha256": [
+        "e9ede4d7dbff42b1bf699aec3364ab14ec854ebb85773552725865de5778546f"
+      ],
+      "references": [
+        "https://www.astrool.com/ln/glossary/natal-chart/",
+        "https://astrool.com/ln/glossary/kundli/"
+      ]
+    },
+    "mi": {
+      "draft": "Te tohu o te Marama i te ara o ngā kararehe",
+      "basis": "COMPOSED_FROM_LEXICAL_EVIDENCE",
+      "finding": "Previously missing. The Māori education source names the twelve zodiac signs and distinguishes these from Māori traditions. Te Aka supplies the celestial Moon noun. This is a descriptive field label.",
+      "rejectedSha256": [],
+      "references": [
+        "https://kauwhatareo-live-storagestac-assetstorages3bucket-1w7r7v9dv6o7k.s3.ap-southeast-2.amazonaws.com/public/Uploads/Huia-Publishers/MAG2001-Mini-Magazines/Haumi-E/d5b0b6202e/01-Haumi-E_Magazine_FA.pdf#page=2",
+        "https://maoridictionary.co.nz/word/3673"
+      ]
+    },
+    "mk": {
+      "draft": "Месечев знак",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old entry names only the Moon. The Macedonian sources name the sign.",
+      "rejectedSha256": [
+        "9f43248d88ecd0a0ee580915424b0cb21ce8d16dfc6721d1680a6cec612d58ae"
+      ],
+      "references": [
+        "https://mk.indigodergisi.com/2026/06/%D0%9A%D0%BE%D1%98-%D0%B5-%D0%B2%D0%B0%D1%88%D0%B8%D0%BE%D1%82-%D0%BC%D0%B5%D1%81%D0%B5%D1%87%D0%B5%D0%B2-%D0%B7%D0%BD%D0%B0%D0%BA-%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BB%D0%BE%D1%88%D0%BA%D0%B8-%D0%BD%D0%B0%D1%87%D0%B8%D0%BD-%D0%B4%D0%B0-%D0%B3%D0%B8-%D1%80%D0%B0%D0%B7%D0%B1%D0%B5%D1%80%D0%B5%D1%82%D0%B5-%D0%B2%D0%B0%D1%88%D0%B8%D1%82%D0%B5-%D0%B5%D0%BC%D0%BE%D1%86%D0%B8%D0%B8./",
+        "https://astronativa.com/mk/encyclopedia/lunata-v-astrologiyata"
+      ]
+    },
+    "ml": {
+      "draft": "ചന്ദ്രരാശി",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old wording uses a generic mark or a nonstandard compound. The cited same-language material identifies the zodiac sign occupied by the Moon.",
+      "rejectedSha256": [
+        "1f4f4fb7e3c6068f4f51b9886b0a7763406e357ab75c74d55739cb3d1a161230"
+      ],
+      "references": [
+        "https://api.prokerala.com/reports/sample/porutham-kerala-ml.pdf#page=2",
+        "https://planetjyothisham.blogspot.com/2015/07/blog-post_88.html"
+      ]
+    },
+    "mr": {
+      "draft": "चंद्ररास",
+      "basis": "PROJECT_AUTHORED_WITH_EXTERNAL_REFERENCES",
+      "finding": "The two renderers label the same natal zodiac field. Exactly one has this same-locale, project-authored source-bound term. Preserve that wording for private native review.",
+      "rejectedSha256": [],
+      "references": [
+        "https://github.com/0sarvagya9-pixel/naksharix/blob/faeb9bb876eb25164358a0c2bcf0d4f3f0ae77b8/lib/localization/draft-corpus/quality/pdf-terms/mr.json",
+        "https://www.onlinejyotish.com/marathi-astrology/newborn-horoscope.php",
+        "https://vishwakosh.marathi.gov.in/21833/"
+      ]
+    },
+    "mwr": {
+      "draft": "चांद री रासी",
+      "basis": "PROJECT_AUTHORED_SAME_LOCALE_EXACT_SOURCE",
+      "finding": "The two renderers label the same natal zodiac field. Exactly one has this same-locale, project-authored source-bound term. Preserve that wording for private native review.",
+      "rejectedSha256": [],
+      "references": [
+        "https://github.com/0sarvagya9-pixel/naksharix/blob/2e3defe16fffe735a347e5c920c334886b1429fe/lib/localization/draft-corpus/mwr.json"
+      ]
+    },
+    "my": {
+      "draft": "စန်းရာသီ",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old label names only the Moon. A Burmese astrology text explicitly equates this compound with Moon Rasi.",
+      "rejectedSha256": [
+        "012d8ac7e7d5c6fc54458e61b8062e2d56ca4f4c948bb4c2ab0f3985bc39e1bf"
+      ],
+      "references": [
+        "https://www.scribd.com/document/977435277/%E1%80%85%E1%80%AD%E1%80%AF%E1%80%B8%E1%80%99%E1%80%AD%E1%80%AF%E1%80%B8%E1%80%82%E1%80%BC%E1%80%AD%E1%80%AF%E1%80%9F-%E1%80%99%E1%80%BB%E1%80%AC%E1%80%B8-Ruling-Planets-Applied-Guidance-Key-Concepts-Workflow",
+        "https://en.wiktionary.org/wiki/%E1%80%85%E1%80%94%E1%80%BA%E1%80%B8"
+      ]
+    },
+    "ne": {
+      "draft": "चन्द्र राशि",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old wording uses a generic mark or a nonstandard compound. The cited same-language material identifies the zodiac sign occupied by the Moon.",
+      "rejectedSha256": [
+        "a55ff653c6ae1f503c51ba9d0bbbe4033321104c9810ca82ebeaa3530e15cc34"
+      ],
+      "references": [
+        "https://www.nepaljyotish.org/np/moonsign-calculator/"
+      ]
+    },
+    "nl": {
+      "draft": "Maanteken",
+      "basis": "PROJECT_AUTHORED_WITH_EXTERNAL_REFERENCES",
+      "finding": "The two renderers label the same natal zodiac field. Exactly one has this same-locale, project-authored source-bound term. Preserve that wording for private native review.",
+      "rejectedSha256": [],
+      "references": [
+        "https://github.com/0sarvagya9-pixel/naksharix/blob/faeb9bb876eb25164358a0c2bcf0d4f3f0ae77b8/lib/localization/draft-corpus/quality/pdf-terms/nl.json",
+        "https://astrologican.com/nl/woordenlijst/maanteken/",
+        "https://elnathia.com/nl/gids/maanteken-berekenen"
+      ]
+    },
+    "om": {
+      "draft": "Mallattoo Ji'aa",
+      "basis": "PUBLISHED_TERM",
+      "finding": "Previously missing in both renderers. The cited same-language publisher explicitly names the sign of the Moon in a natal chart.",
+      "rejectedSha256": [],
+      "references": [
+        "https://astrool.com/om/glossary/moon-sign/",
+        "https://content.digitallibrary.io/wp-content/uploads/2022/06/32734-7c82e3c3967af7cd0fc0bc6c6c18d468.pdf#page=3"
+      ]
+    },
+    "or": {
+      "draft": "ଚନ୍ଦ୍ର ରାଶି",
+      "basis": "COMPOSED_FROM_LEXICAL_EVIDENCE",
+      "finding": "The old wording uses a generic mark or a nonstandard compound. The cited same-language material identifies the zodiac sign occupied by the Moon.",
+      "rejectedSha256": [
+        "cfedcd3669e89e1057e27a09f3d6bc07806fa13b4843f5057eba543a312f3fa2"
+      ],
+      "references": [
+        "https://www.xn--l1b6a9di5a0j.xn--h2brj9c/dictionary/odia/%E0%AC%AE%E0%AD%87%E0%AC%B7%2B%E0%AC%B0%E0%AC%BE%E0%AC%B6%E0%AC%BF/",
+        "https://www.onlinejyotish.com/odia-astrology/newborn-horoscope.php"
+      ]
+    },
+    "pa": {
+      "draft": "ਚੰਦਰ ਰਾਸ਼ੀ",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old wording uses a generic mark or a nonstandard compound. The cited same-language material identifies the zodiac sign occupied by the Moon.",
+      "rejectedSha256": [
+        "b0417cadbc9f5386e746e7cf64d3e34a0cf322089f7f0192b6998d29fcf42d46"
+      ],
+      "references": [
+        "https://www.adityadrishti.com/pa/free-tools/moon-sign"
+      ]
+    },
+    "pl": {
+      "draft": "Znak Księżyca",
+      "basis": "PROJECT_AUTHORED_WITH_EXTERNAL_REFERENCES",
+      "finding": "The two renderers label the same natal zodiac field. Exactly one has this same-locale, project-authored source-bound term. Preserve that wording for private native review.",
+      "rejectedSha256": [],
+      "references": [
+        "https://github.com/0sarvagya9-pixel/naksharix/blob/faeb9bb876eb25164358a0c2bcf0d4f3f0ae77b8/lib/localization/draft-corpus/quality/pdf-terms/pl.json",
+        "https://zodiak.info.pl/znak-ksiezyca",
+        "https://www.cosmo-gram.com/blog/jak-obliczyc-znak-ksiezyca"
+      ]
+    },
+    "pt": {
+      "draft": "Signo lunar",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old wording uses a generic mark or a nonstandard compound. The cited same-language material identifies the zodiac sign occupied by the Moon.",
+      "rejectedSha256": [
+        "81a546a926dfbd549ee5475150b40b7c4f5ec28975061b41cec07cf0f65fc039"
+      ],
+      "references": [
+        "https://arcanta.com.br/astrologia/signo-lunar"
+      ]
+    },
+    "rw": {
+      "draft": "Ikimenyetso cy'ukwezi",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old entry names a month or the Moon. The Kinyarwanda glossary distinguishes the natal sign.",
+      "rejectedSha256": [
+        "bbc36a6622d688fab81690c821813fa31dd85306dd5968ec205856973ef1194c"
+      ],
+      "references": [
+        "https://astrool.com/rw/glossary/moon-sign/",
+        "https://www.astrool.com/rw/glossary/rashi/"
+      ]
+    },
+    "sa": {
+      "draft": "चन्द्रराशिः",
+      "basis": "PROJECT_AUTHORED_WITH_EXTERNAL_REFERENCES",
+      "finding": "The two renderers label the same natal zodiac field. Exactly one has this same-locale, project-authored source-bound term. Preserve that wording for private native review.",
+      "rejectedSha256": [],
+      "references": [
+        "https://github.com/0sarvagya9-pixel/naksharix/blob/69b3502b43f217d06ed0dfccbdb0120d7df63f08/lib/localization/draft-corpus/quality/pdf-terms/sa.json",
+        "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/jaiminiH/jaiminisUtram/",
+        "https://jyotisha.pro/sa/"
+      ]
+    },
+    "si": {
+      "draft": "චන්ද්‍ර රාශිය",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old label describes a lunar mark. A Sri Lankan sample birth chart uses the proposed field for a zodiac value.",
+      "rejectedSha256": [
+        "59e9dfc8891a83c20a7b0044c212abb0663452530b17ef3265e32f14d4695639"
+      ],
+      "references": [
+        "https://www.iruastro.lk/assets/sample_horoscope-rgRmsyBi.pdf#page=1",
+        "https://www.lankadeepa.lk/Rasawitha/%E0%B6%B8%E0%B6%BB%E0%B6%AB%E0%B6%BA%E0%B6%A7-%E0%B7%83%E0%B6%B8%E0%B6%B6%E0%B6%B1%E0%B6%B0-%E0%B7%83%E0%B6%B3/57-530902"
+      ]
+    },
+    "sm": {
+      "draft": "Faailoga o le masina",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old label uses Luna. The Samoan dictionary supplies the celestial noun and the natal text describes its sign.",
+      "rejectedSha256": [
+        "9d77a24d0f4c91a2e968ca607e49dd3b15d5489f66a5bc81fa72803b32443419"
+      ],
+      "references": [
+        "https://gagana-samoa.com/dictionary/masina",
+        "https://sm.eferrit.com/aafiaga-o-le-moon-i-lau-faailoga-fa%CA%BBailoga/"
+      ]
+    },
+    "sn": {
+      "draft": "Chiratidzo chemwedzi",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old form uses the word for spirit or breath. Two dictionary entries distinguish it from the Moon and the natal glossary supplies the sign phrase.",
+      "rejectedSha256": [
+        "7756edd46464bb9e0494300aee4cb6a7300d7bf7954dc800e5fc49aa30458074"
+      ],
+      "references": [
+        "https://shonadictionary.com/word/mweya",
+        "https://shonadictionary.com/word/mwedzi",
+        "https://www.astrool.com/sn/glossary/rashi/"
+      ]
+    },
+    "st": {
+      "draft": "Letšoao la Khoeli",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old entry is a picture or image of the Sun. The Sesotho glossary distinguishes the lunar sign.",
+      "rejectedSha256": [
+        "e835e4b05f66a811205861b960959d58b8c25298534ff94c24350103bd265200"
+      ],
+      "references": [
+        "https://astrool.com/st/glossary/rashi/",
+        "https://st.wiktionary.org/wiki/letsatsi"
+      ]
+    },
+    "sv": {
+      "draft": "Måntecken",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old wording uses a generic mark or a nonstandard compound. The cited same-language material identifies the zodiac sign occupied by the Moon.",
+      "rejectedSha256": [
+        "dad13c22506086e6d58bc73706c352c9560ebffce9cb670f2be0b2d1550fdf77"
+      ],
+      "references": [
+        "https://kosmoapp.com/sv/new/moon-sign",
+        "https://enkelservice.se/kalender/stjarntecken"
+      ]
+    },
+    "ta": {
+      "draft": "சந்திர ராசி",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old wording uses a generic mark or a nonstandard compound. The cited same-language material identifies the zodiac sign occupied by the Moon.",
+      "rejectedSha256": [
+        "f7a1f88b028e6e68f120d31f3c341e726ea2918e618e4b71c514575a2c7caa59"
+      ],
+      "references": [
+        "https://www.astrosidda.in/blog/rasi-palan-vs-jathakam",
+        "https://astromaarg.com/ta/kundli/moon-sign"
+      ]
+    },
+    "te": {
+      "draft": "చంద్ర రాశి",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old wording uses a generic mark or a nonstandard compound. The cited same-language material identifies the zodiac sign occupied by the Moon.",
+      "rejectedSha256": [
+        "1b99fae8258b2690e4b0deefafc74a8e295f3c791a027f19702aa52219dc1c1f"
+      ],
+      "references": [
+        "https://mygrah.com/te/calculators/moon-sign"
+      ]
+    },
+    "th": {
+      "draft": "ราศีจันทร์",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old imperative says to display the Moon. The Thai field describes the zodiac sign occupied by the Moon at birth.",
+      "rejectedSha256": [
+        "2d56c3216b3725c112ad73e3f8d8c746e8688eecebde441dcbb8ac065b6c989b"
+      ],
+      "references": [
+        "https://mantrahora.com/articles/moon-sign/",
+        "https://www.finearts.go.th/storage/contents/2021/09/file/YVs2xy1slqSCgH120SuBQ7Uzmnn2U3cGQ3palUCY.pdf#page=149"
+      ]
+    },
+    "tk": {
+      "draft": null,
+      "basis": "QUARANTINE_WITHOUT_REPLACEMENT",
+      "finding": "The old field is the single noun Moon or month. The available Turkmen evidence distinguishes zodiac terminology but does not attest a complete field label.",
+      "rejectedSha256": [
+        "fb96e68890f0e37e14612659b9fb59f6583d6491202b503aa1e484290a26d5e9"
+      ],
+      "references": [
+        "https://www.ztarihdergisi.org/tk/post/osmanlylarda-astrologiya-we-burclar/",
+        "https://tk.wiktionary.org/wiki/a%C3%BD"
+      ]
+    },
+    "to": {
+      "draft": "Fakaʻilonga ʻo e māhiná ʻi he sotiaká",
+      "basis": "COMPOSED_FROM_LEXICAL_EVIDENCE",
+      "finding": "Previously missing. Sotiaka is independently documented as zodiac. Māhina denotes the Moon and fakaʻilonga denotes a sign. Their phrase is a new descriptive label.",
+      "rejectedSha256": [],
+      "references": [
+        "https://uploads-ssl.webflow.com/5ec92c05e3e7af2239b6e217/613c046cb7c25f564b13ac1c_Ma%CC%84hina%201992%20%E2%80%93%20The%20Tongan%20Traditional%20History%2C%20Tala-E%CC%84-Fonua.pdf#page=102",
+        "https://i-m-m.org/onewebmedia/IMM_PDFs/2021_imm_archiv/_archiv_sprache/210406_Ta_VA_Moana_by_Mahina_01.pdf#page=24",
+        "https://www.cdc.gov/hearher/resources/download-share/docs/pdf/warning-signs-poster-Tongan.pdf#page=1"
+      ]
+    },
+    "tr": {
+      "draft": "Ay burcu",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old wording uses a generic mark or a nonstandard compound. The cited same-language material identifies the zodiac sign occupied by the Moon.",
+      "rejectedSha256": [
+        "1d30b74431aa861808ee4d18ae5189c499f48dae97a2d2066455be7f47994ac8"
+      ],
+      "references": [
+        "https://cicim.org/burclar/ay-burcu-hesaplama"
+      ]
+    },
+    "ur": {
+      "draft": "قمری برج",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old wording uses a generic mark or a nonstandard compound. The cited same-language material identifies the zodiac sign occupied by the Moon.",
+      "rejectedSha256": [
+        "dfcf5b39425a76a99507779f24972113d117d0fe76a2617525e9eb95a4a82553"
+      ],
+      "references": [
+        "https://www.astrool.com/ur/glossary/moon-sign/"
+      ]
+    },
+    "vi": {
+      "draft": "Cung Mặt Trăng",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old form names only the Moon. The local glossary identifies the sign occupied at birth.",
+      "rejectedSha256": [
+        "f3f3c52bd593e0ab895ace516101c2b6af91fe683b2dd60dd2dff4d44ac1c9a8"
+      ],
+      "references": [
+        "https://tuvihangngay.vn/cung-mat-trang-la-gi",
+        "https://www.phongthuythuctam.com/ban-do-sao/cung-mat-trang-la-gi-moon-sign/"
+      ]
+    },
+    "xh": {
+      "draft": "Umqondiso weNyanga",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old form is plural. The isiXhosa definition uses a singular natal sign term.",
+      "rejectedSha256": [
+        "b0acd0f5c43ab1553275c03ad2be7c183019c62b300f6d28f2d303f43c447faa"
+      ],
+      "references": [
+        "https://astrool.com/xh/glossary/moon-sign/"
+      ]
+    },
+    "yi": {
+      "draft": "דער מזל פֿון דער לבֿנה",
+      "basis": "COMPOSED_FROM_LEXICAL_EVIDENCE",
+      "finding": "The old label refers to a monthly page. The League for Yiddish supplies the zodiac noun and the lexicon supplies the Moon.",
+      "rejectedSha256": [
+        "ed1d4a789bda49c203761989e5d796cf73d1370e72860dc2569eba5d48649e19"
+      ],
+      "references": [
+        "https://leagueforyiddish.org/vfdv/zodiacsigns/",
+        "https://en.wiktionary.org/wiki/%D7%9C%D7%91%D6%BF%D7%A0%D7%94"
+      ]
+    },
+    "yo": {
+      "draft": "Àmì Òṣùpá",
+      "basis": "PUBLISHED_TERM",
+      "finding": "Previously missing in both renderers. The cited same-language publisher explicitly names the sign of the Moon in a natal chart.",
+      "rejectedSha256": [],
+      "references": [
+        "https://astrool.com/yo/glossary/moon-sign/",
+        "https://worldbuilderr.com/blog/zodiac-signs-%C3%ACr%C3%A0w%E1%BB%8D%CC%80-in-yor%C3%B9b%C3%A1land-are-they-part-of-%C3%AC%E1%B9%A3%E1%BA%B9%CC%80%E1%B9%A3e-spirituality/"
+      ]
+    },
+    "zh-Hans": {
+      "draft": "月亮星座",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old label names the phase or visible shape of the Moon. The cited Simplified Chinese text distinguishes phase and natal sign.",
+      "rejectedSha256": [
+        "9e7b5c23f9b214abdbbd10dd58258a8386d92f828e34abfb14c1476085845315"
+      ],
+      "references": [
+        "https://www.kosmoapp.com/zh/new/moon-phase-vs-moon-sign"
+      ]
+    },
+    "zh-Hant": {
+      "draft": "月亮星座",
+      "basis": "PUBLISHED_TERM",
+      "finding": "The old label names lunar phase. The Traditional Chinese sources identify the natal sign separately.",
+      "rejectedSha256": [
+        "9e7b5c23f9b214abdbbd10dd58258a8386d92f828e34abfb14c1476085845315"
+      ],
+      "references": [
+        "https://kosmoapp.com/zh-TW/new/moon-phase-vs-moon-sign",
+        "https://www.taipeidaniel.idv.tw/articles-astrology-moonsign.htm"
+      ]
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "locale": "bra",
+  "corpusSha256": "dac37b5d00ba9270fe69b0ae7bda608d1aef52bf61d21b865065c762311b1461",
+  "sourceCommit": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "method": "Source-bound lexical candidates, checked against named target-language field records or direct native spellings",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "admin.editorial.year": {
+      "sourceSha256": "89f6832560dec0b7f8721d1fe3ba0b5036a5d1464ce4339bb16c3e1485bfec34",
+      "text": "बरस",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://censusindia.gov.in/nada/index.php/catalog/34830/download/38518/LSI_RAJASTHAN_PART-I.pdf",
+        "locator": "comparative lexical item 486, Year, named language column",
+        "transcribedForm": "bArAs",
+        "scope": "Field transcription rendered in contemporary Devanagari for private native verification."
+      }
+    },
+    "mobile.shell.year": {
+      "sourceSha256": "89f6832560dec0b7f8721d1fe3ba0b5036a5d1464ce4339bb16c3e1485bfec34",
+      "text": "बरस",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://censusindia.gov.in/nada/index.php/catalog/34830/download/38518/LSI_RAJASTHAN_PART-I.pdf",
+        "locator": "comparative lexical item 486, Year, named language column",
+        "transcribedForm": "bArAs",
+        "scope": "Field transcription rendered in contemporary Devanagari for private native verification."
+      }
+    },
+    "account.workspace.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://github.com/lexibank/asjp/tree/cf4bf0d13c95256b1b48f440d07c5c098500a770",
+        "formsFileSha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+        "formId": "BRAJ_BHASHA-100-1",
+        "archivalForm": "nam",
+        "sourceIds": "1419",
+        "license": "CC-BY-4.0",
+        "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
+      }
+    },
+    "consultation.booking.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://github.com/lexibank/asjp/tree/cf4bf0d13c95256b1b48f440d07c5c098500a770",
+        "formsFileSha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+        "formId": "BRAJ_BHASHA-100-1",
+        "archivalForm": "nam",
+        "sourceIds": "1419",
+        "license": "CC-BY-4.0",
+        "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
+      }
+    },
+    "mobile.accountExplore.dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://github.com/lexibank/asjp/tree/cf4bf0d13c95256b1b48f440d07c5c098500a770",
+        "formsFileSha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+        "formId": "BRAJ_BHASHA-100-1",
+        "archivalForm": "nam",
+        "sourceIds": "1419",
+        "license": "CC-BY-4.0",
+        "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
+      }
+    },
+    "package.customer.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://github.com/lexibank/asjp/tree/cf4bf0d13c95256b1b48f440d07c5c098500a770",
+        "formsFileSha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+        "formId": "BRAJ_BHASHA-100-1",
+        "archivalForm": "nam",
+        "sourceIds": "1419",
+        "license": "CC-BY-4.0",
+        "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
+      }
+    },
+    "pdf.kundliClient.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://github.com/lexibank/asjp/tree/cf4bf0d13c95256b1b48f440d07c5c098500a770",
+        "formsFileSha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+        "formId": "BRAJ_BHASHA-100-1",
+        "archivalForm": "nam",
+        "sourceIds": "1419",
+        "license": "CC-BY-4.0",
+        "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
+      }
+    },
+    "pdf.kundliServer.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://github.com/lexibank/asjp/tree/cf4bf0d13c95256b1b48f440d07c5c098500a770",
+        "formsFileSha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+        "formId": "BRAJ_BHASHA-100-1",
+        "archivalForm": "nam",
+        "sourceIds": "1419",
+        "license": "CC-BY-4.0",
+        "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
+      }
+    },
+    "public.dcd1d5223f73b3a965c07e3ff5dbee3e": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://github.com/lexibank/asjp/tree/cf4bf0d13c95256b1b48f440d07c5c098500a770",
+        "formsFileSha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+        "formId": "BRAJ_BHASHA-100-1",
+        "archivalForm": "nam",
+        "sourceIds": "1419",
+        "license": "CC-BY-4.0",
+        "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
+      }
+    }
+  }
+}

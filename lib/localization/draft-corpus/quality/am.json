@@ -150,6 +150,23 @@
         "xmlSha256": "7374f91c9823e68e98cc791fef1ee29ba4f74214e54e51278da884652712e8b6",
         "wikidata": []
       }
+    },
+    "ai.chatStatus.unavailable": {
+      "sourceSha256": "174dfb476e5aa04a0a1e3870727f2c30d88eed97e90782e6acd73e5656a8bfed",
+      "text": "የAI ምክር ለጊዜው አይገኝም። ጥያቄዎ በመልዕክት መጻፊያው ውስጥ ተቀምጧል። ቆይተው እንደገና ይሞክሩ ወይም የኩንድሊ እና የምክክር አገናኞችን ይጠቀሙ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://dictionary.abyssinica.com/secret",
+        "https://lojs.org/wp-content/uploads/2019/11/Concise-Amharic-Dictionary-Amharic-to-English-English-to-Amharic.pdf#page=469"
+      ]
+    },
+    "ai.chatStatus.paidReview": {
+      "sourceSha256": "3d75b903cc5a4d3a66949da79c138e14f231ebab31ea5a4df33a5d7f7de654d5",
+      "text": "ሌላ የሚከፈልበት መልስ ከመምረጥዎ በፊት የታደሰውን የክሬዲት ቀሪ ሂሳብዎን እና የክፍያ ታሪክዎን ይመልከቱ። የተቋረጠው ጥያቄ አንድ ክሬዲት ተጠቅሞ እንደሆነ ይህ ማያ ገጽ ማረጋገጥ አይችልም።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://dictionary.abyssinica.com/choose"
+      ]
     }
   }
 }

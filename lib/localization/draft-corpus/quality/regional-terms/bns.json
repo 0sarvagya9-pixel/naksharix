@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "locale": "bns",
+  "corpusSha256": "dac37b5d00ba9270fe69b0ae7bda608d1aef52bf61d21b865065c762311b1461",
+  "sourceCommit": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "method": "Source-bound lexical candidates, checked against named target-language field records or direct native spellings",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "admin.editorial.year": {
+      "sourceSha256": "89f6832560dec0b7f8721d1fe3ba0b5036a5d1464ce4339bb16c3e1485bfec34",
+      "text": "साल",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://censusindia.gov.in/nada/index.php/catalog/34830/download/38518/LSI_RAJASTHAN_PART-I.pdf",
+        "locator": "comparative lexical item 486, Year, named language column",
+        "transcribedForm": "sāl",
+        "scope": "Field transcription rendered in contemporary Devanagari for private native verification."
+      }
+    },
+    "mobile.shell.year": {
+      "sourceSha256": "89f6832560dec0b7f8721d1fe3ba0b5036a5d1464ce4339bb16c3e1485bfec34",
+      "text": "साल",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://censusindia.gov.in/nada/index.php/catalog/34830/download/38518/LSI_RAJASTHAN_PART-I.pdf",
+        "locator": "comparative lexical item 486, Year, named language column",
+        "transcribedForm": "sāl",
+        "scope": "Field transcription rendered in contemporary Devanagari for private native verification."
+      }
+    }
+  }
+}

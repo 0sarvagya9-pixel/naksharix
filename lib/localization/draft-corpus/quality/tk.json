@@ -11,6 +11,43 @@
       "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
       "text": "1500 baýta çenli saplaň metin (.txt) faýly saýla",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.thursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "Penşenbe",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "source": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "license": "Unicode-3.0",
+        "xmlMember": "common/main/tk.xml",
+        "xmlSha256": "e068ffbb159c715973f78d2a68e1ad751153be51c43d6e844af8d6585c0e863b",
+        "correctSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='stand-alone']/dayWidth[@type='wide']/day[@type='thu']",
+        "wrongSenseSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='stand-alone']/dayWidth[@type='wide']/day[@type='wed']",
+        "wrongWeekday": "Wednesday"
+      }
+    },
+    "mobile.shell.labelThursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "Penşenbe",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "source": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "license": "Unicode-3.0",
+        "xmlMember": "common/main/tk.xml",
+        "xmlSha256": "e068ffbb159c715973f78d2a68e1ad751153be51c43d6e844af8d6585c0e863b",
+        "correctSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='stand-alone']/dayWidth[@type='wide']/day[@type='thu']",
+        "wrongSenseSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='stand-alone']/dayWidth[@type='wide']/day[@type='wed']",
+        "wrongWeekday": "Wednesday"
+      }
+    },
+    "checkout.noObligation": {
+      "sourceSha256": "b957dc534166d218ba4bb8f6e6d8628ce839c21cdd160f5af6487a590ed64010",
+      "text": "Eltip bermegiň bahasyny soramak töleg borçnamasyny döretmeýär.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://chagalar-kitaphana.gov.tm/media/ebook/2025/04/06/EnglishTurkmen_Dictionary.pdf",
+        "https://glosbe.com/en/tk/question"
+      ]
     }
   }
 }
