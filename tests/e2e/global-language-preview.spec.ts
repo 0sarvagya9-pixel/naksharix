@@ -160,7 +160,10 @@ test("Hinglish public copy appears across homepage, Kundli and reports in previe
  await page.goto("/kundli");
  await expect(page.locator("h1")).toHaveText("Kundli Generator");
  await expect(page.locator(".nx-ed-inner-banner h2")).toHaveText("Free Kundli Generator");
- await expect(page.getByText("Janm Sthan",{exact:true})).toBeVisible();
+ const birthPlace=page.getByRole("combobox",{name:"Janm Sthan",exact:true});
+ await expect(birthPlace).toBeVisible();
+ await expect(birthPlace).toHaveAttribute("data-field","birthPlace");
+ await expect(birthPlace).toHaveAttribute("aria-required","true");
  const reportLanguage=page.locator('select[data-field="locale"]');
  await expect(reportLanguage).toHaveAttribute("data-report-locale-ready","true");
  await expect(reportLanguage).toHaveValue("hinglish");

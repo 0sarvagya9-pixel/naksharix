@@ -1,7 +1,15 @@
+import { HTML_LIMITED_BOT_UA_RE } from "next/dist/shared/lib/router/utils/html-bots.js";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Google requires canonicals in the HTML head. Keep Next's default bot list
+  // and emit blocking metadata for Googlebot on dynamic catalogue URLs as well.
+  htmlLimitedBots: new RegExp(
+    `${HTML_LIMITED_BOT_UA_RE.source}|\\bGooglebot\\b`,
+    HTML_LIMITED_BOT_UA_RE.flags
+  ),
   serverExternalPackages: ["@react-pdf/renderer"],
   ...(process.env.NEXT_STANDALONE === "true" ? { output: "standalone" } : {}),
   outputFileTracingIncludes:Object.fromEntries([

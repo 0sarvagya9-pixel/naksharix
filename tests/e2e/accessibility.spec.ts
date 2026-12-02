@@ -49,3 +49,17 @@ test("mobile navigation opens and navigates without leaving the drawer open", as
   await expect(dialog).toHaveCount(0);
   await expect(page).toHaveURL(/\/shop(?:\?|$)/);
 });
+
+test("Hindi mobile navigation opens the published Hindi Kundli page", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(absolute("/hi"), { waitUntil: "domcontentloaded" });
+  await expect(page.locator('[data-nav-parent="more"]')).toHaveAttribute("data-menu-ready", "true");
+  await page.getByRole("button", { name: "Open navigation menu" }).click();
+  const dialog = page.getByRole("dialog", { name: "Navigation menu" });
+  await expect(dialog.getByRole("link", { name: "होम", exact: true })).toHaveAttribute("href", "/hi");
+  await expect(dialog.getByRole("link", { name: "हमारे बारे में", exact: true })).toHaveAttribute("href", "/hi/about");
+  await dialog.getByRole("link", { name: "कुंडली", exact: true }).click();
+  await expect(page).toHaveURL(absolute("/hi/free-kundli"));
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+});

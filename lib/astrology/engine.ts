@@ -1,6 +1,7 @@
 import {calculateNumerologyReport} from "@/lib/numerology";
 import { addDays, format } from "date-fns";
 import { planets, tarotDeck, zodiacSigns } from "@/lib/astrology/constants";
+import { publicTarotSpreads } from "@/lib/astrology/tarot-spreads";
 
 export type BirthDetails = {
   name: string;
@@ -212,11 +213,14 @@ export function calculateNumerology(name: string, dateOfBirth: Date) {
 }
 
 export function drawTarot(spread: string) {
-  const count = spread === "celtic-cross" ? 10 : spread === "three-card" ? 3 : 1;
-  const shuffled = [...tarotDeck].sort(() => Math.random() - 0.5);
-  return shuffled.slice(0, count).map((name, index) => ({
-    name,
-    position: ["Present", "Challenge", "Guidance", "Foundation", "Outcome"][index] ?? `Card ${index + 1}`,
-    reversed: Math.random() > 0.72
-  }));
+  const publicSpread = publicTarotSpreads.find(({ id }) => id === spread);
+  const positions = publicSpread?.positions ?? (spread === "celtic-cross"
+    ? ["Present", "Challenge", "Guidance", "Foundation", "Outcome", "Card 6", "Card 7", "Card 8", "Card 9", "Card 10"]
+    : ["Present"]);
+  const remainingCards = [...tarotDeck];
+  return positions.map((position) => {
+    const index = Math.floor(Math.random() * remainingCards.length);
+    const [name] = remainingCards.splice(index, 1);
+    return { name, position, reversed: Math.random() > 0.72 };
+  });
 }

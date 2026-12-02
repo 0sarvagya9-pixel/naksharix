@@ -44,21 +44,43 @@ jobs:
           node scripts/localization-draft-pipeline.mjs --corpus "$RUNNER_TEMP/prepared/corpus.json" --out "$RUNNER_TEMP/prepared/authored"
           node --input-type=module -e 'import { inScopeLanguageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(inScopeLanguageRegistry));' > "$RUNNER_TEMP/prepared/registry.json"
       - name: Recover final source-bound memory from completed retry
+        id: historical
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           artifact_id="$(node -p 'require("./.github/localization/continue.json").priorArtifactId')"
           case "$artifact_id" in ''|*[!0-9]*) exit 1;; esac
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" --jq '.name' | grep -E '^scoped-language-review-evidence-[a-f0-9]+$'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" > "$RUNNER_TEMP/prior-artifact.json"
+          node - "$RUNNER_TEMP/prior-artifact.json" <<'NODE' >> "$GITHUB_OUTPUT"
+          const assert = require('node:assert/strict');
+          const artifact = require(process.argv[2]);
+          const sha = artifact.workflow_run?.head_sha;
+          assert.match(sha, /^[a-f0-9]{40}$/);
+          assert.equal(artifact.name, 'scoped-language-review-evidence-' + sha);
+          assert.equal(artifact.expired, false);
+          console.log('revision=' + sha);
+          NODE
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" > "$RUNNER_TEMP/prior-memory.zip"
           unzip -tq "$RUNNER_TEMP/prior-memory.zip"
           unzip -q "$RUNNER_TEMP/prior-memory.zip" 'scoped-review-memory/*' -d "$RUNNER_TEMP/historical"
           test -f "$RUNNER_TEMP/historical/scoped-review-memory/coverage.json"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.historical.outputs.revision }}
+          path: localization-prior-source
+          persist-credentials: false
+      - name: Rebind unchanged sources whose positions moved
+        run: |
+          set -euo pipefail
+          test "$(git -C localization-prior-source rev-parse HEAD)" = "${{ steps.historical.outputs.revision }}"
+          (cd localization-prior-source && node scripts/build-localization-corpus.mjs --out "$RUNNER_TEMP/historical/prior-corpus.json")
+          python scripts/reanchor-localization-memory.py --self-test
+          python scripts/reanchor-localization-memory.py --previous-corpus "$RUNNER_TEMP/historical/prior-corpus.json" --current-corpus "$RUNNER_TEMP/prepared/corpus.json" --draft-dir "$RUNNER_TEMP/historical/scoped-review-memory" --out "$RUNNER_TEMP/historical/reanchored"
       - name: Reconcile source-bound seed memory
         run: |
           python scripts/reconcile-scoped-localization.py --self-test
-          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/historical/scoped-review-memory" --out "$RUNNER_TEMP/prepared/recovered"
+          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/historical/reanchored" --out "$RUNNER_TEMP/prepared/recovered"
           cp "$RUNNER_TEMP/plan.json" "$RUNNER_TEMP/prepared/plan.json"
       - uses: actions/upload-artifact@v4
         with:

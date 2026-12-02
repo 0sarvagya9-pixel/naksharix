@@ -1,6 +1,6 @@
 import "server-only";
+import { googleAnalyticsEnabled } from "@/lib/analytics/google";
 import { prisma } from "@/lib/db";
-import { env } from "@/lib/env";
 import { redisPing, sharedRedisConfigured } from "@/lib/cache/redis-cache";
 import { getMonitoringReadiness } from "@/lib/monitoring/logger";
 import { getEmailReadiness } from "@/lib/email/email-service";
@@ -59,8 +59,8 @@ export async function getThreePhaseAcceptance(commercial: CommercialReadiness): 
         ? "Privacy-minimized Sentry transport configured; actual provider receipt and on-call alert remain unverified."
         : "Privacy-safe structured console telemetry exists, but no verified centralized alert delivery."),
     item("analytics", "Consent-aware analytics", "external_evidence_required",
-      env.NEXT_PUBLIC_GA_ID ? "Analytics identifier configured; verify consent, browser delivery and dashboard measurement."
-        : "No verified analytics identifier, regional consent or actual dashboard data."),
+      googleAnalyticsEnabled() ? "Consent-gated Google Analytics transport is enabled. Verify that consented events reach the dashboard."
+        : "Google Analytics transport is disabled in this environment. First-party aggregate measurement has separate readiness checks."),
     item("backups", "Automatic retained production backups", "external_evidence_required",
       "Disposable restore rehearsal does not establish a scheduled, retained production Neon recovery point or verified independent restore.")
   ];

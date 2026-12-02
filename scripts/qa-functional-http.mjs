@@ -203,10 +203,21 @@ await verify("weekly, monthly and yearly horoscope APIs produce nonempty sign re
   }
 });
 
-await verify("tarot draw creates a real spread", async () => {
-  const d = await expectData(await post("/api/tarot", { spread: "three-card", question: "How can I reflect on goals?", locale: "en" }), "tarot");
-  assert.ok(Array.isArray(d.reading?.cards) && d.reading.cards.length === 3, "three-card spread incorrect");
-  assert.ok(d.reading?.interpretation, "missing tarot interpretation");
+await verify("tarot returns distinct cards in the positions advertised for each spread", async () => {
+  const expectedPositions = {
+    "three-card": ["Past", "Present", "Future"],
+    love: ["Heart", "Block", "Guidance"],
+    career: ["Current", "Challenge", "Next Step"],
+    daily: ["Present"],
+    "celtic-cross": ["Present", "Challenge", "Guidance", "Foundation", "Outcome", "Card 6", "Card 7", "Card 8", "Card 9", "Card 10"],
+  };
+  for (const [spread, positions] of Object.entries(expectedPositions)) {
+    const { reading } = await expectData(await post("/api/tarot", { spread, question: "How can I reflect on goals?", locale: "en" }), spread);
+    assert.deepEqual(reading.cards.map((card) => card.position), positions, `${spread} positions`);
+    assert.equal(new Set(reading.cards.map((card) => card.name)).size, positions.length, `${spread} contains duplicate cards`);
+    assert.ok(reading.cards.every((card) => typeof card.reversed === "boolean"), `${spread} card orientations`);
+    assert.ok(reading.interpretation, `${spread} interpretation`);
+  }
 });
 await verify("anonymous user cannot access administrative surfaces", async () => {
   for (const pathname of ["/api/admin/readiness", "/api/admin/report-requests", "/api/admin/bookings", "/api/admin/revenue"]) {

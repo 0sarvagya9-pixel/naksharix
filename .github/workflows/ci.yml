@@ -171,6 +171,11 @@ jobs:
           node scripts/qa-preview-ui-dictionary.mjs
           node scripts/qa-scoped-ui-review-runtime.mjs
           node scripts/qa-p0-localization.mjs
+      - name: Verify source-backed multilingual SEO inventory
+        run: |
+          python3 scripts/seo/qa_keyword_inventory.py
+          node scripts/seo/inventory.mjs "$RUNNER_TEMP/seo-source-inventory.json"
+          python3 scripts/seo/keyword_inventory.py "$RUNNER_TEMP/seo-source-inventory.json" "$RUNNER_TEMP/seo-keywords.sqlite" --report "$RUNNER_TEMP/seo-language-coverage.json" --verify
       - run: npx prisma generate
       - run: npm run typecheck
       - name: Preserve supported image paths and requested image qualities

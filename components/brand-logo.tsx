@@ -2,9 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-export function BrandLogo({ className, compact = false }: { className?: string; compact?: boolean }) {
+export function BrandLogo({ className, compact = false, href = "/", homeLabel = "Naksharix home" }: { className?: string; compact?: boolean; href?: string; homeLabel?: string }) {
   return (
-    <Link href="/" className={cn("group flex min-w-0 flex-shrink-0 items-center gap-2 whitespace-nowrap sm:gap-3", className)} aria-label="Naksharix home">
+    <Link href={href} className={cn("group flex min-w-0 flex-shrink-0 items-center gap-2 whitespace-nowrap sm:gap-3", className)} aria-label={homeLabel}>
       <span className="relative grid h-12 w-12 flex-shrink-0 place-items-center overflow-visible bg-transparent md:h-[3.25rem] md:w-[3.25rem]">
         <Image
           src="/images/naksharix-final-logo-symbol.png"

@@ -77,6 +77,18 @@ def write(file, data):
 def protected(text):
     return sorted(PROTECTED.findall(text))
 
+def source_bound_alternatives(artifact, unit, conflict, corpus_digest):
+    """Read a conflict row only when its source is unchanged."""
+    if not isinstance(conflict, dict) or not isinstance(conflict.get("candidates"), list) or not conflict["candidates"]:
+        return None
+    if "sourceSha256" in conflict:
+        if conflict["sourceSha256"] != unit["sourceSha256"]:
+            return None
+    elif artifact.get("corpusSha256") != corpus_digest:
+        # Older reconciliation artifacts bind conflicts to the whole corpus.
+        return None
+    return conflict["candidates"]
+
 # Observed contamination in artifact 15479762215 is never accepted as
 # localized copy. Script checks alone cannot distinguish two Latin languages.
 LOW_RESOURCE_KNOWN_BAD = {

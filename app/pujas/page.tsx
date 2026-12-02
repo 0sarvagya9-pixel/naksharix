@@ -5,7 +5,7 @@ import { getPujaRequestState as getPujaLaunchState } from "@/lib/puja/request-re
 import { PujaServicesDirectory } from "@/components/puja/puja-services-directory";
 
 const pausedMetadata: Metadata = {
-  title: "पूजा सेवाएँ जल्द आ रही हैं | NAKSHARIX",
+  title: "पूजा सेवाएँ जल्द आ रही हैं",
   description: "NAKSHARIX पर पूजा सेवाएँ अभी उपलब्ध नहीं हैं। उपयुक्त पंडित उपलब्ध होने पर नई बुकिंग फिर शुरू की जाएगी।",
   robots: { index: false, follow: true }
 };
@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const release = await getPujaLaunchState();
   return release.enabled ? {
-    title: "Puja Services & Date Requests | NAKSHARIX",
+    title: "Puja Services & Date Requests",
     description: "Explore Puja topics and request a preferred date. Pandit availability and arrangements must be confirmed before payment.",
     robots: { index: !release.requestOnly, follow: true }
   } : pausedMetadata;

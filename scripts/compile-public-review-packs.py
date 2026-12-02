@@ -15,6 +15,11 @@ mt=importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(mt)
 DEFERRED={"tcy","kfa","grt","trp"}
 LEGACY={"en","hi","hinglish"}
+OTHER_REVIEW_PURPOSES={
+    "NATIVE_DICTIONARY_COPY_REVIEW",
+    "NATIVE_CHECKOUT_COPY_REVIEW",
+    "NATIVE_OTHER_CONTENT_REVIEW_NOTES",
+}
 
 def digest_file(file):
     return hashlib.sha256(Path(file).read_bytes()).hexdigest()
@@ -50,8 +55,13 @@ def compile_packs(corpus,registry,source_file,receipt_dir):
         if file.is_symlink() or not file.is_file() or file.resolve().parent!=root:
             raise ValueError("Invalid receipt path")
         r=mt.read(file)
+        if not isinstance(r,dict):
+            raise ValueError("Invalid review receipt")
+        purpose=r.get("purpose")
+        if isinstance(purpose,str) and purpose in OTHER_REVIEW_PURPOSES:
+            continue
         code=r.get("locale")
-        if code not in scope or code in LEGACY or r.get("schemaVersion")!=1 or r.get("purpose")!="NATIVE_PUBLIC_COPY_REVIEW":
+        if code not in scope or code in LEGACY or r.get("schemaVersion")!=1 or purpose!="NATIVE_PUBLIC_COPY_REVIEW":
             raise ValueError("Invalid or out-of-scope review receipt")
         if r.get("corpusSha256")!=corpus["corpusSha256"]:
             raise ValueError("Stale review receipt")
@@ -94,8 +104,11 @@ def self_test():
         assert compiled["packs"]=={"fr":{"Home":"Accueil"}}
         assert compiled["releaseAuthorized"] is False and compiled["status"]=="REVIEW_RECEIPTS_VERIFIED_PREVIEW_ONLY"
         assert compiled["receipts"][0]["receiptSha256"]==digest_file(file)
+        for purpose in OTHER_REVIEW_PURPOSES:
+            mt.write(receipts/(purpose+".json"),{**good,"purpose":purpose})
+        assert compile_packs(corpus,reg,source,receipts)==compiled
         cases=[]
-        for key,value in [("locale","tcy"),("locale","hi"),("independentReview",False),("reviewer",""),("corpusSha256","stale")]:
+        for key,value in [("locale","tcy"),("locale","hi"),("independentReview",False),("reviewer",""),("corpusSha256","stale"),("purpose","UNKNOWN_RECEIPT_TYPE")]:
             bad=copy.deepcopy(good);bad[key]=value;cases.append(bad)
         for key,value in [("decision","DRAFT"),("sourceSha256","stale"),("textSha256","stale"),("id","dictionary.home")]:
             bad=copy.deepcopy(good);bad["entries"][0][key]=value;cases.append(bad)
@@ -111,7 +124,7 @@ def self_test():
         try:compile_packs(corpus,reg,source,receipts)
         except ValueError:pass
         else:raise AssertionError("Accepted stale source")
-    print("PUBLIC_REVIEW_COMPILER_PASS 16/16 (synthetic receipts; no independent review claimed)")
+    print("PUBLIC_REVIEW_COMPILER_PASS 18/18 (synthetic receipts; no independent review claimed)")
 
 def main():
     p=argparse.ArgumentParser()

@@ -36,6 +36,14 @@ for (const [en, hi] of pairs) {
     const foundHtml = html.match(/<html[^>]*\blang="([^"]+)"/i);
     assert.ok(foundHtml, "HTML lang missing: " + path);
     assert.equal(foundHtml[1], locale, "SSR HTML language not tied to URL: " + path);
+    if (path === "/" || path === "/hi") {
+      const navigation = html.match(/<nav\b[^>]*aria-label="Primary navigation"[^>]*>([\s\S]*?)<\/nav>/i)?.[1];
+      assert.ok(navigation, "Missing server-rendered primary navigation: " + path);
+      const destinations = new Set([...navigation.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map((match) => match[1]));
+      const expected = locale === "hi" ? ["/hi", "/hi/free-kundli", "/hi/aaj-ka-rashifal", "/hi/about"] : ["/", "/kundli", "/daily-horoscope", "/about"];
+      for (const href of expected) assert.ok(destinations.has(href), `Missing ${locale} navigation destination ${href}`);
+      assert.ok(destinations.has("/panchang"), "Panchang must stay available through its existing public route");
+    }
     const links = [...html.matchAll(/<link\b[^>]*\brel="alternate"[^>]*>/gi)].map((m) => m[0]);
     for (const [code, target] of [["en", en], ["hi", hi], ["x-default", en]]) {
       assert.ok(links.some((tag) => langValue(tag, code) && hrefMatches(tag,target)),

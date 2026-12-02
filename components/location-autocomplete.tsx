@@ -142,7 +142,7 @@ export function LocationAutocomplete({
       {label ? (
         <Label htmlFor={inputId}>
           {label}
-          {required ? <span className="ml-1 text-[#FF4D4F]">*</span> : null}
+          {required ? <span aria-hidden="true" className="ml-1 text-[#FF4D4F]">*</span> : null}
         </Label>
       ) : null}
       <div className="relative">
