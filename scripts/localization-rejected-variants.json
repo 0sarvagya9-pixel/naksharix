@@ -1223,5 +1223,292 @@
     "sourceSha256": "787e0e8bf4a85d09a5fb3a65a69f11baeb61e65ae84001e209adab61c2553260",
     "draftSha256": "cf7a717880c8da1b020576e557b1e261272ffb7ae4ed1f616b628ef6c7bfbcaf",
     "errorClass": "MIXED_LANGUAGE_DANISH"
+  },
+  {
+    "locale": "or",
+    "id": "report.request.expiry",
+    "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+    "draftSha256": "6bba37369b38443c7f59684c78cf9e07073833edc5d95350974c40dc5f15a0c3",
+    "errorClass": "PAYMENT_HISTORY_CHANGED_TO_OLD_INFORMATION"
+  },
+  {
+    "locale": "ks",
+    "id": "checkout.unavailableItems",
+    "sourceSha256": "293c24a0f099b218269b1a78f498a3dd8d7abb05dffbe1b27385cc94fc5f95dd",
+    "draftSha256": "13db5d7ac82fef4bf271ac90a201f58606b6902a0733ff7a1f72d1c0e1e564d3",
+    "errorClass": "REMOVE_ALL_CHANGED_TO_ONE"
+  },
+  {
+    "locale": "sd",
+    "id": "report.request.expiry",
+    "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+    "draftSha256": "81ac40df84f45ec0c706957150386e1b2306733d83c736b93d950c64828006b7",
+    "errorClass": "PAYMENT_HISTORY_CHANGED_TO_ANCIENT_HISTORY"
+  },
+  {
+    "locale": "hne",
+    "id": "ai.widget.safety",
+    "sourceSha256": "b7fc644fde63048ea9b842abf1e246a419574cbc121851fdde7ff1b36bfe09f2",
+    "draftSha256": "e406ee9fa1434f073c059d9204ff86d83413774e272b1087a085bc404e94f2de",
+    "errorClass": "PRIVACY_PROHIBITION_CHANGED_TO_DESCRIPTION"
+  },
+  {
+    "locale": "kha",
+    "id": "ai.membership.creditError",
+    "sourceSha256": "c1345778dce4ee8181b13295263be9a34fb0621e070f1cf7c424b49efb85ee0a",
+    "draftSha256": "8fe8a19a67878197a1f333d7f4ef843496afd81abf4a72311d97bf421ff25fee",
+    "errorClass": "PAYMENT_CHANGED_TO_CONSENT"
+  },
+  {
+    "locale": "hr",
+    "id": "ai.widget.safety",
+    "sourceSha256": "b7fc644fde63048ea9b842abf1e246a419574cbc121851fdde7ff1b36bfe09f2",
+    "draftSha256": "2d6f395535e6831841f049ea5986c0f14ae096e36ef75ee9b4ab8b05353ee6aa",
+    "errorClass": "PROFESSIONAL_ADVICE_QUALIFIER_SHIFT"
+  },
+  {
+    "locale": "mt",
+    "id": "report.request.expiry",
+    "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+    "draftSha256": "4ad073b09b4dc51c72d19f14351b2a9adfdceb8c52be9e727cd87bf5ba40e226",
+    "errorClass": "RELOAD_CHANGED_TO_CHARGE"
+  },
+  {
+    "locale": "lb",
+    "id": "report.request.expiry",
+    "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+    "draftSha256": "b7c3f188b43c567d3ef7efe0d1ed764626fb39849cfbaab7ec8808073ccbc10d",
+    "errorClass": "PAYMENT_HISTORY_DESTINATION_AND_RELOAD"
+  },
+  {
+    "locale": "mi",
+    "id": "report.request.recoverDetails",
+    "sourceSha256": "d347fea251ba23d77558b75a6ce2c1ae9e0c88edfd229f2b815b69f99645f549",
+    "draftSha256": "19a98398351192e528c87118df1a888f33e7a2cff9dcd1eea9e79a92d4277c7b",
+    "errorClass": "PERSON_AND_POSSESSION_SHIFT"
+  },
+  {
+    "locale": "jv",
+    "id": "ai.chatStatus.paidReview",
+    "sourceSha256": "3d75b903cc5a4d3a66949da79c138e14f231ebab31ea5a4df33a5d7f7de654d5",
+    "draftSha256": "493a213fc8a010afce099d5f26a6165ca2e9e3be3fc050bbbbd52ab3ce6c4623",
+    "errorClass": "REFRESHED_CHANGED_TO_OPTIMIZED"
+  },
+  {
+    "locale": "jv",
+    "id": "checkout.noPayment",
+    "sourceSha256": "4afb7874e847110d3ef1b1698ef52adebbcfe1731d4175372d5be3988ed50a89",
+    "draftSha256": "e55deb4836eac3b39cd4d369463495e72c761994786764a2f223c4fa22aeef4d",
+    "errorClass": "REVIEW_QUOTE_CHANGED_TO_PLAN"
+  },
+  {
+    "locale": "su",
+    "id": "report.pujaStatus.COMPLETED",
+    "sourceSha256": "1c4315815bd74988f6bc5830efbe45aa2e7b54d36c5255e41cb64cae066e773e",
+    "draftSha256": "1ac662a0bbc20aec8c07474e3901f4532e148ce3724091bcbc506c5a2eaafd6c",
+    "errorClass": "REVIEW_CHANGED_TO_GO_PAST"
+  },
+  {
+    "locale": "su",
+    "id": "ai.chatStatus.paidReview",
+    "sourceSha256": "3d75b903cc5a4d3a66949da79c138e14f231ebab31ea5a4df33a5d7f7de654d5",
+    "draftSha256": "9021ee23d97efbeef115ef87b0ff90b8966c1606454dc7ddecc0cf3eeac369c2",
+    "errorClass": "REQUEST_CHANGED_TO_BROWSER"
+  },
+  {
+    "locale": "be",
+    "id": "ai.membership.membershipTerms",
+    "sourceSha256": "0a7c42e0e7872edbe9ba7e127b03be449068f221d1c449291caf4dfc46db303f",
+    "draftSha256": "67afa30b403146b65a28da97f96adde5d7c6dfb7cc9f20afa1cabd06b31e1eba",
+    "errorClass": "CAPTURED_PAYMENT_LITERAL"
+  },
+  {
+    "locale": "kha",
+    "id": "ai.chatStatus.paidReview",
+    "sourceSha256": "3d75b903cc5a4d3a66949da79c138e14f231ebab31ea5a4df33a5d7f7de654d5",
+    "draftSha256": "15f58ef25c7430c4926f54427dca773ca4dfb9cb49f699f4c7c70bf76c7d4e0b",
+    "errorClass": "NONSENSICAL_REPETITIONS_AND_MISSING_PAYMENT_HISTORY"
+  },
+  {
+    "locale": "am",
+    "id": "zodiac.capricorn",
+    "sourceSha256": "d15a3290f5f106ca68ed8fabf39448526ba64801ad6d84e56d20cc0969a34b09",
+    "draftSha256": "c134cfe8c554f54d46b1811d8571f5cce0c5786ff44f470f109edf552f477bb0",
+    "errorClass": "DIFFERENT_REFERENT_VERIFIED",
+    "replacementSha256": "5d7add930d86eb5101ff6591027fb023c41d932c6944b44dfe6a478f0a007022",
+    "evidence": {
+      "unqualifiedText": "ሐሙስ",
+      "qualifiedPrivateCandidate": "ካፕሪኮርን",
+      "comparison": "Exact locale reference supplies the sense Thursday. It is unrelated to capricorn.",
+      "reference": "https://www.unicode.org/Public/cldr/48/core.zip"
+    }
+  },
+  {
+    "locale": "ti",
+    "id": "zodiac.leo",
+    "sourceSha256": "5bc426e8d81e2f4136a562fac893c2229e3faa99d97df09ab604a2f8a0c0a60c",
+    "draftSha256": "bd983ba3cb6f29c3f93c85e9696cbdb6a36643e46b46e8d802cb331c779a1804",
+    "errorClass": "DIFFERENT_REFERENT_VERIFIED",
+    "replacementSha256": "54131914cfb62dee052665dd8f13adbb5a08a907b1fef453ebb0946a46719c2c",
+    "evidence": {
+      "unqualifiedText": "ላኦስ",
+      "qualifiedPrivateCandidate": "ሌዮ",
+      "comparison": "Exact locale reference supplies the sense Laos. It is unrelated to leo.",
+      "reference": "https://www.unicode.org/Public/cldr/48/core.zip"
+    }
+  },
+  {
+    "locale": "my",
+    "id": "zodiac.taurus",
+    "sourceSha256": "9ccc525b843a15c12c13e771e11193a9f24a36aa10400f3c9dcf4d3a4e7f6cf4",
+    "draftSha256": "e993981086a4bda012078f9c52b288c271f4793ba6a0a93993aae661e90cec94",
+    "errorClass": "DIFFERENT_REFERENT_VERIFIED",
+    "replacementSha256": "dba2b8f45412c51bd055e9abc9c331f3cfb3c58594b7feb46890afb9ea940f31",
+    "evidence": {
+      "unqualifiedText": "ရာသီခွင်လက္ခဏာ: ကြာသပတေး",
+      "qualifiedPrivateCandidate": "ပြိဿ",
+      "comparison": "Exact locale reference supplies the sense Thursday. It is unrelated to taurus.",
+      "reference": "https://www.unicode.org/Public/cldr/48/core.zip"
+    }
+  },
+  {
+    "locale": "my",
+    "id": "zodiac.cancer",
+    "sourceSha256": "f2c28b5295d9ad14e2e24f8467e0dab646338858d7f11d5267b094e875e36edb",
+    "draftSha256": "a6662a198d1fc0571745239a654be9fa450d7abcf1ad77a8de173fd0fda186d1",
+    "errorClass": "DIFFERENT_REFERENT_VERIFIED",
+    "replacementSha256": "e1d987cb236f75fa2f980f8778c0069858d4da1feb854e90e5cdc216049f928e",
+    "evidence": {
+      "unqualifiedText": "သားအိမ်ခေါင်းကင်ဆာ",
+      "qualifiedPrivateCandidate": "ကရကဋ်",
+      "comparison": "World Health Organization bilingual Burmese material identifies this exact term as cervical cancer. Unicode and Wikidata identify the astrological sign under a different term.",
+      "reference": "https://cdn.who.int/media/docs/default-source/searo/myanmar/documents/cervical-cancer-pamphlet.pdf"
+    }
+  },
+  {
+    "locale": "lo",
+    "id": "zodiac.libra",
+    "sourceSha256": "28fb1f3f9675e8f3311ad6cd7f9f62c86bff8c42239cad3060285e076ef98f2c",
+    "draftSha256": "ea2890d94df20e5f3f584158bd88244cf874d440ee09b8475310011623c741c6",
+    "errorClass": "DIFFERENT_REFERENT_VERIFIED",
+    "replacementSha256": "43aea5fa88d8afa23dc777c02752de4d9bfe9f7e93f9833c156e8a0c814ae72f",
+    "evidence": {
+      "unqualifiedText": "​ດວງ​ຈັນ",
+      "qualifiedPrivateCandidate": "ລາສີຕຸລາ",
+      "comparison": "The normalized string means moon, verified against the ERIC bilingual Lao vocabulary. The actual sign name is attested independently in CLDR.",
+      "reference": "https://files.eric.ed.gov/fulltext/ED241640.pdf"
+    }
+  },
+  {
+    "locale": "lo",
+    "id": "zodiac.leo",
+    "sourceSha256": "5bc426e8d81e2f4136a562fac893c2229e3faa99d97df09ab604a2f8a0c0a60c",
+    "draftSha256": "c35ae3a957b2a3dcc10f4d757a938474e622f48f66b652e6d6cc6ec4554e62fe",
+    "errorClass": "DIFFERENT_REFERENT_VERIFIED",
+    "replacementSha256": "88ef3377cd9a1aa884d7f21623fcf99ba2c8c202e2e7398efb84e16fe76a2c72",
+    "evidence": {
+      "unqualifiedText": "​ລາ​ສີ​:",
+      "qualifiedPrivateCandidate": "ລາສີສິງ",
+      "comparison": "This is the generic zodiac sign label followed by a colon. It contains no identifying Leo term.",
+      "reference": "https://www.unicode.org/Public/cldr/48/core.zip"
+    }
+  },
+  {
+    "locale": "bo",
+    "id": "zodiac.cancer",
+    "sourceSha256": "f2c28b5295d9ad14e2e24f8467e0dab646338858d7f11d5267b094e875e36edb",
+    "draftSha256": "b19d40edcd40be04e388a8c1eba967ce2b201f473112da0247ee5b4759395441",
+    "errorClass": "DIFFERENT_REFERENT_VERIFIED",
+    "replacementSha256": "360eb897be1314919e698c0c5ebab0553e0b7935f75acc97fa2d60268a4ce628",
+    "evidence": {
+      "unqualifiedText": "ནད་རྟགས་: ནད་",
+      "qualifiedPrivateCandidate": "ཀརྐ་ཊ",
+      "comparison": "The target explicitly identifies illness/symptoms. A Tibetan-English dictionary attests the illness term; the Tibetan Kālacakra sign list supplies the astrological word.",
+      "reference": "https://www.tibetanresearch.org/wp-content/uploads/2016/02/Appendixcombined29-7-14.pdf"
+    }
+  },
+  {
+    "locale": "bo",
+    "id": "zodiac.pisces",
+    "sourceSha256": "30961ce222dbd2ef50c2b1df95464603d41511d58444a30c71f480af1b46df40",
+    "draftSha256": "d4302ee4e7cb70fd25675ea13dc806ef5c3ebe17eb2fa8fa1c34a3d281cff05b",
+    "errorClass": "DIFFERENT_REFERENT_VERIFIED",
+    "replacementSha256": "0e2a9c6c73ad06ec32e862099cb156626874733fbf2af0aee9ec913148c5e8a7",
+    "evidence": {
+      "unqualifiedText": "སྐར་མ་: ༢༠༡༢།༠༡།༡༢",
+      "qualifiedPrivateCandidate": "ཉ",
+      "comparison": "The candidate is a year or numerical date beginning 2012 in Tibetan numerals, not a sign name. Native witness supplies the expected sign at its named position.",
+      "reference": "https://naxiai.com/tibetan/works/toh1383"
+    }
+  },
+  {
+    "locale": "bo",
+    "id": "zodiac.gemini",
+    "sourceSha256": "f6ece80b88d6dfbd2f65dad5ccde8e5ec2a0d4dbfadc2fe87bdf58642f17e446",
+    "draftSha256": "9693970fcda0809bbffe1e37ab91e873666f15bd1f71561da215bc618bdfd828",
+    "errorClass": "DIFFERENT_REFERENT_VERIFIED",
+    "replacementSha256": "3d1e3ff0f96792d8dcdc2001b17cb8ab0eb702ffbe2c742f0c8f2f324e39b027",
+    "evidence": {
+      "unqualifiedText": "སྐར་མ་: ༢༠༡༢",
+      "qualifiedPrivateCandidate": "འཁྲིག་པ",
+      "comparison": "The candidate is a year or numerical date beginning 2012 in Tibetan numerals, not a sign name. Native witness supplies the expected sign at its named position.",
+      "reference": "https://naxiai.com/tibetan/works/toh1383"
+    }
+  },
+  {
+    "locale": "bo",
+    "id": "zodiac.scorpio",
+    "sourceSha256": "1dc262fefd7b6f85b2a6bced38821e7ac406dc082a0e0d5d45dc3f7548674e6c",
+    "draftSha256": "981f1bfd0650c12e4cf14458e622bb18845c2729af134810ac19b8a1935dc3b4",
+    "errorClass": "DIFFERENT_REFERENT_VERIFIED",
+    "replacementSha256": "2c2e5cd1e21ac9fab27758724d716eeb496e5685278f43004cd6074175a1cd1b",
+    "evidence": {
+      "unqualifiedText": "སྐར་མ་: ༢༠༡༢།༠༡།༡༧",
+      "qualifiedPrivateCandidate": "སྡིག་པ",
+      "comparison": "The candidate is a year or numerical date beginning 2012 in Tibetan numerals, not a sign name. Native witness supplies the expected sign at its named position.",
+      "reference": "https://naxiai.com/tibetan/works/toh1383"
+    }
+  },
+  {
+    "locale": "dz",
+    "id": "zodiac.leo",
+    "sourceSha256": "5bc426e8d81e2f4136a562fac893c2229e3faa99d97df09ab604a2f8a0c0a60c",
+    "draftSha256": "c8be6a535b97156e8aecb35212232d3e061073cfc1cc8e001e98c595d751f4da",
+    "errorClass": "DIFFERENT_REFERENT_VERIFIED",
+    "replacementSha256": "1e99040488b6b5a73eca5143cd216e857dc18ebcb72714cb8b6535489b458d59",
+    "evidence": {
+      "unqualifiedText": "ཟ་ཌིའོ་",
+      "qualifiedPrivateCandidate": "སེང་གེ",
+      "comparison": "The previous model rendered only a generic Zodiac stem. The government dictionary gives distinct Dzongkha words at the correct solar sign positions.",
+      "reference": "https://www.dzongkha.gov.bt/en/publications/title/a-comprehensive-ch-ke-dzongkha-dictionary"
+    }
+  },
+  {
+    "locale": "dz",
+    "id": "zodiac.taurus",
+    "sourceSha256": "9ccc525b843a15c12c13e771e11193a9f24a36aa10400f3c9dcf4d3a4e7f6cf4",
+    "draftSha256": "cb258caa66932ed0e0c1d609ba2daa3085e42fc71bc4968851d8fa3d4d3245c1",
+    "errorClass": "DIFFERENT_REFERENT_VERIFIED",
+    "replacementSha256": "178d24dd8429ad056d0bd0063b420decbac0586ebb22bb7d6dc0a140b935aadf",
+    "evidence": {
+      "unqualifiedText": "ཟོ་ཌིའོ་",
+      "qualifiedPrivateCandidate": "གླང",
+      "comparison": "The previous model rendered only a generic Zodiac stem. The government dictionary gives distinct Dzongkha words at the correct solar sign positions.",
+      "reference": "https://www.dzongkha.gov.bt/en/publications/title/a-comprehensive-ch-ke-dzongkha-dictionary"
+    }
+  },
+  {
+    "locale": "dv",
+    "id": "zodiac.sagittarius",
+    "sourceSha256": "96c3ee48c543220faa5b967432e5d4bc77bb102378fe797160e9a8842d73bd96",
+    "draftSha256": "6661bd6af01b4207bc5b8c35df97c36508a292d40f3e22be94806e438f4ed240",
+    "errorClass": "DIFFERENT_REFERENT_VERIFIED",
+    "replacementSha256": "9ff2847265131b3ee71f6fd1da1bf0ec2cca3a3f78c3803944b58dcdf5354bd6",
+    "evidence": {
+      "unqualifiedText": "ގިނިހިލަ",
+      "qualifiedPrivateCandidate": "ދަނަ",
+      "comparison": "Exact Radheef headword identifies stones/fireballs or meteors in the atmosphere, while source position nine is independently attested by the aligned Dhivehi solar zodiac list.",
+      "reference": "https://dhivehi-nlp.mismaah.com/docs/dictionary"
+    }
   }
 ]

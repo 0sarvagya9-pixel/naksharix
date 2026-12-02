@@ -11,6 +11,11 @@
       "sourceSha256": "845ac0ecd67fd6830891dac1beef82913eab3aa193aba930037ca1291c27821e",
       "text": "Ym pat lah ban pyntikna ïa ka jingpyndam. Pynthymmai ïa ka jingtip ne kren bad ka tnat jingïarap.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.creditError": {
+      "sourceSha256": "c1345778dce4ee8181b13295263be9a34fb0621e070f1cf7c424b49efb85ee0a",
+      "text": "Ym lah ban peit ïa ka credit balance mynta. Wat sdang ban siew biang. Pynthymmai nyngkong ïa ka jingtip shaphang ka jinglong mynta.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

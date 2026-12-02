@@ -103,11 +103,16 @@ def merge(corpus,registry,seed_dir,folders,out):
                 if choices is None:
                     rejects+=1;continue
                 retained=obj["entries"].get(uid)
+                observed=list(choices)
+                if (isinstance(retained,dict) and isinstance(retained.get("text"),str)
+                        and mt.quality_exclusion(u,retained["text"],code)!="UNLOCALIZED_ZODIAC_LABEL"):
+                    observed.append(retained["text"])
+                fully_identified=mt.known_sign_dispute(code,u,observed)
                 if conflict.get("existingRetained") is True:
                     valid_retained=isinstance(retained,dict) and retained.get("sourceSha256")==u["sourceSha256"] and not mt.valid(u,retained.get("text"),code)
-                    if not valid_retained:
+                    if not valid_retained and not fully_identified:
                         contested[code].add(uid)
-                elif len(choices)==1:
+                elif len(choices)==1 and not fully_identified:
                     contested[code].add(uid)
                 origins=conflict.get("candidateOrigins",{})
                 if not isinstance(origins,dict):
@@ -118,7 +123,8 @@ def merge(corpus,registry,seed_dir,folders,out):
                         if canonical_alternate(u,text,reason):
                             unqualified[code].setdefault(uid,set()).add(text)
                             pools[code].setdefault(uid,{})
-                        contested[code].add(uid)
+                        if not fully_identified:
+                            contested[code].add(uid)
                         rejects+=1;continue
                     add_candidate(pools[code],uid,text,candidate_origin(u,text,origins.get(text)))
     out=Path(out);out.mkdir(parents=True,exist_ok=True)

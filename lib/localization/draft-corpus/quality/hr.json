@@ -16,6 +16,11 @@
       "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
       "text": "Provjera vrijedi 20 minuta. Ako istekne, ponovno učitajte ovu stranicu i ponovite provjeru. Ako je novac skinut s računa, prvo provjerite povijest plaćanja.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.widget.safety": {
+      "sourceSha256": "b7fc644fde63048ea9b842abf1e246a419574cbc121851fdde7ff1b36bfe09f2",
+      "text": "Smjernice umjetne inteligencije služe za osobno promišljanje. Ne predstavljaju zajamčena predviđanja ni stručni savjet. Ne dijelite osjetljive podatke.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

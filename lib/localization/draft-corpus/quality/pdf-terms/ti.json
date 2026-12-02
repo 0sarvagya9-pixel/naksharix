@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "locale": "ti",
+  "sourceCommit": "29d3b111aea7016e7ed1927f22980b0255189d0c",
+  "corpusSha256": "9437e185037f2c642a890cd45d4fdcd2b80b1d7bbe689a47f924b804b28667ca",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "method": "Exact concept or attested regional usage for private PDF labels; technical review only.",
+  "entries": {
+    "pdf.kundliServer.dob": {
+      "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+      "text": "ዕለት ልደት",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.wikidata.org/wiki/Special:EntityData/P569.json?revision=2576677332"
+      ]
+    },
+    "pdf.kundliServer.degree": {
+      "sourceSha256": "719738a85289bde89782cdc9f92288606868fbb05dddad5a18b8b4c8fb7a3937",
+      "text": "ዲግሪ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.unicode.org/Public/cldr/48/core.zip#common/main/ti.xml .//unitLength[@type='long']/unit[@type='angle-degree']/displayName",
+        "https://www.unicode.org/Public/cldr/48/core.zip#common/main/ti.xml .//unitLength[@type='short']/unit[@type='angle-degree']/displayName"
+      ]
+    }
+  }
+}

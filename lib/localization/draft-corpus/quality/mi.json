@@ -11,6 +11,11 @@
       "sourceSha256": "ad0972aa5179028970f3c18e25d35523eef630237d5c8c05e686c65e1bd08de6",
       "text": "Kāore i taea te tuku i tēnei whakatikatika. Tirohia te tūnga o te pūrongo me ō taipitopito.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.recoverDetails": {
+      "sourceSha256": "d347fea251ba23d77558b75a6ce2c1ae9e0c88edfd229f2b815b69f99645f549",
+      "text": "Whakamahia ngā taipitopito i tirohia e koe i mua i te utu hei waihanga i tō tono pūrongo tūmataiti.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

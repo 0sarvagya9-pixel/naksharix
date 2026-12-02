@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import {createRequire} from "node:module";
 const require=createRequire(import.meta.url),ts=require("typescript");
 const locales=["en","hi","hinglish"];
@@ -115,6 +116,12 @@ export function captureAuthoritativeTables(read,add,addSeed){
  byKey("email.shop","lib/notifications/fulfilment-email-copy.ts","shopMessages",true);
  byKey("email.status","lib/notifications/fulfilment-email-copy.ts","statusNames",true);
  byKey("email.fulfilment","lib/notifications/fulfilment-email-copy.ts","common",true);
+ const nativeFile="mobile-app/src/ui/account-explore-copy.ts";
+ for(const [english,values] of Object.entries(table(nativeFile,"accountExplore"))){
+  if(values[0]!==english)throw Error("Mobile English lookup key does not match its source");
+  const key=createHash("sha256").update(english).digest("hex");
+  emit("mobile.accountExplore."+key,nativeFile,"accountExplore",english,Object.fromEntries(locales.map((code,i)=>[code,values[i]])));
+ }
  byKey("email.supportReply","lib/support/email-copy.ts","messages",true);
  byKey("email.reportDelivery","lib/reports/report-email-copy.ts","messages",true);
  byKey("notification.push","public/sw.js","accountUpdateMessages",true);

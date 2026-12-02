@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "locale": "dv",
+  "sourceCommit": "29d3b111aea7016e7ed1927f22980b0255189d0c",
+  "corpusSha256": "9437e185037f2c642a890cd45d4fdcd2b80b1d7bbe689a47f924b804b28667ca",
+  "method": "The English/Thaana vocabulary chart identifies the twelve glyphs. Its author’s second page supplies complete Unicode Thaana spellings paired with the Indic names. An independently produced Radheef dictionary snapshot contains each spelling with a zodiac sense. The dictionary entries are attestations, not contemporary native review of the interface.",
+  "sourceEvidence": [
+    {
+      "url": "https://thatmaldivesblog.wordpress.com/wp-content/uploads/2016/10/dhivehi-zodiac-vocabulary.pdf",
+      "retrievedPdfSha256": "271e9d05d5197af0efefebd721b4cae9b37767ba895288b146970da1d7a4a273"
+    },
+    {
+      "url": "https://thatmaldivesblog.wordpress.com/2018/12/27/the-sanskrit-dhivehi-phonological-filter/",
+      "retrievedHtmlSha256": "fdb20ab8d02e8bf6310f7727d23912cf493dbe6b684a625151e70c2ddd93fe4b"
+    },
+    {
+      "url": "https://dhivehi-nlp.mismaah.com/docs/dictionary",
+      "originalLexicon": "https://radheef.mv/",
+      "package": "dhivehi-nlp 1.0.13",
+      "releaseUrl": "https://pypi.org/project/dhivehi-nlp/1.0.13/",
+      "releaseSha256": "d0db80759393045504ab36de4aabece7a7a2ad7f390788cfa033c50c66b31add",
+      "dictionarySha256": "f51be4b2735e93e3b6e3b7eba43ae12ac167ed6ff73d54a3f5135cbe134b8a46",
+      "method": "Exact word lookup in the packaged radheef table. Each structured row retains a hash of its definition. No definitions are copied into the product or reviewer output."
+    }
+  ],
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "zodiac.aries": {
+      "sourceSha256": "611aa421f617bdf032ec56eaf2fa7d083aa9feff90e52d592b6a1bf8271bcac7",
+      "text": "މޭސަ",
+      "draftSha256": "a7c0f61dffc9849b28a4984191d6dfa50adb15a8e4305d29bf87ea36c838d2a7",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "solarZodiacOrdinal": 1,
+      "independentRadheefHeadword": "މޭސަ",
+      "definitionSha256": "ae6dbe0eb65b4c84708a4aad902e8a6717802f963b5a16dbcaf3fbdeb3fe5634"
+    },
+    "zodiac.taurus": {
+      "sourceSha256": "9ccc525b843a15c12c13e771e11193a9f24a36aa10400f3c9dcf4d3a4e7f6cf4",
+      "text": "އިސަބަ",
+      "draftSha256": "7e29fb86ef2ccedf5444bbc980453c2d9569f674a16ae037f927c8fd12b908bc",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "solarZodiacOrdinal": 2,
+      "independentRadheefHeadword": "އިސަބަ",
+      "definitionSha256": "1910b47aa13c0cca1822868b9c12c0a134cedc03e983f24f431d98e565e93a17"
+    },
+    "zodiac.gemini": {
+      "sourceSha256": "f6ece80b88d6dfbd2f65dad5ccde8e5ec2a0d4dbfadc2fe87bdf58642f17e446",
+      "text": "މިތުނަ",
+      "draftSha256": "5240a5538dd3e14a6072f3af818e20fbddab68f825aff290170e72272e15fb76",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "solarZodiacOrdinal": 3,
+      "independentRadheefHeadword": "މިތުނަ",
+      "definitionSha256": "ee66736f829d069e32109b436efe4932a98471a4a8c9938fac8265072799aada"
+    },
+    "zodiac.cancer": {
+      "sourceSha256": "f2c28b5295d9ad14e2e24f8467e0dab646338858d7f11d5267b094e875e36edb",
+      "text": "ކަރުކަށަ",
+      "draftSha256": "b951484f9a45d979e68d2b3c8001fada655015f2d0ad79a88a5a9dbf6bc56078",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "solarZodiacOrdinal": 4,
+      "independentRadheefHeadword": "ކަރުކަށަ",
+      "definitionSha256": "d41d5d65544695929c7383d33b124d41de427512492d37e351bc971772675e98"
+    },
+    "zodiac.leo": {
+      "sourceSha256": "5bc426e8d81e2f4136a562fac893c2229e3faa99d97df09ab604a2f8a0c0a60c",
+      "text": "ސިންގަ",
+      "draftSha256": "be20a973f2ea83ff19c4e6e49520865b0122a128f7fc61f1689a25594ab16213",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "solarZodiacOrdinal": 5,
+      "independentRadheefHeadword": "ސިންގަ",
+      "definitionSha256": "3aa781723e1278554747ff9a44942cb20b16f377c0c4f8eb6d05b507cf08abee"
+    },
+    "zodiac.virgo": {
+      "sourceSha256": "a17905941e7921762bedfe68b4d4af57a8c2a51750f7bd3c15f8c63861edf0eb",
+      "text": "ކާންޏަ",
+      "draftSha256": "666ad611715f0f798d338b81927eef66a77e556445f999b1d40fb95272f737a1",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "solarZodiacOrdinal": 6,
+      "independentRadheefHeadword": "ކާންޏަ",
+      "definitionSha256": "1aef0ca68b0f353e5ebacdcde7061b28750e7df83b7de84e99ee10b6e2dc6c43"
+    },
+    "zodiac.libra": {
+      "sourceSha256": "28fb1f3f9675e8f3311ad6cd7f9f62c86bff8c42239cad3060285e076ef98f2c",
+      "text": "ތުލަ",
+      "draftSha256": "36008fffe90a3dd766b46329a59de692817f88fd02105f52b6d26b94d8a624d9",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "solarZodiacOrdinal": 7,
+      "independentRadheefHeadword": "ތުލަ",
+      "definitionSha256": "33a51491eb35eb55401f47d1a1dd53b9ff061b32f27aa9ac37108c616417130c"
+    },
+    "zodiac.scorpio": {
+      "sourceSha256": "1dc262fefd7b6f85b2a6bced38821e7ac406dc082a0e0d5d45dc3f7548674e6c",
+      "text": "ވިރުސިކަ",
+      "draftSha256": "984d12337aea07b2a8fb1491a069527df592f4f67c4dc8c613fe5d26480f75b4",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "solarZodiacOrdinal": 8,
+      "independentRadheefHeadword": "ވިރުސިކަ",
+      "definitionSha256": "7015ed49246a56f9be4fb8abc38cd12857ab66eb8589f0ad75d879e9fde254e1"
+    },
+    "zodiac.sagittarius": {
+      "sourceSha256": "96c3ee48c543220faa5b967432e5d4bc77bb102378fe797160e9a8842d73bd96",
+      "text": "ދަނަ",
+      "draftSha256": "9ff2847265131b3ee71f6fd1da1bf0ec2cca3a3f78c3803944b58dcdf5354bd6",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "solarZodiacOrdinal": 9,
+      "independentRadheefHeadword": "ދަނަ",
+      "definitionSha256": "0fcfa56ab14d0d4da3721e8efaebfb54f850914e67ed4850a99fa976cc58ff64"
+    },
+    "zodiac.capricorn": {
+      "sourceSha256": "d15a3290f5f106ca68ed8fabf39448526ba64801ad6d84e56d20cc0969a34b09",
+      "text": "މަކަރަ",
+      "draftSha256": "493062ee1f0f02f0b04ecf7965bb85ec16cd1dc298207f12d45be4724a95757f",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "solarZodiacOrdinal": 10,
+      "independentRadheefHeadword": "މަކަރަ",
+      "definitionSha256": "50ade59c30412298c71693b35873475b66fb165e7a7c29120f524a52a2d3b4c5"
+    },
+    "zodiac.aquarius": {
+      "sourceSha256": "192d78959bbea6e88d3dfc8ff4283b2689725895532200f2c78fcb267ce7bc28",
+      "text": "ކުންބަ",
+      "draftSha256": "cf7e61e9957e8201f3aa2f029072b2fe843f566014d78094e913f78538008db5",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "solarZodiacOrdinal": 11,
+      "independentRadheefHeadword": "ކުންބަ",
+      "definitionSha256": "317f4fc0d629ce94fdca8b56f09835d53c4d872d8dd7f6ce426ed8adf5436943"
+    },
+    "zodiac.pisces": {
+      "sourceSha256": "30961ce222dbd2ef50c2b1df95464603d41511d58444a30c71f480af1b46df40",
+      "text": "މީންޏަ",
+      "draftSha256": "deadaf44705a6720f8b9d2f3e8e25c23e594e8d9aebdc71bac59b164d2971edb",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "solarZodiacOrdinal": 12,
+      "independentRadheefHeadword": "މީންޏަ",
+      "definitionSha256": "e7b70ef750acb18e79dd589ea715757ecb339c8b24b6a6f74dbe060bed4aa5ca"
+    }
+  }
+}

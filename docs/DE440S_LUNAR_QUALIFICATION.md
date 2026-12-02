@@ -12,7 +12,7 @@ Download NASA's `de440s.bsp`, compare its SHA-256 with the grid's `kernelSha256`
 
 ```sh
 OPENBLAS_NUM_THREADS=1 python scripts/research/build-de440s-lunar-reference.py /path/to/de440s.bsp /tmp/lunar-reference.json
-node scripts/research/build-de440s-lunar-grid.cjs /tmp/lunar-reference.json /path/to/de440s.bsp
+node scripts/research/build-de440s-lunar-grid.mjs /tmp/lunar-reference.json /path/to/de440s.bsp
 node scripts/qa-dasha-lunar-frame.mjs
 ```
 

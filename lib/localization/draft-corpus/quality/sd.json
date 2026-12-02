@@ -11,6 +11,11 @@
       "sourceSha256": "9ef7137d4ffed06d255af8dd481e08ca5bc2dca0fdf6424cc8c166e80887dc3a",
       "text": "ٻيهر ڪوشش ڪرڻ جون تمام گهڻيون درخواستون آيون آهن. وري ڪوشش ڪرڻ کان اڳ ٿورو انتظار ڪريو. وڌيڪ ادائيگي جي ضرورت ناهي.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.expiry": {
+      "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+      "text": "تصديق 20 منٽن لاءِ صحيح آهي. جيڪڏهن وقت ختم ٿي وڃي ته هي صفحو ٻيهر لوڊ ڪري تصديق ڪريو. جيڪڏهن اڪائونٽ مان پئسا ڪٽيا ويا آهن ته پهرين ادائيگين جو رڪارڊ ڏسو.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

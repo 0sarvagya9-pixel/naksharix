@@ -45,3 +45,36 @@ BEGIN
     RAISE EXCEPTION 'An older seed replaced a newer page or exposed its stale document';
   END IF;
 END $$;
+
+-- Recover the fixture's one missing page through the next full snapshot.
+DELETE FROM "PublicSearchSource" WHERE path = '/reports';
+\i prisma/migrations/20261202080030_refresh_verified_search_snapshot/migration.sql
+DO $$
+BEGIN
+  IF (SELECT count(*) FROM "PublicSearchPlacement") <> 199
+     OR (SELECT count(DISTINCT path) FROM "PublicSearchPlacement") <> 105
+     OR (SELECT count(*) FROM "PublicSearchDocument") <> 108
+     OR (SELECT count(*) FROM "PublicSearchSource") <> 108 THEN
+    RAISE EXCEPTION 'The verified search refresh failed to recover the complete snapshot';
+  END IF;
+  IF (SELECT count(*) FROM "PublicSearchPlacement" p JOIN "PublicSearchSource" s USING (path)
+      JOIN "PublicSearchDocument" d ON d.path = s.path AND d."runId" = s."runId" AND d.locale = p.locale) <> 199 THEN
+    RAISE EXCEPTION 'A refreshed search term is paired with a stale document';
+  END IF;
+END $$;
+
+CREATE TEMP TABLE refreshed_versions AS
+SELECT s.path, s.xmin::text AS source_version, d.xmin::text AS document_version
+FROM "PublicSearchSource" s JOIN "PublicSearchDocument" d USING (path);
+\i prisma/migrations/20261202080030_refresh_verified_search_snapshot/migration.sql
+\i prisma/migrations/20261202080010_initial_verified_search_terms/migration.sql
+DO $$
+BEGIN
+  IF (SELECT count(*) FROM "PublicSearchPlacement") <> 199 OR EXISTS (
+    SELECT 1 FROM refreshed_versions v
+    JOIN "PublicSearchSource" s USING (path) JOIN "PublicSearchDocument" d USING (path)
+    WHERE v.source_version <> s.xmin::text OR v.document_version <> d.xmin::text
+  ) THEN
+    RAISE EXCEPTION 'An equal or older receipt rewrote a refreshed search source or document';
+  END IF;
+END $$;

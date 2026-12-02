@@ -4,12 +4,22 @@ const KEY="naksharix_mobile_access_v1";
 export class MobileAuthError extends Error {
   constructor(message:string,readonly status:number){super(message);this.name="MobileAuthError";}
 }
+const sessionListeners=new Set<(token:string|null)=>void>();
+export function onMobileSessionChange(listener:(token:string|null)=>void){
+  sessionListeners.add(listener);
+  return ()=>{sessionListeners.delete(listener);};
+}
+function announceSession(token:string|null){for(const listener of sessionListeners)listener(token);}
 export const savedAccessToken=()=>SecureStore.getItemAsync(KEY);
 export async function saveAccessToken(token:string){
   if(!/^[A-Za-z0-9_.-]{90,1500}$/.test(token))throw new MobileAuthError("Invalid mobile session.",0);
   await SecureStore.setItemAsync(KEY,token);
+  announceSession(token);
 }
-export const deleteAccessToken=()=>SecureStore.deleteItemAsync(KEY);
+export async function deleteAccessToken(){
+  try{await SecureStore.deleteItemAsync(KEY);}
+  finally{announceSession(null);}
+}
 export async function mobileRequest<T>(path:string,opts:{
   method?:"GET"|"POST"|"PATCH";body?:unknown;token?:string;signal?:AbortSignal
 }={}):Promise<T>{

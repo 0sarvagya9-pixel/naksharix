@@ -11,6 +11,16 @@
       "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
       "text": "Pilih file teks-kanggo-kanggo (.txt) nganti 1500 byte.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.chatStatus.paidReview": {
+      "sourceSha256": "3d75b903cc5a4d3a66949da79c138e14f231ebab31ea5a4df33a5d7f7de654d5",
+      "text": "Sadurunge milih wangsulan mbayar liyane, priksa saldo kredit sing wis dianyari lan riwayat pambayaran sampeyan. Layar iki ora bisa mesthekake apa panjaluk sing mandheg mau wis nganggo kredit.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.noPayment": {
+      "sourceSha256": "4afb7874e847110d3ef1b1698ef52adebbcfe1731d4175372d5be3988ed50a89",
+      "text": "Durung ana pambayaran sing ditampa. Tim kita bakal mesthekake apa produke bisa dikirim, pira ongkos kurir sing nyata, lan pajak sing ditrapake sadurunge sampeyan mbayar. Priksa rincian biaya pungkasan ing My Orders.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

@@ -205,9 +205,23 @@ def protected_tokens_match(unit, result):
 
 
 REJECTED_VARIANTS = {}
+QUALIFIED_SIGN_ALTERNATIVES = {}
 for rejected_variant in read(Path(__file__).with_name("localization-rejected-variants.json")):
     variant_key = tuple(rejected_variant[k] for k in ("locale", "id", "sourceSha256"))
     REJECTED_VARIANTS.setdefault(variant_key, set()).add(rejected_variant["draftSha256"])
+    if "replacementSha256" in rejected_variant:
+        if not variant_key[1].startswith("zodiac.") or rejected_variant["errorClass"]!="DIFFERENT_REFERENT_VERIFIED":
+            raise ValueError("Qualified lexical alternative requires exact sign evidence")
+        QUALIFIED_SIGN_ALTERNATIVES.setdefault(variant_key,set()).add(rejected_variant["replacementSha256"])
+
+
+def known_sign_dispute(locale, unit, candidates):
+    key = (locale, unit.get("id"), unit.get("sourceSha256"))
+    accepted = QUALIFIED_SIGN_ALTERNATIVES.get(key, set())
+    if len(accepted) != 1 or not candidates or not all(isinstance(s, str) for s in candidates):
+        return False
+    known = REJECTED_VARIANTS[key] | accepted
+    return all(sha_text(s) in known for s in candidates)
 
 
 def valid(unit, result, locale):
@@ -325,6 +339,10 @@ def self_test():
     assert valid({"source":"Degree"}, "ଡିଗ୍ରୀunit-format", "or") == "TEMPLATE_CONTAMINATION"
     assert valid({"source":"Your refund is pending"}, "@ info: status", "oc") == "TRANSLATOR_CONTEXT_AS_COPY"
     assert valid({"source":"Your refund is pending"}, "@ item Calendar system", "ha") == "TRANSLATOR_CONTEXT_AS_COPY"
+    sign = {"id":"zodiac.cancer","source":"Cancer","sourceSha256":sha_text("Cancer")}
+    assert known_sign_dispute("my",sign,["ကရကဋ်","သားအိမ်ခေါင်းကင်ဆာ"])
+    assert not known_sign_dispute("my",sign,["ကရကဋ်","အခြား"])
+    assert not known_sign_dispute("my",{**sign,"sourceSha256":"stale"},["ကရကဋ်"])
     assert quality_exclusion({"source":"Order status"}, "contact@example.com", "oc") is None
     assert valid({"source":"Premium report"}, "Name=Праглядальнік дакументаў KDEName", "be")=="UNRELATED_PRODUCT_TEMPLATE"
     assert valid({"source":"Order status"}, "Tangira & vendorShortName; gishya", "rw")=="UNRELATED_PRODUCT_TEMPLATE"
