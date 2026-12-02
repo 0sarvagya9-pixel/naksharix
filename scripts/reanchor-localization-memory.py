@@ -27,33 +27,71 @@ def checked_index(corpus):
     return index
 
 
-def authored_identity(unit):
+def authored_location(unit):
     if not unit["id"].startswith("authored."):
         return None
     location = re.fullmatch(r"(.+):[1-9][0-9]*", unit.get("sourceRef", ""))
     if location:
-        return (location[1], unit["sourceSha256"], unit["source"])
+        return (location[1], int(location[0].rsplit(":", 1)[1]))
     return None
 
 
-def source_map(before, after):
-    old_keys = {key: authored_identity(unit) for key, unit in before.items()}
-    new_keys = {key: authored_identity(unit) for key, unit in after.items()}
+def authored_identity(unit):
+    location = authored_location(unit)
+    if location:
+        return (location[0], unit["sourceSha256"], unit["source"])
+    return None
+
+
+def checked_contexts(root, corpus, units):
+    root = root.resolve()
+    lines_by_file = {}
+    contexts = {}
+    for key, unit in units.items():
+        location = authored_location(unit)
+        if not location:
+            continue
+        file, line = location
+        if file not in lines_by_file:
+            path = (root / file).resolve()
+            if not path.is_relative_to(root):
+                raise ValueError("Authored source path is outside its checkout")
+            source = path.read_bytes()
+            if hashlib.sha256(source).hexdigest() != corpus.get("sourceHashes", {}).get(file):
+                raise ValueError("Authored source file did not match its corpus: " + file)
+            lines_by_file[file] = source.decode("utf-8").splitlines()
+        lines = lines_by_file[file]
+        if 0 < line <= len(lines):
+            boundary = lines[max(0, line - 2):line + 1]
+            contexts[key] = (*authored_identity(unit), *boundary)
+    return contexts
+
+
+def uniquely_matched(old_keys, new_keys):
     old_counts = Counter(old_keys.values())
     new_counts = Counter(new_keys.values())
     unique_old = {value: key for key, value in old_keys.items() if value and old_counts[value] == 1}
+    return {unique_old[value]: key for key, value in new_keys.items() if value in unique_old and new_counts[value] == 1}
+
+
+def source_map(before, after, previous_contexts=None, current_contexts=None):
+    old_keys = {key: authored_identity(unit) for key, unit in before.items()}
+    new_keys = {key: authored_identity(unit) for key, unit in after.items()}
     eligible = {
         key: key
         for key, unit in before.items()
         if key in after and unit["source"] == after[key]["source"]
     }
-    for new_key, value in new_keys.items():
-        if new_key not in eligible and value in unique_old and new_counts[value] == 1:
-            eligible[unique_old[value]] = new_key
+    for evidence in (
+        uniquely_matched(old_keys, new_keys),
+        uniquely_matched(previous_contexts or {}, current_contexts or {}),
+    ):
+        used = set(eligible.values())
+        eligible.update({old: new for old, new in evidence.items() if old not in eligible and new not in used})
     return eligible
 
 
-def reanchor(previous_corpus, current_corpus, source_dir, output_dir):
+def reanchor(previous_corpus, current_corpus, source_dir, output_dir, previous_root=None, current_root=None):
     previous = checked_index(previous_corpus)
     current = checked_index(current_corpus)
     old_digest = previous_corpus["corpusSha256"]
@@ -61,7 +99,11 @@ def reanchor(previous_corpus, current_corpus, source_dir, output_dir):
     locales = set(current_corpus["targetLocales"])
     if locales != set(previous_corpus["targetLocales"]):
         raise ValueError("Localization scope changed")
-    anchors = source_map(previous, current)
+    if (previous_root is None) != (current_root is None):
+        raise ValueError("Both exact source checkouts are needed for context matching")
+    previous_contexts = checked_contexts(previous_root, previous_corpus, previous) if previous_root else None
+    current_contexts = checked_contexts(current_root, current_corpus, current) if current_root else None
+    anchors = source_map(previous, current, previous_contexts, current_contexts)
     renamed = {old for old, new in anchors.items() if old != new}
     output_dir.mkdir(parents=True, exist_ok=True)
     total_drafts = total_conflicts = 0
@@ -141,7 +183,11 @@ def self_test():
         assert list(rows["entries"]) == list(rows["conflicts"]) == ["authored.id6"]
         assert rows["conflicts"]["authored.id6"]["sourceSha256"] == digest("Home")
         assert rows["corpusSha256"] == changed["corpusSha256"] and rows["releaseAuthorized"] is False
-    print("LOCALIZATION_REANCHOR_PASS (source hashes, moved lines, changed text, changed file, ambiguous duplicate)")
+    old_contexts = {"authored.id4": ("Action", "reports route"), "authored.id5": ("Action", "checkout route")}
+    new_contexts = {"authored.id9": ("Action", "checkout route")}
+    anchors = source_map(checked_index(original), checked_index(changed), old_contexts, new_contexts)
+    assert anchors.get("authored.id5") == "authored.id9" and "authored.id4" not in anchors
+    print("LOCALIZATION_REANCHOR_PASS (source hashes, moved lines, changed text, changed file, ambiguous duplicate, exact context)")
 
 
 if __name__ == "__main__":
@@ -150,11 +196,13 @@ if __name__ == "__main__":
     parser.add_argument("--current-corpus", type=Path)
     parser.add_argument("--draft-dir", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--previous-root", type=Path)
+    parser.add_argument("--current-root", type=Path)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
         self_test()
     elif args.previous_corpus and args.current_corpus and args.draft_dir and args.out:
-        print(json.dumps(reanchor(load(args.previous_corpus), load(args.current_corpus), args.draft_dir, args.out)))
+        print(json.dumps(reanchor(load(args.previous_corpus), load(args.current_corpus), args.draft_dir, args.out, args.previous_root, args.current_root)))
     else:
         parser.error("Previous corpus, current corpus, draft directory and output are required")

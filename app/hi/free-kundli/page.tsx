@@ -32,7 +32,7 @@ export default function FreeKundliHindiPage() {
     <div className="star-field">
       <Section>
         <JsonLd id="free-kundli-hi-schema" data={schema} />
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">फ्री कुंडली</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-accent-copy">फ्री कुंडली</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black">ऑनलाइन फ्री जन्म कुंडली</h1>
         <p className="mt-4 max-w-3xl naksh-muted-text">
           नाम, जन्म तारीख, जन्म समय और जन्म स्थान की जानकारी देकर कुंडली संबंधी विवरण देखें।
@@ -76,7 +76,7 @@ export default function FreeKundliHindiPage() {
           </div>
         </section>
         <OptionalReportNextStep reportSlug="premium-kundli" locale="hi" />
-        <SeoInternalLinks title="कुंडली और ज्योतिष के अन्य उपयोगी पेज" />
+        <SeoInternalLinks title="कुंडली और ज्योतिष के अन्य उपयोगी पेज" inverseText />
       </Section>
     </div>
   );

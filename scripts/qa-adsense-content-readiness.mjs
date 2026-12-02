@@ -20,8 +20,13 @@ assert.ok(calendar.includes("New Naksharix Puja bookings and online Puja payment
   "The date-planning calendar must not promise unavailable booking services");
 assert.ok(!calendar.includes('href="/puja-enquiry"'),
   "The calendar must not funnel visitors to a disabled enquiry");
-assert.ok(nav.includes('Link href="/learn">{locale === "hi"'),
-  "The homepage learning promo must point to a genuinely available resource");
+assert.ok(nav.includes('href={locale === "hi" ? navHref("/learn/kundli-explained") : "/learn"}') &&
+  nav.includes('publishedDestinationForLocale(path, "hi")'),
+  "The homepage learning promo must target the English library and map Hindi to a published guide");
+assert.ok(read("app/learn/page.tsx").includes("/learn/kundli-explained") &&
+  read("app/[language]/learn/kundli-explained/page.tsx").includes("generateStaticParams") &&
+  read("lib/kundli-education.ts").includes('"hi": {'),
+  "The learning library and the Hindi Kundli guide must both exist");
 
 const h1Count = source => [...source.matchAll(/<h1\b/g)].length;
 assert.equal(h1Count(home), 1, "Primary homepage section needs exactly one H1");

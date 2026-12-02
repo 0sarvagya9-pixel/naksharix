@@ -76,7 +76,7 @@ jobs:
           test "$(git -C localization-prior-source rev-parse HEAD)" = "${{ steps.historical.outputs.revision }}"
           (cd localization-prior-source && node scripts/build-localization-corpus.mjs --out "$RUNNER_TEMP/historical/prior-corpus.json")
           python scripts/reanchor-localization-memory.py --self-test
-          python scripts/reanchor-localization-memory.py --previous-corpus "$RUNNER_TEMP/historical/prior-corpus.json" --current-corpus "$RUNNER_TEMP/prepared/corpus.json" --draft-dir "$RUNNER_TEMP/historical/scoped-review-memory" --out "$RUNNER_TEMP/historical/reanchored"
+          python scripts/reanchor-localization-memory.py --previous-corpus "$RUNNER_TEMP/historical/prior-corpus.json" --current-corpus "$RUNNER_TEMP/prepared/corpus.json" --previous-root localization-prior-source --current-root . --draft-dir "$RUNNER_TEMP/historical/scoped-review-memory" --out "$RUNNER_TEMP/historical/reanchored"
       - name: Reconcile source-bound seed memory
         run: |
           python scripts/reconcile-scoped-localization.py --self-test
