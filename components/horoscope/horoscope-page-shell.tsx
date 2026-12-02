@@ -12,7 +12,7 @@ import { getHoroscopeContent, getHoroscopeOptions } from "@/lib/horoscope/conten
 import type { HoroscopePageKind } from "@/lib/horoscope/types";
 import type { Locale } from "@/lib/i18n";
 
-export function HoroscopePageShell({ kind }: { kind: HoroscopePageKind }) {
+export function HoroscopePageShell({ kind, questions }: { kind: HoroscopePageKind; questions?: ReadonlyArray<{question: string; answer: string}> }) {
   const { locale } = useLanguage();
   const config = horoscopePageConfig[kind];
   const options = useMemo(() => getHoroscopeOptions(kind), [kind]);
@@ -179,6 +179,17 @@ export function HoroscopePageShell({ kind }: { kind: HoroscopePageKind }) {
             </div>
           </CardContent>
         </Card>
+        {locale === "en" && questions && <section className="mt-8 max-w-3xl">
+          <h2 className="font-cinzel text-2xl font-bold">Reading this horoscope</h2>
+          <dl>{questions.map(({question, answer}) => <div key={question} className="mt-4">
+            <dt className="font-semibold">{question}</dt>
+            <dd className="mt-1 leading-7">{answer}</dd>
+          </div>)}</dl>
+          {kind === "daily" && <p className="mt-4 flex flex-wrap gap-4 underline">
+            <Link href="/hi/aaj-ka-rashifal" hrefLang="hi" lang="hi">आज का राशिफल</Link>
+            <Link href="/weekly-love-horoscope">Weekly love horoscope</Link>
+          </p>}
+        </section>}
       </Section>
     </div>
   );

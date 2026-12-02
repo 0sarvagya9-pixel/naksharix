@@ -37,6 +37,10 @@ for (const [en, hi] of pairs) {
     const foundHtml = html.match(/<html[^>]*\blang="([^"]+)"/i);
     assert.ok(foundHtml, "HTML lang missing: " + path);
     assert.equal(foundHtml[1], locale, "SSR HTML language not tied to URL: " + path);
+    const socialLocale = locale === "hi" ? "hi_IN" : "en_IN";
+    const alternateSocialLocale = locale === "hi" ? "en_IN" : "hi_IN";
+    assert.ok(html.includes('property="og:locale" content="' + socialLocale + '"'), "Incorrect share-card language: " + path);
+    assert.ok(html.includes('property="og:locale:alternate" content="' + alternateSocialLocale + '"'), "Missing published share-card alternate: " + path);
     if (path === "/" || path === "/hi") {
       const navigation = html.match(/<nav\b[^>]*aria-label="Primary navigation"[^>]*>([\s\S]*?)<\/nav>/i)?.[1];
       assert.ok(navigation, "Missing server-rendered primary navigation: " + path);
@@ -78,6 +82,7 @@ for (const locale of nativeGuides) {
       /<meta[^>]+name="robots"[^>]+content="follow,\s*noindex"/i.test(html),
       "Unreviewed language must be noindex: " + locale);
     assert.ok(!links.some((tag) => nativeGuides.some((code) => langValue(tag, code))), "Draft published alternate links");
+    assert.ok(!html.includes('property="og:locale:alternate"'), "Draft advertises a share-card language alternate");
   }
 }
 const sellers = await fetch(base + "/ads.txt");

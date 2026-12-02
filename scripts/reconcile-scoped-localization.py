@@ -32,6 +32,36 @@ def canonical_alternate(unit,text,reason):
             and len(text)<=max(80,len(unit["source"])*8)
             and mt.protected(text)==mt.protected(unit["source"]))
 
+def quarantine_birth_field_collision(units, entries, conflicts):
+    """Date and clock time distinguish two PDF input fields in the same table."""
+    date_id = "pdf.kundliServer.dob"
+    time_id = "pdf.kundliServer.tob"
+    if date_id not in units or time_id not in units:
+        return
+    if (units[date_id]["source"], units[time_id]["source"]) != ("Date of Birth", "Time of Birth"):
+        return
+
+    def current_candidate(uid):
+        if uid in entries:
+            return entries[uid]["text"]
+        candidates = conflicts.get(uid, {}).get("candidates", [])
+        return candidates[0] if len(candidates) == 1 else None
+
+    date_text, time_text = current_candidate(date_id), current_candidate(time_id)
+    if not date_text or not time_text:
+        return
+    def comparable(text):
+        return " ".join(unicodedata.normalize("NFC", text).casefold().split())
+    if comparable(date_text) != comparable(time_text):
+        return
+    for uid, text in ((date_id, date_text), (time_id, time_text)):
+        entries.pop(uid, None)
+        row = conflicts.setdefault(uid, {"sourceSha256": units[uid]["sourceSha256"]})
+        row["candidates"] = sorted({*row.get("candidates", []), text})
+        row["existingRetained"] = False
+        row["classification"] = "BIRTH_DATE_TIME_LABEL_COLLISION"
+
+
 def merge(corpus,registry,seed_dir,folders,out):
     units=corpus["units"]
     if corpus.get("schemaVersion")!=1 or mt.sha_text(json.dumps(units,ensure_ascii=False,separators=(",",":")))!=corpus["corpusSha256"]:
@@ -104,7 +134,7 @@ def merge(corpus,registry,seed_dir,folders,out):
             if not u or not isinstance(entry,dict) or entry.get("sourceSha256")!=u["sourceSha256"] or not isinstance(entry.get("text"),str) or not entry["text"].strip() or mt.protected(entry["text"])!=mt.protected(u["source"]) or not mt.regional_script_valid(u["source"],entry["text"],code):
                 rejects+=1;continue
             entries[uid]={"sourceSha256":u["sourceSha256"],"text":entry["text"],"reviewStatus":"SOURCE" if code=="en" else "DRAFT_NATIVE_REVIEW_REQUIRED"}
-        seed_count=len(entries)
+        seeded_ids=set(entries)
         conflicts={}
         for uid,choices in pools[code].items():
             unit=byid[uid]
@@ -148,6 +178,8 @@ def merge(corpus,registry,seed_dir,folders,out):
                 else:
                     conflict["classification"]="POSSIBLE_CANONICAL_PLACEHOLDER"
             conflicts[uid]=conflict
+        quarantine_birth_field_collision(byid,entries,conflicts)
+        seed_count=len(seeded_ids.intersection(entries))
         missing=[u["id"] for u in units if u["id"] not in entries]
         confirmed=sum(row.get("classification")=="CANONICAL_PLACEHOLDER_ONLY" for row in conflicts.values())
         possible=sum(row.get("classification")=="POSSIBLE_CANONICAL_PLACEHOLDER" for row in conflicts.values())
@@ -206,7 +238,26 @@ def self_test():
         assert r["conflicts"]==0 and r["missing"]==0
         assert mt.read(replay/"de.json")["entries"]["public.home"]["text"]=="Zu Hause am Café"
     test_placeholder_evidence()
+    test_birth_field_collision()
     print("SCOPED_RECONCILIATION_PASS (merge, replay, legacy, stale, Unicode, unresolved and placeholder provenance)")
+
+def test_birth_field_collision():
+    date, clock = "pdf.kundliServer.dob", "pdf.kundliServer.tob"
+    units = {date:{"source":"Date of Birth"}, clock:{"source":"Time of Birth"}}
+    for u in units.values():
+        u["sourceSha256"] = mt.sha_text(u["source"])
+    entries = {date:{"text":"Fecha de nacimiento"}, clock:{"text":"Fecha de nacimiento"}}
+    conflicts = {}
+    quarantine_birth_field_collision(units, entries, conflicts)
+    assert not entries and set(conflicts) == {date, clock}
+    snapshot = json.dumps(conflicts, sort_keys=True)
+    quarantine_birth_field_collision(units, entries, conflicts)
+    assert json.dumps(conflicts, sort_keys=True) == snapshot
+    entries = {date:{"text":"Fecha de nacimiento"}, clock:{"text":"Hora de nacimiento"}}
+    conflicts = {}
+    quarantine_birth_field_collision(units, entries, conflicts)
+    assert len(entries)==2 and not conflicts
+
 
 def test_placeholder_evidence():
     units=[{"id":"core.puja","source":"Puja","sourceSha256":mt.sha_text("Puja")}]

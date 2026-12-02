@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import htmlParser from "next/dist/compiled/node-html-parser/index.js";
 
 const file = process.argv[2];
 if (!file) throw new Error("Usage: node scripts/seo/qa_inventory_research.mjs INVENTORY.json");
@@ -44,8 +45,11 @@ assert.ok(inventory.candidates.some(candidate => candidate.text === "आज क�
   && topics.get(candidate.topic).targets.hi === "/hi/aaj-ka-rashifal"));
 for (const candidate of inventory.candidates.filter(row => row.intent === "voice")) {
   assert.ok(candidate.text.endsWith("?"));
-  assert.ok(readFileSync(resolve(candidate.evidence), "utf8").includes(candidate.text));
+  const spelling = candidate.sourceSpelling ?? candidate.text;
+  assert.ok(readFileSync(resolve(candidate.evidence), "utf8").includes(spelling));
+  if (candidate.sourceSpelling) assert.equal(htmlParser.parse(spelling).text, candidate.text);
 }
+assert.ok(inventory.candidates.some(item => item.topic === "page:panchang" && item.text === "Why does today's Panchang change by city?"));
 assert.ok(inventory.candidates.some(candidate => candidate.intent === "regional"
   && candidate.locale === "hi" && topics.get(candidate.topic).targets.hi === "/hi/kumbh-mela-2027"));
 console.log("SEO_RESEARCH_QA=PASS");

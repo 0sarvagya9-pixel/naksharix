@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "pl",
+  "corpusSha256": "3b7e21b4d5580c13446fbaf4635497363799042ec38cc232aadc1b0fb4b19940",
+  "sourceCommit": "3ab663ffbfb67614ce284da013f8250a1def7d9d",
+  "method": "Project-authored proposals for two PDF fields with previously colliding labels",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "entries": {
+    "pdf.kundliServer.dob": {
+      "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+      "text": "Data urodzenia",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliServer.tob": {
+      "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+      "text": "Godzina urodzenia",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

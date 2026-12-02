@@ -65,7 +65,8 @@ const callback={razorpay_order_id:"order_synthetic",razorpay_payment_id:"pay_syn
 const payload={purpose:"AI_CREDITS",intent:"23edb317-aa98-444f-9f22-6e4876d6044c",version:"synthetic",units:10,pricePaise:30000,termsVersion:"ai-credit-response-v1"};
 const responses={"/api/auth/me":{body:{data:{user:{id:"synthetic-user",role:"USER"}}}},"/api/payments/razorpay/order":{body:order},"/api/payments/razorpay/verify":{body:{data:{payment}}}};
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"],...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
-const page=await browser.newPage();const errors=[];page.on("pageerror",error=>errors.push(error.message));
+const context=await browser.newContext();
+const page=await context.newPage();const errors=[];page.on("pageerror",error=>errors.push(error.message));
 await page.route("**/*",route=>route.fulfill({status:200,contentType:"text/html",body:'<!doctype html><html><body><div id="root"></div></body></html>'}));
 let cases=0;
 async function mount(locale,view="checkout",overrides={},extra={}){
@@ -125,7 +126,31 @@ try{
  const hindi=await page.evaluate(()=>window.copyFor('hi'));await expect(subject.locator('[aria-live="polite"]')).toHaveText(hindi.payment.pending);
  let refreshes=await page.evaluate(()=>window.caseState.refreshes);assert.equal(refreshes.length,1);assert.match(refreshes[0].cookie,/naksharix-language=hi(?:;|$)/);assert.equal(refreshes[0].language,'hi');
  await page.evaluate(()=>window.changeLocale('hi'));assert.equal(await page.evaluate(()=>window.caseState.refreshes.length),1);
- await page.evaluate(()=>window.dispatchEvent(new StorageEvent('storage',{key:'naksharix-language',newValue:'hinglish'})));await expect(page.locator('[data-locale]')).toHaveText('hinglish');assert.equal(await page.evaluate(()=>window.caseState.refreshes.length),1);cases++;
+ const sibling=await context.newPage();
+ try{
+  await sibling.route("https://customer-ui.test/sibling",route=>route.fulfill({
+   status:200,contentType:"text/html",body:"<!doctype html><title>Sibling tab</title>"
+  }));
+  await sibling.goto("https://customer-ui.test/sibling");
+  // A separate tab shares storage and cookies but has its own document and router.
+  await sibling.evaluate(()=>{
+   document.cookie="naksharix-language=hinglish; path=/; SameSite=Lax; Secure";
+   localStorage.setItem("naksharix-language","hinglish");
+  });
+  await expect(page.locator("[data-locale]")).toHaveText("hinglish");
+  refreshes=await page.evaluate(()=>window.caseState.refreshes);
+  assert.equal(refreshes.length,2,"a sibling language switch must refresh server-rendered copy once");
+  assert.equal(refreshes[1].language,"hi-Latn");
+  assert.match(refreshes[1].cookie,/naksharix-language=hinglish(?:;|$)/);
+  await expect(subject.locator('[aria-live="polite"]')).toHaveText((await page.evaluate(()=>window.copyFor("hinglish"))).payment.pending);
+  await page.evaluate(()=>window.addEventListener("storage",event=>{
+   window.observedStorageKey=event.key;
+  },{once:true}));
+  await sibling.evaluate(()=>localStorage.setItem("checkout-display-mode","compact"));
+  await expect.poll(()=>page.evaluate(()=>window.observedStorageKey)).toBe("checkout-display-mode");
+  assert.equal(await page.evaluate(()=>window.caseState.refreshes.length),2,"unrelated storage must not refresh checkout");
+  cases++;
+ }finally{await sibling.close();}
  await mount('en');await start();await expect.poll(()=>page.evaluate(()=>window.caseState.openCount)).toBe(1);await page.evaluate(()=>window.changeLocale('hi'));await expect(page.locator('[data-locale]')).toHaveText('hi');await confirm();await expect(page.getByRole('status')).toContainText(hindi.payment.verifiedNotice);cases++;
  await mount('en','notice');assert.equal(await page.evaluate(()=>{document.cookie='naksharix-language=unsupported; path=/';document.documentElement.lang='en';return window.currentLocale();}),'en');
  assert.equal(await page.evaluate(()=>{document.documentElement.lang='hi';return window.currentLocale();}),'hi');cases++;

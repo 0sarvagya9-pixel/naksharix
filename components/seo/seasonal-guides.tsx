@@ -33,9 +33,25 @@ export function SeasonalGuide({guide,locale}:{guide:Guide;locale:Locale}) {
       </header>
       <div className="mt-7 space-y-6">
         {guide==="kumbh"?<section className={panel}>
-          <h2 className="text-2xl font-bold text-[#70283d]">{hi?"कुंभ मेला 2027 की प्रमुख तिथियाँ":"Kumbh Mela 2027 key dates"}</h2>
+          <h2 id="kumbh-calendar" className="text-2xl font-bold text-[#70283d]">{hi?"कुंभ मेला 2027 की प्रमुख तिथियाँ":"Nashik and Trimbakeshwar Amrut Snan dates"}</h2>
           <p className="mt-3 text-sm leading-7">{hi?"प्रकाशित आधिकारिक तिथियाँ व्यक्तिगत पूजा की आरक्षित समय-सारणी नहीं हैं।":"Published calendar dates are not reserved individual ceremony times."}</p>
-          <div className="mt-4 overflow-x-auto"><table className="w-full border-collapse text-left text-sm"><thead className="bg-[#f5e8d9]"><tr>{(hi?["तिथि","आयोजन","स्थान"]:["Date","Event","Location"]).map(x=><th key={x} className="p-3">{x}</th>)}</tr></thead><tbody>{kumbhGuideDates.map(row=><tr key={row.date} className="border-b border-[#ead9c2]"><td className="p-3 whitespace-nowrap"><time dateTime={row.date}>{dateLabel(row.date,locale)}</time></td><td className="p-3">{hi?row.hi:row.en}</td><td className="p-3">{hi?row.placeHi:row.placeEn}</td></tr>)}</tbody></table></div>
+          <div className="mt-4 overflow-x-auto">
+            <table aria-labelledby="kumbh-calendar" className="w-full border-collapse text-left text-sm">
+              <thead className="bg-[#f5e8d9]"><tr>
+                {(hi ? ["तिथि", "आयोजन", "स्थान"] : ["Date", "Event", "Location"]).map(label =>
+                  <th key={label} scope="col" className="p-3">{label}</th>)}
+              </tr></thead>
+              <tbody>{kumbhGuideDates.map(row => (
+                <tr key={row.date} id={`kumbh-${row.date}`} className="scroll-mt-24 border-b border-[#ead9c2]">
+                  <th scope="row" className="p-3 whitespace-nowrap font-medium">
+                    <a href={`#kumbh-${row.date}`} className={linkClass}><time dateTime={row.date}>{dateLabel(row.date, locale)}</time></a>
+                  </th>
+                  <td className="p-3">{hi ? row.hi : row.en}</td>
+                  <td className="p-3">{hi ? row.placeHi : row.placeEn}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
           <p className="mt-4"><a href={seasonalSources.kumbhCalendar} target="_blank" rel="noopener noreferrer" className={linkClass}>{hi?"आधिकारिक स्नान कैलेंडर":"Official Snan calendar"}</a>{" · "}<a href={seasonalSources.kumbhSchedule} target="_blank" rel="noopener noreferrer" className={linkClass}>{hi?"आधिकारिक समय-सारणी":"Official schedule"}</a></p>
         </section>:null}
         {calendar?<section className={panel}>

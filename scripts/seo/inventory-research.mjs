@@ -156,11 +156,11 @@ export function addEditorialCandidates({
       const locale = route.startsWith("/hi") ? "hi" : "en";
       const file = `app${route}/page.tsx`;
       const seen = new Set();
-      for (const phrase of visibleHeadings(file)) {
+      for (const { phrase, sourceSpelling } of visibleHeadings(file)) {
         const normalized = normalize(phrase);
         if (!naturalPhrase(phrase) || seen.has(normalized) || !phrase.endsWith("?")) continue;
         seen.add(normalized);
-        addCandidate(topic, locale, phrase, "question", voiceQuestion.test(phrase) ? "voice" : "conversational", file);
+        addCandidate(topic, locale, phrase, "question", voiceQuestion.test(phrase) ? "voice" : "conversational", file, sourceSpelling);
       }
     }
   }

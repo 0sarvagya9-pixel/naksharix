@@ -36,9 +36,9 @@ export default function LoShuGridCalculatorPage() {
             </p>
           </div>
           <div>
-            <h3 className="text-lg font-semibold">Worked example: 19 October 1992</h3>
+            <h3 className="text-lg font-semibold">Lo Shu grid missing and repeated digits</h3>
             <p className="mt-3 text-sm leading-7 text-[#525866]">
-              The date 19-10-1992 contains three 1s, one 2 and three 9s.
+              For a birth date of 19 October 1992, the digits 19-10-1992 contain three 1s, one 2 and three 9s.
               The zero is excluded. In this example, numbers 3, 4, 5, 6, 7 and 8
               are absent. Repeated digits appear with their counts; the grid
               does not create extra numbers that were not in the date.

@@ -1,7 +1,9 @@
 {
   "schemaVersion": 1,
-  "priorArtifactId": 15571866136,
-  "priorRun": 46808494615,
-  "reason": "Resume missing source units from the verified 140-language reconciliation and retain unresolved review conflicts",
+  "priorArtifactId": 15576184794,
+  "priorRun": 46816319446,
+  "priorArtifactSha256": "16b728deca4d85709f1aa7944315aee4b8d62416e4277cf6ed19cde254dcff38",
+  "priorRevision": "d371d582cb028580879a404b273dda73fe03e826",
+  "reason": "Continue from all 15 completed public shards and three Indic shards; rebind the exact verified aggregate and retain disputed candidates for review.",
   "releaseAuthorized": false
 }

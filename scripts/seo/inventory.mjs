@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
+import htmlParser from "next/dist/compiled/node-html-parser/index.js";
 import { inScopeLanguageRegistry } from "../../lib/global-languages.mjs";
 import { addEngineConcepts, addEditorialCandidates } from "./inventory-research.mjs";
 
@@ -80,9 +81,18 @@ function visibleHeadings(file) {
   const headings = [];
   function visit(node) {
     if (ts.isJsxElement(node) && /^(?:h[1-3]|dt|summary)$/.test(node.openingElement.tagName.getText())) {
-      const copy = node.children.map(child => ts.isJsxText(child) ? child.text
-        : ts.isJsxExpression(child) && child.expression && ts.isStringLiteral(child.expression) ? child.expression.text : null);
-      if (copy.every(item => item !== null)) headings.push(copy.join("").replace(/\s+/g, " ").trim());
+      const copy = node.children.map(child => {
+        if (ts.isJsxText(child)) return { raw: child.text, rendered: htmlParser.parse(child.text).text };
+        if (ts.isJsxExpression(child) && child.expression && ts.isStringLiteral(child.expression)) {
+          return { raw: child.expression.text, rendered: child.expression.text };
+        }
+        return null;
+      });
+      if (copy.every(Boolean)) {
+        const joined = field => copy.map(item => item[field]).join("").replace(/\s+/g, " ").trim();
+        const phrase = joined("rendered"), original = joined("raw");
+        if (phrase) headings.push({ phrase, sourceSpelling: phrase !== original ? original : undefined });
+      }
     }
     ts.forEachChild(node, visit);
   }
@@ -114,8 +124,10 @@ function addTopic(id, kind, label, evidence, { availability = "reference", targe
   return topic;
 }
 
-function addCandidate(topic, locale, text, kind = "canonical", intent = "informational", evidence = topic.evidence) {
-  if (typeof text === "string" && text.trim()) candidates.push({ topic: topic.id, locale, text, kind, intent, evidence });
+function addCandidate(topic, locale, text, kind = "canonical", intent = "informational", evidence = topic.evidence, sourceSpelling) {
+  if (typeof text === "string" && text.trim()) candidates.push({
+    topic: topic.id, locale, text, kind, intent, evidence, ...(sourceSpelling && { sourceSpelling })
+  });
 }
 
 function addNames(topic, names, intent) {
@@ -299,7 +311,7 @@ for (const name of data(nakshatraFile).nakshatras) {
   if (name === "Shatabhisha") {
     const guideFile = "components/seo/shatabhisha-guide.tsx";
     const heading = "The four Shatabhisha padas";
-    if (!visibleHeadings(guideFile).includes(heading)) throw new Error("Shatabhisha editorial passage is missing");
+    if (!visibleHeadings(guideFile).some(item => item.phrase === heading)) throw new Error("Shatabhisha editorial passage is missing");
     topic.attributes = { ...topic.attributes, editorialIndexStatus: "noindex_pending_review", editorialSource: guideFile };
     addCandidate(topic, "en", heading, "intent_phrase", "informational", guideFile);
   }

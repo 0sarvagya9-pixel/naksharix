@@ -10,12 +10,7 @@ export type LanguagePreview = {code:string;direction:"ltr"|"rtl";nativeName:stri
 const packs:Readonly<Record<string,CorePreviewCopy>> = core.packs;
 const signs:Readonly<Record<string,Record<ZodiacSlug,string>>> = zodiac.packs;
 
-/** Draft translations are opt-in on preview/local environments only. Never
- * change the full production locale allowlist or the PDF/report language. */
-export function languagePreviewEnabled() {
-  return process.env.VERCEL_ENV !== "production" &&
-    (process.env.VERCEL_ENV === "preview" || process.env.GLOBAL_LANGUAGE_PREVIEW === "true" || process.env.NODE_ENV === "development");
-}
+export { languagePreviewEnabled } from "./preview-availability";
 
 export function corePreviewCodes():string[] {
   return Object.keys(packs).filter(code=>!existingLocale(code)&&!isDeferredLanguage(code)&&Boolean(findLanguage(code)));

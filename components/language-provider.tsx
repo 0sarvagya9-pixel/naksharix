@@ -86,8 +86,8 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
       : documentLanguage;
     if (persist) {
       setHasManualPreference(true);
-      try { window.localStorage.setItem("naksharix-language", nextLocale); } catch { /* storage unavailable */ }
       document.cookie = `naksharix-language=${nextLocale}; path=/; max-age=31536000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
+      try { window.localStorage.setItem("naksharix-language", nextLocale); } catch { /* storage unavailable */ }
       window.dispatchEvent(new CustomEvent("naksharix-language-change", { detail: nextLocale }));
     }
   }, [documentLanguage]);
@@ -153,8 +153,8 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
   const resetLocale=useCallback(()=>{
     clearPreview();
     manualEpoch.current++;
-    try{window.localStorage.removeItem("naksharix-language");}catch{/* storage unavailable */}
     document.cookie="naksharix-language=; path=/; max-age=0; SameSite=Lax"+(window.location.protocol==="https:"?"; Secure":"");
+    try{window.localStorage.removeItem("naksharix-language");}catch{/* storage unavailable */}
     setHasManualPreference(false);
     setPreferenceSync("local");
     saveAccountPreference(null);

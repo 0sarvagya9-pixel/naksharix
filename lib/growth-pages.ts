@@ -70,8 +70,8 @@ export const growthPages: Record<string, GrowthPage> = {
     intro: "Choose your zodiac sign, category, period, and language to get a clean daily horoscope without raw JSON or technical output.",
     ctas: [{ label: "Open Horoscope", href: "/horoscope" }, { label: "All Signs Today", href: "/horoscope/all-signs/today" }],
     faqs: [
-      { question: "Can I read horoscope in Hindi?", answer: "Yes. Hindi output uses Devanagari text, not Roman Hindi." },
-      { question: "Can I choose love or career?", answer: "Yes. Categories include general, love, career, finance, health, education, family, and travel." }
+      { question: "Can I read horoscope in Hindi?", answer: "The Hindi daily horoscope has its own page in Devanagari. On this page, the language selector changes the controls." },
+      { question: "Can I choose love or career?", answer: "Choose your sign and read its relationship and work sections. The weekly love horoscope gives a longer relationship reading." }
     ]
   },
   "weekly-horoscope": {
@@ -84,8 +84,8 @@ export const growthPages: Record<string, GrowthPage> = {
     intro: "Weekly horoscope helps you understand themes, timing, and practical choices across love, work, family, travel, and finance.",
     ctas: [{ label: "Explore Horoscopes", href: "/horoscope" }, { label: "Explore AI Astrologer", href: "/ai-astrologer" }],
     faqs: [
-      { question: "Is weekly horoscope personalized?", answer: "It can use zodiac and birth context when available." },
-      { question: "Can I upgrade after reading?", answer: "Yes. Premium yearly and career reports are available." }
+      { question: "Is weekly horoscope personalized?", answer: "This weekly reading changes with the sign you select. It uses no birth time or individual chart." },
+      { question: "Can I upgrade after reading?", answer: "The reading is free. The related report link shows what a separate personal report covers and its price before you request it." }
     ]
   },
   "monthly-horoscope": {
@@ -98,8 +98,8 @@ export const growthPages: Record<string, GrowthPage> = {
     intro: "Monthly horoscope gives a wider planning view with practical signals for routines, decisions, and relationships.",
     ctas: [{ label: "Explore Horoscopes", href: "/horoscope" }, { label: "View Yearly Report", href: "/reports/yearly-horoscope-report" }],
     faqs: [
-      { question: "Does it include remedies?", answer: "Yes. The generated guidance includes a gentle practical remedy." },
-      { question: "Does it show lucky details?", answer: "Yes. Horoscope results include lucky number, color, and gemstone." }
+      { question: "Does it include remedies?", answer: "The monthly reading offers practical actions in its do and avoid lists. Use them as prompts for reflection." },
+      { question: "Does it show lucky details?", answer: "For your selected sign, the monthly reading displays a symbolic colour, number and time window." }
     ]
   },
   "yearly-horoscope-2026": {

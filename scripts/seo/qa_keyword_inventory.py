@@ -13,6 +13,7 @@ from attach_localized_draft_terms import editorial_intent_matches
 from keyword_inventory import (
     SCHEMA, ingest, normal_form, prepare_inventory, read_records, report, write_chunk,
 )
+from verify_placements import Page, block_text, fields_for, robot_allows, wildcard_robots
 
 
 def candidate(text, *, topic="guide", locale="en", intent="informational"):
@@ -150,6 +151,30 @@ class KeywordInventoryTest(unittest.TestCase):
         unit["source"] = "Revised question?"
         with self.assertRaisesRegex(ValueError, "source units"):
             run()
+
+    def test_sitelink_titles_need_exact_locale_and_pinned_entity_revision(self):
+        row = {"topic": "guide", "locale": "hi", "text": "जन्म कुंडली", "kind": "external_sitelink_title",
+               "sourceSite": "hiwiki", "externalEntityId": "Q42", "revision": 7,
+               "evidence": "https://www.wikidata.org/w/index.php?title=Q42&oldid=7"}
+        out, rejected = validated_rows([row, {**row, "sourceSite": "enwiki"},
+                                       {**row, "evidence": "https://www.wikidata.org/wiki/Q42"}], self.locales, self.topics)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(rejected, {"unverified_language_specific_sitelink": 2})
+
+    def test_placements_use_content_without_navigation_hidden_text_or_token_substrings(self):
+        page = Page()
+        page.feed('<html lang="en"><head><title>Birth Chart</title></head><body>'
+                  '<nav><p>Secret alias</p></nav><main><h1>Birth <em>chart</em></h1>'
+                  '<p>Learn about <strong>Rashi</strong>.</p><p hidden>Secret alias</p>'
+                  '<script>Secret alias</script><p>charting</p></main></body></html>')
+        blocks = block_text(page)
+        self.assertEqual(set(fields_for("birth-chart", blocks)), {"title", "heading"})
+        self.assertEqual(fields_for("Rashi", blocks), ["page_text"])
+        self.assertEqual(fields_for("secret alias", blocks), [])
+        self.assertEqual(fields_for("chartin", blocks), [])
+        rules = wildcard_robots("User-agent: *\nAllow: /\nDisallow: /shop/orders\nAllow: /shop/orders-info$\n")
+        self.assertFalse(robot_allows("/shop/orders", rules))
+        self.assertTrue(robot_allows("/shop/orders-info", rules))
 
 
 if __name__ == "__main__":

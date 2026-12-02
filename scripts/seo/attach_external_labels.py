@@ -17,7 +17,7 @@ CREATE TABLE external_entity_label (
   external_entity TEXT NOT NULL,
   external_revision INTEGER NOT NULL CHECK (external_revision > 0),
   provenance_url TEXT NOT NULL,
-  kind TEXT NOT NULL CHECK (kind IN ('canonical','external_alias','synonym','alternate_spelling','transliteration','script_variant')),
+  kind TEXT NOT NULL CHECK (kind IN ('canonical','external_alias','external_sitelink_title','synonym','alternate_spelling','transliteration','script_variant')),
   display_text TEXT NOT NULL,
   normalized TEXT NOT NULL,
   evidence_license TEXT NOT NULL DEFAULT 'CC0-1.0',
@@ -32,7 +32,7 @@ CREATE TABLE external_entity_label (
 );
 CREATE INDEX external_entity_label_normalized ON external_entity_label (inventory_id, locale, normalized);
 """
-LABEL_KINDS = {"canonical", "external_alias", "synonym", "alternate_spelling", "transliteration", "script_variant"}
+LABEL_KINDS = {"canonical", "external_alias", "external_sitelink_title", "synonym", "alternate_spelling", "transliteration", "script_variant"}
 
 def records(path):
     lines = path.read_bytes()
@@ -69,6 +69,11 @@ def validated_rows(input_rows, locales, topics):
                        f"https://www.wikidata.org/w/index.php?title={entity_id}&oldid={revision}"}:
             rejected["unresolved_wikidata_provenance"] += 1
             continue
+        if kind == "external_sitelink_title":
+            if (not re.fullmatch(r"[a-z]{2,3}", locale) or row.get("sourceSite") != locale + "wiki"
+                    or uri != f"https://www.wikidata.org/w/index.php?title={entity_id}&oldid={revision}"):
+                rejected["unverified_language_specific_sitelink"] += 1
+                continue
         if not isinstance(text, str) or len(text) > 180 or re.search(r"[\x00-\x1f\x7f]", text):
             rejected["invalid_text_shape"] += 1
             continue
@@ -116,7 +121,7 @@ def main():
             raise ValueError("External-label inventory failed integrity")
     names = set(topic_collisions)
     coverage["externalLabelEvidence"] = {
-        "source": "Wikidata entity labels and alternative labels",
+        "source": "Wikidata labels, aliases and directly attested language-specific article titles",
         "license": "CC0-1.0",
         "receiptSha256": receipt,
         "reviewStatus": "EXTERNAL_LABEL_UNREVIEWED",

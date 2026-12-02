@@ -55,13 +55,22 @@ jobs:
           node - "$RUNNER_TEMP/prior-artifact.json" <<'NODE' >> "$GITHUB_OUTPUT"
           const assert = require('node:assert/strict');
           const artifact = require(process.argv[2]);
+          const pointer = require('./.github/localization/continue.json');
           const sha = artifact.workflow_run?.head_sha;
+          assert.equal(artifact.id, pointer.priorArtifactId);
+          assert.equal(artifact.workflow_run?.id, pointer.priorRun);
+          assert.equal(sha, pointer.priorRevision);
+          assert.match(pointer.priorArtifactSha256, /^[a-f0-9]{64}$/);
+          assert.equal(artifact.digest, 'sha256:' + pointer.priorArtifactSha256);
+          assert.equal(pointer.releaseAuthorized, false);
           assert.match(sha, /^[a-f0-9]{40}$/);
           assert.equal(artifact.name, 'scoped-language-review-evidence-' + sha);
           assert.equal(artifact.expired, false);
           console.log('revision=' + sha);
           NODE
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" > "$RUNNER_TEMP/prior-memory.zip"
+          digest="$(node -p 'require("./.github/localization/continue.json").priorArtifactSha256')"
+          echo "$digest  $RUNNER_TEMP/prior-memory.zip" | sha256sum --check --strict
           unzip -tq "$RUNNER_TEMP/prior-memory.zip"
           unzip -q "$RUNNER_TEMP/prior-memory.zip" 'scoped-review-memory/*' -d "$RUNNER_TEMP/historical"
           test -f "$RUNNER_TEMP/historical/scoped-review-memory/coverage.json"
@@ -94,7 +103,7 @@ jobs:
     timeout-minutes: 65
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 10
       matrix: ${{ fromJSON(needs.prepare-source.outputs.standard) }}
     steps:
       - uses: actions/checkout@v4

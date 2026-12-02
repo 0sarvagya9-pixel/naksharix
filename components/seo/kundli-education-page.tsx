@@ -26,7 +26,7 @@ export function KundliEducationPage({ locale }: { locale: KundliGuideLanguage })
       <JsonLd id={"kundli-education-"+locale} data={schema} />
       <Section>
         <article className="mx-auto max-w-5xl" lang={locale}>
-          <nav aria-label="Language versions" className="mb-8 flex flex-wrap gap-2">
+          <nav aria-label={locale === "hi" ? "भाषा" : "Language versions"} className="mb-8 flex flex-wrap gap-2">
             {navigationLanguages.map((code) => (
               <a key={code} href={kundliGuidePath(code)} hrefLang={code}
                 aria-current={code === locale ? "page" : undefined}

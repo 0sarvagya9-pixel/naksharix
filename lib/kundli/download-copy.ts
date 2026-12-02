@@ -6,7 +6,7 @@ const pdfErrors = {
   signInRequired: ["Sign in to download a purchased saved Kundli.", "खरीदी हुई सहेजी गई कुंडली डाउनलोड करने के लिए साइन इन करें।", "Purchased saved Kundli download karne ke liye sign in karein."],
   savedReportRequired: ["Select a purchased saved Kundli from your account.", "अपने खाते से खरीदी हुई सहेजी गई कुंडली चुनें।", "Apne account se purchased saved Kundli chunein."],
   savedReportNotFound: ["Saved report not found", "सहेजी गई रिपोर्ट नहीं मिली।", "Saved report nahi mili."],
-  entitlementRequired: ["This saved report has no verified unrefunded premium entitlement. Review Payment History before paying again.", "इस सहेजी गई रिपोर्ट के लिए सत्यापित प्रीमियम पहुँच उपलब्ध नहीं है। दोबारा भुगतान करने से पहले भुगतान इतिहास देखें।", "Is saved report ki verified Premium access available nahi hai. Dobara payment karne se pehle Payment History dekhein."],
+  entitlementRequired: ["This saved report has no verified unrefunded premium entitlement. Review Payment History before paying again.", "इस सहेजी गई रिपोर्ट के लिए ऐसी प्रीमियम पहुँच सत्यापित नहीं हुई है जिसका भुगतान वापस न किया गया हो। दोबारा भुगतान करने से पहले भुगतान इतिहास देखें।", "Is saved report ke liye aisi Premium access verify nahi hui hai jiska payment refund na hua ho. Dobara payment karne se pehle Payment History dekhein."],
   missingPayload: ["Missing kundli report payload", "कुंडली रिपोर्ट का विवरण नहीं मिला। कुंडली दोबारा बनाएँ।", "Kundli report ki details nahi mili. Kundli dobara banayein."],
   generationFailed: ["Could not generate the requested Kundli PDF. Please try again.", "कुंडली की PDF नहीं बन पाई। कृपया फिर प्रयास करें।", "Kundli ki PDF nahi ban paayi. Kripya phir try karein."]
 } satisfies Record<string, LocalizedCopy>;

@@ -60,7 +60,7 @@ def editorial_intent_matches(index, english, source_corpus, expected_digest):
     targets = defaultdict(set)
     for row in index["candidates"]:
         if row["locale"] == "en" and row["kind"] in {"question", "intent_phrase"}:
-            targets[(row["evidence"], row["text"])].add(row["topic"])
+            targets[(row["evidence"], row.get("sourceSpelling", row["text"]))].add(row["topic"])
     matches = {}
     for unit in units:
         key = unit["id"]
