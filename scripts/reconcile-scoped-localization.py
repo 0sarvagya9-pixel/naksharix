@@ -93,6 +93,251 @@ def quarantine_birth_field_collision(units, entries, conflicts):
         row["classification"] = "BIRTH_DATE_TIME_LABEL_COLLISION"
 
 
+# Project editorial correction, independently checked against actual artifact
+# 15594978165 / source artifact 15589628624. These are draft decisions, NOT
+# independent native reviewer receipts. Exact unit identity and original text
+# are mandatory; any unexamined competing translation remains unresolved.
+IMMUTABLE_DISPLAY_LITERALS = {
+  "authored.46bd1f8e9c13536e3de12ea4c0b2fa51": "Naksharix",
+  "authored.54fbf06639163c7daddab5d7facd3269": "✧ &nbsp;",
+  "authored.6bd614bbe91bd013930649469d4fe1cd": "&nbsp; ✧",
+  "authored.da4c697c8524ed5d0b3095f1b3a1cc12": "Naksharix",
+  "authored.f15639750bcf6cf812d2594173b75fc6": "Naksharix."
+}
+HI_EDITORIAL_DECISIONS = [
+  [
+    "account.workspace.portalSubtitle",
+    "Naksharix professional portal",
+    "Naksharix का पेशेवर पोर्टल",
+    []
+  ],
+  [
+    "account.workspace.userName",
+    "Naksharix User",
+    "Naksharix उपयोगकर्ता",
+    []
+  ],
+  [
+    "auth.page.applyQuestion",
+    "Want to consult on Naksharix?",
+    "क्या आप Naksharix पर परामर्श देना चाहते हैं?",
+    []
+  ],
+  [
+    "auth.page.newGuide",
+    "New guide on Naksharix?",
+    "क्या आप Naksharix पर नए मार्गदर्शक हैं?",
+    []
+  ],
+  [
+    "authored.00023d91e1885749a0c792dbff8419aa",
+    "Use tarot as a structured reflection exercise with practical questions, without treating a card draw as certain evidence of future events.",
+    "व्यावहारिक प्रश्नों के साथ टैरो का इस्तेमाल व्यवस्थित आत्मचिंतन के लिए करें; निकाले गए कार्ड को भविष्य की घटनाओं का निश्चित प्रमाण न मानें।",
+    [
+      "एक व्यवहारिक प्रश्नों के साथ एक संरचित प्रतिबिंब अभ्यास के रूप में टारो का उपयोग करें, बिना भविष्य की घटनाओं के लिए एक कार्ड ड्राइव के रूप में निश्चित सबूत के रूप में व्यवहार किए।",
+      "टारोट को व्यावहारिक प्रश्नों के साथ एक संरचित प्रतिबिंब अभ्यास के रूप में उपयोग करें, बिना किसी कार्ड ड्राइव को भविष्य की घटनाओं के निश्चित सबूत के रूप में व्यवहार किए।"
+    ]
+  ],
+  [
+    "authored.008bdfcf1dc2f0f1a36b2b64e0525f5f",
+    "Understand the traditional Ashtakoota Guna Milan total, why a score out of 36 is only one part of compatibility, and what to discuss together.",
+    "पारंपरिक अष्टकूट गुण मिलान के कुल अंक समझें, जानें कि 36 में से मिले अंक अनुकूलता का केवल एक हिस्सा क्यों हैं और आपस में किन बातों पर चर्चा करनी चाहिए।",
+    [
+      "पारंपरिक Ashtakoota Guna Milan कुल समझें, क्यों 36 से एक स्कोर केवल एक भाग अनुकूलता है, और क्या एक साथ चर्चा करने के लिए है।",
+      "पारंपरिक अष्टाकूट गुना मिलान कुल को समझें, 36 में से एक स्कोर केवल संगतता का एक हिस्सा है और साथ में क्या चर्चा करें।"
+    ]
+  ],
+  [
+    "authored.0488e6db6b8e2a67cb4532de386f18f2",
+    "Aaj Ka Panchang - Today's Tithi & Nakshatra",
+    "आज का पंचांग - आज की तिथि और नक्षत्र",
+    [
+      "आज का पंचांग - आज का तिथी और नक्षत्र",
+      "आज का पंचांग - आज की तिथि और नक्षत्र"
+    ]
+  ],
+  [
+    "authored.04b1665f78594255ec16d3279d44b911",
+    "Comprendre le thème natal védique, le Lagna, les douze maisons, le Rashi, les Nakshatra et les Dasha, ainsi que l'importance de l'heure de naissance.",
+    "वैदिक जन्म कुंडली, लग्न, बारह भाव, राशि, नक्षत्र और दशाओं के साथ जन्म समय का महत्व समझें।",
+    []
+  ],
+  [
+    "authored.69df5c190b38cc5d6a32c4e5d1f4a3a5",
+    "¿Qué es una Kundli? Guía de carta natal védica, Lagna y Dasha",
+    "कुंडली क्या है? वैदिक जन्म कुंडली, लग्न और दशा की मार्गदर्शिका",
+    []
+  ],
+  [
+    "email.reportDelivery.ready",
+    "Your personalized report is ready for secure download. Sign in to your Naksharix account to access your private PDF.",
+    "आपकी व्यक्तिगत रिपोर्ट सुरक्षित डाउनलोड के लिए तैयार है। अपनी निजी PDF तक पहुँचने के लिए अपने Naksharix खाते में साइन इन करें।",
+    []
+  ],
+  [
+    "glossary.antardasha",
+    "Sub-period within the stated major period.",
+    "निर्दिष्ट महादशा के भीतर की उप-अवधि।",
+    [
+      "यह समय द्रविड़ काल के अंतर्गत आता है।",
+      "यह समय द्रुत गति से आगे बढ़ने वाला समय है।"
+    ]
+  ],
+  [
+    "glossary.rashi",
+    "Zodiac sign; identify the referenced graha or chart instead of assuming the Sun sign.",
+    "राशिचक्र की राशि; सूर्य राशि मान लेने के बजाय देखें कि किस ग्रह या कुंडली का संदर्भ है।",
+    [
+      "ग्रहों के नामकरण में, सूर्य के नाम के बजाय, उनके ग्रहों के नामों का प्रयोग किया जाता है।",
+      "ग्रहों के नामकरण में, सूर्य के नाम के बजाय, ग्रहों के नामों का प्रयोग किया जाता है।"
+    ]
+  ],
+  [
+    "mobile.accountExplore.f10926f880b83e4df63a61898337a4d7634910545114e233a58091c91ab6cf1a",
+    "Explore Naksharix",
+    "Naksharix के बारे में जानें",
+    []
+  ],
+  [
+    "mobile.shell.footer",
+    "NAKSHARIX  ·  EXPLORE WITH CONFIDENCE",
+    "NAKSHARIX  ·  भरोसे के साथ जानें",
+    []
+  ],
+  [
+    "mobile.shell.linkFailed",
+    "Could not open the official Naksharix website.",
+    "Naksharix की आधिकारिक वेबसाइट नहीं खुल सकी।",
+    []
+  ],
+  [
+    "mobile.shell.moreFrom",
+    "More from Naksharix",
+    "Naksharix की अन्य पेशकशें",
+    []
+  ],
+  [
+    "support.workspace.replyHint",
+    "Reply without passwords, OTPs or card details.",
+    "पासवर्ड, OTP या कार्ड का विवरण दिए बिना उत्तर दें।",
+    []
+  ],
+  [
+    "email.fulfilment.privacy",
+    "Do not reply with passwords, OTPs, complete birth details or payment credentials.",
+    "उत्तर में पासवर्ड, OTP, जन्म की पूरी जानकारी या भुगतान संबंधी गोपनीय जानकारी न भेजें।",
+    [
+      "इनमें से कोई भी शुल्क, शुल्क, शुल्क, शुल्क, शुल्क, शुल्क, शुल्क, शुल्क, शुल्क, शुल्क, शुल्क, शुल्क नहीं है।"
+    ]
+  ],
+  [
+    "admin.overview.pdfs",
+    "PDFs generated",
+    "तैयार की गई PDF फ़ाइलें",
+    [
+      "तैयार की गई पीडीएफ फ़ाइलें"
+    ]
+  ],
+  [
+    "email.supportReply.privacy",
+    "We do not include private ticket messages, birth details, OTPs or passwords in this notification.",
+    "इस सूचना में हम निजी सहायता टिकट के संदेश, जन्म विवरण, OTP या पासवर्ड शामिल नहीं करते हैं।",
+    [
+      "इस सूची में वाणिज्यिक, निजी, सार्वजनिक, या निजी क्षेत्र के बैंकों को शामिल नहीं किया गया है।"
+    ]
+  ],
+  [
+    "package.description.complete-life",
+    "Five personalized PDFs: Kundli, career, wealth, numerology and rolling twelve-month report for one confirmed birth profile.",
+    "एक पुष्टि की गई जन्म प्रोफ़ाइल के लिए पाँच व्यक्तिगत PDF: कुंडली, करियर, धन, अंक ज्योतिष और अगले बारह महीनों की रिपोर्ट।",
+    [
+      "पांच व्यक्तिगत पीडीएफ: कुंडली, करियर, धन, संख्या विज्ञान और एक पुष्टिकृत जन्म प्रोफ़ाइल के लिए बारह महीने की रिपोर्ट।"
+    ]
+  ],
+  [
+    "package.description.family-three",
+    "Three separate Kundli PDFs for three consenting people; confirm each birth profile and permission separately.",
+    "तीन सहमति देने वाले व्यक्तियों के लिए तीन अलग-अलग कुंडली PDF; हर व्यक्ति की जन्म प्रोफ़ाइल और अनुमति की अलग से पुष्टि करें।",
+    [
+      "तीन सहमत लोगों के लिए तीन अलग कुंडली पीडीएफ; प्रत्येक जन्म प्रोफ़ाइल और अनुमति अलग से पुष्टि करें।"
+    ]
+  ]
+]
+
+def source_matches(unit, source):
+    return bool(unit and unit["source"] == source and unit["sourceSha256"] == mt.sha_text(source))
+
+def apply_editorial_recovery(code, units, entries, conflicts):
+    immutable = 0
+    applied = 0
+    resolved = 0
+    for uid, source in IMMUTABLE_DISPLAY_LITERALS.items():
+        unit = units.get(uid)
+        if not source_matches(unit, source):
+            continue
+        # Exact product marks and decorative HTML entities are not language
+        # translations. Preserve them byte-for-byte across all locales.
+        entries[uid] = {"sourceSha256": unit["sourceSha256"], "text": source,
+                        "reviewStatus": "SOURCE" if code == "en" else "IMMUTABLE_SOURCE_LITERAL",
+                        "contentClass": "IMMUTABLE_DISPLAY_LITERAL"}
+        conflicts.pop(uid, None)
+        immutable += 1
+    if code == "hi":
+        for uid, source, preferred, observed in HI_EDITORIAL_DECISIONS:
+            unit = units.get(uid)
+            if not source_matches(unit, source) or mt.valid(unit, preferred, code):
+                continue
+            allowed = set(observed) | {preferred}
+            current = entries.get(uid)
+            dispute = conflicts.get(uid)
+            if current and (current.get("sourceSha256") != unit["sourceSha256"]
+                            or current.get("text") not in allowed):
+                continue
+            if dispute and (dispute.get("sourceSha256") != unit["sourceSha256"]
+                            or not set(dispute.get("candidates", [])).issubset(allowed)):
+                continue
+            if not current or current.get("text") != preferred:
+                applied += 1
+            if dispute:
+                resolved += 1
+            entries[uid] = {"sourceSha256": unit["sourceSha256"], "text": preferred,
+                            "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+                            "editorialEvidence": "artifact-15594978165/source-15589628624"}
+            conflicts.pop(uid, None)
+    return immutable, applied, resolved
+
+def test_editorial_recovery():
+    units = {uid: {"id": uid, "source": source, "sourceSha256": mt.sha_text(source)}
+             for uid, source in IMMUTABLE_DISPLAY_LITERALS.items()}
+    for uid, source, preferred, observed in HI_EDITORIAL_DECISIONS:
+        unit = {"id": uid, "source": source, "sourceSha256": mt.sha_text(source)}
+        assert mt.valid(unit, preferred, "hi") is None, (uid, mt.valid(unit, preferred, "hi"))
+        units[uid] = unit
+    assert len(HI_EDITORIAL_DECISIONS) == 22 and len(IMMUTABLE_DISPLAY_LITERALS) == 5
+    uid, source, preferred, observed = next(x for x in HI_EDITORIAL_DECISIONS if x[3])
+    digest = units[uid]["sourceSha256"]
+    entries = {}
+    conflicts = {uid: {"sourceSha256": digest, "candidates": observed}}
+    assert apply_editorial_recovery("hi", units, entries, conflicts) == (5, 22, 1)
+    assert not conflicts and len(entries) == 27
+    assert apply_editorial_recovery("hi", units, entries, conflicts) == (5, 0, 0)
+    contested = {uid: {"sourceSha256": digest, "candidates": observed + ["Unexamined variant"]}}
+    empty = {}
+    apply_editorial_recovery("hi", units, empty, contested)
+    assert uid not in empty and uid in contested
+    newer = {uid: {"sourceSha256": digest, "text": "Unexamined authored variant"}}
+    apply_editorial_recovery("hi", units, newer, {})
+    assert newer[uid]["text"] == "Unexamined authored variant"
+    stale = dict(units)
+    stale[uid] = dict(units[uid], source="Changed source", sourceSha256=mt.sha_text("Changed source"))
+    empty = {}
+    apply_editorial_recovery("hi", stale, empty, {})
+    assert uid not in empty
+    for locale in ("en", "fr", "bra"):
+        empty = {}
+        assert apply_editorial_recovery(locale, units, empty, {}) == (5, 0, 0)
+        assert set(empty) == set(IMMUTABLE_DISPLAY_LITERALS)
+
 def merge(corpus,registry,seed_dir,folders,out):
     units=corpus["units"]
     if corpus.get("schemaVersion")!=1 or mt.sha_text(json.dumps(units,ensure_ascii=False,separators=(",",":")))!=corpus["corpusSha256"]:
@@ -227,14 +472,15 @@ def merge(corpus,registry,seed_dir,folders,out):
             conflicts[uid]=conflict
         apply_reviewed_pdf_birth_pair(code,byid,entries,conflicts)
         quarantine_birth_field_collision(byid,entries,conflicts)
+        immutable_count, editorial_applied, editorial_resolved = apply_editorial_recovery(code, byid, entries, conflicts)
         seed_count=len(seeded_ids.intersection(entries))
         missing=[u["id"] for u in units if u["id"] not in entries]
         confirmed=sum(row.get("classification")=="CANONICAL_PLACEHOLDER_ONLY" for row in conflicts.values())
         possible=sum(row.get("classification")=="POSSIBLE_CANONICAL_PLACEHOLDER" for row in conflicts.values())
-        coverage.append({"locale":code,"sourceUnits":len(units),"authoredSeeds":seed_count,"recovered":len(entries)-seed_count,"draftEntries":len(entries),"missing":len(missing),"conflicts":len(conflicts),"conflictsRequiringReview":len(conflicts)-confirmed,"confirmedCanonicalPlaceholderConflicts":confirmed,"possibleCanonicalPlaceholderConflicts":possible,"nativeReviewPassed":0})
+        coverage.append({"locale":code,"sourceUnits":len(units),"authoredSeeds":seed_count,"recovered":len(entries)-seed_count,"draftEntries":len(entries),"missing":len(missing),"conflicts":len(conflicts),"conflictsRequiringReview":len(conflicts)-confirmed,"confirmedCanonicalPlaceholderConflicts":confirmed,"possibleCanonicalPlaceholderConflicts":possible,"nativeReviewPassed":0,"immutableSourceEntries":immutable_count,"editorialDraftRepairs":editorial_applied,"editorialDisputesResolved":editorial_resolved})
         mt.write(out/(code+".json"),{"schemaVersion":1,"locale":code,"corpusSha256":corpus["corpusSha256"],"releaseAuthorized":False,"entries":entries,"missingIds":missing,"conflicts":conflicts})
     result={"status":"DRAFT_ONLY","releaseAuthorized":False,"catalogCount":len(codes)+len(DEFERRED),"inScopeCount":len(codes),"deferredLocales":sorted(DEFERRED),"sourceUnits":len(units),"draftEntries":sum(r["draftEntries"] for r in coverage),"missing":sum(r["missing"] for r in coverage),"conflicts":sum(r["conflicts"] for r in coverage),"rejected":rejects,"nativeReviewPassed":0,"coverage":coverage}
-    for metric in ("conflictsRequiringReview","confirmedCanonicalPlaceholderConflicts","possibleCanonicalPlaceholderConflicts"):
+    for metric in ("conflictsRequiringReview","confirmedCanonicalPlaceholderConflicts","possibleCanonicalPlaceholderConflicts","immutableSourceEntries","editorialDraftRepairs","editorialDisputesResolved"):
         result[metric]=sum(row[metric] for row in coverage)
     mt.write(out/"coverage.json",result)
     return result
@@ -326,6 +572,7 @@ def self_test():
         assert mt.read(replay/"de.json")["entries"]["public.home"]["text"]=="Zu Hause am Café"
     test_placeholder_evidence()
     test_birth_field_collision()
+    test_editorial_recovery()
     print("SCOPED_RECONCILIATION_PASS (merge, replay, legacy, stale, Unicode, unresolved and placeholder provenance)")
 
 def test_birth_field_collision():
