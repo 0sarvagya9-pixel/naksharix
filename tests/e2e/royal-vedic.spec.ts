@@ -16,7 +16,7 @@ test("royal heritage pages render with accessible, nonoverlapping header", async
     await expect(page.getByRole("heading", { level: 1, name: item.heading })).toBeVisible();
     const info = await page.evaluate(() => {
       const nav = document.querySelector('nav[aria-label="Primary navigation"]');
-      const brand = document.querySelector('a[aria-label="Naksharix home"]');
+      const brand = document.querySelector('a[data-brand-logo]');
       const navBox = nav?.getBoundingClientRect();
       const logoBox = brand?.getBoundingClientRect();
       const overlap = Boolean(navBox && logoBox &&

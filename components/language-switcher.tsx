@@ -21,8 +21,9 @@ function languageCode(locale: Locale) {
 }
 
 export function LanguageSwitcher({ className, drawerLabel }: { className?: string; drawerLabel?: string }) {
-  const { locale, setLocale, recommendation, hasManualPreference, preferenceSync, resetLocale, preview, previewManualPreference, previewEnabled, previewCodes, setPreviewLocale } = useLanguage();
+  const { locale, setLocale, recommendation, hasManualPreference, preferenceSync, resetLocale, preview, previewManualPreference, previewEnabled, previewCodes, setPreviewLocale, tr } = useLanguage();
   const selectedCode=preview?.code??locale;
+  const visibleCode=preview ? preview.code.toUpperCase() : languageCode(locale);
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -99,12 +100,12 @@ export function LanguageSwitcher({ className, drawerLabel }: { className?: strin
     <div ref={menuRef} className={cn("relative flex-shrink-0", drawerLabel ? "flex w-full flex-wrap items-center justify-between gap-3" : "hidden sm:block", className)}
       onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setOpen(false);}}>
       {drawerLabel ? <p className="text-xs font-semibold text-[#794051]" dir={preview?.direction}>{drawerLabel}</p> : null}
-      <button ref={triggerRef} type="button" aria-label="Language" aria-haspopup="dialog" aria-expanded={open}
+      <button ref={triggerRef} type="button" data-language-trigger aria-label={`${visibleCode} — ${tr("language")}`} aria-haspopup="dialog" aria-expanded={open}
         aria-controls={open?popupId:undefined} title={detected?"Suggested: "+detected.name:"Change language"}
         onClick={()=>open?close():openOptions()}
         onKeyDown={event=>{if(event.key==="ArrowDown"||event.key==="ArrowUp"){event.preventDefault();openOptions();}}}
         className={cn("flex h-9 min-w-12 items-center justify-center rounded-md border border-[#d9b99f] bg-[#fff8ee] px-2 text-xs font-bold text-[#6e2837] outline-none transition hover:border-[#9b3342] hover:bg-[#f8eadb] focus:border-[#9b3342] focus:ring-2 focus:ring-[#9b3342]/20", drawerLabel ? "w-20" : "w-full")}>
-        {preview ? preview.code.toUpperCase() : languageCode(locale)}
+        {visibleCode}
       </button>
       {open?<div id={popupId} role="dialog" aria-label="Choose your language" onKeyDown={onOptionsKeyDown}
         className={cn("flex flex-col rounded-xl border border-[#e6c6a7] bg-[#fffcf8] p-3 text-[#4b3338] shadow-xl ring-1 ring-[#9b3342]/10",

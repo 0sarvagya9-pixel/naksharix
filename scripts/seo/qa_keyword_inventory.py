@@ -6,6 +6,7 @@ import sqlite3
 import tempfile
 import unittest
 
+from attach_external_labels import validated_rows
 from keyword_inventory import (
     SCHEMA, ingest, normal_form, prepare_inventory, read_records, report, write_chunk,
 )
@@ -95,6 +96,25 @@ class KeywordInventoryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unsafe SEO target"):
             prepare_inventory(self.connection, self.snapshot)
         self.assertEqual(self.connection.execute("SELECT count(*) FROM inventory").fetchone()[0], 1)
+
+    def test_external_labels_keep_alternatives_and_reject_invalid_provenance(self):
+        example = {
+            "topic": "guide", "locale": "en", "text": "Birth chart",
+            "kind": "canonical", "externalEntityId": "Q42", "revision": 1,
+            "evidence": "https://www.wikidata.org/wiki/Q42",
+        }
+        input_rows = [
+            example, example, {**example, "text": "Natal chart", "kind": "external_alias"},
+            {**example, "locale": "trp"}, {**example, "revision": False},
+            {**example, "evidence": "https://www.wikidata.org:444/wiki/Q42"},
+        ]
+        rows, rejected = validated_rows(input_rows, self.locales, self.topics)
+        self.assertEqual([row[5] for row in rows], ["canonical", "external_alias"])
+        self.assertEqual(rejected, {
+            "repeated_observation": 1, "unresolved_topic_locale_or_kind": 1,
+            "invalid_entity_revision": 1, "unresolved_wikidata_provenance": 1,
+        })
+        self.assertEqual(self.connection.execute("SELECT count(*) FROM keyword").fetchone()[0], 0)
 
 
 if __name__ == "__main__":

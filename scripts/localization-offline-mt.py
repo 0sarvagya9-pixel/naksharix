@@ -77,6 +77,35 @@ def write(file, data):
 def protected(text):
     return sorted(PROTECTED.findall(text))
 
+MASK = re.compile(r"ZQX([0-9]+)QXZ")
+PLACEHOLDER_ORIGIN = "CANONICAL_SOURCE_PLACEHOLDER"
+
+def mask_protected(source):
+    """Shield literal slots for a second model pass. Never repair a guessed value."""
+    if "ZQX" in source or "QXZ" in source:
+        return None
+    tokens = []
+    def replace(match):
+        tokens.append(match.group())
+        return f"ZQX{len(tokens)}QXZ"
+    shielded = PROTECTED.sub(replace, source)
+    return (shielded, tokens) if tokens else None
+
+def restore_protected(translated, tokens):
+    # The model must echo every opaque marker once, intact and in source order.
+    if MASK.findall(translated) != [str(i) for i in range(1, len(tokens) + 1)]:
+        return None
+    residual = MASK.sub("", translated)
+    if "ZQX" in residual or "QXZ" in residual:
+        return None
+    return MASK.sub(lambda match: tokens[int(match[1]) - 1], translated)
+
+def literal_canonical_entry(unit):
+    if unit["source"] not in CANONICAL:
+        raise ValueError("Source is not a canonical placeholder")
+    return {"sourceSha256": unit["sourceSha256"], "text": unit["source"],
+            "origin": PLACEHOLDER_ORIGIN, "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
+
 def source_bound_alternatives(artifact, unit, conflict, corpus_digest):
     """Read a conflict row only when its source is unchanged."""
     if not isinstance(conflict, dict) or not isinstance(conflict.get("candidates"), list) or not conflict["candidates"]:
@@ -208,7 +237,24 @@ def self_test():
     assert valid({"source":"Home"}, "ಮುಕ್ಯೊ ಪುಟೊ", "tcy") is None
     assert low_resource_script_valid("A·chik", "grt")
     assert valid({"source":"Panchang"}, "Panchang", "kfa") is None
-    print("OFFLINE_TRANSLATION_CONTRACT_PASS 39/39 (no model inference)")
+    src = "Open {url} within 5 minutes, {name}"
+    shielded, tokens = mask_protected(src)
+    assert restore_protected(shielded, tokens) == src
+    assert restore_protected("Ouvre ZQX1QXZ dans ZQX2QXZ minutes, ZQX3QXZ", tokens) == "Ouvre {url} dans 5 minutes, {name}"
+    assert not restore_protected("ZQX1QXZ ZQX1QXZ ZQX3QXZ", tokens)
+    assert not restore_protected("ZQX3QXZ ZQX1QXZ ZQX2QXZ", tokens)
+    assert not restore_protected("ZQX1QXZ ZQX2QXZ ZQX3QXZ ZQX", tokens)
+    assert not mask_protected("ZQX1QXZ {name}")
+    assert not mask_protected("Pick a sign")
+    assert [u["id"] for u in unique_missing([a,b,c], {}, {a["id"]}, {b["id"]})] == [c["id"], b["id"]]
+    skipped = {a["id"]: {"sourceSha256": a["sourceSha256"], "text": "Bonjour"}}
+    reuse_exact_text([a,b], skipped, "fr", {a["id"]})
+    assert b["id"] not in skipped
+    canon = {"id": "core.puja", "source": "Puja", "sourceSha256": sha_text("Puja")}
+    placeholder = literal_canonical_entry(canon)
+    assert reusable_entries([canon], "hi", [{"core.puja":placeholder}])["core.puja"]["origin"] == PLACEHOLDER_ORIGIN
+    assert "origin" not in reusable_entries([a],"fr",[{a["id"]:{**old[a["id"]], "origin":PLACEHOLDER_ORIGIN}}])[a["id"]]
+    print("OFFLINE_TRANSLATION_CONTRACT_PASS (validation, protected markers, conflict-aware resume, and source origin)")
 
 def unit_group(unit):
     # Zodiac identity is never deduplicated with an ambiguous ordinary word.
@@ -225,17 +271,20 @@ def reusable_entries(units, code, candidates):
             if entry.get("sourceSha256") != unit["sourceSha256"] or valid(unit, entry.get("text"), code):
                 continue
             chosen[unit_id] = {"sourceSha256":unit["sourceSha256"],"text":entry["text"],"reviewStatus":"DRAFT_NATIVE_REVIEW_REQUIRED"}
+            if (entry.get("origin") == PLACEHOLDER_ORIGIN and unit["source"] in CANONICAL
+                    and entry["text"] == unit["source"]):
+                chosen[unit_id]["origin"] = PLACEHOLDER_ORIGIN
     return chosen
 
-def reuse_exact_text(units, entries, code):
+def reuse_exact_text(units, entries, code, blocked=()):
     groups = {}
     for unit in units:
         entry = entries.get(unit["id"])
-        if entry:
+        if entry and unit["id"] not in blocked:
             key = unit_group(unit)
             groups.setdefault(key, set()).add(entry["text"])
     for unit in units:
-        if unit["id"] in entries:
+        if unit["id"] in entries or unit["id"] in blocked:
             continue
         values = groups.get(unit_group(unit), set())
         # Conflicting draft translations must not be propagated.
@@ -244,15 +293,34 @@ def reuse_exact_text(units, entries, code):
             if valid(unit, text, code) is None:
                 entries[unit["id"]] = {"sourceSha256":unit["sourceSha256"],"text":text,"reviewStatus":"DRAFT_NATIVE_REVIEW_REQUIRED"}
 
-def unique_missing(units, entries):
+def unique_missing(units, entries, blocked=(), prior_rejections=()):
     seen = set()
     pending = []
-    for unit in units:
+    # Deterministic rejected attempts should not starve untouched source text.
+    # Preserve the existing priority order within both groups.
+    ordered = sorted(units, key=lambda u: u["id"] in prior_rejections) if prior_rejections else units
+    for unit in ordered:
         key = unit_group(unit)
-        if unit["id"] not in entries and key not in seen:
+        if unit["id"] not in entries and unit["id"] not in blocked and key not in seen:
             seen.add(key)
             pending.append(unit)
     return pending
+
+def infer_texts(prompts, tok, translator):
+    encoded = [tok.encode(prompt).tokens for prompt in prompts]
+    outputs = [(None, "SOURCE_TOO_LONG")] * len(encoded)
+    selected = [(index, tokens) for index, tokens in enumerate(encoded) if len(tokens) <= 384]
+    if not selected:
+        return outputs
+    results = translator.translate_batch([tokens for _, tokens in selected], beam_size=1,
+                                         max_batch_size=8, max_input_length=384,
+                                         max_decoding_length=384, disable_unk=True)
+    if len(results) != len(selected):
+        raise RuntimeError("Model response count mismatch")
+    for (index, _), result in zip(selected, results):
+        ids = [tok.token_to_id(t) for t in result.hypotheses[0]]
+        outputs[index] = (None, "UNKNOWN_TOKEN") if None in ids else (tok.decode(ids, skip_special_tokens=True).strip(), None)
+    return outputs
 
 def priority(unit):
     order = {"core":0,"zodiac":1,"public":2,"pdf":3,"ai":4,"report":5,"checkout":6,"email":7,"dictionary":8,"glossary":9,"authored":10}
@@ -348,50 +416,67 @@ def main():
             seed.get("entries", {}) if seed.get("locale") == code and seed.get("releaseAuthorized") is False else {},
             previous.get("entries", {}) if previous.get("locale") == code and previous.get("releaseAuthorized") is False else {},
         ])
-        reuse_exact_text(units, entries, code)
+        # Reconciled disputes have their own review queue. Generating another
+        # answer for them consumes the same budget as a genuinely missing row.
+        current_seed = seed.get("locale") == code and seed.get("releaseAuthorized") is False
+        blocked = {unit["id"] for unit in units if current_seed and
+                   isinstance(seed.get("conflicts", {}).get(unit["id"]), dict) and
+                   seed["conflicts"][unit["id"]].get("sourceSha256") == unit["sourceSha256"]}
+        prior_rejections = set()
+        if (previous.get("locale") == code and previous.get("releaseAuthorized") is False
+                and previous.get("model") == REPO and previous.get("revision") == REVISION):
+            by_id = {unit["id"]: unit for unit in units}
+            for item in previous.get("rejected", []):
+                if not isinstance(item, dict) or item.get("id") not in by_id:
+                    continue
+                unit = by_id[item["id"]]
+                if item.get("sourceSha256") == unit["sourceSha256"] or (
+                        "sourceSha256" not in item and previous.get("sourceSha256") == source_digest):
+                    prior_rejections.add(unit["id"])
+        reuse_exact_text(units, entries, code, blocked)
         reused = len(entries)
+        protected_retries = 0
+        protected_repairs = 0
         def checkpoint():
             write(file, {"schemaVersion": 1, "locale": code, "sourceSha256": source_digest,
                          "model": REPO, "revision": REVISION, "entries": entries, "rejected": rejected,
                          "complete": len(entries) == len(units), "releaseAuthorized": False})
-        # Preserve domain terms as explicitly identified, untranslated canonical labels.
-        # These remain drafts; localized transliteration requires language review.
         for unit in units:
-            if unit["source"] in CANONICAL and unit["id"] not in entries:
-                entries[unit["id"]] = {"sourceSha256": unit["sourceSha256"], "text": unit["source"], "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
+            if unit["source"] in CANONICAL and unit["id"] not in entries and unit["id"] not in blocked:
+                entries[unit["id"]] = literal_canonical_entry(unit)
         checkpoint()
-        reuse_exact_text(units, entries, code)
-        missing = unique_missing(units, entries)[:args.max_units]
+        reuse_exact_text(units, entries, code, blocked)
+        missing = unique_missing(units, entries, blocked, prior_rejections)[:args.max_units]
         for i in range(0, len(missing), 8):
             if time.monotonic() >= locale_deadline:
                 break
             batch = missing[i:i+8]
-            # Zodiac labels are ambiguous out of context (e.g. Cancer).
-            # The added source cue is retained in machine output for later review.
             prompts = [tag + " " + ("Zodiac sign: " if u["id"].startswith("zodiac.") else "") + u["source"] for u in batch]
-            encoded = [tok.encode(text).tokens for text in prompts]
-            selected = [(u, t) for u, t in zip(batch, encoded) if len(t) <= 384]
-            rejected.extend({"id": u["id"], "reason": "SOURCE_TOO_LONG"} for u,t in zip(batch,encoded) if len(t)>384)
-            if not selected:
-                checkpoint()
-                continue
-            results = translator.translate_batch([t for _, t in selected], beam_size=1, max_batch_size=8,
-                                                 max_input_length=384, max_decoding_length=384, disable_unk=True)
-            if len(results) != len(selected):
-                raise RuntimeError("Model response count mismatch")
-            for (unit, _), result in zip(selected, results):
-                ids = [tok.token_to_id(t) for t in result.hypotheses[0]]
-                if None in ids:
-                    rejected.append({"id": unit["id"], "reason": "UNKNOWN_TOKEN"})
-                    continue
-                translated = tok.decode(ids, skip_special_tokens=True).strip()
-                reason = valid(unit, translated, code)
+            results = infer_texts(prompts, tok, translator)
+            retry, failures = [], {}
+            for unit, (translated, failure) in zip(batch, results):
+                reason = failure or valid(unit, translated, code)
                 if reason:
-                    rejected.append({"id": unit["id"], "reason": reason})
+                    failures[unit["id"]] = {"id": unit["id"], "sourceSha256": unit["sourceSha256"], "reason": reason}
+                    if reason == "PROTECTED_TOKEN_MISMATCH":
+                        masked = mask_protected(unit["source"])
+                        if masked:
+                            retry.append((unit, *masked))
                 else:
                     entries[unit["id"]] = {"sourceSha256": unit["sourceSha256"], "text": translated,
                                            "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
-            reuse_exact_text(units, entries, code)
+            if retry and time.monotonic() < locale_deadline:
+                protected_retries += len(retry)
+                results = infer_texts([tag + " " + prompt for _, prompt, _ in retry], tok, translator)
+                for (unit, _, tokens), (result, failure) in zip(retry, results):
+                    restored = restore_protected(result, tokens) if not failure else None
+                    if restored is not None and not valid(unit, restored, code):
+                        entries[unit["id"]] = {"sourceSha256": unit["sourceSha256"], "text": restored,
+                                              "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
+                        del failures[unit["id"]]
+                        protected_repairs += 1
+            rejected.extend(failures.values())
+            reuse_exact_text(units, entries, code, blocked)
             checkpoint()
         # A duplicate zodiac label is not safe even in a draft pack.
         zodiac_ids = [key for key in entries if key.startswith("zodiac.")]
@@ -402,7 +487,8 @@ def main():
                 rejected.append({"id": key, "reason": "DUPLICATE_ZODIAC_LABEL"})
         checkpoint()
         summary["results"].append({"locale": code, "status": "DRAFT_ONLY", "generated": len(entries),
-                                   "rejected": len(rejected), "reused": reused, "requestedUnits": len(units),
+                                   "rejected": len(rejected), "protectedRetries": protected_retries, "protectedRepairs": protected_repairs,
+                                   "conflictsHeld": len(blocked), "reused": reused, "requestedUnits": len(units),
                                    "unresolved": len(units)-len(entries)})
         write(out / "receipt.json", summary)
         print(json.dumps(summary["results"][-1], ensure_ascii=False), flush=True)

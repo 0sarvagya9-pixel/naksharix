@@ -60,7 +60,7 @@ export function ApprovedGalleryHome({ pujaEnabled }: { pujaEnabled: boolean }) {
   const {tx,attrs}=usePublicCopy();
   return (
     <div className="nx-approved-home" data-visual-source="NAKSHARIX_DESIGN_APPROVAL_20261106">
-      <link rel="preload" as="image" href="/approved-gallery/hero-astrolabe.jpg" fetchPriority="high" />
+      <link rel="preload" as="image" href="/approved-gallery/hero-astrolabe.webp" type="image/webp" fetchPriority="high" />
       <section className="nx-a-hero" aria-labelledby="nx-a-heading">
         <div className="nx-a-hero-copy" dir={preview?.direction}>
           <span className="nx-a-eyebrow">{tx("NAKSHARIX · Ancient wisdom for modern life")}</span>

@@ -9,6 +9,28 @@ SPEC=importlib.util.spec_from_file_location("offline",Path(__file__).with_name("
 mt=importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(mt)
 DEFERRED={"tcy","kfa","grt","trp"}
+PLACEHOLDER_ORIGIN="CANONICAL_SOURCE_PLACEHOLDER"
+OTHER_ORIGIN="TRANSLATION_OR_UNKNOWN"
+PLACEHOLDER=1
+OTHER=2
+
+def candidate_origin(unit,text,recorded_origins):
+    if (unit["source"] not in mt.CANONICAL or text!=unit["source"]
+            or not isinstance(recorded_origins,list) or PLACEHOLDER_ORIGIN not in recorded_origins):
+        return OTHER
+    return PLACEHOLDER if recorded_origins==[PLACEHOLDER_ORIGIN] else PLACEHOLDER|OTHER
+
+def origin_labels(origin):
+    return [name for bit,name in ((PLACEHOLDER,PLACEHOLDER_ORIGIN),(OTHER,OTHER_ORIGIN)) if origin&bit]
+
+def add_candidate(pool,uid,text,origin):
+    choices=pool.setdefault(uid,{})
+    choices[text]=choices.get(text,0)|origin
+
+def canonical_alternate(unit,text,reason):
+    return (reason=="CANONICAL_TERM_NOT_PRESERVED"
+            and len(text)<=max(80,len(unit["source"])*8)
+            and mt.protected(text)==mt.protected(unit["source"]))
 
 def merge(corpus,registry,seed_dir,folders,out):
     units=corpus["units"]
@@ -22,6 +44,7 @@ def merge(corpus,registry,seed_dir,folders,out):
         raise ValueError("Scope mismatch")
     pools={c:{} for c in codes}
     contested={c:set() for c in codes}
+    unqualified={c:{} for c in codes}
     rejects=0
     for folder in folders:
         for file in sorted(Path(folder).rglob("*.json")):
@@ -31,9 +54,16 @@ def merge(corpus,registry,seed_dir,folders,out):
             code=obj["locale"]
             for uid,entry in obj["entries"].items():
                 u=byid.get(uid)
-                if u is None or not isinstance(entry,dict) or entry.get("sourceSha256")!=u["sourceSha256"] or mt.valid(u,entry.get("text"),code):
+                if u is None or not isinstance(entry,dict) or entry.get("sourceSha256")!=u["sourceSha256"]:
                     rejects+=1;continue
-                pools[code].setdefault(uid,set()).add(entry["text"])
+                text=entry.get("text")
+                reason=mt.valid(u,text,code)
+                if reason:
+                    if canonical_alternate(u,text,reason):
+                        unqualified[code].setdefault(uid,set()).add(text)
+                    rejects+=1;continue
+                origins=entry.get("origins",[entry.get("origin")])
+                add_candidate(pools[code],uid,text,candidate_origin(u,text,origins))
             conflicts=obj.get("conflicts",{})
             if not isinstance(conflicts,dict):
                 rejects+=1;continue
@@ -49,11 +79,18 @@ def merge(corpus,registry,seed_dir,folders,out):
                         contested[code].add(uid)
                 elif len(choices)==1:
                     contested[code].add(uid)
+                origins=conflict.get("candidateOrigins",{})
+                if not isinstance(origins,dict):
+                    origins={}
                 for text in choices:
-                    if mt.valid(u,text,code):
+                    reason=mt.valid(u,text,code)
+                    if reason:
+                        if canonical_alternate(u,text,reason):
+                            unqualified[code].setdefault(uid,set()).add(text)
+                            pools[code].setdefault(uid,{})
                         contested[code].add(uid)
                         rejects+=1;continue
-                    pools[code].setdefault(uid,set()).add(text)
+                    add_candidate(pools[code],uid,text,candidate_origin(u,text,origins.get(text)))
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     coverage=[]
     for code in codes:
@@ -70,7 +107,8 @@ def merge(corpus,registry,seed_dir,folders,out):
         seed_count=len(entries)
         conflicts={}
         for uid,choices in pools[code].items():
-            source_sha=byid[uid]["sourceSha256"]
+            unit=byid[uid]
+            source_sha=unit["sourceSha256"]
             # Canonically equivalent Unicode spellings are one candidate. Keep
             # an observed form and prefer the NFC form when it was supplied.
             normal_forms={}
@@ -78,18 +116,46 @@ def merge(corpus,registry,seed_dir,folders,out):
                 normal=unicodedata.normalize("NFC",choice)
                 if normal not in normal_forms or choice==normal:
                     normal_forms[normal]=choice
+            rejected_alternates=unqualified[code].get(uid,set())
             if uid in entries:
                 preferred=unicodedata.normalize("NFC",entries[uid]["text"])
                 normal_forms.pop(preferred,None)
-                if normal_forms: conflicts[uid]={"sourceSha256":source_sha,"existingRetained":True,"candidates":sorted(normal_forms.values())}
-            elif len(normal_forms)==1 and uid not in contested[code]:
-                entries[uid]={"sourceSha256":source_sha,"text":next(iter(normal_forms.values())),"reviewStatus":"DRAFT_NATIVE_REVIEW_REQUIRED"}
-            else:
-                conflicts[uid]={"sourceSha256":source_sha,"existingRetained":False,"candidates":sorted(normal_forms.values())}
+                rejected_alternates={text for text in rejected_alternates if unicodedata.normalize("NFC",text)!=preferred}
+            elif len(normal_forms)==1 and uid not in contested[code] and not rejected_alternates:
+                text=next(iter(normal_forms.values()))
+                entry={"sourceSha256":source_sha,"text":text,"reviewStatus":"DRAFT_NATIVE_REVIEW_REQUIRED"}
+                if choices[text]==PLACEHOLDER:
+                    entry["origin"]=PLACEHOLDER_ORIGIN
+                elif choices[text]&PLACEHOLDER:
+                    entry["origins"]=origin_labels(choices[text])
+                entries[uid]=entry
+                continue
+            if not normal_forms and not rejected_alternates:
+                continue
+            retained=uid in entries
+            candidates=sorted(set(normal_forms.values())|rejected_alternates)
+            conflict={"sourceSha256":source_sha,"existingRetained":retained,"candidates":candidates}
+            known_origins={text:origin_labels(choices[text]) for text in candidates if choices.get(text,0)&PLACEHOLDER}
+            if known_origins:
+                conflict["candidateOrigins"]=known_origins
+            source=unit["source"]
+            if retained and source in mt.CANONICAL and candidates==[source] and preferred!=source:
+                # A known literal fallback is not evidence of a competing
+                # translation. Keep the raw row and require review whenever
+                # any alternate origin or rejected competitor is unresolved.
+                if choices[source]==PLACEHOLDER:
+                    conflict["classification"]="CANONICAL_PLACEHOLDER_ONLY"
+                else:
+                    conflict["classification"]="POSSIBLE_CANONICAL_PLACEHOLDER"
+            conflicts[uid]=conflict
         missing=[u["id"] for u in units if u["id"] not in entries]
-        coverage.append({"locale":code,"sourceUnits":len(units),"authoredSeeds":seed_count,"recovered":len(entries)-seed_count,"draftEntries":len(entries),"missing":len(missing),"conflicts":len(conflicts),"nativeReviewPassed":0})
+        confirmed=sum(row.get("classification")=="CANONICAL_PLACEHOLDER_ONLY" for row in conflicts.values())
+        possible=sum(row.get("classification")=="POSSIBLE_CANONICAL_PLACEHOLDER" for row in conflicts.values())
+        coverage.append({"locale":code,"sourceUnits":len(units),"authoredSeeds":seed_count,"recovered":len(entries)-seed_count,"draftEntries":len(entries),"missing":len(missing),"conflicts":len(conflicts),"conflictsRequiringReview":len(conflicts)-confirmed,"confirmedCanonicalPlaceholderConflicts":confirmed,"possibleCanonicalPlaceholderConflicts":possible,"nativeReviewPassed":0})
         mt.write(out/(code+".json"),{"schemaVersion":1,"locale":code,"corpusSha256":corpus["corpusSha256"],"releaseAuthorized":False,"entries":entries,"missingIds":missing,"conflicts":conflicts})
     result={"status":"DRAFT_ONLY","releaseAuthorized":False,"catalogCount":len(codes)+len(DEFERRED),"inScopeCount":len(codes),"deferredLocales":sorted(DEFERRED),"sourceUnits":len(units),"draftEntries":sum(r["draftEntries"] for r in coverage),"missing":sum(r["missing"] for r in coverage),"conflicts":sum(r["conflicts"] for r in coverage),"rejected":rejects,"nativeReviewPassed":0,"coverage":coverage}
+    for metric in ("conflictsRequiringReview","confirmedCanonicalPlaceholderConflicts","possibleCanonicalPlaceholderConflicts"):
+        result[metric]=sum(row[metric] for row in coverage)
     mt.write(out/"coverage.json",result)
     return result
 
@@ -139,7 +205,48 @@ def self_test():
         r=merge(corpus,registry,seed,[changed],replay)
         assert r["conflicts"]==0 and r["missing"]==0
         assert mt.read(replay/"de.json")["entries"]["public.home"]["text"]=="Zu Hause am Café"
-    print("SCOPED_RECONCILIATION_PASS (merge, replay, legacy, stale, Unicode and unresolved evidence)")
+    test_placeholder_evidence()
+    print("SCOPED_RECONCILIATION_PASS (merge, replay, legacy, stale, Unicode, unresolved and placeholder provenance)")
+
+def test_placeholder_evidence():
+    units=[{"id":"core.puja","source":"Puja","sourceSha256":mt.sha_text("Puja")}]
+    corpus={"schemaVersion":1,"corpusSha256":mt.sha_text(json.dumps(units,ensure_ascii=False,separators=(",",":"))),"units":units,"targetLocales":["hi"]}
+    scope=[{"code":"hi"}]
+    uid=units[0]["id"]
+    sha=units[0]["sourceSha256"]
+    with tempfile.TemporaryDirectory() as temp:
+        root=Path(temp)
+        seed,raw,unknown,out,replay=(root/name for name in ("seed","raw","unknown","out","replay"))
+
+        def pack(entry):
+            return {"schemaVersion":1,"locale":"hi","corpusSha256":corpus["corpusSha256"],"releaseAuthorized":False,"entries":{uid:{"sourceSha256":sha,**entry}}}
+
+        mt.write(seed/"hi.json",pack({"text":"पूजा"}))
+        mt.write(raw/"hi.json",pack({"text":"Puja","origin":PLACEHOLDER_ORIGIN}))
+        confirmed=merge(corpus,scope,seed,[raw],out)
+        assert confirmed["conflicts"]==confirmed["confirmedCanonicalPlaceholderConflicts"]==1
+        assert confirmed["conflictsRequiringReview"]==confirmed["possibleCanonicalPlaceholderConflicts"]==0
+        row=mt.read(out/"hi.json")["conflicts"][uid]
+        assert row["candidates"]==["Puja"] and row["candidateOrigins"]=={"Puja":[PLACEHOLDER_ORIGIN]}
+        assert merge(corpus,scope,seed,[out],replay)["confirmedCanonicalPlaceholderConflicts"]==1
+
+        mt.write(unknown/"hi.json",pack({"text":"Puja"}))
+        possible=merge(corpus,scope,seed,[unknown],replay)
+        assert possible["conflicts"]==possible["conflictsRequiringReview"]==possible["possibleCanonicalPlaceholderConflicts"]==1
+        assert possible["confirmedCanonicalPlaceholderConflicts"]==0
+        mixed=merge(corpus,scope,seed,[out,unknown],replay)
+        assert mixed["conflictsRequiringReview"]==1 and mixed["confirmedCanonicalPlaceholderConflicts"]==0
+        row=mt.read(replay/"hi.json")["conflicts"][uid]
+        assert row["candidateOrigins"]=={"Puja":[PLACEHOLDER_ORIGIN,OTHER_ORIGIN]}
+        assert merge(corpus,scope,seed,[replay],root/"mixed")["conflictsRequiringReview"]==1
+
+        mt.write(unknown/"hi.json",pack({"text":"पूजन","origin":PLACEHOLDER_ORIGIN}))
+        disagreement=merge(corpus,scope,seed,[raw,unknown],out)
+        assert disagreement["conflictsRequiringReview"]==1 and disagreement["confirmedCanonicalPlaceholderConflicts"]==0
+        row=mt.read(out/"hi.json")["conflicts"][uid]
+        assert row["candidates"]==["Puja","पूजन"] and row["candidateOrigins"]=={"Puja":[PLACEHOLDER_ORIGIN]}
+        assert merge(corpus,scope,seed,[out],replay)["conflictsRequiringReview"]==1
+        assert mt.read(replay/"hi.json")["conflicts"][uid]["candidates"]==["Puja","पूजन"]
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--self-test",action="store_true")

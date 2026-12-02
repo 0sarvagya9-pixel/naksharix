@@ -28,7 +28,7 @@ test.describe("role-aware navigation and readable profile menu", () => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await mockAccount(page, role);
       await page.goto(new URL("/", baseURL).toString(), { waitUntil: "domcontentloaded" });
-      const trigger = page.getByRole("button", { name: "Account menu for Mahesh" });
+      const trigger = page.getByRole("button", { name: "My Account — Account menu for Mahesh", exact: true });
       await expect(trigger).toBeVisible();
       await trigger.click();
       const dashboard = page.getByRole("menuitem", { name: "Astrologer Dashboard" });
@@ -53,7 +53,7 @@ test.describe("role-aware navigation and readable profile menu", () => {
       await page.setViewportSize({ width: 1600, height: 900 });
       await mockAccount(page, role);
       await page.goto(new URL("/", baseURL).toString(), { waitUntil: "domcontentloaded" });
-      await expect(page.locator('button[aria-label="Account menu for Mahesh"]')).toHaveCount(1);
+      await expect(page.getByRole("button", { name: "My Account — Account menu for Mahesh", exact: true, includeHidden: true })).toHaveCount(1);
       await page.evaluate(() => document.fonts.ready);
       const opener = page.getByRole("button", { name: "Open navigation menu", exact: true });
       // The professional 2xl shortcut overfills this capped row in every
@@ -79,7 +79,7 @@ test.describe("role-aware navigation and readable profile menu", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await mockAccount(page, "USER");
     await page.goto(new URL("/", baseURL).toString(), { waitUntil: "domcontentloaded" });
-    await page.getByRole("button", { name: "Account menu for Visitor" }).click();
+    await page.getByRole("button", { name: "My Account — Account menu for Visitor", exact: true }).click();
     await expect(page.getByRole("menuitem", { name: "Astrologer Dashboard" })).toHaveCount(0);
     await expect(page.getByRole("menuitem", { name: /My Profile/i })).toBeVisible();
   });

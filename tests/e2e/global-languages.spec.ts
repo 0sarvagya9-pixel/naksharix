@@ -4,13 +4,12 @@ import { expect, test, type Page } from "@playwright/test";
 test.use({ locale: "hi-IN" });
 
 async function openLanguage(page:Page) {
-  let trigger=page.getByRole("button",{name:"Language",exact:true}).filter({visible:true});
+  const trigger=page.locator("[data-language-trigger]").filter({visible:true});
   if(!await trigger.count()) {
     const opener=page.locator("header button[aria-expanded='false']").filter({visible:true});
     const menu=page.getByRole("button",{name:/open menu|open navigation|menu/i}).filter({visible:true});
     if(await menu.count()) await menu.first().click();
     else if(await opener.count()) await opener.first().click();
-    trigger=page.getByRole("button",{name:"Language",exact:true}).filter({visible:true});
   }
   await trigger.first().click();
   return page.getByRole("dialog",{name:"Choose your language",exact:true});

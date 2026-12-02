@@ -9,6 +9,7 @@ import { RazorpayCheckoutButton } from "@/components/razorpay-checkout-button";
 import { secureFetch } from "@/lib/security/csrf";
 import { useLanguage } from "@/components/language-provider";
 import type { Locale } from "@/lib/i18n";
+import { savedKundliActionCopy } from "@/lib/kundli/download-copy";
 
 export function SavedKundliReportActions({
   report,
@@ -25,11 +26,12 @@ export function SavedKundliReportActions({
   isUnlocked?: boolean;
   paymentReviewRequired?: boolean;
 }) {
-  const { tr } = useLanguage();
+  const { locale, tr } = useLanguage();
+  const labels = savedKundliActionCopy(locale);
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<"download" | "delete" | null>(null);
 
   async function downloadPdf() {
     setLoading(true);
@@ -52,14 +54,14 @@ export function SavedKundliReportActions({
       link.remove();
       window.URL.revokeObjectURL(url);
     } catch {
-      setError(tr("pdfDownloadFailed"));
+      setError("download");
     } finally {
       setLoading(false);
     }
   }
 
   async function deleteReport() {
-    if (!window.confirm("Are you sure you want to delete this saved report?")) return;
+    if (!window.confirm(labels.confirmDelete)) return;
     setDeleting(true);
     setError(null);
     try {
@@ -68,18 +70,14 @@ export function SavedKundliReportActions({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ reportId })
       });
-      if (!response.ok) {
-        const json = await response.json();
-        throw new Error(json.error ?? "Delete failed");
-      }
+      if (!response.ok) throw new Error("Saved report deletion failed");
       if (showView === false) {
         router.push("/saved-reports");
       } else {
         router.refresh();
       }
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "Failed to delete report";
-      setError(message);
+    } catch {
+      setError("delete");
     } finally {
       setDeleting(false);
     }
@@ -94,26 +92,26 @@ export function SavedKundliReportActions({
           </Button>
         ) : null}
         <Button size="sm" onClick={downloadPdf} disabled={loading}>
-          <Download className="h-4 w-4" />{loading ? tr("preparingPdf") : (isUnlocked ? "Download Premium PDF" : tr("downloadFreePdf"))}
+          <Download className="h-4 w-4" />{loading ? tr("preparingPdf") : (isUnlocked ? labels.downloadPremium : tr("downloadFreePdf"))}
         </Button>
         {isUnlocked ? (
           <span className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/10 px-3 text-xs font-bold uppercase tracking-[0.12em] text-[#FFD700]">
-            Premium Active
+            {labels.premiumActive}
           </span>
         ) : paymentReviewRequired ? (
-          <Link href="/dashboard" className="text-sm font-semibold underline">Payment requires review — do not pay again</Link>
+          <Link href="/dashboard" className="text-sm font-semibold underline">{labels.paymentReview}</Link>
         ) : (
           <RazorpayCheckoutButton
             payload={{ purpose: "KUNDLI_REPORT", reportId: "kundli-pro", savedReportId: reportId }}
-            label="Unlock Premium"
+            label={labels.unlockPremium}
             variant="default"
           />
         )}
         <Button size="sm" variant="destructive" onClick={deleteReport} disabled={deleting}>
-          <Trash2 className="h-4 w-4" />{deleting ? "Deleting..." : "Delete"}
+          <Trash2 className="h-4 w-4" />{deleting ? labels.deleting : labels.delete}
         </Button>
       </div>
-      {error ? <p className="text-xs text-destructive">{error}</p> : null}
+      {error ? <p role="alert" className="text-xs text-destructive">{error === "download" ? tr("pdfDownloadFailed") : labels.deleteFailed}</p> : null}
     </div>
   );
 }

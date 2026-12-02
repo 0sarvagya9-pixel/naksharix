@@ -3,7 +3,8 @@ import { env } from "@/lib/env";
 import { sendEmail } from "@/lib/email/email-service";
 import { prisma } from "@/lib/db";
 import { logger } from "@/lib/monitoring/logger";
-import { PUJA_STATUS_NOTICES } from "@/lib/puja/customer-notices";
+import { normalizeLocale } from "@/lib/i18n";
+import { pujaTransactionEmail } from "@/lib/puja/transaction-email-copy";
 import { shortlistPujaPartners } from "@/lib/puja/partner-shortlist";
 import { findKumbhEvent,displayKumbhDate } from "@/lib/puja/service-catalogue";
 
@@ -15,25 +16,18 @@ export async function notifyPujaRequestCreated(input: {
   const result: { customer: "accepted" | "unavailable"; admin: "accepted" | "unavailable" } =
     { customer: "unavailable", admin: "unavailable" };
   const tracking = new URL("/puja-bookings", env.NEXT_PUBLIC_APP_URL).toString();
-  const status = PUJA_STATUS_NOTICES.REQUESTED;
   const event=findKumbhEvent(input.topicId);
   const eventDetails=event?["Event date: "+displayKumbhDate(event)+" (IST) — "+event.city, "Actual ceremony time and Pandit are not yet confirmed."]:[];
   const customer = await prisma.user.findUnique({
-    where: { id: input.userId }, select: { email: true }
+    where: { id: input.userId }, select: { email: true, locale: true }
   }).catch(() => null);
   if (customer?.email) {
     try {
       const sent = await sendEmail({
         to: customer.email,
-        subject: "NAKSHARIX Puja request received — no payment due",
         idempotencyKey: "puja-request-user-" + input.id,
-        text: [
-          "Namaste,", "", status.hi, "", status.en,
-          "Puja: " + input.topicName, "Request ID: " + input.id, ...eventDetails,
-          "Track privately: " + tracking,
-          "No booking or payment is confirmed by this message.",
-          "Support: care@naksharix.com"
-        ].join("\n")
+        ...pujaTransactionEmail({kind:"request",locale:normalizeLocale(customer.locale),reference:input.id,
+          topic:input.topicName,accountUrl:tracking,event})
       });
       if (sent.sent) result.customer = "accepted";
     } catch { logger.warn("puja_intake_customer_notice_failed"); }

@@ -64,7 +64,7 @@ function routeParts(pathname: string) {
 }
 
 export function AskAiAstroWidget() {
-  const { locale, apiLocale, preview, previewEnabled } = useLanguage();
+  const { locale, apiLocale, preview, previewEnabled, hasManualPreference } = useLanguage();
   const widgetDraft=resolveAiWidgetDraft(copy.en,topics,preview?.code,previewEnabled);
   const labels:typeof copy.en=widgetDraft?{...copy[locale],...widgetDraft.labels}:copy[locale];
   const index = locale === "hi" ? 1 : locale === "hinglish" ? 2 : 0;
@@ -227,7 +227,7 @@ export function AskAiAstroWidget() {
     try {
       const response = await secureFetch("/api/ai/chat", {
         method: "POST", headers: { "Content-Type": "application/json" }, silent: true, signal: controller.signal,
-        body: JSON.stringify({ messages: outbound.slice(-24).map(m => ({ role: m.role, content: m.content.slice(0, 2000) })), language: apiLocale, responseLocale:preview?.code, kundliContext: memory || undefined, consent: true, billing: "free" })
+        body: JSON.stringify({ messages: outbound.slice(-24).map(m => ({ role: m.role, content: m.content.slice(0, 2000) })), language: apiLocale, detectLanguage: !hasManualPreference && !preview, responseLocale:preview?.code, kundliContext: memory || undefined, consent: true, billing: "free" })
       });
       const json = await response.json().catch(() => null);
       if (requestRef.current !== controller) return;
@@ -293,7 +293,7 @@ export function AskAiAstroWidget() {
               {messages.map((message, i) => <div key={i} data-astro-message={message.role} className={message.role === "user" ? styles.userMessage : styles.assistantMessage}>
                 <strong>{message.role === "user" ? labels.you : "AI Astro"}</strong><p dir="auto">{message.content}</p>
               </div>)}
-              {pending !== null && <div className={styles.userMessage}><strong>{labels.you}</strong><p>{pending}</p></div>}
+              {pending !== null && <div className={styles.userMessage}><strong>{labels.you}</strong><p dir="auto">{pending}</p></div>}
               {loading && <p className={styles.loading}><Loader2 size={16} aria-hidden="true" />{labels.thinking}</p>}
             </div>
           </div>

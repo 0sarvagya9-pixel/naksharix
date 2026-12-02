@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { inScopeLanguageRegistry } from "../../lib/global-languages.mjs";
+import { addEngineConcepts, addEditorialCandidates } from "./inventory-research.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const files = new Map();
@@ -55,6 +56,38 @@ function declared(file, name) {
   const node = findNode(syntax(file), item => ts.isVariableDeclaration(item)
     && ts.isIdentifier(item.name) && item.name.text === name);
   return node?.initializer && (ts.isAsExpression(node.initializer) ? node.initializer.expression : node.initializer);
+}
+
+function literalObjectRows(file, name, fields) {
+  const node = declared(file, name);
+  if (!node || !ts.isArrayLiteralExpression(node)) throw new Error(`Expected object array: ${file}#${name}`);
+  return node.elements.map(element => {
+    if (!ts.isObjectLiteralExpression(element)) throw new Error(`Expected an object in ${file}#${name}`);
+    const pairs = element.properties.filter(property => ts.isPropertyAssignment(property)
+      && fields.includes(property.name.getText())).map(property => {
+      const value = property.initializer;
+      if (ts.isArrayLiteralExpression(value) && value.elements.every(ts.isStringLiteral)) {
+        return [property.name.getText(), value.elements.map(item => item.text)];
+      }
+      if (!ts.isStringLiteral(value)) throw new Error(`Expected a literal in ${file}#${name}.${property.name.getText()}`);
+      return [property.name.getText(), value.text];
+    });
+    return Object.fromEntries(pairs);
+  });
+}
+
+function visibleHeadings(file) {
+  const headings = [];
+  function visit(node) {
+    if (ts.isJsxElement(node) && /^(?:h[1-3]|dt|summary)$/.test(node.openingElement.tagName.getText())) {
+      const copy = node.children.map(child => ts.isJsxText(child) ? child.text
+        : ts.isJsxExpression(child) && child.expression && ts.isStringLiteral(child.expression) ? child.expression.text : null);
+      if (copy.every(item => item !== null)) headings.push(copy.join("").replace(/\s+/g, " ").trim());
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(syntax(file));
+  return headings.filter(Boolean);
 }
 
 function literalArray(file, name) {
@@ -288,7 +321,8 @@ function periods(sequence, parent, lords = []) {
 periods(VIMSHOTTARI_SEQUENCE, dashaRoot.id);
 
 const vargaFile = "lib/astrology/varga/engine.ts";
-const { CLASSICAL_VARGA_KEYS } = data("lib/astrology/varga/partition.ts");
+const vargaPartitionFile = "lib/astrology/varga/partition.ts";
+const { CLASSICAL_VARGA_KEYS, classicalVargaCoordinates } = data(vargaPartitionFile);
 for (const chart of data(vargaFile).VARGA_CHART_DEFINITIONS) {
   const topic = addTopic(`varga:${slug(chart.key)}`, "varga-chart", `${chart.key} — ${chart.label}`, vargaFile, {
     availability: chart.publicEnabled ? "reference" : "held",
@@ -405,6 +439,17 @@ for (let number = 1; number <= 9; number++) {
   addTopic(`numerology:${number}`, "numerology-number", `Numerology number ${number}`, numerologyFile, { parent: "page:numerology" });
 }
 
+const matchingEngineFile = "lib/matching/kundli-matching.ts";
+const nakshatraRefs = literalObjectRows(matchingEngineFile, "NAKSHATRA_REFS", ["name", "hindi", "lord", "gana", "nadi", "yoni", "aliases"]);
+addEngineConcepts({
+  addTopic, addCandidate, topics, slug, zodiacOptions, planetIds, CLASSICAL_VARGA_KEYS, classicalVargaCoordinates,
+  vargaPartitionFile, matchingEngineFile, nakshatraRefs, source, data, literalArray, staticRoutes
+});
+addEditorialCandidates({
+  addTopic, addCandidate, topics, source, pageTopic, blogPosts, blogFile, visibleHeadings, staticRoutes,
+  seasonal, seasonalFile, seasonalCopyFile, brandAnswers: data("lib/seo-brand.ts").brandAnswers
+});
+
 for (const topic of topics.values()) {
   if (topic.parent && !topics.has(topic.parent)) throw new Error(`Unresolved SEO parent ${topic.parent} for ${topic.id}`);
   source(topic.evidence);
@@ -412,6 +457,7 @@ for (const topic of topics.values()) {
 for (const candidate of candidates) source(candidate.evidence);
 source("lib/global-languages.mjs");
 source("scripts/seo/inventory.mjs");
+source("scripts/seo/inventory-research.mjs");
 
 const inventory = {
   version: 1,

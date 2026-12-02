@@ -2,10 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 test.skip(process.env.GLOBAL_LANGUAGE_PREVIEW!=="true","Separate draft-preview server required");
 async function menu(page:Page){
-  let trigger=page.getByRole("button",{name:"Language",exact:true}).filter({visible:true});
+  const trigger=page.locator("[data-language-trigger]").filter({visible:true});
   if(!await trigger.count()){
     await page.getByRole("button",{name:"Open navigation menu",exact:true}).click();
-    trigger=page.getByRole("button",{name:"Language",exact:true}).filter({visible:true});
   }
   await trigger.first().click();
   return page.getByRole("dialog",{name:"Choose your language"});

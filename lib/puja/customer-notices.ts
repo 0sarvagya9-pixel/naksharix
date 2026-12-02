@@ -5,7 +5,8 @@
 export const PUJA_STATUS_NOTICES = {
   REQUESTED: {
     en: "We have received your Puja request. Your preferred date is not reserved, no Pandit has confirmed the ceremony, and no payment is due.",
-    hi: "आपकी पूजा की विनती मिल गई है। पसंदीदा तारीख अभी बुक नहीं हुई है, पंडित की पुष्टि बाकी है और कोई भुगतान नहीं करना है।"
+    hi: "आपकी पूजा की विनती मिल गई है। पसंदीदा तारीख अभी बुक नहीं हुई है, पंडित की पुष्टि बाकी है और कोई भुगतान नहीं करना है।",
+    hinglish: "Aapki Puja request mili hai. Preferred date reserve nahi hui hai, Pandit ki confirmation baaki hai, aur abhi payment due nahi hai."
   },
   CONFIRMED: {
     en: "Our team has recorded Pandit acceptance. The exact ceremony time still needs scheduling. Please do not pay until the confirmed schedule appears in My Puja Requests.",

@@ -110,7 +110,9 @@ def main():
         ])
         entries={k:v for k,v in entries.items() if validated(by_id[k],v["text"],code) is None}
         reused=len(entries)
-        missing=base.unique_missing(units,entries)[:a.max_units]
+        conflicts=seed.get("conflicts",{}) if seed.get("locale")==code and seed.get("releaseAuthorized") is False else {}
+        blocked={uid for uid,row in conflicts.items() if uid in by_id and isinstance(row,dict) and row.get("sourceSha256")==by_id[uid]["sourceSha256"]}
+        missing=base.unique_missing(units,entries,blocked)[:a.max_units]
         def save():
             base.write(file,{"schemaVersion":1,"locale":code,"sourceSha256":digest,
                 "model":MODEL,"revision":REV,"entries":entries,"rejected":rejected,
@@ -121,7 +123,7 @@ def main():
             pending=[]
             for u in batch:
                 if u["source"] in base.CANONICAL:
-                    entries[u["id"]]={"sourceSha256":u["sourceSha256"],"text":u["source"],"reviewStatus":"MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
+                    entries[u["id"]]=base.literal_canonical_entry(u)
                 elif len(u["source"])>1000:
                     rejected.append({"id":u["id"],"reason":"SOURCE_TOO_LONG"})
                 else:pending.append(u)

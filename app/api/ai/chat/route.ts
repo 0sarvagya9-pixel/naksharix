@@ -12,12 +12,14 @@ import {getCurrentUser} from "@/lib/auth/jwt";
 import {creditUsageEnabled,creditSchemaReady,reserveAiCredit,finishAiCredit} from "@/lib/ai/credit-ledger";
 import {validCreditIntent} from "@/lib/ai/credit-contract";
 import {previewResponseLanguage} from "@/lib/ai/preview-response-language";
+import {detectChatLanguage} from "@/lib/ai/detect-chat-language";
 
 const schema = z.object({
   messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(2000) })).min(1).max(24),
   language: z.union([z.enum(["English", "Hindi", "Hinglish"]), z.enum(["en", "hi", "hinglish"])]).optional(),
   kundliContext: z.string().max(4000).optional(),
   responseLocale: z.string().min(2).max(35).optional(),
+  detectLanguage: z.boolean().optional(),
   billing:z.enum(["free","credit"]).default("free"),
   creditRequestId:z.string().refine(validCreditIntent).optional(),
   consent:z.boolean().optional()
@@ -32,10 +34,13 @@ export async function POST(request: NextRequest) {
   try {
     const body = await validateJson(request, schema);
     language = readLanguageFromRequest(request, body.language);
-    const aiLanguage = toAiLanguage(language);
     const responseLanguage=body.responseLocale===undefined?undefined:previewResponseLanguage(body.responseLocale);
     // Draft response languages never spend a purchased credit. Validate before any quota or ledger mutation.
     if(body.responseLocale!==undefined&&(!responseLanguage||body.billing==="credit"))return fail("This response language is available only for free preview guidance.",422);
+    if(body.detectLanguage && body.billing === "free" && !responseLanguage){
+      language = detectChatLanguage(body.messages) ?? language;
+    }
+    const aiLanguage = toAiLanguage(language);
     if (!isGeminiConfigured()) return fail(translatedApiMessage(language, "aiChatNotConfigured"), 503);
     if(body.billing==="credit"){
       if(body.consent!==true||!body.creditRequestId)return fail("Choose paid credit use and accept AI processing consent before sending.",422);
@@ -70,7 +75,9 @@ export async function POST(request: NextRequest) {
         if(!await finishAiCredit(reservation.userId,reservation.id,true))return fail("Credit reservation expired or was withdrawn. No new response debit was made.",409);
         reservation=null;
       }
-      return ok({ answer, memory, parsed,creditUsed:body.billing==="credit"?1:0, ...(responseLanguage?{responseLocaleRequested:responseLanguage.code}:{}) });
+      return ok({ answer, memory, parsed,creditUsed:body.billing==="credit"?1:0,
+        answerLanguageRequested:responseLanguage?.code ?? language,
+        ...(responseLanguage?{responseLocaleRequested:responseLanguage.code}:{}) });
     } catch (error) {
       if (isGeminiChatProviderError(error)) {
         return fail(translatedApiMessage(language, "serviceUnavailable"), 503);

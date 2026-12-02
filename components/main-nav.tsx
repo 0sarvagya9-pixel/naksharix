@@ -222,11 +222,6 @@ export function MainNav() {
 
   return (
     <div className="sticky top-0 z-50 w-full">
-      <div className="nx-reference-promo">
-        <span>{locale === "hi" ? "NAKSHARIX • वैदिक ज्योतिष, पारंपरिक ज्ञान और व्यक्तिगत मार्गदर्शन" : "NAKSHARIX  |  Vedic heritage, thoughtfully designed for today"}</span>
-        <Link href={locale === "hi" ? navHref("/learn/kundli-explained") : "/learn"}>{locale === "hi" ? "वैदिक ज्योतिष सीखें" : "Explore free learning"} <span aria-hidden="true">→</span></Link>
-      </div>
-      {preview?<div role="status" lang="en" className="px-4 py-2 text-xs text-center bg-[#fff4df] text-[#633b28] border-b border-[#d9b99f]">Draft translation preview: {preview.nativeName}. Only selected navigation and public labels are translated; other content, reports, account and payments retain their existing language. <span className="block">Traditional astrology is for personal reflection, not guaranteed prediction or professional advice.</span></div>:null}
       <header
         className={cn("w-full transition-all duration-300", styles.header)}
         data-header-compact={compactNavigation || undefined}
@@ -238,6 +233,11 @@ export function MainNav() {
           boxShadow: "0 7px 22px rgba(76,32,27,0.07)"
         }}
       >
+        <p className="nx-reference-promo">
+          <span>{locale === "hi" ? "NAKSHARIX • वैदिक ज्योतिष, पारंपरिक ज्ञान और व्यक्तिगत मार्गदर्शन" : "NAKSHARIX  |  Vedic heritage, thoughtfully designed for today"}</span>
+          <Link href={locale === "hi" ? navHref("/learn/kundli-explained") : "/learn"}>{locale === "hi" ? "वैदिक ज्योतिष सीखें" : "Explore free learning"} <span aria-hidden="true">→</span></Link>
+        </p>
+        {preview?<p role="status" lang="en" className="px-4 py-2 text-xs text-center bg-[#fff4df] text-[#633b28] border-b border-[#d9b99f]">Draft translation preview: {preview.nativeName}. Only selected navigation and public labels are translated; other content, reports, account and payments retain their existing language. <span className="block">Traditional astrology is for personal reflection, not guaranteed prediction or professional advice.</span></p>:null}
         <div ref={headerRowRef} data-compact-navigation={compactNavigation || undefined} className={cn("nx-main-header-row mx-auto flex h-14 w-full min-w-0 items-center gap-2 px-3 sm:gap-4 sm:px-5 lg:px-8", styles.headerRow)}>
           <div ref={brandRef} data-header-brand className="nx-main-brand flex min-w-0 flex-1 items-center xl:min-w-[10rem] xl:flex-none">
             <BrandLogo className="max-w-full" href={navHref("/")} homeLabel={homeLabel} />

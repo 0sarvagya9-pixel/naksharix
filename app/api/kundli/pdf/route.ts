@@ -11,6 +11,8 @@ import { canBypassPayment } from "@/lib/auth/permissions";
 import { prisma } from "@/lib/db";
 import { savedKundliAccessMap } from "@/lib/reports/saved-kundli-access";
 import { unwrapSavedKundliReport, hasSavedKundliPayload } from "@/lib/reports/saved-kundli-contract";
+import type { Locale } from "@/lib/i18n";
+import { kundliPdfErrorCopy, type KundliPdfError } from "@/lib/kundli/download-copy";
 
 const schema=z.object({
  report:z.record(z.string(),z.unknown()).optional(),
@@ -18,24 +20,26 @@ const schema=z.object({
  pdfType:z.enum(["FREE","PREMIUM"]).default("FREE"),
  language:z.enum(["en","hi","hinglish"]).optional()
 }).strict();
-function errorResponse(error:string,status:number){
- return NextResponse.json({ok:false,error},{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+function errorResponse(locale:Locale,code:KundliPdfError,status:number){
+ return NextResponse.json({ok:false,error:kundliPdfErrorCopy(locale)[code],code},{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 }
 export async function POST(request:NextRequest){
+ let language=readLanguageFromRequest(request);
  try{
   const parsed=schema.safeParse(await request.json().catch(()=>null));
-  if(!parsed.success)return errorResponse("Invalid PDF request body",400);
+  if(!parsed.success)return errorResponse(language,"invalidRequest",400);
   const body=parsed.data;
+  language=readLanguageFromRequest(request,body.language);
   let reportPayload:Record<string,unknown>|null;
   if(body.pdfType==="PREMIUM"){
    const user=await getCurrentUser();
-   if(!user)return errorResponse("Sign in to download a purchased saved Kundli.",401);
-   if(!body.savedReportId)return errorResponse("Select a purchased saved Kundli from your account.",403);
+   if(!user)return errorResponse(language,"signInRequired",401);
+   if(!body.savedReportId)return errorResponse(language,"savedReportRequired",403);
    const saved=await prisma.kundliReport.findFirst({where:{id:body.savedReportId,userId:user.id},select:{id:true,reportJson:true}});
-   if(!saved)return errorResponse("Saved report not found",404);
+   if(!saved)return errorResponse(language,"savedReportNotFound",404);
    if(!canBypassPayment(user)){
     const access=await savedKundliAccessMap(user.id,[saved.id]);
-    if(access.get(saved.id)!=="UNLOCKED")return errorResponse("This saved report has no verified unrefunded premium entitlement. Review Payment History before paying again.",403);
+    if(access.get(saved.id)!=="UNLOCKED")return errorResponse(language,"entitlementRequired",403);
    }
    // Premium content is always read from the owned persisted chart. A client
    // cannot attach arbitrary birth data or substitute another report's hash.
@@ -43,8 +47,8 @@ export async function POST(request:NextRequest){
   }else{
    reportPayload=unwrapSavedKundliReport(body.report);
   }
-  if(!reportPayload||!hasSavedKundliPayload(reportPayload))return errorResponse("Missing kundli report payload",400);
-  const language=readLanguageFromRequest(request,body.language??reportPayload.language);
+  if(!reportPayload||!hasSavedKundliPayload(reportPayload))return errorResponse(language,"missingPayload",400);
+  language=readLanguageFromRequest(request,body.language??reportPayload.language);
   // Public free PDFs may be reused only for the entire identical payload.
   // Never consult the old caller-controlled hash cache; never cache a paid PDF.
   const key=body.pdfType==="FREE"?pdfCacheKey("v2:"+createHashKey(reportPayload)+":"+language,"FREE"):null;
@@ -55,7 +59,7 @@ export async function POST(request:NextRequest){
   return pdfResponse(buffer,body.pdfType);
  }catch{
   // Do not emit report contents, raw errors or stack traces to clients/logs.
-  return errorResponse("Could not generate the requested Kundli PDF. Please try again.",500);
+  return errorResponse(language,"generationFailed",500);
  }
 }
 function pdfResponse(body:Buffer|Uint8Array|ArrayBuffer,pdfType:"FREE"|"PREMIUM"){

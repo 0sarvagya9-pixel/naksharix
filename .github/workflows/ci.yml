@@ -175,6 +175,7 @@ jobs:
         run: |
           python3 scripts/seo/qa_keyword_inventory.py
           node scripts/seo/inventory.mjs "$RUNNER_TEMP/seo-source-inventory.json"
+          node scripts/seo/qa_inventory_research.mjs "$RUNNER_TEMP/seo-source-inventory.json"
           python3 scripts/seo/keyword_inventory.py "$RUNNER_TEMP/seo-source-inventory.json" "$RUNNER_TEMP/seo-keywords.sqlite" --report "$RUNNER_TEMP/seo-language-coverage.json" --verify
       - run: npx prisma generate
       - run: npm run typecheck
@@ -577,6 +578,7 @@ jobs:
           node scripts/qa-admin-refresh-ordering.mjs | tee admin-refresh-ordering.log
           node scripts/qa-consultation-admin-concurrency.mjs | tee consultation-admin-concurrency.log
           node scripts/qa-fulfilment-locale-email.mjs | tee fulfilment-locale-email.log
+          node scripts/qa-scoped-multilingual-flows.mjs | tee scoped-multilingual-flows.log
           node scripts/qa-paid-course-ui.mjs | tee paid-course-ui.log
           node scripts/qa-expert-operations-ui.mjs | tee expert-operations-ui.log
           node scripts/qa-admin-editorial-ui.mjs | tee admin-editorial-ui.log

@@ -74,6 +74,10 @@ INTENTS = {
     "seasonal", "conversational", "voice",
 }
 BATCH_SIZE = 1000
+COMPUTED_KINDS = {
+    "mahadasha", "antardasha", "pratyantardasha", "nakshatra-pada", "horoscope-selector",
+    "horoscope-category", "varga-placement", "planetary-placement", "tithi-paksha", "festival-observance",
+}
 
 
 def normal_form(text):
@@ -283,6 +287,11 @@ def report(connection, inventory_id, locales, topics, verify):
         "inventory": inventory_id,
         "topics": len(topics),
         "topicsByKind": dict(sorted(Counter(row["kind"] for row in topics.values()).items())),
+        "topicsByInventoryClass": dict(sorted(Counter(
+            row.get("attributes", {}).get("inventoryClass")
+            or ("computed_scenario" if row["kind"] in COMPUTED_KINDS else "canonical_source_topic")
+            for row in topics.values()
+        ).items())),
         "localesInScope": len(locales),
         "localesWithCandidates": sum(row["uniqueCandidates"] > 0 for row in coverage),
         "topicLocalePairsWithCandidates": sum(row["topicsWithCandidates"] for row in coverage),
@@ -292,9 +301,12 @@ def report(connection, inventory_id, locales, topics, verify):
         "duplicateKeywordRecords": accepted - unique,
         "rejectedRecords": rejected,
         "rejectionsByReason": groups("SELECT reason, count(*) FROM rejection WHERE inventory_id = ? GROUP BY reason"),
+        "candidateRecordsByKind": groups("SELECT kind, count(*) FROM candidate WHERE inventory_id = ? GROUP BY kind"),
+        "candidateRecordsByIntent": groups("SELECT intent, count(*) FROM candidate WHERE inventory_id = ? GROUP BY intent"),
         "independentlyReviewedKeywords": 0,
         "searchDemandMeasurementsInInventory": 0,
         "uniqueCandidateKeywordsWithSourceTargets": count("SELECT count(DISTINCT id) FROM (" + mapping + ")"),
+        "uniqueSourcePathsWithMappedCandidates": count("SELECT count(DISTINCT path) FROM (" + mapping + ")"),
         "canonicalSourceTargetPaths": count("SELECT count(DISTINCT path) FROM target WHERE inventory_id = ?"),
         "candidateTargetConflicts": conflicts,
         "coverage": coverage,

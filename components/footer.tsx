@@ -24,7 +24,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:py-12">
         <div className="grid gap-8 lg:grid-cols-[1.4fr_2.6fr]">
           <div className="max-w-sm">
-            <BrandLogo />
+            <BrandLogo href={locale === "hi" ? "/hi" : "/"} homeLabel={locale === "hi" ? `Naksharix ${tr("navHome")}` : undefined} />
             <p className="mt-4 text-sm leading-7" style={{ color: "#525866" }}>
               {preview?tx("Explore Kundli, Panchang, horoscope, numerology, tarot, digital reports, and consultation booking."):tr("footerCopy")}
             </p>
@@ -86,8 +86,8 @@ function footerGroups(locale: Locale) {
       {
         title: "टूल्स",
         links: [
-          ["कुंडली", "/kundli"],
-          ["मिलान", "/matchmaking"],
+          ["कुंडली", "/hi/free-kundli"],
+          ["मिलान", "/hi/kundli-milan"],
           ["अंक ज्योतिष", "/numerology"],
           ["मुफ़्त कैलकुलेटर", "/free-calculators"],
           ["टैरो", "/tarot"],
@@ -100,7 +100,7 @@ function footerGroups(locale: Locale) {
         title: "राशिफल",
         links: [
           ["राशिफल हब", "/horoscope"],
-          ["दैनिक राशिफल", "/daily-horoscope"],
+          ["दैनिक राशिफल", "/hi/aaj-ka-rashifal"],
           ["साप्ताहिक राशिफल", "/weekly-horoscope"],
           ["वार्षिक राशिफल", "/yearly-horoscope"],
         ],

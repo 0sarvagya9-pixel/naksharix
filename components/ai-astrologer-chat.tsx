@@ -19,7 +19,7 @@ type ChatMessage = {
 };
 
 export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}={}) {
-  const { locale, apiLocale, preview, previewEnabled } = useLanguage();
+  const { locale, apiLocale, preview, previewEnabled, hasManualPreference } = useLanguage();
   const labels = chatLabels(locale), recoveryCopy=aiChatCustomerCopy(locale);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -65,6 +65,7 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
         body: JSON.stringify({
           messages: outbound,
           language: apiLocale,
+          detectLanguage: !paidForRequest && !hasManualPreference && !preview,
           responseLocale:paidForRequest?undefined:preview?.code,
           kundliContext: memory || undefined,
           consent,
