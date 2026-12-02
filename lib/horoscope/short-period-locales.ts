@@ -47,7 +47,7 @@ const periodText = {
     monthly: ["Is mahine ka rashifal", "Mahine ke liye ek practical goal rakhiye. Har hafte progress dekhkar agla kadam tay kijiye."]
   }
 } as const;
-const colors = {
+export const shortHoroscopeColors = {
   hi: ["सुनहरा","पन्ना हरा","मोती जैसा सफ़ेद","गहरा नीला","गुलाबी","केसरिया","चाँदी जैसा","गहरा बैंगनी","आसमानी","तांबई","फ़िरोज़ी","क्रीम"],
   hinglish: ["Sunehra","Panna hara","Moti jaisa safed","Gehra neela","Gulaabi","Kesari","Chaandi jaisa","Gehra baingani","Aasmaani","Taambai","Firozi","Cream"]
 };
@@ -60,7 +60,7 @@ export function localizedShortHoroscope(kind: Period, option: HoroscopeOption, i
   const hindi = locale === "hi";
   const sign = hindi ? option.labels.hi : (option.labels.hinglish.split(" / ").at(-1) ?? option.value);
   const [outlook,work,love] = signThemes[locale][option.slug];
-  const markers = {luckyColor:colors[locale][index], luckyNumber:String(index % 9 + 1)};
+  const markers = {luckyColor:shortHoroscopeColors[locale][index], luckyNumber:String(index % 9 + 1)};
   if (kind === "weekly-love") {
     return {
       ...markers,

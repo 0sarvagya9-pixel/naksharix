@@ -73,5 +73,32 @@ if (!process.argv[2]) {
     assert.equal(love.sections.length,4);
     assert.equal(/\p{Script=Devanagari}/u.test(love.overview),locale==="hi");
   }
+  for (const kind of ["numerology-monthly", "chinese-2026"]) {
+    const options = getHoroscopeOptions(kind);
+    const titles = new Set();
+    for (const option of options) {
+      const reading = getHoroscopeContent(kind, option.slug, locale);
+      const english = getHoroscopeContent(kind, option.slug);
+      assert.equal(reading.luckyNumber, english.luckyNumber);
+      assert.equal(reading.sections.length, kind === "chinese-2026" ? 5 : 4);
+      assert.ok(reading.luckyColor && reading.dos.length === 3 && reading.donts.length === 3);
+      assert.ok(reading.title.includes(option.labels[locale]));
+      titles.add(reading.title);
+      if (locale !== "en") {
+        const translated = [reading.title, reading.subtitle, reading.overview, reading.remedy, ...reading.dos, ...reading.donts,
+          ...reading.sections.flatMap(section => [section.title, section.body])];
+        const original = new Set([english.title, english.subtitle, english.overview, english.remedy, ...english.dos, ...english.donts,
+          ...english.sections.flatMap(section => [section.title, section.body])]);
+        for (const text of translated) {
+          assert.ok(!original.has(text), `English fallback ${kind}/${option.slug}/${locale}`);
+          assert.equal(/\p{Script=Devanagari}/u.test(text), locale === "hi");
+        }
+      }
+    }
+    assert.equal(titles.size, kind === "chinese-2026" ? 12 : 9);
+    assert.deepEqual(getHoroscopeContent(kind, "invalid", locale), getHoroscopeContent(kind, options[0].slug, locale));
+  }
+  assert.deepEqual(getHoroscopeContent("numerology-monthly", "2.5", locale), getHoroscopeContent("numerology-monthly", "1", locale));
+  console.log(`ANIMAL_NUMBER_LOCALIZATION ${locale}: 12 zodiac animals and 9 monthly numbers passed`);
   console.log(`SHORT_HOROSCOPE_LOCALES ${locale}: 36 paired mobile/web responses and 12 weekly-love readings passed`);
 }

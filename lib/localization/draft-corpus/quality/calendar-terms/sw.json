@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "locale": "sw",
+  "corpusSha256": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "sourceCommit": "2671cedd5cf3b3a00c04fac36ef154f9843dc135",
+  "method": "Direct native Gregorian calendar or name fields in CLDR 48. Exact source-bound candidate agrees with ICU 78.3 standalone use, after Unicode normalization and case folding.",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "sourceEvidence": {
+    "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+    "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+    "license": "Unicode-3.0",
+    "member": "common/main/sw.xml",
+    "memberSha256": "ed39e7bc4e9a06fa5ff6fa0222161b26e856d31eba9fddd4e156f707cf2d02a3",
+    "selectorsByEnglish": {
+      "sunday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='sun']",
+      "monday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='mon']",
+      "tuesday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='tue']",
+      "wednesday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='wed']",
+      "friday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='fri']",
+      "saturday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='sat']",
+      "week": "./dates/fields/field[@type='week']/displayName",
+      "today": "./dates/fields/field[@type='day']/relative[@type='0']"
+    },
+    "matchingWikidataLabelsOrAliases": {
+      "sunday": {
+        "entity": "Q132",
+        "revision": 2575341017,
+        "matchingFields": [
+          "labels"
+        ]
+      },
+      "monday": {
+        "entity": "Q105",
+        "revision": 2575341097,
+        "matchingFields": [
+          "labels"
+        ]
+      },
+      "tuesday": {
+        "entity": "Q127",
+        "revision": 2575341201,
+        "matchingFields": [
+          "labels"
+        ]
+      },
+      "wednesday": {
+        "entity": "Q128",
+        "revision": 2575341304,
+        "matchingFields": [
+          "labels"
+        ]
+      },
+      "friday": {
+        "entity": "Q130",
+        "revision": 2575341526,
+        "matchingFields": [
+          "labels"
+        ]
+      },
+      "saturday": {
+        "entity": "Q131",
+        "revision": 2575341564,
+        "matchingFields": [
+          "labels"
+        ]
+      },
+      "week": {
+        "entity": "Q23387",
+        "revision": 2575341663,
+        "matchingFields": [
+          "aliases"
+        ]
+      }
+    },
+    "wikidataLicense": "CC0-1.0"
+  },
+  "entries": {
+    "mobile.shell.labelSunday": {
+      "sourceSha256": "873fef760e5d001ba0a843bf1846713fd92538699f323ef00d51f97a2ad2756c",
+      "text": "Jumapili",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelMonday": {
+      "sourceSha256": "6a00dfc1dc867e8454c2c8856e1512d9bf02a76710e3411c0972aec886c76c61",
+      "text": "Jumatatu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelTuesday": {
+      "sourceSha256": "7d8af1de1262f150187d5938bf649d6c35726970685f916d1ec6392a801b9762",
+      "text": "Jumanne",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelWednesday": {
+      "sourceSha256": "c0a6cc829cd08735294765c75938a7da2b0f222d52e98bff13cb237cd99deaac",
+      "text": "Jumatano",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelFriday": {
+      "sourceSha256": "e21f3f372a46d4be7b49f6809fc91baefeadae004af06485518e124a142c0271",
+      "text": "Ijumaa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelSaturday": {
+      "sourceSha256": "dbe35c7363c2f7ec747b902fb240907fc58ae00b98f107be2d4c7b9cd7f6226e",
+      "text": "Jumamosi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.week": {
+      "sourceSha256": "e78041ab51a818a22e2cfea6c15fe72e9e20092246f496f1670f7be3e42177a6",
+      "text": "wiki",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.today": {
+      "sourceSha256": "2b065c7c9ce466e5ebcad757987d5d660ee4c9ea708bc62c43444b53334738ba",
+      "text": "leo",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

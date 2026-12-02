@@ -16,10 +16,17 @@ export const zodiacOptions: HoroscopeOption[] = [
   { slug: "pisces", value: "Pisces", labels: { en: "Pisces / Meen", hi: "मीन", hinglish: "Pisces / Meen" } }
 ];
 
-export const chineseOptions: HoroscopeOption[] = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"].map((name) => ({
+const chineseAnimals = [
+  ["Rat", "चूहा", "Chooha"], ["Ox", "बैल", "Bail"], ["Tiger", "बाघ", "Baagh"],
+  ["Rabbit", "खरगोश", "Khargosh"], ["Dragon", "ड्रैगन", "Dragon"], ["Snake", "साँप", "Saanp"],
+  ["Horse", "घोड़ा", "Ghoda"], ["Goat", "बकरी", "Bakri"], ["Monkey", "बंदर", "Bandar"],
+  ["Rooster", "मुर्गा", "Murga"], ["Dog", "कुत्ता", "Kutta"], ["Pig", "सूअर", "Suar"],
+] as const;
+
+export const chineseOptions: HoroscopeOption[] = chineseAnimals.map(([name, hi, hinglish]) => ({
   slug: name.toLowerCase(),
   value: name,
-  labels: { en: name, hi: name, hinglish: name }
+  labels: { en: name, hi, hinglish },
 }));
 
 export const numerologyOptions: HoroscopeOption[] = Array.from({ length: 9 }, (_, index) => {
@@ -97,8 +104,8 @@ export const horoscopePageConfig: Record<HoroscopePageKind, {
     defaultSlug: "rat",
     reportHref: "/reports/yearly-horoscope-report",
     titles: { en: "Chinese Horoscope 2026", hi: "चीनी राशिफल 2026", hinglish: "Chinese Horoscope 2026" },
-    subtitles: { en: "Choose one Chinese zodiac animal for general 2026 reflection.", hi: "2026 के सामान्य मार्गदर्शन के लिए चीनी zodiac animal चुनें।", hinglish: "2026 ke general reflection ke liye Chinese zodiac animal select karein." },
-    selectorLabel: { en: "Select Chinese zodiac", hi: "चीनी zodiac चुनें", hinglish: "Chinese zodiac select karein" },
+    subtitles: { en: "Choose one Chinese zodiac animal for general 2026 reflection.", hi: "2026 के सामान्य मार्गदर्शन के लिए चीनी राशिचक्र का एक पशु चुनें।", hinglish: "2026 ke general reflection ke liye Chinese zodiac animal select karein." },
+    selectorLabel: { en: "Select Chinese zodiac", hi: "चीनी राशिचक्र का पशु चुनें", hinglish: "Chinese zodiac select karein" },
     metadata: { title: "Chinese Horoscope 2026 | Naksharix", description: "Read general Chinese Horoscope 2026 guidance by animal sign with career, wealth, love, wellness, and practical advice.", keywords: ["Chinese Horoscope 2026"] }
   },
   "numerology-monthly": {

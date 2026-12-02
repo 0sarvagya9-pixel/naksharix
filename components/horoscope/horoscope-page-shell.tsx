@@ -179,6 +179,9 @@ export function HoroscopePageShell({ kind, questions }: { kind: HoroscopePageKin
             </div>
           </CardContent>
         </Card>
+        {numerologyPage && <p className="mt-6 text-sm nx-copy">
+          <Link href="/monthly-horoscope" className="font-semibold underline underline-offset-4">{labels.monthlyBySign}</Link>
+        </p>}
         {locale === "en" && questions && <section className="mt-8 max-w-3xl">
           <h2 className="font-cinzel text-2xl font-bold">Reading this horoscope</h2>
           <dl>{questions.map(({question, answer}) => <div key={question} className="mt-4">
@@ -239,12 +242,13 @@ function horoscopeLabels(locale: Locale) {
   if (locale === "hi") {
     return {
       eyebrow: "सामान्य राशिफल मार्गदर्शन",
+      monthlyBySign: "अपनी राशि के अनुसार मासिक राशिफल देखें",
       readResult: "राशिफल देखें",
       relatedReport: "संबंधित रिपोर्ट देखें",
       kundliTools: "कुंडली टूल्स देखें",
       zodiacNote: "यह पेज केवल राशि selector का उपयोग करता है; जन्म विवरण आधारित personal prediction नहीं है।",
-      chineseNote: "यह पेज केवल Chinese zodiac animal selector का उपयोग करता है।",
-      numberNote: "यह पेज केवल 1 से 9 तक numerology number selector का उपयोग करता है।",
+      chineseNote: "यहाँ चीनी राशिचक्र के बारह पशुओं में से एक चुनें।",
+      numberNote: "यहाँ 1 से 9 तक अपना अंक चुनें।",
       luckyColor: "लकी कलर",
       luckyNumber: "लकी नंबर",
       luckyTime: "लकी टाइम",
@@ -257,7 +261,8 @@ function horoscopeLabels(locale: Locale) {
   }
   if (locale === "hinglish") {
     return {
-      eyebrow: "General Horoscope Guidance",
+      eyebrow: "Aam rashifal margdarshan",
+      monthlyBySign: "Apni rashi ke hisaab se maasik rashifal dekhein",
       readResult: "Read Result",
       relatedReport: "Explore Related Report",
       kundliTools: "Explore Kundli Tools",
@@ -276,6 +281,7 @@ function horoscopeLabels(locale: Locale) {
   }
   return {
     eyebrow: "General Horoscope Guidance",
+    monthlyBySign: "Read the monthly horoscope by zodiac sign",
     readResult: "Read Result",
     relatedReport: "Explore Related Report",
     kundliTools: "Explore Kundli Tools",

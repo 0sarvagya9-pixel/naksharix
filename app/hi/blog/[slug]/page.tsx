@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Section } from "@/components/section";
 import { JsonLd } from "@/components/seo/json-ld";
-import { findHindiBlogGuide, hindiBlogGuides } from "@/lib/blog-guides-hi";
+import { findHindiBlogGuide } from "@/lib/blog-guides-hi";
 import { env } from "@/lib/env";
 import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
 import { seo } from "@/lib/seo";
@@ -11,9 +11,8 @@ import { canonicalSeoOrigin } from "@/lib/seo-origin";
 
 type ArticleRequest = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return languagePreviewEnabled() ? hindiBlogGuides.map(({ slug }) => ({ slug })) : [];
-}
+// Availability is deployment-specific and the page inherits request-specific layout data.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: ArticleRequest): Promise<Metadata> {
   const { slug } = await params;

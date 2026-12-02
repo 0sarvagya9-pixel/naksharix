@@ -2154,5 +2154,26 @@
     "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
     "draftSha256": "2416e5ce7147856fde7b36c62d0c5050dff36fe01c80216e465a22f66714c841",
     "errorClass": "TIME_ZONE_REPLACED_BY_ROOM_OR_CLOCK"
+  },
+  {
+    "locale": "fj",
+    "id": "ai.membership.cancelUnconfirmed",
+    "sourceSha256": "845ac0ecd67fd6830891dac1beef82913eab3aa193aba930037ca1291c27821e",
+    "draftSha256": "7b8cf0192864797d81b8cc55007ad2ebeeaecb6f81b1595c6efca17073519ad1",
+    "errorClass": "WRONG_CANCELLATION_MESSAGE"
+  },
+  {
+    "locale": "fj",
+    "id": "ai.widget.invalidFile",
+    "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+    "draftSha256": "37cabb43da7ab57e801cad434d400dc00f86aecd53de979108cdc5ea6a20b61c",
+    "errorClass": "REPEATED_SEQUENCE"
+  },
+  {
+    "locale": "fo",
+    "id": "report.delivery.reconciliation",
+    "sourceSha256": "896ddffcf5384b83bd1afe55d47a762b31a70e64e40e9a19d3a490e72da28c75",
+    "draftSha256": "850ad253d4eabd1db68d413d274c3cfbfcc398cbe03d358024f9915ee15d418b",
+    "errorClass": "WRONG_LANGUAGE_DANISH"
   }
 ]

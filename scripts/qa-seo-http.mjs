@@ -27,6 +27,18 @@ function hrefMatches(tag, path) {
 }
 
 
+const hindiArticleSlugs=["kundli-matching-score","tarot-reflection"];
+for(const slug of hindiArticleSlugs){
+ const path="/hi/blog/"+slug,response=await fetch(base+path);
+ assert.equal(response.status,draftGuidePreview?200:404,"Hindi editorial route release gate: "+path);
+ if(draftGuidePreview){
+  const html=await response.text();
+  assert.match(html,/<html[^>]*\blang="hi"/i);
+  assert.match(html,/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i);
+  assert.ok([...html.matchAll(/<link\b[^>]*rel="canonical"[^>]*>/gi)].some(match=>hrefMatches(match[0],path)));
+ }else assert.equal(response.headers.get("x-robots-tag"),"noindex");
+}
+
 for (const [en, hi] of pairs) {
   for (const [path, locale] of [[en, "en"], [hi, "hi"]]) {
     const response = await fetch(base + path, {
@@ -105,6 +117,7 @@ for (const guidePath of ["/learn/kundli-explained", "/free-kundli"]) {
 const sitemap = await fetch(base + "/sitemap.xml");
 assert.equal(sitemap.status, 200, "Sitemap unavailable");
 const xml = await sitemap.text();
+for(const slug of hindiArticleSlugs)assert.ok(!xml.includes("/hi/blog/"+slug),"Draft article found in sitemap: "+slug);
 const shatabhishaPath = "/nakshatra/shatabhisha";
 const shatabhishaResponse = await fetch(base + shatabhishaPath, { headers: { "user-agent": "Googlebot" } });
 assert.equal(shatabhishaResponse.status, 200, "The unindexed Shatabhisha guide must remain readable");

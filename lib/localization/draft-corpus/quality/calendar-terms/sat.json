@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "locale": "sat",
+  "corpusSha256": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "sourceCommit": "2671cedd5cf3b3a00c04fac36ef154f9843dc135",
+  "method": "Direct native Gregorian calendar or name fields in CLDR 48. Exact source-bound candidate agrees with ICU 78.3 standalone use, after Unicode normalization and case folding.",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "sourceEvidence": {
+    "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+    "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+    "license": "Unicode-3.0",
+    "member": "common/main/sat.xml",
+    "memberSha256": "3bdb67576d798d4cc167de5df9f4fc7f26d150c5970c54cc9e301e9f1dd2bcc4",
+    "selectorsByEnglish": {
+      "monday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='mon']",
+      "friday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='fri']"
+    },
+    "matchingWikidataLabelsOrAliases": {},
+    "wikidataLicense": "CC0-1.0"
+  },
+  "entries": {
+    "mobile.shell.labelMonday": {
+      "sourceSha256": "6a00dfc1dc867e8454c2c8856e1512d9bf02a76710e3411c0972aec886c76c61",
+      "text": "ᱚᱛᱮ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelFriday": {
+      "sourceSha256": "e21f3f372a46d4be7b49f6809fc91baefeadae004af06485518e124a142c0271",
+      "text": "ᱡᱟᱹᱨᱩᱢ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

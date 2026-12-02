@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "locale": "doi",
+  "corpusSha256": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "sourceCommit": "2671cedd5cf3b3a00c04fac36ef154f9843dc135",
+  "method": "Direct native Gregorian calendar or name fields in CLDR 48. Exact source-bound candidate agrees with ICU 78.3 standalone use, after Unicode normalization and case folding.",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "sourceEvidence": {
+    "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+    "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+    "license": "Unicode-3.0",
+    "member": "common/main/doi.xml",
+    "memberSha256": "53974cb9bd4b69a0245676e20b79daac0fa8dc2e89a4941a2ca79f87f988e031",
+    "selectorsByEnglish": {
+      "thursday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='thu']",
+      "year": "./dates/fields/field[@type='year']/displayName",
+      "english": "./localeDisplayNames/languages/language[@type='en']"
+    },
+    "matchingWikidataLabelsOrAliases": {},
+    "wikidataLicense": "CC0-1.0"
+  },
+  "entries": {
+    "dictionary.thursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "बीरबार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelThursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "बीरबार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.year": {
+      "sourceSha256": "89f6832560dec0b7f8721d1fe3ba0b5036a5d1464ce4339bb16c3e1485bfec34",
+      "text": "ब’रा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.year": {
+      "sourceSha256": "89f6832560dec0b7f8721d1fe3ba0b5036a5d1464ce4339bb16c3e1485bfec34",
+      "text": "ब’रा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.accountExplore.ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06": {
+      "sourceSha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+      "text": "अंगरेजी",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

@@ -65,6 +65,14 @@ function hasValidCsrf(request: NextRequest) {
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // These Hindi editorial article routes currently exist only in the regional preview.
+  if (/^\/hi\/blog\/[^/]+\/?$/.test(pathname) && !languagePreviewEnabled()) {
+    return new NextResponse(
+      '<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>लेख उपलब्ध नहीं है | Naksharix</title><main><h1>लेख उपलब्ध नहीं है</h1><p><a href="/hi">हिंदी मुख्य पृष्ठ</a></p><p lang="en"><a href="/blog">Read the English articles</a></p></main></html>',
+      { status: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } }
+    );
+  }
+
   // A streamed App Router 404 may otherwise send the homepage shell with HTTP 200.
   const guideLocale = /^\/([^/]+)\/learn\/kundli-explained\/?$/.exec(pathname)?.[1];
   if (guideLocale && (guideLocale === "en" || !kundliGuideLanguages.some(code => code === guideLocale) ||

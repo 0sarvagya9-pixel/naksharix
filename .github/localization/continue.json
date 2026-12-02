@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "priorArtifactId": 15587313496,
-  "priorRun": 46840199866,
-  "priorArtifactSha256": "e2a5eece08d679ff409c27dbfa32487a3ae538f5ec0982f19e7539b5bea29060",
-  "priorRevision": "d7a7833ef14b586200249781e6bd66f61c795c98",
-  "reason": "Resume the verified 19-shard aggregate. Prioritize previously uncovered text in mobile account and catalogue, PDF labels and outstanding source-bound messages using the existing standard CPU runners.",
+  "priorArtifactId": 15594978165,
+  "priorRun": 46854876370,
+  "priorArtifactSha256": "3f3bd3f10e4e5d0d1cc4cb3e483a6010becd4578190c48b7a559a0c5d13d6e2f",
+  "priorRevision": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "reason": "Resume all 19 verified source-bound shards and their aggregate. Fill newly extracted article paragraphs and remaining untranslated application fields, with exact-source loop rejection and retained semantic disputes.",
   "releaseAuthorized": false
 }

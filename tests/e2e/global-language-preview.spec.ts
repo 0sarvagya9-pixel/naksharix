@@ -186,3 +186,23 @@ test("Spanish AI Astro preview uses actual authored interface and prompts",async
  await expect(panel.locator("#nx-astro-processing")).toContainText("Gemini");
  await expect(panel).toContainText("No compartas datos sensibles.");
 });
+
+for (const slug of ["kundli-matching-score", "tarot-reflection"]) {
+ test(`Hindi article ${slug} has a complete text and navigable language pair`, async ({ page }) => {
+  const englishPath = `/blog/${slug}`, hindiPath = `/hi/blog/${slug}`;
+  await page.goto(englishPath);
+  const hindiLink = page.locator(`a[hreflang="hi"][href="${hindiPath}"]`);
+  await expect(hindiLink).toBeVisible();
+  await hindiLink.click();
+  await expect(page).toHaveURL(new RegExp(hindiPath + "$"));
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+  await expect(page.locator("article > section > h2")).toHaveCount(4);
+  await expect(page.locator("article > section > p")).toHaveCount(8);
+  await expect(page.locator("article aside a")).toHaveCount(3);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(hindiPath + "$"));
+  const englishLink = page.locator(`a[hreflang="en"][href="${englishPath}"]`);
+  await englishLink.click();
+  await expect(page).toHaveURL(new RegExp(englishPath + "$"));
+ });
+}
