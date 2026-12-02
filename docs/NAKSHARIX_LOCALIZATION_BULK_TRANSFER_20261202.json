@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "corpusSha256": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "sourceArtifactId": 15596175925,
+  "sourceUnits": 3890,
+  "inScopeLocales": 140,
+  "preparedDrafts": 99161,
+  "persistedDrafts": 65679,
+  "pendingTransfer": 33482,
+  "baseCommit": "11787f0c10d45dba3d4da4872f77543aec42e18b",
+  "provider": "Google Sheets GOOGLETRANSLATE",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "status": "DRAFT_TRANSFER_PARTIAL",
+  "packs": [
+    {
+      "locale": "bn",
+      "entries": 951,
+      "blobSha": "bac0eeaa8865a44681dd5dc838f4f4cd59c379cb",
+      "bytes": 327680,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/bn.json"
+    },
+    {
+      "locale": "te",
+      "entries": 1193,
+      "blobSha": "d87d3fb26ce6245a8af5ba9d5937408ab1f4ab40",
+      "bytes": 410820,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/te.json"
+    },
+    {
+      "locale": "mr",
+      "entries": 3203,
+      "blobSha": "c77f78a938bbcef114250d6b6c01fea645dc1d4e",
+      "bytes": 928799,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/mr.json"
+    },
+    {
+      "locale": "ta",
+      "entries": 872,
+      "blobSha": "677f5e0da36c2f57cbb6ad34d4d4fa75d1249a66",
+      "bytes": 328498,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ta.json"
+    },
+    {
+      "locale": "ur",
+      "entries": 627,
+      "blobSha": "b1f362911ea141188a34611ae806470481018cef",
+      "bytes": 188942,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ur.json"
+    },
+    {
+      "locale": "gu",
+      "entries": 888,
+      "blobSha": "9f05b3d2e3e1b69a35a5f80f7d2dc6565f19353e",
+      "bytes": 291014,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/gu.json"
+    },
+    {
+      "locale": "kn",
+      "entries": 909,
+      "blobSha": "4383a96e6052bfde853b383fe026bb1ac3b5ed1b",
+      "bytes": 319142,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/kn.json"
+    },
+    {
+      "locale": "or",
+      "entries": 806,
+      "blobSha": "b4953abf2ccbf2d0333f2ffb694692a58e7ac605",
+      "bytes": 291512,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/or.json"
+    },
+    {
+      "locale": "ml",
+      "entries": 1411,
+      "blobSha": "9f0e187d567e1c79e0f9392bb54b770da03e4275",
+      "bytes": 488139,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ml.json"
+    },
+    {
+      "locale": "pa",
+      "entries": 861,
+      "blobSha": "662ce054543f37691ffcdfbd4103c3b257cefb6f",
+      "bytes": 295687,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/pa.json"
+    },
+    {
+      "locale": "ne",
+      "entries": 603,
+      "blobSha": "b1bfe516a7a78c2c627aaac68b44ce4d4e71f500",
+      "bytes": 224378,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ne.json"
+    },
+    {
+      "locale": "sd",
+      "entries": 522,
+      "blobSha": "01c171240c3983adead1415339e90aa483516ce5",
+      "bytes": 160402,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/sd.json"
+    },
+    {
+      "locale": "es",
+      "entries": 425,
+      "blobSha": "3200c16dec585b6ead5385b6d9d191b85381eac4",
+      "bytes": 121761,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/es.json"
+    },
+    {
+      "locale": "fr",
+      "entries": 675,
+      "blobSha": "eebe812610ba240f4006fad4ae6d4ec44a9733ff",
+      "bytes": 180068,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/fr.json"
+    },
+    {
+      "locale": "de",
+      "entries": 830,
+      "blobSha": "a5aa7043e49054d25fc1bc80f038882b54ddac04",
+      "bytes": 207112,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/de.json"
+    },
+    {
+      "locale": "it",
+      "entries": 816,
+      "blobSha": "88e27bbcb3a97a2325d65684929a24eb58f5d2f5",
+      "bytes": 214472,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/it.json"
+    },
+    {
+      "locale": "nl",
+      "entries": 1009,
+      "blobSha": "2f6b562bfc23c1cc9f42595a09a08c73eb4e0954",
+      "bytes": 254218,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/nl.json"
+    },
+    {
+      "locale": "pt",
+      "entries": 438,
+      "blobSha": "af5d8e494fff5c2d68aee2e81c8ae7cb4a8e66b5",
+      "bytes": 122287,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/pt.json"
+    },
+    {
+      "locale": "sv",
+      "entries": 1009,
+      "blobSha": "e44b0181ba454fa808aa1fabda8731d4297d11ee",
+      "bytes": 249425,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/sv.json"
+    },
+    {
+      "locale": "nb",
+      "entries": 656,
+      "blobSha": "f69db05f152b3e0ce16d6da83140c200e210f922",
+      "bytes": 171761,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/nb.json"
+    },
+    {
+      "locale": "da",
+      "entries": 833,
+      "blobSha": "87e6741c05d7f81cd52417141b488b8bce614d13",
+      "bytes": 213790,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/da.json"
+    },
+    {
+      "locale": "fi",
+      "entries": 928,
+      "blobSha": "0c8de4697ac3cab67e9dc1ed7880b804d0361b92",
+      "bytes": 236403,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/fi.json"
+    },
+    {
+      "locale": "is",
+      "entries": 662,
+      "blobSha": "36f384104b7454f8f0a2d20d820f8c39bc782efe",
+      "bytes": 175880,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/is.json"
+    },
+    {
+      "locale": "ru",
+      "entries": 488,
+      "blobSha": "8cb92718b30dc2fae1da16de4f6185dc03a41365",
+      "bytes": 165852,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ru.json"
+    },
+    {
+      "locale": "uk",
+      "entries": 779,
+      "blobSha": "d73783a71bb9ce4bab190de8a62f08de64809dff",
+      "bytes": 244176,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/uk.json"
+    },
+    {
+      "locale": "pl",
+      "entries": 1055,
+      "blobSha": "b1cb89ca5be77301233b562d034ca717024a80cf",
+      "bytes": 256359,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/pl.json"
+    },
+    {
+      "locale": "cs",
+      "entries": 1057,
+      "blobSha": "a5b26583ee4ef7f92d6f4ad827faa7a03563f2c1",
+      "bytes": 260674,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/cs.json"
+    },
+    {
+      "locale": "sk",
+      "entries": 680,
+      "blobSha": "beeb509786d38ad69b32ed92e537f313fbe2f0a5",
+      "bytes": 182324,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/sk.json"
+    },
+    {
+      "locale": "ro",
+      "entries": 529,
+      "blobSha": "df0eb2f27fb7512b695d44774e7318fe588feb7c",
+      "bytes": 151280,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ro.json"
+    },
+    {
+      "locale": "hu",
+      "entries": 843,
+      "blobSha": "6ba13a0eaef63a4a60b93da504b56bbb601dfcae",
+      "bytes": 225807,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/hu.json"
+    },
+    {
+      "locale": "bg",
+      "entries": 1341,
+      "blobSha": "456f1d34b44218c0c211d286275f195afd8a7e87",
+      "bytes": 391179,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/bg.json"
+    },
+    {
+      "locale": "el",
+      "entries": 1618,
+      "blobSha": "68f6d1cedcb9fd993b61f899c618b7a7fd2f40ed",
+      "bytes": 473007,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/el.json"
+    },
+    {
+      "locale": "sr",
+      "entries": 1003,
+      "blobSha": "251a3af6794d3e835e7b33eaa7d4bc4983429fe3",
+      "bytes": 299083,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/sr.json"
+    },
+    {
+      "locale": "hr",
+      "entries": 437,
+      "blobSha": "cd2b642bc031bbffb8b5ce46b4f0ff44f346881d",
+      "bytes": 124773,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/hr.json"
+    },
+    {
+      "locale": "sl",
+      "entries": 608,
+      "blobSha": "06b80fb0f063761c17d50f9b86e9e4f667209033",
+      "bytes": 161519,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/sl.json"
+    },
+    {
+      "locale": "sq",
+      "entries": 604,
+      "blobSha": "04db1973a2da4eb659b47f2da85224600b7971d9",
+      "bytes": 168003,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/sq.json"
+    },
+    {
+      "locale": "mk",
+      "entries": 799,
+      "blobSha": "cf157b9d3715adde3db8954025c4a1d7ecc8e8cf",
+      "bytes": 260832,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/mk.json"
+    },
+    {
+      "locale": "bs",
+      "entries": 681,
+      "blobSha": "220c90323b30c8faacec3d136e96540c79a1c796",
+      "bytes": 175550,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/bs.json"
+    },
+    {
+      "locale": "et",
+      "entries": 547,
+      "blobSha": "935ac3d406f64e2607f64ac66fe4105de58605fc",
+      "bytes": 147878,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/et.json"
+    },
+    {
+      "locale": "lv",
+      "entries": 704,
+      "blobSha": "f9d40232498835ca4f1adb3e55f6f79c1d8e872f",
+      "bytes": 186609,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/lv.json"
+    },
+    {
+      "locale": "lt",
+      "entries": 593,
+      "blobSha": "3f3bd85ef0a8afee4b4c7802c858bb0761fa12d0",
+      "bytes": 159138,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/lt.json"
+    },
+    {
+      "locale": "ga",
+      "entries": 487,
+      "blobSha": "32fe4a8f28333c0729c87fd7bac833ce7a7bc4df",
+      "bytes": 140554,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ga.json"
+    },
+    {
+      "locale": "cy",
+      "entries": 441,
+      "blobSha": "8057db89749a782738d81550deb830a1c4365d04",
+      "bytes": 119450,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/cy.json"
+    },
+    {
+      "locale": "eu",
+      "entries": 584,
+      "blobSha": "123cb78b9379537b903d0ba2a44888a1fe89ab23",
+      "bytes": 161850,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/eu.json"
+    },
+    {
+      "locale": "ca",
+      "entries": 348,
+      "blobSha": "d9486e7ae6a6fc968793f29784b1f9075cbe5307",
+      "bytes": 98600,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ca.json"
+    },
+    {
+      "locale": "gl",
+      "entries": 290,
+      "blobSha": "47fa781d74dab1b3df510e86374a20d2c4b10de4",
+      "bytes": 71182,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/gl.json"
+    },
+    {
+      "locale": "mt",
+      "entries": 468,
+      "blobSha": "123eb897f842952f1441c90a593281958fae5ca8",
+      "bytes": 134352,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/mt.json"
+    },
+    {
+      "locale": "lb",
+      "entries": 1211,
+      "blobSha": "71758fcfa5fe8bfbfbfe315981e9256bc1d7fe8d",
+      "bytes": 301362,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/lb.json"
+    },
+    {
+      "locale": "ar",
+      "entries": 600,
+      "blobSha": "a8e5877051407dca54603cedf82a7259082217bf",
+      "bytes": 176573,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ar.json"
+    },
+    {
+      "locale": "fa",
+      "entries": 1515,
+      "blobSha": "c7fff422c35b9d0f25c0fb2f65bfcb72d4b664dd",
+      "bytes": 402781,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/fa.json"
+    },
+    {
+      "locale": "he",
+      "entries": 1240,
+      "blobSha": "9b64bd8317059298376d793a51f3c0be19e0dccd",
+      "bytes": 319654,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/he.json"
+    },
+    {
+      "locale": "tr",
+      "entries": 429,
+      "blobSha": "b6de41807e2c94d02c6f2e722ea510ed4f12b134",
+      "bytes": 120764,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/tr.json"
+    },
+    {
+      "locale": "ku",
+      "entries": 3452,
+      "blobSha": "2b783e8e76eb385063f71d00c1df8a042953fc6f",
+      "bytes": 780854,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ku.json"
+    },
+    {
+      "locale": "kk",
+      "entries": 1090,
+      "blobSha": "76efca5f7fed69dace6f45b65bdf1a4d755cd8ca",
+      "bytes": 324599,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/kk.json"
+    },
+    {
+      "locale": "uz",
+      "entries": 374,
+      "blobSha": "9a7ea24392ebadd3cc72aa38072da9c099fb538c",
+      "bytes": 110107,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/uz.json"
+    },
+    {
+      "locale": "tg",
+      "entries": 1791,
+      "blobSha": "1a4c68a5654ee685b7b6b019f2f20d93160b8804",
+      "bytes": 495821,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/tg.json"
+    },
+    {
+      "locale": "ky",
+      "entries": 755,
+      "blobSha": "90ac2ed11454822955d0344ff335f84e0124d229",
+      "bytes": 242384,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ky.json"
+    },
+    {
+      "locale": "tk",
+      "entries": 949,
+      "blobSha": "fdb8e08a9d6a30b4d4a18affbbc071254bf99c4c",
+      "bytes": 233449,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/tk.json"
+    },
+    {
+      "locale": "az",
+      "entries": 907,
+      "blobSha": "ac67410891d12b55e28d49d8a9f734b61497bcc4",
+      "bytes": 230195,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/az.json"
+    },
+    {
+      "locale": "hy",
+      "entries": 1492,
+      "blobSha": "e71885444830f94083ac8e0344bc3233012d1154",
+      "bytes": 433002,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/hy.json"
+    },
+    {
+      "locale": "ka",
+      "entries": 2154,
+      "blobSha": "c10c3038a205b6f3132ba5bd3b692d59b15c5ea5",
+      "bytes": 692392,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ka.json"
+    },
+    {
+      "locale": "zh-Hans",
+      "entries": 662,
+      "blobSha": "265e60bce30f06833317d6084ddd0107c33936be",
+      "bytes": 160498,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/zh-Hans.json"
+    },
+    {
+      "locale": "zh-Hant",
+      "entries": 650,
+      "blobSha": "2af085a44aaf53aeaa0cb83c3df70de7723d882e",
+      "bytes": 159234,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/zh-Hant.json"
+    },
+    {
+      "locale": "ja",
+      "entries": 948,
+      "blobSha": "0d43ede4bf2df18547ede286acfc12d7895138a2",
+      "bytes": 245535,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ja.json"
+    },
+    {
+      "locale": "ko",
+      "entries": 824,
+      "blobSha": "2bb78634663712939137df86b75c275846ffdd24",
+      "bytes": 213871,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ko.json"
+    },
+    {
+      "locale": "mn",
+      "entries": 1356,
+      "blobSha": "a8d1978d8637cc736fd083411a73170616ecf743",
+      "bytes": 390653,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/mn.json"
+    },
+    {
+      "locale": "th",
+      "entries": 886,
+      "blobSha": "4888d70d1d7faf27c837fa78801c8e572f9cbb46",
+      "bytes": 313212,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/th.json"
+    },
+    {
+      "locale": "vi",
+      "entries": 462,
+      "blobSha": "e7c87b148951a579893c8bd7f4f8ce75e4f8e6fa",
+      "bytes": 138904,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/vi.json"
+    },
+    {
+      "locale": "id",
+      "entries": 450,
+      "blobSha": "10c59f1fc45a322c6ad16fb1e0a92c8b5f2ff8cd",
+      "bytes": 113976,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/id.json"
+    },
+    {
+      "locale": "ms",
+      "entries": 358,
+      "blobSha": "32f590fafead7d6557ed817f22c9d038cbe21483",
+      "bytes": 93759,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/ms.json"
+    },
+    {
+      "locale": "fil",
+      "entries": 579,
+      "blobSha": "45021848fa6a5e7692a81794d3b56fa17080e3bf",
+      "bytes": 160278,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/fil.json"
+    },
+    {
+      "locale": "km",
+      "entries": 2434,
+      "blobSha": "eecca3e1eea155e0c27315a1ffa625a82818ec15",
+      "bytes": 778385,
+      "path": "lib/localization/draft-corpus/quality/google-sheets-3890-20261202/km.json"
+    }
+  ]
+}
