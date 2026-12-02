@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "priorArtifactIds": [
+    15518730402,
+    15500110744
+  ],
+  "priorRunIds": [
+    46800684929
+  ],
+  "releaseAuthorized": false,
+  "reason": "Recover all compatible completed draft waves without duplicate model inference; retain source hashes and conflicts."
+}
