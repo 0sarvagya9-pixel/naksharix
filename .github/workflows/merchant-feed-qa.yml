@@ -1,0 +1,39 @@
+name: Merchant feed isolated QA
+on:
+  pull_request:
+    paths:
+      - 'app/merchant-feed.xml/**'
+      - 'lib/shop/**'
+      - 'app/api/admin/shop-catalogue/**'
+      - 'components/admin-shop-content.tsx'
+      - 'scripts/qa-merchant-feed.mjs'
+      - '.github/workflows/merchant-feed-qa.yml'
+  push:
+    branches: [feat/merchant-live-catalogue-20261202]
+permissions:
+  contents: read
+jobs:
+  feed-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run source-bound feed regression and parse actual synthetic XML
+        env:
+          MERCHANT_FEED_QA_XML: /tmp/merchant-feed-fixture.xml
+        run: |
+          node scripts/qa-merchant-feed.mjs
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ns={'g':'http://base.google.com/ns/1.0'}
+          root=ET.parse('/tmp/merchant-feed-fixture.xml').getroot()
+          items=root.findall('./channel/item')
+          assert root.tag=='rss' and len(items)==2
+          for item in items:
+              for field in ('id','title','description','link','image_link','price','availability','condition'):
+                  assert item.findtext('g:'+field,namespaces=ns)
+              assert item.findtext('g:shipping/g:price',namespaces=ns)=='0.00 INR'
+          print('RSS_XML_PARSE=PASS;ITEMS=2;SYNTHETIC_ONLY=YES')
+          PY

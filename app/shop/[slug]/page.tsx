@@ -5,7 +5,8 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { AddToCartButton } from "@/components/shop/quote-cart-controls";
 import { ProductGallery } from "@/components/shop/product-gallery";
 import { ProductShareActions } from "@/components/shop/product-share-actions";
-import { productDiscoverySchema } from "@/lib/shop/organic-discovery";
+import { productDiscoverySchema, eligibleProductImage } from "@/lib/shop/organic-discovery";
+import { merchantFeedItem, merchantProductSchema } from "@/lib/shop/merchant-feed.mjs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
 import { env } from "@/lib/env";
@@ -50,6 +51,8 @@ export default async function ProductDetails({params}:Props) {
   const relatedProducts = catalogue.products.filter(item => item.id !== product.id && item.status === "active" && Number.isSafeInteger(item.unitPricePaise) && (item.unitPricePaise ?? 0) > 0)
     .sort((a,b) => Number(b.category === product.category) - Number(a.category === product.category)).slice(0,3);
   const discoverySchema = productDiscoverySchema(product, canonicalOrigin);
+  const merchantItem = merchantFeedItem(product, canonicalOrigin, eligibleProductImage);
+  const publicSchema = merchantItem ? merchantProductSchema(merchantItem) : discoverySchema;
   const breadcrumbSchema = {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
@@ -60,7 +63,7 @@ export default async function ProductDetails({params}:Props) {
   };
   return <div className="star-field min-h-screen bg-[#fffaf3] pb-20">
     <JsonLd id={`shop-breadcrumb-${slug}`} data={breadcrumbSchema} />
-    {discoverySchema ? <JsonLd id={`shop-product-${slug}`} data={discoverySchema} /> : null}
+    {publicSchema ? <JsonLd id={`shop-product-${slug}`} data={publicSchema} /> : null}
     <div className="mx-auto max-w-6xl px-5 py-10 lg:px-8">
       <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-bold text-[#8e3442]"><ArrowLeft size={16}/> Back to shop</Link>
       <div className="mt-7 grid gap-8 lg:grid-cols-2">
@@ -79,6 +82,7 @@ export default async function ProductDetails({params}:Props) {
           <p className="mt-5 text-2xl font-bold text-[#762536]">{product.unitPricePaise
             ? new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(product.unitPricePaise/100)
             : "Price awaiting verification"}</p>
+          {merchantItem?<p className="mt-2 text-sm font-semibold text-[#285d40]">In stock · New{merchantItem.brand ? ` · ${merchantItem.brand}` : ""}{merchantItem.mpn ? ` · MPN: ${merchantItem.mpn}` : ""}{merchantItem.gtin ? ` · GTIN: ${merchantItem.gtin}` : ""}</p>:null}
           <p className="mt-2 text-sm leading-6 text-[#67545a]">Listed selling price includes delivery. Review your total in the cart, place your order and pay securely with Razorpay.</p>
           <div className="mt-5 max-w-xs"><AddToCartButton productId={product.id} /></div>
           <ProductShareActions name={product.name.en} productUrl={productUrl} />
