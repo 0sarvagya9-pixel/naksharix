@@ -152,3 +152,71 @@ def self_test(mt,payload):
     assert recover_historical_exact('fr',units,e,{},[old,old2],mt)==0
     assert len(payload['records'])==806
     print('BULK_EDITORIAL_RECOVERY_PASS: exact binding, unknown competitors, retained literals, safe memory, replay')
+
+
+# This second editorial batch binds decisions to the actual 3890-unit corpus
+# and the completed 21-job archive. Never certify a locale or authorize release.
+CURRENT_EDITORIAL_DATA = Path(__file__).with_name('localization-editorial-3890-20261202.json')
+CURRENT_EDITORIAL_CORPUS = 'fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d'
+
+def load_current_editorial(path=CURRENT_EDITORIAL_DATA):
+    payload=json.loads(Path(path).read_text(encoding='utf-8'))
+    if (payload.get('schemaVersion')!=1 or payload.get('status')!='PROJECT_EDITORIAL_DRAFT_NOT_NATIVE_CERTIFICATION'
+            or payload.get('corpusSha256')!=CURRENT_EDITORIAL_CORPUS
+            or payload.get('independentNativeReview') is not False or payload.get('releaseAuthorized') is not False):
+        raise ValueError('Invalid current editorial evidence header')
+    rows=payload.get('records')
+    if not isinstance(rows,list) or len(rows)!=147 or len({(r.get('locale'),r.get('id')) for r in rows})!=len(rows):
+        raise ValueError('Invalid current editorial records')
+    for row in rows:
+        if (row.get('locale') not in ('hi','hinglish') or row.get('kind') not in ('EDITORIAL_DRAFT','IMMUTABLE_SOURCE_LITERAL')
+                or not isinstance(row.get('source'),str) or sha(row['source'])!=row.get('sourceSha256')
+                or not isinstance(row.get('text'),str) or not row['text'].strip() or sha(row['text'])!=row.get('textSha256')
+                or not isinstance(row.get('observedVariants'),list) or not all(isinstance(v,str) for v in row['observedVariants'])):
+            raise ValueError('Invalid current editorial row '+str(row.get('id')))
+    return payload
+
+def apply_current_editorial(code, units, entries, conflicts, mt, payload, corpus_sha):
+    counts=collections.Counter()
+    if corpus_sha!=payload['corpusSha256']:
+        counts['staleCorpusHeld']+=1
+        return counts
+    for row in payload['records']:
+        if code!=row['locale']:continue
+        uid=row['id'];unit=units.get(uid);text=row['text']
+        if not unit or unit['sourceSha256']!=row['sourceSha256'] or unit['source']!=row['source']:
+            counts['staleOrMissingSource']+=1;continue
+        if not mt.protected_tokens_match(unit,text) or mt.quality_exclusion(unit,text,code):
+            raise ValueError('Current editorial quality failure '+uid)
+        err=mt.valid(unit,text,code)
+        literal=row['kind']=='IMMUTABLE_SOURCE_LITERAL' and text==unit['source'] and text in ('Naksharix','Naksharix.')
+        canonical=code=='hi' and (unit['source'],text) in (('Puja','पूजा'),('Panchang','पंचांग'))
+        retained=code=='hinglish' and err=='UNCHANGED_SOURCE' and text.casefold()==unit['source'].casefold()
+        if err and not (literal or canonical or retained):raise ValueError('Current editorial validation failure '+uid+': '+err)
+        if code=='hinglish' and re.search(r'[\u0900-\u097f]',text):raise ValueError('Non-Roman current decision '+uid)
+        old=entries.get(uid);dispute=conflicts.get(uid);allowed=set(row['observedVariants'])|{text}
+        if old and (old.get('sourceSha256')!=unit['sourceSha256'] or old.get('text') not in allowed):
+            counts['unexaminedVariantsHeld']+=1;continue
+        if dispute and (dispute.get('sourceSha256')!=unit['sourceSha256'] or not set(dispute.get('candidates',[])).issubset(allowed)):
+            counts['unexaminedVariantsHeld']+=1;continue
+        if not old:counts['missingFilled']+=1
+        elif old['text']!=text:counts['existingCorrected']+=1
+        if dispute:counts['knownDisputesAdjudicated']+=1
+        entries[uid]={'sourceSha256':unit['sourceSha256'],'text':text,
+                      'reviewStatus':'IMMUTABLE_SOURCE_LITERAL' if literal else 'RETAINED_DISPLAY_TERM' if retained else 'DRAFT_NATIVE_REVIEW_REQUIRED',
+                      'editorialEvidence':'artifact-15600388533/source-15596175925'}
+        conflicts.pop(uid,None)
+    return counts
+
+def self_test_current_editorial(mt,payload):
+    assert len(payload['records'])==147
+    row=next(r for r in payload['records'] if r['locale']=='hi' and r['id']=='chat.customer.clear')
+    unit={'id':row['id'],'source':row['source'],'sourceSha256':row['sourceSha256']}
+    units={unit['id']:unit};p={**payload,'records':[row]};e={};c={}
+    assert apply_current_editorial('hi',units,e,c,mt,p,CURRENT_EDITORIAL_CORPUS)['missingFilled']==1
+    assert e[unit['id']]['text']==row['text']
+    assert apply_current_editorial('hi',units,e,c,mt,p,CURRENT_EDITORIAL_CORPUS)['missingFilled']==0
+    assert apply_current_editorial('hi',units,{},{},mt,p,'wrong')['staleCorpusHeld']==1
+    e={};c={unit['id']:{'sourceSha256':unit['sourceSha256'],'candidates':['Unexamined']}}
+    assert apply_current_editorial('hi',units,e,c,mt,p,CURRENT_EDITORIAL_CORPUS)['unexaminedVariantsHeld']==1 and not e and c
+    print('CURRENT_EDITORIAL_RECOVERY_PASS: exact corpus binding, source and variant guards, replay')
