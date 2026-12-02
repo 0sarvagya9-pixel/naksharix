@@ -787,6 +787,36 @@ export function isPublicShopProduct(product:ShopProduct){return product.status==
 export function isOrderableShopProduct(product:ShopProduct){return product.status==="active"&&Number.isSafeInteger(product.unitPricePaise)&&(product.unitPricePaise??0)>=100&&(!isExpansionProduct(product)||(!hasConceptReferenceImage(product)&&validMerchantListing(product.merchantListing)));}
 export function mergePlannedShopProducts(existing:ShopProduct[]):ShopProduct[]{const ids=new Set(existing.map(item=>item.id)),slugs=new Set(existing.map(item=>item.slug));return [...existing,...plannedShopProducts.filter(item=>!ids.has(item.id)&&!slugs.has(item.slug))];}
 
+/**
+ * Refresh only untouched generated draft galleries on older saved snapshots.
+ * The persisted product remains authoritative for commercial data and custom photos.
+ * A blank image URL, a different name/category/slug, or any custom/photo-rights
+ * metadata is an explicit opt-out. Never attach AI references to active products.
+ */
+export function refreshPlannedReferenceGallery(product:ShopProduct):ShopProduct {
+  if (product.status !== "inactive" || product.merchantListing || product.imageRights || product.imageEvidenceUrl) return product;
+  const seed = plannedShopProducts.find(item => item.id === product.id);
+  if (!seed || seed.slug !== product.slug || seed.category !== product.category || seed.name.en !== product.name?.en) return product;
+  const references = seed.galleryImages || [];
+  const saved = product.galleryImages || [];
+  if (!references.length || saved.length >= references.length) return product;
+  if (saved.length === 0) {
+    if (product.imageUrl !== "/shop/" + placeholderImageForCategory(seed.category) + ".svg") return product;
+  } else {
+    if (product.imageUrl !== saved[0].url) return product;
+    // Only accept an exact earlier prefix of the current approved seed gallery;
+    // preserve operator-selected imagery, ordering, descriptions and rights data.
+    if (!saved.every((photo, index) => {
+      const expected = references[index];
+      return expected && photo.url === expected.url && photo.alt === expected.alt &&
+        photo.imageRights === expected.imageRights && photo.evidenceUrl === expected.evidenceUrl &&
+        !photo.credit && !photo.licenseName && !photo.licenseUrl;
+    })) return product;
+  }
+  return { ...product, imageUrl: references[0].url, galleryImages: references.map(photo => ({ ...photo })) };
+}
+
+
 export const manualReports: ManualReport[] = [
   report("premium-kundli", "Kundli", "Premium Personalized Kundli Report", "प्रीमियम व्यक्तिगत कुंडली रिपोर्ट", "Premium Personalized Kundli Report"),
   report("couple-kundli", "Matching", "Couple Kundli / Match Making Report", "कपल कुंडली / मिलान रिपोर्ट", "Couple Kundli / Match Making Report"),
