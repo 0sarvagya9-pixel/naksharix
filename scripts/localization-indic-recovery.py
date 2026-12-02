@@ -139,7 +139,7 @@ def main():
     if a.self_test:
         self_test()
         return
-    if not a.out or not 28 <= a.max_units <= 3000 or not 30 <= a.seconds <= 1800:
+    if not a.out or not 28 <= a.max_units <= 4000 or not 30 <= a.seconds <= 3600:
         p.error("bounded output and inference limits required")
     if a.direct_ct2 and (not a.model_dir or not a.locale or not TARGETS[a.locale][0].endswith("_Deva")):
         p.error("direct CTranslate2 inference needs a local model and one explicit Devanagari locale")

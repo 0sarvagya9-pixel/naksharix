@@ -525,7 +525,8 @@ def priority(unit):
     order = {"core":0,"zodiac":1,"public":2,"pdf":3,"ai":4,"report":5,
              "checkout":6,"payment":6,"auth":6,"consultation":6,"support":6,
              "email":7,"account":7,"notice":7,"package":7,"system":7,"birth":7,
-             "dictionary":8,"expert":8,"glossary":9,"admin":9,"learning":9,"authored":10}
+             "chat":4,"notification":7,"mobile":8,"dictionary":8,"expert":8,
+             "glossary":9,"admin":9,"learning":9,"guide":10,"blog":10,"authored":10}
     return (order.get(unit["id"].split(".")[0],99),unit["id"])
 
 def main():
@@ -545,7 +546,7 @@ def main():
     if args.self_test:
         self_test()
         return
-    if not args.registry or not args.out or not (1 <= args.max_locales <= 144 and 1 <= args.max_units <= 3000 and 60 <= args.seconds <= 1800 and 1 <= args.threads <= 4):
+    if not args.registry or not args.out or not (1 <= args.max_locales <= 144 and 1 <= args.max_units <= 4000 and 60 <= args.seconds <= 3600 and 1 <= args.threads <= 4):
         p.error("bounded registry, output, limits and CPU threads required")
     core = read("lib/localization/core-language-packs.json")
     zodiac = read("lib/localization/zodiac-language-packs.json")

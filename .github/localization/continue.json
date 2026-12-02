@@ -4,6 +4,6 @@
   "priorRun": 46866380188,
   "priorArtifactSha256": "f600446802e357e0c5349e31fc4098d1d372130507c18800c86d5d1b6e202aab",
   "priorRevision": "bd4810c6c8f5621091d2282686b68a0a98213a71",
-  "reason": "Resume the verified latest 3890-source, 140-locale corpus recovery (341856 draft/source entries), with exact 147 Hindi/Hinglish editorial decisions, previously authored recovery, and 22 scheduled Indic targets. Translate missing source-bound units only; preserve unexamined alternatives, four deferred languages, and all native review and release restrictions.",
+  "reason": "Full remaining-corpus wave: verified artifact 15600388533; recover prior editorial memory, skip complete machine locales, budget 1800 seconds per standard locale and 3600 per Indic locale, 4000 unique source units maximum. Standard public GitHub runners only; no paid providers or production writes. Preserve all unresolved disputes and native review requirements.",
   "releaseAuthorized": false
 }

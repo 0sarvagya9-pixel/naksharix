@@ -1,21 +1,70 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import {inScopeLanguageRegistry,deferredLanguageCodes,languageRegistry} from "../lib/global-languages.mjs";
-// Missing-only inference: use the licensed IndicTrans2 engine for all scheduled languages.
 const indicTargets=new Set(["hi","bn","te","mr","ta","ur","gu","kn","or","ml","pa","as","mai","sa","ne","ks","sd","brx","sat","mni","doi","kok"]);
+const authoredOnly=new Set(["en","hinglish"]);
+const special=new Set([...authoredOnly,...indicTargets]);
+const codes=inScopeLanguageRegistry.map(x=>x.code);
+assert.equal(languageRegistry.length,144);
+assert.equal(codes.length,140);
+assert.equal(new Set(codes).size,140);
 assert.equal(indicTargets.size,22);
 assert.deepEqual([...indicTargets].sort(),inScopeLanguageRegistry.filter(x=>x.group==="scheduled-indian").map(x=>x.code).sort());
-const special=new Set(["en","hinglish",...indicTargets]);
-const standard=inScopeLanguageRegistry.filter(x=>!special.has(x.code));
-const indic=inScopeLanguageRegistry.filter(x=>indicTargets.has(x.code));
-const shards=[];
-for(let i=0;i<standard.length;i+=9){
- const codes=standard.slice(i,i+9).map(x=>x.code);
- shards.push({shard:"scope-"+String(shards.length+1).padStart(2,"0"),locales:codes.join(",")});
+assert.ok(deferredLanguageCodes.every(x=>!codes.includes(x)));
+const arg=name=>{const i=process.argv.indexOf(name);return i<0?undefined:process.argv[i+1];};
+const coveragePath=arg("--coverage"),corpusPath=arg("--corpus");
+assert.equal(Boolean(coveragePath),Boolean(corpusPath),"Supply coverage and corpus together");
+let rows=new Map(), sourceUnits=null, corpusSha256=null;
+if(coveragePath){
+ const coverage=JSON.parse(fs.readFileSync(coveragePath,"utf8"));
+ const corpus=JSON.parse(fs.readFileSync(corpusPath,"utf8"));
+ assert.equal(coverage.status,"DRAFT_ONLY");
+ assert.equal(coverage.releaseAuthorized,false);
+ assert.equal(coverage.nativeReviewPassed,0);
+ assert.equal(coverage.inScopeCount,140);
+ assert.equal(coverage.catalogCount,144);
+ assert.deepEqual([...coverage.deferredLocales].sort(),[...deferredLanguageCodes].sort());
+ assert.equal(corpus.schemaVersion,1);
+ assert.deepEqual(corpus.targetLocales,codes);
+ assert.ok(Array.isArray(corpus.units));
+ sourceUnits=corpus.units.length; corpusSha256=corpus.corpusSha256;
+ assert.match(corpusSha256,/^[a-f0-9]{64}$/);
+ assert.equal(coverage.sourceUnits,sourceUnits);
+ assert.equal(coverage.coverage.length,140);
+ for(const row of coverage.coverage){
+  assert.ok(codes.includes(row.locale)&&!rows.has(row.locale),"Unknown or duplicate locale");
+  assert.equal(row.sourceUnits,sourceUnits);
+  assert.ok(Number.isSafeInteger(row.draftEntries)&&row.draftEntries>=0);
+  assert.ok(Number.isSafeInteger(row.missing)&&row.missing>=0);
+  assert.equal(row.draftEntries+row.missing,sourceUnits);
+  assert.equal(row.nativeReviewPassed,0);
+  rows.set(row.locale,row);
+ }
+ assert.equal(rows.size,140);
+ assert.equal([...rows.values()].reduce((s,r)=>s+r.draftEntries,0),coverage.draftEntries);
+ assert.equal([...rows.values()].reduce((s,r)=>s+r.missing,0),coverage.missing);
 }
-const scheduled=shards.flatMap(x=>x.locales.split(",")).concat(indic.map(x=>x.code),["en","hinglish"]);
-assert.equal(languageRegistry.length,144);
-assert.equal(inScopeLanguageRegistry.length,140);
+const missing=code=>rows.size?rows.get(code).missing:null;
+const needsInference=code=>!rows.size||missing(code)>0;
+const byGap=(a,b)=>(missing(b.code)??0)-(missing(a.code)??0)||codes.indexOf(a.code)-codes.indexOf(b.code);
+const standard=inScopeLanguageRegistry.filter(x=>!special.has(x.code)&&needsInference(x.code)).sort(byGap);
+const indic=inScopeLanguageRegistry.filter(x=>indicTargets.has(x.code)&&needsInference(x.code)).sort(byGap);
+const shards=[];
+// Two locales per standard runner gives every incomplete locale a full 30-minute
+// inference budget. Stable names bind the cache to the actual locale pair.
+for(let i=0;i<standard.length;i+=2){
+ const pair=standard.slice(i,i+2).map(x=>x.code);
+ shards.push({shard:"bulk-"+pair.join("-"),locales:pair.join(",")});
+}
+const completedMachineLocales=codes.filter(code=>!authoredOnly.has(code)&&!needsInference(code));
+const scheduled=shards.flatMap(x=>x.locales.split(",")).concat(indic.map(x=>x.code),[...authoredOnly],completedMachineLocales);
+assert.equal(scheduled.length,140);
 assert.equal(new Set(scheduled).size,140);
-assert.deepEqual([...scheduled].sort(),inScopeLanguageRegistry.map(x=>x.code).sort());
+assert.deepEqual([...scheduled].sort(),[...codes].sort());
 assert.ok(deferredLanguageCodes.every(x=>!scheduled.includes(x)));
-console.log(JSON.stringify({catalog:144,inScope:140,deferred:deferredLanguageCodes,standardMatrix:{include:shards},indicMatrix:{include:indic.map(x=>({locale:x.code}))},sourceOnly:["en"],authoredHinglish:["hinglish"],nativeReviewPassed:0}));
+console.log(JSON.stringify({catalog:144,inScope:140,deferred:deferredLanguageCodes,corpusSha256,sourceUnits,
+ standardMatrix:{include:shards},indicMatrix:{include:indic.map(x=>({locale:x.code}))},
+ standardJobs:shards.length,indicJobs:indic.length,scheduledMachineLocales:standard.length+indic.length,
+ completedMachineLocales,sourceOnly:["en"],authoredHinglish:["hinglish"],
+ authoredMissing:[...authoredOnly].filter(code=>missing(code)>0).map(code=>({code,missing:missing(code)})),
+ nativeReviewPassed:0,releaseAuthorized:false}));
