@@ -1,0 +1,65 @@
+name: Isolated tar security and Expo compatibility
+on:
+  push:
+    branches:
+      - repair/tar-8-0-4-20261202
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: "1"
+      EXPO_NO_TELEMETRY: "1"
+    defaults:
+      run:
+        working-directory: mobile-app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mobile-app/package-lock.json
+      - name: Resolve patched tar using actual npm registry
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tar-repair"
+          node - <<'JS'
+          const fs=require("fs"),p=JSON.parse(fs.readFileSync("package.json","utf8"));
+          if(p.overrides["@expo/cli"].tar!=="8.0.0")throw Error("Unexpected tar baseline");
+          p.overrides["@expo/cli"].tar="8.0.4";
+          fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n");
+          JS
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          cp package.json package-lock.json "$RUNNER_TEMP/tar-repair/"
+          node - <<'JS'
+          const fs=require("fs"),cp=require("child_process"),crypto=require("crypto"),old=JSON.parse(cp.execFileSync("git",["show","HEAD:mobile-app/package-lock.json"],{encoding:"utf8"})),next=JSON.parse(fs.readFileSync("package-lock.json","utf8"));
+          const changed={};
+          for(const key of new Set([...Object.keys(old.packages),...Object.keys(next.packages)])){
+           if(JSON.stringify(old.packages[key])!==JSON.stringify(next.packages[key]))changed[key]=next.packages[key]??null;
+          }
+          const receipt={sourceCommit:"092c67d686f33ac4a08af5acdff9b7600030fd80",changed,hashes:Object.fromEntries(["package.json","package-lock.json"].map(p=>[p,crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex")]))};
+          fs.writeFileSync(process.env.RUNNER_TEMP+"/tar-repair/receipt.json",JSON.stringify(receipt,null,2)+"\n");
+          console.log("TAR_LOCK_RECEIPT "+JSON.stringify(receipt));
+          JS
+          git diff --check
+      - name: Verify actual npm audit and compatibility with Expo CLI
+        run: |
+          npm ci --no-audit --no-fund
+          npm audit --omit=dev --audit-level=high --json > "$RUNNER_TEMP/tar-repair/audit.json"
+          node scripts/expo-tar8-compat.cjs
+          npx expo prebuild --platform android --clean --no-install
+          test -s android/app/build.gradle
+          test -s android/gradlew
+          echo EXPO_ANDROID_PREBUILD_WITH_PATCHED_TAR_PASS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verified-tar-lock-recovery
+          path: ${{ runner.temp }}/tar-repair
+          retention-days: 7
+          if-no-files-found: error
