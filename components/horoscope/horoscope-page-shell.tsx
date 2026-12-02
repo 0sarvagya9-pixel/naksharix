@@ -18,7 +18,7 @@ export function HoroscopePageShell({ kind, questions }: { kind: HoroscopePageKin
   const options = useMemo(() => getHoroscopeOptions(kind), [kind]);
   const [selected, setSelected] = useState(config.defaultSlug);
   const selectedOption = options.find((option) => option.slug === selected) ?? options[0];
-  const content = getHoroscopeContent(kind, selectedOption.slug);
+  const content = getHoroscopeContent(kind, selectedOption.slug, locale);
   const labels = horoscopeLabels(locale);
   const lovePage = kind === "weekly-love";
   const chinesePage = kind === "chinese-2026";

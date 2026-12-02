@@ -1,3 +1,4 @@
+BEGIN;
 CREATE TABLE "PublicSearchSource" (
     "path" TEXT PRIMARY KEY,
     "runId" TEXT NOT NULL,
@@ -12,3 +13,4 @@ CREATE TABLE "PublicSearchPlacement" (
     PRIMARY KEY ("locale", "term", "path")
 );
 CREATE INDEX "PublicSearchPlacement_path_idx" ON "PublicSearchPlacement"("path");
+COMMIT;

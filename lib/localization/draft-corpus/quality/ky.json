@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "ky",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.saveInterrupted": {
+      "sourceSha256": "daad2583b68ea4dd81c221f6fa11eeccafbc60f48405e70e1b1d99e09d44d399",
+      "text": "Төлөм ырасталды, бирок отчётко өтүнмө жөнөтүү үзгүлтүккө учурады. Төлөм таржымалынан улантыңыз.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.invalidZone": {
+      "sourceSha256": "e80fda8cbd9ac6854556edb9ee11dc981385227dd55a7a2fde7a1431eb1bf5a6",
+      "text": "Туулган убакытты жана UTC убактысынан айырманы тандалган убакыт алкагына салыштырып текшериңиз. Саат алдыга жылгандыктан өткөрүлүп кеткен жергиликтүү убакытты колдонууга болбойт. Убакыт эки жолу кайталанса, жазылып калган айырманы киргизиңиз.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

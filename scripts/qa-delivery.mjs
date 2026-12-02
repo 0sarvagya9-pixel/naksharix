@@ -19,6 +19,7 @@ function assert(condition, name, detail) {
 const schema = source("prisma/schema.prisma");
 const email = source("lib/email/email-service.ts");
 const delivery = source("lib/reports/report-delivery-service.ts");
+const deliveryCopy = source("lib/reports/report-email-copy.ts");
 const deliverRoute = source("app/api/admin/report-requests/[id]/deliver/route.ts");
 const adminActions = source("components/admin/report-request-actions.tsx");
 const reportCopy = source("lib/admin/report-operations-copy.ts");
@@ -26,7 +27,14 @@ const reportCopy = source("lib/admin/report-operations-copy.ts");
 assert(schema.includes("deliveryStatus") && schema.includes("emailSentAt") && schema.includes("deliveryError"), "Delivery state fields exist", "Prisma metadata");
 assert(email.includes("EMAIL_PROVIDER") && email.includes("SMTP_FROM"), "Email provider readiness validates SMTP env", "disabled-safe email");
 assert(email.includes("emailEnabled: false") && email.includes("sendEmail"), "Email service fails closed before sending", "no fake sent state");
-assert(delivery.includes("sendEmail") && delivery.includes("secure download"), "Report delivery service uses email abstraction", "secure download fallback");
+assert(
+  delivery.includes("return sendEmail({") && delivery.includes("requireProviderReceipt: true") &&
+  delivery.includes("reportEmailCopy(locale)") && deliveryCopy.includes("secure download") &&
+  delivery.includes('new URL("/report-request/success", env.NEXT_PUBLIC_APP_URL)') &&
+  delivery.includes('url.searchParams.set("id", row.id)') &&
+  delivery.includes('href="${htmlEscape(input.downloadUrl)}"') && delivery.includes('${button}: ${input.downloadUrl}'),
+  "Report delivery service uses email abstraction", "receipt-bound mail includes the private account download link in HTML and text"
+);
 assert(deliverRoute.includes("generatedPdfBytes") && deliverRoute.includes("generatedPdfSize"), "Delivery route requires generated PDF", "no fake delivery");
 assert(deliverRoute.includes("READY_FOR_DELIVERY") && deliverRoute.includes("DELIVERED"), "Delivery route separates ready and delivered", "sent only after action");
 assert(deliverRoute.includes("emailSentAt") && deliverRoute.includes("deliveryStatus"), "Delivery route stores delivery metadata", "real delivery state");

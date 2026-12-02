@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "pa",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "email.fulfilment.payment": {
+      "sourceSha256": "8ef4594def7da41d2ed3a8eba5ffcea1bcd879068ec2429050c07ceb627aa6ea",
+      "text": "ਸਿਰਫ਼ ਤਸਦੀਕ ਕੀਤਾ Razorpay ਭੁਗਤਾਨ ਰਿਕਾਰਡ ਹੀ ਸਾਬਤ ਕਰਦਾ ਹੈ ਕਿ ਫੀਸ ਵਸੂਲ ਹੋਈ ਹੈ। ਸ਼ੁਰੂਆਤੀ ਬੇਨਤੀ ਲਈ ਕੋਈ ਭੁਗਤਾਨ ਕਰਨਾ ਜ਼ਰੂਰੀ ਨਹੀਂ ਹੈ।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

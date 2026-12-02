@@ -34,6 +34,9 @@ npx prisma generate --schema=prisma/schema.prisma 2>&1 | tee "$EVIDENCE_DIR/pris
 # current schema only in the ephemeral CI source database.
 npx prisma db push --skip-generate 2>&1 | tee "$EVIDENCE_DIR/disposable-db-push.log"
 
+psql "$PSQL_URL" -v ON_ERROR_STOP=1 -f scripts/qa-verified-search-migrations.sql \
+  2>&1 | tee "$EVIDENCE_DIR/verified-search-migrations.log"
+
 # Rehearse only on the guarded disposable localhost database.
 # The preceding db push creates current tables; drop ONLY these empty staging
 # tables in ephemeral CI, then apply the exact versioned add-only SQL as if the

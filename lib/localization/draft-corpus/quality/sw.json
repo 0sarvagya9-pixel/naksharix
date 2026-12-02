@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "locale": "sw",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.interrupted": {
+      "sourceSha256": "881082560d992145ca6cdb4bc1af30bbb494f84daf28cebff45f6860e55fbf24",
+      "text": "Muunganisho umekatika. Angalia historia ya malipo. Usilipe tena.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.manualInterrupted": {
+      "sourceSha256": "1338c4ae189693544be47770ec3cb09041a99865683abee6bcd1de1f0eccc22d",
+      "text": "Muunganisho umekatika. Hakuna malipo yaliyoanzishwa. Tafadhali jaribu tena.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.auth.resetPrivate": {
+      "sourceSha256": "485f7c3ce210c07ed130b718b2aefa396a7668b6644441145de9bf62817d1aec",
+      "text": "Usimtumie mtu mwingine kiungo hiki. Ikiwa hukuomba kuweka nenosiri jipya, puuza barua pepe hii. Nenosiri lako halijabadilishwa.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

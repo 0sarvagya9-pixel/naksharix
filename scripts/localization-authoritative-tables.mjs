@@ -96,6 +96,7 @@ export function captureAuthoritativeTables(read,add,addSeed){
  byLocale("auth.recovery","lib/auth/password-recovery-copy.ts","passwordRecoveryCopy");
  byLocale("auth.professional","lib/auth/professional-application-copy.ts","professionalApplicationCopy");
  byLocale("auth.verify","lib/auth/verification-copy.ts","verificationCopy");
+ byKey("mobile.shell","mobile-app/src/ui/mobile-copy.ts","mobileWords",true);
  byKey("admin.finance","lib/admin/finance-copy.ts","words",true);
  byKey("admin.overview","lib/admin/overview-copy.ts","words",true);
  byKey("system.error","app/error.tsx","messages",true);

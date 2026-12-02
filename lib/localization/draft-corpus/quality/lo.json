@@ -9,7 +9,7 @@
   "entries": {
     "ai.widget.invalidFile": {
       "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
-      "text": "ເລືອກ​ເອກະສານ​ຂໍ້ຄວາມ​ປົກກະຕິ (.txt) ຂະໜາດ​ເຖິງ 1500 ບິດ.",
+      "text": "ເລືອກໄຟລ໌ຂໍ້ຄວາມທຳມະດາ (.txt) ທີ່ມີຂະໜາດບໍ່ເກີນ 1500 ໄບຕ໌.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     },
     "zodiac.aries": {
@@ -155,6 +155,16 @@
         "xmlSha256": "08a60e756efbb49c4534cab779b8be0f90286049713e497342248f81e21de326",
         "wikidata": []
       }
+    },
+    "ai.membership.refreshed": {
+      "sourceSha256": "b016f6df3917509eaa36b37f642d04b93a063067a562d9a40b47a2fd5b8cd475",
+      "text": "ອັບເດດສະຖານະຂອງຜູ້ໃຫ້ບໍລິການແລ້ວ. ຈະໄດ້ຮັບເຄຣດິດເມື່ອຢືນຢັນແລ້ວວ່າໄດ້ເກັບເງິນສຳລັບຮອບບິນນັ້ນ.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.createUnconfirmed": {
+      "sourceSha256": "6695bf4dc9cb94d28d860f9c10dc21a267e36fb884d7c8aa92fbc163615e25bc",
+      "text": "ຍັງຢືນຢັນການສ້າງຄຳອະນຸຍາດຫັກເງິນບໍ່ໄດ້. ກ່ອນລອງໃໝ່ ໃຫ້ໂຫຼດຂໍ້ມູນລ່າສຸດ. ຄຳຮ້ອງເດີມຍັງຖືກເກັບໄວ້.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

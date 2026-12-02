@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "so",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "checkout.placeAndPay": {
+      "sourceSha256": "4598235717bfdd778da059bd36e5a3120e7856b642edc92a25c057b4e8f188fb",
+      "text": "Dalabka gudbi oo u gudub lacag-bixinta",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "locale": "bn",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored replacements for source-bound private drafts that lost the exact support address.",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "entries": {
+    "dictionary.contactSupportCare": {
+      "sourceSha256": "ee5e83e10bb361bd7c5f6b1e24732dc4f2bb6813788b9c9c463823d62125bba3",
+      "text": "সাহায্যের প্রয়োজন হলে care@naksharix.com ঠিকানায় যোগাযোগ করুন।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.needHelpCare": {
+      "sourceSha256": "ee5e83e10bb361bd7c5f6b1e24732dc4f2bb6813788b9c9c463823d62125bba3",
+      "text": "সাহায্যের প্রয়োজন হলে care@naksharix.com ঠিকানায় যোগাযোগ করুন।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.delivery.retryUnavailable": {
+      "sourceSha256": "48b8b2c056f35619cfd1c1be0df7ae1d035cbc9f336dd617b8014d25428c74d8",
+      "text": "আবার চেষ্টা করার সুযোগ এখন নেই। care@naksharix.com ঠিকানায় যোগাযোগ করুন।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

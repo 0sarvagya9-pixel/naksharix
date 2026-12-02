@@ -157,6 +157,28 @@ for (const [locale, subjects] of Object.entries({
   }
 }
 
+const { allPujaTopics } = require("@/lib/puja/service-catalogue");
+const { pujaReceiptTopic } = require("@/lib/puja/transaction-email-copy");
+const catalogCoverage = {en: 0, hi: 0, hinglish: 0};
+for (const item of allPujaTopics) {
+  for (const locale of ["en", "hi", "hinglish"]) {
+    state.locale = locale;
+    mail.length = 0;
+    await notifyPujaRequestCreated({id: booking.id, userId: account.id, topicId: item.id, topicName: item.name, city: "SYNTHETIC-PRIVATE-CITY"});
+    assert.equal(mail.length, 1);
+    const topic = pujaReceiptTopic(item.id, item.name, locale);
+    assert.ok(mail[0].text.includes(topic.name) && !mail[0].text.includes("SYNTHETIC-PRIVATE-CITY"));
+    if (topic.catalogueSpelling) {
+      assert.equal(topic.name, item.name);
+      assert.ok(mail[0].text.includes(locale === "hi" ? "सूची में दर्ज मूल नाम" : "catalog ki original spelling"));
+    } else catalogCoverage[locale]++;
+  }
+}
+assert.deepEqual(catalogCoverage, {en: 101, hi: 11, hinglish: 0});
+assert.deepEqual(pujaReceiptTopic("govardhan-puja", "Renamed example", "hi"), {name:"Renamed example", catalogueSpelling:true});
+assert.deepEqual(pujaReceiptTopic("govardhan-puja", "Govardhan Puja", "hi"), {name:"गोवर्धन पूजा", catalogueSpelling:false});
+console.log("PUJA_RECEIPT_CATALOG_PASS", JSON.stringify({catalogItems:allPujaTopics.length,locales:3,rendered:allPujaTopics.length*3}));
+
 const { reportDeliveryMessage, sendReportDeliveryEmail } = require("@/lib/reports/report-delivery-service");
 const { notifyCustomerOfSupportReply } = require("@/lib/notifications/support-updates");
 for (const [locale, title, supportSubject] of [

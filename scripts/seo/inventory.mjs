@@ -188,6 +188,9 @@ for (const route of staticRoutes) {
     addCandidate(topic, locale, copy[locale].title);
     for (const [heading] of copy[locale].sections) {
       if (heading.endsWith("?")) addCandidate(topic, locale, heading, "question", "seasonal");
+      else if (/(?:snan|ekadashi|purnima|amavasya|vivah|eclipse|स्नान|एकादशी|पूर्णिमा|अमावस्या|विवाह|ग्रहण)/iu.test(heading)) {
+        addCandidate(topic, locale, heading, "intent_phrase", "seasonal");
+      }
     }
   }
   const hindiTarget = topic.targets.hi;
@@ -203,6 +206,9 @@ const guide = addTopic("guide:kundli-explained", "education", education.kundliEd
 for (const locale of education.kundliGuideLanguages) {
   const copy = education.kundliEducation[locale];
   addCandidate(guide, locale, copy.title);
+  for (const [heading] of copy.sections) {
+    addCandidate(guide, locale, heading, heading.endsWith("?") ? "question" : "intent_phrase", "informational");
+  }
   for (const [question] of copy.faq) addCandidate(guide, locale, question, "question");
 }
 addCandidate(guide, "en", "Vedic birth chart", "synonym");

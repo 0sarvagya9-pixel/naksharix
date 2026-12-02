@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "locale": "he",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "checkout.noPaymentUntil": {
+      "sourceSha256": "4123eec9b9ff3f7a817f58772bb1a89a79ac68d44a6a4ce112c739512fedc968",
+      "text": "אין צורך בתשלום לפני שתקבלו את הצעת המחיר הסופית למשלוח ותאשרו אותה.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.pendingCredit": {
+      "sourceSha256": "dae46a5a5009d7108ad8efe17b49fc9a7a9d5e2e9f3a7cdbead398d17f143395",
+      "text": "יש לבדוק ולהתאים את הרישומים של רכישה קודמת של נקודות לתשובות. לפני תשלום נוסף, בדקו את היסטוריית התשלומים או פנו לתמיכה.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.delivery.manual": {
+      "sourceSha256": "cc51b46807b164722502f54afa01e33d8fb667e701c3943d230a91f12d1f7506",
+      "text": "זוהי בקשה לבדיקה ידנית. לא נגבה תשלום. הצוות יאשר את היקף השירות ואת המחיר לפני שתיפתח האפשרות לתשלום.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.expiry": {
+      "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+      "text": "האימות תקף ל־20 דקות. אם תוקפו פג, טענו את הדף מחדש ובצעו את האימות שוב. אם כבר חויבתם, בדקו תחילה את היסטוריית התשלומים.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "locale": "rw",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.membership.authorizeEnd": {
+      "sourceSha256": "c5fcd64eab3f97952c46d5634a47ec1f16a4460efd48b3ae4a1ffc2812fe5fe2",
+      "text": "kandi nzi ko nashobora kubona serivisi ari uko amafaranga yamaze kwishyurwa.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.interrupted": {
+      "sourceSha256": "881082560d992145ca6cdb4bc1af30bbb494f84daf28cebff45f6860e55fbf24",
+      "text": "Umuyoboro wacitse. Reba amateka y’ubwishyu. Ntukongere kwishyura.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.expiry": {
+      "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+      "text": "Igenzura rimara iminota 20. Iyo icyo gihe kirangiye, ongera ufungure uru rupapuro wongere ugenzure. Niba amafaranga yakuwe kuri konti yawe, banza urebe amateka y’ubwishyu.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

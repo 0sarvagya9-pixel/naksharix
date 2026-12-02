@@ -48,7 +48,7 @@ SCRIPTS = {
     # Registry editions of Tulu and Kodava use Kannada script.
     "tcy": (0x0C80, 0x0CFF), "kfa": (0x0C80, 0x0CFF),
 }
-PROTECTED = re.compile(r"\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_.-]*\}|%[sdif]|https?://[^\s]+|\b(?:NAKSHARIX|Naksharix|Razorpay|OTP|PDF|UPI|INR|GST|UTC)\b|\d+(?:[.,]\d+)?", re.ASCII)
+PROTECTED = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}|\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_.-]*\}|%[sdif]|https?://[^\s]+|\b(?:NAKSHARIX|Naksharix|Razorpay|OTP|PDF|UPI|INR|GST|UTC)\b|\d+(?:[.,]\d+)?", re.ASCII)
 CANONICAL = {"Puja", "Panchang"}
 ZODIAC_SOURCE = {"Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"}
 ARTIFACT_NOISE = re.compile(r"(?:\bcity\s+in\b|zodiac\s+sign\s*:|\bkgm\b|\bchina\s*\.|\b(?:QDialogButtonBox|QCharSelect|QSql|KCharSelect)\b|\bunicode block name\b|select-action|^\s*[@_](?:\s*action\b|\S))", re.I)
@@ -168,7 +168,21 @@ def low_resource_script_valid(result, locale):
         return all(0x0C80 <= ord(c) <= 0x0CFF for c in letters)
     return all(unicodedata.name(c, "").startswith("LATIN ") for c in letters)
 
+TRANSLATOR_CONTEXT = re.compile(r"^\s*@\s*(?:action|info|item|label|title)\b", re.I)
+
+
+DESKTOP_FIELDS = re.compile(r"^\s*(?:Name|Comment|GenericName|Keywords|Icon|Exec)\s*=")
+BROWSER_BRAND_TOKEN = re.compile(r"\b(?:vendor|brand)(?:Short|Full)Name\b")
+
+
 def quality_exclusion(unit, result, locale):
+    for marker in (DESKTOP_FIELDS, BROWSER_BRAND_TOKEN):
+        if marker.search(result) and not marker.search(unit["source"]):
+            return "UNRELATED_PRODUCT_TEMPLATE"
+    # KDE's @major:minor strings are translator context. Cached MT may emit
+    # them as display text with spaces after @ and around the colon.
+    if TRANSLATOR_CONTEXT.match(result) and not TRANSLATOR_CONTEXT.match(unit["source"]):
+        return "TRANSLATOR_CONTEXT_AS_COPY"
     if "unit-format" in result.casefold() and "unit-format" not in unit["source"].casefold():
         return "TEMPLATE_CONTAMINATION"
     if (unit.get("id", "").startswith("zodiac.") and locale in SCRIPTS
@@ -303,7 +317,18 @@ def self_test():
     assert valid({"source":"Total"}, "Jumlah", "su") is None
     assert valid({"source":"Love Clarity"}, "Love Clearness", "ky") == "WRONG_OR_UNCONFIRMED_SCRIPT"
     assert valid({"id":"zodiac.aries","source":"Aries"}, "Aries", "lo") == "UNLOCALIZED_ZODIAC_LABEL"
+    mail_unit={"source":"Email help+orders@example.org or care@naksharix.com."}
+    assert protected(mail_unit["source"])==["care@naksharix.com","help+orders@example.org"]
+    assert valid(mail_unit,"Aide: help+orders@example.org ou care@naksharix.com.","fr") is None
+    assert valid(mail_unit,"Aide: help+orders@example.org ou care@naksharix.com.evil.","fr")=="PROTECTED_TOKEN_MISMATCH"
+    assert valid(mail_unit,"Aide: care@naksharix.com.","fr")=="PROTECTED_TOKEN_MISMATCH"
     assert valid({"source":"Degree"}, "ଡିଗ୍ରୀunit-format", "or") == "TEMPLATE_CONTAMINATION"
+    assert valid({"source":"Your refund is pending"}, "@ info: status", "oc") == "TRANSLATOR_CONTEXT_AS_COPY"
+    assert valid({"source":"Your refund is pending"}, "@ item Calendar system", "ha") == "TRANSLATOR_CONTEXT_AS_COPY"
+    assert quality_exclusion({"source":"Order status"}, "contact@example.com", "oc") is None
+    assert valid({"source":"Premium report"}, "Name=Праглядальнік дакументаў KDEName", "be")=="UNRELATED_PRODUCT_TEMPLATE"
+    assert valid({"source":"Order status"}, "Tangira & vendorShortName; gishya", "rw")=="UNRELATED_PRODUCT_TEMPLATE"
+    assert quality_exclusion({"source":"your order"}, "Où trouver le nom", "fr") is None
     file_unit = {"id":"ai.widget.invalidFile","source":"Choose a plain-text (.txt) file up to 1,500 bytes."}
     assert protected_tokens_match(file_unit, "Máximo 1500 bytes")
     assert not protected_tokens_match(file_unit, "Máximo 150 bytes")

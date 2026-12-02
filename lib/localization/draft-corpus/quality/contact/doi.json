@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "locale": "doi",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored replacements for source-bound private drafts that lost the exact support address.",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "entries": {
+    "report.delivery.verifyEmail": {
+      "sourceSha256": "2567263b7074eaf79b94dc36d4349133aca18c047aba330c55a33d3d634133f4",
+      "text": "रपोर्ट दा लिंक हासल करने लेई अपने खाते च दर्ज ईमेल पते दी तस्दीक करो। जे रपोर्ट औने च देर होऐ तां अपनी विनती दा हवाला देइयै care@naksharix.com पर संपर्क करो। होर पैसे देने दी लोड़ नेईं ऐ।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

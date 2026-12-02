@@ -3,7 +3,7 @@ export type HoroscopePeriod="daily"|"weekly"|"monthly"|"yearly";
 export const annualReadingLocales = ["en", "hi", "hinglish"] as const;
 export type AnnualReadingLocale = (typeof annualReadingLocales)[number];
 export type NativeHoroscopeRequest={sign:ZodiacSign;period:HoroscopePeriod;year:number;locale?:AnnualReadingLocale};
-export type NativeHoroscope={zodiac:string;period:HoroscopePeriod;title:string;subtitle:string;overview:string;sections:Array<{title:string;body:string}>;luckyNumber:string|null;luckyColor:string;remedy:string;notice:string};
+export type NativeHoroscope={locale:AnnualReadingLocale;contentLocale?:AnnualReadingLocale;zodiac:string;period:HoroscopePeriod;title:string;subtitle:string;overview:string;sections:Array<{title:string;body:string}>;luckyNumber:string|null;luckyColor:string;remedy:string;notice:string};
 const signs=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
 function object(value:unknown):Record<string,unknown>|null{return value!==null&&typeof value==="object"&&!Array.isArray(value)?value as Record<string,unknown>:null;}
 function text(value:unknown):value is string{return typeof value==="string"&&value.trim().length>0;}
@@ -29,7 +29,8 @@ export function validateNativeHoroscope(value:unknown,request:NativeHoroscopeReq
   !data.sections.every(s=>{const row=object(s);return Boolean(row&&text(row.title)&&text(row.body));})||
   !text(data.notice)||!text(data.remedy)||!text(data.luckyColor)||
   !(data.luckyNumber===null||typeof data.luckyNumber==="string"))return null;
- if(data.contentLocale !== undefined && data.contentLocale !== (request.period === "yearly" ? (request.locale ?? "en") : "en"))return null;
+ const effectiveLocale = request.locale ?? "en";
+ if (data.contentLocale === undefined ? effectiveLocale !== "en" : data.contentLocale !== effectiveLocale) return null;
  if(request.period==="yearly"){
   const guide=object(data.annualGuide),index=signs.findIndex(s=>s.toLowerCase()===request.sign);
   if(!guide||guide.year!==request.year||guide.referenceSign!==signs[index]||guide.personalPrediction!==false||

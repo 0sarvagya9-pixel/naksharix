@@ -1,42 +1,44 @@
 import {useState} from "react";
 import {Pressable,ScrollView,StyleSheet,Text,TextInput,View} from "react-native";
+import {useAppLanguage} from "../ui/language";
 import {colors,sharedStyles as S} from "../ui/theme";
 import {computeBirthNumber} from "./numerology";
 
 export function NumerologyScreen({onBack}:{onBack:()=>void}){
+  const { text } = useAppLanguage();
   const [birthDate,setBirthDate]=useState("");
   const result=computeBirthNumber(birthDate);
   return <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={S.scroll}>
     <Pressable accessibilityRole="button" onPress={onBack} style={styles.backButton}>
-      <Text style={styles.backText}>‹  Back to home</Text>
+      <Text style={styles.backText}>{text("‹  Back to home")}</Text>
     </Pressable>
-    <Text style={S.eyebrow}>PRIVATE • OFFLINE</Text>
-    <Text style={S.title}>Numerology Explorer</Text>
-    <Text style={S.subtitle}>Traditional numbers, explained clearly. Nothing you enter is transmitted or saved.</Text>
+    <Text style={S.eyebrow}>{text("PRIVATE • OFFLINE")}</Text>
+    <Text style={S.title}>{text("Numerology Explorer")}</Text>
+    <Text style={S.subtitle}>{text("Traditional numbers, explained clearly. Nothing you enter is transmitted or saved.")}</Text>
     <View style={S.card}>
-      <Text style={styles.label}>Date of birth</Text>
+      <Text style={styles.label}>{text("Date of birth")}</Text>
       <Text style={S.cardText}>YYYY-MM-DD</Text>
-      <TextInput accessibilityLabel="Date of birth, year month day" placeholder="1995-08-12"
+      <TextInput accessibilityLabel={text("Date of birth, year month day")} placeholder="1995-08-12"
         placeholderTextColor="#9C8791" style={styles.input} keyboardType="numbers-and-punctuation"
         autoCorrect={false} autoCapitalize="none" maxLength={10}
-        value={birthDate} onChangeText={setBirthDate}/>
+        value={birthDate} onChangeText={value => setBirthDate(value.replace(/[०-९]/g, digit => String(digit.charCodeAt(0) - 0x0966)))}/>
       {result?<View style={styles.numbers}>
         <View style={styles.numberCard}>
-          <Text style={S.cardText}>Birth number</Text>
+          <Text style={S.cardText}>{text("Birth number")}</Text>
           <Text style={styles.value}>{result.dayNumber}</Text>
         </View>
         <View style={styles.numberCard}>
-          <Text style={S.cardText}>Life-path digit</Text>
+          <Text style={S.cardText}>{text("Life-path digit")}</Text>
           <Text style={styles.value}>{result.lifePath}</Text>
         </View>
       </View>:birthDate.length===10?
-        <Text accessibilityRole="alert" style={styles.error}>Enter a real date between 1900-01-01 and 2100-12-31.</Text>:
-        <Text style={S.cardText}>Enter a complete date to see your private calculation.</Text>}
+        <Text accessibilityRole="alert" style={styles.error}>{text("Enter a real date between 1900-01-01 and 2100-12-31.")}</Text>:
+        <Text style={S.cardText}>{text("Enter a complete date to see your private calculation.")}</Text>}
     </View>
     <View style={S.card}>
-      <Text style={S.cardTitle}>How are the numbers calculated?</Text>
-      <Text style={S.cardText}>The birth number is the digital root of the day; the life-path number is the digital root of all birth-date digits. These are cultural numerology conventions, not scientific predictions.</Text>
-      <Text style={S.cardText}>All calculations run on this device. There is no network call or saved profile.</Text>
+      <Text style={S.cardTitle}>{text("How are the numbers calculated?")}</Text>
+      <Text style={S.cardText}>{text("The birth number is the digital root of the day; the life-path number is the digital root of all birth-date digits. These are cultural numerology conventions, not scientific predictions.")}</Text>
+      <Text style={S.cardText}>{text("All calculations run on this device. There is no network call or saved profile.")}</Text>
     </View>
   </ScrollView>;
 }

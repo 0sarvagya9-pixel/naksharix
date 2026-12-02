@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "locale": "gl",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored replacements for source-bound private drafts that lost the exact support address.",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "entries": {
+    "report.delivery.deliveryReview": {
+      "sourceSha256": "787e0e8bf4a85d09a5fb3a65a69f11baeb61e65ae84001e209adab61c2553260",
+      "text": "O procesamento automático require unha revisión. A túa compra está gardada. Consulta o estado do informe ou escribe a care@naksharix.com. Non volvas pagar.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

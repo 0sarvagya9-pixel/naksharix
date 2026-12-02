@@ -12,13 +12,13 @@ type PageProps = {
   params: Promise<{ sign: string }>;
 };
 
-const signMetadata: Record<string, { modality: string; ruler: string }> = {
+const signMetadata: Record<string, { modality: string; ruler: string; dailyNote?: string }> = {
   aries: { modality: "Cardinal", ruler: "Mars" },
   taurus: { modality: "Fixed", ruler: "Venus" },
   gemini: { modality: "Mutable", ruler: "Mercury" },
   cancer: { modality: "Cardinal", ruler: "Moon" },
   leo: { modality: "Fixed", ruler: "Sun" },
-  virgo: { modality: "Mutable", ruler: "Mercury" },
+  virgo: { modality: "Mutable", ruler: "Mercury", dailyNote: "Use the daily Virgo horoscope as a prompt to choose one detail that deserves your attention today. You might check a commitment or make time to help someone." },
   libra: { modality: "Cardinal", ruler: "Venus" },
   scorpio: { modality: "Fixed", ruler: "Mars" },
   sagittarius: { modality: "Mutable", ruler: "Jupiter" },
@@ -53,7 +53,7 @@ export default async function ZodiacDetailPage({ params }: PageProps) {
   // Keep the established general sign-based guidance and destinations.
   // The approved redesign changes presentation, not astrology calculations.
   const periods = [
-    { title: "Daily Insight", icon: Sunrise, text: "Focus on grounding today. Small, practical actions will support your natural drive and create steady progress." },
+    { title: "Daily Insight", icon: Sunrise, text: meta.dailyNote ?? "Focus on grounding today. Small, practical actions will support your natural drive and create steady progress." },
     { title: "Weekly Theme", icon: CalendarDays, text: "This week emphasizes building consistency. Refine active plans rather than launching raw, unchecked concepts." },
     { title: "Yearly Overview", icon: TrendingUp, text: "2026 demands patient planning and structural growth. Consolidate your resources to secure professional stability." }
   ];

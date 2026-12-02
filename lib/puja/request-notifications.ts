@@ -27,7 +27,7 @@ export async function notifyPujaRequestCreated(input: {
         to: customer.email,
         idempotencyKey: "puja-request-user-" + input.id,
         ...pujaTransactionEmail({kind:"request",locale:normalizeLocale(customer.locale),reference:input.id,
-          topic:input.topicName,accountUrl:tracking,event})
+          topic:input.topicName,topicId:input.topicId,accountUrl:tracking,event})
       });
       if (sent.sent) result.customer = "accepted";
     } catch { logger.warn("puja_intake_customer_notice_failed"); }

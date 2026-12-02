@@ -192,7 +192,7 @@ export const blogPosts = [
         "heading": "What is the difference between Lagna and Rashi?",
         "paragraphs": [
           "Lagna, or the ascendant, is the zodiacal region rising at the eastern horizon for the entered birth time and location. It is used as the first-house reference in many traditional Indian chart layouts.",
-          "Because the sky appears to rotate through the day, the ascendant can change across a relatively short interval. Approximate birth time and incorrect time zones can therefore materially affect a calculated Lagna."
+          "Can you find your Lagna Rashi by date of birth alone? You also need the local birth time and birthplace. The rising sign changes through the day, so people born on the same date can have different ascendants."
         ]
       },
       {

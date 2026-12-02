@@ -11,6 +11,11 @@
       "sourceSha256": "e482749385c842a61e59eb21e16dda8566c40b74246a5201536464019699eea9",
       "text": "E-pasta pakalpojumu sniedzēja atbilde ir neskaidra. Izmantojiet drošo lejupielādi, ja tā ir pieejama, vai sazinieties ar atbalsta dienestu. Nemaksājiet vēlreiz.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.cycleQuantity": {
+      "sourceSha256": "6b1ba915785154aaa9d5d7db21504f58ded08cba23480b5e1a581a2f4f3070b7",
+      "text": "atbilžu kredīti par katru norēķinu ciklu, par kuru maksa ir iekasēta; maksimums",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

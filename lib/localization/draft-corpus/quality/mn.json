@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "locale": "mn",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.delivery.refunded": {
+      "sourceSha256": "8f6f7b85f26ce68513186bf0cca329c5f07a9502f8ecb423ae649c5c6ec5ac67",
+      "text": "Энэ худалдан авалтын төлбөрийг буцаан олгосон. Төлбөртэй PDF-д хандах эрх дууссан.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.saved": {
+      "sourceSha256": "914e24ae848ee62c74f368612af9a4192cd6f118332a0bdd00dd8976cb5748d9",
+      "text": "Таны захиалга хадгалагдлаа. «Миний захиалгууд» хэсгээс захиалгын төлөв болон төлбөрийн зааврыг харна уу.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.expiry": {
+      "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+      "text": "Баталгаажуулалт 20 минутын турш хүчинтэй. Хугацаа нь дууссан бол энэ хуудсыг дахин ачаалж, дахин баталгаажуулна уу. Мөнгө суутгасан бол эхлээд төлбөрийн түүхээ шалгана уу.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

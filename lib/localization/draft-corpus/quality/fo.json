@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "fo",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "checkout.changed": {
+      "sourceSha256": "621aa991e16369066c28e3ba449b35884a8e2e4bdb2eb5c9fa55d4b2e17e137e",
+      "text": "Prísurin ella tilboðið um flutning er broytt. Dagfør innkeypskurvina og kanna samlaðu upphæddina nú.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.delivery.deliveryReview": {
+      "sourceSha256": "787e0e8bf4a85d09a5fb3a65a69f11baeb61e65ae84001e209adab61c2553260",
+      "text": "Sjálvvirkandi viðgerðin má kannast. Keypið er goymt. Kanna støðuna á frágreiðingini ella set teg í samband við care@naksharix.com. Gjald ikki aftur.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

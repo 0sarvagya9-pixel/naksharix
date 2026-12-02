@@ -2,6 +2,7 @@ import {useEffect,useState} from "react";
 import {ActivityIndicator,Pressable,ScrollView,StyleSheet,Text,View} from "react-native";
 import {getPublicData} from "../config/api";
 import {zodiacSigns,type ZodiacSign} from "../data/zodiac";
+import {useAppLanguage} from "../ui/language";
 import {colors,sharedStyles as S} from "../ui/theme";
 import {annualReadingLocales, type AnnualReadingLocale, indiaCalendarYear,nativeAnnualYears,nativeHoroscopePath,validateNativeHoroscope,type HoroscopePeriod as Period,type NativeHoroscope as Horoscope} from "../native/horoscope-contract";
 const periods:ReadonlyArray<{id:Period,label:string}>=[
@@ -16,12 +17,13 @@ const annualControls = {
   hinglish: { language: "Padhne ki bhasha", year: "Reference saal", note: "Guru aur Shani ki monthly reference positions. Yeh personal prediction nahi hai.", title: "Aapka margdarshan", reflection: "Paramparik chintan" }
 };
 export function HoroscopeScreen(){
+  const { text, locale: appLocale } = useAppLanguage();
   const [sign,setSign]=useState<ZodiacSign>("aries");
   const [period,setPeriod]=useState<Period>("daily");
   const [year,setYear]=useState(()=>indiaCalendarYear());
-  const [readingLocale,setReadingLocale] = useState<AnnualReadingLocale>("en");
-  const locale = period === "yearly" ? readingLocale : "en";
-  const copy = annualControls[locale];
+  const [readingLocale,setReadingLocale] = useState<AnnualReadingLocale | null>(null);
+  const locale = period === "yearly" ? readingLocale ?? appLocale : appLocale;
+  const copy = annualControls[period === "yearly" ? locale : appLocale];
   const years=nativeAnnualYears();
   const [state,setState]=useState<{loading:boolean;data:Horoscope|null;error:string;key:string}>({loading:true,data:null,error:"",key:""});
   const [refresh,setRefresh]=useState(0);
@@ -43,60 +45,60 @@ export function HoroscopeScreen(){
   },[sign,period,year,locale,refresh]);
   const selected=zodiacSigns.find(z=>z.id===sign)!;
   return <ScrollView contentContainerStyle={S.scroll} showsVerticalScrollIndicator={false}>
-    <Text style={S.eyebrow}>RASHIFAL • SIGN-LEVEL GUIDANCE</Text>
-    <Text style={S.title}>Your Horoscope</Text>
-    <Text style={S.subtitle}>Choose a zodiac sign and period. Guidance is general and reflective, not a personal prediction.</Text>
+    <Text style={S.eyebrow}>{text("RASHIFAL • SIGN-LEVEL GUIDANCE")}</Text>
+    <Text style={S.title}>{text("Your Horoscope")}</Text>
+    <Text style={S.subtitle}>{text("Choose a zodiac sign and period. Guidance is general and reflective, not a personal prediction.")}</Text>
     <View style={styles.periods}>
       {periods.map(p=><Pressable key={p.id} accessibilityRole="button" accessibilityState={{selected:p.id===period}}
         style={[S.pill,p.id===period&&S.pillSelected]} onPress={()=>setPeriod(p.id)}>
-        <Text style={[S.pillText,p.id===period&&S.pillTextSelected]}>{p.label}</Text>
+        <Text style={[S.pillText,p.id===period&&S.pillTextSelected]}>{text(p.label)}</Text>
       </Pressable>)}
     </View>
     {period==="yearly" ? <View style={{gap:8}}>
       <Text style={S.sectionTitle}>{copy.language}</Text>
       <View style={styles.periods}>{annualReadingLocales.map(code =>
-        <Pressable key={code} accessibilityRole="button" accessibilityState={{selected:code===readingLocale}}
-          onPress={()=>setReadingLocale(code)} style={[S.pill,code===readingLocale&&S.pillSelected]}>
-          <Text style={[S.pillText,code===readingLocale&&S.pillTextSelected]}>{readingLanguageLabels[code]}</Text>
+        <Pressable key={code} accessibilityRole="button" accessibilityState={{selected:code===locale}}
+          onPress={()=>setReadingLocale(code)} style={[S.pill,code===locale&&S.pillSelected]}>
+          <Text style={[S.pillText,code===locale&&S.pillTextSelected]}>{readingLanguageLabels[code]}</Text>
         </Pressable>)}
       </View>
       <Text style={S.sectionTitle}>{copy.year}</Text><View style={styles.periods}>{years.map(y=><Pressable key={y} accessibilityRole="button" accessibilityLabel={copy.year+" "+y} accessibilityState={{selected:y===year}} onPress={()=>setYear(y)} style={[S.pill,y===year&&S.pillSelected]}><Text style={[S.pillText,y===year&&S.pillTextSelected]}>{y}</Text></Pressable>)}</View><Text style={S.cardText}>{copy.note}</Text></View>:null}
     <View style={styles.signGrid}>
       {zodiacSigns.map(z=><Pressable key={z.id} accessibilityRole="button"
-        accessibilityLabel={z.label+" "+z.hindi} accessibilityState={{selected:z.id===sign}}
+        accessibilityLabel={text(z.label)} accessibilityState={{selected:z.id===sign}}
         onPress={()=>setSign(z.id)} style={[styles.sign,z.id===sign&&styles.signSelected]}>
         <Text style={[styles.symbol,z.id===sign&&styles.signTextSelected]}>{z.symbol}</Text>
-        <Text style={[styles.signName,z.id===sign&&styles.signTextSelected]}>{z.label}</Text>
+        <Text style={[styles.signName,z.id===sign&&styles.signTextSelected]}>{text(z.label)}</Text>
       </Pressable>)}
     </View>
     <View style={styles.resultHeader}>
       <Text style={styles.largeSymbol}>{selected.symbol}</Text>
       <View style={{flex:1}}>
-        <Text style={styles.selectedTitle}>{selected.label} / {selected.hindi}</Text>
-        <Text style={styles.selectedSubtitle}>{period==="yearly"?year+" yearly reference":period+" guidance"}</Text>
+        <Text style={styles.selectedTitle}>{appLocale === "en" ? selected.label+" / "+selected.hindi : text(selected.label)}</Text>
+        <Text style={styles.selectedSubtitle}>{period==="yearly"?year+" "+text("yearly reference"):text(period+" guidance")}</Text>
       </View>
       <Pressable accessibilityRole="button" onPress={()=>setRefresh(n=>n+1)} style={styles.refresh}>
-        <Text style={styles.refreshText}>Refresh</Text>
+        <Text style={styles.refreshText}>{text("Refresh")}</Text>
       </Pressable>
     </View>
     {state.loading||state.key!==requestKey?<View style={styles.loading}>
       <ActivityIndicator color={colors.burgundy} size="large"/>
-      <Text style={S.cardText}>Loading the latest published guidance...</Text>
+      <Text style={S.cardText}>{text("Loading the latest published guidance...")}</Text>
     </View>:state.error?<View style={S.card}>
-      <Text accessibilityRole="alert" style={styles.error}>{state.error}</Text>
+      <Text accessibilityRole="alert" style={styles.error}>{text(state.error)}</Text>
       <Pressable onPress={()=>setRefresh(n=>n+1)} style={S.button} accessibilityRole="button">
-        <Text style={S.buttonText}>Try again</Text>
+        <Text style={S.buttonText}>{text("Try again")}</Text>
       </Pressable>
     </View>:state.data?<View style={{gap:13}}>
       <View style={[S.card,{backgroundColor:colors.softGold}]}>
         <Text style={S.eyebrow}>{copy.title}</Text>
-        <Text style={S.cardTitle}>{state.data.title||"Zodiac reflection"}</Text>
+        <Text style={S.cardTitle}>{state.data.title||text("Zodiac reflection")}</Text>
         <Text style={S.cardText}>{state.data.overview}</Text>
       </View>
       {period!=="yearly"?<View style={styles.twocol}>
-        <View style={styles.mini}><Text style={styles.miniLabel}>Lucky number</Text>
+        <View style={styles.mini}><Text style={styles.miniLabel}>{text("Lucky number")}</Text>
           <Text style={styles.miniValue}>{String(state.data.luckyNumber||"—")}</Text></View>
-        <View style={styles.mini}><Text style={styles.miniLabel}>Color</Text>
+        <View style={styles.mini}><Text style={styles.miniLabel}>{text("Color")}</Text>
           <Text style={styles.colorValue}>{state.data.luckyColor||"—"}</Text></View>
       </View>:<Text style={S.disclaimer}>{state.data.subtitle}</Text>}
       {state.data.sections.map((section,index)=><View key={section.title+"-"+index} style={S.card}>
@@ -108,7 +110,7 @@ export function HoroscopeScreen(){
         <Text style={S.cardText}>{state.data.remedy}</Text>
       </View>:null}
     </View>:null}
-    <Text style={S.disclaimer}>{state.key === requestKey && state.data ? state.data.notice : "Sign-based interpretations are for reflection. They cannot guarantee medical, relationship, financial or life outcomes."}</Text>
+    <Text style={S.disclaimer}>{state.key === requestKey && state.data ? state.data.notice : text("Sign-based interpretations are for reflection. They cannot guarantee medical, relationship, financial or life outcomes.")}</Text>
   </ScrollView>;
 }
 const styles=StyleSheet.create({

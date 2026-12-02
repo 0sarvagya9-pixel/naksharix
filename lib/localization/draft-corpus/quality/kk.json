@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "kk",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.membership.membershipTerms": {
+      "sourceSha256": "0a7c42e0e7872edbe9ba7e127b03be449068f221d1c449291caf4dfc46db303f",
+      "text": "Қолданбаған абоненттік кредиттер әрбір төлем кезеңінің соңында бітеді. Бар бір реттік кредиттер бөлек қалады. Кредиттер тек төлемді жауап режімін таңдаған кезде ғана қолданылады. Күнделікті әрекеттер шектеуі қолданылады. Провайдер сіздің рұқсатыңыз бойынша ай сайынғы төлемдерді жинап алады. Мұнда тоқтатуды таңдаңыз немесе қолдау қызметіне хабарласыңыз; тоқтатуды провайдер растауы керек. Жазылымнан бас тарту болашақ төлемдерді тоқтатады, бірақ бұрын алынған төлем автоматты түрде қайтарылмайды.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "locale": "gu",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored replacements for source-bound private drafts that lost the exact support address.",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "entries": {
+    "email.fulfilment.support": {
+      "sourceSha256": "c8811ea48370d2af4f3aa1466b9ed5a22efbd01be4754a3667c22145ce097df6",
+      "text": "જો કોઈ માહિતી ખોટી હોય, તો care@naksharix.com પર Naksharixની સહાય ટીમનો સંપર્ક કરો.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

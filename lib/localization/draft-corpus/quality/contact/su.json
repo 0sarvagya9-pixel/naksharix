@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "locale": "su",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored replacements for source-bound private drafts that lost the exact support address.",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "entries": {
+    "dictionary.contactSupportCare": {
+      "sourceSha256": "ee5e83e10bb361bd7c5f6b1e24732dc4f2bb6813788b9c9c463823d62125bba3",
+      "text": "Upami peryogi bantosan, mangga ngahubungi care@naksharix.com.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.needHelpCare": {
+      "sourceSha256": "ee5e83e10bb361bd7c5f6b1e24732dc4f2bb6813788b9c9c463823d62125bba3",
+      "text": "Upami peryogi bantosan, mangga ngahubungi care@naksharix.com.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

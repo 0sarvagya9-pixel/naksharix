@@ -1,4 +1,4 @@
-"""Attach directly attested CLDR zodiac short names to a private research inventory."""
+"""Attach directly attested CLDR zodiac and related lunar-phase short names to a private research inventory."""
 
 import argparse
 from collections import Counter
@@ -18,6 +18,11 @@ SIGNS = dict(zip("♈♉♊♋♌♍♎♏♐♑♒♓", (
     "aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio",
     "sagittarius", "capricorn", "aquarius", "pisces",
 ), strict=True))
+
+ZODIAC_TOPICS = {glyph: f"rashi:{slug}" for glyph, slug in SIGNS.items()}
+# The festival guide connects these tithis to lunar-phase observances. The
+# physical phase is related vocabulary, not an interchangeable ritual name.
+LUNAR_PHASE_TOPICS = {"🌑": "tithi:amavasya", "🌕": "tithi:purnima"}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS cldr_zodiac_source (
@@ -41,14 +46,28 @@ CREATE TABLE IF NOT EXISTS cldr_zodiac_label (
   FOREIGN KEY (inventory_id, topic) REFERENCES topic(inventory_id, id)
 );
 CREATE INDEX IF NOT EXISTS cldr_zodiac_term ON cldr_zodiac_label(inventory_id, locale, normalized);
+CREATE TABLE IF NOT EXISTS cldr_related_phase_label (
+  inventory_id TEXT NOT NULL,
+  locale TEXT NOT NULL,
+  related_tithi TEXT NOT NULL,
+  glyph TEXT NOT NULL CHECK (glyph IN ('🌑','🌕')),
+  display_text TEXT NOT NULL,
+  normalized TEXT NOT NULL,
+  archive_sha256 TEXT NOT NULL REFERENCES cldr_zodiac_source,
+  xml_member TEXT NOT NULL,
+  xml_sha256 TEXT NOT NULL,
+  PRIMARY KEY (inventory_id, archive_sha256, locale, related_tithi),
+  FOREIGN KEY (inventory_id, locale) REFERENCES locale(inventory_id, code),
+  FOREIGN KEY (inventory_id, related_tithi) REFERENCES topic(inventory_id, id)
+);
 """
 
 
-def direct_names(xml):
+def direct_names(xml, topics=ZODIAC_TOPICS):
     names = {}
     for annotation in ElementTree.fromstring(xml).findall('./annotations/annotation[@type="tts"]'):
         sign = annotation.get("cp")
-        if sign not in SIGNS or annotation.get("alt") or annotation.get("draft", "approved") != "approved":
+        if sign not in topics or annotation.get("alt") or annotation.get("draft", "approved") != "approved":
             continue
         value = (annotation.text or "").strip()
         if value in {"↑↑↑", "∅∅∅"} or not any(c.isalpha() for c in value):
@@ -59,7 +78,7 @@ def direct_names(xml):
     return names
 
 
-def collect(archive, locales):
+def collect(archive, locales, topics=ZODIAC_TOPICS):
     members = set(archive.namelist())
     likely = ElementTree.fromstring(archive.read("common/supplemental/likelySubtags.xml"))
     simplified = likely.find('.//likelySubtag[@from="zh"]').get("to")
@@ -73,8 +92,8 @@ def collect(archive, locales):
             continue
         xml = archive.read(member)
         xml_hash = sha256(xml).hexdigest()
-        for glyph, name in direct_names(xml).items():
-            rows.append((locale, f"rashi:{SIGNS[glyph]}", glyph, name, normal_form(name), member, xml_hash))
+        for glyph, name in direct_names(xml, topics).items():
+            rows.append((locale, topics[glyph], glyph, name, normal_form(name), member, xml_hash))
     return rows
 
 
@@ -90,6 +109,7 @@ def attach(database, coverage, source, license_file):
             raise ValueError("Coverage and SQLite inventory do not match")
         with ZipFile(source) as z:
             rows = collect(z, locales)
+            phases = collect(z, locales, LUNAR_PHASE_TOPICS)
             license_text = z.read("LICENSE").decode("utf-8")
         if not rows:
             raise ValueError("No in-scope zodiac labels in CLDR release")
@@ -99,6 +119,11 @@ def attach(database, coverage, source, license_file):
         db.executemany(
             "INSERT INTO cldr_zodiac_label VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'EXTERNAL_LABEL_UNREVIEWED')",
             ((inventory, *r[:5], ARCHIVE_SHA256, *r[5:]) for r in rows),
+        )
+        db.execute("DELETE FROM cldr_related_phase_label WHERE inventory_id=? AND archive_sha256=?", (inventory, ARCHIVE_SHA256))
+        db.executemany(
+            "INSERT INTO cldr_related_phase_label VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            ((inventory, *r[:5], ARCHIVE_SHA256, *r[5:]) for r in phases),
         )
         if db.execute("PRAGMA foreign_key_check").fetchone() or db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
             raise ValueError("CLDR keyword evidence failed integrity checks")
@@ -114,6 +139,16 @@ def attach(database, coverage, source, license_file):
         "observations": len(rows), "uniqueLocaleTerms": len(distinct),
         "uniqueLocaleTermsAdditionalToAttachedSources": len(distinct - other_terms),
         "localesWithDirectTerms": len(counts), "observationsByLocale": {code: counts[code] for code in locales},
+        "independentReviews": 0, "publicImplementations": 0, "searchDemandObservations": 0,
+    }
+    phase_terms = {(row[0], row[4]) for row in phases}
+    report["cldrLunarPhaseEvidence"] = {
+        "source": ARCHIVE, "archiveSha256": ARCHIVE_SHA256, "license": "Unicode-3.0",
+        "meaning": "New and full Moon phase names related to the festival guide's Amavasya and Purnima observances.",
+        "appSource": "lib/seo-seasonal-copy.ts", "status": "UNREVIEWED_RELATED_VOCABULARY",
+        "observations": len(phases), "uniqueLocaleTerms": len(phase_terms),
+        "uniqueLocaleTermsAdditionalToAttachedSources": len(phase_terms - other_terms - distinct),
+        "localesWithDirectTerms": len({row[0] for row in phases}),
         "independentReviews": 0, "publicImplementations": 0, "searchDemandObservations": 0,
     }
     license_file.write_text(license_text, encoding="utf-8")

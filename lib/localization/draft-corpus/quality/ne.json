@@ -16,6 +16,11 @@
       "sourceSha256": "4123eec9b9ff3f7a817f58772bb1a89a79ac68d44a6a4ce112c739512fedc968",
       "text": "ढुवानीको अन्तिम लागतको प्रस्ताव प्राप्त गरी स्वीकार नगरेसम्म कुनै भुक्तानी गर्नु पर्दैन।",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.fulfilment.privacy": {
+      "sourceSha256": "a35b2e514dd48cfa65110decb04970cd31a4c108c7c46fc66881d0ddb0281b65",
+      "text": "जवाफमा पासवर्ड, OTPs, जन्मसम्बन्धी पूरा विवरण वा भुक्तानीका गोप्य विवरण नपठाउनुहोस्।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

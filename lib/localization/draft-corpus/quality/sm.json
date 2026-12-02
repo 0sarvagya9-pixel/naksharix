@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "sm",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.pagePrivacy": {
+      "sourceSha256": "49daf05d8da8e5cdbfa43a4eef96cc377d1b1847daafe246852cdfb4fb2adf1a",
+      "text": "Pe a amata ona e totogi, e teu faalilolilo faamatalaga na e siakiina mo se vaitaimi e lē sili atu i le fitu aso, ina ia mafai ai ona toe faaauau se oka na motusia. E aveese ia faamatalaga mai le kopi lē tumau pe a faia lau talosaga mo se lipoti.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

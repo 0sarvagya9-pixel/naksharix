@@ -11,6 +11,11 @@
       "sourceSha256": "daad2583b68ea4dd81c221f6fa11eeccafbc60f48405e70e1b1d99e09d44d399",
       "text": "പണമടച്ചതായി സ്ഥിരീകരിച്ചു. റിപ്പോർട്ട് സമർപ്പിക്കുന്നതിനിടെ തടസ്സം നേരിട്ടു. പേയ്‌മെന്റ് ചരിത്രത്തിൽനിന്ന് തുടരുക.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.widget.invalidFile": {
+      "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+      "text": "1500 ബൈറ്റിൽ കൂടാത്ത ഒരു പ്ലെയിൻ ടെക്സ്റ്റ് (.txt) ഫയൽ തിരഞ്ഞെടുക്കുക.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

@@ -8,6 +8,7 @@ import {PanchangScreen} from "./src/screens/PanchangScreen";
 import {ExploreScreen} from "./src/screens/ExploreScreen";
 import {AccountScreen} from "./src/screens/AccountScreen";
 import {NumerologyScreen} from "./src/native/NumerologyScreen";
+import { AppLanguageProvider, appLanguages, useAppLanguage, type AppLocale } from "./src/ui/language";
 import {colors} from "./src/ui/theme";
 import type {AppTab,MainTab} from "./src/navigation/tabs";
 
@@ -19,7 +20,12 @@ const tabs:ReadonlyArray<{id:MainTab;label:string;symbol:string}>=[
   {id:"account",label:"Account",symbol:"◎"}
 ];
 
-export default function App(){
+export default function App() {
+  return <AppLanguageProvider><Application /></AppLanguageProvider>;
+}
+
+function Application(){
+  const { locale, setLocale, text } = useAppLanguage();
   const [screen,setScreen]=useState<AppTab>("home");
   useEffect(()=>{
     const listener=BackHandler.addEventListener("hardwareBackPress",()=>{
@@ -32,6 +38,12 @@ export default function App(){
   return <SafeAreaProvider>
     <SafeAreaView style={styles.root} edges={["top","bottom"]}>
       <StatusBar style="dark" backgroundColor={colors.background}/>
+      <View style={styles.languages} accessibilityRole="radiogroup" accessibilityLabel={text("App language")}>
+        {Object.entries(appLanguages).map(([code, label]) => <Pressable key={code} accessibilityRole="radio" accessibilityState={{checked: locale === code}}
+          onPress={() => setLocale(code as AppLocale)} style={[styles.languageChoice, locale === code && styles.navActive]}>
+          <Text style={[styles.languageText, locale === code && styles.activeText]}>{label}</Text>
+        </Pressable>)}
+      </View>
       <View style={styles.content}>
         {screen==="home"&&<HomeScreen onNavigate={setScreen}/>}
         {screen==="horoscope"&&<HoroscopeScreen/>}
@@ -45,10 +57,10 @@ export default function App(){
           const active=screen===tab.id||(screen==="numerology"&&tab.id==="home");
           return <Pressable
             key={tab.id} accessibilityRole="tab"
-            accessibilityLabel={tab.label} accessibilityState={{selected:active}}
+            accessibilityLabel={text(tab.label)} accessibilityState={{selected:active}}
             onPress={()=>setScreen(tab.id)} style={[styles.navItem,active&&styles.navActive]}>
             <Text style={[styles.navIcon,active&&styles.activeText]}>{tab.symbol}</Text>
-            <Text style={[styles.navLabel,active&&styles.activeText]} numberOfLines={1}>{tab.label}</Text>
+            <Text style={[styles.navLabel,active&&styles.activeText]} numberOfLines={1}>{text(tab.label)}</Text>
           </Pressable>;
         })}
       </View>
@@ -58,6 +70,9 @@ export default function App(){
 
 const styles=StyleSheet.create({
   root:{flex:1,backgroundColor:colors.background},
+  languages:{flexDirection:"row",justifyContent:"flex-end",alignItems:"center",paddingHorizontal:8,gap:3},
+  languageChoice:{minHeight:44,paddingHorizontal:10,justifyContent:"center",borderRadius:10},
+  languageText:{color:colors.muted,fontSize:13,fontWeight:"600"},
   content:{flex:1},
   navigation:{flexDirection:"row",justifyContent:"space-around",borderTopColor:colors.border,borderTopWidth:1,
     backgroundColor:colors.surface,paddingHorizontal:3,paddingVertical:5},

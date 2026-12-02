@@ -21,7 +21,7 @@ def compact(value):
 def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
-TOKENS=re.compile(r"\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_.-]*\}|%[sdif]|https?://[^\s]+|\b(?:NAKSHARIX|Naksharix|Razorpay|OTP|PDF|UPI|INR|GST|UTC)\b|\d+(?:[.,]\d+)?",re.ASCII)
+TOKENS = mt.PROTECTED
 NOISE=re.compile(r"(?:QDialogButtonBox|QCharSelect|QSql|KCharSelect|select-action|<\s*guibutton|&amp;|\bName$|\bkgm\b|\bChina\s*\.)",re.I)
 def valid(source,text):
     return isinstance(text,str) and bool(text.strip()) and text!=source and "\ufffd" not in text and not any(unicodedata.category(c)=="Cc" and c not in "\t\n" for c in text) and len(text)<=max(80,len(source)*8) and not NOISE.search(text) and sorted(TOKENS.findall(source))==sorted(TOKENS.findall(text))

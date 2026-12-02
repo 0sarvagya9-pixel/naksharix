@@ -296,6 +296,21 @@
       "sourceSha256": "a9dfd10b99416605bd74d9c6dce399fe68b2daf5f032241b06a56988f030f6ef",
       "text": "နေ့စဉ် Panchang",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.cycleQuantity": {
+      "sourceSha256": "6b1ba915785154aaa9d5d7db21504f58ded08cba23480b5e1a581a2f4f3070b7",
+      "text": "ငွေကောက်ခံပြီးသော ငွေတောင်းခံကာလတစ်ခုလျှင် ရရှိမည့် အဖြေခရက်ဒစ်အရေအတွက်၊ အများဆုံး",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.saveInterrupted": {
+      "sourceSha256": "daad2583b68ea4dd81c221f6fa11eeccafbc60f48405e70e1b1d99e09d44d399",
+      "text": "ငွေပေးချေမှုကို အတည်ပြုပြီးပါပြီ။ အစီရင်ခံစာအတွက် တောင်းဆိုချက် ပေးပို့ရာတွင် ပြတ်တောက်သွားပါသည်။ ငွေပေးချေမှုမှတ်တမ်းမှ ဆက်လက်လုပ်ဆောင်ပါ။",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.auth.resetPrivate": {
+      "sourceSha256": "485f7c3ce210c07ed130b718b2aefa396a7668b6644441145de9bf62817d1aec",
+      "text": "ဤလင့်ခ်ကို အခြားသူထံ မပို့ပါနှင့်။ စကားဝှက်ပြန်လည်သတ်မှတ်ရန် သင်မတောင်းဆိုခဲ့ပါက ဤအီးမေးလ်ကို လျစ်လျူရှုပါ။ သင့်စကားဝှက် မပြောင်းလဲသေးပါ။",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

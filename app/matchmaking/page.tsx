@@ -14,7 +14,7 @@ export const metadata: Metadata = seo({
 export default function MatchmakingPage() {
   return <><EditorialServiceBanner eyebrow="KUNDLI MATCHING"
   headline="Compare two birth charts with the Guna Milan calculator"
-  caption="Read the eight Ashtakoota scores together. Manglik is assessed separately from the 36-point total."
+  caption="Janmakshar matching compares two birth charts. The Guna match combines eight Ashtakoota scores for a total of up to 36 points. Manglik is assessed separately."
   image="/naksharix/editorial-kundli.svg" imageAlt="Original Vedic birth-chart geometry illustration"
   link="/kundli-matching" linkLabel="How the 36-point score works" /><MatchmakingContent /><RelevantReportDiscovery topic="matching" /></>;
 }

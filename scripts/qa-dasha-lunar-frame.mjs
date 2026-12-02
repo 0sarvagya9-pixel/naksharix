@@ -175,3 +175,25 @@ assert.equal(physicalFixture.reference.length,147);
 assert.equal(measurements.length,882);
 assert.equal(physicalFixture.reference.filter(t=>t.group==="nonlunar_reserve").length,24);
 assert.equal(errors.length,0,"Original physical angle and velocity tolerance");
+
+
+// Exercise the independent, offline provider against DE440s values away from
+// its regular six-hour grid. Its selection is explicit and isolated from the default.
+const {calculateDe440sLunarChart} = require("@/lib/astrology/ephemeris/de440s-lunar-chart");
+const jplFixture = JSON.parse(fs.readFileSync(new URL("../fixtures/astrology/jpl-de440s-lunar-qualification.json", import.meta.url)));
+for (const test of jplFixture.cases) {
+  const input = {date:test.utc.slice(0,10), time:test.utc.slice(11,19), timezone:"+00:00", latitude:0, longitude:0, ayanamsa:"lahiri"};
+  const candidate = calculateDe440sLunarChart(input);
+  const baseline = calculateInternalChart(input);
+  const lunar = candidate.moon.absoluteLongitude;
+  assert.ok(Math.abs(signedDegrees(lunar,test.expectedLongitude))*3600 < 0.01, test.id+" JPL longitude");
+  assert.equal(Math.floor(lunar*108/360)+1,test.expectedSector,test.id+" JPL sector");
+  assert.equal(candidate.dasha.startingMahadashaLord,test.expectedLord,test.id+" JPL birth period");
+  assert.deepEqual(candidate.ascendant,baseline.ascendant);
+  assert.deepEqual(candidate.planets.filter(p=>p.planet!=="Moon"),baseline.planets.filter(p=>p.planet!=="Moon"));
+}
+for (const date of ["1899-12-31","2100-01-01"]) {
+  assert.throws(()=>calculateDe440sLunarChart({date,time:"12:00",timezone:"+00:00",latitude:0,longitude:0}),/supports civil years/);
+}
+assert.throws(()=>calculateDe440sLunarChart({ayanamsa:"raman"}),/requires Lahiri/);
+console.log("DE440S_LUNAR_QUALIFICATION "+jplFixture.cases.length+" off-grid comparisons passed");

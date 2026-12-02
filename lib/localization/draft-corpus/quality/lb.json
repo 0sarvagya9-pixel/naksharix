@@ -11,6 +11,11 @@
       "sourceSha256": "ebeb44a5352a8d12bd8c8b4173078fad89f41daa8057e55cdfef8b1c2a0447ba",
       "text": "En Devis fir den internationale Versand ufroen",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.manualUnconfirmed": {
+      "sourceSha256": "ffe45e1c136fb7c8f85275ac4f28c9c462d496602532e0da86d741ba74bc4b7f",
+      "text": "D’Ufro konnt net bestätegt ginn. Iwwerpréift Är Donnéeën a probéiert et nach eng Kéier.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

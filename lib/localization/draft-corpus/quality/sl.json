@@ -11,6 +11,11 @@
       "sourceSha256": "896ddffcf5384b83bd1afe55d47a762b31a70e64e40e9a19d3a490e72da28c75",
       "text": "Dokazila o plačilu je treba uskladiti. Ne plačujte znova; obrnite se na podporo s svojo obstoječo referenco zahtevka.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.pujaStatus.SCHEDULED": {
+      "sourceSha256": "c6dcef677b46cbf9d815b4d4073e0b5d8d633198b037d267719e271ec2e20c7d",
+      "text": "Naša ekipa je potrdila čas obreda puja in izbranega pandita. Pred plačilom v razdelku »Moje zahteve za pujo« preverite datum, kraj in znesek.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     }
   }
 }

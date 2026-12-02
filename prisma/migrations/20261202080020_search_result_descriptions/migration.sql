@@ -1,3 +1,4 @@
+BEGIN;
 CREATE TABLE "PublicSearchDocument" (
     "path" TEXT PRIMARY KEY REFERENCES "PublicSearchSource"("path") ON DELETE CASCADE ON UPDATE CASCADE,
     "runId" TEXT NOT NULL,
@@ -6,7 +7,6 @@ CREATE TABLE "PublicSearchDocument" (
     "summary" TEXT NOT NULL,
     "domHash" TEXT NOT NULL
 );
-BEGIN;
 SET LOCAL standard_conforming_strings = on;
 INSERT INTO "PublicSearchDocument" ("path","runId","locale","title","summary","domHash")
 SELECT p.path,s."runId",p.locale,p.title,p.summary,p.hash

@@ -9,7 +9,7 @@ import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = seo({
   title: "Free Kundli Online | Janam Kundali & Vedic Birth Chart",
-  description: "Generate a free Vedic Janam Kundli using birth date, time and place. Explore lagna, planetary positions, Navamsa, Dasha and traditional chart interpretations.",
+  description: "Generate your Janam Kundali for free using your birth date, local time and birthplace. Explore Lagna, planetary positions, Navamsa and Dasha.",
   path: "/kundli",
   keywords: ["Kundli", "Kundli Generator", "Birth Chart", "Manglik Analysis", "Dasha"]
 });
@@ -18,7 +18,7 @@ export default async function KundliPage() {
   const {tx}=await requestPublicCopy();
   return (
     <div className="inner-page-shell star-field">
-      <EditorialServiceBanner eyebrow={tx("HOME / BIRTH CHART")} headline={tx("Free Kundli Generator")} caption={tx("Enter your birth details for a structured traditional chart. Times, location and ephemeris settings matter.")} image="/naksharix/editorial-kundli.svg" imageAlt={tx("Original Vedic birth-chart grid illustration")} link="/panchang" linkLabel={tx("Explore the Panchang")} />
+      <EditorialServiceBanner eyebrow={tx("HOME / BIRTH CHART")} headline={tx("Free Kundli Generator")} caption={tx("Generate your Janam Kundali free of charge. If you choose a separate report, check what it includes and any price shown before ordering.")} image="/naksharix/editorial-kundli.svg" imageAlt={tx("Original Vedic birth-chart grid illustration")} link="/panchang" linkLabel={tx("Explore the Panchang")} />
       <Section first>
         <h1 className="nx-gallery-kundli-inner-title font-cinzel text-3xl font-black text-[#14233a]">{tx("Kundli Generator")}</h1>
         <p className="nx-gallery-kundli-help sr-only">{tx("Enter your birth date, exact time and birthplace to explore a traditional Vedic birth chart. The calculations and interpretations depend on the supplied details and method.")}</p>

@@ -1,3 +1,5 @@
+import { festivalHindi } from "@/lib/seo-seasonal";
+import { findPujaTopic } from "@/lib/puja/service-catalogue";
 import type { Locale } from "@/lib/i18n";
 import { selectCopy, type LocalizedCopy } from "@/lib/i18n-copy";
 import { PUJA_STATUS_NOTICES } from "@/lib/puja/customer-notices";
@@ -8,6 +10,7 @@ const messages = {
   paidSubject: ["NAKSHARIX Puja payment verified — booking reference", "NAKSHARIX पूजा भुगतान सत्यापित — बुकिंग संदर्भ", "NAKSHARIX Puja payment verify hua — booking reference"],
   refundSubject: ["NAKSHARIX — Puja refund processed", "NAKSHARIX — पूजा का रिफंड संसाधित", "NAKSHARIX — Puja refund process hua"],
   topic: ["Puja", "पूजा", "Puja"],
+  catalogueTopic: ["Puja (catalog spelling)", "पूजा (सूची में दर्ज मूल नाम)", "Puja (catalog ki original spelling)"],
   eventDate: ["Event date", "आयोजन की तारीख", "Event ki date"],
   eventPending: ["The ceremony time and Pandit are still awaiting confirmation.", "पूजा के समय और पंडित की पुष्टि अभी बाकी है।", "Puja ka samay aur Pandit abhi confirm hone baaki hain."],
   reference: ["Puja reference", "पूजा का संदर्भ", "Puja ka reference"],
@@ -35,10 +38,28 @@ const messages = {
 } satisfies Record<string, LocalizedCopy>;
 
 type PujaEmail = { locale: Locale; reference: string; accountUrl: string } & (
-  | { kind: "request"; topic: string; event?: { date: string; city: string } }
+  | { kind: "request"; topic: string; topicId?: string; event?: { date: string; city: string } }
   | { kind: "paid"; amount: number; status: string }
   | { kind: "refund"; amount: number; refundReference: string }
 );
+
+/** A customer-facing name must identify the exact item from the service catalogue.
+ * Reuse only released festival names. Private translation candidates stay in review.
+ */
+export function pujaReceiptTopic(id: string | undefined, original: string, locale: Locale) {
+  if (locale === "en") return {name: original, catalogueSpelling: false};
+  const topic = id ? findPujaTopic(id) : undefined;
+  if (locale === "hi" && topic?.name === original && original.endsWith(" Puja")) {
+    const base = original.slice(0, -" Puja".length);
+    const source = Object.hasOwn(festivalHindi, original) ? festivalHindi[original]
+      : Object.hasOwn(festivalHindi, base) ? festivalHindi[base] : undefined;
+    if (source) {
+      const noun = selectCopy(messages, locale).topic;
+      return {name: source.endsWith(noun) ? source : source + " " + noun, catalogueSpelling: false};
+    }
+  }
+  return {name: original, catalogueSpelling: true};
+}
 
 export function pujaTransactionEmail(input: PujaEmail) {
   const copy = selectCopy(messages, input.locale);
@@ -49,11 +70,13 @@ export function pujaTransactionEmail(input: PujaEmail) {
   ];
   if (input.kind === "request") {
     const note = PUJA_STATUS_NOTICES.REQUESTED[input.locale];
+    const topic = pujaReceiptTopic(input.topicId, input.topic, input.locale);
+    const topicLabel = topic.catalogueSpelling ? copy.catalogueTopic : copy.topic;
     const event = input.event ? [
       `${copy.eventDate}: ${new Intl.DateTimeFormat(regionalLocale, { dateStyle: "long", timeZone: "Asia/Kolkata" }).format(new Date(input.event.date + "T12:00:00+05:30"))} (IST) · ${input.event.city}`,
       copy.eventPending
     ] : [];
-    return { subject: copy.requestSubject, text: [copy.greeting, "", note, `${copy.topic}: ${input.topic}`, reference, ...event, ...trailing].join("\n") };
+    return { subject: copy.requestSubject, text: [copy.greeting, "", note, `${topicLabel}: ${topic.name}`, reference, ...event, ...trailing].join("\n") };
   }
   const amount = new Intl.NumberFormat(regionalLocale, { style: "currency", currency: "INR" }).format(input.amount);
   if (input.kind === "paid") {

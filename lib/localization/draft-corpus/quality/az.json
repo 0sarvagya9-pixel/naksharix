@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "az",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.membership.pendingCredit": {
+      "sourceSha256": "dae46a5a5009d7108ad8efe17b49fc9a7a9d5e2e9f3a7cdbead398d17f143395",
+      "text": "Əvvəlki cavab krediti alışına aid ödəniş qeydləri yoxlanıb tutuşdurulmalıdır. Yenidən ödəniş etməzdən əvvəl ödəniş tarixçəsinə baxın və ya dəstək xidməti ilə əlaqə saxlayın.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}
