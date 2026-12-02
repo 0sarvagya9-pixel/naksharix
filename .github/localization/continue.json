@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "priorArtifactId": 15594978165,
-  "priorRun": 46854876370,
-  "priorArtifactSha256": "3f3bd3f10e4e5d0d1cc4cb3e483a6010becd4578190c48b7a559a0c5d13d6e2f",
-  "priorRevision": "8d98e100f31a7de36ad3fd227065c754602cc972",
-  "reason": "Resume verified 21-job memory; apply source-bound Hindi/Hinglish editorial and exact-memory recovery; route all 22 scheduled Indian languages through the checksum-pinned IndicTrans2 adapter, preserve 116 standard locales and four owner deferrals. Draft only; native qualification mandatory.",
+  "priorArtifactId": 15600388533,
+  "priorRun": 46866380188,
+  "priorArtifactSha256": "f600446802e357e0c5349e31fc4098d1d372130507c18800c86d5d1b6e202aab",
+  "priorRevision": "bd4810c6c8f5621091d2282686b68a0a98213a71",
+  "reason": "Resume the verified latest 3890-source, 140-locale corpus recovery (341856 draft/source entries), with exact 147 Hindi/Hinglish editorial decisions, previously authored recovery, and 22 scheduled Indic targets. Translate missing source-bound units only; preserve unexamined alternatives, four deferred languages, and all native review and release restrictions.",
   "releaseAuthorized": false
 }
