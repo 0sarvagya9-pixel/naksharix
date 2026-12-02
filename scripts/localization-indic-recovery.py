@@ -22,7 +22,25 @@ HASHES = {
     "model.SRC": "3cedc5cbcc740369b76201942a0f096fec7287fee039b55bdb956f301235b914",
     "model.TGT": "ac9257c8e76b8b607705b959cc3d075656ea33032f7a974e467b8941df6e98d4",
 }
-TARGETS = {"brx": ("brx_Deva", 0x0900, 0x097F),
+# Scheduled-language target tags from IndicTrans2; keep product script choices.
+TARGETS = {"hi": ("hin_Deva", 0x0900, 0x097F),
+           "bn": ("ben_Beng", 0x0980, 0x09FF),
+           "te": ("tel_Telu", 0x0C00, 0x0C7F),
+           "mr": ("mar_Deva", 0x0900, 0x097F),
+           "ta": ("tam_Taml", 0x0B80, 0x0BFF),
+           "ur": ("urd_Arab", 0x0600, 0x06FF),
+           "gu": ("guj_Gujr", 0x0A80, 0x0AFF),
+           "kn": ("kan_Knda", 0x0C80, 0x0CFF),
+           "or": ("ory_Orya", 0x0B00, 0x0B7F),
+           "ml": ("mal_Mlym", 0x0D00, 0x0D7F),
+           "pa": ("pan_Guru", 0x0A00, 0x0A7F),
+           "as": ("asm_Beng", 0x0980, 0x09FF),
+           "mai": ("mai_Deva", 0x0900, 0x097F),
+           "sa": ("san_Deva", 0x0900, 0x097F),
+           "ne": ("npi_Deva", 0x0900, 0x097F),
+           "ks": ("kas_Arab", 0x0600, 0x06FF),
+           "sd": ("snd_Arab", 0x0600, 0x06FF),
+           "brx": ("brx_Deva", 0x0900, 0x097F),
            "sat": ("sat_Olck", 0x1C50, 0x1C7F),
            "mni": ("mni_Mtei", 0xABC0, 0xABFF),
            "doi": ("doi_Deva", 0x0900, 0x097F),
@@ -96,7 +114,15 @@ def self_test():
         pass
     else:
         raise AssertionError("The model must explicitly support Dogri")
-    print("INDIC_SCRIPT_VALIDATION_PASS 14/14")
+    samples = {"hi":"अपनी भाषा चुनें","bn":"নিজের ভাষা বেছে নিন","te":"మీ భాషను ఎంచుకోండి","mr":"तुमची भाषा निवडा","ta":"உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்","ur":"اپنی زبان منتخب کریں","gu":"તમારી ભાષા પસંદ કરો","kn":"ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ","or":"ଆପଣଙ୍କ ଭାଷା ବାଛନ୍ତୁ","ml":"നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക","pa":"ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ","as":"আপোনাৰ ভাষা বাছনি কৰক","mai":"अपन भाषा चुनू","sa":"स्वभाषां चिनोतु","ne":"आफ्नो भाषा छान्नुहोस्","ks":"پنُن زَبان ژارِو","sd":"پنهنجي ٻولي چونڊيو","brx":"गावनि रावखौ","sat":"ᱟᱹᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱵᱟᱪᱷᱟᱣ ᱢᱮ","mni":"ꯂꯣꯟ ꯈꯜꯂꯨ","doi":"अपनी भाशा चुनो","kok":"भास वेंचात"}
+    assert len(TARGETS) == 22 and set(samples) == set(TARGETS)
+    assert len({value[0] for value in TARGETS.values()}) == 22
+    for code, sample in samples.items():
+        unit = {"source": "Choose your language"}
+        assert validated(unit, sample, code) is None, (code, validated(unit, sample, code))
+        assert validated(unit, unit["source"], code) is not None
+        assert validated(unit, sample + " English", code) == "MIXED_OR_WRONG_SCRIPT"
+    print("INDIC_SCRIPT_VALIDATION_PASS: legacy checks plus 22-locale script fixtures (not model or native qualification)")
 
 def main():
     p=argparse.ArgumentParser()
