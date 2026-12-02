@@ -1,0 +1,60 @@
+name: Isolated dependency lock recovery
+on:
+  push:
+    branches:
+      - repair/dependency-advisories-20261202
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate exact patched manifests and locks using npm registry
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lock-recovery/root" "$RUNNER_TEMP/lock-recovery/mobile"
+          cp package.json package-lock.json "$RUNNER_TEMP/lock-recovery/root/"
+          cp mobile-app/package.json mobile-app/package-lock.json "$RUNNER_TEMP/lock-recovery/mobile/"
+          node - <<'JS'
+          const fs=require("fs");
+          const r="package.json",m="mobile-app/package.json";
+          const root=JSON.parse(fs.readFileSync(r,"utf8")),mobile=JSON.parse(fs.readFileSync(m,"utf8"));
+          if(root.dependencies.ws!=="8.21.1"||mobile.overrides["glob@^13.0.0"]!=="14.0.2")throw Error("Unexpected baseline");
+          root.dependencies.ws="8.23.1";
+          mobile.overrides["glob@^13.0.0"]="14.0.6";
+          mobile.overrides["minimatch@^9.0.0"]="11.0.9";
+          mobile.overrides["minimatch@^10.2.2"]="11.0.9";
+          mobile.overrides["ws@^8.0.0"]="8.23.1";
+          for(const [file,data] of [[r,root],[m,mobile]])fs.writeFileSync(file,JSON.stringify(data,null,2)+"\n");
+          JS
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          (cd mobile-app && npm install --package-lock-only --ignore-scripts --no-audit --no-fund)
+          git diff --check
+          git diff -- package.json package-lock.json mobile-app/package.json mobile-app/package-lock.json > "$RUNNER_TEMP/lock-recovery/changes.patch"
+          cp package.json package-lock.json "$RUNNER_TEMP/lock-recovery/root/"
+          cp mobile-app/package.json mobile-app/package-lock.json "$RUNNER_TEMP/lock-recovery/mobile/"
+          node - <<'JS' > "$RUNNER_TEMP/lock-recovery/receipt.json"
+          const fs=require("fs"),crypto=require("crypto");
+          const files=["package.json","package-lock.json","mobile-app/package.json","mobile-app/package-lock.json"];
+          console.log(JSON.stringify({sourceCommit:"d79df09b11c0ea8c7e3d3ccc679a028a0d131f55",files:Object.fromEntries(files.map(f=>[f,crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex")])),productionWrites:false},null,2));
+          JS
+      - name: Confirm the new resolved dependency graphs and audits
+        run: |
+          set -e
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --omit=dev --audit-level=high --json > "$RUNNER_TEMP/lock-recovery/root-audit.json"
+          (cd mobile-app && npm ci --ignore-scripts --no-audit --no-fund && npm audit --omit=dev --audit-level=high --json > "$RUNNER_TEMP/lock-recovery/mobile-audit.json")
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verified-lock-recovery
+          path: ${{ runner.temp }}/lock-recovery
+          if-no-files-found: error
+          retention-days: 7
