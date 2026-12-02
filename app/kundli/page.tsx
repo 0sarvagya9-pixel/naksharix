@@ -9,7 +9,7 @@ import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = seo({
   title: "Free Kundli Online | Janam Kundali & Vedic Birth Chart",
-  description: "Generate your Janam Kundali for free using your birth date, local time and birthplace. Explore Lagna, planetary positions, Navamsa and Dasha.",
+  description: "Generate your Janam Kundali for free. To calculate a Kundli by date of birth, enter the local birth time and birthplace as well. Explore Lagna, planetary positions and Dasha.",
   path: "/kundli",
   keywords: ["Kundli", "Kundli Generator", "Birth Chart", "Manglik Analysis", "Dasha"]
 });

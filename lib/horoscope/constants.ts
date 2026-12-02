@@ -109,6 +109,6 @@ export const horoscopePageConfig: Record<HoroscopePageKind, {
     titles: { en: "Numerology Monthly Horoscope", hi: "अंक ज्योतिष मासिक राशिफल", hinglish: "Numerology Monthly Horoscope" },
     subtitles: { en: "Select a numerology number from 1 to 9 for general monthly guidance.", hi: "सामान्य मासिक मार्गदर्शन के लिए 1 से 9 तक अंक चुनें।", hinglish: "General monthly guidance ke liye 1 se 9 tak number select karein." },
     selectorLabel: { en: "Select numerology number", hi: "अंक चुनें", hinglish: "Numerology number select karein" },
-    metadata: { title: "Numerology Monthly Horoscope | Naksharix", description: "Explore monthly numerology guidance for numbers 1 to 9 with career, planning, relationships, energy, and remedies.", keywords: ["Numerology Monthly Horoscope"] }
+    metadata: { title: "Numerology Monthly Horoscope | Naksharix", description: "Monthly numerology predictions here are general readings for numbers 1 to 9. Choose your number for reflection prompts about work, relationships and planning.", keywords: ["Numerology Monthly Horoscope"] }
   }
 };

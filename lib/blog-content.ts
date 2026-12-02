@@ -191,7 +191,7 @@ export const blogPosts = [
       {
         "heading": "What is the difference between Lagna and Rashi?",
         "paragraphs": [
-          "Lagna, or the ascendant, is the zodiacal region rising at the eastern horizon for the entered birth time and location. It is used as the first-house reference in many traditional Indian chart layouts.",
+          "What is Lagna in English? It is the ascendant, also called the rising sign. It marks the zodiac sign on the eastern horizon at the birth time and place and serves as the first-house reference in many Indian chart layouts.",
           "Can you find your Lagna Rashi by date of birth alone? You also need the local birth time and birthplace. The rising sign changes through the day, so people born on the same date can have different ascendants."
         ]
       },
@@ -362,7 +362,7 @@ export const blogPosts = [
         "heading": "Why is it called Vimshottari?",
         "paragraphs": [
           "The traditional Vimshottari framework describes a 120-year cycle divided among nine graha-linked major periods. The period lengths are part of the system's rules; they are not measurements of an individual's lifespan.",
-          "Different sources may describe major periods (Mahadasha) and nested subperiods (Antardasha). A list of dates is a schedule within a traditional interpretation method, not a prediction that a specific event must occur."
+          "To read a Vimshottari Dasha timeline, locate the date you want to check. Read the major period (Mahadasha) that contains that date, then its nested subperiod (Antardasha). The dates mark periods within the traditional system."
         ]
       },
       {

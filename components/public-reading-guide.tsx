@@ -9,7 +9,7 @@ const resources = {
       intro: "A weekly love horoscope offers general relationship themes for a selected zodiac sign or rashi. Treat it as a reflection prompt for the week, not a personal birth-chart calculation or a forecast of another person's choices.",
       questions: [
         ["Can a weekly love horoscope tell me whether someone is compatible with me?", "No. A shared sign alone cannot establish compatibility. Traditional Kundli matching considers both birth charts; even that interpretation is not a substitute for consent, communication or real-world compatibility."],
-        ["How do I read my weekly love forecast?", "Select your zodiac sign for this week. Choose one communication prompt from the reading and use it to start a conversation or reflect on a boundary. Someone else’s feelings are theirs to describe."]
+        ["How do I read my weekly love forecast?", "Select your zodiac sign for this week. Choose one communication prompt from the reading and use it to start a conversation or reflect on a boundary. If you are reading a weekly love horoscope for singles, use it to reflect on what you want from a first conversation and which boundaries matter to you."]
       ],
       links: [["/free-kundli", "Explore a free birth chart"], ["/kundli-matching", "Explore traditional Kundli matching"]]
     },

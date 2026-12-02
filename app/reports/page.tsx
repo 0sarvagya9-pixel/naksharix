@@ -24,10 +24,14 @@ export default async function ReportsPage() {
     caption={tx("Explore available traditional chart, matching and numerology report topics. Availability and any applicable pricing are shown in the report workflow.")}
     image="/naksharix/editorial-reports.svg" imageAlt={tx("Illustrated birth-chart report")}
     link="/kundli" linkLabel={tx("Begin with a free Kundli")} />
-    <div className="mx-auto max-w-6xl px-5 py-4 text-sm text-[#573d48]">
-      {tx("Before choosing a personalized report,")} <Link href="/blog/personalized-astrology-report-delivery-guide" className="font-semibold underline underline-offset-4">{tx("read how birth details, PDF generation and secure delivery work")}</Link>.
-    </div>
+    <p className="mx-auto max-w-6xl px-5 py-4 text-sm text-[#573d48]">
+      {tx("Before choosing a personalized horoscope report,")} <Link href="/blog/personalized-astrology-report-delivery-guide" className="font-semibold underline underline-offset-4">{tx("read how birth details, PDF generation and secure delivery work")}</Link>.
+    </p>
     {packages.length?<div className="mx-auto max-w-6xl px-5 py-4 text-sm"><Link href="/digital-packages" className="font-semibold underline">{tx("Explore report packages, business-name reports and digital workbooks")}</Link></div>:null}
+    <p className="mx-auto max-w-6xl px-5 py-3 text-sm text-[#573d48]">
+      <Link href="/reports/premium-kundli" className="font-semibold underline underline-offset-4">{tx("View the Premium Kundli report")}</Link>{" "}
+      {tx("to compare its individual birth-chart coverage with the free Kundli calculator.")}
+    </p>
     <ReportsContent manualOfferings={manualOfferings} automaticDelivery={env.AUTO_REPORT_DELIVERY_ENABLED==="true"}/>
     <section className="mx-auto max-w-6xl px-5 pb-8 text-sm text-[#573d48]" aria-label={tx("Educational collaboration")}><p>{tx("Publish useful wedding or astrology education?")} <Link href="/partnerships" className="font-semibold underline underline-offset-4">{tx("Explore an optional editorial collaboration")}</Link>.</p></section></>;
 }

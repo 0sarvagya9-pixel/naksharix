@@ -9,7 +9,7 @@ export const kundliEducation = {
     "title": englishGuideTitle,
     "description": "Learn how a Vedic Kundli is structured, what birth date, time and place change, and how to read lagna, rashi, nakshatra, houses and dasha responsibly.",
     "heading": englishGuideTitle,
-    "intro": "A Kundli, also called Janam Kundali, Janmapatri or a Vedic birth chart, is a traditional map of planetary positions for a person's reported birth moment and birthplace. People use it to explore cultural ideas about personality, timing and life themes. It is an interpretive tradition; it cannot establish facts about someone's future.",
+    "intro": "A Kundli, also called Janam Kundali, Janmapatri or a Vedic birth chart, is a traditional map of planetary positions for a person's reported birth moment and birthplace. A Kundli and horoscope can both refer to this individual chart. A daily sign horoscope is broader and applies to people who share a sign. The importance of Kundli in Vedic astrology lies in using one birth moment to interpret houses, planetary positions and periods. These readings are a cultural tradition.",
     "sections": [
       [
         "The twelve houses and Lagna",
