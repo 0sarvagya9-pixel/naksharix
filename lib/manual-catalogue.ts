@@ -55,7 +55,14 @@ export const shopCategories = [
   { key: "mala", en: "Mala", hi: "माला", hinglish: "Mala" },
   { key: "kavach", en: "Kavach / Combo", hi: "कवच / कॉम्बो", hinglish: "Kavach / Combo" },
   { key: "zodiac", en: "Zodiac Products", hi: "राशि उत्पाद", hinglish: "Zodiac Products" },
-  { key: "report-remedy", en: "Report + Remedy Combo", hi: "रिपोर्ट + उपाय कॉम्बो", hinglish: "Report + Remedy Combo" }
+  { key: "report-remedy", en: "Report + Remedy Combo", hi: "रिपोर्ट + उपाय कॉम्बो", hinglish: "Report + Remedy Combo" },
+  {"key":"crystals","en":"Crystals","hi":"क्रिस्टल","hinglish":"Crystals"},
+  {"key":"puja-accessories","en":"Puja accessories","hi":"पूजा उपकरण","hinglish":"Puja accessories"},
+  {"key":"puja-samagri","en":"Puja samagri","hi":"पूजा सामग्री","hinglish":"Puja samagri"},
+  {"key":"puja-kits","en":"Puja kits","hi":"पूजा किट","hinglish":"Puja kits"},
+  {"key":"idols","en":"Murtis & idols","hi":"मूर्तियाँ","hinglish":"Murtis & idols"},
+  {"key":"vastu","en":"Vastu & decor","hi":"वास्तु और सजावट","hinglish":"Vastu & decor"},
+  {"key":"books-gifts","en":"Books & gifts","hi":"पुस्तकें और उपहार","hinglish":"Books & gifts"}
 ] as const;
 
 export const shopPurposes = ["Career", "Wealth", "Love", "Protection", "Focus", "Peace", "Health", "Spiritual Growth"] as const;
@@ -75,6 +82,670 @@ export const shopProducts: ShopProduct[] = [
   product("career-growth-combo", "report-remedy", "Career", "Career Growth Remedy Combo", "करियर ग्रोथ उपाय कॉम्बो", "Career Growth Remedy Combo", "A report-aligned remedy bundle for focus, timing reflection, and work discipline.", "focus, timing reflection और work discipline के लिए report-aligned remedy bundle।", "Focus, timing reflection aur work discipline ke liye report-aligned remedy bundle."),
   product("relationship-harmony-combo", "kavach", "Love", "Relationship Harmony Combo", "संबंध सामंजस्य कॉम्बो", "Relationship Harmony Combo", "A gentle symbolic combo for communication, patience, and emotional balance.", "संवाद, धैर्य और भावनात्मक संतुलन के लिए gentle symbolic combo।", "Communication, patience aur emotional balance ke liye gentle symbolic combo.")
 ];
+
+/** Approved expansion register NEW-001..NEW-100. Drafts only; no inferred stock, price, photos or identifiers. */
+const expansionGroups:Array<[string,string,Array<[string,string,string]>]>=[
+  [
+    "rudraksha",
+    "Spiritual Growth",
+    [
+      [
+        "2 Mukhi Rudraksha",
+        "दो मुखी रुद्राक्ष",
+        "two-faced devotional bead"
+      ],
+      [
+        "3 Mukhi Rudraksha",
+        "तीन मुखी रुद्राक्ष",
+        "three-faced devotional bead"
+      ],
+      [
+        "4 Mukhi Rudraksha",
+        "चार मुखी रुद्राक्ष",
+        "four-faced bead for prayer and reflection"
+      ],
+      [
+        "6 Mukhi Rudraksha",
+        "छह मुखी रुद्राक्ष",
+        "six-faced devotional bead"
+      ],
+      [
+        "8 Mukhi Rudraksha",
+        "आठ मुखी रुद्राक्ष",
+        "eight-faced devotional bead"
+      ],
+      [
+        "9 Mukhi Rudraksha",
+        "नौ मुखी रुद्राक्ष",
+        "nine-faced devotional bead"
+      ],
+      [
+        "10 Mukhi Rudraksha",
+        "दस मुखी रुद्राक्ष",
+        "ten-faced devotional bead"
+      ],
+      [
+        "11 Mukhi Rudraksha",
+        "ग्यारह मुखी रुद्राक्ष",
+        "eleven-faced devotional bead"
+      ]
+    ]
+  ],
+  [
+    "mala",
+    "Peace",
+    [
+      [
+        "Tulsi Mala",
+        "तुलसी माला",
+        "tulsi wood prayer-bead strand"
+      ],
+      [
+        "Sphatik Mala",
+        "स्फटिक माला",
+        "clear crystal prayer beads"
+      ],
+      [
+        "Chandan Mala",
+        "चंदन माला",
+        "sandalwood prayer beads"
+      ],
+      [
+        "Karungali Mala",
+        "करुंगाली माला",
+        "dark wood prayer beads"
+      ],
+      [
+        "Kamal Gatta Mala",
+        "कमल गट्टा माला",
+        "lotus seed prayer beads"
+      ],
+      [
+        "Vaijayanti Mala",
+        "वैजयंती माला",
+        "traditional Vaijayanti seed prayer beads"
+      ]
+    ]
+  ],
+  [
+    "bracelets",
+    "Spiritual Growth",
+    [
+      [
+        "Pyrite Bracelet",
+        "पाइराइट ब्रेसलेट",
+        "brassy metallic-toned pyrite bead bracelet"
+      ],
+      [
+        "Rose Quartz Bracelet",
+        "रोज क्वार्ट्ज ब्रेसलेट",
+        "pink rose quartz bead bracelet"
+      ],
+      [
+        "Tiger Eye Bracelet",
+        "टाइगर आई ब्रेसलेट",
+        "golden-brown banded tiger eye bead bracelet"
+      ],
+      [
+        "7 Chakra Bracelet",
+        "सात चक्र ब्रेसलेट",
+        "seven-colour chakra-themed bead bracelet"
+      ],
+      [
+        "Green Aventurine Bracelet",
+        "ग्रीन एवेंचुरिन ब्रेसलेट",
+        "green aventurine bead bracelet"
+      ],
+      [
+        "Lava Stone Bracelet",
+        "लावा स्टोन ब्रेसलेट",
+        "dark porous volcanic-stone bead bracelet"
+      ],
+      [
+        "Sodalite Bracelet",
+        "सोडालाइट ब्रेसलेट",
+        "blue sodalite bead bracelet"
+      ],
+      [
+        "Hematite Bracelet",
+        "हेमेटाइट ब्रेसलेट",
+        "metallic-grey hematite bead bracelet"
+      ],
+      [
+        "Clear Quartz Bracelet",
+        "क्लियर क्वार्ट्ज ब्रेसलेट",
+        "clear quartz bead bracelet"
+      ],
+      [
+        "Evil Eye Bracelet",
+        "नज़र ब्रेसलेट",
+        "decorative eye-motif bracelet"
+      ]
+    ]
+  ],
+  [
+    "gemstones",
+    "Spiritual Growth",
+    [
+      [
+        "Ruby",
+        "माणिक",
+        "ruby gemstone for jewellery or collection"
+      ],
+      [
+        "Pearl",
+        "मोती",
+        "pearl for jewellery or collection"
+      ],
+      [
+        "Emerald",
+        "पन्ना",
+        "green emerald gemstone"
+      ],
+      [
+        "Yellow Sapphire",
+        "पुखराज",
+        "yellow sapphire gemstone"
+      ],
+      [
+        "Blue Sapphire",
+        "नीलम",
+        "blue sapphire gemstone"
+      ],
+      [
+        "Hessonite",
+        "गोमेद",
+        "hessonite garnet gemstone"
+      ],
+      [
+        "Cat’s Eye",
+        "लहसुनिया",
+        "cat's-eye effect gemstone"
+      ],
+      [
+        "Opal",
+        "ओपल",
+        "opal gemstone"
+      ],
+      [
+        "Garnet",
+        "गार्नेट",
+        "garnet gemstone"
+      ]
+    ]
+  ],
+  [
+    "crystals",
+    "Peace",
+    [
+      [
+        "Raw Pyrite Stone",
+        "कच्चा पाइराइट पत्थर",
+        "rough pyrite mineral specimen"
+      ],
+      [
+        "Amethyst Cluster",
+        "एमेथिस्ट क्लस्टर",
+        "purple crystal cluster"
+      ],
+      [
+        "Rose Quartz Stones",
+        "रोज क्वार्ट्ज पत्थर",
+        "pink quartz decorative stones"
+      ],
+      [
+        "Clear Quartz Point",
+        "क्लियर क्वार्ट्ज पॉइंट",
+        "point-shaped clear quartz specimen"
+      ],
+      [
+        "Citrine Cluster",
+        "सिट्रीन क्लस्टर",
+        "yellow-toned crystal cluster"
+      ],
+      [
+        "Selenite Plate",
+        "सेलेनाइट प्लेट",
+        "flat selenite decorative plate"
+      ],
+      [
+        "Green Aventurine Crystal Tree",
+        "ग्रीन एवेंचुरिन क्रिस्टल ट्री",
+        "decorative tree with green stone chips"
+      ],
+      [
+        "Seven Chakra Stone Set",
+        "सात चक्र पत्थर सेट",
+        "seven-colour stone collection"
+      ]
+    ]
+  ],
+  [
+    "yantras",
+    "Spiritual Growth",
+    [
+      [
+        "Navgraha Yantra",
+        "नवग्रह यंत्र",
+        "Navagraha-themed devotional diagram"
+      ],
+      [
+        "Kuber Yantra",
+        "कुबेर यंत्र",
+        "Kubera-themed devotional diagram"
+      ],
+      [
+        "Ganesh Yantra",
+        "गणेश यंत्र",
+        "Ganesha-themed devotional diagram"
+      ],
+      [
+        "Saraswati Yantra",
+        "सरस्वती यंत्र",
+        "Saraswati-themed devotional diagram"
+      ],
+      [
+        "Surya Yantra",
+        "सूर्य यंत्र",
+        "Surya-themed devotional diagram"
+      ],
+      [
+        "Shani Yantra",
+        "शनि यंत्र",
+        "Shani-themed devotional diagram"
+      ],
+      [
+        "Vastu Yantra",
+        "वास्तु यंत्र",
+        "Vastu-themed geometric artwork"
+      ],
+      [
+        "Baglamukhi Yantra",
+        "बगलामुखी यंत्र",
+        "Baglamukhi-themed devotional diagram"
+      ],
+      [
+        "Durga Yantra",
+        "दुर्गा यंत्र",
+        "Durga-themed devotional diagram"
+      ],
+      [
+        "Hanuman Yantra",
+        "हनुमान यंत्र",
+        "Hanuman-themed devotional diagram"
+      ]
+    ]
+  ],
+  [
+    "puja-accessories",
+    "Spiritual Growth",
+    [
+      [
+        "Brass Puja Thali",
+        "पीतल पूजा थाली",
+        "brass ritual offering plate"
+      ],
+      [
+        "Panchmukhi Diya",
+        "पंचमुखी दीया",
+        "five-wick ritual lamp"
+      ],
+      [
+        "Copper Kalash",
+        "तांबे का कलश",
+        "copper ritual vessel"
+      ],
+      [
+        "Puja Ghanti",
+        "पूजा घंटी",
+        "ritual hand bell"
+      ],
+      [
+        "Panchpatra Set",
+        "पंचपात्र सेट",
+        "ritual water vessel and spoon set"
+      ],
+      [
+        "Agarbatti Stand",
+        "अगरबत्ती स्टैंड",
+        "incense-stick holder"
+      ],
+      [
+        "Puja Chowki",
+        "पूजा चौकी",
+        "raised devotional platform"
+      ],
+      [
+        "Puja Aasan",
+        "पूजा आसन",
+        "mat for seated worship"
+      ],
+      [
+        "Havan Kund",
+        "हवन कुंड",
+        "vessel for supervised ritual fire"
+      ]
+    ]
+  ],
+  [
+    "puja-samagri",
+    "Spiritual Growth",
+    [
+      [
+        "Agarbatti Multipack",
+        "अगरबत्ती मल्टीपैक",
+        "multiple packs of incense sticks"
+      ],
+      [
+        "Dhoop Cones",
+        "धूप कोन",
+        "cone-shaped incense"
+      ],
+      [
+        "Cotton Batti Multipack",
+        "रुई बत्ती मल्टीपैक",
+        "multiple packs of cotton lamp wicks"
+      ],
+      [
+        "Roli-Kumkum Set",
+        "रोली-कुमकुम सेट",
+        "ritual roli and kumkum powders"
+      ],
+      [
+        "Mauli-Janeu Set",
+        "मौली-जनेऊ सेट",
+        "ritual thread and sacred-thread set"
+      ],
+      [
+        "Chandan Paste",
+        "चंदन लेप",
+        "sandalwood-themed ritual paste"
+      ],
+      [
+        "Dry Havan Samagri",
+        "सूखी हवन सामग्री",
+        "dry ritual-fire offering mixture"
+      ],
+      [
+        "Chunri Set",
+        "चुनरी सेट",
+        "decorative devotional cloth set"
+      ]
+    ]
+  ],
+  [
+    "puja-kits",
+    "Spiritual Growth",
+    [
+      [
+        "Daily Puja Kit",
+        "दैनिक पूजा किट",
+        "supplies for daily worship"
+      ],
+      [
+        "Ganesh Puja Kit",
+        "गणेश पूजा किट",
+        "supplies for Ganesha worship"
+      ],
+      [
+        "Lakshmi Puja Kit",
+        "लक्ष्मी पूजा किट",
+        "supplies for Lakshmi worship"
+      ],
+      [
+        "Satyanarayan Puja Kit",
+        "सत्यनारायण पूजा किट",
+        "supplies for Satyanarayan worship"
+      ],
+      [
+        "Rudrabhishek Kit",
+        "रुद्राभिषेक किट",
+        "supplies for Rudrabhishek"
+      ],
+      [
+        "Navgraha Puja Kit",
+        "नवग्रह पूजा किट",
+        "supplies for Navagraha worship"
+      ],
+      [
+        "Griha Pravesh Kit",
+        "गृह प्रवेश किट",
+        "supplies for house-entry ritual"
+      ],
+      [
+        "Navratri Kit",
+        "नवरात्रि किट",
+        "supplies for Navratri worship"
+      ],
+      [
+        "Hanuman Puja Kit",
+        "हनुमान पूजा किट",
+        "supplies for Hanuman worship"
+      ],
+      [
+        "Saraswati Puja Kit",
+        "सरस्वती पूजा किट",
+        "supplies for Saraswati worship"
+      ],
+      [
+        "Mahashivratri Kit",
+        "महाशिवरात्रि किट",
+        "supplies for Mahashivratri worship"
+      ],
+      [
+        "Bhoomi Puja Kit",
+        "भूमि पूजा किट",
+        "supplies for Bhoomi Puja"
+      ]
+    ]
+  ],
+  [
+    "idols",
+    "Spiritual Growth",
+    [
+      [
+        "Brass Ganesh Murti",
+        "पीतल गणेश मूर्ति",
+        "brass Ganesha devotional figurine"
+      ],
+      [
+        "Lakshmi-Ganesh Set",
+        "लक्ष्मी-गणेश सेट",
+        "paired Lakshmi and Ganesha figurines"
+      ],
+      [
+        "Hanuman Murti",
+        "हनुमान मूर्ति",
+        "Hanuman devotional figurine"
+      ],
+      [
+        "Krishna Murti",
+        "कृष्ण मूर्ति",
+        "Krishna devotional figurine"
+      ],
+      [
+        "Stone Shivling",
+        "पत्थर शिवलिंग",
+        "stone devotional Shivling"
+      ],
+      [
+        "Durga Murti",
+        "दुर्गा मूर्ति",
+        "Durga devotional figurine"
+      ]
+    ]
+  ],
+  [
+    "vastu",
+    "Peace",
+    [
+      [
+        "Brass Surya Wall Hanging",
+        "पीतल सूर्य वॉल हैंगिंग",
+        "sun-themed brass wall decoration"
+      ],
+      [
+        "Copper Pyramid",
+        "तांबे का पिरामिड",
+        "pyramid-shaped copper decoration"
+      ],
+      [
+        "Decorative Toran",
+        "सजावटी तोरण",
+        "decorative door garland"
+      ],
+      [
+        "Evil Eye Hanging",
+        "नज़र हैंगिंग",
+        "traditional eye-motif hanging decoration"
+      ],
+      [
+        "Crystal Tortoise",
+        "क्रिस्टल कछुआ",
+        "tortoise-shaped crystal-style decor"
+      ],
+      [
+        "Mini Wooden Mandir",
+        "मिनी लकड़ी का मंदिर",
+        "compact wooden devotional shrine"
+      ]
+    ]
+  ],
+  [
+    "books-gifts",
+    "Focus",
+    [
+      [
+        "Bhagavad Gita",
+        "भगवद्गीता",
+        "printed Bhagavad Gita edition"
+      ],
+      [
+        "Hanuman Chalisa",
+        "हनुमान चालीसा",
+        "printed Hanuman Chalisa edition"
+      ],
+      [
+        "2027 Printed Panchang",
+        "२०२७ मुद्रित पंचांग",
+        "printed 2027 Hindu almanac"
+      ],
+      [
+        "Vedic Astrology Beginner Book",
+        "वैदिक ज्योतिष प्रारंभिक पुस्तक",
+        "introductory printed astrology book"
+      ],
+      [
+        "Numerology Workbook",
+        "अंक ज्योतिष अभ्यास पुस्तिका",
+        "printed numerology practice workbook"
+      ],
+      [
+        "Tarot Card Deck",
+        "टैरो कार्ड डेक",
+        "illustrated tarot cards for reflection"
+      ],
+      [
+        "Astrology Planner",
+        "ज्योतिष प्लानर",
+        "astrology-themed planning journal"
+      ],
+      [
+        "Zodiac Pendant",
+        "राशि पेंडेंट",
+        "zodiac-themed decorative pendant"
+      ]
+    ]
+  ]
+];
+const expansionRules:Record<string,[string,string,string,string]>={
+  "rudraksha": [
+    "Confirm exact natural face count, origin, dimensions and stringing. Use for personal prayer, according to your tradition.",
+    "मुखों की वास्तविक संख्या, मूल स्थान, आकार और धागे की पुष्टि करें। अपनी परंपरा के अनुसार प्रार्थना में उपयोग करें।",
+    "Keep dry; avoid oils, chemicals and prolonged soaking.",
+    "सूखा रखें; तेल, रसायन और लंबे समय तक भिगोने से बचें।"
+  ],
+  "mala": [
+    "Confirm bead material, count, diameter, thread and length. Use for personal mantra counting.",
+    "मनके की सामग्री, संख्या, व्यास, धागा और लंबाई की पुष्टि करें। जप के लिए उपयोग करें।",
+    "Keep dry, store separately and avoid pulling the thread.",
+    "सूखा और अलग रखें; धागे को खींचने से बचें।"
+  ],
+  "bracelets": [
+    "Confirm stone identity, bead diameter, wrist size, treatment and fastening. Wear comfortably as jewellery.",
+    "पत्थर की पहचान, मनके का व्यास, कलाई का आकार, उपचार और धागे की पुष्टि करें। आरामदायक आभूषण के रूप में पहनें।",
+    "Remove before bathing; avoid chemicals, impact and overstretching.",
+    "स्नान से पहले उतारें; रसायन, चोट और अधिक खिंचाव से बचें।"
+  ],
+  "gemstones": [
+    "Confirm identity, treatment, natural or lab-grown status, carat, dimensions, cut and any independent lab report. Consult a jeweller for setting.",
+    "रत्न की पहचान, उपचार, प्राकृतिक या प्रयोगशाला निर्मित स्थिति, कैरेट, आकार, कट और किसी प्रमाणपत्र की पुष्टि करें।",
+    "Follow stone-specific care; avoid impact and chemicals.",
+    "रत्न के अनुसार देखभाल करें; रसायन और चोट से बचें।"
+  ],
+  "crystals": [
+    "Confirm mineral identity, treatment, specimen size, weight and finish. Display on a stable dry surface.",
+    "खनिज की पहचान, उपचार, आकार, भार और फिनिश की पुष्टि करें। स्थिर सूखी सतह पर रखें।",
+    "Keep away from moisture and heat; follow mineral-specific care.",
+    "नमी और गर्मी से दूर रखें; खनिज के अनुसार देखभाल करें।"
+  ],
+  "yantras": [
+    "Confirm exact sacred diagram, inscription, material, size and finish. Use respectfully for devotional practice.",
+    "सटीक आकृति, लेख, सामग्री, आकार और फिनिश की पुष्टि करें। भक्ति में सम्मानपूर्वक उपयोग करें।",
+    "Keep dry and avoid abrasive cleaners.",
+    "सूखा रखें और घर्षणकारी क्लीनर से बचें।"
+  ],
+  "puja-accessories": [
+    "Confirm material, dimensions, quantity and finish. Follow safe-use instructions; never leave flame unattended or near children or combustible objects.",
+    "सामग्री, आकार, मात्रा और फिनिश की पुष्टि करें। सुरक्षित उपयोग की सूचना मानें; खुली लौ की देखरेख करें।",
+    "Clean and dry after use; follow material-specific instructions.",
+    "उपयोग के बाद साफ और सूखा करें; सामग्री की सूचना मानें।"
+  ],
+  "puja-samagri": [
+    "Confirm ingredients, quantity, pack size and allergy/safety information. Burn incense only in ventilated supervised settings; do not ingest ritual supplies.",
+    "सामग्री, मात्रा, पैक आकार और एलर्जी/सुरक्षा सूचना की पुष्टि करें। हवादार स्थान में देखरेख से धूप जलाएँ; पूजा सामग्री न खाएँ।",
+    "Store sealed, dry and away from heat, children and pets.",
+    "बंद सूखी जगह में गर्मी, बच्चों और पालतू पशुओं से दूर रखें।"
+  ],
+  "puja-kits": [
+    "Confirm the exact included-item checklist, quantities, ingredients and ritual suitability with your priest or tradition. No priest booking is included unless explicitly specified.",
+    "सभी शामिल वस्तुओं, मात्रा, सामग्री और अनुष्ठान की उपयुक्तता की पुष्टि करें। स्पष्ट विवरण के बिना पंडित बुकिंग शामिल नहीं है।",
+    "Store components separately and follow individual safety guidance; supervise flames.",
+    "सामग्री अलग रखें और सुरक्षा सूचना मानें; लौ की देखरेख करें।"
+  ],
+  "idols": [
+    "Confirm depicted deity, material, dimensions, weight and exact finish. Place respectfully on a stable surface.",
+    "देवता का स्वरूप, सामग्री, आकार, भार और फिनिश की पुष्टि करें। स्थिर सतह पर सम्मानपूर्वक रखें।",
+    "Dust gently and avoid impact or harsh cleaners.",
+    "धीरे धूल हटाएँ; चोट और कठोर क्लीनर से बचाएँ।"
+  ],
+  "vastu": [
+    "Confirm material, dimensions, mounting requirements and contents. Treat as decor, not a guaranteed outcome.",
+    "सामग्री, आकार, लगाने की आवश्यकता और वस्तुओं की पुष्टि करें। इसे सजावट मानें, परिणाम की गारंटी नहीं।",
+    "Use stable placement or appropriate hardware; clean according to material.",
+    "स्थिर स्थान या उचित फिटिंग का उपयोग करें; सामग्री के अनुसार साफ करें।"
+  ],
+  "books-gifts": [
+    "Confirm publisher, edition, language, page/card count, dimensions and included accessories where applicable. Use for learning or decoration.",
+    "लागू होने पर प्रकाशक, संस्करण, भाषा, पृष्ठ/कार्ड संख्या, आकार और शामिल वस्तुओं की पुष्टि करें। शैक्षिक या सजावटी उपयोग करें।",
+    "Keep dry; protect printed surfaces and accessories.",
+    "सूखा रखें और मुद्रित सतह व अन्य वस्तुएँ सुरक्षित रखें।"
+  ]
+};
+export const plannedShopProducts:ShopProduct[]=expansionGroups.flatMap(([category,purpose,items])=>items.map(([en,hi,description])=>{
+ const slug="nx-"+en.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ const rule=expansionRules[category],date="2026-12-02T00:00:00.000Z";
+ return {id:"nx-exp-"+slug.slice(3),slug,category,purpose,name:{en,hi,hinglish:en},
+ shortDescription:{en:"Planned "+description+".",hi:hi+" — प्रस्तावित उत्पाद।",hinglish:description+" — planned product."},
+ longDescription:{en:"Planned catalogue item: "+description+". "+rule[0]+" Supplier specifications, exact photos, final price and availability must be confirmed before sale.",hi:hi+" — प्रस्तावित उत्पाद। "+rule[1]+" बिक्री से पहले वास्तविक फोटो, विक्रेता विवरण, कीमत और उपलब्धता की पुष्टि आवश्यक है।",hinglish:description+". "+rule[0]+" Sale se pehle actual photo, supplier details, final price aur availability verify karein."},
+ imageUrl:"/shop/"+placeholderImageForCategory(category)+".svg",imageAlt:{en:"Illustrative category reference; exact "+en+" photo pending",hi:hi+" की वास्तविक फोटो बाकी है",hinglish:en+" actual photo pending"},
+ galleryImages:[],unitPricePaise:null,priceLabel:{en:"Price pending",hi:"कीमत बाकी है",hinglish:"Price pending"},status:"inactive" as const,featured:false,tags:[category,"planned-launch"],
+ howToUse:{en:rule[0],hi:rule[1],hinglish:rule[0]},careNote:{en:rule[2],hi:rule[3],hinglish:rule[2]},disclaimer:productDisclaimer(),createdAt:date,updatedAt:date};
+}));
+export function isExpansionProduct(product:Pick<ShopProduct,"id">){return product.id.startsWith("nx-exp-");}
+export function isPublicShopProduct(product:ShopProduct){return product.status==="active"||(isExpansionProduct(product)&&product.status==="inactive");}
+export function isOrderableShopProduct(product:ShopProduct){return product.status==="active"&&Number.isSafeInteger(product.unitPricePaise)&&(product.unitPricePaise??0)>=100&&(!isExpansionProduct(product)||validMerchantListing(product.merchantListing));}
+export function mergePlannedShopProducts(existing:ShopProduct[]):ShopProduct[]{const ids=new Set(existing.map(item=>item.id)),slugs=new Set(existing.map(item=>item.slug));return [...existing,...plannedShopProducts.filter(item=>!ids.has(item.id)&&!slugs.has(item.slug))];}
 
 export const manualReports: ManualReport[] = [
   report("premium-kundli", "Kundli", "Premium Personalized Kundli Report", "प्रीमियम व्यक्तिगत कुंडली रिपोर्ट", "Premium Personalized Kundli Report"),

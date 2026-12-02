@@ -6,7 +6,7 @@ import {Card,CardContent,CardHeader,CardTitle} from "@/components/ui/card";
 import {Input} from "@/components/ui/input";
 import {secureFetch} from "@/lib/security/csrf";
 import {marketPriceForSeed} from "@/lib/shop/market-price-seeds";
-import {categoryLabel,emptyShopProduct,shopCategories,shopProducts,shopPurposes,type ShopProduct} from "@/lib/manual-catalogue";
+import {categoryLabel,emptyShopProduct,shopCategories,shopProducts,shopPurposes,plannedShopProducts,mergePlannedShopProducts,isExpansionProduct,type ShopProduct} from "@/lib/manual-catalogue";
 import {useLanguage} from "@/components/language-provider";
 import type {Locale} from "@/lib/i18n";
 import {shopAdminCopy,shopAdminFailure,shopPurpose,type ShopAdminCopyKey} from "@/lib/shop/admin-copy";
@@ -52,6 +52,7 @@ export function AdminShopContent(){
   event.preventDefault();if(!editing||inFlight.current||locked)return;
   const name=editing.name.en.trim(),slug=editing.slug.trim()||slugify(name);
   if(!name||!slug||!editing.category||!editing.purpose||!editing.shortDescription.en.trim()){setError('required');return;}
+  if(isExpansionProduct(editing)&&editing.status==='active'&&!editing.merchantListing){setError('merchantInvalid');return;}
   if(editing.merchantListing&&!validMerchantListing(editing.merchantListing)){setError('merchantInvalid');return;}
   const now=new Date().toISOString();
   // Authored language fields are independent. Do not replace an untranslated or
@@ -70,10 +71,11 @@ export function AdminShopContent(){
   const next=products.map(product=>{const marketPricePaise=marketPriceForSeed(product.id);if(hasPrice(product)||marketPricePaise===null)return product;return {...product,unitPricePaise:marketPricePaise,updatedAt:new Date().toISOString()};});
   void persist(next,'pricesApplied');
  }
- function resetSeed(){if(inFlight.current||locked||!window.confirm(copy.confirmSeed))return;void persist(shopProducts,'seedRestored');}
+ function resetSeed(){if(inFlight.current||locked||!window.confirm(copy.confirmSeed))return;void persist(shopProducts.concat(plannedShopProducts),'seedRestored');}
+ function importExpansion(){if(inFlight.current||locked)return;const next=mergePlannedShopProducts(products);if(next.length===products.length){setNotice('expansionImported');return;}if(next.length>150){setError('expansionCapacity');return;}if(!window.confirm(copy.confirmExpansion.replace('{count}',String(next.length-products.length))))return;void persist(next,'expansionImported');}
  return <div className="inner-page-shell min-h-screen"><section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
   <div className="inner-section rounded-3xl border border-[#263957] p-6 md:p-8"><div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center"><div><p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#dca956]">{copy.adminCatalogue}</p><h1 className="mt-3 font-cinzel text-4xl font-black text-[#f3d382]">{copy.catalogueTitle}</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-[#a8b3c7]">{copy.catalogueIntro}</p></div>
-   <div className="flex flex-wrap gap-3"><Button disabled={locked} onClick={startAdd} className="bg-[#009b72] text-white hover:bg-[#008766]"><Plus className="h-4 w-4"/>{copy.addProduct}</Button><Button variant="outline" disabled={locked} onClick={applyMissingMarketPrices}>{copy.fillPrices}</Button><Button variant="outline" disabled={locked} onClick={resetSeed}>{copy.restoreSeed}</Button></div></div>
+   <div className="flex flex-wrap gap-3"><Button disabled={locked} onClick={startAdd} className="bg-[#009b72] text-white hover:bg-[#008766]"><Plus className="h-4 w-4"/>{copy.addProduct}</Button><Button variant="outline" disabled={locked} onClick={applyMissingMarketPrices}>{copy.fillPrices}</Button><Button variant="outline" disabled={locked} onClick={importExpansion}>{copy.importExpansion}</Button><Button variant="outline" disabled={locked} onClick={resetSeed}>{copy.restoreSeed}</Button></div></div>
    <p className="mt-6 rounded-2xl border border-[#263957] bg-[#111f3a]/70 p-4 text-sm text-[#a8b3c7]">{copy.imageGuidance}</p>
    {loaded?<><p className="mt-4 text-sm leading-6 text-[#f0d8ba]">{copy.readiness}: {pricedCount}/{products.length} {copy.priced}; {supplierEvidenceCount}/{products.length} {copy.supplierEvidence}.</p>{version===0?<p className="mt-3 text-sm">{copy.seedState}</p>:null}</>:null}
    <Button type="button" variant="outline" className="mt-4" disabled={saving||loading} onClick={()=>void refresh()}>{loading?copy.refreshing:copy.refresh}</Button>

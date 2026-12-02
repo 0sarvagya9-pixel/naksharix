@@ -9,6 +9,7 @@ import { validMerchantListing, merchantFeedItem } from "@/lib/shop/merchant-feed
 import { eligibleProductImage } from "@/lib/shop/organic-discovery";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
 import { env } from "@/lib/env";
+import { isExpansionProduct } from "@/lib/manual-catalogue";
 
 const text = z.string().max(1200);
 const localized = z.object({
@@ -74,7 +75,7 @@ export async function PUT(request: Request) {
     const admin = await getAdminApiUser();
     if (!admin) return fail("Forbidden", 403);
     const raw = await request.text();
-    if (raw.length > 300_000) return fail("Shop catalogue payload is too large", 413);
+    if (Buffer.byteLength(raw, "utf8") > 1_000_000) return fail("Shop catalogue payload is too large", 413);
     let parsed: unknown;
     try { parsed = JSON.parse(raw); } catch { return fail("Invalid JSON payload", 400); }
     const result = bodySchema.safeParse(parsed);
@@ -107,6 +108,7 @@ export async function PUT(request: Request) {
       }
     }
     for(const item of products) {
+      if(isExpansionProduct(item) && item.status==="active" && !item.merchantListing) return fail("New product launch requires actual stock, exact authorized photo, price and identifier confirmation.",422);
       if(item.merchantListing && !merchantFeedItem(item,canonicalSeoOrigin(env.NEXT_PUBLIC_APP_URL),eligibleProductImage)) return fail("Google listing requires a verified physical product, valid price, exact authorized photo and correct identifiers.",422);
     }
     const ids = new Set(products.map((p) => p.id));
