@@ -158,11 +158,29 @@ test("Hinglish public copy appears across homepage, Kundli and reports in previe
  await page.goto("/");
  await expect(page.locator("#nx-a-services")).toHaveText("Hamari mukhya services");
  await page.goto("/kundli");
- await expect(page.locator("h1")).toHaveText("Free Kundli Generator");
+ await expect(page.locator("h1")).toHaveText("Kundli Generator");
+ await expect(page.locator(".nx-ed-inner-banner h2")).toHaveText("Free Kundli Generator");
+ await expect(page.getByText("Janm Sthan",{exact:true})).toBeVisible();
  const reportLanguage=page.locator('select[data-field="locale"]');
  await expect(reportLanguage).toHaveAttribute("data-report-locale-ready","true");
  await expect(reportLanguage).toHaveValue("hinglish");
  await page.goto("/reports");
  await expect(page.locator("h1")).toHaveText("Premium Jyotish Reports");
  await expect(page.getByText("Teen reports tak compare karein",{exact:true})).toBeVisible();
+});
+
+test("Spanish AI Astro preview uses actual authored interface and prompts",async({page,context})=>{
+ const url=process.env.PLAYWRIGHT_BASE_URL??"http://127.0.0.1:3000";
+ await context.addCookies([{name:"naksharix-preview-language",value:"es",url}]);
+ await page.goto("/");
+ const launcher=page.getByTestId("ask-ai-astro-launcher");
+ await expect(launcher).toHaveAccessibleName("Abrir Ask AI Astro");
+ await launcher.click();
+ const panel=page.locator("#nx-astro-panel");
+ await expect(panel).toHaveAttribute("lang","es");
+ await expect(panel).toContainText("Tu guía de astrología con AI");
+ await panel.getByRole("button",{name:"Análisis de Kundli",exact:true}).click();
+ await expect(panel.getByRole("textbox")).toHaveValue("¿Qué datos necesitas para explicar mi Kundli?");
+ await expect(panel.locator("#nx-astro-processing")).toContainText("Gemini");
+ await expect(panel).toContainText("No compartas datos sensibles.");
 });

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
+import {captureAuthoritativeTables} from "./localization-authoritative-tables.mjs";
 import { languageRegistry, inScopeLanguageRegistry, deferredLanguageCodes } from "../lib/global-languages.mjs";
 const require=createRequire(import.meta.url);
 const ts=require("typescript");
@@ -82,6 +83,7 @@ for(const [key,source] of Object.entries(checkoutBase.en)){
  const id="checkout."+key;add(id,source,"lib/shop/checkout-copy.ts#"+key);
  for(const [locale,copy] of Object.entries({...checkoutBase,...checkoutPreview}))if(locale!=="en")addSeed(locale,id,copy[key]);
 }
+const authoritativeTables=captureAuthoritativeTables(read,add,addSeed);
 const allowedPublicFiles=[
  "components/home/approved-gallery-home.tsx","components/home/editorial-home.tsx",
  "components/main-nav.tsx","components/footer.tsx","app/page.tsx",
@@ -137,11 +139,11 @@ for(const copy of Object.values(seedTranslations)){
 }
 const sorted=[...units.values()].sort((a,b)=>a.id.localeCompare(b.id));
 const corpus={schemaVersion:1,scope:"public authored dictionary and explicitly selected public text candidates; not customer content or complete source coverage",
- sourceHashes,corpusSha256:hash(JSON.stringify(sorted)),units:sorted,candidateFiles,
+ sourceHashes,corpusSha256:hash(JSON.stringify(sorted)),units:sorted,candidateFiles,authoritativeTableUnits:authoritativeTables.length,
  seedTranslations,seedSha256:hash(JSON.stringify(seedTranslations)),
  targetLocales:inScopeLanguageRegistry.map(l=>l.code),deferredLocales:deferredLanguageCodes};
 const coverage=inScopeLanguageRegistry.map(entry=>({locale:entry.code,coreDraftUnits:Object.hasOwn(core.packs,entry.code)?core.keys.length:0,
  totalPublicUnits:sorted.length,status:"REVIEW_REQUIRED"}));
 fs.mkdirSync(path.dirname(path.resolve(output)),{recursive:true});
 fs.writeFileSync(output,JSON.stringify({...corpus,coverage},null,2)+"\n");
-console.log(JSON.stringify({units:sorted.length,coreKeys:core.keys.length,corePacks:Object.keys(core.packs).length,candidateFiles:candidateFiles.length,corpusSha256:corpus.corpusSha256,registryLanguages:languageRegistry.length,targetLanguages:inScopeLanguageRegistry.length,deferred:deferredLanguageCodes}));
+console.log(JSON.stringify({units:sorted.length,coreKeys:core.keys.length,corePacks:Object.keys(core.packs).length,candidateFiles:candidateFiles.length,authoritativeTableUnits:authoritativeTables.length,corpusSha256:corpus.corpusSha256,registryLanguages:languageRegistry.length,targetLanguages:inScopeLanguageRegistry.length,deferred:deferredLanguageCodes}));

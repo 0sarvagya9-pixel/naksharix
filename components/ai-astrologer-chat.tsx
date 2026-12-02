@@ -19,7 +19,7 @@ type ChatMessage = {
 };
 
 export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}={}) {
-  const { locale, apiLocale, preview } = useLanguage();
+  const { locale, apiLocale, preview, previewEnabled } = useLanguage();
   const labels = chatLabels(locale), recoveryCopy=aiChatCustomerCopy(locale);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -212,7 +212,7 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
                 </label> : null}
                 {status?.kind==="signedOut"?<Link className="mt-3 inline-block font-semibold underline" href="/login?redirectTo=%2Fai-astrologer">{recoveryCopy.signIn}</Link>:null}
                 {status?.paid?<Link className="mt-3 inline-block font-semibold underline" href="/dashboard">{recoveryCopy.history}</Link>:null}
-                {status ? <p className="mt-3 rounded-lg border border-amber-300/25 nx-subtle-surface px-3 py-2 text-sm font-semibold nx-copy" role="alert">{aiChatNoticeText(status,locale)}</p> : null}
+                {status ? <p className="mt-3 rounded-lg border border-amber-300/25 nx-subtle-surface px-3 py-2 text-sm font-semibold nx-copy" role="alert">{aiChatNoticeText(status,locale,preview?.code,previewEnabled)}</p> : null}
               </form>
             </CardContent>
           </Card>

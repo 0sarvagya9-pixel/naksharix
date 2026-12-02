@@ -43,34 +43,22 @@ jobs:
           node scripts/build-localization-corpus.mjs --out "$RUNNER_TEMP/prepared/corpus.json"
           node scripts/localization-draft-pipeline.mjs --corpus "$RUNNER_TEMP/prepared/corpus.json" --out "$RUNNER_TEMP/prepared/authored"
           node --input-type=module -e 'import { inScopeLanguageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(inScopeLanguageRegistry));' > "$RUNNER_TEMP/prepared/registry.json"
-      - name: Recover previously successful public corpus artifacts
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          run-id: 46628920224
-          github-token: ${{ github.token }}
-          pattern: public-corpus-drafts-*
-          path: ${{ runner.temp }}/historical
-      - name: Recover the second completed public corpus wave
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          run-id: 46635059740
-          github-token: ${{ github.token }}
-          pattern: public-corpus-drafts-*
-          path: ${{ runner.temp }}/historical-wave2
-      - name: Recover existing full-scope shard outputs
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          run-id: 46638494701
-          github-token: ${{ github.token }}
-          pattern: scoped-*-drafts-*
-          path: ${{ runner.temp }}/historical-scoped
+      - name: Recover final source-bound memory from completed retry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          artifact_id="$(node -p 'require("./.github/localization/continue.json").priorArtifactId')"
+          case "$artifact_id" in ''|*[!0-9]*) exit 1;; esac
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" --jq '.name' | grep -E '^scoped-language-review-evidence-[a-f0-9]+$'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" > "$RUNNER_TEMP/prior-memory.zip"
+          unzip -tq "$RUNNER_TEMP/prior-memory.zip"
+          unzip -q "$RUNNER_TEMP/prior-memory.zip" 'scoped-review-memory/*' -d "$RUNNER_TEMP/historical"
+          test -f "$RUNNER_TEMP/historical/scoped-review-memory/coverage.json"
       - name: Reconcile source-bound seed memory
         run: |
           python scripts/reconcile-scoped-localization.py --self-test
-          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/historical" --draft-dir "$RUNNER_TEMP/historical-wave2" --draft-dir "$RUNNER_TEMP/historical-scoped" --out "$RUNNER_TEMP/prepared/recovered"
+          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/historical/scoped-review-memory" --out "$RUNNER_TEMP/prepared/recovered"
           cp "$RUNNER_TEMP/plan.json" "$RUNNER_TEMP/prepared/plan.json"
       - uses: actions/upload-artifact@v4
         with:
@@ -81,7 +69,7 @@ jobs:
   public-corpus-drafts:
     needs: prepare-source
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 65
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -121,7 +109,7 @@ jobs:
             --seed-dir "$RUNNER_TEMP/prepared/recovered" \
             --out "${{ runner.temp }}/public-corpus-drafts" \
             --locales "${{ matrix.locales }}" --max-units 3000 \
-            --seconds 1650 --per-locale-seconds 150 --threads 2
+            --seconds 1800 --per-locale-seconds 180 --threads 2
       - name: Preserve draft texts and real coverage evidence
         if: always()
         uses: actions/upload-artifact@v4

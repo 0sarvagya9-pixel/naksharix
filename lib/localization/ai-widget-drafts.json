@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_NATIVE_REVIEW_REQUIRED",
+  "releaseAuthorized": false,
+  "source": {
+    "labels": {
+      "open": "Open Ask AI Astro",
+      "minimize": "Minimize Ask AI Astro",
+      "close": "Close Ask AI Astro",
+      "subtitle": "Your AI astrology guide",
+      "greeting": "Namaste!",
+      "welcome": "I'm AI Astro, your astrology guide. How can I help you today?",
+      "hint": "Ask about Kundli, career, marriage, horoscope, numerology, remedies or reports.",
+      "placeholder": "Ask your question here…",
+      "send": "Send question",
+      "processing": "By sending, you agree to Gemini processing your question and any attached text.",
+      "pauseMotion": "Pause motion",
+      "resumeMotion": "Resume motion",
+      "safety": "Reflective AI guidance, not guaranteed predictions or professional advice. Do not share sensitive details.",
+      "privacy": "Privacy",
+      "available": "AI guidance available",
+      "checking": "Checking availability…",
+      "unavailable": "AI guidance is temporarily unavailable. Your draft is kept.",
+      "retry": "Check again",
+      "full": "Full AI chat & credits",
+      "clear": "New chat",
+      "thinking": "Preparing a response…",
+      "you": "You",
+      "attach": "Attach a plain-text file",
+      "remove": "Remove attachment",
+      "invalidFile": "Choose a plain-text (.txt) file up to 1,500 bytes.",
+      "attachmentTooLong": "Shorten your question or remove the attachment: the combined text must be 2,000 characters or less.",
+      "attachmentLabel": "Text attachment"
+    },
+    "topics": [
+      {
+        "name": "Kundli Analysis",
+        "prompt": "What details do you need to explain my Kundli?"
+      },
+      {
+        "name": "Career & Business",
+        "prompt": "What should I reflect on in my career or business?"
+      },
+      {
+        "name": "Marriage & Love",
+        "prompt": "What information is needed for relationship guidance?"
+      },
+      {
+        "name": "Numerology",
+        "prompt": "Explain how numerology works."
+      },
+      {
+        "name": "Daily Horoscope",
+        "prompt": "How can I understand today's horoscope for my sign?"
+      },
+      {
+        "name": "Ask a Custom Question",
+        "prompt": ""
+      },
+      {
+        "name": "Remedies & Puja",
+        "prompt": "Explain traditional spiritual practices without guaranteed outcomes."
+      },
+      {
+        "name": "Reports & Guidance",
+        "prompt": "Which details help me choose an astrology report?"
+      }
+    ]
+  },
+  "packs": {
+    "es": {
+      "labels": {
+        "open": "Abrir Ask AI Astro",
+        "minimize": "Minimizar Ask AI Astro",
+        "close": "Cerrar Ask AI Astro",
+        "subtitle": "Tu guía de astrología con AI",
+        "greeting": "¡Namaste!",
+        "welcome": "Soy AI Astro, tu guía de astrología. ¿En qué puedo ayudarte hoy?",
+        "hint": "Pregunta sobre Kundli, carrera, matrimonio, horóscopo, numerología, remedios tradicionales o informes.",
+        "placeholder": "Escribe tu pregunta aquí…",
+        "send": "Enviar pregunta",
+        "processing": "Al enviar, aceptas que Gemini procese tu pregunta y cualquier texto adjunto.",
+        "pauseMotion": "Pausar movimiento",
+        "resumeMotion": "Reanudar movimiento",
+        "safety": "Orientación reflexiva de AI, no predicciones garantizadas ni asesoramiento profesional. No compartas datos sensibles.",
+        "privacy": "Privacidad",
+        "available": "Orientación de AI disponible",
+        "checking": "Comprobando disponibilidad…",
+        "unavailable": "La orientación de AI no está disponible temporalmente. Tu borrador se conserva.",
+        "retry": "Comprobar de nuevo",
+        "full": "Chat completo de AI y créditos",
+        "clear": "Nuevo chat",
+        "thinking": "Preparando una respuesta…",
+        "you": "Tú",
+        "attach": "Adjuntar un archivo de texto sin formato",
+        "remove": "Eliminar archivo adjunto",
+        "invalidFile": "Elige un archivo de texto sin formato (.txt) de hasta 1,500 bytes.",
+        "attachmentTooLong": "Acorta tu pregunta o elimina el archivo adjunto: el texto combinado debe tener 2,000 caracteres o menos.",
+        "attachmentLabel": "Texto adjunto"
+      },
+      "topics": [
+        {
+          "name": "Análisis de Kundli",
+          "prompt": "¿Qué datos necesitas para explicar mi Kundli?"
+        },
+        {
+          "name": "Carrera y negocios",
+          "prompt": "¿Sobre qué debería reflexionar en mi carrera o negocio?"
+        },
+        {
+          "name": "Matrimonio y amor",
+          "prompt": "¿Qué información se necesita para orientar sobre relaciones?"
+        },
+        {
+          "name": "Numerología",
+          "prompt": "Explica cómo funciona la numerología."
+        },
+        {
+          "name": "Horóscopo diario",
+          "prompt": "¿Cómo puedo entender el horóscopo de hoy de mi signo?"
+        },
+        {
+          "name": "Haz tu propia pregunta",
+          "prompt": ""
+        },
+        {
+          "name": "Remedios y Puja",
+          "prompt": "Explica las prácticas espirituales tradicionales sin garantizar resultados."
+        },
+        {
+          "name": "Informes y orientación",
+          "prompt": "¿Qué datos me ayudan a elegir un informe de astrología?"
+        }
+      ]
+    },
+    "fr": {
+      "labels": {
+        "open": "Ouvrir Ask AI Astro",
+        "minimize": "Réduire Ask AI Astro",
+        "close": "Fermer Ask AI Astro",
+        "subtitle": "Votre guide astrologique avec AI",
+        "greeting": "Namaste !",
+        "welcome": "Je suis AI Astro, votre guide astrologique. Comment puis-je vous aider aujourd’hui ?",
+        "hint": "Posez une question sur la Kundli, la carrière, le mariage, l’horoscope, la numérologie, les pratiques traditionnelles ou les rapports.",
+        "placeholder": "Écrivez votre question ici…",
+        "send": "Envoyer la question",
+        "processing": "En envoyant votre message, vous acceptez que Gemini traite votre question et tout texte joint.",
+        "pauseMotion": "Mettre les animations en pause",
+        "resumeMotion": "Reprendre les animations",
+        "safety": "Orientation réflexive par AI, sans prédiction garantie ni conseil professionnel. Ne partagez pas de données sensibles.",
+        "privacy": "Confidentialité",
+        "available": "Orientation par AI disponible",
+        "checking": "Vérification de la disponibilité…",
+        "unavailable": "L’orientation par AI est temporairement indisponible. Votre brouillon est conservé.",
+        "retry": "Vérifier de nouveau",
+        "full": "Chat AI complet et crédits",
+        "clear": "Nouvelle conversation",
+        "thinking": "Préparation d’une réponse…",
+        "you": "Vous",
+        "attach": "Joindre un fichier texte brut",
+        "remove": "Retirer la pièce jointe",
+        "invalidFile": "Choisissez un fichier texte brut (.txt) de 1,500 octets au maximum.",
+        "attachmentTooLong": "Raccourcissez votre question ou retirez la pièce jointe : le texte total doit contenir 2,000 caractères au maximum.",
+        "attachmentLabel": "Texte joint"
+      },
+      "topics": [
+        {
+          "name": "Analyse de la Kundli",
+          "prompt": "De quelles informations avez-vous besoin pour expliquer ma Kundli ?"
+        },
+        {
+          "name": "Carrière et affaires",
+          "prompt": "À quoi devrais-je réfléchir dans ma carrière ou mes activités ?"
+        },
+        {
+          "name": "Mariage et amour",
+          "prompt": "Quelles informations sont nécessaires pour une orientation sur les relations ?"
+        },
+        {
+          "name": "Numérologie",
+          "prompt": "Expliquez le fonctionnement de la numérologie."
+        },
+        {
+          "name": "Horoscope du jour",
+          "prompt": "Comment comprendre l’horoscope du jour de mon signe ?"
+        },
+        {
+          "name": "Posez votre propre question",
+          "prompt": ""
+        },
+        {
+          "name": "Pratiques traditionnelles et Puja",
+          "prompt": "Expliquez les pratiques spirituelles traditionnelles sans promettre de résultats."
+        },
+        {
+          "name": "Rapports et orientation",
+          "prompt": "Quelles informations m’aident à choisir un rapport astrologique ?"
+        }
+      ]
+    },
+    "ar": {
+      "labels": {
+        "open": "فتح Ask AI Astro",
+        "minimize": "تصغير Ask AI Astro",
+        "close": "إغلاق Ask AI Astro",
+        "subtitle": "دليلك للتنجيم باستخدام AI",
+        "greeting": "ناماستي!",
+        "welcome": "أنا AI Astro، دليلك للتنجيم. كيف يمكنني مساعدتك اليوم؟",
+        "hint": "اسأل عن الكوندلي أو العمل أو الزواج أو الأبراج أو علم الأعداد أو الممارسات التقليدية أو التقارير.",
+        "placeholder": "اكتب سؤالك هنا…",
+        "send": "إرسال السؤال",
+        "processing": "بإرسال الرسالة، فإنك توافق على معالجة Gemini لسؤالك وأي نص مرفق.",
+        "pauseMotion": "إيقاف الحركة مؤقتًا",
+        "resumeMotion": "استئناف الحركة",
+        "safety": "إرشاد تأملي بواسطة AI، وليس تنبؤًا مضمونًا أو مشورة مهنية. لا تشارك بيانات حساسة.",
+        "privacy": "الخصوصية",
+        "available": "إرشاد AI متاح",
+        "checking": "جارٍ التحقق من التوفر…",
+        "unavailable": "إرشاد AI غير متاح مؤقتًا. تم الاحتفاظ بمسودتك.",
+        "retry": "التحقق مرة أخرى",
+        "full": "محادثة AI الكاملة والأرصدة",
+        "clear": "محادثة جديدة",
+        "thinking": "جارٍ إعداد الرد…",
+        "you": "أنت",
+        "attach": "إرفاق ملف نصي عادي",
+        "remove": "إزالة المرفق",
+        "invalidFile": "اختر ملفًا نصيًا عاديًا (.txt) لا يتجاوز 1,500 بايت.",
+        "attachmentTooLong": "اختصر سؤالك أو أزل المرفق؛ يجب ألا يتجاوز النص المجموع 2,000 حرف.",
+        "attachmentLabel": "مرفق نصي"
+      },
+      "topics": [
+        {
+          "name": "تحليل الكوندلي",
+          "prompt": "ما المعلومات التي تحتاج إليها لشرح الكوندلي الخاص بي؟"
+        },
+        {
+          "name": "العمل والأعمال التجارية",
+          "prompt": "ما الأمور التي ينبغي أن أتأمل فيها في عملي أو نشاطي التجاري؟"
+        },
+        {
+          "name": "الزواج والحب",
+          "prompt": "ما المعلومات اللازمة للإرشاد بشأن العلاقات؟"
+        },
+        {
+          "name": "علم الأعداد",
+          "prompt": "اشرح كيف يعمل علم الأعداد."
+        },
+        {
+          "name": "الأبراج اليومية",
+          "prompt": "كيف أفهم برج اليوم الخاص بي؟"
+        },
+        {
+          "name": "اطرح سؤالك الخاص",
+          "prompt": ""
+        },
+        {
+          "name": "الممارسات التقليدية والبوجا",
+          "prompt": "اشرح الممارسات الروحية التقليدية دون ضمان النتائج."
+        },
+        {
+          "name": "التقارير والإرشاد",
+          "prompt": "ما المعلومات التي تساعدني على اختيار تقرير تنجيم؟"
+        }
+      ]
+    },
+    "ta": {
+      "labels": {
+        "open": "Ask AI Astro திறக்கவும்",
+        "minimize": "Ask AI Astro சுருக்கவும்",
+        "close": "Ask AI Astro மூடவும்",
+        "subtitle": "உங்கள் AI ஜோதிட வழிகாட்டி",
+        "greeting": "வணக்கம்!",
+        "welcome": "நான் AI Astro, உங்கள் ஜோதிட வழிகாட்டி. இன்று உங்களுக்கு எப்படி உதவலாம்?",
+        "hint": "ஜாதகம், தொழில், திருமணம், ராசிபலன், எண் கணிதம், பாரம்பரியப் பரிகாரங்கள் அல்லது அறிக்கைகள் பற்றிக் கேளுங்கள்.",
+        "placeholder": "உங்கள் கேள்வியை இங்கே எழுதுங்கள்…",
+        "send": "கேள்வியை அனுப்பவும்",
+        "processing": "அனுப்புவதன் மூலம், உங்கள் கேள்வியையும் இணைக்கப்பட்ட உரையையும் Gemini செயலாக்க ஒப்புக்கொள்கிறீர்கள்.",
+        "pauseMotion": "அசைவுகளை இடைநிறுத்தவும்",
+        "resumeMotion": "அசைவுகளை மீண்டும் இயக்கவும்",
+        "safety": "AI வழங்கும் சிந்தனைக்கான வழிகாட்டல் மட்டுமே; உறுதியான கணிப்போ தொழில்முறை ஆலோசனையோ அல்ல. முக்கியமான தனிப்பட்ட தகவல்களைப் பகிர வேண்டாம்.",
+        "privacy": "தனியுரிமை",
+        "available": "AI வழிகாட்டல் கிடைக்கிறது",
+        "checking": "கிடைக்கும் நிலையைச் சரிபார்க்கிறது…",
+        "unavailable": "AI வழிகாட்டல் தற்காலிகமாகக் கிடைக்கவில்லை. உங்கள் வரைவு சேமிக்கப்பட்டுள்ளது.",
+        "retry": "மீண்டும் சரிபார்க்கவும்",
+        "full": "முழு AI உரையாடலும் கிரெடிட்களும்",
+        "clear": "புதிய உரையாடல்",
+        "thinking": "பதில் தயாராகிறது…",
+        "you": "நீங்கள்",
+        "attach": "எளிய உரைக் கோப்பை இணைக்கவும்",
+        "remove": "இணைப்பை அகற்றவும்",
+        "invalidFile": "1,500 பைட் வரையிலான எளிய உரைக் கோப்பை (.txt) தேர்ந்தெடுக்கவும்.",
+        "attachmentTooLong": "கேள்வியைச் சுருக்கவும் அல்லது இணைப்பை அகற்றவும்; மொத்த உரை 2,000 எழுத்துகளுக்கு மிகாமல் இருக்க வேண்டும்.",
+        "attachmentLabel": "உரை இணைப்பு"
+      },
+      "topics": [
+        {
+          "name": "ஜாதகப் பகுப்பாய்வு",
+          "prompt": "எனது ஜாதகத்தை விளக்க உங்களுக்கு என்ன தகவல்கள் தேவை?"
+        },
+        {
+          "name": "தொழில் மற்றும் வணிகம்",
+          "prompt": "எனது தொழில் அல்லது வணிகத்தில் எதைப் பற்றி சிந்திக்க வேண்டும்?"
+        },
+        {
+          "name": "திருமணம் மற்றும் காதல்",
+          "prompt": "உறவுகள் குறித்த வழிகாட்டலுக்கு என்ன தகவல்கள் தேவை?"
+        },
+        {
+          "name": "எண் கணிதம்",
+          "prompt": "எண் கணிதம் எவ்வாறு செயல்படுகிறது என்று விளக்குங்கள்."
+        },
+        {
+          "name": "தினசரி ராசிபலன்",
+          "prompt": "எனது ராசிக்கான இன்றைய பலனை எவ்வாறு புரிந்துகொள்வது?"
+        },
+        {
+          "name": "உங்கள் சொந்தக் கேள்வியைக் கேளுங்கள்",
+          "prompt": ""
+        },
+        {
+          "name": "பரிகாரங்களும் பூஜையும்",
+          "prompt": "பலன் உறுதி என்று கூறாமல் பாரம்பரிய ஆன்மிக வழக்கங்களை விளக்குங்கள்."
+        },
+        {
+          "name": "அறிக்கைகளும் வழிகாட்டலும்",
+          "prompt": "ஜோதிட அறிக்கையைத் தேர்ந்தெடுக்க என்ன தகவல்கள் உதவும்?"
+        }
+      ]
+    }
+  }
+}

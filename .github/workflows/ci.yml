@@ -170,6 +170,7 @@ jobs:
           node scripts/qa-public-review-runtime.mjs
           node scripts/qa-preview-ui-dictionary.mjs
           node scripts/qa-scoped-ui-review-runtime.mjs
+          node scripts/qa-p0-localization.mjs
       - run: npx prisma generate
       - run: npm run typecheck
       - name: Preserve supported image paths and requested image qualities

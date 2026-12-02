@@ -15,7 +15,62 @@ const messages={
  signIn:["Sign in","प्रवेश करें","Sign in karein"],
  history:["Review payment history","भुगतान इतिहास देखें","Payment history dekhein"]
 } as const;
+// Authored, preview-only free-chat status copy; no independent review claimed.
+const previewFreeNoticeSource={
+  "consentRequired": "Accept AI processing consent before sending your question.",
+  "invalid": "Check the question and processing consent. Shorten the conversation or start a new chat if the context is too long.",
+  "limited": "The request limit has been reached. Wait before trying again; no automatic retry or change to paid mode will occur.",
+  "unavailable": "AI guidance is temporarily unavailable. Your question is kept in the message box; try later or use the Kundli and consultation links.",
+  "unconfirmed": "A complete answer could not be confirmed. Your question is kept in the message box. Nothing will be sent again automatically.",
+  "consentAccepted": "AI processing consent accepted",
+  "consentNeeded": "Privacy consent required before sending"
+} as const;
+const previewFreeNotices={
+  "es": {
+    "consentRequired": "Acepta el consentimiento para el procesamiento de AI antes de enviar tu pregunta.",
+    "invalid": "Comprueba la pregunta y el consentimiento de procesamiento. Acorta la conversación o inicia un nuevo chat si el contexto es demasiado largo.",
+    "limited": "Se ha alcanzado el límite de solicitudes. Espera antes de volver a intentarlo; no habrá reintentos automáticos ni cambios al modo de pago.",
+    "unavailable": "La orientación de AI no está disponible temporalmente. Tu pregunta se conserva en el cuadro de mensajes; inténtalo más tarde o usa los enlaces de Kundli y consulta.",
+    "unconfirmed": "No se pudo confirmar una respuesta completa. Tu pregunta se conserva en el cuadro de mensajes. No se volverá a enviar nada automáticamente.",
+    "consentAccepted": "Consentimiento para el procesamiento de AI aceptado",
+    "consentNeeded": "Se requiere consentimiento de privacidad antes del envío"
+  },
+  "fr": {
+    "consentRequired": "Acceptez le consentement au traitement par AI avant d’envoyer votre question.",
+    "invalid": "Vérifiez la question et le consentement au traitement. Raccourcissez la conversation ou commencez une nouvelle discussion si le contexte est trop long.",
+    "limited": "La limite de requêtes est atteinte. Attendez avant de réessayer ; aucun nouvel essai automatique ni passage au mode payant n’aura lieu.",
+    "unavailable": "L’orientation par AI est temporairement indisponible. Votre question reste dans la zone de message ; réessayez plus tard ou utilisez les liens Kundli et consultation.",
+    "unconfirmed": "Une réponse complète n’a pas pu être confirmée. Votre question reste dans la zone de message. Rien ne sera renvoyé automatiquement.",
+    "consentAccepted": "Consentement au traitement par AI accepté",
+    "consentNeeded": "Consentement à la confidentialité requis avant l’envoi"
+  },
+  "ar": {
+    "consentRequired": "وافق على معالجة AI قبل إرسال سؤالك.",
+    "invalid": "تحقق من السؤال والموافقة على المعالجة. اختصر المحادثة أو ابدأ محادثة جديدة إذا كان السياق طويلًا جدًا.",
+    "limited": "تم بلوغ حد الطلبات. انتظر قبل المحاولة مرة أخرى؛ لن تتم إعادة المحاولة تلقائيًا أو الانتقال إلى الوضع المدفوع.",
+    "unavailable": "إرشاد AI غير متاح مؤقتًا. سيبقى سؤالك في مربع الرسالة؛ حاول لاحقًا أو استخدم روابط الكوندلي والاستشارة.",
+    "unconfirmed": "تعذر تأكيد اكتمال الرد. سيبقى سؤالك في مربع الرسالة. لن يُعاد إرسال أي شيء تلقائيًا.",
+    "consentAccepted": "تم قبول الموافقة على معالجة AI",
+    "consentNeeded": "الموافقة على الخصوصية مطلوبة قبل الإرسال"
+  },
+  "ta": {
+    "consentRequired": "கேள்வியை அனுப்புவதற்கு முன் AI செயலாக்கத்திற்கான ஒப்புதலை வழங்கவும்.",
+    "invalid": "கேள்வியையும் செயலாக்க ஒப்புதலையும் சரிபார்க்கவும். சூழல் மிக நீளமாக இருந்தால் உரையாடலைச் சுருக்கவும் அல்லது புதிய உரையாடலைத் தொடங்கவும்.",
+    "limited": "கோரிக்கை வரம்பு எட்டப்பட்டுள்ளது. மீண்டும் முயலுவதற்கு முன் காத்திருக்கவும்; தானாக மீண்டும் முயற்சிக்கவோ கட்டண முறைக்கு மாறவோ மாட்டோம்.",
+    "unavailable": "AI வழிகாட்டல் தற்காலிகமாகக் கிடைக்கவில்லை. உங்கள் கேள்வி செய்திப் பெட்டியில் உள்ளது; பின்னர் முயலவும் அல்லது ஜாதகம் மற்றும் ஆலோசனை இணைப்புகளைப் பயன்படுத்தவும்.",
+    "unconfirmed": "முழுமையான பதிலை உறுதிசெய்ய முடியவில்லை. உங்கள் கேள்வி செய்திப் பெட்டியில் உள்ளது. எதுவும் தானாக மீண்டும் அனுப்பப்படாது.",
+    "consentAccepted": "AI செயலாக்க ஒப்புதல் பெறப்பட்டது",
+    "consentNeeded": "அனுப்புவதற்கு முன் தனியுரிமை ஒப்புதல் தேவை"
+  }
+} as const;
 export function aiChatCustomerCopy(locale:Locale){const index=locale==="hi"?1:locale==="hinglish"?2:0;return Object.fromEntries(Object.entries(messages).map(([key,values])=>[key,values[index]])) as {[K in keyof typeof messages]:string};}
 export type AiChatNotice={kind:"consentRequired"|"signedOut"|"empty"|"account"|"conflict"|"invalid"|"limited"|"unavailable"|"unconfirmed";paid:boolean};
 export function aiChatFailure(status:number,paid:boolean):AiChatNotice{const kinds:Partial<Record<number,AiChatNotice["kind"]>>={401:"signedOut",402:"empty",403:"account",409:"conflict",422:"invalid",429:"limited",503:"unavailable"};return {kind:kinds[status]??"unconfirmed",paid};}
-export function aiChatNoticeText(notice:AiChatNotice,locale:Locale){const copy=aiChatCustomerCopy(locale);return copy[notice.kind]+(notice.paid&&["conflict","limited","unavailable","unconfirmed"].includes(notice.kind)?" "+copy.paidReview:"");}
+export function aiChatNoticeText(notice:AiChatNotice,locale:Locale,previewCode?:string,previewEnabled=false){
+ const copy=aiChatCustomerCopy(locale);
+ if(!notice.paid&&previewEnabled&&previewCode&&Object.hasOwn(previewFreeNotices,previewCode)&&Object.hasOwn(previewFreeNoticeSource,notice.kind)){
+  const key=notice.kind as keyof typeof previewFreeNoticeSource;
+  if(previewFreeNoticeSource[key]===messages[key][0])return previewFreeNotices[previewCode as keyof typeof previewFreeNotices][key];
+ }
+ return copy[notice.kind]+(notice.paid&&["conflict","limited","unavailable","unconfirmed"].includes(notice.kind)?" "+copy.paidReview:"");
+}

@@ -243,7 +243,7 @@ def unique_missing(units, entries):
     return pending
 
 def priority(unit):
-    order = {"core":0,"zodiac":1,"public":2,"checkout":3,"dictionary":4,"glossary":5,"authored":6}
+    order = {"core":0,"zodiac":1,"public":2,"pdf":3,"ai":4,"report":5,"checkout":6,"email":7,"dictionary":8,"glossary":9,"authored":10}
     return (order.get(unit["id"].split(".")[0],99),unit["id"])
 
 def main():
@@ -317,10 +317,12 @@ def main():
     for code in requested:
         if time.monotonic() >= deadline:
             break
-        model_code = ALIASES.get(code, code)
-        tag = "<2" + model_code + ">"
         vocab = tok.get_vocab()
-        if tag not in vocab and ("▁" + tag) not in vocab:
+        # Prefer the registered language tag when the actual pinned tokenizer
+        # supports it; only then try an explicit equivalent legacy alias.
+        tags = ["<2" + c + ">" for c in dict.fromkeys([code, ALIASES.get(code, code)])]
+        tag = next((t for t in tags if t in vocab or ("▁" + t) in vocab), None)
+        if tag is None:
             summary["results"].append({"locale": code, "status": "MODEL_TAG_UNSUPPORTED", "generated": 0})
             write(out / "receipt.json", summary)
             continue
