@@ -2,11 +2,12 @@
   "schemaVersion": 1,
   "priorArtifactIds": [
     15518730402,
-    15500110744
+    15500110744,
+    15594978165
   ],
   "priorRunIds": [
     46800684929
   ],
   "releaseAuthorized": false,
-  "reason": "Recover all compatible completed draft waves without duplicate model inference; retain source hashes and conflicts."
+  "reason": "Reconcile the newest verified complete 21-job translation wave with prior source-bound artifacts and the exact Hindi editorial and immutable display-literal repairs. Preserve unknown competing translations, four deferred locales and all native review and release gates. No duplicate model inference."
 }
