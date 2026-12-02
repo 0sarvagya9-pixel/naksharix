@@ -8,6 +8,10 @@ from pathlib import Path
 SPEC=importlib.util.spec_from_file_location("offline",Path(__file__).with_name("localization-offline-mt.py"))
 mt=importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(mt)
+BULK_SPEC=importlib.util.spec_from_file_location("bulk_recovery",Path(__file__).with_name("localization-bulk-recovery.py"))
+bulk=importlib.util.module_from_spec(BULK_SPEC)
+BULK_SPEC.loader.exec_module(bulk)
+BULK_EDITORIAL=bulk.load_editorial()
 DEFERRED={"tcy","kfa","grt","trp"}
 PLACEHOLDER_ORIGIN="CANONICAL_SOURCE_PLACEHOLDER"
 OTHER_ORIGIN="TRANSLATION_OR_UNKNOWN"
@@ -473,14 +477,16 @@ def merge(corpus,registry,seed_dir,folders,out):
         apply_reviewed_pdf_birth_pair(code,byid,entries,conflicts)
         quarantine_birth_field_collision(byid,entries,conflicts)
         immutable_count, editorial_applied, editorial_resolved = apply_editorial_recovery(code, byid, entries, conflicts)
+        bulk_counts = bulk.apply_hinglish_editorial(code, byid, entries, conflicts, mt, BULK_EDITORIAL)
+        exact_memory_count = bulk.recover_exact_memory(code, byid, entries, conflicts, mt)
         seed_count=len(seeded_ids.intersection(entries))
         missing=[u["id"] for u in units if u["id"] not in entries]
         confirmed=sum(row.get("classification")=="CANONICAL_PLACEHOLDER_ONLY" for row in conflicts.values())
         possible=sum(row.get("classification")=="POSSIBLE_CANONICAL_PLACEHOLDER" for row in conflicts.values())
-        coverage.append({"locale":code,"sourceUnits":len(units),"authoredSeeds":seed_count,"recovered":len(entries)-seed_count,"draftEntries":len(entries),"missing":len(missing),"conflicts":len(conflicts),"conflictsRequiringReview":len(conflicts)-confirmed,"confirmedCanonicalPlaceholderConflicts":confirmed,"possibleCanonicalPlaceholderConflicts":possible,"nativeReviewPassed":0,"immutableSourceEntries":immutable_count,"editorialDraftRepairs":editorial_applied,"editorialDisputesResolved":editorial_resolved})
+        coverage.append({"locale":code,"sourceUnits":len(units),"authoredSeeds":seed_count,"recovered":len(entries)-seed_count,"draftEntries":len(entries),"missing":len(missing),"conflicts":len(conflicts),"conflictsRequiringReview":len(conflicts)-confirmed,"confirmedCanonicalPlaceholderConflicts":confirmed,"possibleCanonicalPlaceholderConflicts":possible,"nativeReviewPassed":0,"immutableSourceEntries":immutable_count,"editorialDraftRepairs":editorial_applied,"editorialDisputesResolved":editorial_resolved,"bulkEditorialMissingFilled":bulk_counts["missingFilled"],"bulkEditorialExistingCorrected":bulk_counts["existingCorrected"],"bulkEditorialDisputesAdjudicated":bulk_counts["knownDisputesAdjudicated"],"bulkEditorialUnexaminedHeld":bulk_counts["unexaminedVariantsHeld"],"bulkEditorialRetainedTerms":bulk_counts["retainedDisplayTerms"],"bulkExactMemoryFilled":exact_memory_count})
         mt.write(out/(code+".json"),{"schemaVersion":1,"locale":code,"corpusSha256":corpus["corpusSha256"],"releaseAuthorized":False,"entries":entries,"missingIds":missing,"conflicts":conflicts})
     result={"status":"DRAFT_ONLY","releaseAuthorized":False,"catalogCount":len(codes)+len(DEFERRED),"inScopeCount":len(codes),"deferredLocales":sorted(DEFERRED),"sourceUnits":len(units),"draftEntries":sum(r["draftEntries"] for r in coverage),"missing":sum(r["missing"] for r in coverage),"conflicts":sum(r["conflicts"] for r in coverage),"rejected":rejects,"nativeReviewPassed":0,"coverage":coverage}
-    for metric in ("conflictsRequiringReview","confirmedCanonicalPlaceholderConflicts","possibleCanonicalPlaceholderConflicts","immutableSourceEntries","editorialDraftRepairs","editorialDisputesResolved"):
+    for metric in ("conflictsRequiringReview","confirmedCanonicalPlaceholderConflicts","possibleCanonicalPlaceholderConflicts","immutableSourceEntries","editorialDraftRepairs","editorialDisputesResolved","bulkEditorialMissingFilled","bulkEditorialExistingCorrected","bulkEditorialDisputesAdjudicated","bulkEditorialUnexaminedHeld","bulkEditorialRetainedTerms","bulkExactMemoryFilled"):
         result[metric]=sum(row[metric] for row in coverage)
     mt.write(out/"coverage.json",result)
     return result
@@ -573,6 +579,7 @@ def self_test():
     test_placeholder_evidence()
     test_birth_field_collision()
     test_editorial_recovery()
+    bulk.self_test(mt,BULK_EDITORIAL)
     print("SCOPED_RECONCILIATION_PASS (merge, replay, legacy, stale, Unicode, unresolved and placeholder provenance)")
 
 def test_birth_field_collision():
