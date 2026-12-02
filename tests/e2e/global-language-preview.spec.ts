@@ -204,5 +204,11 @@ for (const slug of ["kundli-matching-score", "tarot-reflection"]) {
   const englishLink = page.locator(`a[hreflang="en"][href="${englishPath}"]`);
   await englishLink.click();
   await expect(page).toHaveURL(new RegExp(englishPath + "$"));
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator(`a[hreflang="hi"][href="${hindiPath}"]`)).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(hindiPath + "$"));
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+  await expect(page.locator("article > section > h2")).toHaveCount(4);
  });
 }

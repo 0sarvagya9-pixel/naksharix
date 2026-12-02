@@ -39,7 +39,8 @@ export default async function HindiBlogArticle({ params }: ArticleRequest) {
       }} />
       <nav aria-label="लेख की भाषा और मुख्य पृष्ठ" className="flex flex-wrap gap-5 text-sm underline underline-offset-4">
         <Link href="/hi">मुख्य पृष्ठ</Link>
-        <Link href={`/blog/${slug}`} hrefLang="en" lang="en">Read in English</Link>
+        {/* Native navigation resets the cached App Router root language on locale boundaries. */}
+        <a href={`/blog/${slug}`} hrefLang="en" lang="en">Read in English</a>
       </nav>
       <article className="mt-8">
         <h1 className="text-balance text-4xl font-black">{guide.title}</h1>

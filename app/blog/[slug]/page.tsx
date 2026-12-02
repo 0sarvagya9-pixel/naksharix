@@ -60,8 +60,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         <Link href="/blog">Free guides</Link><span aria-hidden="true"> / </span>
         <span aria-current="page">{post.title}</span>
       </nav>
+      {/* A cross-language document needs fresh request-scoped root layout data. */}
       {languagePreviewEnabled() && findHindiBlogGuide(slug) && (
-        <p className="mt-4 text-sm"><Link href={`/hi/blog/${slug}`} lang="hi" hrefLang="hi" className="underline underline-offset-4">यह लेख हिंदी में पढ़ें</Link></p>
+        <p className="mt-4 text-sm"><a href={`/hi/blog/${slug}`} lang="hi" hrefLang="hi" className="underline underline-offset-4">यह लेख हिंदी में पढ़ें</a></p>
       )}
       <article className="mt-8">
         <Link href={`/blog/category/${post.category}`} className="text-sm font-semibold uppercase tracking-[0.18em] text-[#9c5d18] underline">
