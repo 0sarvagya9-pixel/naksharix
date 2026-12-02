@@ -1510,5 +1510,40 @@
       "comparison": "Exact Radheef headword identifies stones/fireballs or meteors in the atmosphere, while source position nine is independently attested by the aligned Dhivehi solar zodiac list.",
       "reference": "https://dhivehi-nlp.mismaah.com/docs/dictionary"
     }
+  },
+  {
+    "locale": "nl",
+    "id": "admin.reportOperations.birthTime",
+    "sourceSha256": "4a72dd92c0aede0540eaf4620d1f695ed9ec33e828884a0d22a095a2b97689f3",
+    "draftSha256": "a6fea9b909f587e9c7e1890ca8f319714e4dd3e3afcc7fbd746bff1e8c8ed40f",
+    "errorClass": "BIRTH_DATE_USED_FOR_CLOCK_TIME"
+  },
+  {
+    "locale": "nl",
+    "id": "dictionary.timeOfBirth",
+    "sourceSha256": "4a72dd92c0aede0540eaf4620d1f695ed9ec33e828884a0d22a095a2b97689f3",
+    "draftSha256": "a6fea9b909f587e9c7e1890ca8f319714e4dd3e3afcc7fbd746bff1e8c8ed40f",
+    "errorClass": "BIRTH_DATE_USED_FOR_CLOCK_TIME"
+  },
+  {
+    "locale": "nl",
+    "id": "pdf.kundliClient.timeOfBirth",
+    "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+    "draftSha256": "a6fea9b909f587e9c7e1890ca8f319714e4dd3e3afcc7fbd746bff1e8c8ed40f",
+    "errorClass": "BIRTH_DATE_USED_FOR_CLOCK_TIME"
+  },
+  {
+    "locale": "nl",
+    "id": "pdf.kundliServer.tob",
+    "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+    "draftSha256": "a6fea9b909f587e9c7e1890ca8f319714e4dd3e3afcc7fbd746bff1e8c8ed40f",
+    "errorClass": "BIRTH_DATE_USED_FOR_CLOCK_TIME"
+  },
+  {
+    "locale": "nl",
+    "id": "public.4a72dd92c0aede0540eaf4620d1f695e",
+    "sourceSha256": "4a72dd92c0aede0540eaf4620d1f695ed9ec33e828884a0d22a095a2b97689f3",
+    "draftSha256": "a6fea9b909f587e9c7e1890ca8f319714e4dd3e3afcc7fbd746bff1e8c8ed40f",
+    "errorClass": "BIRTH_DATE_USED_FOR_CLOCK_TIME"
   }
 ]

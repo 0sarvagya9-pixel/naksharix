@@ -27,6 +27,7 @@ export class AppLanguageSync {
   private intent=0;
   private generation=0;
   private reading=0;
+  private following:Promise<void>|undefined;
   private currentToken:Promise<string|null>=Promise.resolve(null);
   private deviceReady:Promise<void>=Promise.resolve();
   private deviceWrites:Promise<void>=Promise.resolve();
@@ -53,6 +54,7 @@ export class AppLanguageSync {
     }).catch(()=>{});
     const setSession=(token:Promise<string|null>)=>{
       this.currentToken=token;
+      this.following=undefined;
       this.reading++;
       this.show({locale:this.manual??this.fallback,connected:false,status:"device"});
       void this.refresh();
@@ -71,6 +73,7 @@ export class AppLanguageSync {
   select=(next:AppLocale)=>{
     if(!savedLocale(next))return;
     const intent=++this.intent;
+    this.following=undefined;
     const tokenAtSelection=this.currentToken;
     this.reading++;
     this.manual=next;
@@ -93,8 +96,13 @@ export class AppLanguageSync {
     return this.accountWrites;
   };
 
-  refresh=()=>this.readAccount(false);
-  useAccountDefault=()=>this.readAccount(true);
+  refresh=()=>this.following??this.readAccount(false);
+  useAccountDefault=()=>{
+    const request=this.readAccount(true);
+    this.following=request;
+    void request.finally(()=>{if(this.following===request)this.following=undefined;});
+    return request;
+  };
 
   private async readAccount(replaceManual:boolean){
     const intent=replaceManual?++this.intent:this.intent;

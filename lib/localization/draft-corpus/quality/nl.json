@@ -16,6 +16,36 @@
       "sourceSha256": "dbe563e9a0e66176f595f47c6428d142bae37a72ccd43dc48eddf5e26f68d221",
       "text": "Vul hieronder uw gegevens in en verifieer uw geregistreerde e-mailadres. Uw betaling is al geregistreerd; u hoeft niet opnieuw te betalen.",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.birthTime": {
+      "sourceSha256": "4a72dd92c0aede0540eaf4620d1f695ed9ec33e828884a0d22a095a2b97689f3",
+      "text": "Geboortetijd",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": "https://www.nederlandwereldwijd.nl/kind-krijgen-buiten-nederland/geboorteakte"
+    },
+    "dictionary.timeOfBirth": {
+      "sourceSha256": "4a72dd92c0aede0540eaf4620d1f695ed9ec33e828884a0d22a095a2b97689f3",
+      "text": "Geboortetijd",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": "https://www.nederlandwereldwijd.nl/kind-krijgen-buiten-nederland/geboorteakte"
+    },
+    "pdf.kundliClient.timeOfBirth": {
+      "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+      "text": "Geboortetijd",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": "https://www.nederlandwereldwijd.nl/kind-krijgen-buiten-nederland/geboorteakte"
+    },
+    "pdf.kundliServer.tob": {
+      "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+      "text": "Geboortetijd",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": "https://www.nederlandwereldwijd.nl/kind-krijgen-buiten-nederland/geboorteakte"
+    },
+    "public.4a72dd92c0aede0540eaf4620d1f695e": {
+      "sourceSha256": "4a72dd92c0aede0540eaf4620d1f695ed9ec33e828884a0d22a095a2b97689f3",
+      "text": "Geboortetijd",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": "https://www.nederlandwereldwijd.nl/kind-krijgen-buiten-nederland/geboorteakte"
     }
   }
 }

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "priorArtifactId": 15583111546,
-  "priorRun": 46829125634,
-  "priorArtifactSha256": "241772b3b129c8cca1c661b27ae46c682801a0e22c3a600b940e504e3d8f8def",
-  "priorRevision": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
-  "reason": "Resume the 15 standard and four Indic shards from the verified aggregate. Prioritize newly extracted source text and transaction messages within the existing free CPU limits.",
+  "priorArtifactId": 15587313496,
+  "priorRun": 46840199866,
+  "priorArtifactSha256": "e2a5eece08d679ff409c27dbfa32487a3ae538f5ec0982f19e7539b5bea29060",
+  "priorRevision": "d7a7833ef14b586200249781e6bd66f61c795c98",
+  "reason": "Resume the verified 19-shard aggregate. Prioritize previously uncovered text in mobile account and catalogue, PDF labels and outstanding source-bound messages using the existing standard CPU runners.",
   "releaseAuthorized": false
 }

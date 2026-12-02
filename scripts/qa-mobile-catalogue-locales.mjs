@@ -29,7 +29,8 @@ const catalog = require("./../app/api/mobile/catalogue/route.ts").GET;
 const calendar = require("./../app/api/puja/calendar/route.ts").GET;
 const {manualReports,categoryLabel} = require("@/lib/manual-catalogue");
 const {reminderEventName} = require("@/lib/calendar/reminder-copy");
-const base=await (await calendar()).json();
+const base=await (await calendar(new Request("http://localhost/api/puja/calendar"))).json();
+assert.equal(base.data.locale, "en");
 let reportTitles=0, calendarLabels=0;
 for(const locale of ["en","hi","hinglish","unknown"]) {
   const resolved=locale==="unknown"?"en":locale;

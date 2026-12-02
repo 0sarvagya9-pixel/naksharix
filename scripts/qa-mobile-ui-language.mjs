@@ -68,5 +68,11 @@ await pause();await guest.sync.select("hi");equal(guest.sync.snapshot().locale,"
 const invalid=device({token:"deviceA",services:{read:async()=>"fr"}});await pause();equal(invalid.sync.snapshot().locale,"en");equal(invalid.sync.snapshot().status,"unavailable");
 const revoked=device({token:"deviceA",services:{read:async()=>{throw Object.assign(Error("revoked"),{status:401});}}});
 await pause();equal(revoked.sync.snapshot().connected,false);equal(revoked.sync.snapshot().locale,"en");
-for(const item of [linked,delayed,racing,rapid,switched,failed,guest,invalid,revoked])item.stop();
-console.log("MOBILE_UI_LANGUAGE_STATE_PASS "+JSON.stringify({checks,devices:9}));
+const deliberate=deferred();
+const wake=device({token:"deviceA",stored:"hi"});
+await pause();wake.services.read=()=>deliberate.promise;
+const following=wake.sync.useAccountDefault();await pause();const foreground=wake.sync.refresh();
+deliberate.resolve("hinglish");await Promise.all([following,foreground]);
+equal(wake.sync.snapshot().locale,"hinglish");equal(wake.local(),null);
+for(const item of [linked,delayed,racing,rapid,switched,failed,guest,invalid,revoked,wake])item.stop();
+console.log("MOBILE_UI_LANGUAGE_STATE_PASS "+JSON.stringify({checks,devices:10}));
