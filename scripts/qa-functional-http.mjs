@@ -255,7 +255,10 @@ await verify("A22 2027 web and mobile APIs match independent monthly references 
  for(const locale of ["en","hi","hinglish"])for(const [i,sign] of signs.entries()){
   const zodiac=sign.toLowerCase();
   const web=(await expectData(await post("/api/horoscope",{zodiac,period:"yearly",category:"general",locale,year:2027}),"annual web")).horoscope;
-  const mobile=await expectData(await request("/api/mobile/horoscope?"+new URLSearchParams({zodiac,period:"yearly",locale,year:"2027"})),"annual mobile");
+  const response=await request("/api/mobile/horoscope?"+new URLSearchParams({zodiac,period:"yearly",locale,year:"2027"}));
+  assert.equal(response.headers.get("content-language"),locale==="hinglish"?"hi-Latn":locale);
+  const mobile=await expectData(response,"annual mobile");
+  assert.equal(mobile.contentLocale,locale);
   const g=web.annualGuide;assert.deepEqual(g,mobile.annualGuide);assert.equal(g.year,2027);assert.equal(g.referenceSign,sign);assert.equal(g.personalPrediction,false);assert.equal(g.rows.length,12);
   assert.equal(web.luckyNumber,null);
   for(const [j,r] of g.rows.entries()){
@@ -267,6 +270,11 @@ await verify("A22 2027 web and mobile APIs match independent monthly references 
   guides++;
  }
  assert.equal(guides,36);
+ for(const period of ["daily","weekly","monthly"]){
+  const response=await request("/api/mobile/horoscope?"+new URLSearchParams({zodiac:"aries",period,locale:"hi"}));
+  assert.equal(response.headers.get("content-language"),"en");
+  assert.equal((await expectData(response,"general mobile guidance")).contentLocale,"en");
+ }
  assert.equal((await post("/api/horoscope",{zodiac:"aries",period:"daily",category:"general",year:2027})).status,422);
  assert.equal((await request("/api/mobile/horoscope?zodiac=aries&period=daily&year=2027")).status,422);
  console.log("A22_ANNUAL_HTTP_PASS "+JSON.stringify({webGuides:guides,mobileGuides:guides,scope:"local API runtime; no physical device or prediction certification"}));

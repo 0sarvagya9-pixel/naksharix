@@ -126,6 +126,35 @@ LOW_RESOURCE_KNOWN_BAD = {
     "tcy": {"/_ikb", "horoskop", "eksplore"},
 }
 
+# These regional editions use Devanagari in the project registry and authored
+# packs. Allow product names and acronyms only when the source contains them.
+REGIONAL_DEVANAGARI = {"anp", "bfy", "bgc", "bns", "bra", "kfy", "mwr"}
+
+
+def regional_script_valid(source, result, locale):
+    if locale in {"ky", "hy"} and len(source.split()) > 1:
+        expected = "CYRILLIC " if locale == "ky" else "ARMENIAN "
+        visible = PROTECTED.sub("", result)
+        letters = [ch for ch in visible if unicodedata.category(ch).startswith("L")]
+        if letters and not any(unicodedata.name(ch, "").startswith(expected) for ch in letters):
+            return False
+    if locale == "su":
+        letters = [ch for ch in PROTECTED.sub("", result) if unicodedata.category(ch).startswith("L")]
+        if letters and all(unicodedata.name(ch, "").startswith("CYRILLIC ") for ch in letters):
+            return False
+    if locale in {"raj", "gbm"} and source not in CANONICAL:
+        letters = [ch for ch in PROTECTED.sub("", result) if unicodedata.category(ch).startswith("L")]
+        return not letters or any(unicodedata.name(ch, "").startswith("DEVANAGARI ") for ch in letters)
+    if locale not in REGIONAL_DEVANAGARI or source in CANONICAL:
+        return True
+    stripped = PROTECTED.sub("", result)
+    tokens = set(re.findall(r"(?<![A-Za-z])[A-Za-z]+(?![A-Za-z])", source))
+    keep = {token for token in tokens if token.isupper() or token in {"Kundli", "Puja", "Panchang", "Google", "Bing"}}
+    stripped = re.sub(r"[A-Za-z]+", lambda m: "" if m[0] in keep else m[0], stripped)
+    letters = [ch for ch in stripped if unicodedata.category(ch).startswith("L")]
+    return bool(letters) and all(unicodedata.name(ch, "").startswith("DEVANAGARI ") for ch in letters)
+
+
 def low_resource_script_valid(result, locale):
     if locale not in ("tcy", "kfa", "grt", "trp"):
         return True
@@ -150,7 +179,7 @@ def valid(unit, result, locale):
         return "REPETITIVE_DEGENERATION"
     if result.strip().casefold() in LOW_RESOURCE_KNOWN_BAD.get(locale, set()):
         return "KNOWN_WRONG_LANGUAGE_OUTPUT"
-    if unit["source"] not in CANONICAL and not low_resource_script_valid(result, locale):
+    if not regional_script_valid(unit["source"], result, locale) or (unit["source"] not in CANONICAL and not low_resource_script_valid(result, locale)):
         return "WRONG_OR_UNCONFIRMED_SCRIPT"
     if locale == "ku" and any("\u0600" <= c <= "\u08ff" for c in result):
         return "WRONG_KURDISH_VARIANT"
@@ -237,6 +266,21 @@ def self_test():
     assert valid({"source":"Home"}, "ಮುಕ್ಯೊ ಪುಟೊ", "tcy") is None
     assert low_resource_script_valid("A·chik", "grt")
     assert valid({"source":"Panchang"}, "Panchang", "kfa") is None
+    assert valid({"source":"Private written enquiry"}, "Privé écrit", "raj") == "WRONG_OR_UNCONFIRMED_SCRIPT"
+    assert valid({"source":"Pause featured slideshow"}, "Featured slideshow", "gbm") == "WRONG_OR_UNCONFIRMED_SCRIPT"
+    assert valid({"source":"Total payable (INR)"}, "Жалпы төлөнүүчү (INR)", "su") == "WRONG_OR_UNCONFIRMED_SCRIPT"
+    assert valid({"source":"Total"}, "Jumlah", "su") is None
+    assert valid({"source":"Love Clarity"}, "Love Clearness", "ky") == "WRONG_OR_UNCONFIRMED_SCRIPT"
+    assert valid({"source":"View report"}, "See report", "hy") == "WRONG_OR_UNCONFIRMED_SCRIPT"
+    assert valid({"source":"View report"}, "Տեսնել զեկույցը", "hy") is None
+    assert valid({"source":"View report"}, "Отчетту көрүү", "ky") is None
+    for code in sorted(REGIONAL_DEVANAGARI):
+        for bad in ("Sign in", "প্রবেশ", "अपण register account", "।", "PDF"):
+            assert valid({"source":"Open PDF"}, bad, code) == "WRONG_OR_UNCONFIRMED_SCRIPT"
+        assert valid({"source":"Open PDF"}, "PDF खोलो", code) is None
+        assert valid({"source":"Your AI report"}, "अपणी AI रिपोर्ट", code) is None
+        assert valid({"source":"Your report"}, "अपणी AI रिपोर्ट", code) == "WRONG_OR_UNCONFIRMED_SCRIPT"
+
     src = "Open {url} within 5 minutes, {name}"
     shielded, tokens = mask_protected(src)
     assert restore_protected(shielded, tokens) == src

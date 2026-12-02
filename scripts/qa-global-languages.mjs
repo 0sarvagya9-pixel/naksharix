@@ -16,3 +16,11 @@ for(const code of deferredLanguageCodes){
 assert.equal(resolveRegionalLanguage({country:"IN",region:"TR"}).suggested,"hi");
 assert.equal(resolveRegionalLanguage({country:"IN",region:"TR",saved:"en"}).active,"en");
 console.log("OWNER_SCOPE_PASS 140 included; four deferred; no unsupported activation");
+
+for (const [input, expected] of [["iw-IL","he"], ["in-ID","id"], ["tl-PH","fil"], ["prs-AF","prs"], ["hi-@",undefined], ["en--US",undefined]]) {
+  assert.equal(normalizeGlobalLanguage(input), expected, input);
+}
+for (const entry of inScopeLanguageRegistry) {
+  assert.equal(resolveRegionalLanguage({acceptLanguage: entry.code}).suggested, entry.code, entry.code);
+}
+console.log("140 browser language codes, three legacy browser aliases, Dari and invalid tags verified.");

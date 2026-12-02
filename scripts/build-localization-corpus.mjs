@@ -99,6 +99,7 @@ const allowedPublicFiles=[
  "lib/reports/editorial-pdf.ts","lib/pdf/kundli-renderer.ts","components/pdf/kundli-report-pdf.tsx","lib/manual-catalogue.ts","lib/reports/public-preview.ts"
 ];
 const candidateFiles=[];
+const zodiacNavigationLabels=new Map();
 for(const file of allowedPublicFiles){
  if(!fs.existsSync(file))continue;
  const source=read(file),tree=ts.createSourceFile(file,source,ts.ScriptTarget.Latest,true);
@@ -112,12 +113,22 @@ for(const file of allowedPublicFiles){
    const position=tree.getLineAndCharacterOfPosition(node.getStart(tree));
    const id="authored."+hash(file+"\0"+node.getStart(tree)+"\0"+text).slice(0,32);
    add(id,text,file+":"+(position.line+1));count++;
+   return id;
  }
  function visit(node){
    if(ts.isJsxText(node))candidate(node,node.text);
    if(ts.isCallExpression(node)&&node.expression.getText(tree)==="tx"&&node.arguments.length===1&&ts.isStringLiteral(node.arguments[0]))candidate(node,node.arguments[0].text);
    if(ts.isJsxAttribute(node)&&["alt","title","placeholder","aria-label","aria-description"].includes(node.name.getText(tree))&&node.initializer&&ts.isStringLiteral(node.initializer))candidate(node,node.initializer.text);
-   if(ts.isPropertyAssignment(node)&&["title","label","heading","description","copy","subtitle","eyebrow","body","action","desc"].includes(node.name.getText(tree).replace(/["']/g,""))&&ts.isStringLiteral(node.initializer))candidate(node,node.initializer.text);
+   if(ts.isPropertyAssignment(node)&&["title","label","heading","description","copy","subtitle","eyebrow","body","action","desc"].includes(node.name.getText(tree).replace(/["']/g,""))&&ts.isStringLiteral(node.initializer)){
+     const id=candidate(node,node.initializer.text);
+     if(id&&file==="components/main-nav.tsx"&&node.name.getText(tree)==="label"&&ts.isObjectLiteralExpression(node.parent)){
+       const href=node.parent.properties.find(prop=>ts.isPropertyAssignment(prop)&&prop.name.getText(tree)==="href");
+       if(href&&ts.isStringLiteral(href.initializer)){
+         const sign=zodiac.signs.find(key=>href.initializer.text==="/horoscope/"+key&&zodiac.packs.en[key]===node.initializer.text);
+         if(sign)zodiacNavigationLabels.set(id,sign);
+       }
+     }
+   }
    ts.forEachChild(node,visit);
  }
  visit(tree);candidateFiles.push({file,count});
@@ -135,6 +146,13 @@ for(const copy of Object.values(seedTranslations)){
   const group=exact.get(source);if(group?.size!==1)continue;
   const seed=group.values().next().value;
   for(const id of ids)if(!id.startsWith("zodiac.")&&!Object.hasOwn(copy,id))copy[id]=seed;
+ }
+}
+// A sign's route and English label establish the intended sense (e.g. Cancer).
+// Apply these only to that navigation link, after general source matching.
+for(const [id,sign] of zodiacNavigationLabels){
+ for(const [locale,copy] of Object.entries(zodiac.packs)){
+  if(!seedTranslations[locale]?.[id])addSeed(locale,id,copy[sign]);
  }
 }
 const sorted=[...units.values()].sort((a,b)=>a.id.localeCompare(b.id));

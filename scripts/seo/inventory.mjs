@@ -296,6 +296,13 @@ for (const name of data(nakshatraFile).nakshatras) {
     parent: "page:nakshatra", attributes: { directoryPath: `/nakshatra/${slug(name)}` }
   });
   addCandidate(topic, "en", name);
+  if (name === "Shatabhisha") {
+    const guideFile = "components/seo/shatabhisha-guide.tsx";
+    const heading = "The four Shatabhisha padas";
+    if (!visibleHeadings(guideFile).includes(heading)) throw new Error("Shatabhisha editorial passage is missing");
+    topic.attributes = { ...topic.attributes, editorialIndexStatus: "noindex_pending_review", editorialSource: guideFile };
+    addCandidate(topic, "en", heading, "intent_phrase", "informational", guideFile);
+  }
   for (let pada = 1; pada <= 4; pada++) {
     addTopic(`${id}:pada-${pada}`, "nakshatra-pada", `${name} Pada ${pada}`, nakshatraFile,
       { parent: id, attributes: { pada } });

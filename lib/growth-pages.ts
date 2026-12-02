@@ -45,7 +45,7 @@ export const growthPages: Record<string, GrowthPage> = {
     h1: "Kundli Matching Online — Guna Milan Explained",
     h2: "How the traditional Guna Milan system is read",
     intro: "Kundli matching (Kundali Milan) compares two traditional birth charts. Ashtakoota matching adds eight factors to a conventional total of 36 points. The result is one cultural reference point, never a guarantee of marriage success or a substitute for shared values, consent and conversation.",
-    ctas: [{ label: "Generate Match", href: "/matchmaking" }, { label: "What is a Kundli?", href: "/learn/kundli-explained" }],
+    ctas: [{ label: "Open the Guna Milan calculator", href: "/matchmaking" }, { label: "What is a Kundli?", href: "/learn/kundli-explained" }],
     highlights: ["Ashtakoota compares eight traditional factors", "The classical total is 36 Guna points", "A score alone cannot decide a relationship"],
     sections: [
       { heading: "What does a score out of 36 mean?", body: "The eight conventional kootas are Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi. Their point totals are conventionally weighted to sum to 36. Different schools may interpret thresholds differently, and a single total hides the individual factor breakdown." },

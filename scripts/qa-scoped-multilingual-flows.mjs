@@ -132,6 +132,27 @@ for (const locale of ["en", "hi", "hinglish"]) {
   }
 }
 
+const { sendConsultationBookingEmail } = require("@/lib/consultations/booking-email");
+for (const [locale, subjects] of Object.entries({
+  en: ["Naksharix consultation confirmed", "Naksharix consultation request received"],
+  hi: ["नक्षरिक्स पर आपके परामर्श की पुष्टि हुई", "नक्षरिक्स को आपका परामर्श अनुरोध मिला"],
+  hinglish: ["Naksharix par aapki consultation confirm ho gayi", "Naksharix ko aapki consultation request mili"]
+})) {
+  for (const paymentRequired of [false, true]) {
+    mail.length = 0;
+    await sendConsultationBookingEmail({ to: account.email, bookingId: booking.id, customerName: "Synthetic customer",
+      astrologerName: "Synthetic practitioner", scheduledAt: new Date("2026-12-02T20:50:00Z"), locale, paymentRequired });
+    assert.equal(mail.length, 1);
+    const receipt = mail[0];
+    assert.equal(receipt.subject, subjects[Number(paymentRequired)]);
+    assert.equal(receipt.to, account.email);
+    assert.equal(receipt.idempotencyKey, "consultation-booked-" + booking.id);
+    assert.ok(receipt.text.includes(booking.id) && receipt.text.includes("2:20") && receipt.text.includes("(IST)"));
+    assert.ok(receipt.text.includes(locale === "hi" ? "दिसंबर" : "December"));
+    emailCases++;
+  }
+}
+
 const chatMessages = (content) => [{ role: "user", content }];
 for (const [question, expected] of [
   ["कृपया मेरी जन्म कुंडली समझाइए।", "hi"],

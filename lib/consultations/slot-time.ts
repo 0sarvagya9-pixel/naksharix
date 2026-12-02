@@ -18,8 +18,8 @@ export function consultationSlotWeekday(bookingDate: string): number | null {
   return civilDay.getUTCDay();
 }
 
-export function formatConsultationSlotTime(scheduledAt: Date): string {
-  return new Intl.DateTimeFormat("en-IN", {
+export function formatConsultationSlotTime(scheduledAt: Date, locale: "en" | "hi" | "hinglish" = "en"): string {
+  return new Intl.DateTimeFormat(locale === "hi" ? "hi-IN" : "en-IN", {
     dateStyle: "full",
     timeStyle: "short",
     timeZone: CONSULTATION_TIME_ZONE

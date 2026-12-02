@@ -27,7 +27,8 @@ export function searchPublicEntries(entries: readonly PublicSearchEntry[], query
     const allTitles = normalize(Object.values(entry.title).join(" "));
     const haystack = normalize([allTitles, ...Object.values(entry.description), ...(entry.keywords ?? [])].join(" "));
     if (!terms.every(term => haystack.includes(term))) return null;
-    const score = (title === normalized ? 100 : 0) + (title.startsWith(normalized) ? 30 : 0)
+    const exactAlias = entry.keywords?.some(term => normalize(term) === normalized);
+    const score = (title === normalized ? 100 : exactAlias ? 50 : 0) + (title.startsWith(normalized) ? 30 : 0)
       + terms.reduce((sum, term) => sum + (title.includes(term) ? 5 : allTitles.includes(term) ? 3 : 1), 0);
     return { entry, score, index };
   }).filter((item): item is NonNullable<typeof item> => item !== null)

@@ -1,5 +1,8 @@
 import { manualReports, type ShopProduct } from "@/lib/manual-catalogue";
 import { blogPosts } from "@/lib/blog-content";
+import { nakshatraDirectory } from "@/lib/nakshatra/directory";
+import { zodiacSigns } from "@/lib/zodiac";
+import { zodiacHomeCopy } from "@/lib/zodiac-home-copy";
 import type { PublicSearchEntry, SearchText } from "./public-search";
 
 const text = (en: string, hi: string, hinglish = en): SearchText => ({ en, hi, hinglish });
@@ -24,6 +27,18 @@ export const publicSearchTools: PublicSearchEntry[] = [
 export function publicSearchCatalogue(products: readonly ShopProduct[]): PublicSearchEntry[] {
   return [
     ...publicSearchTools,
+    ...nakshatraDirectory.map(({ slug, name, hindi, aliases }) => ({
+      href: `/nakshatra/${slug}`, category: "article" as const,
+      title: text(`${name} Nakshatra`, `${hindi} नक्षत्र`, `${name} Nakshatra`),
+      description: text("Look up the four pada boundaries and the starting Dasha lord.",
+        "चारों चरणों की सीमाएँ और पहली दशा का स्वामी देखें।", "Chaar padas ki boundaries aur pehli Dasha ka swami dekhein."),
+      keywords: aliases,
+    })),
+    ...zodiacSigns.map(({ slug, name }) => ({
+      href: `/horoscope/${slug}`, category: "article" as const,
+      title: text(`${name} horoscope`, `${zodiacHomeCopy.hi.signs[slug]} राशिफल`, `${zodiacHomeCopy.hinglish.signs[slug]} rashifal`),
+      description: text("Read the horoscope for this sign.", "इस राशि का राशिफल पढ़ें।", "Is rashi ka rashifal padhein."),
+    })),
     ...manualReports.map(report => ({ href: `/reports/${report.slug}`, title: report.name, description: report.description, category: "report" as const, keywords: [report.category, report.slug] })),
     ...products.filter(product => product && product.status === "active" && typeof product.slug === "string"
       && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.slug) && hasSearchText(product.name) && hasSearchText(product.shortDescription))

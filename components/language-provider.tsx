@@ -62,9 +62,13 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
 
     const listener = (event: StorageEvent) => {
       if (dedicatedPage || event.key !== "naksharix-language") return;
+      manualEpoch.current++;
       const next = existingLocale(event.newValue);
       setHasManualPreference(Boolean(next));
       updateLocale(next ?? initialLocale, false);
+      // Sibling tabs share the cookie, but their rendered Server Components still
+      // contain the previous choice until the current route is refreshed.
+      router.refresh();
     };
     window.addEventListener("storage", listener);
     return () => window.removeEventListener("storage", listener);

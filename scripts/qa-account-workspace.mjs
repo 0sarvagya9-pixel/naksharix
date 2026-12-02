@@ -194,7 +194,9 @@ if(process.argv.includes("--browser")){
       });
       await check(locale+" account menu locale, role links and keyboard",async()=>{
         await mount({entry:"@/components/auth-profile-menu",component:"AuthProfileMenu",locale,user:{...user,role:"ASTROLOGER",effectiveRole:"ASTROLOGER"},props:{showGalleryLabel:true}});
-        const trigger=page.getByRole("button",{name:copy.accountMenu+" Synthetic Person",exact:true});await trigger.click();
+        const accessibleName = `${copy.myAccount} — ${copy.accountMenu} ${user.name}`;
+        const trigger = page.getByRole("button", {name: accessibleName, exact: true});
+        await trigger.click();
         await expect(page.getByRole("menu",{name:copy.accountNavigation,exact:true})).toBeVisible();
         await expect(page.getByRole("menuitem",{name:copy.astrologerDashboard,exact:true})).toHaveAttribute("href","/astrologer/dashboard");
         await expect(page.getByRole("menuitem",{name:copy.professionalProfile,exact:true})).toHaveAttribute("href","/astrologer/profile");

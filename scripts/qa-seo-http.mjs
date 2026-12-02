@@ -15,6 +15,7 @@ const pairs = [
 ];
 const nativeGuides = ["en", "hi", "mr", "bn", "es", "fr"];
 const approvedGuides = ["en", "hi"];
+const draftGuidePreview = process.env.VERCEL_ENV !== "production" && (process.env.VERCEL_ENV === "preview" || process.env.GLOBAL_LANGUAGE_PREVIEW === "true" || process.env.NODE_ENV === "development");
 const guidePath = (language) => language === "en" ? "/learn/kundli-explained" : "/" + language + "/learn/kundli-explained";
 const langValue = (tag, code) => new RegExp('\\bhrefLang="' + code + '"', "i").test(tag);
 // Next metadata serializes a root alternate as the bare origin in some builds.
@@ -57,8 +58,13 @@ for (const [en, hi] of pairs) {
 for (const locale of nativeGuides) {
   const path = guidePath(locale);
   const response = await fetch(base + path, { headers: { Cookie: "naksharix-language=hi" } });
-  assert.equal(response.status, 200, "Guide unavailable " + path);
   const html = await response.text();
+  if (!approvedGuides.includes(locale) && !draftGuidePreview) {
+    assert.equal(response.status, 404, "Unreviewed guide must be withheld from public requests: " + path);
+    assert.ok(!html.includes('id="kundli-education-' + locale + '"'), "Draft guide content exposed on a missing page");
+    continue;
+  }
+  assert.equal(response.status, 200, "Guide unavailable " + path);
   assert.ok(new RegExp('<html[^>]*\\blang="' + locale + '"', "i").test(html), "Wrong SSR guide language " + locale);
   assert.ok(html.includes('<h1') && html.includes('<h2'), "Guide missing depth " + locale);
   const links = [...html.matchAll(/<link\b[^>]*\brel="alternate"[^>]*>/gi)].map((x) => x[0]);
@@ -89,6 +95,17 @@ for (const guidePath of ["/learn/kundli-explained", "/free-kundli"]) {
 const sitemap = await fetch(base + "/sitemap.xml");
 assert.equal(sitemap.status, 200, "Sitemap unavailable");
 const xml = await sitemap.text();
+const shatabhishaPath = "/nakshatra/shatabhisha";
+const shatabhishaResponse = await fetch(base + shatabhishaPath, { headers: { "user-agent": "Googlebot" } });
+assert.equal(shatabhishaResponse.status, 200, "The unindexed Shatabhisha guide must remain readable");
+const shatabhishaHtml = await shatabhishaResponse.text();
+const shatabhishaHead = shatabhishaHtml.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? "";
+assert.match(shatabhishaHead, /<meta[^>]+name="robots"[^>]+content="noindex,\s*follow"/i);
+const shatabhishaCanonical = shatabhishaHead.match(/<link\b[^>]*\brel="canonical"[^>]*>/i)?.[0];
+assert.ok(shatabhishaCanonical && hrefMatches(shatabhishaCanonical, shatabhishaPath), "Shatabhisha must have its self-canonical URL");
+assert.ok(!xml.includes("<loc>" + absolute(shatabhishaPath) + "</loc>"), "Unreviewed Shatabhisha guide must stay out of the sitemap");
+assert.equal((shatabhishaHtml.match(/<th\b[^>]*\bscope="row"[^>]*>[1-4]<\/th>/g) ?? []).length, 4,
+  "The Shatabhisha guide must expose four accessible pada rows");
 for (const [en, hi] of pairs) {
   for (const link of [absolute(en), absolute(hi)]) {
     assert.ok(xml.includes(link), "Sitemap missing localized URL: " + link);

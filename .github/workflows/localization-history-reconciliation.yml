@@ -89,7 +89,7 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/reconcile-scoped-localization.py --self-test
-          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/history-input/corpus.json" --registry "$RUNNER_TEMP/history-input/registry.json" --seed-dir "$RUNNER_TEMP/history-input/authored" --draft-dir "$RUNNER_TEMP/history" --out "$RUNNER_TEMP/scoped-review-memory"
+          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/history-input/corpus.json" --registry "$RUNNER_TEMP/history-input/registry.json" --seed-dir "$RUNNER_TEMP/history-input/authored" --draft-dir "$RUNNER_TEMP/history" --draft-dir lib/localization/draft-corpus --out "$RUNNER_TEMP/scoped-review-memory"
           python scripts/build-public-translation-review-queue.py --corpus "$RUNNER_TEMP/history-input/corpus.json" --registry "$RUNNER_TEMP/history-input/registry.json" --draft-dir "$RUNNER_TEMP/scoped-review-memory" --out "$RUNNER_TEMP/scoped-public-review-queue.json"
           node - "$RUNNER_TEMP/scoped-review-memory/coverage.json" <<'NODE'
           const assert=require('node:assert/strict');

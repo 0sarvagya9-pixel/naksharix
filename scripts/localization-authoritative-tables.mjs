@@ -84,6 +84,7 @@ export function captureAuthoritativeTables(read,add,addSeed){
  byKey("email.shop","lib/notifications/fulfilment-email-copy.ts","shopMessages",true);
  byKey("email.status","lib/notifications/fulfilment-email-copy.ts","statusNames",true);
  byKey("email.fulfilment","lib/notifications/fulfilment-email-copy.ts","common",true);
+ byKey("email.consultation","lib/consultations/booking-email.ts","messages",true);
  byKey("email.pujaTransaction","lib/puja/transaction-email-copy.ts","messages",true);
  byKey("report.pujaStatus","lib/puja/customer-notices.ts","PUJA_STATUS_NOTICES");
  const draft=JSON.parse(read("lib/localization/ai-widget-drafts.json"));

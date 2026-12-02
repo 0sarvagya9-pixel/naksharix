@@ -1,4 +1,6 @@
-/** Language-complete educational pages; only these independently authored languages are indexable. */
+import type { KundliGuideLanguage } from "./kundli-guide-routes";
+
+/** Published and private preview text. Client navigation imports only the route manifest. */
 export const kundliEducation = {
   "en": {
     "label": "English",
@@ -228,15 +230,5 @@ export const kundliEducation = {
     "matching": "Comprendre la compatibilité védique",
     "caution": "N'utilisez pas l'astrologie pour remplacer les conseils médicaux, juridiques ou financiers ni votre propre jugement."
   }
-} as const;
-export type KundliGuideLanguage = keyof typeof kundliEducation;
-export const kundliGuideLanguages = Object.keys(kundliEducation) as KundliGuideLanguage[];
-export function kundliGuidePath(locale: KundliGuideLanguage): string {
-  return locale === "en" ? "/learn/kundli-explained" : `/${locale}/learn/kundli-explained`;
-}
-
-/** Indexable guide translations: other completed drafts await independent native review. */
-export const indexableKundliGuideLanguages = ["en", "hi"] as const;
-export function isIndexableKundliGuideLanguage(locale: string): boolean {
-  return indexableKundliGuideLanguages.some((candidate) => candidate === locale);
-}
+} as const satisfies Record<KundliGuideLanguage, unknown>;
+export { kundliGuideLanguages, kundliGuidePath, indexableKundliGuideLanguages, isIndexableKundliGuideLanguage, type KundliGuideLanguage } from "./kundli-guide-routes";

@@ -1,6 +1,8 @@
 import type {ZodiacSign} from "../data/zodiac";
 export type HoroscopePeriod="daily"|"weekly"|"monthly"|"yearly";
-export type NativeHoroscopeRequest={sign:ZodiacSign;period:HoroscopePeriod;year:number};
+export const annualReadingLocales = ["en", "hi", "hinglish"] as const;
+export type AnnualReadingLocale = (typeof annualReadingLocales)[number];
+export type NativeHoroscopeRequest={sign:ZodiacSign;period:HoroscopePeriod;year:number;locale?:AnnualReadingLocale};
 export type NativeHoroscope={zodiac:string;period:HoroscopePeriod;title:string;subtitle:string;overview:string;sections:Array<{title:string;body:string}>;luckyNumber:string|null;luckyColor:string;remedy:string;notice:string};
 const signs=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
 function object(value:unknown):Record<string,unknown>|null{return value!==null&&typeof value==="object"&&!Array.isArray(value)?value as Record<string,unknown>:null;}
@@ -16,15 +18,18 @@ export function nativeAnnualYears(now=new Date()){
 export function nativeHoroscopePath(request:NativeHoroscopeRequest){
  if(!signs.some(s=>s.toLowerCase()===request.sign)||!["daily","weekly","monthly","yearly"].includes(request.period))throw Error("Invalid guidance selection");
  if(request.period==="yearly"&&(!Number.isSafeInteger(request.year)||request.year<1900||request.year>2100))throw Error("Invalid reference year");
- return "/api/mobile/horoscope?zodiac="+encodeURIComponent(request.sign)+"&period="+request.period+"&locale=en"+(request.period==="yearly"?"&year="+request.year:"");
+ const locale = request.locale ?? "en";
+ if (!annualReadingLocales.includes(locale)) throw Error("Invalid reading language");
+ return "/api/mobile/horoscope?zodiac="+encodeURIComponent(request.sign)+"&period="+request.period+"&locale="+locale+(request.period==="yearly"?"&year="+request.year:"");
 }
 export function validateNativeHoroscope(value:unknown,request:NativeHoroscopeRequest):NativeHoroscope|null{
  const data=object(value);
- if(!data||data.zodiac!==request.sign||data.period!==request.period||data.locale!=="en"||
+ if(!data||data.zodiac!==request.sign||data.period!==request.period||data.locale!==(request.locale ?? "en")||
   !text(data.title)||!text(data.subtitle)||!text(data.overview)||!Array.isArray(data.sections)||!data.sections.length||
   !data.sections.every(s=>{const row=object(s);return Boolean(row&&text(row.title)&&text(row.body));})||
   !text(data.notice)||!text(data.remedy)||!text(data.luckyColor)||
   !(data.luckyNumber===null||typeof data.luckyNumber==="string"))return null;
+ if(data.contentLocale !== undefined && data.contentLocale !== (request.period === "yearly" ? (request.locale ?? "en") : "en"))return null;
  if(request.period==="yearly"){
   const guide=object(data.annualGuide),index=signs.findIndex(s=>s.toLowerCase()===request.sign);
   if(!guide||guide.year!==request.year||guide.referenceSign!==signs[index]||guide.personalPrediction!==false||

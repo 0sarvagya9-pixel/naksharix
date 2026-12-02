@@ -579,6 +579,7 @@ jobs:
           node scripts/qa-consultation-admin-concurrency.mjs | tee consultation-admin-concurrency.log
           node scripts/qa-fulfilment-locale-email.mjs | tee fulfilment-locale-email.log
           node scripts/qa-scoped-multilingual-flows.mjs | tee scoped-multilingual-flows.log
+          node scripts/qa-kundli-hindi-pdf-text.mjs | tee kundli-hindi-pdf-text.log
           node scripts/qa-paid-course-ui.mjs | tee paid-course-ui.log
           node scripts/qa-expert-operations-ui.mjs | tee expert-operations-ui.log
           node scripts/qa-admin-editorial-ui.mjs | tee admin-editorial-ui.log

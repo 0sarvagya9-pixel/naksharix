@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { EditorialHome } from "@/components/home/editorial-home";
-import { ApprovedGalleryHome } from "@/components/home/approved-gallery-home";
+import { ApprovedGalleryHome, GalleryPujaLink } from "@/components/home/approved-gallery-home";
 import { getShopCatalogue } from "@/lib/shop/catalogue-store";
-import { getPujaRequestState as getPujaLaunchState } from "@/lib/puja/request-readiness";
+import { getPujaRequestState, type PujaRequestState } from "@/lib/puja/request-readiness";
 import { seo } from "@/lib/seo";
 import { KumbhHomePromotion } from "@/components/puja/kumbh-event-promotion";
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = seo({
 
 export const dynamic = "force-dynamic";
 
-export default async function HomePage() {
+async function getFeaturedShopPrices() {
   // Show the exact same admin-managed selling prices as Shop and checkout.
   // If the catalogue fails, display no price rather than a stale seed amount.
   const featuredShopPrices: Record<string, number | null> = {};
@@ -31,14 +32,44 @@ export default async function HomePage() {
   } catch {
     // Home page remains operational without falsely advertising unavailable prices.
   }
-  const puja = await getPujaLaunchState();
+  return featuredShopPrices;
+}
+
+async function HomeGalleryPujaLink({ availability }: { availability: Promise<PujaRequestState> }) {
+  const puja = await availability;
+  return <GalleryPujaLink label={puja.enabled ? "Check Puja availability" : "Puja services · Coming Soon"} />;
+}
+
+async function HomeMarketplace({ availability, prices }: {
+  availability: Promise<PujaRequestState>;
+  prices: ReturnType<typeof getFeaturedShopPrices>;
+}) {
+  const [puja, featuredShopPrices] = await Promise.all([availability, prices]);
+  const availablePujaIds = Object.keys(puja.offers);
+  return (
+    <>
+      {puja.enabled && <KumbhHomePromotion availableIds={availablePujaIds} initialNow={Date.now()} />}
+      <div className="nx-approved-retained">
+        <EditorialHome featuredShopPrices={featuredShopPrices} pujaEnabled={puja.enabled} availablePujaIds={availablePujaIds} />
+      </div>
+    </>
+  );
+}
+
+export default function HomePage() {
+  const availability = getPujaRequestState();
+  const prices = getFeaturedShopPrices();
+
   return (
     <div className="overflow-hidden bg-[var(--nx-bg)] text-[var(--nx-text)]">
-      <ApprovedGalleryHome pujaEnabled={puja.enabled} />
-      {puja.enabled && <KumbhHomePromotion availableIds={Object.keys(puja.offers)} initialNow={Date.now()}/>}
-      <div className="nx-approved-retained">
-        <EditorialHome featuredShopPrices={featuredShopPrices} pujaEnabled={puja.enabled} availablePujaIds={Object.keys(puja.offers)} />
-      </div>
+      <ApprovedGalleryHome pujaLink={
+        <Suspense fallback={<GalleryPujaLink />}>
+          <HomeGalleryPujaLink availability={availability} />
+        </Suspense>
+      } />
+      <Suspense fallback={null}>
+        <HomeMarketplace availability={availability} prices={prices} />
+      </Suspense>
     </div>
   );
 }

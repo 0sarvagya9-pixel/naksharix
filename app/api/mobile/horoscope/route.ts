@@ -36,8 +36,12 @@ export async function GET(request: NextRequest) {
     const currentYear=calendarYearInIndia();
     if(parsed.data.year!==undefined&&Math.abs(parsed.data.year-currentYear)>1&&parsed.data.year!==2027)return fail("Select the previous, current or next calendar year, or the 2027 reference archive.",422);
     const content=period==="yearly"?annualApiContent(parsed.data.year??calendarYearInIndia(),zodiac,locale):getHoroscopeContent(period,zodiac);
+    const contentLocale = period === "yearly" ? locale : "en";
+    const notice = contentLocale === "hi" ? "ये राशि पर आधारित पारंपरिक विचार हैं। ये व्यक्तिगत, स्वास्थ्य, कानूनी या वित्तीय सलाह नहीं हैं।"
+      : contentLocale === "hinglish" ? "Yeh rashi par aadhaarit paramparik vichaar hain. Yeh personal, medical, legal ya financial salah nahi hai."
+      : "Sign-level traditional reflections; not personal, medical, legal or financial advice.";
     return ok({
-      zodiac,period,locale,
+      zodiac,period,locale,contentLocale,
       title: content.title,
       subtitle: content.subtitle,
       overview: content.overview,
@@ -46,7 +50,7 @@ export async function GET(request: NextRequest) {
       luckyNumber: content.luckyNumber,
       luckyColor: content.luckyColor,
       remedy: content.remedy,
-      notice: "Sign-level traditional reflections; not personal, medical, legal or financial advice."
-    },{headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow"}});
+      notice
+    },{headers:{"Content-Language":contentLocale === "hinglish" ? "hi-Latn" : contentLocale,"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow"}});
   } catch (error) { return handleApiError(error); }
 }

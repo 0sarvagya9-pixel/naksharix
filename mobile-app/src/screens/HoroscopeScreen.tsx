@@ -3,22 +3,31 @@ import {ActivityIndicator,Pressable,ScrollView,StyleSheet,Text,View} from "react
 import {getPublicData} from "../config/api";
 import {zodiacSigns,type ZodiacSign} from "../data/zodiac";
 import {colors,sharedStyles as S} from "../ui/theme";
-import {indiaCalendarYear,nativeAnnualYears,nativeHoroscopePath,validateNativeHoroscope,type HoroscopePeriod as Period,type NativeHoroscope as Horoscope} from "../native/horoscope-contract";
+import {annualReadingLocales, type AnnualReadingLocale, indiaCalendarYear,nativeAnnualYears,nativeHoroscopePath,validateNativeHoroscope,type HoroscopePeriod as Period,type NativeHoroscope as Horoscope} from "../native/horoscope-contract";
 const periods:ReadonlyArray<{id:Period,label:string}>=[
   {id:"daily",label:"Today"},{id:"weekly",label:"Week"},
   {id:"monthly",label:"Month"},{id:"yearly",label:"Year"}
 ];
 
+const readingLanguageLabels = { en: "English", hi: "हिन्दी", hinglish: "Hinglish" };
+const annualControls = {
+  en: { language: "Reading language", year: "Reference year", note: "Monthly Jupiter and Saturn reference positions. This is not a personal prediction.", title: "Your guidance", reflection: "Traditional reflection" },
+  hi: { language: "पढ़ने की भाषा", year: "संदर्भ वर्ष", note: "गुरु और शनि की मासिक संदर्भ स्थितियाँ। यह व्यक्तिगत भविष्यवाणी नहीं है।", title: "आपका मार्गदर्शन", reflection: "पारंपरिक चिंतन" },
+  hinglish: { language: "Padhne ki bhasha", year: "Reference saal", note: "Guru aur Shani ki monthly reference positions. Yeh personal prediction nahi hai.", title: "Aapka margdarshan", reflection: "Paramparik chintan" }
+};
 export function HoroscopeScreen(){
   const [sign,setSign]=useState<ZodiacSign>("aries");
   const [period,setPeriod]=useState<Period>("daily");
   const [year,setYear]=useState(()=>indiaCalendarYear());
+  const [readingLocale,setReadingLocale] = useState<AnnualReadingLocale>("en");
+  const locale = period === "yearly" ? readingLocale : "en";
+  const copy = annualControls[locale];
   const years=nativeAnnualYears();
   const [state,setState]=useState<{loading:boolean;data:Horoscope|null;error:string;key:string}>({loading:true,data:null,error:"",key:""});
   const [refresh,setRefresh]=useState(0);
-  const request={sign,period,year},requestKey=nativeHoroscopePath(request)+":"+refresh;
+  const request={sign,period,year,locale},requestKey=nativeHoroscopePath(request)+":"+refresh;
   useEffect(()=>{
-    const controller=new AbortController(),selection={sign,period,year};
+    const controller=new AbortController(),selection={sign,period,year,locale};
     const url=nativeHoroscopePath(selection),key=url+":"+refresh;
     setState({loading:true,data:null,error:"",key});
     getPublicData<unknown>(url,controller.signal)
@@ -31,7 +40,7 @@ export function HoroscopeScreen(){
       .catch(error=>{if(!controller.signal.aborted)
         setState({loading:false,data:null,error:error instanceof Error?error.message:"Service unavailable",key});});
     return()=>controller.abort();
-  },[sign,period,year,refresh]);
+  },[sign,period,year,locale,refresh]);
   const selected=zodiacSigns.find(z=>z.id===sign)!;
   return <ScrollView contentContainerStyle={S.scroll} showsVerticalScrollIndicator={false}>
     <Text style={S.eyebrow}>RASHIFAL • SIGN-LEVEL GUIDANCE</Text>
@@ -43,7 +52,15 @@ export function HoroscopeScreen(){
         <Text style={[S.pillText,p.id===period&&S.pillTextSelected]}>{p.label}</Text>
       </Pressable>)}
     </View>
-    {period==="yearly"?<View style={{gap:8}}><Text style={S.sectionTitle}>Reference year</Text><View style={styles.periods}>{years.map(y=><Pressable key={y} accessibilityRole="button" accessibilityLabel={String(y)+" yearly reference"} accessibilityState={{selected:y===year}} onPress={()=>setYear(y)} style={[S.pill,y===year&&S.pillSelected]}><Text style={[S.pillText,y===year&&S.pillTextSelected]}>{y}</Text></Pressable>)}</View><Text style={S.cardText}>Monthly Jupiter and Saturn reference positions. This is not a personal prediction.</Text></View>:null}
+    {period==="yearly" ? <View style={{gap:8}}>
+      <Text style={S.sectionTitle}>{copy.language}</Text>
+      <View style={styles.periods}>{annualReadingLocales.map(code =>
+        <Pressable key={code} accessibilityRole="button" accessibilityState={{selected:code===readingLocale}}
+          onPress={()=>setReadingLocale(code)} style={[S.pill,code===readingLocale&&S.pillSelected]}>
+          <Text style={[S.pillText,code===readingLocale&&S.pillTextSelected]}>{readingLanguageLabels[code]}</Text>
+        </Pressable>)}
+      </View>
+      <Text style={S.sectionTitle}>{copy.year}</Text><View style={styles.periods}>{years.map(y=><Pressable key={y} accessibilityRole="button" accessibilityLabel={copy.year+" "+y} accessibilityState={{selected:y===year}} onPress={()=>setYear(y)} style={[S.pill,y===year&&S.pillSelected]}><Text style={[S.pillText,y===year&&S.pillTextSelected]}>{y}</Text></Pressable>)}</View><Text style={S.cardText}>{copy.note}</Text></View>:null}
     <View style={styles.signGrid}>
       {zodiacSigns.map(z=><Pressable key={z.id} accessibilityRole="button"
         accessibilityLabel={z.label+" "+z.hindi} accessibilityState={{selected:z.id===sign}}
@@ -72,7 +89,7 @@ export function HoroscopeScreen(){
       </Pressable>
     </View>:state.data?<View style={{gap:13}}>
       <View style={[S.card,{backgroundColor:colors.softGold}]}>
-        <Text style={S.eyebrow}>YOUR GUIDANCE</Text>
+        <Text style={S.eyebrow}>{copy.title}</Text>
         <Text style={S.cardTitle}>{state.data.title||"Zodiac reflection"}</Text>
         <Text style={S.cardText}>{state.data.overview}</Text>
       </View>
@@ -87,11 +104,11 @@ export function HoroscopeScreen(){
         <Text style={S.cardText}>{section.body}</Text>
       </View>)}
       {state.data.remedy?<View style={S.card}>
-        <Text style={S.cardTitle}>Traditional reflection</Text>
+        <Text style={S.cardTitle}>{copy.reflection}</Text>
         <Text style={S.cardText}>{state.data.remedy}</Text>
       </View>:null}
     </View>:null}
-    <Text style={S.disclaimer}>Sign-based interpretations are for reflection. They cannot guarantee medical, relationship, financial or life outcomes.</Text>
+    <Text style={S.disclaimer}>{state.key === requestKey && state.data ? state.data.notice : "Sign-based interpretations are for reflection. They cannot guarantee medical, relationship, financial or life outcomes."}</Text>
   </ScrollView>;
 }
 const styles=StyleSheet.create({

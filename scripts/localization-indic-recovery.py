@@ -1,4 +1,4 @@
-"""Isolated public-source draft inference for all three missing scheduled languages.
+"""Isolated public-source draft inference for scheduled Indic languages.
 
 Model: IndicTrans2 English-to-Indic distilled 200M, MIT (Gala et al., TMLR 2023).
 CTranslate2 int8 conversion is public model data, not remote executable code.
@@ -24,7 +24,10 @@ HASHES = {
 }
 TARGETS = {"brx": ("brx_Deva", 0x0900, 0x097F),
            "sat": ("sat_Olck", 0x1C50, 0x1C7F),
-           "mni": ("mni_Mtei", 0xABC0, 0xABFF)}
+           "mni": ("mni_Mtei", 0xABC0, 0xABFF),
+           "doi": ("doi_Deva", 0x0900, 0x097F),
+           # Explicit fallback retains the existing product's Devanagari Konkani mapping.
+           "kok": ("gom_Deva", 0x0900, 0x097F)}
 SPEC = importlib.util.spec_from_file_location("offline_mt", Path(__file__).with_name("localization-offline-mt.py"))
 base = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(base)
@@ -49,6 +52,30 @@ def validated(unit, result, code):
         return "MIXED_OR_WRONG_SCRIPT"
     return None
 
+def require_target(vocabulary, tag):
+    if not isinstance(vocabulary, (list, dict)) or tag not in vocabulary:
+        raise RuntimeError("Indic target is missing from the model source vocabulary: " + tag)
+
+def direct_translator(model):
+    """Run the verified model directly for an English to Devanagari target."""
+    import ctranslate2
+    import sentencepiece
+
+    source = sentencepiece.SentencePieceProcessor(model_file=str(model/"model.SRC"))
+    target = sentencepiece.SentencePieceProcessor(model_file=str(model/"model.TGT"))
+    engine = ctranslate2.Translator(str(model),device="cpu",compute_type="int8",intra_threads=2,inter_threads=1)
+
+    def translate(texts, *, tgt):
+        if not tgt.endswith("_Deva"):
+            raise ValueError("The direct adapter only supports Devanagari targets")
+        tokens=[["eng_Latn",tgt,*source.encode(text,out_type=str)] for text in texts]
+        if any(len(text)>512 for text in tokens):
+            raise ValueError("A source exceeds the direct adapter token limit")
+        results=engine.translate_batch(tokens,beam_size=5,max_input_length=512,max_decoding_length=384)
+        return [target.decode(result.hypotheses[0]).strip() for result in results]
+
+    return translate
+
 def self_test():
     assert validated({"source":"Choose your language"}, "ᱟᱹᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱵᱟᱪᱷᱟᱣ ᱢᱮ", "sat") is None
     assert validated({"source":"Choose your language"}, "ᱟᱹᱢᱟᱜ বাংলা", "sat") == "MIXED_OR_WRONG_SCRIPT"
@@ -58,7 +85,18 @@ def self_test():
     assert validated({"source":"Zodiac sign"}, "ᱡᱳᱰᱤᱠଃ", "sat") == "MIXED_OR_WRONG_SCRIPT"
     assert validated({"source":"Choose language"}, "ꯂꯣꯟा", "mni") == "MIXED_OR_WRONG_SCRIPT"
     assert validated({"source":"Choose language"}, "गावनि रावखौ", "brx") is None
-    print("INDIC_SCRIPT_VALIDATION_PASS 8/8")
+    assert validated({"source":"Choose your language"}, "अपनी भाशा चुनो", "doi") is None
+    assert validated({"source":"Choose your language"}, "अपनी বাংলা चुनो", "doi") == "MIXED_OR_WRONG_SCRIPT"
+    assert validated({"source":"Pay {amount} INR"}, "{amount} INR दित्ते जाओ", "doi") is None
+    assert validated({"source":"Choose language"}, "भास वेंचात", "kok") is None
+    require_target(["eng_Latn", "doi_Deva"], "doi_Deva")
+    try:
+        require_target(["eng_Latn", "hin_Deva"], "doi_Deva")
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("The model must explicitly support Dogri")
+    print("INDIC_SCRIPT_VALIDATION_PASS 14/14")
 
 def main():
     p=argparse.ArgumentParser()
@@ -66,6 +104,8 @@ def main():
     p.add_argument("--out")
     p.add_argument("--corpus")
     p.add_argument("--seed-dir")
+    p.add_argument("--model-dir", type=Path, help="Use a local copy of the same checksum-pinned model")
+    p.add_argument("--direct-ct2", action="store_true", help="Use the local CTranslate2 adapter for an explicit Devanagari locale")
     p.add_argument("--locale", choices=sorted(TARGETS))
     p.add_argument("--max-units", type=int, default=300)
     p.add_argument("--seconds", type=int, default=900)
@@ -75,6 +115,8 @@ def main():
         return
     if not a.out or not 28 <= a.max_units <= 3000 or not 30 <= a.seconds <= 1800:
         p.error("bounded output and inference limits required")
+    if a.direct_ct2 and (not a.model_dir or not a.locale or not TARGETS[a.locale][0].endswith("_Deva")):
+        p.error("direct CTranslate2 inference needs a local model and one explicit Devanagari locale")
     core=base.read("lib/localization/core-language-packs.json")
     zodiac=base.read("lib/localization/zodiac-language-packs.json")
     units=base.load_units(core,zodiac,a.corpus)
@@ -85,20 +127,32 @@ def main():
     receipt={"schemaVersion":1,"model":MODEL,"revision":REV,"license":"MIT",
              "sourceSha256":digest,"providerCalls":0,"nativeReviewPassed":0,
              "releaseAuthorized":False,"results":[],"status":"STARTED"}
+    receipt["adapter"]="DIRECT_CT2_ENGLISH_DEVANAGARI" if a.direct_ct2 else "BHASHANTAR"
+    if a.corpus:
+        receipt["corpusSha256"]=base.read(a.corpus)["corpusSha256"]
     base.write(out/"receipt.json",receipt)
-    from huggingface_hub import snapshot_download
-    model=Path(snapshot_download(MODEL,revision=REV,allow_patterns=list(HASHES)+[
-        "config.json","source_vocabulary.json","target_vocabulary.json","LICENSE","provenance.json"],token=False,max_workers=2))
+    model=a.model_dir
+    if model is None:
+        from huggingface_hub import snapshot_download
+        model=Path(snapshot_download(MODEL,revision=REV,allow_patterns=list(HASHES)+[
+            "config.json","source_vocabulary.json","target_vocabulary.json","LICENSE","provenance.json"],token=False,max_workers=2))
     for name,expected in HASHES.items():
         if base.sha_file(model/name)!=expected:
             raise RuntimeError("Indic model checksum mismatch: "+name)
+    requested=[a.locale] if a.locale else ["brx","sat","mni","doi"]
+    targets=[(code,TARGETS[code][0]) for code in requested]
+    vocabulary=base.read(model/"source_vocabulary.json")
+    for _,tag in targets:
+        require_target(vocabulary,tag)
     # Bind the adapter to the already checksum-verified local snapshot.
     os.environ["BHASHANTAR_MODEL"] = str(model.resolve())
     os.environ["HF_HUB_OFFLINE"] = "1"
-    from bhashantar import translate
+    if a.direct_ct2:
+        translate=direct_translator(model.resolve())
+    else:
+        from bhashantar import translate
     deadline=time.monotonic()+a.seconds
-    for code,(tag,_,_) in TARGETS.items():
-        if a.locale and code != a.locale: continue
+    for code,tag in targets:
         rejected=[];file=out/(code+".json")
         previous=base.read(file) if file.is_file() else {}
         seed_path=Path(a.seed_dir)/(code+".json") if a.seed_dir else None
@@ -112,11 +166,15 @@ def main():
         reused=len(entries)
         conflicts=seed.get("conflicts",{}) if seed.get("locale")==code and seed.get("releaseAuthorized") is False else {}
         blocked={uid for uid,row in conflicts.items() if uid in by_id and isinstance(row,dict) and row.get("sourceSha256")==by_id[uid]["sourceSha256"]}
-        missing=base.unique_missing(units,entries,blocked)[:a.max_units]
+        prior_rejections={row["id"] for row in previous.get("rejected",[]) if isinstance(row,dict) and "id" in row} if previous.get("sourceSha256")==digest else set()
+        missing=base.unique_missing(units,entries,blocked,prior_rejections)[:a.max_units]
         def save():
-            base.write(file,{"schemaVersion":1,"locale":code,"sourceSha256":digest,
+            evidence={"schemaVersion":1,"locale":code,"sourceSha256":digest,"targetTag":tag,
                 "model":MODEL,"revision":REV,"entries":entries,"rejected":rejected,
-                "complete":len(entries)==len(units),"releaseAuthorized":False})
+                "complete":len(entries)==len(units),"releaseAuthorized":False,"adapter":receipt["adapter"]}
+            if a.corpus:
+                evidence["corpusSha256"]=receipt["corpusSha256"]
+            base.write(file,evidence)
         for start in range(0,len(missing),8):
             if time.monotonic()>=deadline:break
             batch=missing[start:start+8]
@@ -174,7 +232,7 @@ def main():
                 del entries[k]
                 rejected.append({"id":k,"reason":"DUPLICATE_ZODIAC_LABEL"})
         save()
-        result={"locale":code,"generated":len(entries),"reused":reused,"rejected":len(rejected),"retryAttempts":retry_attempts,"requestedUnits":len(units),"unresolved":len(units)-len(entries),"status":"DRAFT_ONLY"}
+        result={"locale":code,"targetTag":tag,"generated":len(entries),"reused":reused,"rejected":len(rejected),"retryAttempts":retry_attempts,"requestedUnits":len(units),"unresolved":len(units)-len(entries),"status":"DRAFT_ONLY"}
         receipt["results"].append(result);base.write(out/"receipt.json",receipt)
         print(json.dumps(result,ensure_ascii=False),flush=True)
     receipt["status"]="BOUNDED_RUN_FINISHED"

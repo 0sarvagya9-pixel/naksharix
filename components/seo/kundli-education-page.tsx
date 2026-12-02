@@ -37,13 +37,14 @@ export function KundliEducationPage({ locale }: { locale: KundliGuideLanguage })
           </nav>
           {!isIndexable ? <p role="note" className="mb-6 rounded-lg border p-4 text-sm">Translation preview; native editorial review is pending.</p> : null}
           <header>
-            <p className="text-sm font-semibold uppercase tracking-wide text-[#FFD700]">NAKSHARIX · Kundli learning</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-[#FFD700]">{locale === "hi" ? "NAKSHARIX · वैदिक ज्ञान" : "NAKSHARIX · Kundli learning"}</p>
             <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-5xl">{page.heading}</h1>
             <p className="mt-5 max-w-4xl text-lg leading-8 naksh-muted-text">{page.intro}</p>
           </header>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild><Link href="/kundli">{page.cta}</Link></Button>
-            <Button asChild variant="outline"><Link href="/kundli-matching">{page.matching}</Link></Button>
+            {locale === "hi" && <Button asChild variant="outline"><Link href="/hi/free-kundli">फ्री जन्म कुंडली</Link></Button>}
+            <Button asChild variant="outline"><Link href={locale === "hi" ? "/hi/kundli-milan" : "/kundli-matching"}>{page.matching}</Link></Button>
           </div>
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {page.sections.map(([heading, body]) => (
@@ -54,7 +55,7 @@ export function KundliEducationPage({ locale }: { locale: KundliGuideLanguage })
             ))}
           </div>
           <section className="mt-12">
-            <h2 className="text-2xl font-bold">FAQ</h2>
+            <h2 className="text-2xl font-bold">{locale === "hi" ? "जन्म कुंडली से जुड़े सामान्य सवाल" : "FAQ"}</h2>
             <div className="mt-5 grid gap-4">
               {page.faq.map(([question, answer]) => (
                 <div key={question} className="rounded-lg border border-[#D4AF37]/20 bg-[#061D3C]/70 p-5">

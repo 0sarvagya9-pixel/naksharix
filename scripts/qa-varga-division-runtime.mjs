@@ -81,3 +81,25 @@ console.log("VARGA_DIVISION_RUNTIME_PASS="+JSON.stringify({placements,boundaries
  assert.ok(premiumSource.includes("const absoluteLongitude = longitudes[planet];")&&premiumSource.includes("absoluteLongitude: ascendantLongitude"));
  console.log("P0_UNROUNDED_COORDINATES_AND_PADA_PASS "+JSON.stringify({arcsecondCases,nearBoundaries,specialCases:3,sourceContracts:2}));
 }
+
+{
+ const {nakshatraFromLongitude}=require("@/lib/astrology/own-engine/nakshatra");
+ const {shatabhishaPadas,shatabhishaDashaLord}=require("@/lib/nakshatra/shatabhisha-guide");
+ const boundaryLabels=["6°40′","10°00′","13°20′","16°40′","20°00′"];
+ const mansions=[
+  {name:"Dhanishta",pada:4},
+  ...[1,2,3,4].map(pada=>({name:"Shatabhisha",pada})),
+  {name:"Purva Bhadrapada",pada:1}
+ ];
+ assert.equal(shatabhishaDashaLord,"Rahu");
+ assert.equal(shatabhishaPadas.length,4);
+ for(const [index,row] of shatabhishaPadas.entries()){
+  assert.equal(row.start,boundaryLabels[index]);
+  assert.equal(row.end,boundaryLabels[index+1]);
+  assert.deepEqual(nakshatraFromLongitude(row.startLongitude-1e-8),mansions[index]);
+  assert.deepEqual(nakshatraFromLongitude(row.startLongitude),mansions[index+1]);
+  assert.deepEqual(nakshatraFromLongitude(row.endLongitude-1e-8),mansions[index+1]);
+  assert.deepEqual(nakshatraFromLongitude(row.endLongitude),mansions[index+2]);
+ }
+ console.log("SHATABHISHA_GUIDE_BOUNDARIES=PASS");
+}

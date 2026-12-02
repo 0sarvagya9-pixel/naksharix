@@ -1,4 +1,4 @@
-import { kundliGuideLanguages, kundliGuidePath, indexableKundliGuideLanguages } from "@/lib/kundli-education";
+import { kundliGuideLanguages, kundliGuidePath, indexableKundliGuideLanguages } from "@/lib/kundli-guide-routes";
 
 /** Only actual, published translations may be listed as hreflang alternates. */
 export const publishedSeoPairs = [

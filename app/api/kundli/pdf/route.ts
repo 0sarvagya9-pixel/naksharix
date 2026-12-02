@@ -51,7 +51,8 @@ export async function POST(request:NextRequest){
   language=readLanguageFromRequest(request,body.language??reportPayload.language);
   // Public free PDFs may be reused only for the entire identical payload.
   // Never consult the old caller-controlled hash cache; never cache a paid PDF.
-  const key=body.pdfType==="FREE"?pdfCacheKey("v2:"+createHashKey(reportPayload)+":"+language,"FREE"):null;
+  const version=language==="hi"?"v3:":"v2:";
+  const key=body.pdfType==="FREE"?pdfCacheKey(version+createHashKey(reportPayload)+":"+language,"FREE"):null;
   if(key){const cached=await cacheGet<string>(key);if(cached)return pdfResponse(Buffer.from(cached,"base64"),"FREE");}
   const data=normalizeKundliPdfData(reportPayload as unknown as KundliReport);
   const buffer=await renderBundledKundliPdf(data,language,body.pdfType);

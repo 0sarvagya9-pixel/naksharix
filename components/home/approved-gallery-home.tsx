@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { useLanguage } from "@/components/language-provider";
 import { usePublicCopy } from "@/components/localized-public-copy";
 import Link from "next/link";
@@ -55,7 +56,14 @@ const cards = [
   },
 ];
 
-export function ApprovedGalleryHome({ pujaEnabled }: { pujaEnabled: boolean }) {
+type PujaLinkLabel = "Puja & Traditions" | "Check Puja availability" | "Puja services · Coming Soon";
+
+export function GalleryPujaLink({ label = "Puja & Traditions" }: { label?: PujaLinkLabel }) {
+  const {tx} = usePublicCopy();
+  return <Link href="/pujas" className="underline underline-offset-4">{tx(label)}</Link>;
+}
+
+export function ApprovedGalleryHome({ pujaLink }: { pujaLink: ReactNode }) {
   const {preview}=useLanguage();
   const {tx,attrs}=usePublicCopy();
   return (
@@ -89,7 +97,7 @@ export function ApprovedGalleryHome({ pujaEnabled }: { pujaEnabled: boolean }) {
         </nav>
         <nav aria-label={tx("Explore personal services")} className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
           <Link href="/reports" className="underline underline-offset-4">{tx("Compare personalized reports")}</Link>
-          <Link href="/pujas" className="underline underline-offset-4">{tx(pujaEnabled ? "Check Puja availability" : "Puja services · Coming Soon")}</Link>
+          {pujaLink}
           <Link href="/consultation" className="underline underline-offset-4">{tx("Check astrologer availability")}</Link>
         </nav>
         <section className="nx-a-section" aria-labelledby="nx-a-services">

@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import {inScopeLanguageRegistry,deferredLanguageCodes,languageRegistry} from "../lib/global-languages.mjs";
-const special=new Set(["en","hinglish","brx","sat","mni"]);
+const indicTargets=new Set(["brx","sat","mni","doi"]);
+const special=new Set(["en","hinglish",...indicTargets]);
 const standard=inScopeLanguageRegistry.filter(x=>!special.has(x.code));
-const indic=inScopeLanguageRegistry.filter(x=>["brx","sat","mni"].includes(x.code));
+const indic=inScopeLanguageRegistry.filter(x=>indicTargets.has(x.code));
 const shards=[];
 for(let i=0;i<standard.length;i+=9){
  const codes=standard.slice(i,i+9).map(x=>x.code);

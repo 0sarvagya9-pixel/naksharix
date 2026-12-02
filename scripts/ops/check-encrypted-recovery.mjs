@@ -7,6 +7,17 @@ export async function checkEncryptedRecovery(fetcher=fetch,now=Date.now()){
     response=await fetcher(RECOVERY_URL,{cache:"no-store",redirect:"manual",
       signal:AbortSignal.timeout(20000),headers:{"User-Agent":"Naksharix-Encrypted-Recovery-Watch/1.0"}});
   }catch{return {passed:false,reason:"FETCH_UNAVAILABLE"};}
+  if(response.status===503){
+    // These are the three public, bounded failure states of /api/ops/backup-status.
+    // Keep unrecognized status bodies private, including any upstream error text.
+    const payload=await response.json().catch(()=>null);
+    const reason=payload?.data?.reason;
+    if(payload?.data?.operational===false){
+      if(reason==="fresh_verified_receipt_missing")return {passed:false,reason:"FRESH_VERIFIED_RECEIPT_MISSING"};
+      if(reason==="protected_setup_missing")return {passed:false,reason:"PROTECTED_SETUP_MISSING"};
+      if(reason==="backup_status_unavailable")return {passed:false,reason:"BACKUP_STATUS_UNAVAILABLE"};
+    }
+  }
   if(response.status!==200)return {passed:false,reason:"STATUS_"+response.status};
   let data;
   try{data=(await response.json()).data;}catch{return {passed:false,reason:"INVALID_JSON"};}

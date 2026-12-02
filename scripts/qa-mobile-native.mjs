@@ -57,6 +57,16 @@ for(const v of [null,{},[],{...valid,zodiac:"taurus"},{...valid,period:"monthly"
 check(validateNativeHoroscope(valid,{...selection,year:2026})===null);
 const daily={...valid,period:"daily",luckyNumber:"1",luckyColor:"Gold",sections:[{title:"Work",body:"Reflection"}],annualGuide:undefined};
 check(validateNativeHoroscope(daily,{...selection,period:"daily"})!==null);
+for (const locale of ["en", "hi", "hinglish"]) {
+  const request = {...selection, locale};
+  check(new URL(nativeHoroscopePath(request), "https://example.invalid").searchParams.get("locale") === locale);
+  check(validateNativeHoroscope({...valid, locale, contentLocale:locale}, request) !== null);
+  if (locale !== "en") {
+    check(validateNativeHoroscope(valid, request) === null);
+    check(validateNativeHoroscope({...valid, locale, contentLocale:"en"}, request) === null);
+  }
+}
+assert.throws(() => nativeHoroscopePath({...selection, locale:"unknown"}));
 const horoscopeScreen=fs.readFileSync("mobile-app/src/screens/HoroscopeScreen.tsx","utf8");
 check(horoscopeScreen.includes("nativeAnnualYears()")&&horoscopeScreen.includes("validateNativeHoroscope(result,selection)")&&horoscopeScreen.includes("state.key!==requestKey")&&!horoscopeScreen.includes("2026 yearly themes"));
 console.log("MOBILE_ANNUAL_SELECTION_CONTRACT_PASS "+JSON.stringify({checks:annualChecks,scope:"native client year selection, exact response validation, stale result rejection; no physical-device claim"}));

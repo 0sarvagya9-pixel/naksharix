@@ -2,11 +2,14 @@
 
 import json
 from pathlib import Path
+from hashlib import sha256
 import sqlite3
 import tempfile
 import unittest
 
 from attach_external_labels import validated_rows
+from attach_cldr_zodiac import direct_names
+from attach_localized_draft_terms import editorial_intent_matches
 from keyword_inventory import (
     SCHEMA, ingest, normal_form, prepare_inventory, read_records, report, write_chunk,
 )
@@ -115,6 +118,38 @@ class KeywordInventoryTest(unittest.TestCase):
             "invalid_entity_revision": 1, "unresolved_wikidata_provenance": 1,
         })
         self.assertEqual(self.connection.execute("SELECT count(*) FROM keyword").fetchone()[0], 0)
+
+    def test_cldr_uses_only_direct_default_approved_zodiac_short_names(self):
+        xml = """<ldml><annotations>
+        <annotation cp="♈">zodiac | ram</annotation>
+        <annotation cp="♈" type="tts">मेष</annotation>
+        <annotation cp="♉" type="tts">↑↑↑</annotation>
+        <annotation cp="♊" type="tts" draft="provisional">Draft</annotation>
+        <annotation cp="♋" type="tts" alt="variant">Alternative</annotation>
+        <annotation cp="☀" type="tts">Sun</annotation>
+        </annotations></ldml>"""
+        self.assertEqual(direct_names(xml), {"♈": "मेष"})
+
+    def test_editorial_queries_require_exact_source_file_hash_and_unique_topic(self):
+        phrase = "What is Lagna?"
+        digest = sha256(phrase.encode()).hexdigest()
+        unit = {"id": "authored.example", "source": phrase, "sourceSha256": digest, "sourceRef": "lib/guides.ts:2"}
+        packed = json.dumps([unit], ensure_ascii=False, separators=(",", ":")).encode()
+        corpus = {"units": [unit], "corpusSha256": sha256(packed).hexdigest(), "sourceHashes": self.source_digests}
+        en = {unit["id"]: {"text": phrase, "sourceSha256": digest, "reviewStatus": "SOURCE"}}
+        item = {**candidate(phrase), "kind": "question"}
+        self.snapshot["candidates"].append(item)
+        def run():
+            return editorial_intent_matches(self.snapshot, en, corpus, corpus["corpusSha256"])
+        self.assertEqual(run(), {unit["id"]: ("guide", phrase, digest)})
+        corpus["sourceHashes"] = {"lib/guides.ts": "obsolete"}
+        self.assertEqual(run(), {})
+        corpus["sourceHashes"] = self.source_digests
+        self.snapshot["candidates"].append({**item, "topic": "tool"})
+        self.assertEqual(run(), {})
+        unit["source"] = "Revised question?"
+        with self.assertRaisesRegex(ValueError, "source units"):
+            run()
 
 
 if __name__ == "__main__":

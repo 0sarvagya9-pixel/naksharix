@@ -4,6 +4,7 @@ import { z } from "zod";
 import { fail, handleApiError, ok, validateJson } from "@/lib/api";
 import { getCurrentUser } from "@/lib/auth/jwt";
 import { canBypassPayment } from "@/lib/auth/permissions";
+import { readLanguageFromRequest } from "@/lib/server-language";
 import { sendConsultationBookingEmail } from "@/lib/consultations/booking-email";
 import { prisma } from "@/lib/db";
 import { hasConsultationConflict, lockConsultationCalendar } from "@/lib/consultations/booking-conflicts";
@@ -122,7 +123,8 @@ export async function POST(request: NextRequest) {
         astrologerName: profile.displayName,
         bookingId: booking.id,
         scheduledAt: booking.scheduledAt,
-        paymentRequired: !adminBypass
+        paymentRequired: !adminBypass,
+        locale: readLanguageFromRequest(request)
       });
       emailSent = delivery.sent;
       if (!delivery.sent) {

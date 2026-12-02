@@ -79,7 +79,7 @@ export const horoscopePageConfig: Record<HoroscopePageKind, {
     titles: { en: "Weekly Love Horoscope", hi: "साप्ताहिक प्रेम राशिफल", hinglish: "Weekly Love Horoscope" },
     subtitles: { en: "Relationship-focused weekly guidance for your zodiac/rashi.", hi: "आपकी राशि के लिए संबंध-केंद्रित साप्ताहिक मार्गदर्शन।", hinglish: "Aapki rashi ke liye relationship-focused weekly guidance." },
     selectorLabel: { en: "Select zodiac/rashi", hi: "राशि चुनें", hinglish: "Rashi select karein" },
-    metadata: { title: "Weekly Love Horoscope | Naksharix", description: "Read weekly love horoscope guidance for singles, couples, emotional clarity, communication, and practical relationship care.", keywords: ["Weekly Love Horoscope", "Love Horoscope"] }
+    metadata: { title: "Weekly Love Horoscope | Naksharix", description: "Read your love horoscope this week by zodiac sign. Explore relationship themes for singles and couples and choose a practical prompt for a conversation.", keywords: ["Weekly Love Horoscope", "Love Horoscope"] }
   },
   "yearly-2026": {
     path: "/yearly-horoscope-2026",
