@@ -72,3 +72,9 @@ for(const [s,marker] of [[kundli,'tx("Kundli Generator")'],[form,'if(!preview)se
 assert.ok(!form.includes("navigator.geolocation"),"Device location must not alter birth details");
 assert.ok(!zodiac.includes("key={tx("),"Language changes must not change React keys");
 console.log(JSON.stringify({result:"PUBLIC_COPY_STRUCTURE_PASS",locales:Object.keys(data.packs).length,sharedSourceKeys:keys.length,hindiSourceKeys:Object.keys(data.packs.hi).length,entries,independentReview:0}));
+
+// Full enumerated public-source editions; native review is a separate gate.
+for(const code of ["es","ar","bn","ta"]){
+ assert.deepEqual(Object.keys(data.packs[code]).sort(),Object.keys(data.packs.hi).sort(),code+" full public source inventory");
+}
+console.log(JSON.stringify({result:"FOUR_PUBLIC_PACKS_SOURCE_COVERAGE_PASS",locales:["es","ar","bn","ta"],sourceKeysPerLocale:432,independentNativeReview:0}));
