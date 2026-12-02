@@ -9,7 +9,7 @@
   "entries": {
     "report.delivery.refunded": {
       "sourceSha256": "8f6f7b85f26ce68513186bf0cca329c5f07a9502f8ecb423ae649c5c6ec5ac67",
-      "text": "اس خریداری کی رقم واپس کر دی گئی ہے۔ اب بامعاوضہ پی ڈی ایف تک رسائی دستیاب نہیں ہے۔",
+      "text": "اس خریداری کی رقم واپس کر دی گئی ہے۔ اب بامعاوضہ PDF تک رسائی دستیاب نہیں ہے۔",
       "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
     },
     "ai.membership.pendingCredit": {

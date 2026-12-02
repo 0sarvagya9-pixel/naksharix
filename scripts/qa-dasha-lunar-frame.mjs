@@ -26,6 +26,15 @@ const {calculateInternalChart} = require("@/lib/astrology/premium-engine/chart")
 const {calculateVimshottariDasha,resolveDashaBirthInstant} = require("@/lib/astrology/core-calculations");
 const {lahiriAyanamsa} = require("@/lib/astrology/own-engine/zodiac");
 const {meanLahiriOfDate,terrestrialTimeForCivilEphemeris} = require("@/lib/astrology/own-engine/lahiri-reference");
+const {nearbyLunarBoundary} = require("@/lib/astrology/own-engine/nakshatra");
+for (let sector = 0; sector < 108; sector++) {
+  const boundary = sector * 10 / 3;
+  for (const distance of [-0.0019, 0, 0.0019]) {
+    assert.equal(nearbyLunarBoundary(boundary + distance), sector % 4 === 0 ? "nakshatra" : "pada");
+  }
+  for (const distance of [-0.0021, 0.0021]) assert.equal(nearbyLunarBoundary(boundary + distance), undefined);
+}
+for (const invalid of [undefined, NaN, Infinity]) assert.equal(nearbyLunarBoundary(invalid), undefined);
 const fixture = JSON.parse(fs.readFileSync(new URL("../fixtures/astrology/independent-dasha-lunar-frames.json",import.meta.url)));
 const signedDegrees = (a,b) => ((a-b+540)%360)-180;
 const DAY = 86400000;

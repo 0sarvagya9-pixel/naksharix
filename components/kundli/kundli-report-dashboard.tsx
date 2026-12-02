@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { CalendarDays, Clock, MapPin, Moon, Sparkles, Star, Sun, Sunrise, Sunset } from "lucide-react";
+import { LunarBoundaryNotice } from "@/components/kundli/lunar-boundary-notice";
 import { NorthIndianChart } from "@/components/kundli/north-indian-chart";
 import { useLanguage } from "@/components/language-provider";
 import { translateAstroValue, translatePlanet, translateSign, type AstroValueCategory, type ChartHouse, type ChartLanguage, type ChartType } from "@/lib/kundli/chart-mapping";
@@ -11,6 +12,7 @@ type PlanetPosition = {
   sign?: string;
   house?: number;
   degree?: number;
+  absoluteLongitude?: number;
   nakshatra?: string;
   pada?: number;
   dignity?: string;
@@ -78,6 +80,7 @@ export function KundliReportDashboard({ report, language }: { report: DashboardR
           <div>
             <PanelTitle title={labels.rightPanel} />
             <BirthPanchangPanel report={report} labels={labels} fallback={fallback} language={language} />
+            <LunarBoundaryNotice longitude={report.planetPositions?.find(planet => planet.planet === "Moon")?.absoluteLongitude} locale={language} />
           </div>
         </div>
       </div>

@@ -69,6 +69,34 @@ export function captureAuthoritativeTables(read,add,addSeed){
    emit(prefix+"."+key,file,variable,key,val);
   }
  }
+ byKey("account.workspace","lib/account/workspace-copy.ts","words",true);
+ byKey("account.role","lib/account/workspace-copy.ts","roles",true);
+ byKey("account.reportState","lib/account/workspace-copy.ts","reportStatuses",true);
+ byKey("admin.catalogue","lib/admin/catalogue-copy.ts","text",true);
+ byKey("admin.editorial","lib/admin/editorial-copy.ts","messages",true);
+ byKey("admin.fulfilment","lib/admin/fulfilment-copy.ts","messages",true);
+ byKey("admin.reportOperations","lib/admin/report-operations-copy.ts","words",true);
+ byKey("admin.operations","lib/admin/operations-control-copy.ts","text",true);
+ byKey("consultation.booking","lib/consultations/customer-copy.ts","messages",true);
+ byKey("package.customer","lib/digital-packages/customer-copy.ts","messages",true);
+ byKey("package.title","lib/digital-packages/customer-copy.ts","titles",true);
+ byKey("package.description","lib/digital-packages/customer-copy.ts","descriptions",true);
+ byKey("package.status","lib/digital-packages/customer-copy.ts","status",true);
+ byKey("package.item","lib/digital-packages/customer-copy.ts","items",true);
+ byKey("expert.operations","lib/expert-services/operations-copy.ts","words",true);
+ byKey("learning.customer","lib/learning/course-customer-copy.ts","copy",true);
+ byKey("payment.customer","lib/payments/customer-copy.ts","dictionary",true);
+ byKey("payment.state","lib/payments/customer-copy.ts","statuses",true);
+ byKey("payment.purpose","lib/payments/customer-copy.ts","purposes",true);
+ byKey("notice.customer","lib/ui/notification-copy.ts","dictionary",true);
+ byKey("support.workspace","lib/support/ui-copy.ts","messages",true);
+ byLocale("birth.boundary","components/kundli/lunar-boundary-notice.tsx","messages");
+ byLocale("auth.form","lib/auth/auth-form-copy.ts","authFormCopy");
+ byLocale("auth.page","lib/auth/auth-page-copy.ts","authPageCopy");
+ byLocale("auth.recovery","lib/auth/password-recovery-copy.ts","passwordRecoveryCopy");
+ byLocale("auth.professional","lib/auth/professional-application-copy.ts","professionalApplicationCopy");
+ byLocale("auth.verify","lib/auth/verification-copy.ts","verificationCopy");
+ byKey("admin.finance","lib/admin/finance-copy.ts","words",true);
  byKey("admin.overview","lib/admin/overview-copy.ts","words",true);
  byKey("system.error","app/error.tsx","messages",true);
  byLocale("pdf.kundliServer","lib/pdf/kundli-renderer.ts","labels");
