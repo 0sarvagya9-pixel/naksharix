@@ -196,9 +196,14 @@ assert.ok(reportDetails.includes('productUrl={publicReportUrl} kind="report"') &
   reportDetails.includes('href="/blog/personalized-astrology-report-delivery-guide"'),
   "Missing public-only report referral or buyer guidance");
 const relatedShop=read("app/shop/[slug]/page.tsx");
-assert.ok(relatedShop.includes('item.status === "active"') && relatedShop.includes("Number.isSafeInteger(item.unitPricePaise)") &&
-  relatedShop.includes("Compare other spiritual products") && relatedShop.includes("Each item is optional"),
-  "Related products must use the current active priced catalogue");
+const shopCopy=read("lib/shop/storefront-copy.ts");
+const catalogueSource=read("lib/manual-catalogue.ts");
+const orderablePredicate=catalogueSource.split("export function isOrderableShopProduct(")[1]?.split("export function")[0]??"";
+assert.ok(relatedShop.includes("catalogue.products.filter(item => item.id !== product.id && isOrderableShopProduct(item))") &&
+  orderablePredicate.includes('product.status==="active"') && orderablePredicate.includes("Number.isSafeInteger(product.unitPricePaise)") &&
+  orderablePredicate.includes("!hasConceptReferenceImage(product)") && orderablePredicate.includes("validMerchantListing(product.merchantListing)") &&
+  relatedShop.includes("copy.compare") && relatedShop.includes("copy.compareNote") && shopCopy.includes("Compare other spiritual products") && shopCopy.includes("Each item is optional"),
+  "Related products must use the current active priced and purchase-qualified catalogue; optional localized disclosure required");
 assert.ok(read("components/analytics-preferences.tsx").includes("reportLink ? 'report_cta_clicked' : 'cta_link'") &&
   read("components/analytics-preferences.tsx").includes("choice!=='granted'"),
   "Public sales CTA counts must retain optional analytics consent");

@@ -1,130 +1,58 @@
 "use client";
-
-import { useMemo, useState } from "react";
+import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import { ResilientShopPhoto } from "@/components/shop/resilient-shop-photo";
-import { PackageSearch, Search, Sparkles, ShoppingBag } from "lucide-react";
-import { AddToCartButton } from "@/components/shop/quote-cart-controls";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Section } from "@/components/section";
-import { useLanguage } from "@/components/language-provider";
-import { categoryLabel, shopCategories, type ShopProduct } from "@/lib/manual-catalogue";
-
-export function ShopComingSoonContent({ initialProducts }: { initialProducts: ShopProduct[] }) {
-  const { locale } = useLanguage();
-  const labels = shopLabels(locale);
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("all");
-
-  const products = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return initialProducts.filter((product) => {
-      if (product.status !== "active") return false;
-      const categoryMatch = category === "all" || product.category === category;
-      const text = `${product.name[locale]} ${product.shortDescription[locale]} ${product.purpose} ${product.tags.join(" ")}`.toLowerCase();
-      return categoryMatch && (!needle || text.includes(needle));
-    });
-  }, [category, initialProducts, locale, query]);
-
-  return (
-    <div className="inner-page-shell star-field min-h-screen bg-[#fffaf3]">
-      <Section>
-        <div className="nx-gallery-shop-intro">
-          <p>BROWSE BY INTENTION &amp; CATEGORY</p>
-          <h1>{labels.title}</h1>
-          <h2>{locale === "hi" ? "आध्यात्मिक वस्तुएँ देखें" : "Discover spiritual essentials"}</h2>
-          <a href="#shop-information">Buying guidance</a>
-        </div>
-        <div id="catalogue" className="mt-8 rounded-2xl border border-[#ecd7c3] bg-white p-4">
-          <div className="grid gap-3 md:grid-cols-[1fr_240px]">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94a3b8]" />
-              <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={labels.searchPlaceholder} className="border-[#ecd7c3] bg-white pl-9 text-[#402831]" />
-            </div>
-            <select aria-label={labels.categoryLabel} value={category} onChange={(event) => setCategory(event.target.value)} className="h-10 rounded-md border border-[#ecd7c3] bg-white px-3 text-sm text-[#402831]">
-              <option value="all">{labels.allCategories}</option>
-              {shopCategories.map((item) => <option key={item.key} value={item.key}>{item[locale]}</option>)}
-            </select>
-          </div>
-        </div>
-
-        <p className="mt-4 text-xs leading-5 text-[#665968]">Images are for reference; please check item details before ordering.</p>
-        <div className="nx-gallery-shop-grid mt-6 grid grid-cols-2 gap-3 xl:grid-cols-4">
-          {products.map((product) => (
-            <Card key={product.id} className="inner-card flex h-full flex-col transition hover:-translate-y-1 hover:border-[#dca956]/50">
-              <CardContent className="flex h-full flex-col p-6">
-                <div className="mb-5 overflow-hidden rounded-xl border border-[#D4AF37]/20 bg-[#fff2e2]">
-                  <ResilientShopPhoto
-                    src={safeProductVisual(product)}
-                    alt={product.galleryImages?.[0]?.alt || product.imageAlt[locale] || product.name[locale]}
-                    width={640} height={420} showFallbackLabel
-                    className="h-48 w-full object-contain p-3"
-                  />
-                </div>
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8c2e3b]">{categoryLabel(product.category, locale)}</p>
-                    <h2 className="mt-2 font-cinzel text-2xl font-bold text-[#402831]"><Link href={"/shop/"+encodeURIComponent(product.slug)} className="hover:text-[#f4c87d]">{product.name[locale]}</Link></h2>
-                  </div>
-                  <PackageSearch className="h-6 w-6 shrink-0 text-[#8c2e3b]" />
-                </div>
-                <p className="mt-4 text-sm leading-6 text-[#6b565b]">{product.shortDescription[locale]}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="rounded-full border border-[#dca956]/25 px-3 py-1 text-xs text-[#8c2e3b]">{product.purpose}</span>
-                  {product.tags.slice(0, 2).map((tag) => <span key={tag} className="rounded-full border border-[#ecd7c3] px-3 py-1 text-xs text-[#6b565b]">{tag}</span>)}
-                </div>
-                <details className="mt-5 rounded-xl border border-[#ecd7c3] bg-[#fff8ee] p-4 text-sm text-[#6b565b]">
-                  <summary className="cursor-pointer font-semibold text-[#8c2e3b]">{labels.details}</summary>
-                  <p className="mt-3 leading-6">{product.longDescription[locale]}</p>
-                  {product.howToUse[locale] ? <p className="mt-3"><strong className="text-[#702d3d]">{labels.howToUse}:</strong> {product.howToUse[locale]}</p> : null}
-                  {product.careNote[locale] ? <p className="mt-3"><strong className="text-[#702d3d]">{labels.care}:</strong> {product.careNote[locale]}</p> : null}
-                  <p className="mt-3 text-xs leading-5">{product.disclaimer[locale]}</p>
-                </details>
-                <div className="mt-auto space-y-3 pt-5">
-                  <p className="text-lg font-extrabold text-[#722536]">{product.unitPricePaise
-                    ? new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(product.unitPricePaise/100)
-                    : "Price awaiting verification"}</p>
-                  <p className="text-xs leading-5 text-[#745864]">Listed selling price · checkout shows your full payable total.</p>
-                  <AddToCartButton productId={product.id} />
-                  <Link href={"/shop/"+encodeURIComponent(product.slug)} className="flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#d2ae87] text-sm font-semibold text-[#773344] hover:bg-[#fff3e8]">
-                    <ShoppingBag className="h-4 w-4" /> View details
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        <div id="shop-information" className="nx-gallery-shop-summary inner-section overflow-hidden rounded-3xl border border-[#ecd7c3] p-6 md:p-8">
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <div className="max-w-3xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#81551e]">{labels.eyebrow}</p>
-              <h2 className="mt-2 font-cinzel text-3xl font-black text-[#8c2e3b] sm:text-4xl">{labels.title}</h2>
-              <p className="mt-3 text-base leading-7 text-[#6b565b]">{labels.subtitle}</p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild className="bg-[#922f40] text-white hover:bg-[#762436]"><a href="#catalogue">{labels.explore}</a></Button>
-              <Button variant="outline" asChild><Link href="/cart">View cart</Link></Button>
-            </div>
-          </div>
-        </div>
-
-        {!products.length ? (
-          <div className="mt-8 rounded-2xl border border-[#ecd7c3] bg-white p-8 text-center">
-            <Sparkles className="mx-auto h-7 w-7 text-[#8c2e3b]" />
-            <p className="mt-4 text-[#6b565b]">{labels.noResults}</p>
-            <Button type="button" variant="outline" className="mt-4" onClick={() => { setQuery(""); setCategory("all"); }}>{labels.reset}</Button>
-          </div>
-        ) : null}
-
-        <p className="mx-auto mt-10 max-w-4xl text-center text-sm leading-6 text-[#6b565b]">{labels.footerNote}</p>
-      </Section>
-    </div>
-  );
+import {ResilientShopPhoto} from "@/components/shop/resilient-shop-photo";
+import {Search,Heart,SlidersHorizontal,ShoppingBag} from "lucide-react";
+import {AddToCartButton} from "@/components/shop/quote-cart-controls";
+import {useLanguage} from "@/components/language-provider";
+import {purposeLabel,storefrontCopy} from "@/lib/shop/storefront-copy";
+import {categoryLabel,shopCategories,isPublicShopProduct,isOrderableShopProduct,type ShopProduct} from "@/lib/manual-catalogue";
+const SAVED_KEY="naksharix-shop-saved-v1",PAGE_SIZE=24;
+const money=(paise:number)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(paise/100);
+export function ShopComingSoonContent({initialProducts}:{initialProducts:ShopProduct[]}){
+ const {locale}=useLanguage(),labels=shopLabels(locale),label=storefrontCopy[locale];
+ const [hydrated,setHydrated]=useState(false);
+ const [query,setQuery]=useState(""),[category,setCategory]=useState("all"),[purpose,setPurpose]=useState("all"),[price,setPrice]=useState("all"),[availability,setAvailability]=useState("all"),[sort,setSort]=useState("default"),[page,setPage]=useState(1),[saved,setSaved]=useState<string[]>([]),[savedOnly,setSavedOnly]=useState(false),[mobileFilters,setMobileFilters]=useState(false);
+ useEffect(()=>{try{const v=JSON.parse(localStorage.getItem(SAVED_KEY)||"[]");if(Array.isArray(v))setSaved(v.filter(x=>typeof x==="string").slice(0,200));}catch{}finally{setHydrated(true);}},[]);
+ function toggleSaved(id:string){const next=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];setSaved(next);try{localStorage.setItem(SAVED_KEY,JSON.stringify(next));}catch{}}
+ const all=useMemo(()=>initialProducts.filter(isPublicShopProduct),[initialProducts]);
+ const counts=useMemo(()=>new Map<string,number>(shopCategories.map(c=>[c.key,all.filter(p=>p.category===c.key).length])),[all]);
+ const purposes=useMemo(()=>Array.from(new Set(all.map(p=>p.purpose))).sort(),[all]);
+ const filtered=useMemo(()=>{
+  const terms=query.trim().normalize("NFKC").toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  return all.filter(p=>{const orderable=isOrderableShopProduct(p),hay=[...Object.values(p.name),...Object.values(p.shortDescription),p.category,categoryLabel(p.category,locale),p.purpose,purposeLabel(p.purpose,locale),...p.tags].join(" ").normalize("NFKC").toLocaleLowerCase(),value=p.unitPricePaise??0;
+   return terms.every(term=>hay.includes(term))&&(category==="all"||p.category===category)&&(purpose==="all"||p.purpose===purpose)&&(!savedOnly||saved.includes(p.id))&&(availability==="all"||(availability==="available"?orderable:!orderable))&&(price==="all"||orderable&&(price==="under500"?value<50000:price==="500to1000"?value>=50000&&value<=100000:value>100000));
+  }).sort((a,b)=>Number(isOrderableShopProduct(b))-Number(isOrderableShopProduct(a))||(sort==="priceAsc"?(a.unitPricePaise??0)-(b.unitPricePaise??0):sort==="priceDesc"?(b.unitPricePaise??0)-(a.unitPricePaise??0):sort==="name"?a.name[locale].localeCompare(b.name[locale]):0));
+ },[all,query,category,purpose,price,availability,sort,savedOnly,saved,locale]);
+ const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE)),current=Math.min(page,pages),visible=filtered.slice((current-1)*PAGE_SIZE,current*PAGE_SIZE);
+ const reset=()=>{setQuery("");setCategory("all");setPurpose("all");setPrice("all");setAvailability("all");setSort("default");setSavedOnly(false);setPage(1);};
+ const choose=(fn:(v:string)=>void,v:string)=>{fn(v);setPage(1);};
+ const filterPanel=<div className="space-y-4 text-sm">
+ <div className="flex items-center justify-between gap-1"><h2 className="font-bold">{label.filters}</h2><button type="button" onClick={reset} className="text-xs font-semibold text-[#822c40] underline">{labels.reset}</button></div>
+ <fieldset className="space-y-1.5 border-t border-[#e5d5c4] pt-3"><legend className="font-semibold">{labels.categoryLabel}</legend>
+ {[{key:"all",label:labels.allCategories,count:all.length},...shopCategories.filter(c=>(counts.get(c.key)??0)>0).map(c=>({key:c.key,label:c[locale],count:counts.get(c.key)??0}))].map(c=><label key={c.key} className="flex min-h-7 cursor-pointer items-center gap-2"><input type="radio" name="shop-category" checked={category===c.key} onChange={()=>choose(setCategory,c.key)} className="accent-[#822c40]"/><span className="flex-1">{c.label}</span><span className="text-xs text-[#685967]">{c.count}</span></label>)}
+ </fieldset>
+ <fieldset className="space-y-1.5 border-t border-[#e5d5c4] pt-3"><legend className="font-semibold">{label.price}</legend>{[["all",label.all],["under500",label.under500],["500to1000","₹500 – ₹1,000"],["over1000",label.over1000]].map(([v,t])=><label key={v} className="flex min-h-7 items-center gap-2"><input type="radio" name="shop-price" checked={price===v} onChange={()=>choose(setPrice,v)} className="accent-[#822c40]"/>{t}</label>)}</fieldset>
+ <label className="block border-t border-[#e5d5c4] pt-3 font-semibold">{label.purpose}<select value={purpose} onChange={e=>choose(setPurpose,e.target.value)} className="mt-2 h-10 w-full rounded-lg border border-[#d8c6b7] bg-white px-2 font-normal"><option value="all">{label.all}</option>{purposes.map(p=><option key={p} value={p}>{purposeLabel(p,locale)}</option>)}</select></label>
+ <label className="block border-t border-[#e5d5c4] pt-3 font-semibold">{label.availability}<select value={availability} onChange={e=>choose(setAvailability,e.target.value)} className="mt-2 h-10 w-full rounded-lg border border-[#d8c6b7] bg-white px-2 font-normal"><option value="all">{label.all}</option><option value="available">{label.orderable}</option><option value="planned">{label.planned}</option></select></label>
+ <label className="flex min-h-10 items-center gap-2 border-t border-[#e5d5c4] pt-3"><input type="checkbox" checked={savedOnly} onChange={e=>{setSavedOnly(e.target.checked);setPage(1)}} className="accent-[#822c40]"/>{label.saved}</label></div>;
+ return <section data-shop-ready={hydrated?"true":"false"} aria-busy={!hydrated} className="nx-compact-shop mx-auto max-w-[1800px] px-3 pb-14 pt-4 text-[#342331] sm:px-5 lg:px-6">
+ <div id="catalogue" className="flex flex-wrap items-center gap-2 rounded-xl border border-[#dfcbbb] bg-white p-2">
+ <div className="relative min-w-[160px] flex-1"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#80636e]"/><input aria-label={labels.searchPlaceholder} disabled={!hydrated} value={query} onChange={e=>choose(setQuery,e.target.value)} onInput={e=>choose(setQuery,e.currentTarget.value)} placeholder={labels.searchPlaceholder} className="h-10 w-full rounded-lg border border-[#e1d5c9] bg-white pl-10 pr-3 text-sm focus-visible:outline-[#822c40]"/></div>
+ <select disabled={!hydrated} aria-label={labels.categoryLabel} value={category} onChange={e=>choose(setCategory,e.target.value)} className="h-10 max-w-[45%] rounded-lg border border-[#e1d5c9] bg-white px-2 text-sm"><option value="all">{labels.allCategories}</option>{shopCategories.filter(c=>(counts.get(c.key)??0)>0).map(c=><option key={c.key} value={c.key}>{c[locale]}</option>)}</select>
+ <button type="button" disabled={!hydrated} onClick={()=>setMobileFilters(v=>!v)} aria-expanded={mobileFilters} className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#e1d5c9] px-3 text-sm lg:hidden"><SlidersHorizontal size={17}/>{label.filters}</button>
+ <Link href="/cart" className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#822c40] px-3 text-sm font-semibold text-white"><ShoppingBag size={17}/>{label.cart}</Link></div>
+ <div className="mt-3 flex flex-col gap-3 lg:flex-row lg:gap-4">
+ <aside className={(mobileFilters?"block ":"hidden ")+"shrink-0 rounded-xl border border-[#dfcbbb] bg-[#fffaf4] p-3 lg:block lg:w-[210px]"} aria-label={label.filters}><button type="button" onClick={()=>setMobileFilters(false)} className="mb-3 h-10 w-full rounded-lg border lg:hidden">{label.closeFilters}</button>{filterPanel}</aside>
+ <div className="min-w-0 flex-1"><div className="mb-3 flex flex-wrap items-center justify-between gap-2"><p className="text-xs leading-5 text-[#685967]" role="status">{filtered.length} {label.products} · {all.filter(isOrderableShopProduct).length} {label.orderable}. {label.referenceNote}</p><label className="flex items-center gap-2 text-xs">{label.sort}<select aria-label={label.sort} value={sort} onChange={e=>choose(setSort,e.target.value)} className="h-9 rounded-lg border border-[#e1d5c9] bg-white px-2"><option value="default">{label.defaultSort}</option><option value="priceAsc">{label.lowHigh}</option><option value="priceDesc">{label.highLow}</option><option value="name">{label.nameSort}</option></select></label></div>
+ <div data-testid="compact-shop-grid" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+ {visible.map(product=>{const orderable=isOrderableShopProduct(product),href="/shop/"+encodeURIComponent(product.slug),name=product.name[locale]||product.name.en;return <article data-product-id={product.id} key={product.id} className="nx-compact-product-card flex min-w-0 flex-col rounded-xl border border-[#e1d3c4] bg-white p-2 shadow-sm">
+ <div className="relative overflow-hidden rounded-lg bg-[#f9f3ea]"><Link href={href} aria-label={name} className="block"><ResilientShopPhoto locale={locale} src={safeProductVisual(product)} alt={safeProductVisual(product).includes("/shop/concept-reference/")?label.conceptAlt+name:product.galleryImages?.[0]?.alt||product.imageAlt[locale]||name} width={400} height={400} showFallbackLabel className="aspect-square w-full object-contain"/></Link>{safeProductVisual(product).includes("/shop/concept-reference/")?<span className="pointer-events-none absolute bottom-1 left-1 rounded bg-white/95 px-1 py-0.5 text-[10px] font-semibold text-[#58343f]">{label.aiReference}</span>:null}<button type="button" aria-label={(saved.includes(product.id)?label.removeSaved:label.save)+name} aria-pressed={saved.includes(product.id)} onClick={()=>toggleSaved(product.id)} className="absolute right-1.5 top-1.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#e6d3c3] bg-white text-[#822c40] focus-visible:outline-[#822c40]"><Heart size={16} fill={saved.includes(product.id)?"currentColor":"none"}/></button></div>
+ <h2 className="mt-2 min-h-[42px] text-sm font-semibold leading-5 text-[#352632]"><Link href={href} className="line-clamp-2 hover:underline" title={name}>{name}</Link></h2><div className="mt-auto pt-1"><p className={orderable?"text-lg font-extrabold text-[#40232e]":"text-xs font-semibold text-[#72565b]"}>{orderable?money(product.unitPricePaise!):label.pricePending}</p>{orderable?<div className="mt-2"><AddToCartButton productId={product.id} compact/></div>:<Link href={href} className="mt-2 flex min-h-10 items-center justify-center rounded-lg border border-[#cbaea5] bg-[#fff8ef] px-1 text-center text-xs font-semibold text-[#822c40]">{label.details} · {label.plannedShort}</Link>}</div></article>})}</div>
+ {!visible.length?<div className="rounded-xl border bg-white p-8 text-center"><p>{labels.noResults}</p><button type="button" onClick={reset} className="mt-4 font-semibold underline">{labels.reset}</button></div>:null}
+ {pages>1?<nav aria-label={label.pages} className="mt-5 flex flex-wrap items-center justify-center gap-2"><button type="button" disabled={current===1} onClick={()=>setPage(current-1)} className="min-h-10 rounded-lg border bg-white px-3 disabled:opacity-40">{label.previous}</button><span className="text-sm">{current} / {pages}</span><button type="button" disabled={current===pages} onClick={()=>setPage(current+1)} className="min-h-10 rounded-lg border bg-white px-3 disabled:opacity-40">{label.next}</button></nav>:null}
+ <div id="shop-information" className="mt-5 rounded-xl border border-[#e1d3c4] bg-white p-4 text-xs leading-6"><p>{label.totalNote}</p><p>{labels.footerNote}</p><div className="mt-2 flex flex-wrap gap-4 font-semibold text-[#822c40]"><Link href="/delivery-policy">{label.delivery}</Link><Link href="/refund-policy">{label.refund}</Link><Link href="/contact">{label.support}</Link></div></div></div></div></section>;
 }
-
 function safeProductVisual(product: ShopProduct): string {
   const gallery = product.galleryImages?.[0];
   if (gallery && /^https:\/\//i.test(gallery.url) && /^https:\/\//i.test(gallery.evidenceUrl) && gallery.imageRights) return gallery.url;
@@ -137,6 +65,7 @@ function safeProductVisual(product: ShopProduct): string {
   }
   return "/shop/combo-placeholder.svg";
 }
+
 
 function shopLabels(locale: "en" | "hi" | "hinglish") {
   if (locale === "hi") return {

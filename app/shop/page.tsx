@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { normalizeLocale } from "@/lib/i18n";
+import { storefrontCopy } from "@/lib/shop/storefront-copy";
 import Link from "next/link";
 import { ShopComingSoonContent } from "@/components/shop-coming-soon-content";
-import { EditorialServiceBanner } from "@/components/home/editorial-service-banner";
+import { ResilientShopPhoto } from "@/components/shop/resilient-shop-photo";
 import { getShopCatalogue } from "@/lib/shop/catalogue-store";
 import { referencePhotoForProduct } from "@/lib/shop/real-photo-seeds";
 import { seo } from "@/lib/seo";
@@ -19,19 +22,15 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function ShopPage() {
-  const catalogue = await getShopCatalogue();
+  const [catalogue,cookieStore] = await Promise.all([getShopCatalogue(),cookies()]);
+  const locale=normalizeLocale(cookieStore.get("naksharix-language")?.value),copy=storefrontCopy[locale];
   if (!catalogue.storageReady) return <div role="alert" className="mx-auto min-h-[60vh] max-w-3xl px-5 py-20 text-[#412831]">
-    <h1 className="font-cinzel text-3xl font-bold">Shop temporarily unavailable</h1>
-    <p className="mt-4 text-base leading-7">We cannot verify current catalogue prices right now. Ordering and checkout are paused for your protection. Your saved cart is not erased.</p>
-    <Link href="/shop" className="mt-6 inline-block rounded-lg bg-[#8b3343] px-5 py-3 font-bold text-white">Retry Shop</Link>
+    <h1 className="font-cinzel text-3xl font-bold">{copy.shopOutage}</h1>
+    <p className="mt-4 text-base leading-7">{copy.shopOutageNote}</p>
+    <Link href="/shop" className="mt-6 inline-block rounded-lg bg-[#8b3343] px-5 py-3 font-bold text-white">{copy.retry}</Link>
   </div>;
-  return <><EditorialServiceBanner eyebrow="HOME / SPIRITUAL CATALOGUE"
-    headline="Spiritual Shop"
-    caption="Shop Rudraksha, Yantras and spiritual essentials. Browse products, add to cart and checkout securely."
-    image={referencePhotoForProduct("rudraksha-mala")?.url || "/shop/rudraksha-mala-illustration.svg"} imageAlt="Licensed representative Rudraksha prayer bead photograph"
-    link="/cart" linkLabel="View your cart" />
-    <div className="mx-auto max-w-7xl px-5 py-3 text-sm text-[#634650]">
-      Buying natural beads or accessories? <Link href="/blog/rudraksha-product-buying-checklist" className="font-semibold underline underline-offset-4">Read the free product-identification, evidence and delivery checklist</Link> before choosing.
-    </div>
-    <ShopComingSoonContent initialProducts={catalogue.products} /></>;
+  const reference=referencePhotoForProduct("rudraksha-mala");
+  return <div className="min-h-screen bg-[#fffaf3]">
+  <header data-testid="shop-context-header" className="mx-auto flex max-w-[1800px] items-center justify-between gap-4 border-b border-[#e4d5c5] px-4 py-3 sm:px-6"><div><h1 className="text-xl font-bold text-[#702d3d] sm:text-2xl">{copy.title}</h1><p className="mt-1 text-xs text-[#685967]">{copy.browse} · <Link href="/blog/rudraksha-product-buying-checklist" className="underline">{copy.buying}</Link></p></div><div className="hidden w-12 shrink-0 overflow-hidden rounded-lg sm:block"><ResilientShopPhoto locale={locale} src={reference?.url || "/shop/rudraksha-mala-illustration.svg"} alt={reference?.alt || "Illustrative prayer beads"} width={72} height={72} className="aspect-square object-contain"/></div></header>
+  <ShopComingSoonContent initialProducts={catalogue.products}/></div>;
 }

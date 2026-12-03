@@ -8,7 +8,7 @@ const admin=read("components/admin-shop-content.tsx");
 const shopAdminCopy=read("lib/shop/admin-copy.ts");
 const api=read("app/api/admin/shop-catalogue/route.ts");
 const model=read("lib/manual-catalogue.ts");
-for(const part of ["safeProductVisual(product)","ResilientShopPhoto", "Images are for reference", "product.imageRights", "product.imageEvidenceUrl"]) {
+for(const part of ["safeProductVisual(product)","ResilientShopPhoto", "label.referenceNote", "product.imageRights", "product.imageEvidenceUrl"]) {
   assert.ok(ui.includes(part),"SHOP_PHOTO_RENDER_GUARD_MISSING="+part);
 }
 for(const part of ["imageRights: z.enum", "imageEvidenceUrl: z.string().url()", "External product image requires documented image-use rights.", "evidence.protocol !== \"https:\""]) {
@@ -45,16 +45,17 @@ assert.ok(read("lib/shop/photo-rights.ts").includes('createHash("md5")') &&
   read("lib/shop/photo-rights.ts").includes("image.hostname===\"thumb.wikimedia.org\""),
   "SHOP_COMMONS_FILENAME_HASH_GUARD_MISSING");
 assert.ok(store.includes("photoFallbackForLegacySeed") && store.includes("product.imageRights"),"STORED_ADMIN_IMAGES_NOT_PRESERVED");
-assert.ok(productDetail.includes("Product images are for reference.") &&
+const storefrontCopy=read("lib/shop/storefront-copy.ts");
+assert.ok(productDetail.includes("copy.galleryReference") && storefrontCopy.includes("Product images are for reference.") &&
   read("app/image-credits/page.tsx").includes("referenceProductPhotos"),"PRODUCT_IMAGE_GUIDANCE_OR_CREDITS_MISSING");
-assert.ok(home.includes("referencePhotoForProduct(item.id)") && ui.includes("Images are for reference"),"PHOTOGRAPHY_NOT_SITEWIDE");
+assert.ok(home.includes("referencePhotoForProduct(item.id)") && ui.includes("label.referenceNote") && storefrontCopy.includes("Images are for reference"),"PHOTOGRAPHY_NOT_SITEWIDE");
 assert.ok(home.includes('referencePhotoForProduct("rudraksha-mala")') && home.includes('pujaEditorialImage("rudrabhishek"'),"HOME_SERVICES_MUST_USE_REAL_CREDITED_REFERENCES");
 const shopPage=read("app/shop/page.tsx");
 assert.ok(shopPage.includes('referencePhotoForProduct("rudraksha-mala")') && !shopPage.includes("Banner shows a licensed reference photograph"),"SHOP_HERO_PHOTO_ATTRIBUTION_MISSING");
 const calendarPage=read("app/puja-calendar/page.tsx");
 assert.ok(calendarPage.includes('pujaEditorialImage("griha-pravesh-puja"') && read("app/image-credits/page.tsx").includes("editorialPujaPhotos"),"PUJA_CALENDAR_REAL_PHOTO_ATTRIBUTION_MISSING");
 assert.ok(!productDetail.includes("administrator-approved usage rights") && read("app/image-credits/page.tsx").includes("referenceProductPhotos"),"CUSTOMER_CARDS_SHOULD_NOT_SHOW_ADMIN_PHOTO_JARGON");
-assert.ok(ui.includes("safeProductVisual(product)") && ui.includes("Images are for reference"),"SHOP_PHOTO_SOURCE_GUARD_OR_BUYER_NOTE_MISSING");
+assert.ok(ui.includes("safeProductVisual(product)") && ui.includes("label.referenceNote") && storefrontCopy.includes("Images are for reference"),"SHOP_PHOTO_SOURCE_GUARD_OR_BUYER_NOTE_MISSING");
 const cart=read("components/shop/cart-page-client.tsx");
 assert.ok(cart.includes('import { ResilientShopPhoto }') && cart.includes("p.galleryImages?.[0]?.url"),"CART_PRODUCT_PHOTOS_MISSING");
 const cartControls=read("components/shop/quote-cart-controls.tsx");
@@ -69,7 +70,7 @@ assert.ok(cartControls.includes("cartFingerprint(readCart())!==fingerprint")&&ca
 const checkoutText=read("lib/shop/checkout-copy.ts");
 for(const marker of ['"limitMessage": "Maximum 10 units of this product per cart."', '"cartStorage": "Cart could not be saved in this browser. Enable storage and retry."', '"cartClear": "Order saved. The cart could not be cleared; do not submit a duplicate order."'])assert.ok(checkoutText.includes(marker),"LOCALIZED_CART_SAFETY_DISCLOSURE_MISSING="+marker);
 const productResilience=read("components/shop/resilient-shop-photo.tsx");
-for(const marker of ["wikimediaOriginalForThumbnail(src)","currentSrc===src","setCurrentSrc(original)","setCurrentSrc(fallback)","Image unavailable"]){
+for(const marker of ["wikimediaOriginalForThumbnail(src)","currentSrc===src","setCurrentSrc(original)","setCurrentSrc(fallback)","copy.imageUnavailable"]){
   assert.ok(productResilience.includes(marker),"SHOP_PHOTO_FALLBACK_INCOMPLETE="+marker);
 }
 assert.ok(productDetail.includes("<ResilientShopPhoto")&&ui.includes("<ResilientShopPhoto")&&cart.includes("<ResilientShopPhoto"),
