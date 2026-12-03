@@ -13,14 +13,20 @@ export const zodiacLabels: Readonly<Record<string, Readonly<Record<string, strin
     "dolça": "aquarius",
     "oxatan": "sagittarius",
     "oğlaq": "capricorn",
+    "oğlaq bürcü": "capricorn",
     "qız": "virgo",
     "tərəzi": "libra",
+    "tərəzi bürcü": "libra",
     "xərçəng": "cancer",
     "şir": "leo",
-    "əkizlər": "gemini"
+    "əkizlər": "gemini",
+    "əkizlər bürcü": "gemini"
   },
   "bn": {
-    "ধনু": "sagittarius"
+    "কর্কটরাশি": "cancer",
+    "তুলারাশি": "libra",
+    "ধনু": "sagittarius",
+    "মিথুনরাশি": "gemini"
   },
   "bs": {
     "bik": "taurus",
@@ -201,7 +207,8 @@ export const zodiacLabels: Readonly<Record<string, Readonly<Record<string, strin
     "મેષ": "aries",
     "વૃશ્ચિક": "scorpio",
     "વૃષભ": "taurus",
-    "સિંહ": "leo"
+    "સિંહ": "leo",
+    "સિંહ રાશિ": "leo"
   },
   "he": {
     "מזל אריה": "leo",
@@ -325,6 +332,9 @@ export const zodiacLabels: Readonly<Record<string, Readonly<Record<string, strin
     "မိဿ": "aries",
     "မေထုန်": "gemini",
     "သိဟ်": "leo"
+  },
+  "ne": {
+    "वृश्चिक राशि": "scorpio"
   },
   "nn": {
     "Tvillingane": "gemini"

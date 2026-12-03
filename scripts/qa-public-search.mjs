@@ -173,6 +173,17 @@ test("every retained multilingual sign lookup reaches its real sign in the catal
   }
   assert.equal(zodiacSearchPath("unlisted sign", "en", true), undefined);
 });
+test("sign-qualified CLDR keywords preserve language selection and the preview gate", () => {
+  for (const [locale, label, slug] of [
+    ["az", "tərəzi bürcü", "libra"], ["bn", "মিথুনরাশি", "gemini"],
+    ["gu", "સિંહ રાશિ", "leo"], ["ne", "वृश्चिक राशि", "scorpio"]
+  ]) {
+    assert.equal(zodiacSearchPath(label, locale, true), "/horoscope/" + slug);
+    assert.equal(zodiacSearchPath(label, locale, false), undefined);
+  }
+  assert.equal(zodiacSearchPath("bürcü", "az", true), undefined);
+  assert.equal(zodiacSearchPath("তুলারাশি", "en", true), undefined);
+});
 const { searchAnswerPassages } = load(path.join(root, "lib/search/answer-passages.ts"));
 const { chartTermExamples } = load(path.join(root, "lib/blog-content.ts"));
 const { answerAnchor } = load(path.join(root, "lib/search/answer-anchor.ts"));
