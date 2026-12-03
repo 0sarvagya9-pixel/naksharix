@@ -18,7 +18,9 @@ export function createPublicCopy(locale:string,preview:LanguagePreview|undefined
     // Partial packs are display-only, preview-only, and keyed to exact source text.
     if(activePreview&&Object.hasOwn(draftPacks,active)&&Object.hasOwn(draftPacks[active],source))return draftPacks[active][source];
     const key=Object.hasOwn(aliases,source)?aliases[source]:undefined;
-    return key&&activePreview?activePreview.copy[key]:source;
+    if(key && activePreview)return activePreview.copy[key];
+    if(activePreview?.privatePublic && Object.hasOwn(activePreview.privatePublic,source))return activePreview.privatePublic[source];
+    return source;
   };
   const attrs=(source:string)=>{
     if(!previewEnabled)return {}; // Preserve the legacy document language in production.

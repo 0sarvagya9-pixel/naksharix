@@ -36,6 +36,7 @@ export function buildPreviewUiDictionary(preview:LanguagePreview|undefined,enabl
   if(Object.hasOwn(approvedKeys,key)&&approvedKeys[key].source===english.trim()&&approvedKeys[key].text.trim())result[key]=approvedKeys[key].text;
   else if(preview.editorialDictionary?.[key]?.source===english.trim())result[key]=preview.editorialDictionary[key].text;
   else if(Object.hasOwn(sourceToText,english))result[key]=sourceToText[english];
+  else if(preview.privateDictionary?.[key]?.source===english.trim())result[key]=preview.privateDictionary[key].text;
  }
  return result;
 }

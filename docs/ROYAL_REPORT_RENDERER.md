@@ -18,3 +18,17 @@ python scripts/qa-royal-report-pages.py /tmp/naksharix-matrix /path/to/approved.
 ```
 
 The page check requires PyMuPDF and NumPy. It reopens each generated PDF, checks its checksum and reference, rasterizes every page, examines glyph geometry and page numbering, and compares original cover components pixel by pixel. A passing matrix establishes those measured properties. Product scoring, the independent calculation review and release gates require their separate evidence.
+
+
+## Bengali fictional excerpts in development
+
+The private sample archive contains 15 three-page Bengali excerpts and their manifest. Extract it at the repository root to populate `artifacts/royal-sample-previews/bn/`. The preview-enabled report detail pages then link to `/reports/<slug>/sample/bn`. Each request checks the file against the receipt in `lib/reports/bengali-sample-receipt.json`. A production request or a missing or mismatched excerpt receives HTTP 404.
+
+To prepare a new local edition from a complete Bengali Royal source bundle, run the exporter from the repository root. The optional `--record` replaces the public-safe checksum receipt after all 15 excerpts have been generated from the fixed fictional profiles.
+
+```sh
+GLOBAL_LANGUAGE_PREVIEW=true node scripts/export-bengali-royal-samples.mjs /path/to/royal-bn.json --record
+node scripts/qa-bengali-royal-samples.mjs http://127.0.0.1:3000 enabled
+```
+
+The exporter removes each intermediate full PDF and retains the visibly marked excerpts in the private sample directory. Each receipt identifies the corpus, Bengali bundle, rendering pipeline, fixed input, source page count and excerpt checksum. Language review and publication authorization are recorded separately.

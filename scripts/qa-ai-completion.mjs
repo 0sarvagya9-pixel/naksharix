@@ -15,6 +15,7 @@ function load(path, overrides = {}) {
     process:{env:{VERCEL_ENV:overrides.preview?'preview':'production'}},
     fetch: overrides.fetch ?? (() => { throw new Error('Unexpected provider call'); }),
     require: name => {
+      if (name === './private-preview') return {privatePreviewRows: () => undefined};
       if (name === './preview-availability') return load('lib/localization/preview-availability.ts',overrides);
       if (name === 'server-only') return {};
       if (name === '@/lib/env') return { env: overrides.env ?? { GEMINI_API_KEY: 'qa-fixture-not-a-secret', GEMINI_MODEL: 'gemini-3.5-flash' } };

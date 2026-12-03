@@ -9,7 +9,8 @@ import ts from "typescript";
 import {collectRoyalSources} from "./royal-editions/source.mjs";
 
 const args=process.argv.slice(2);
-if(args.length!==1)throw Error("Usage: GLOBAL_LANGUAGE_PREVIEW=true node scripts/export-bengali-royal-samples.mjs BENGALI_EDITION_JSON");
+const record=args[1]==="--record";
+if(args.length!==(record?2:1))throw Error("Usage: GLOBAL_LANGUAGE_PREVIEW=true node scripts/export-bengali-royal-samples.mjs BENGALI_EDITION_JSON [--record]");
 const bundle=path.resolve(args[0]);
 const root=process.cwd();
 const require=createRequire(path.join(root,"package.json"));
@@ -60,6 +61,13 @@ try{
  }
  const stage=path.join(dir,".manifest-"+path.basename(tmp)+".json");
  fs.writeFileSync(stage,JSON.stringify(receipt,null,2)+"\n",{mode:0o600});
- fs.renameSync(stage,path.join(dir,"manifest.json"));
+ const manifestFile=path.join(dir,"manifest.json");
+ fs.renameSync(stage,manifestFile);
+ if(record){
+  const trusted=path.join(root,"lib","reports","bengali-sample-receipt.json");
+  const replacement=trusted+"."+path.basename(tmp);
+  fs.copyFileSync(manifestFile,replacement);
+  fs.renameSync(replacement,trusted);
+ }
  console.log("Generated synthetic excerpts and receipt",dir);
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}

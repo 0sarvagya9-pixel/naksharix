@@ -1,4 +1,5 @@
 import "server-only";
+import { privatePreviewRows } from "./private-preview";
 import { cookies } from "next/headers";
 import { normalizeLocale } from "@/lib/i18n";
 import { packageCustomerCopy, packageDescription, packageItemTitle } from "@/lib/digital-packages/customer-copy";
@@ -27,6 +28,21 @@ export function packageDisplayPreview(code: string | undefined, enabled: boolean
     }
   }
 
+  const privateRows = privatePreviewRows(code);
+  if (privateRows) {
+    for (const key of Object.keys(labels.sourceKeys) as (keyof typeof labels.sourceKeys)[]) {
+      const row = privateRows["package.customer." + key];
+      if (display[key] === undefined && row?.[0] === english[key]) display[key] = row[1];
+    }
+    for (const [id, [source, text]] of Object.entries(privateRows)) {
+      if (!id.startsWith("package.item.") && !id.startsWith("package.description.")) continue;
+      const [, kind, item] = id.split(".");
+      const key = kind + "." + item;
+      const current = kind === "description" ? packageDescription(item,"en") : packageItemTitle(item,"en");
+      if (!Object.hasOwn(catalogue,key) && source === current) catalogue[key] = text;
+    }
+  }
+
   // The report-language selector names the language of the purchased report.
   // Keep its submitted values separate from these localized display labels.
   const [supported] = Intl.DisplayNames.supportedLocalesOf([code], { localeMatcher: "lookup" });
@@ -41,7 +57,7 @@ export function packageDisplayPreview(code: string | undefined, enabled: boolean
       if (hindiName && english.hindi === "Hindi") display.hindi = hindiName;
     }
   }
-  return Object.keys(display).length ? { code, labels: display, catalogue } : undefined;
+  return Object.keys(display).length || Object.keys(catalogue).length ? { code, labels: display, catalogue } : undefined;
 }
 
 export async function requestPackageDisplay() {

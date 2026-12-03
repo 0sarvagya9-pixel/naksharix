@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import {createRequire} from "node:module";
 import * as registry from "../lib/global-languages.mjs";
 const require=createRequire(import.meta.url),ts=require("typescript");
@@ -53,8 +55,9 @@ for(const code of registry.deferredLanguageCodes){assert.deepEqual(buildPreviewU
 assert.deepEqual(buildPreviewUiDictionary(undefined,true),{});cases++;
 const de=buildPreviewUiDictionary({code:"de",copy:core.packs.de},true);
 assert.equal(de.birthPlace,"Geburtsort");assert.equal(de.navHome,"Startseite");cases+=2;
+const privatePreview=load("lib/localization/private-preview.ts",{"server-only":{},"node:fs":fs,"node:path":path});
 const {getCoreLanguagePreview}=load("lib/localization/preview.ts",{
- "server-only":{},"./core-language-packs.json":core,
+ "server-only":{},"./private-preview":privatePreview,"./core-language-packs.json":core,
  "./zodiac-language-packs.json":JSON.parse(fs.readFileSync("lib/localization/zodiac-language-packs.json","utf8")),
  "./priority-editorial.json":JSON.parse(fs.readFileSync("lib/localization/priority-editorial.json","utf8")),
  "@/lib/global-languages.mjs":registry,"./preview-availability":{}
@@ -65,5 +68,31 @@ for(const [code,key,text] of [["anp","navHome","मुख्य पृष्ठ"
  assert.equal(resolveUiTranslation("en",key,undefined,true,preview,words),text);
  assert.deepEqual(buildPreviewUiDictionary(preview,false),{});
  cases+=2;
+}
+const privateDir=fs.mkdtempSync(path.join(os.tmpdir(),"nx-private-display-test-"));
+const variables=["NODE_ENV","VERCEL","VERCEL_ENV","NAKSHARIX_PRIVATE_LOCALIZATION_PREVIEW_DIR","NAKSHARIX_PRIVATE_LOCALIZATION_CORPUS_SHA256"];
+const original=variables.map(key=>process.env[key]);
+try{
+ const corpus="0".repeat(64);
+ Object.assign(process.env,{NODE_ENV:"development",NAKSHARIX_PRIVATE_LOCALIZATION_PREVIEW_DIR:privateDir,NAKSHARIX_PRIVATE_LOCALIZATION_CORPUS_SHA256:corpus});
+ delete process.env.VERCEL;delete process.env.VERCEL_ENV;
+ const fixture={schemaVersion:1,locale:"de",corpusSha256:corpus,releaseAuthorized:false,status:"LOCAL_UNREVIEWED_DISPLAY",
+  entries:{"dictionary.aboutIntro":[safe.safeTranslation("en","aboutIntro",i18n.dictionary.en.aboutIntro).trim(),"Ein klar gekennzeichneter Testtext."],
+           "dictionary.navHome":["Home","Veralteter Testtext."],"public.0123":["Example only","Nur ein Beispiel"]}};
+ fs.writeFileSync(path.join(privateDir,"de.json"),JSON.stringify(fixture));
+ const preview=getCoreLanguagePreview("de");
+ assert.equal(preview.privatePublic["Example only"],"Nur ein Beispiel");
+ assert.equal(buildPreviewUiDictionary(preview,true).aboutIntro,"Ein klar gekennzeichneter Testtext.");
+ assert.equal(buildPreviewUiDictionary(preview,true).navHome,"Startseite");
+ assert.equal(privatePreview.privatePreviewRows("../de"),undefined);
+ process.env.NAKSHARIX_PRIVATE_LOCALIZATION_CORPUS_SHA256="1".repeat(64);
+ assert.equal(privatePreview.privatePreviewRows("de"),undefined);
+ process.env.NAKSHARIX_PRIVATE_LOCALIZATION_CORPUS_SHA256=corpus;
+ process.env.VERCEL="1";assert.equal(privatePreview.privatePreviewRows("de"),undefined);delete process.env.VERCEL;
+ process.env.NODE_ENV="production";assert.equal(privatePreview.privatePreviewRows("de"),undefined);
+ cases+=7;
+}finally{
+ variables.forEach((key,i)=>{if(original[i]===undefined)delete process.env[key];else process.env[key]=original[i];});
+ fs.rmSync(privateDir,{force:true,recursive:true});
 }
 console.log(JSON.stringify({result:"PREVIEW_UI_DICTIONARY_PASS",locales:scoped.length,exactMatchedDictionaryEntries:localized,assertions:cases,releaseAuthorized:false}));

@@ -1,4 +1,5 @@
 import "server-only";
+import { privatePreviewRows } from "./private-preview";
 import core from "./core-language-packs.json";
 import zodiac from "./zodiac-language-packs.json";
 import editorial from "./priority-editorial.json";
@@ -7,7 +8,7 @@ import { findLanguage, normalizeGlobalLanguage, existingLocale, isDeferredLangua
 
 export type CorePreviewKey = keyof typeof core.packs.en;
 export type CorePreviewCopy = Record<CorePreviewKey, string>;
-export type LanguagePreview = {code:string;direction:"ltr"|"rtl";nativeName:string;copy:CorePreviewCopy;signs:Record<ZodiacSlug,string>;editorialPublic?:Record<string,string>;editorialDictionary?:Record<string,{source:string;text:string}>;reviewedCheckoutCopy?:Readonly<Record<string,string>>};
+export type LanguagePreview = {code:string;direction:"ltr"|"rtl";nativeName:string;copy:CorePreviewCopy;signs:Record<ZodiacSlug,string>;editorialPublic?:Record<string,string>;editorialDictionary?:Record<string,{source:string;text:string}>;privatePublic?:Record<string,string>;privateDictionary?:Record<string,{source:string;text:string}>;reviewedCheckoutCopy?:Readonly<Record<string,string>>};
 const packs:Readonly<Record<string,CorePreviewCopy>> = core.packs;
 const signs:Readonly<Record<string,Record<ZodiacSlug,string>>> = zodiac.packs;
 
@@ -34,7 +35,13 @@ export function getCoreLanguagePreview(value:unknown):LanguagePreview|undefined 
     if(id.startsWith("public."))editorialPublic[segment.source]=translation.text;
     if(id.startsWith("dictionary."))editorialDictionary[id.slice("dictionary.".length)]={source:segment.source,text:translation.text};
   }
-  return {code,direction:entry.direction,nativeName:entry.nativeName,copy,signs:signs[code],editorialPublic,editorialDictionary};
+  const rows=privatePreviewRows(code);
+  const displayEntries=Object.entries(rows ?? {});
+  const privatePublic=Object.fromEntries(displayEntries.filter(([id])=>id.startsWith("public.")).map(([,pair])=>pair));
+  const privateDictionary=Object.fromEntries(displayEntries.filter(([id])=>id.startsWith("dictionary."))
+    .map(([id,[source,text]])=>[id.slice("dictionary.".length),{source,text}]));
+  return {code,direction:entry.direction,nativeName:entry.nativeName,copy,signs:signs[code],editorialPublic,editorialDictionary,
+    ...(rows ? {privatePublic,privateDictionary} : {})};
 }
 
 /** One shared resolver for layout and server content. A stale draft cookie must not
