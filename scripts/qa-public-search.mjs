@@ -64,6 +64,14 @@ test("inactive products are excluded and public identifiers are unique", () => {
   assert.ok(entries.every(entry => entry.href.startsWith("/") && !entry.href.startsWith("//")));
   assert.equal(entries.filter(entry => entry.category === "report").length, 15);
 });
+test("calendar year matches only while it still has listed events in the rolling window", () => {
+  const during = publicSearchCatalogue([], new Date("2026-12-03T08:00:00Z"));
+  const after = publicSearchCatalogue([], new Date("2031-01-01T08:00:00Z"));
+  for (const query of ["festival calendar 2027", "पूजा 2026"]) {
+    assert.ok(searchPublicEntries(during, query, "en").some(entry => entry.href === "/puja-calendar"));
+    assert.ok(!searchPublicEntries(after, query, "en").some(entry => entry.href === "/puja-calendar"));
+  }
+});
 test("empty inventory still offers public tools/reports/articles", () => {
   const available = publicSearchCatalogue([]);
   assert.ok(searchPublicEntries(available, "kundli", "en").length > 0);

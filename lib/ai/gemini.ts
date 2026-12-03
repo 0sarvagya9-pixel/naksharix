@@ -120,15 +120,21 @@ export async function interpretKundli(input: {
   );
 }
 
-export async function interpretTarot(cards: string[], question?: string, locale = "en") {
-  const fallback = tarotFallback(cards, question, locale);
+export async function interpretTarotWithSource(cards: string[], question?: string, locale = "en") {
   const languageInstruction = languageInstructionForLocale(locale);
 
-  return completeAstrologyPrompt(
+  const generated = await completeAstrologyPrompt(
     `You are a reflective tarot interpreter for Naksharix. ${languageInstruction} Return clean human-readable text only. No JSON, no code fences, no technical notes. Keep guidance empowering, ethical, and practical.`,
     `Question: ${question ?? "Daily guidance"}\nCards: ${cards.join(", ")}\n${languageInstruction} Interpret the spread with practical insight and one grounded next action.`,
-    fallback
+    ""
   );
+  if (generated) return { interpretation: generated, interpretationSource: "model" as const };
+  return { interpretation: tarotFallback(cards, question, locale), interpretationSource: "editorial" as const };
+}
+
+// Keep the existing string-returning interface for other callers.
+export async function interpretTarot(cards: string[], question?: string, locale = "en") {
+  return (await interpretTarotWithSource(cards, question, locale)).interpretation;
 }
 
 function tarotFallback(cards: string[], question: string | undefined, locale: string) {

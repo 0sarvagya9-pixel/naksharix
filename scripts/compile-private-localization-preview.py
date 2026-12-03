@@ -14,7 +14,7 @@ def digest(data):
 
 def compile_preview(source, target, free_chat_drafts=None):
     # Exactly these consumer-owned namespaces are eligible for this local display surface.
-    allowed = {"public", "dictionary", "package.customer", "package.description", "package.item", "report.delivery", "mobile.shell", "mobile.accountExplore"}
+    allowed = {"public", "dictionary", "package.customer", "package.description", "package.item", "report.delivery", "email.reportDelivery", "mobile.shell", "mobile.accountExplore"}
     free_chat_status = {"ai.chatStatus." + key for key in
                         ("consentRequired", "invalid", "limited", "unavailable", "unconfirmed",
                          "consentAccepted", "consentNeeded")}

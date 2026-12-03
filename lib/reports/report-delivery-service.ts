@@ -56,15 +56,27 @@ export async function sendReportDeliveryEmail(input: {
 
   const locale = input.language ?? "en";
   const copy = reportEmailCopy(locale);
-  const title = input.reportName ?? copy.fallbackTitle;
-  const greeting = `${copy.greeting} ${input.fullName},`;
-  const {ready, button, subject, tagline, referenceLabel, supportLabel, privacy, disclaimer} = copy;
-  const language = locale === "hinglish" ? "hi-Latn" : locale;
-  const html=`<div lang="${language}" style="margin:0;padding:24px 10px;background:#f8f2e9;font-family:Arial,sans-serif;color:#342b36"><table role="presentation" style="width:100%;max-width:620px;margin:auto;border-collapse:collapse;background:white;border:1px solid #e0c49a;border-radius:14px"><tr><td style="padding:28px;background:#261e34;color:#fff"><img src="https://www.naksharix.com/images/naksharix-final-logo-symbol.png" width="58" height="58" alt="Naksharix" style="display:block;margin-bottom:10px"/><div style="font-family:Georgia,serif;letter-spacing:3px;font-size:23px;font-weight:bold;color:#f7d28d">NAKSHARIX</div><p style="margin:8px 0 0;font-size:13px">${htmlEscape(tagline)}</p></td></tr><tr><td style="padding:28px"><h1 style="font-size:22px;color:#762e42;margin:0 0 15px">${htmlEscape(title)}</h1><p>${htmlEscape(greeting)}</p><p style="line-height:1.7">${htmlEscape(ready)}</p><p style="margin:26px 0"><a href="${htmlEscape(input.downloadUrl)}" style="background:#762e42;color:#fff;border-radius:8px;padding:14px 20px;display:inline-block;font-weight:bold;text-decoration:none">${htmlEscape(button)}</a></p><p style="font-size:13px;line-height:1.6">${htmlEscape(referenceLabel)}: ${htmlEscape(input.reportRequestId)}<br>${htmlEscape(privacy)}</p><p style="font-size:12px;line-height:1.6;color:#665c68">${htmlEscape(disclaimer)}</p></td></tr><tr><td style="background:#fbf4e7;padding:18px 28px;color:#5c4550;font-size:12px;line-height:1.6">NAKSHARIX · <a href="https://www.naksharix.com">www.naksharix.com</a><br>${htmlEscape(supportLabel)}: <a href="mailto:care@naksharix.com">care@naksharix.com</a></td></tr></table></div>`;
   return sendEmail({
     to: input.to,
     idempotencyKey: "naksharix/report-delivery/" + input.reportRequestId + (input.version ? "/v"+input.version : ""),
     requireProviderReceipt: true,
+    ...renderReportEmail(input, copy, locale === "hinglish" ? "hi-Latn" : locale)
+  });
+}
+
+export type ReportEmailContent = Omit<ReturnType<typeof reportEmailCopy>, "version">;
+
+export function renderReportEmail(
+  input: { fullName: string; reportRequestId: string; downloadUrl: string; reportName?: string },
+  copy: ReportEmailContent,
+  language: string,
+  direction: "ltr" | "rtl" = "ltr"
+) {
+  const title = input.reportName ?? copy.fallbackTitle;
+  const greeting = `${copy.greeting} ${input.fullName},`;
+  const {ready, button, subject, tagline, referenceLabel, supportLabel, privacy, disclaimer} = copy;
+  const html=`<div lang="${htmlEscape(language)}"${direction === "rtl" ? ' dir="rtl"' : ""} style="margin:0;padding:24px 10px;background:#f8f2e9;font-family:Arial,sans-serif;color:#342b36"><table role="presentation" style="width:100%;max-width:620px;margin:auto;border-collapse:collapse;background:white;border:1px solid #e0c49a;border-radius:14px"><tr><td style="padding:28px;background:#261e34;color:#fff"><img src="https://www.naksharix.com/images/naksharix-final-logo-symbol.png" width="58" height="58" alt="Naksharix" style="display:block;margin-bottom:10px"/><div style="font-family:Georgia,serif;letter-spacing:3px;font-size:23px;font-weight:bold;color:#f7d28d">NAKSHARIX</div><p style="margin:8px 0 0;font-size:13px">${htmlEscape(tagline)}</p></td></tr><tr><td style="padding:28px"><h1 style="font-size:22px;color:#762e42;margin:0 0 15px">${htmlEscape(title)}</h1><p>${htmlEscape(greeting)}</p><p style="line-height:1.7">${htmlEscape(ready)}</p><p style="margin:26px 0"><a href="${htmlEscape(input.downloadUrl)}" style="background:#762e42;color:#fff;border-radius:8px;padding:14px 20px;display:inline-block;font-weight:bold;text-decoration:none">${htmlEscape(button)}</a></p><p style="font-size:13px;line-height:1.6">${htmlEscape(referenceLabel)}: ${htmlEscape(input.reportRequestId)}<br>${htmlEscape(privacy)}</p><p style="font-size:12px;line-height:1.6;color:#665c68">${htmlEscape(disclaimer)}</p></td></tr><tr><td style="background:#fbf4e7;padding:18px 28px;color:#5c4550;font-size:12px;line-height:1.6">NAKSHARIX · <a href="https://www.naksharix.com">www.naksharix.com</a><br>${htmlEscape(supportLabel)}: <a href="mailto:care@naksharix.com">care@naksharix.com</a></td></tr></table></div>`;
+  return {
     subject,
     html,
     text: [
@@ -80,5 +92,5 @@ export async function sendReportDeliveryEmail(input: {
       "",
       disclaimer
     ].join("\n")
-  });
+  };
 }

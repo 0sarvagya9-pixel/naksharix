@@ -18,6 +18,7 @@ import { AutomaticReportProgress } from "@/components/report-request/automatic-r
 import {correctionCopy} from "@/lib/reports/report-correction-copy";
 import {fixedReportCheckout,hasCurrentPaidReportEntitlement} from "@/lib/reports/paid-entitlement";
 import {requestReportDeliveryDisplay} from "@/lib/localization/report-delivery-display";
+import {reportEmailPreview, reportEmailPreviewLabel} from "@/lib/localization/report-email-preview";
 import {reportDeliveryCopy} from "@/lib/reports/delivery-copy";
 
 type SearchParams = Promise<{ id?: string }>;
@@ -42,6 +43,9 @@ export default async function ReportRequestSuccessPage({ searchParams }: { searc
   const automatic=Boolean(decodeAutomaticReportInput(report.concern));
   const guardianNeeded=needsOriginalGuardianConfirmation(report);
   const ready=!guardianNeeded&&Boolean(report.generatedPdfSize&&(report.generatedPdfBytes||report.generatedPdfStorageKey));
+  const emailPreview = paid && ready && report.userId === user.id && display
+    ? reportEmailPreview(display.code)
+    : undefined;
   const revisions = paid && report.userId===user.id ? await prisma.reportRevision.findMany({where:{reportRequestId:report.id},
     select:{version:true,status:true},orderBy:{version:"desc"}}) : [];
   const revisedReady = revisions.some(v=>v.status==="READY");
@@ -81,6 +85,15 @@ export default async function ReportRequestSuccessPage({ searchParams }: { searc
           )}
 
           {(paid||showAdminBypass)&&ready?<Button asChild><Link href={`/api/report-requests/${report.id}/download`}>{copy.download}</Link></Button>:<p>{copy.downloadPending}</p>}
+          {emailPreview && <details className="rounded-lg border p-4 text-start">
+            <summary className="cursor-pointer font-semibold">
+              {reportEmailPreviewLabel[locale]} · <span lang={emailPreview.code} dir={emailPreview.direction}>{emailPreview.nativeName}</span>
+            </summary>
+            <div lang={emailPreview.code} dir={emailPreview.direction} className="mt-3 space-y-3">
+              <strong>{emailPreview.subject}</strong>
+              <p className="whitespace-pre-wrap break-words">{emailPreview.text}</p>
+            </div>
+          </details>}
           {revisions.length>0&&<section aria-label={revisionCopy.versions} className="space-y-2 rounded-lg border p-4">
             <h2 className="font-semibold">{revisionCopy.versions}</h2>
             {revisions.map(v=><p key={v.version}>{revisionCopy.version} {v.version} · {v.status==="READY"?
