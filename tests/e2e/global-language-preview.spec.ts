@@ -1,4 +1,5 @@
-import { verifyMoonPhaseSearch } from "../../scripts/seo/qa_moon_phase_http.cjs";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { expect, test, type Page } from "@playwright/test";
 
 test.skip(process.env.GLOBAL_LANGUAGE_PREVIEW!=="true","Separate draft-preview server required");
@@ -218,5 +219,10 @@ for (const slug of ["kundli-matching-score", "tarot-reflection"]) {
 test("Each attested Moon phase label reaches its published calendar explanation", async ({}, testInfo) => {
   test.skip(testInfo.project.name !== "chromium-desktop", "The server response is shared by all browser engines");
   test.setTimeout(240_000);
-  await verifyMoonPhaseSearch(process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3011", true);
+  // Run the shared HTTP check with Node's native ESM loader.
+  const base = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3011";
+  const { stdout } = await promisify(execFile)(process.execPath, [
+    "scripts/seo/qa_moon_phase_http.mjs", base, "--preview",
+  ], { timeout: 230_000 });
+  console.log(stdout.trim());
 });

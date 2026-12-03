@@ -1,13 +1,13 @@
 /** Check rendered site search cards against their actual bilingual guide fragments. */
-const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
-const path = require("node:path");
-const htmlParser = require("next/dist/compiled/node-html-parser/index.js");
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import htmlParser from "next/dist/compiled/node-html-parser/index.js";
 
-async function verifyMoonPhaseSearch(base, preview = false) {
+export async function verifyMoonPhaseSearch(base, preview = false) {
   const origin = new URL(base);
   assert.ok(["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname));
-  const source = readFileSync(path.resolve(__dirname, "../../lib/search/moon-phase-labels.ts"), "utf8");
+  const source = readFileSync(new URL("../../lib/search/moon-phase-labels.ts", import.meta.url), "utf8");
   const table = Object.fromEntries(source.split("\n").filter(line => line.startsWith('  "')).map(line => {
     return Object.entries(JSON.parse("{" + line.trim().replace(/,$/u, "") + "}"))[0];
   }));
@@ -73,4 +73,6 @@ async function verifyMoonPhaseSearch(base, preview = false) {
   console.log("MOON_PHASE_SEARCH_HTTP=" + JSON.stringify({ preview, checkedLabels: passed }));
 }
 
-exports.verifyMoonPhaseSearch = verifyMoonPhaseSearch;
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  await verifyMoonPhaseSearch(process.argv[2], process.argv[3] === "--preview");
+}
