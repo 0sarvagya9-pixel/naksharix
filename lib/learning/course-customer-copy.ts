@@ -2,7 +2,7 @@ import {selectCopy} from "@/lib/i18n-copy";
 import type {Locale} from "@/lib/i18n";
 const copy={
  title:["Vedic Astrology Foundations","वैदिक ज्योतिष की आधारशिला","Vedic Astrology ki buniyad"],
- intro:["Private English self-study course with seven guided modules and a purchased workbook. Lessons, questions, explanations and the workbook are in English. No live instructor or accredited qualification.","सात मार्गदर्शित खंडों और खरीदी गई अभ्यास-पुस्तिका वाला निजी स्वाध्याय पाठ्यक्रम। पाठ, प्रश्न, व्याख्याएँ और अभ्यास-पुस्तिका अंग्रेज़ी में हैं। इसमें लाइव शिक्षक या मान्यता प्राप्त योग्यता शामिल नहीं है।","Saat guided modules aur purchased workbook wala private self-study course. Lessons, questions, explanations aur workbook English mein hain. Live instructor ya accredited qualification shamil nahi hai."],
+ intro:["Seven private self-study modules with worked examples, quizzes and a workbook in the edition selected for your order. The course is self-paced and carries no accredited qualification.","आपके ऑर्डर में चुनी गई भाषा में सात स्वाध्याय पाठ, हल किए उदाहरण, स्व-जाँच और अभ्यास पुस्तिका। अपनी गति से पढ़ें। इससे मान्यताप्राप्त योग्यता नहीं मिलती।","Aapke order ki language mein saat self-study modules, worked examples, quizzes aur workbook. Apni raftaar se padhein. Is course se accredited qualification nahi milti."],
  select:["Select a purchased course","खरीदा गया पाठ्यक्रम चुनें","Purchased course chunein"],
  checking:["Checking course access…","पाठ्यक्रम का अधिकार जाँचा जा रहा है…","Course access check ho raha hai…"],
  required:["Verified course access is required.","सत्यापित पाठ्यक्रम अधिकार आवश्यक है।","Verified course access zaroori hai."],

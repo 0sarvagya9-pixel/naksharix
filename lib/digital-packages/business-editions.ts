@@ -25,6 +25,15 @@ export function businessDocumentLocaleForTag(tag: string): BusinessDocumentLocal
   return (Object.keys(defaultDocumentTags) as (keyof typeof defaultDocumentTags)[]).find(code => defaultDocumentTags[code] === tag);
 }
 
+export function isStudyProduct(key: unknown): boolean {
+  return key === "astrology-course" || key === "astrology-workbook";
+}
+
+export function packageEditionAllowed(key: unknown, code: unknown): code is BusinessDocumentLocale {
+  if (key === "business-name-numerology") return isBusinessDocumentLocale(code);
+  return isStudyProduct(key) && (code === "en" || code === "hi" || code === "hinglish");
+}
+
 export function businessDocumentLabel(locale: BusinessDocumentLocale, labels: { english: string; hindi: string; hinglish: string }) {
   if (isRegionalBusinessLocale(locale)) return businessEditionLabels[locale];
   return locale === "hi" ? labels.hindi : locale === "hinglish" ? labels.hinglish : labels.english;
