@@ -96,6 +96,21 @@ test("an unrelated venue, wrong year or inconsistent bathing site cannot select 
     assert.deepEqual(kumbhScheduleAnswers(query), []);
   }
 });
+test("named online calculators are discoverable without altering educational results", () => {
+  for (const [query, target] of [
+    ["online Guna Milan", "/matchmaking"], ["Kundli Matching online", "/matchmaking"],
+    ["online Birth Chart for free", "/kundli"], ["free online Kundli Generator", "/kundli"],
+  ]) {
+    assert.equal(searchPublicEntries(entries, query, "en")[0]?.href, target);
+  }
+  assert.ok(searchPublicEntries(entries, "Guna Milan", "en").some(row => row.href === "/kundli-matching"));
+});
+test("calculator access qualifiers cannot turn products, paid reports or other services into named free tools", () => {
+  for (const query of ["online custom birth chart consultation", "free online paid report", "free Gun Milan",
+    "birth chart for free delivery", "online marriage", "unrelated brand Guna Milan online"]) {
+    assert.ok(!searchPublicEntries(entries, query, "en").some(row => row.href === "/kundli" || row.href === "/matchmaking"), query);
+  }
+});
 test("empty inventory still offers public tools/reports/articles", () => {
   const available = publicSearchCatalogue([]);
   assert.ok(searchPublicEntries(available, "kundli", "en").length > 0);
