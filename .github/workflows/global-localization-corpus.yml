@@ -82,14 +82,13 @@ jobs:
           test "$(git -C localization-prior-source rev-parse HEAD)" = "${{ steps.historical.outputs.revision }}"
           (cd localization-prior-source && node scripts/build-localization-corpus.mjs --out "$RUNNER_TEMP/historical/prior-corpus.json")
           python scripts/reanchor-localization-memory.py --self-test
-          python scripts/reanchor-localization-memory.py --previous-corpus "$RUNNER_TEMP/historical/prior-corpus.json" --current-corpus "$RUNNER_TEMP/prepared/corpus.json" --previous-root localization-prior-source --current-root . --draft-dir "$RUNNER_TEMP/historical/scoped-review-memory" --out "$RUNNER_TEMP/historical/reanchored"
+          python scripts/reanchor-localization-memory.py --selection-ledger --previous-corpus "$RUNNER_TEMP/historical/prior-corpus.json" --current-corpus "$RUNNER_TEMP/prepared/corpus.json" --previous-root localization-prior-source --current-root . --draft-dir "$RUNNER_TEMP/historical/scoped-review-memory" --out "$RUNNER_TEMP/historical/reanchored"
       - name: Reconcile source-bound seed memory
         run: |
           python scripts/reconcile-scoped-localization.py --self-test
           prior_args=()
           if [ "$(node -p 'require("./.github/localization/continue.json").retainExactPriorSelection === true')" = true ]; then
-            node -e 'const assert=require("node:assert/strict");const p=require(process.argv[1]),c=require(process.argv[2]);assert.equal(p.corpusSha256,c.corpusSha256,"Exact prior selection requires unchanged corpus");assert.deepEqual(p.targetLocales,c.targetLocales)' "$RUNNER_TEMP/historical/prior-corpus.json" "$RUNNER_TEMP/prepared/corpus.json"
-            prior_args=(--prior-selected-dir "$RUNNER_TEMP/historical/scoped-review-memory")
+            prior_args=(--prior-selected-dir "$RUNNER_TEMP/historical/reanchored")
           fi
           python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/historical/reanchored" --draft-dir lib/localization/draft-corpus "${prior_args[@]}" --out "$RUNNER_TEMP/prepared/recovered"
       - name: Plan only actual missing source-bound locales after reconciliation

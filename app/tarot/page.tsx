@@ -1,6 +1,7 @@
 import { EditorialServiceBanner } from "@/components/home/editorial-service-banner";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { PublicReadingGuide } from "@/components/public-reading-guide";
 import { seo } from "@/lib/seo";
 import { tarotDeck } from "@/lib/astrology/constants";
 import { TarotPageContent } from "@/components/tarot-page-content";
@@ -61,7 +62,7 @@ export default function TarotPage() {
           </Link>
         </div>
       </section>
-      <RelevantReportDiscovery topic="tarot" />
+      <RelevantReportDiscovery topic="tarot" /><PublicReadingGuide topic="tarot" />
     </>
   );
 }

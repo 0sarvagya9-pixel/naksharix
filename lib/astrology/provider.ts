@@ -1,6 +1,8 @@
 import "server-only";
 
 import { env } from "@/lib/env";
+import { buildPremiumCompatibilityReport } from "@/lib/matching/kundli-matching";
+import { createBirthHash, matchCacheKey } from "@/lib/report-hash";
 import { createMockBirthChart, createMockMatching, createMockPanchang, createMockPersonalizedHoroscope, createMockTransitReport } from "@/lib/astrology/mock-provider";
 import { createVedicRishiProvider } from "@/lib/astrology/vedic-rishi-provider";
 import { createProkeralaProvider } from "@/lib/astrology/prokerala-provider";
@@ -9,7 +11,7 @@ import { createSwissBirthChart } from "@/lib/astrology/swiss-provider";
 import { calculateOwnEngineBirthChart } from "@/lib/astrology/own-engine";
 import { enrichBirthChartWithCoreCalculations } from "@/lib/astrology/core-calculations";
 import { normalizeBirthInput } from "@/lib/astrology/normalize";
-import type { AstrologyBirthInput, AstrologyProviderName, PersonalizedHoroscopeReport } from "@/lib/astrology/types";
+import type { AstrologyBirthInput, AstrologyProviderName, BirthChartData, PersonalizedHoroscopeReport } from "@/lib/astrology/types";
 
 export interface AstrologyProvider {
   getBirthChart(input: AstrologyBirthInput): Promise<unknown>;
@@ -79,38 +81,50 @@ const mockProvider: AstrologyProvider = {
   }
 };
 
+function calculateEnrichedSwissChart(input: AstrologyBirthInput) {
+  const normalized = normalizeBirthInput(input);
+  return enrichBirthChartWithCoreCalculations(createSwissBirthChart(normalized), normalized);
+}
+
+function matchingFromCharts(brideInput: AstrologyBirthInput, groomInput: AstrologyBirthInput, chart: (birth: AstrologyBirthInput) => BirthChartData) {
+  const bride = normalizeBirthInput(brideInput), groom = normalizeBirthInput(groomInput);
+  const language = bride.language ?? "en";
+  return buildPremiumCompatibilityReport(bride, groom, chart(bride), chart(groom), language,
+    matchCacheKey(createBirthHash(bride), createBirthHash(groom), language));
+}
+
 const swissProvider: AstrologyProvider = {
   async getBirthChart(input) {
-    return createSwissBirthChart(normalizeBirthInput(input));
+    return calculateEnrichedSwissChart(input);
   },
   async getPlanetPositions(input) {
-    return createSwissBirthChart(normalizeBirthInput(input)).planetPositions;
+    return calculateEnrichedSwissChart(input).planetPositions;
   },
   async getPanchang(input) {
-    return createSwissBirthChart(normalizeBirthInput(input)).panchang;
+    return calculateEnrichedSwissChart(input).panchang;
   },
   async getVimshottariDasha(input) {
-    return createSwissBirthChart(normalizeBirthInput(input)).vimshottariDasha;
+    return calculateEnrichedSwissChart(input).vimshottariDasha;
   },
   async getDoshaAnalysis(input) {
-    const chart = createSwissBirthChart(normalizeBirthInput(input));
+    const chart = calculateEnrichedSwissChart(input);
     return { manglikDosha: chart.manglikDosha, kaalSarpDosha: chart.kaalSarpDosha };
   },
   async getSadeSati(input) {
-    return createSwissBirthChart(normalizeBirthInput(input)).sadeSati;
+    return calculateEnrichedSwissChart(input).sadeSati;
   },
   async getTransitReport(input) {
-    const chart = createSwissBirthChart(normalizeBirthInput(input));
+    const chart = calculateEnrichedSwissChart(input);
     return { date: new Date().toISOString(), moonSign: chart.avakhada.moonSign, nakshatra: chart.avakhada.nakshatra, note: "Transit engine verification pending." };
   },
   async getVarshphal(input) {
-    return { year: new Date().getFullYear(), natalChart: createSwissBirthChart(normalizeBirthInput(input)), note: "Varshphal verification pending." };
+    return { year: new Date().getFullYear(), natalChart: calculateEnrichedSwissChart(input), note: "Varshphal verification pending." };
   },
-  async getKundliMatching() {
-    throw new AstrologyProviderUnavailableError();
+  async getKundliMatching(bride, groom) {
+    return matchingFromCharts(bride, groom, calculateEnrichedSwissChart);
   },
   async getPersonalizedHoroscope(input, period) {
-    const chart = createSwissBirthChart(normalizeBirthInput(input));
+    const chart = calculateEnrichedSwissChart(input);
     return {
       reportId: `swiss_prediction_${Date.now()}`,
       period,
@@ -124,7 +138,7 @@ const swissProvider: AstrologyProvider = {
     };
   },
   async getPersonalizedPrediction(input, period) {
-    const chart = createSwissBirthChart(normalizeBirthInput(input));
+    const chart = calculateEnrichedSwissChart(input);
     return {
       reportId: `swiss_prediction_${Date.now()}`,
       period,
@@ -177,8 +191,8 @@ const ownEngineProvider: AstrologyProvider = {
     const chart = calculateEnrichedOwnChart(input);
     return { year: new Date().getFullYear(), natalChart: chart };
   },
-  async getKundliMatching() {
-    throw new AstrologyProviderUnavailableError();
+  async getKundliMatching(bride, groom) {
+    return matchingFromCharts(bride, groom, calculateEnrichedOwnChart);
   },
   async getPersonalizedHoroscope(input, period) {
     const chart = calculateEnrichedOwnChart(input);

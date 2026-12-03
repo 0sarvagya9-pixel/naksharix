@@ -1,17 +1,19 @@
 import "server-only";
+import { nakshatraBirthAttributes } from "@/lib/matching/kundli-matching";
 
-import { format } from "date-fns";
+import { localBirthToUtcDate, namedTimezone, normalizeBirthDate, normalizeBirthTime, parseBirthDateTime, parseTimezoneOffsetToHours } from "./own-engine/time";
+import { calculatePanchang } from "./own-engine/panchang";
 import {nakshatraFromLongitude} from "@/lib/astrology/own-engine/nakshatra";
 import {navamsaSignFromLongitude} from "@/lib/astrology/own-engine/charts";
 import { calculateKundli, wholeSignHouse, type SwissKundliPlanet, type SwissKundliResult } from "@/lib/astrology/swiss-kundli";
-import { getPanchang } from "@/lib/astrology/engine";
 import type { AstrologyBirthInput, BirthChartData, HousePosition, PlanetPosition } from "@/lib/astrology/types";
 
 const rashis = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
 export function createSwissBirthChart(input: AstrologyBirthInput): BirthChartData {
-  const dateOfBirth = formatDate(input.dateOfBirth);
-  const timezoneOffset = resolveTimezoneOffset(input.timezone, dateOfBirth, input.timeOfBirth);
-  const kundli = calculateKundli(dateOfBirth, withSeconds(input.timeOfBirth), input.latitude, input.longitude, timezoneOffset);
+  const dateOfBirth = normalizeBirthDate(input.dateOfBirth), timeOfBirth = normalizeBirthTime(input.timeOfBirth);
+  const timezoneOffset = parseTimezoneOffsetToHours(input.timezone, dateOfBirth, timeOfBirth);
+  const birthInstant = localBirthToUtcDate(parseBirthDateTime(dateOfBirth, timeOfBirth), timezoneOffset);
+  const kundli = calculateKundli(dateOfBirth, timeOfBirth, input.latitude, input.longitude, timezoneOffset);
   logKundliDebug(input, kundli, timezoneOffset);
 
   const planetPositions = toPlanetPositions(kundli.planets);
@@ -21,7 +23,8 @@ export function createSwissBirthChart(input: AstrologyBirthInput): BirthChartDat
   const navamsaChart = toWholeSignChart(navamsaAscendant.rashiNumber, navamsaPositions);
   const moon = planetPositions.find((planet) => planet.planet === "Moon");
   const sun = planetPositions.find((planet) => planet.planet === "Sun");
-  const moonNakshatra = moon ? nakshatraFromLongitude(toAbsoluteLongitude(moon.sign, moon.degree ?? 0)) : undefined;
+  if (moon?.absoluteLongitude === undefined || sun?.absoluteLongitude === undefined) throw Error("Swiss chart lacks lunar or solar longitude.");
+  const moonNakshatra = nakshatraFromLongitude(moon.absoluteLongitude);
   return {
     profile: { name: input.name, gender: input.gender },
     birthDetails: {
@@ -32,15 +35,14 @@ export function createSwissBirthChart(input: AstrologyBirthInput): BirthChartDat
       longitude: input.longitude,
       timezone: input.timezone
     },
-    panchang: getPanchang(new Date(`${dateOfBirth}T00:00:00.000Z`), input.latitude, input.longitude),
+    panchang: calculatePanchang({date: birthInstant, latitude: input.latitude, longitude: input.longitude,
+      timezoneOffset, zone: namedTimezone(input.timezone), sunLongitude: sun.absoluteLongitude, moonLongitude: moon.absoluteLongitude}),
     avakhada: {
-      moonSign: moon?.sign ?? "Aries",
-      sunSign: sun?.sign ?? "Aries",
+      moonSign: moon.sign,
+      sunSign: sun.sign,
       ascendant: kundli.ascendant.rashi,
-      nakshatra: moonNakshatra?.name ?? "Ashwini",
-      gana: "Needs verified panchang",
-      yoni: "Needs verified panchang",
-      nadi: "Needs verified panchang"
+      nakshatra: moonNakshatra.name,
+      ...nakshatraBirthAttributes(moonNakshatra.name, input.language ?? input.locale)
     },
     charts: {
       lagna: lagnaChart,
@@ -60,17 +62,17 @@ export function createSwissBirthChart(input: AstrologyBirthInput): BirthChartDat
       status: "Not verified",
       guidance: "Sade Sati needs Saturn transit comparison with natal Moon. This engine keeps it unclaimed until transit verification is enabled."
     },
-    nakshatraAnalysis: `${moonNakshatra?.name ?? "Moon nakshatra"} and pada ${moonNakshatra?.pada ?? "-"} are calculated from the Moon's sidereal longitude.`,
+    nakshatraAnalysis: `${moonNakshatra.name} and pada ${moonNakshatra.pada} are calculated from the Moon's sidereal longitude.`,
     lagnaAnalysis: `${kundli.ascendant.rashi} Lagna at ${kundli.ascendant.degreeInSign.toFixed(2)}° sets the whole-sign first house.`,
     remedies: ["Calculation not available yet."],
     calculationMeta: {
       provider: "swiss",
       ayanamsaName: kundli.ayanamsa,
-      ayanamsaDegree: 0,
+      ayanamsaDegree: kundli.ayanamsaDegree,
       houseSystem: kundli.houseSystem,
       nodeMode: kundli.nodeType,
       julianDay: kundli.julianDayUtc,
-      utcDate: new Date().toISOString(),
+      utcDate: birthInstant.toISOString(),
       ascendantLongitude: kundli.ascendant.longitude
     }
   };
@@ -78,7 +80,7 @@ export function createSwissBirthChart(input: AstrologyBirthInput): BirthChartDat
 
 function toPlanetPositions(planets: SwissKundliPlanet[]): PlanetPosition[] {
   return planets.map((planet) => {
-    const absoluteLongitude = toAbsoluteLongitude(planet.rashi, planet.degreeInSign);
+    const absoluteLongitude = planet.longitude;
     const nakshatra = nakshatraFromLongitude(absoluteLongitude);
     return {
       planet: planet.name,
@@ -123,41 +125,6 @@ function toWholeSignChart(ascendantSignNumber: number, planets: PlanetPosition[]
   });
 }
 
-function toAbsoluteLongitude(sign: string, degree: number) {
-  const signIndex = Math.max(0, rashis.indexOf(sign));
-  return signIndex * 30 + degree;
-}
-
-function resolveTimezoneOffset(timezone: string, date: string, time: string) {
-  const numeric = Number(timezone);
-  if (Number.isFinite(numeric)) return numeric;
-  if (/^[+-]?\d{1,2}(:?\d{2}|\.\d{1,2})?$/.test(timezone)) return timezone;
-  try {
-    const utcDate = new Date(`${date}T${withSeconds(time)}.000Z`);
-    const parts = new Intl.DateTimeFormat("en-US", {
-      timeZone: timezone,
-      timeZoneName: "shortOffset",
-      hour: "2-digit"
-    }).formatToParts(utcDate);
-    const token = parts.find((part) => part.type === "timeZoneName")?.value ?? "GMT+0";
-    const match = token.match(/GMT([+-]\d{1,2})(?::(\d{2}))?/);
-    if (!match) return 0;
-    const hours = Number(match[1]);
-    const minutes = Number(match[2] ?? 0);
-    return hours + Math.sign(hours || 1) * minutes / 60;
-  } catch {
-    return 5.5;
-  }
-}
-
-function withSeconds(time: string) {
-  return /^\d{2}:\d{2}$/.test(time) ? `${time}:00` : time;
-}
-
-function formatDate(value: string | Date) {
-  return value instanceof Date ? format(value, "yyyy-MM-dd") : value.slice(0, 10);
-}
-
 function unavailableDosha(summary: string) {
   return { present: false, severity: "Not verified", summary, remedies: ["Avoid fear-based conclusions from a single factor."] };
 }
@@ -166,7 +133,7 @@ function logKundliDebug(input: AstrologyBirthInput, kundli: SwissKundliResult, t
   if (process.env.NODE_ENV === "production" || process.env.KUNDLI_DEBUG !== "true") return;
   console.info("[Naksharix Kundli Debug]", {
     input: {
-      dateOfBirth: formatDate(input.dateOfBirth),
+      dateOfBirth: normalizeBirthDate(input.dateOfBirth),
       timeOfBirth: input.timeOfBirth,
       birthPlace: input.birthPlace,
       latitude: input.latitude,

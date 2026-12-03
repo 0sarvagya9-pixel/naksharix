@@ -1,3 +1,4 @@
+import { answerAnchor } from "@/lib/search/answer-anchor";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -43,6 +44,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     description: post.description,
     inLanguage: "en",
     isAccessibleForFree: true,
+    articleSection: post.sections.map(section => section.heading),
     author: { "@type": "Organization", name: "Naksharix" },
     publisher: {
       "@type": "Organization",
@@ -72,7 +74,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         <p className="mt-5 text-lg leading-8 naksh-muted-text">{post.body}</p>
         <div className="mt-9 space-y-9">
           {post.sections.map((part) => (
-            <section key={part.heading} aria-label={part.heading}>
+            <section id={answerAnchor(part.heading)} key={part.heading} aria-label={part.heading}>
               <h2 className="font-cinzel text-2xl font-bold">{part.heading}</h2>
               {part.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="mt-4 leading-8 naksh-muted-text">{paragraph}</p>

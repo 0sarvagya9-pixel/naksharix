@@ -4,7 +4,7 @@ import { cloneElement,useEffect,useId,useRef,useState,type ReactElement } from "
 import { useRouter } from "next/navigation";
 import { CheckCircle2,Mail,X } from "lucide-react";
 import { autoReportDeliveryMessage,checkNewReportInputs } from "@/lib/reports/automatic-report-input";
-import {parseTimezoneOffsetToHours} from "@/lib/astrology/own-engine/time";
+import {birthOffset} from "@/lib/regional/birth-offset";
 import {correctionCopy} from "@/lib/reports/report-correction-copy";
 import {reportIntakeScope} from "@/lib/reports/public-intake";
 import {reportRequestCopy,reportRequestErrorKey,type ReportRequestCopyKey} from "@/lib/reports/report-request-copy";
@@ -46,12 +46,6 @@ function minuteBirthTime(value:string){return value.replace(/^((?:[01]\d|2[0-3])
 function reportField(fields:FormData,name:string){
   const value=fields.get(name);
   return typeof value==="string"?value:"";
-}
-function birthOffset(place:ResolvedLocation|null,date:string,time:string){
-  if(!place)return "";
-  if(place.source==="manual")return place.timezoneOffset===undefined?"":String(place.timezoneOffset);
-  if(!date||!time||!place.timezone)return "";
-  try{return String(parseTimezoneOffsetToHours(place.timezone,date,time));}catch{return "";}
 }
 function selectedPlace(form:HTMLFormElement,field:string){
   return form.querySelector<HTMLInputElement>('input[data-field="'+field+'"]')?.value??"";
@@ -159,7 +153,8 @@ export function ReportRequestForm({
     if(!validate({fullName,dateOfBirth:actualDate,timeOfBirth:actualTime,birthPlace:actualPlace,concern}))return;
     setStatus(null);
     const offsetValue=reportField(fields,"reportBirthOffset");
-    const timezone=needsSpecialistDetails?(offsetValue.trim()===""?undefined:Number(offsetValue)):location?.timezoneOffset;
+    const birthOffsetText=needsSpecialistDetails?offsetValue.trim():birthOffset(location,actualDate,actualTime);
+    const timezone=birthOffsetText===""?undefined:Number(birthOffsetText);
     const chartFields={gender,timeOfBirth:actualTime,birthPlace:location?.displayName??actualPlace,latitude:location?.latitude,longitude:location?.longitude,timezone};
     const birth={name:fullName,dateOfBirth:actualDate,...(dateNameOnly?{}:chartFields)};
     const automaticDetails=needsSpecialistDetails?autoDetails(fields,form):undefined;

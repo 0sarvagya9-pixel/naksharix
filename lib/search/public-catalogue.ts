@@ -1,4 +1,5 @@
 import { manualReports, type ShopProduct } from "@/lib/manual-catalogue";
+import { canonicalEntityId } from "@/lib/knowledge/entity-id";
 import { blogPosts } from "@/lib/blog-content";
 import { nakshatraDirectory } from "@/lib/nakshatra/directory";
 import { zodiacSigns } from "@/lib/zodiac";
@@ -24,9 +25,50 @@ export const publicSearchTools: PublicSearchEntry[] = [
   { href: "/shop", title: text("Spiritual Shop", "आध्यात्मिक दुकान", "Spiritual Shop"), description: text("Browse Rudraksha, yantras, malas and symbolic accessories.", "रुद्राक्ष, यंत्र, माला और प्रतीकात्मक वस्तुएँ देखें।", "Rudraksha, yantra, mala aur symbolic accessories dekhein."), category: "tool" }
 ];
 
+// These public guides answer navigational questions even when the term-placement DB is offline.
+export const publicSearchGuides: PublicSearchEntry[] = [
+  {
+    href: "/hi/free-kundli", category: "article",
+    title: text("Free Janam Kundli in Hindi", "हिंदी में नि:शुल्क जन्म कुंडली", "Hindi mein free janam kundli"),
+    description: text("Learn what you can read by date of birth alone and when a recorded birth time and place are needed for a Hindi birth chart.",
+      "जन्म तारीख से क्या पढ़ सकते हैं और लग्न व भाव के लिए जन्म समय और स्थान क्यों चाहिए, जानें।",
+      "Hindi kundali online kaise banayein aur birth time kab zaroori hai, padhein."),
+    keywords: ["Kundali in Hindi", "जन्म कुंडली हिंदी में नि:शुल्क", "फ्री जन्म कुंडली", "free online Janam Kundli in Hindi reading"],
+  },
+  {
+    href: "/kundli-matching", category: "article",
+    title: text("Guna Milan and the 36-point score", "गुण मिलान और 36 अंकों का अर्थ", "Gun Milan score ka matlab"),
+    description: text("Read how two birth charts are compared and what the Kundali matching score means for a marriage discussion.",
+      "दो जन्म कुंडलियों की तुलना और गुण मिलान के अंकों का अर्थ समझें।", "Samjhein do kundliyon ka milan aur har koot ka score."),
+    keywords: ["Guna Milan", "gun milan", "kundli gun milan", "kundali gun milan", "गुण मिलान"],
+  },
+  {
+    href: "/weekly-love-horoscope", category: "article",
+    title: text("Weekly love horoscope", "साप्ताहिक प्रेम राशिफल", "Weekly love rashifal"),
+    description: text("Read this week’s relationship themes for a sign, including reflection questions for singles.",
+      "अपनी राशि के लिए इस सप्ताह के संबंधों से जुड़े चिंतन के विषय पढ़ें।", "Is hafte apni rashi ki relationship themes padhein."),
+    keywords: ["weekly love forecast", "love horoscope this week", "weekly love horoscope for singles"],
+  },
+  {
+    href: "/puja-calendar", category: "article",
+    title: text("Upcoming Puja calendar", "आगामी पूजा की तिथियाँ", "Aane wali puja ki dates"),
+    description: text("Find the next listed puja date and its calendar source. Local festival observance may differ by city.",
+      "सूची में अगली पूजा की तिथि और उसका पंचांग संदर्भ देखें।", "Agli listed pooja ki date aur uska calendar source dekhein."),
+    keywords: ["next puja", "next pooja", "upcoming pujas", "hindu puja list", "puja dates"],
+  },
+  {
+    href: "/kumbh-mela-2027", category: "article",
+    title: text("Nashik and Trimbakeshwar Kumbh Mela 2027", "नाशिक और त्र्यंबकेश्वर कुंभ मेला 2027", "Nashik Kumbh Mela 2027"),
+    description: text("Check the next Amrut Snan dates for each place against the official Maharashtra calendar.",
+      "दोनों स्थानों की अमृत स्नान की तिथियाँ और महाराष्ट्र का आधिकारिक कैलेंडर देखें।", "Dono sthanon ki Amrut Snan dates aur official calendar dekhein."),
+    keywords: ["Kumbh Mela next date", "next Kumbh Mela", "2027 Kumbh Mela", "Amrut Snan dates"],
+  },
+];
+
 export function publicSearchCatalogue(products: readonly ShopProduct[]): PublicSearchEntry[] {
   return [
     ...publicSearchTools,
+    ...publicSearchGuides,
     ...nakshatraDirectory.map(({ slug, name, hindi, aliases }) => ({
       href: `/nakshatra/${slug}`, category: "article" as const,
       title: text(`${name} Nakshatra`, `${hindi} नक्षत्र`, `${name} Nakshatra`),
@@ -39,11 +81,11 @@ export function publicSearchCatalogue(products: readonly ShopProduct[]): PublicS
       title: text(`${name} horoscope`, `${zodiacHomeCopy.hi.signs[slug]} राशिफल`, `${zodiacHomeCopy.hinglish.signs[slug]} rashifal`),
       description: text("Read the horoscope for this sign.", "इस राशि का राशिफल पढ़ें।", "Is rashi ka rashifal padhein."),
     })),
-    ...manualReports.map(report => ({ href: `/reports/${report.slug}`, title: report.name, description: report.description, category: "report" as const, keywords: [report.category, report.slug] })),
+    ...manualReports.map(report => ({ entityId:canonicalEntityId("report",report.slug), href: `/reports/${report.slug}`, title: report.name, description: report.description, category: "report" as const, keywords: [report.category, report.slug] })),
     ...products.filter(product => product && product.status === "active" && typeof product.slug === "string"
       && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.slug) && hasSearchText(product.name) && hasSearchText(product.shortDescription))
-      .map(product => ({ href: `/shop/${product.slug}`, title: product.name, description: product.shortDescription, category: "product" as const,
+      .map(product => ({ ...(typeof product.id==="string" && product.id.trim()===product.id && product.id ? {entityId:canonicalEntityId("product",product.id)} : {}), href: `/shop/${product.slug}`, title: product.name, description: product.shortDescription, category: "product" as const,
         keywords: [typeof product.category === "string" ? product.category : "", ...(Array.isArray(product.tags) ? product.tags.filter(tag => typeof tag === "string") : [])] })),
-    ...blogPosts.map(post => ({ href: `/blog/${post.slug}`, title: text(post.title, post.title), description: text(post.description, post.description), category: "article" as const, keywords: [post.category, ...post.tags] }))
+    ...blogPosts.map(post => ({ entityId:canonicalEntityId("article",post.slug), href: `/blog/${post.slug}`, title: text(post.title, post.title), description: text(post.description, post.description), category: "article" as const, keywords: [post.category, ...post.tags] }))
   ];
 }

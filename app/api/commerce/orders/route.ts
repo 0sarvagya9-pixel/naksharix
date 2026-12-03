@@ -7,6 +7,7 @@ import { getShopCatalogue } from "@/lib/shop/catalogue-store";
 import { env } from "@/lib/env";
 import { getRazorpayReadiness } from "@/lib/payments/readiness";
 import { isShippingCountry,validPostal,normalizePostal,SHIPPING_TERMS_VERSION } from "@/lib/shop/shipping-rules";
+import { checkoutPhone } from "@/lib/regional/contact";
 import { resolveShipping,quoteKey } from "@/lib/shop/shipping-server";
 import {validCheckoutIntent} from "@/lib/shop/checkout-contract";
 import {shopOrderIntentId} from "@/lib/shop/order-intent";
@@ -18,7 +19,7 @@ const schema=z.object({
  expectedSubtotalPaise:z.number().int().min(0).max(1000000000).optional(),
  checkoutIntent:z.string().refine(validCheckoutIntent).optional(),
  customerName:z.string().trim().min(2).max(120),
- customerPhone:z.string().trim().regex(/^[+0-9() -]{8,20}$/),
+ customerPhone:z.string().trim().max(31),
  deliveryAddress:z.string().trim().min(12).max(350),
  deliveryCity:z.string().trim().min(2).max(90),
  deliveryState:z.string().trim().max(90),
@@ -50,6 +51,8 @@ export async function POST(request:Request){
   // Optional for existing mobile clients; the updated web checkout always sends a persisted intent.
   const intentId=input.checkoutIntent?shopOrderIntentId(user.id,input.checkoutIntent):null;
   if(intentId){const existing=await prisma.shopOrder.findFirst({where:{id:intentId,userId:user.id},select:{id:true}});if(existing)return intentAlreadyUsed(existing.id);}
+  const phone=checkoutPhone(input.customerPhone,input.deliveryCountry);
+  if(!phone)return fail("Enter a valid contact number with country calling code.",422,{code:"INVALID_CONTACT_PHONE"});
   if(!validPostal(input.deliveryCountry,input.postalCode)||(input.deliveryCountry==="IN"&&input.deliveryState.length<2))return fail("Enter a valid postal code and state for the delivery country.",422);
   if(input.deliveryCountry!=="IN"&&input.shippingTermsVersion!==SHIPPING_TERMS_VERSION)return fail("Accept the international shipping and customs disclosure before submitting.",422);
   const postal=normalizePostal(input.deliveryCountry,input.postalCode);
@@ -92,7 +95,7 @@ export async function POST(request:Request){
     if(recent>=5)return null;
     const checkoutReady=shipping.totalPaise!==null&&env.SHOP_PAYMENTS_ENABLED==="true" && getRazorpayReadiness().enabled;
     return tx.shopOrder.create({
-      data:{...(intentId?{id:intentId}:{}),userId:user.id,items:lines,customerName:input.customerName,customerPhone:input.customerPhone,
+      data:{...(intentId?{id:intentId}:{}),userId:user.id,items:lines,customerName:input.customerName,customerPhone:phone,
         deliveryAddress:input.deliveryAddress,deliveryCity:input.deliveryCity,deliveryState:input.deliveryState,
         deliveryCountry:input.deliveryCountry,postalCode:postal,customerNote:input.customerNote,subtotalPaise:subtotal,
         shippingQuote:shipping.snapshot?shipping.snapshot as unknown as Prisma.InputJsonValue:Prisma.JsonNull,

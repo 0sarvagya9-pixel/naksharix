@@ -6,10 +6,12 @@ import {calculateVimshottariPratyantarWindow} from "@/lib/astrology/premium-engi
 import { buildEditorialInsights,editorialHouse,YEARLY_PLANNING_HOUSES } from "@/lib/reports/editorial-insights";
 import {buildReportDepth} from "@/lib/reports/editorial-depth";
 import { getNamingSounds } from "./naming-sounds";
+import { editorialTerm } from "./editorial-display";
 import { buildDateNameReport } from "./date-name-report";
 import {buildCalendarDepth} from "./numerology-calendar-depth";
 import {isFullRomanNumerologyName,calculateRomanNameEvidence} from "@/lib/reports/roman-name";
 import { getAstrologyProvider,getActiveAstrologyProviderName } from "@/lib/astrology/provider";
+import { sadeSatiPhaseLabel } from "@/lib/astrology/transit/sade-sati";
 import { calculateInternalTransitSnapshot } from "@/lib/astrology/transit/engine";
 import { buildPremiumCompatibilityReport } from "@/lib/matching/kundli-matching";
 import { calculateNumerologyReport } from "@/lib/numerology";
@@ -54,9 +56,23 @@ const PLANET_THEMES:Record<string,LocalText>={
  Saturn:["discipline and sustained effort","अनुशासन और निरंतर प्रयास","discipline aur steady effort"],Rahu:["ambition and unfamiliar experiences","महत्वाकांक्षा और नए अनुभव","ambition aur new experiences"],
  Ketu:["detachment and reflection","वैराग्य और आत्मचिंतन","detachment aur reflection"]
 };
-function monthDates(now:Date,count:number){
-  const y=now.getUTCFullYear(),m=now.getUTCMonth();
-  return Array.from({length:count},(_,i)=>new Date(Date.UTC(y,m+i,1)).toISOString().slice(0,10));
+function transitCalendarDate(instant: Date, zone: string | undefined, fixedOffsetHours: number) {
+  if (!zone) return new Date(instant.getTime() + fixedOffsetHours * 3_600_000).toISOString().slice(0, 10);
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(instant);
+  const fields = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return [fields.year, fields.month, fields.day].join("-");
+}
+
+function futureMonthStarts(localDate: string, count: number, includeToday = false) {
+  const [year, month, day] = localDate.split("-").map(Number);
+  // Date.UTC numbers months from zero. The one-based civil month is therefore
+  // already the index of the following month, including the December rollover.
+  const firstMonth = includeToday && day === 1 ? month - 1 : month;
+  return Array.from({length: count}, (_, index) =>
+    new Date(Date.UTC(year, firstMonth + index, 1)).toISOString().slice(0, 10)
+  );
 }
 export async function assembleAutomaticPaidReport(input:{
   slug:string;birth:ReportBirthDetails|Pick<ReportBirthDetails,"name"|"dateOfBirth">;extra:AutomaticReportExtra;question:string;language:AstrologyLanguage;now?:Date
@@ -101,6 +117,7 @@ export async function assembleAutomaticPaidReport(input:{
   const transitZone = includesTransits && savedZone && !/^[+-]/.test(savedZone) && matchesBirthZone(checked.birth,savedZone)
     ? savedZone : undefined;
   const transitInput={latitude:birth.latitude,longitude:birth.longitude,timezone:transitZone ?? birth.timezone,place:birth.birthPlace,ayanamsa:"lahiri" as const};
+  const transitDate=includesTransits?transitCalendarDate(now,transitZone,checked.birth.timezone):date;
   const snapshot=(on:string,names?:string[])=>{
     const data=calculateInternalTransitSnapshot({...transitInput,date:on});
     const rows=data.positions.filter(p=>!names||names.includes(p.planet)).map(p=>({planet:p.planet,sign:p.sign,degree:p.degree,retrograde:p.retrograde,speedDegreesPerDay:p.speedDegreesPerDay,motionState:p.motionState,houseFromAscendant:relativeHouse(p.sign,chart.avakhada.ascendant),houseFromMoon:relativeHouse(p.sign,chart.avakhada.moonSign)}));
@@ -114,6 +131,18 @@ export async function assembleAutomaticPaidReport(input:{
   },[BOUNDARY],"provider_verified");
   const question=input.question.trim();
   const insights=buildEditorialInsights(chart,input.slug,question,l);
+  if(timingProducts.has(input.slug)&&/dasha|dasa|दशा/i.test(question)&&/current|right now|am i in|chal rah|abhi|vartam|वर्तमान|अभी|चल रही|चल रहा/i.test(question)){
+    const active=pratyantarWindow.find(period=>Date.parse(period.startsAt)<=now.getTime()&&now.getTime()<Date.parse(period.endsAt));
+    if(active){
+      const major=editorialTerm(active.mahadashaLord,l),sub=editorialTerm(active.antardashaLord,l),third=editorialTerm(active.lord,l);
+      insights.question.title=tr(l,["Your current Vimshottari periods","आपकी वर्तमान विंशोत्तरी दशाएँ","Aapki vartamaan Vimshottari dashaayein"]);
+      insights.question.body=tr(l,[
+        `At ${dasha.asOf}, the calculated Mahadasha is ${major}, Antardasha is ${sub} and Pratyantar is ${third}. The modeled Pratyantar ends at ${active.endsAt}. Compare this UTC boundary with the third-level period table. Its timing depends on the birth Moon used in this report.`,
+        `${dasha.asOf} पर गणना के अनुसार महादशा ${major}, अंतर्दशा ${sub} और प्रत्यंतर दशा ${third} की है। इस पद्धति में प्रत्यंतर दशा का अंत ${active.endsAt} पर है। UTC समय को प्रत्यंतर तालिका से मिलाएँ। यह अवधि रिपोर्ट में लिए गए जन्म चंद्र की स्थिति पर निर्भर है।`,
+        `${dasha.asOf} par ganana ke mutabik mahadasha ${major}, antardasha ${sub} aur pratyantar dasha ${third} ki hai. Is paddhati mein pratyantar ${active.endsAt} par samaapt hota hai. UTC samay pratyantar taalika se milaayein. Avadhi report mein li gayi janm Chandra ki sthiti par nirbhar hai.`
+      ]);
+    }
+  }
   const reflection=(key:string,title:LocalText,notes:LocalText[])=>section(key,title,notes.map(n=>tr(l,n)));
   switch(input.slug){
     case "premium-kundli":
@@ -149,6 +178,17 @@ export async function assembleAutomaticPaidReport(input:{
         return factor;
       });
       section("guna",["Ashtakoot / 36-point Guna Milan","अष्टकूट / 36 गुण मिलान","Ashtakoot / 36-point Guna Milan"],{...match.gunaMilan,ashtakoot:orderedFactors},["Traditional compatibility scoring is not a prediction of marriage success."]);
+      const asksForScore=/score|points|how many|total|kitne|कितने|अंक|कुल|स्कोर/i.test(question);
+      if(asksForScore&&/\bgunas?\b|\bgunn?\b|ashtak(?:oot|ut)|गुण|अष्टकूट/i.test(question)){
+        const {totalScore,maxScore}=match.gunaMilan;
+        const score=totalScore+" / "+maxScore;
+        insights.question.title=tr(l,["Your Guna Milan score","आपके गुण मिलान का योग","Aapke gun milan ka yog"]);
+        insights.question.body=tr(l,[
+          `The eight factors for these two birth charts add up to ${score}. In the Ashtakoot table, add the earned points in the score column to reproduce the total. The result is a traditional comparison. Discuss what matters to each of you before making a relationship decision.`,
+          `इन दोनों जन्म कुंडलियों के आठ कूटों का योग ${score} है। अष्टकूट तालिका में हर कूट के प्राप्त अंक जोड़कर यह योग जाँच सकते हैं। यह एक पारंपरिक मिलान है। रिश्ते का निर्णय लेने से पहले अपनी प्राथमिकताओं पर साथ मिलकर बात करें।`,
+          `In dono janm kundliyon ke aath kooton ka yog ${score} hai. Ashtakoot taalika mein har koot ke mile ank jodkar yog jaanch sakte hain. Yeh paramparik milan hai. Rishte ka faisla lene se pehle apni priority par aapas mein baat karein.`
+        ]);
+      }
       section("match-dosha",["Manglik, Nadi and Bhakoot context","मांगलिक, नाड़ी और भकूट संदर्भ","Manglik, Nadi aur Bhakoot context"],match.doshaAnalysis);
       section("compatibility-guidance",["Relationship discussion guide","संबंध संवाद मार्गदर्शिका","Relationship discussion guide"],{moon:match.moonCompatibility,nakshatra:match.nakshatraCompatibility,practicalGuidance:match.practicalGuidance,limitations:match.limitationNotes});
       break;}
@@ -211,13 +251,25 @@ export async function assembleAutomaticPaidReport(input:{
       section("birth-numerology",["Birth-number context","जन्मांक संदर्भ","Birth-number context"],{moolank:num.moolank,lifePath:num.lifePath});
       break;}
     case "sade-sati-report":{
-      const rows=[date,...monthDates(now,13).slice(1)].map(d=>{
+      const rows=[transitDate,...futureMonthStarts(transitDate,12)].map(d=>{
         const p=snapshot(d,["Saturn"]).positions[0];
-        const h=p.houseFromMoon;const phase=h===12?"Rising / first sign":h===1?"Middle / natal Moon sign":h===2?"Setting / next sign":"Outside three-sign Sade Sati";
+        if (p.houseFromMoon === null) throw new Error("REPORT_TRANSIT_INVALID");
+        const phase=sadeSatiPhaseLabel(p.houseFromMoon);
         return {...p,date:d,traditionalPhase:phase};
       });
       section("sade-sati-basis",["Saturn and natal Moon","शनि और जन्म चंद्र राशि","Shani aur natal Moon"],{natalMoon:chart.avakhada.moonSign,natalSaturn:compactPlanet(planet("Saturn")!)});
       section("sade-sati-months",["Current phase and 12-month snapshots","वर्तमान चरण और 12 माह की स्थिति","Current phase aur 12-month snapshots"],rows,["Sampled sign positions, not exact ingress or departure times; no predicted loss or misfortune."]);
+      if(/sa(?:d|dh)e[ -]?sat[iī]|sadesati|साढ़े\s*साती|साढे\s*साती|saturn.{0,20}phase/i.test(question)){
+        const first=rows[0];
+        if(!first.sign||first.houseFromMoon===null||!chart.avakhada.moonSign)throw Error("REPORT_TRANSIT_INVALID");
+        const saturn=editorialTerm(first.sign,l),moon=editorialTerm(chart.avakhada.moonSign,l),phase=editorialTerm(first.traditionalPhase,l);
+        insights.question.title=tr(l,["Your current Sade Sati phase","आपकी वर्तमान साढ़ेसाती की अवस्था","Aapki vartamaan Sade Sati ki avastha"]);
+        insights.question.body=tr(l,[
+          `On ${first.date}, Saturn is in ${saturn}, house ${first.houseFromMoon} counted from your natal Moon in ${moon}. The three-sign rule gives “${phase}”. The dated table lets you compare the later samples. It does not establish an exact start or end time.`,
+          `${first.date} को शनि ${saturn} राशि में है। जन्म चंद्र की ${moon} राशि से गिनने पर यह भाव ${first.houseFromMoon} है। तीन राशियों के नियम का परिणाम है “${phase}”। आगे की स्थितियाँ दिनांकित तालिका में देखें। इनसे आरंभ या अंत का सटीक समय तय नहीं होता।`,
+          `${first.date} ko Shani ${saturn} rashi mein hai. Janm Chandra ki ${moon} rashi se ginne par yeh bhav ${first.houseFromMoon} hai. Teen rashiyon ke niyam ka parinaam hai “${phase}”. Aage ki sthitiyan tareekh waali taalika mein dekhein. Inse shuruaat ya ant ka theek samay tay nahi hota.`
+        ]);
+      }
       reflection("sade-sati-guidance",["Steady routines","स्थिर दिनचर्या","Steady routines"],[["Use the Saturn theme to plan rest, discipline, responsibilities and patient progress; no expensive ritual is required.","शनि के संकेत को विश्राम, अनुशासन और धैर्यपूर्ण प्रगति के चिंतन में उपयोग करें; महँगे अनुष्ठान आवश्यक नहीं।","Shani theme se rest, discipline aur steady progress plan karein; expensive ritual zaroori nahi."]]);
       break;}
     case "manglik-kaal-sarp-report":
@@ -229,23 +281,23 @@ export async function assembleAutomaticPaidReport(input:{
       break;
     case "yearly-horoscope-report":
       section("yearly-dasha",["Dasha framework for the next 12 months","अगले 12 माह का दशा संदर्भ","Next 12 months ka Dasha framework"],{...dasha,pratyantarWindow});
-      section("yearly-months",["Twelve monthly planetary snapshots","बारह मासिक ग्रह स्थितियाँ","12 monthly planetary snapshots"],monthDates(now,12).map(d=>snapshot(d,["Sun","Jupiter","Saturn","Rahu","Ketu"])),["First-day snapshots, not a date-specific forecast."]);
+      section("yearly-months",["Twelve monthly planetary snapshots","बारह मासिक ग्रह स्थितियाँ","12 monthly planetary snapshots"],futureMonthStarts(transitDate,12,true).map(d=>snapshot(d,["Sun","Jupiter","Saturn","Rahu","Ketu"])),["First-day snapshots, not a date-specific forecast."]);
       section("yearly-houses",["Yearly planning themes by house","भाव अनुसार वार्षिक योजना विषय","Yearly planning themes by house"],houseReview(YEARLY_PLANNING_HOUSES));
       reflection("yearly-plan",["Quarterly reflection plan","त्रैमासिक आत्मचिंतन योजना","Quarterly reflection plan"],[["Quarter 1 (months 1–3): Set a realistic baseline for priorities, learning, relationships and finances.","पहली तिमाही (माह 1–3): प्राथमिकताओं, शिक्षा, संबंधों और वित्त का वास्तविक शुरुआती स्तर तय करें।","Quarter 1 (months 1–3): Priorities, learning, relationships aur finances ka realistic baseline banayein."],["Quarter 2 (months 4–6): Review progress, seek feedback and adjust commitments to available resources.","दूसरी तिमाही (माह 4–6): प्रगति देखें, प्रतिक्रिया लें और संसाधनों के अनुसार प्रतिबद्धताएँ बदलें।","Quarter 2 (months 4–6): Progress review karein, feedback lein aur resources ke hisaab se commitments adjust karein."],["Quarter 3 (months 7–9): Reassess workload, relationships and spending against actual outcomes.","तीसरी तिमाही (माह 7–9): वास्तविक परिणामों के आधार पर कार्यभार, संबंध और खर्च की समीक्षा करें।","Quarter 3 (months 7–9): Actual outcomes ke hisaab se workload, relationships aur spending review karein."],["Quarter 4 (months 10–12): Record what worked, revise goals and plan the next year using evidence and personal judgment.","चौथी तिमाही (माह 10–12): सफल प्रयास दर्ज करें, लक्ष्य सुधारें और वास्तविक प्रमाण के आधार पर अगला वर्ष तय करें।","Quarter 4 (months 10–12): Jo kaam hua note karein, goals revise karein aur evidence aur personal judgment se agla saal plan karein."]]);
       break;
     case "transit-report":
-      section("current-transit",["Current sidereal planetary positions","वर्तमान निरयण ग्रह स्थितियाँ","Current sidereal planetary positions"],snapshot(date));
-      section("transit-months",["Six monthly transit checkpoints","छह मासिक गोचर संकेत","6 monthly transit checkpoints"],monthDates(now,7).slice(1).map(d=>snapshot(d,["Sun","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"])),["Reference snapshots; exact station and ingress times are not certified."]);
+      section("current-transit",["Current sidereal planetary positions","वर्तमान निरयण ग्रह स्थितियाँ","Current sidereal planetary positions"],snapshot(transitDate));
+      section("transit-months",["Six monthly transit checkpoints","छह मासिक गोचर संकेत","6 monthly transit checkpoints"],futureMonthStarts(transitDate,6).map(d=>snapshot(d,["Sun","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"])),["Reference snapshots; exact station and ingress times are not certified."]);
       section("transit-context",["Natal house context","जन्म भाव संदर्भ","Natal house context"],houseReview([1,4,7,9,10,11]));
       break;
     case "rahu-ketu-report":
       section("natal-nodes",["Natal Rahu–Ketu axis","जन्म राहु-केतु अक्ष","Natal Rahu-Ketu axis"],selected(["Rahu","Ketu"]),["Mean lunar nodes are used."]);
-      section("node-transits",["Current and monthly node placements","वर्तमान और मासिक राहु-केतु स्थिति","Current aur monthly Rahu-Ketu placements"],[date,...monthDates(now,13).slice(1)].map(d=>snapshot(d,["Rahu","Ketu"])));
+      section("node-transits",["Current and monthly node placements","वर्तमान और मासिक राहु-केतु स्थिति","Current aur monthly Rahu-Ketu placements"],[transitDate,...futureMonthStarts(transitDate,12)].map(d=>snapshot(d,["Rahu","Ketu"])));
       reflection("node-guidance",["Balance ambition and detachment","महत्वाकांक्षा और वैराग्य का संतुलन","Ambition aur detachment balance"],[["Review where you seek novelty and where you prefer simplicity. Use a journal and grounded decisions instead of fear-based predictions.","नवीनता और सादगी की अपनी प्राथमिकताओं पर विचार करें। भय आधारित भविष्यवाणी के बजाय विचार लेखन और व्यावहारिक निर्णय अपनाएँ।","Novelty aur simplicity ki priorities review karein. Fear-based prediction ki jagah journal aur grounded decisions use karein."]]);
       break;
     case "jupiter-transit-report":
       section("natal-jupiter",["Natal Jupiter","जन्म गुरु स्थिति","Natal Jupiter"],selected(["Jupiter"]));
-      section("jupiter-transits",["Current and 12 monthly Jupiter placements","वर्तमान और 12 मासिक गुरु गोचर","Current aur 12 monthly Jupiter placements"],[date,...monthDates(now,13).slice(1)].map(d=>snapshot(d,["Jupiter"])),["Snapshots do not establish exact ingress dates or guarantee favorable outcomes."]);
+      section("jupiter-transits",["Current and 12 monthly Jupiter placements","वर्तमान और 12 मासिक गुरु गोचर","Current aur 12 monthly Jupiter placements"],[transitDate,...futureMonthStarts(transitDate,12)].map(d=>snapshot(d,["Jupiter"])),["Snapshots do not establish exact ingress dates or guarantee favorable outcomes."]);
       reflection("jupiter-guidance",["Learning and growth reflection","ज्ञान और विकास का चिंतन","Learning aur growth reflection"],[["Select a learning goal, mentor or service activity. Check your resources and commitments before expanding them.","सीखने का लक्ष्य, मार्गदर्शक या सेवा चुनें। विस्तार से पहले संसाधन और प्रतिबद्धताएँ देखें।","Learning goal, mentor ya service choose karein. Expand karne se pehle resources aur commitments check karein."]]);
       break;
     case "fortune-report":
@@ -298,5 +350,5 @@ export async function assembleAutomaticPaidReport(input:{
   });
   section("trust",["Important notes and support","महत्वपूर्ण सूचना और सहायता","Important notes aur support"],tr(l,[BOUNDARY,"यह रिपोर्ट नक्षरिक्ष की आंतरिक लाहिड़ी गणना और पारंपरिक नियमों पर आधारित आत्मचिंतन सामग्री है। बाहरी स्वतंत्र प्रमाणीकरण नहीं हुआ है। यह पेशेवर सलाह या निश्चित भविष्यवाणी नहीं है।","Yeh Naksharix internal Lahiri calculation aur traditional rules par based reflection report hai. Independent certification nahi hai; yeh professional advice ya guaranteed prediction nahi."]),["Care: care@naksharix.com | www.naksharix.com"]);
   if(sections.length<5||sections.some(s=>s.data==null))throw new Error("REPORT_CONTENT_INCOMPLETE");
-  return {title:report.name[l],content:{sections,metadata:{binding:buildReportBinding({...input,birth:checked.birth,extra:checked.extra},sections,now,includesTransits ? "naksharix-own-lahiri-moon-v2-transit-noon-v2" : "naksharix-own-lahiri-moon-v2-whole-sign-v1"),reportCompleteness:"partial_internal",verified:false,premiumComplete:false,providerVerifiedSections:sections.filter(s=>s.status==="provider_verified").map(s=>s.key),unavailableSections:[],limitations:[BOUNDARY]}}};
+  return {title:report.name[l],content:{sections,metadata:{binding:buildReportBinding({...input,birth:checked.birth,extra:checked.extra},sections,now,includesTransits ? "naksharix-own-lahiri-moon-v2-transit-noon-v3" : "naksharix-own-lahiri-moon-v2-whole-sign-v1"),reportCompleteness:"partial_internal",verified:false,premiumComplete:false,providerVerifiedSections:sections.filter(s=>s.status==="provider_verified").map(s=>s.key),unavailableSections:[],limitations:[BOUNDARY]}}};
 }

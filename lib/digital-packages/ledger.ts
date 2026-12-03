@@ -1,3 +1,4 @@
+import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
 import "server-only";
 import {createHmac,randomUUID,createHash} from "node:crypto";
 import {Prisma as RuntimePrisma,type Prisma,type Payment,type DigitalPackageOrder} from "@prisma/client";
@@ -28,7 +29,7 @@ export async function lockPackage(tx:Prisma.TransactionClient,orderId:string){
  await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${orderId}),hashtext('naksharix-digital-package-v1'))::text`;
 }
 export async function preparePackage(userId:string,input:PackageDraft){
- const items=preparePackageItems(input);
+ const items=preparePackageItems(input,languagePreviewEnabled());
  const offers=await availablePackageOffers(),offer=offers.find(p=>p.key===input.productKey);
  if(!offer||!packagePriceMatches(offer,input))return {kind:"unavailable" as const};
  const digest=createHmac("sha256",env.JWT_SECRET).update("digital-package-v1:"+userId+":"+JSON.stringify(input)).digest("hex");

@@ -1,3 +1,4 @@
+import { normalizeBirthCoordinates } from "@/lib/astrology/birth-coordinates";
 import type { AstrologyBirthInput, BirthChartData, KundliReport } from "@/lib/astrology/types";
 import { enrichBirthChartWithCoreCalculations } from "@/lib/astrology/core-calculations";
 
@@ -7,8 +8,7 @@ export function normalizeBirthInput(input: AstrologyBirthInput): AstrologyBirthI
     name: input.name.trim(),
     gender: input.gender?.trim() || "Prefer not to say",
     birthPlace: input.birthPlace.trim(),
-    latitude: Number(input.latitude),
-    longitude: Number(input.longitude),
+    ...normalizeBirthCoordinates(input.latitude, input.longitude),
     timezone: input.timezone || "Asia/Kolkata",
     language: input.language ?? input.locale ?? "en"
   };

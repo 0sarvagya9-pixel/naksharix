@@ -1,46 +1,69 @@
 import "server-only";
-import {PDFDocument,StandardFonts,rgb,type PDFFont,type PDFPage} from "pdf-lib";
+import {PDFDocument,rgb,type PDFPage,type RGB} from "pdf-lib";
 import {assembleAutomaticPaidReport} from "@/lib/reports/automatic-report-content";
 import {generatePremiumReportPdf} from "@/lib/reports/premium-report-generation-service";
-import {reportItemSchema,nameItemSchema} from "@/lib/digital-packages/input";
+import {reportItemSchema,nameItemSchema,marriageItemSchema} from "@/lib/digital-packages/input";
 import {compareBusinessNames} from "@/lib/digital-packages/business-names";
 import {referenceReminderEvents} from "@/lib/calendar/reminder-contract";
+import {createMultiscriptText} from "@/lib/pdf/multiscript-text";
+import {MakeTime} from "astronomy-engine";
+import {resolveDashaBirthInstant} from "@/lib/astrology/core-calculations";
+import {lahiriMoonLongitude} from "@/lib/astrology/own-engine/lahiri-moon";
+import {nakshatraFromLongitude} from "@/lib/astrology/own-engine/nakshatra";
+import {calculatePremiumPanchang} from "@/lib/astrology/premium-engine/panchang";
+import { businessEditionCopy } from "./business-edition-copy";
+import { isRegionalBusinessLocale, type RegionalBusinessLocale } from "./business-editions";
+import {calendarReflection} from "@/lib/numerology";
+import type {Locale} from "@/lib/i18n";
+import {translateAstroValue} from "@/lib/kundli/chart-mapping";
+import {editorialDate,editorialTerm} from "@/lib/reports/editorial-display";
+import {documentCopy,planningChapters} from "./package-document-copy";
 import {studyChapters,marriageChapters,type WorkbookChapter} from "@/lib/digital-packages/workbooks";
 
 const INK=rgb(.19,.15,.17),WINE=rgb(.42,.13,.22),GOLD=rgb(.7,.52,.24),PAPER=rgb(.99,.97,.94),MUTED=rgb(.35,.30,.32),WHITE=rgb(1,1,1);
 const W=595.28,H=841.89,LEFT=48,RIGHT=48,WIDTH=W-LEFT-RIGHT;
-async function simpleDocument(title:string,write:(doc:ReturnType<typeof createWriter>)=>void){
- const pdf=await PDFDocument.create();
- pdf.setTitle("Naksharix | "+title);pdf.setAuthor("Naksharix");pdf.setLanguage("en-IN");
- const regular=await pdf.embedFont(StandardFonts.Helvetica),bold=await pdf.embedFont(StandardFonts.HelveticaBold);
- const doc=createWriter(pdf,regular,bold,title);write(doc);doc.finish();
- return Buffer.from(await pdf.save({useObjectStreams:true}));
+type Block={kind:"page"}|{kind:"text";text:string;size:number;heavy:boolean;heading:boolean;color:RGB};
+function preparePages(title:string){
+ const blocks:Block[]=[];
+ function paragraph(text:string,size=11,heavy=false,color=INK){blocks.push({kind:"text",text,size,heavy,color,heading:false});}
+ function heading(text:string){blocks.push({kind:"text",text,size:17,heavy:true,color:WINE,heading:true});}
+ function newPage(){blocks.push({kind:"page"});}
+ heading(title);
+ return {blocks,paragraph,heading,newPage};
 }
-function createWriter(pdf:PDFDocument,regular:PDFFont,bold:PDFFont,title:string){
+async function simpleDocument(title:string,write:(doc:ReturnType<typeof preparePages>)=>void,language:Locale|RegionalBusinessLocale="en"){
+ const copy=isRegionalBusinessLocale(language)?businessEditionCopy[language]:documentCopy(language);
+ const pdf=await PDFDocument.create();
+ pdf.setTitle("Naksharix | "+title);pdf.setAuthor("Naksharix");pdf.setLanguage(language==="hi"?"hi-IN":language==="hinglish"?"hi-Latn-IN":language==="en"?"en-IN":language);
+ const doc=preparePages(title);write(doc);
+ const samples=doc.blocks.flatMap(b=>b.kind==="text"?[b.text]:[]);
+ const fonts=await createMultiscriptText(pdf,[copy.library,copy.footer,...samples]);
  let page:PDFPage,y=0;
- const ascii=(s:string)=>s.replace(/[–—]/g,"-").replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[^\x20-\x7e\n]/g,"?");
  function start(){
   page=pdf.addPage([W,H]);page.drawRectangle({x:0,y:0,width:W,height:H,color:PAPER});
   page.drawRectangle({x:0,y:H-60,width:W,height:60,color:WINE});
   page.drawRectangle({x:LEFT,y:H-63,width:WIDTH,height:2,color:GOLD});
-  page.drawText("NAKSHARIX  /  DIGITAL LIBRARY",{x:LEFT,y:H-36,size:12,font:bold,color:WHITE});y=H-99;
+  fonts.draw(page,copy.library,LEFT,H-36,12,"bold",WHITE);y=H-99;
  }
- function wrap(text:string,font:PDFFont,size:number){
-  const lines:string[]=[];let line="";
-  for(const word of ascii(text).split(/\s+/).filter(Boolean)){
-   if(font.widthOfTextAtSize(word,size)>WIDTH){if(line){lines.push(line);line="";}let chunk="";for(const c of word){if(font.widthOfTextAtSize(chunk+c,size)>WIDTH){lines.push(chunk);chunk="";}chunk+=c;}line=chunk;continue;}
-   const next=line?line+" "+word:word;if(font.widthOfTextAtSize(next,size)>WIDTH){lines.push(line);line=word;}else line=next;
+ start();
+ for(const b of doc.blocks){
+  if(b.kind==="page"){start();continue;}
+  if(b.heading&&y<130)start();
+  const kind=b.heavy?"bold":"body";
+  for(const line of fonts.wrap(b.text,WIDTH,b.size,kind)){
+   if(y<75)start();
+   fonts.draw(page!,line,LEFT,y,b.size,kind,b.color);y-=b.size*1.5;
   }
-  if(line)lines.push(line);return lines;
+  y-=9;
  }
- function paragraph(text:string,size=11,heavy=false,color=INK){
-  const font=heavy?bold:regular;for(const line of wrap(text,font,size)){if(y<75)start();page.drawText(line,{x:LEFT,y,size,font,color});y-=size*1.5;}y-=9;
- }
- function heading(text:string){if(y<130)start();paragraph(text,17,true,WINE);}
- function newPage(){start();}
- start();heading(title);
- function finish(){const pages=pdf.getPages();pages.forEach((p,i)=>{p.drawLine({start:{x:LEFT,y:49},end:{x:W-RIGHT,y:49},thickness:.7,color:GOLD});p.drawText("www.naksharix.com | Reflective education",{x:LEFT,y:32,size:8,font:regular,color:MUTED});p.drawText(String(i+1)+" / "+pages.length,{x:W-RIGHT-45,y:32,size:8,font:regular,color:MUTED});});}
- return {paragraph,heading,newPage,finish};
+ const pages=pdf.getPages();
+ pages.forEach((p,i)=>{
+  p.drawLine({start:{x:LEFT,y:49},end:{x:W-RIGHT,y:49},thickness:.7,color:GOLD});
+  fonts.draw(p,copy.footer,LEFT,32,8,"body",MUTED);
+  const counter=(i+1)+" / "+pages.length;
+  fonts.draw(p,counter,W-RIGHT-fonts.measure(counter,8),32,8,"body",MUTED);
+ });
+ return Buffer.from(await pdf.save({useObjectStreams:true}));
 }
 function workbook(title:string,chapters:WorkbookChapter[]){
  return simpleDocument(title,doc=>{
@@ -54,23 +77,66 @@ function workbook(title:string,chapters:WorkbookChapter[]){
 export async function renderPackageItem(item:{id:string;kind:string;privateInput:unknown},referenceDate:Date){
  if(item.kind==="reference-calendar-2027")return simpleDocument("2027 India-reference Calendar",doc=>{doc.paragraph("Reviewed dates only. Verify the local Panchang and current official notices. No booking or guaranteed muhurat. Manage optional reminders in your private account at www.naksharix.com/reference-reminders.");for(const e of referenceReminderEvents()){doc.paragraph(e.date+" | "+e.name,11,true);doc.paragraph("Reference: "+e.sourceUrl,9);}});
  if(item.kind==="study-workbook")return workbook("Understanding Your Kundli",studyChapters);
- if(item.kind==="marriage-workbook")return workbook("Marriage Planning Workbook",marriageChapters);
- if(item.kind==="business-name"){
-  const rows=compareBusinessNames(nameItemSchema.parse(item.privateInput).names);
-  return simpleDocument("Business Name Numerology",doc=>{
-   doc.paragraph("Two traditional letter-number mappings are compared using only the Roman letters you submitted. Spaces, punctuation and case do not affect the sums. Compound totals are retained; roots are reduced to a single digit, without special master-number exceptions.");
-   doc.paragraph("Pythagorean: repeating A-Z values 1 to 9. Chaldean: 1 AIJQY; 2 BKR; 3 CGLS; 4 DMT; 5 EHNX; 6 UVW; 7 OZ; 8 FP. These are symbolic conventions, not evidence of commercial success.");
-   doc.heading("Comparison summary");rows.forEach(row=>doc.paragraph(row.name+" | Pythagorean "+row.pythagoreanTotal+" / "+row.pythagoreanRoot+" | Chaldean "+row.chaldeanTotal+" / "+row.chaldeanRoot,11,true));
-   for(const row of rows){doc.newPage();doc.heading(row.name);doc.paragraph("Pythagorean total "+row.pythagoreanTotal+"; reduced root "+row.pythagoreanRoot+".");
-    doc.paragraph("Chaldean total "+row.chaldeanTotal+"; reduced root "+row.chaldeanRoot+".");
-    doc.paragraph("Pythagorean letter calculation: "+row.breakdown.map(x=>x.letter+"="+x.pythagorean).join(" + "));
-    doc.paragraph("Chaldean letter calculation: "+row.breakdown.map(x=>x.letter+"="+x.chaldean).join(" + "));
-    doc.paragraph("Reflection: consider whether the spelling is easy to remember and pronounce, clear for your audience, and appropriate for the proposed service. A number is not a ranking of commercial prospects.");
+ if(item.kind==="marriage-workbook"){
+  // Previously sold orders only stored the English workbook marker.
+  const raw=item.privateInput;
+  if(raw&&typeof raw==="object"&&Object.keys(raw).length===1&&"language" in raw&&raw.language==="en")
+   return workbook("Marriage Planning Workbook",marriageChapters);
+  const {language,people,ceremony}=marriageItemSchema.parse(raw),copy=documentCopy(language);
+  const chapters=planningChapters(language);
+  return simpleDocument(copy.marriage,doc=>{
+   doc.paragraph(copy.for+" "+people.map(person=>person.name).join(" / "),13,true);doc.paragraph(copy.together);
+   doc.heading(copy.birthStars);
+   for(const person of people){
+    const instant=resolveDashaBirthInstant(person);
+    const star=nakshatraFromLongitude(lahiriMoonLongitude(MakeTime(instant)));
+    doc.paragraph(person.name+" — "+editorialTerm(star.name,language)+" / "+copy.pada+" "+star.pada);
    }
-   doc.newPage();doc.heading("Practical name selection checklist");
-   ["Pronounce each candidate aloud and ask independent readers to spell it.","Search the relevant trademark register and business-name register with qualified assistance where needed.","Check domain and social-name availability; this report does not verify them.","Check language meanings, accessibility, and potential confusion with other brands.","Test the names with actual customers. Evaluate clarity, trust and memorability independently of numerology."].forEach(t=>doc.paragraph(t));
-   doc.paragraph("No name is guaranteed to bring money, luck, legal registration or trademark availability. Final decisions require real research.");
-  });
+   doc.paragraph(copy.verifyStars);
+   doc.heading(copy.contents);
+   if(ceremony)doc.paragraph(copy.ceremony);
+   chapters.forEach(c=>doc.paragraph(c.title));
+   if(ceremony){
+    const timing=calculatePremiumPanchang(ceremony);
+    doc.newPage();doc.heading(copy.ceremony);doc.paragraph(editorialDate(timing.date,language)+" | "+timing.location+" | "+timing.timezone);
+    doc.paragraph(copy.lunar+" — "+[translateAstroValue(timing.paksha,language,"paksha"),translateAstroValue(timing.tithi,language,"tithi"),translateAstroValue(timing.nakshatra,language,"nakshatra")].join(" / "));
+    doc.paragraph(copy.sun+" — "+(timing.sunrise??copy.unavailable)+" / "+(timing.sunset??copy.unavailable));
+    doc.paragraph(copy.abhijit+" — "+(timing.abhijitMuhurat??copy.unavailable));
+    doc.paragraph(copy.rahu+" — "+(timing.rahuKaal??copy.unavailable));doc.paragraph(copy.windowNote);
+   }
+   for(const c of chapters){
+    doc.newPage();doc.heading(c.title);c.body.forEach(p=>doc.paragraph(p));
+    doc.heading(copy.practice);doc.paragraph(c.exercise);
+    doc.paragraph(copy.notes);for(let i=0;i<3;i++)doc.paragraph("____________________________________________________________");
+    doc.heading(copy.answer);doc.paragraph(c.answer);
+   }
+  },language);
+ }
+ if(item.kind==="business-name"){
+  const {names,language="en",documentLocale}=nameItemSchema.parse(item.privateInput);
+  const rows=compareBusinessNames(names);
+  const edition=documentLocale ? businessEditionCopy[documentLocale] : undefined;
+  const copy=edition ?? documentCopy(language);
+  const digits=new Intl.NumberFormat(documentLocale ?? "en",{useGrouping:false});
+  return simpleDocument(copy.business,doc=>{
+   doc.paragraph(copy.convention);doc.paragraph(copy.mappings);
+   doc.paragraph("1 AIJQY | 2 BKR | 3 CGLS | 4 DMT | 5 EHNX | 6 UVW | 7 OZ | 8 FP".replace(/\d/g,d=>digits.format(Number(d))));
+   doc.heading(copy.summary);doc.paragraph(copy.legend);
+   for(const row of rows)doc.paragraph(row.name+" | "+copy.pythagorean+" "+digits.format(row.pythagoreanTotal)+" / "+digits.format(row.pythagoreanRoot)+" | "+copy.chaldean+" "+digits.format(row.chaldeanTotal)+" / "+digits.format(row.chaldeanRoot),11,true);
+   for(const row of rows){
+    doc.newPage();doc.heading(row.name);
+    for(const system of ["pythagorean","chaldean"] as const){
+     const total=system==="pythagorean"?row.pythagoreanTotal:row.chaldeanTotal;
+     const root=system==="pythagorean"?row.pythagoreanRoot:row.chaldeanRoot;
+     const meaning=edition ? edition.meanings[root-1] : calendarReflection(root,language).meaning;
+     doc.heading(copy[system]+" "+digits.format(total)+" / "+digits.format(root));
+     doc.paragraph(row.breakdown.map(x=>x.letter+"="+digits.format(x[system])).join(" + "));
+     doc.paragraph(meaning);
+    }
+    doc.paragraph(row.pythagoreanRoot===row.chaldeanRoot?copy.same:copy.different);
+   }
+   doc.newPage();doc.heading(copy.checklist);doc.paragraph(copy.test);doc.paragraph(copy.registry);
+  },documentLocale ?? language);
  }
  const input=reportItemSchema.parse(item.privateInput);
  const assembled=await assembleAutomaticPaidReport({slug:item.kind,...input,now:referenceDate});

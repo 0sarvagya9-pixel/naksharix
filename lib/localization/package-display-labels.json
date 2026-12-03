@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "status": "EDITORIAL_DRAFT",
+  "releaseAuthorized": false,
+  "checkpointCorpusSha256": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "sourceKeys": {
+    "pageTitle": {
+      "source": "Your Digital Packages",
+      "sha256": "87bee530a9529691066dd3ab445c81bccdcb4d5af332b5ec967b24a2f1f0a15b"
+    },
+    "available": {
+      "source": "Available packages",
+      "sha256": "7aad0ecd2049a2c021ac248c472076e1bb262b838e5aebdb3a498516e78b2d4f"
+    },
+    "orders": {
+      "source": "Your package orders",
+      "sha256": "8e4b3400db62f3ce1dc61a911d4697c0a05ef5c93e1fc7afefde0e33ed8fdbee"
+    },
+    "empty": {
+      "source": "No package orders yet.",
+      "sha256": "2a96e3179fe88270b9f54b0c18ea2a30230dde6cea6ad172032b653851786a30"
+    },
+    "name": {
+      "source": "Name",
+      "sha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50"
+    },
+    "birthDate": {
+      "source": "Birth date",
+      "sha256": "5164b245126a227b9aa5fc756eea3ae925029ace15f12c106d15d105cb26ede9"
+    },
+    "birthTime": {
+      "source": "Birth time",
+      "sha256": "5d0bc6ee6f2c4877ae8b3145c705a2b64b692df988a54a989f8bb2058beafbae"
+    },
+    "place": {
+      "source": "Birth place",
+      "sha256": "f603ba4a661f042f60fde1945e865057b2719def5b1b09a50dc9d8d17d1ff04b"
+    },
+    "language": {
+      "source": "Report language",
+      "sha256": "dbbe995b34459d9cfc6e40decd7a052cbbc432e8daae9dac4b0d35f86e6877d3"
+    },
+    "download": {
+      "source": "Download PDF",
+      "sha256": "6183be0883d2a89c71ee86569767dba65cd7494e8af7d26cef3d78e6ba943d96"
+    },
+    "refresh": {
+      "source": "Refresh status",
+      "sha256": "442c4b893915d8df437b1c70debb798401d590321131f7da73ec7da82b97bd6a"
+    },
+    "allReports": {
+      "source": "All individual reports",
+      "sha256": "eeb447c888b30e6a46a689db867b431c3673438fbfb683f8cef47ce43866b879"
+    },
+    "support": {
+      "source": "Support",
+      "sha256": "be91940b79f469101df9a50544b6873aa5509a12f1f93f1cb5e3be3990d344b3"
+    },
+    "ceremony": {
+      "source": "Optional ceremony Panchang",
+      "sha256": "ed7e50467ed104675f1fa998116a07b805d28a6cbb5de1b1cfac2e2c6c0b3db4"
+    },
+    "ceremonyDate": {
+      "source": "Proposed ceremony date",
+      "sha256": "2cdb7e6e2d89bae06d8e3cbb9c4c4da86b5ed1ee80eda4d7b582429846115991"
+    },
+    "ceremonyPlace": {
+      "source": "Ceremony location",
+      "sha256": "536fce9b9cf79fe1a1eb1ed1c28c46b3aa2a06c8c23a1440c06f2de52bcf68f5"
+    },
+    "olderOrders": {
+      "source": "Older orders",
+      "sha256": "7a1506960dc8fcaea05182f282c135fd6768ea4a2ffea212965a433ad696246a"
+    }
+  },
+  "packs": {
+    "fr": {
+      "pageTitle": "Vos forfaits numériques",
+      "available": "Forfaits disponibles",
+      "orders": "Vos commandes de forfaits",
+      "empty": "Vous n’avez pas encore commandé de forfait.",
+      "name": "Nom",
+      "birthDate": "Date de naissance",
+      "birthTime": "Heure de naissance",
+      "place": "Lieu de naissance",
+      "language": "Langue du rapport",
+      "download": "Télécharger le PDF",
+      "refresh": "Actualiser le statut",
+      "allReports": "Tous les rapports individuels",
+      "support": "Assistance",
+      "ceremony": "Panchang facultatif pour la cérémonie",
+      "ceremonyDate": "Date envisagée pour la cérémonie",
+      "ceremonyPlace": "Lieu de la cérémonie",
+      "olderOrders": "Commandes plus anciennes"
+    },
+    "de": {
+      "pageTitle": "Ihre digitalen Pakete",
+      "available": "Verfügbare Pakete",
+      "orders": "Ihre Paketbestellungen",
+      "empty": "Noch keine Paketbestellungen.",
+      "name": "Name",
+      "birthDate": "Geburtsdatum",
+      "birthTime": "Geburtszeit",
+      "place": "Geburtsort",
+      "language": "Sprache des Berichts",
+      "download": "PDF herunterladen",
+      "refresh": "Status aktualisieren",
+      "allReports": "Alle Einzelberichte",
+      "support": "Hilfe",
+      "ceremony": "Optionaler Panchang für die Zeremonie",
+      "ceremonyDate": "Vorgesehenes Datum der Zeremonie",
+      "ceremonyPlace": "Ort der Zeremonie",
+      "olderOrders": "Ältere Bestellungen"
+    },
+    "es": {
+      "pageTitle": "Sus paquetes digitales",
+      "available": "Paquetes disponibles",
+      "orders": "Sus pedidos de paquetes",
+      "empty": "Todavía no ha pedido ningún paquete.",
+      "name": "Nombre",
+      "birthDate": "Fecha de nacimiento",
+      "birthTime": "Hora de nacimiento",
+      "place": "Lugar de nacimiento",
+      "language": "Idioma del informe",
+      "download": "Descargar PDF",
+      "refresh": "Actualizar el estado",
+      "allReports": "Todos los informes individuales",
+      "support": "Ayuda",
+      "ceremony": "Panchang opcional para la ceremonia",
+      "ceremonyDate": "Fecha propuesta para la ceremonia",
+      "ceremonyPlace": "Lugar de la ceremonia",
+      "olderOrders": "Pedidos anteriores"
+    },
+    "it": {
+      "pageTitle": "I tuoi pacchetti digitali",
+      "available": "Pacchetti disponibili",
+      "orders": "I tuoi ordini di pacchetti",
+      "empty": "Non hai ancora ordinato pacchetti.",
+      "name": "Nome",
+      "birthDate": "Data di nascita",
+      "birthTime": "Ora di nascita",
+      "place": "Luogo di nascita",
+      "language": "Lingua del report",
+      "download": "Scarica il PDF",
+      "refresh": "Aggiorna lo stato",
+      "allReports": "Tutti i singoli report",
+      "support": "Supporto",
+      "ceremony": "Panchang facoltativo per la cerimonia",
+      "ceremonyDate": "Data proposta per la cerimonia",
+      "ceremonyPlace": "Luogo della cerimonia",
+      "olderOrders": "Ordini precedenti"
+    },
+    "pt": {
+      "pageTitle": "Seus pacotes digitais",
+      "available": "Pacotes disponíveis",
+      "orders": "Seus pedidos de pacotes",
+      "empty": "Você ainda não fez nenhum pedido de pacote.",
+      "name": "Nome",
+      "birthDate": "Data de nascimento",
+      "birthTime": "Hora de nascimento",
+      "place": "Local de nascimento",
+      "language": "Idioma do relatório",
+      "download": "Baixar PDF",
+      "refresh": "Atualizar o status",
+      "allReports": "Todos os relatórios individuais",
+      "support": "Suporte",
+      "ceremony": "Panchang opcional para a cerimônia",
+      "ceremonyDate": "Data proposta para a cerimônia",
+      "ceremonyPlace": "Local da cerimônia",
+      "olderOrders": "Pedidos anteriores"
+    },
+    "ja": {
+      "pageTitle": "デジタルパッケージ",
+      "available": "利用可能なパッケージ",
+      "orders": "パッケージの注文履歴",
+      "empty": "パッケージの注文はまだありません。",
+      "name": "氏名",
+      "birthDate": "生年月日",
+      "birthTime": "出生時刻",
+      "place": "出生地",
+      "language": "レポートの言語",
+      "download": "PDF をダウンロード",
+      "refresh": "状態を更新",
+      "allReports": "すべての個別レポート",
+      "support": "サポート",
+      "ceremony": "式のパンチャンガ（任意）",
+      "ceremonyDate": "挙式予定日",
+      "ceremonyPlace": "式場の所在地",
+      "olderOrders": "過去の注文"
+    },
+    "ko": {
+      "pageTitle": "내 디지털 패키지",
+      "available": "이용 가능한 패키지",
+      "orders": "내 패키지 주문",
+      "empty": "아직 패키지 주문이 없습니다.",
+      "name": "이름",
+      "birthDate": "생년월일",
+      "birthTime": "출생 시간",
+      "place": "출생지",
+      "language": "보고서 언어",
+      "download": "PDF 다운로드",
+      "refresh": "상태 새로 고침",
+      "allReports": "모든 개별 보고서",
+      "support": "고객 지원",
+      "ceremony": "예식 판창가(선택 사항)",
+      "ceremonyDate": "예식 예정일",
+      "ceremonyPlace": "예식 장소",
+      "olderOrders": "이전 주문"
+    },
+    "ar": {
+      "pageTitle": "حزمك الرقمية",
+      "available": "الحزم المتاحة",
+      "orders": "طلبات الحزم الخاصة بك",
+      "empty": "لم تطلب أي حزمة حتى الآن.",
+      "name": "الاسم",
+      "birthDate": "تاريخ الميلاد",
+      "birthTime": "وقت الولادة",
+      "place": "مكان الميلاد",
+      "language": "لغة التقرير",
+      "download": "تنزيل PDF",
+      "refresh": "تحديث الحالة",
+      "allReports": "جميع التقارير الفردية",
+      "support": "الدعم",
+      "ceremony": "بانشانغ اختياري للمراسم",
+      "ceremonyDate": "التاريخ المقترح للمراسم",
+      "ceremonyPlace": "مكان المراسم",
+      "olderOrders": "الطلبات الأقدم"
+    },
+    "zh-Hans": {
+      "pageTitle": "您的数字报告套餐",
+      "available": "可选套餐",
+      "orders": "您的套餐订单",
+      "empty": "暂无套餐订单。",
+      "name": "姓名",
+      "birthDate": "出生日期",
+      "birthTime": "出生时间",
+      "place": "出生地",
+      "language": "报告语言",
+      "download": "下载 PDF",
+      "refresh": "刷新状态",
+      "allReports": "所有单项报告",
+      "support": "帮助与支持",
+      "ceremony": "仪式当地历法（Panchang，可选）",
+      "ceremonyDate": "拟定仪式日期",
+      "ceremonyPlace": "仪式地点",
+      "olderOrders": "更早的订单"
+    },
+    "zh-Hant": {
+      "pageTitle": "您的數位報告套組",
+      "available": "可選套組",
+      "orders": "您的套組訂單",
+      "empty": "目前沒有套組訂單。",
+      "name": "姓名",
+      "birthDate": "出生日期",
+      "birthTime": "出生時間",
+      "place": "出生地",
+      "language": "報告語言",
+      "download": "下載 PDF",
+      "refresh": "更新狀態",
+      "allReports": "所有單項報告",
+      "support": "使用者支援",
+      "ceremony": "儀式當地曆法（Panchang，選填）",
+      "ceremonyDate": "擬定儀式日期",
+      "ceremonyPlace": "儀式地點",
+      "olderOrders": "較早的訂單"
+    },
+    "mr": {
+      "pageTitle": "तुमची डिजिटल पॅकेजेस",
+      "available": "उपलब्ध पॅकेजेस",
+      "orders": "तुमच्या पॅकेजच्या ऑर्डर",
+      "empty": "तुम्ही अद्याप कोणतेही पॅकेज मागवलेले नाही.",
+      "name": "नाव",
+      "birthDate": "जन्मतारीख",
+      "birthTime": "जन्माची वेळ",
+      "place": "जन्मस्थळ",
+      "language": "अहवालाची भाषा",
+      "download": "PDF डाउनलोड करा",
+      "refresh": "स्थिती अद्ययावत करा",
+      "allReports": "सर्व वैयक्तिक अहवाल",
+      "support": "सहाय्य",
+      "ceremony": "समारंभासाठी पंचांग (ऐच्छिक)",
+      "ceremonyDate": "समारंभाची प्रस्तावित तारीख",
+      "ceremonyPlace": "समारंभाचे ठिकाण",
+      "olderOrders": "जुन्या ऑर्डर"
+    },
+    "bn": {
+      "pageTitle": "আপনার ডিজিটাল প্যাকেজ",
+      "available": "উপলব্ধ প্যাকেজ",
+      "orders": "আপনার প্যাকেজের অর্ডার",
+      "empty": "আপনি এখনও কোনও প্যাকেজ অর্ডার করেননি।",
+      "name": "নাম",
+      "birthDate": "জন্মতারিখ",
+      "birthTime": "জন্মের সময়",
+      "place": "জন্মস্থান",
+      "language": "প্রতিবেদনের ভাষা",
+      "download": "PDF ডাউনলোড করুন",
+      "refresh": "বর্তমান অবস্থা দেখুন",
+      "allReports": "সব পৃথক প্রতিবেদন",
+      "support": "সহায়তা",
+      "ceremony": "অনুষ্ঠানের পঞ্জিকা (ঐচ্ছিক)",
+      "ceremonyDate": "অনুষ্ঠানের প্রস্তাবিত তারিখ",
+      "ceremonyPlace": "অনুষ্ঠানের স্থান",
+      "olderOrders": "আগের অর্ডার"
+    },
+    "gu": {
+      "pageTitle": "તમારા ડિજિટલ પેકેજો",
+      "available": "ઉપલબ્ધ પેકેજો",
+      "orders": "તમારા પેકેજના ઓર્ડર",
+      "empty": "તમે હજી સુધી કોઈ પેકેજનો ઓર્ડર આપ્યો નથી.",
+      "name": "નામ",
+      "birthDate": "જન્મ તારીખ",
+      "birthTime": "જન્મ સમય",
+      "place": "જન્મનું સ્થળ",
+      "language": "અહેવાલની ભાષા",
+      "download": "PDF ડાઉનલોડ કરો",
+      "refresh": "હાલની સ્થિતિ જુઓ",
+      "allReports": "બધા વ્યક્તિગત અહેવાલો",
+      "support": "સહાય",
+      "ceremony": "સમારંભ માટે વૈકલ્પિક પંચાંગ",
+      "ceremonyDate": "સમારંભની સૂચિત તારીખ",
+      "ceremonyPlace": "સમારંભનું સ્થળ",
+      "olderOrders": "જૂના ઓર્ડર"
+    },
+    "te": {
+      "pageTitle": "మీ డిజిటల్ ప్యాకేజీలు",
+      "available": "అందుబాటులో ఉన్న ప్యాకేజీలు",
+      "orders": "మీ ప్యాకేజీ ఆర్డర్లు",
+      "empty": "మీరు ఇంకా ఏ ప్యాకేజీని ఆర్డర్ చేయలేదు.",
+      "name": "పేరు",
+      "birthDate": "పుట్టిన తేదీ",
+      "birthTime": "జన్మ సమయం",
+      "place": "పుట్టిన స్థలం",
+      "language": "నివేదిక భాష",
+      "download": "PDF డౌన్‌లోడ్ చేయండి",
+      "refresh": "స్థితిని నవీకరించండి",
+      "allReports": "అన్ని వ్యక్తిగత నివేదికలు",
+      "support": "సహాయం",
+      "ceremony": "వేడుక కోసం పంచాంగం (ఐచ్ఛికం)",
+      "ceremonyDate": "వేడుకకు ప్రతిపాదించిన తేదీ",
+      "ceremonyPlace": "వేడుక జరిగే ప్రదేశం",
+      "olderOrders": "పాత ఆర్డర్లు"
+    }
+  },
+  "catalogueSources": {
+    "description.business-name-numerology": {
+      "source": "Compare 2–10 Roman-letter names using two declared traditional systems, calculation tables and a brand-name checklist.",
+      "sha256": "2cbca5726c9931cfb8ee2759c1843007efc6d55f5887cbe83ea7c8423e519b6d"
+    },
+    "description.marriage-planning": {
+      "source": "One personalized two-person compatibility PDF and a personalized wedding-planning workbook with an optional local Panchang. No consultation or venue reservation.",
+      "sha256": "4f2d72294c5456401e484e02241d24ff111959c46f56ee357f8b4b2f1e0246a2"
+    },
+    "item.marriage-workbook": {
+      "source": "Marriage planning workbook",
+      "sha256": "43150b591596acf09c03c7c521a059d8458b515da365afd1664c22fdcf77f75f"
+    }
+  },
+  "cataloguePacks": {
+    "fr": {
+      "description.business-name-numerology": "Comparez 2–10 noms en caractères latins à l’aide de deux systèmes traditionnels présentés dans le rapport, de tableaux de calcul et d’une liste de critères pour choisir un nom de marque.",
+      "description.marriage-planning": "Un PDF personnalisé sur la compatibilité de deux personnes et un carnet personnalisé de préparation du mariage, avec un Panchang local en option. Aucune consultation ni réservation de salle n’est incluse.",
+      "item.marriage-workbook": "Carnet de préparation du mariage"
+    },
+    "de": {
+      "description.business-name-numerology": "Vergleichen Sie 2–10 Namen in lateinischer Schrift anhand zweier ausgewiesener traditioneller Systeme, der Berechnungstabellen und einer Checkliste für Markennamen.",
+      "description.marriage-planning": "Ein persönliches PDF zur Kompatibilität zweier Personen und ein individuelles Arbeitsheft zur Hochzeitsplanung mit optionalem lokalem Panchang. Beratung und Buchung eines Veranstaltungsorts sind nicht enthalten.",
+      "item.marriage-workbook": "Arbeitsheft zur Hochzeitsplanung"
+    },
+    "es": {
+      "description.business-name-numerology": "Compare 2–10 nombres escritos en caracteres latinos con dos sistemas tradicionales identificados en el informe, tablas de cálculo y una lista de criterios para elegir un nombre de marca.",
+      "description.marriage-planning": "Un PDF personalizado de compatibilidad entre dos personas y un cuaderno personalizado para planificar la boda, con un Panchang local opcional. No incluye consulta ni reserva del lugar.",
+      "item.marriage-workbook": "Cuaderno para planificar la boda"
+    },
+    "it": {
+      "description.business-name-numerology": "Confronta 2–10 nomi in caratteri latini usando i due sistemi tradizionali indicati, le tabelle di calcolo e una lista di criteri per scegliere il nome del marchio.",
+      "description.marriage-planning": "Un PDF personalizzato sulla compatibilità tra due persone e un quaderno personalizzato per organizzare il matrimonio, con un Panchang locale facoltativo. Non comprende consulenze né prenotazioni della sede.",
+      "item.marriage-workbook": "Quaderno per organizzare il matrimonio"
+    },
+    "pt": {
+      "description.business-name-numerology": "Compare 2–10 nomes em caracteres latinos usando os dois sistemas tradicionais indicados no relatório, tabelas de cálculo e uma lista de critérios para escolher um nome de marca.",
+      "description.marriage-planning": "Um PDF personalizado sobre a compatibilidade entre duas pessoas e um caderno personalizado de planejamento do casamento, com um Panchang local opcional. Consulta e reserva do local não estão incluídas.",
+      "item.marriage-workbook": "Caderno de planejamento do casamento"
+    },
+    "ja": {
+      "description.business-name-numerology": "ラテン文字で表記した名前を2～10件、明示された二つの伝統方式の計算表とブランド名選びのチェックリストで比較できます。",
+      "description.marriage-planning": "二人の相性をまとめた個別のPDFと、二人に合わせた結婚準備ワークブックです。希望に応じて開催地のパンチャンガを含められます。相談や会場予約は含まれません。",
+      "item.marriage-workbook": "結婚準備ワークブック"
+    },
+    "ko": {
+      "description.business-name-numerology": "라틴 문자로 쓴 이름 2–10개를 제시된 두 가지 전통 방식, 계산표, 브랜드 이름 점검표를 활용해 비교합니다.",
+      "description.marriage-planning": "두 사람의 궁합을 담은 맞춤 PDF와 개인화된 결혼 준비 워크북을 제공합니다. 원하면 예식 장소의 판창가를 포함할 수 있습니다. 상담이나 장소 예약은 포함되지 않습니다.",
+      "item.marriage-workbook": "결혼 준비 워크북"
+    },
+    "ar": {
+      "description.business-name-numerology": "قارن بين 2 و10 أسماء مكتوبة بأحرف لاتينية باستخدام النظامين التقليديين الموضحين وجداول الحساب وقائمة مراجعة لاختيار اسم العلامة التجارية.",
+      "description.marriage-planning": "ملف PDF مخصص عن التوافق بين شخصين ودفتر مخصص للتخطيط للزفاف، مع إمكانية إضافة بانشانغ محلي. لا يشمل استشارة أو حجز مكان.",
+      "item.marriage-workbook": "دفتر التخطيط للزفاف"
+    },
+    "zh-Hans": {
+      "description.business-name-numerology": "按报告列明的两种传统算法，对比 2–10 个以拉丁字母拼写的名字，并查看计算表和品牌名称核对清单。",
+      "description.marriage-planning": "包括一份针对两人的个性化契合度 PDF，以及一本定制婚礼筹备手册。可选配仪式所在地的传统历法（Panchang）。不含咨询或场地预订。",
+      "item.marriage-workbook": "婚礼筹备手册"
+    },
+    "zh-Hant": {
+      "description.business-name-numerology": "依報告列明的兩種傳統算法，比較 2–10 個以拉丁字母拼寫的名稱，並查看計算表與品牌名稱檢核清單。",
+      "description.marriage-planning": "包含一份為兩人量身製作的契合度 PDF，以及一本客製化婚禮籌備手冊。可選配儀式所在地的傳統曆法（Panchang）。不含諮詢或場地預訂。",
+      "item.marriage-workbook": "婚禮籌備手冊"
+    },
+    "mr": {
+      "description.business-name-numerology": "नमूद केलेल्या दोन पारंपरिक पद्धती, गणनेचे तक्ते आणि ब्रँडचे नाव निवडण्याची तपासणीसूची वापरून रोमन लिपीतील 2–10 नावांची तुलना करा.",
+      "description.marriage-planning": "दोन व्यक्तींच्या सुसंगततेचा वैयक्तिक PDF आणि त्यांच्या विवाह नियोजनाची वैयक्तिक कार्यपुस्तिका. इच्छेनुसार स्थानिक पंचांग समाविष्ट करता येते. सल्लामसलत किंवा स्थळ आरक्षण समाविष्ट नाही.",
+      "item.marriage-workbook": "विवाह नियोजनाची कार्यपुस्तिका"
+    },
+    "bn": {
+      "description.business-name-numerology": "উল্লিখিত দুটি প্রচলিত পদ্ধতি, গণনার সারণি এবং ব্র্যান্ডের নাম বাছাইয়ের যাচাইতালিকা ব্যবহার করে রোমান হরফে লেখা 2–10টি নাম তুলনা করুন।",
+      "description.marriage-planning": "দুজনের সামঞ্জস্য নিয়ে একটি ব্যক্তিগত PDF এবং তাঁদের বিবাহ পরিকল্পনার জন্য তৈরি একটি কর্মপুস্তিকা। চাইলে অনুষ্ঠানের স্থানের পঞ্জিকা যোগ করা যায়। পরামর্শ বা স্থান বুকিং অন্তর্ভুক্ত নয়।",
+      "item.marriage-workbook": "বিবাহ পরিকল্পনার কর্মপুস্তিকা"
+    },
+    "gu": {
+      "description.business-name-numerology": "જણાવેલી બે પરંપરાગત પદ્ધતિઓ, ગણતરીના કોષ્ટકો અને બ્રાન્ડના નામની ચકાસણીસૂચિ વડે રોમન લિપિમાં લખેલાં 2–10 નામોની સરખામણી કરો.",
+      "description.marriage-planning": "બે વ્યક્તિની સુસંગતતાનો વ્યક્તિગત PDF અને લગ્ન આયોજન માટે તેમની વિગતો મુજબ તૈયાર કરેલી કાર્યપોથી. ઇચ્છા હોય તો સ્થાનિક પંચાંગ ઉમેરી શકાય છે. પરામર્શ કે સ્થળનું બુકિંગ સામેલ નથી.",
+      "item.marriage-workbook": "લગ્ન આયોજનની કાર્યપોથી"
+    },
+    "te": {
+      "description.business-name-numerology": "నివేదికలో పేర్కొన్న రెండు సంప్రదాయ పద్ధతులు, గణన పట్టికలు, బ్రాండ్ పేరు ఎంపికకు తనిఖీ జాబితా ఆధారంగా రోమన్ అక్షరాల్లో రాసిన 2–10 పేర్లను పోల్చండి.",
+      "description.marriage-planning": "ఇద్దరి అనుకూలతపై వ్యక్తిగత PDF నివేదికతో పాటు వారి వివాహ ప్రణాళికకు అనువైన కార్యపుస్తకం ఉంటుంది. కావాలంటే స్థానిక పంచాంగాన్ని చేర్చవచ్చు. సంప్రదింపులు లేదా వేదిక బుకింగ్ ఇందులో లేవు.",
+      "item.marriage-workbook": "వివాహ ప్రణాళిక కార్యపుస్తకం"
+    }
+  }
+}

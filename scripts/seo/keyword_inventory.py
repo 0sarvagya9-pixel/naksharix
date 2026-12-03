@@ -57,6 +57,18 @@ CREATE TABLE IF NOT EXISTS candidate (
 );
 CREATE INDEX IF NOT EXISTS candidate_topic ON candidate(inventory_id, topic, keyword_id);
 CREATE INDEX IF NOT EXISTS candidate_keyword ON candidate(keyword_id, intent, topic);
+CREATE TABLE IF NOT EXISTS search_guide_alias (
+    inventory_id TEXT NOT NULL, keyword_id INTEGER NOT NULL REFERENCES keyword(id),
+    topic TEXT NOT NULL, page_locale TEXT NOT NULL, path TEXT NOT NULL,
+    PRIMARY KEY (inventory_id, keyword_id, path),
+    FOREIGN KEY (inventory_id, topic, page_locale) REFERENCES target(inventory_id, topic, locale)
+);
+CREATE TABLE IF NOT EXISTS answer_placement (
+    inventory_id TEXT NOT NULL, locale TEXT NOT NULL, topic TEXT NOT NULL, keyword_id INTEGER NOT NULL REFERENCES keyword(id),
+    path TEXT NOT NULL, anchor TEXT NOT NULL, answer_sha256 TEXT NOT NULL,
+    PRIMARY KEY (inventory_id, path, anchor),
+    FOREIGN KEY (inventory_id, topic, locale) REFERENCES target(inventory_id, topic, locale)
+);
 CREATE TABLE IF NOT EXISTS rejection (
     inventory_id TEXT NOT NULL, batch_id TEXT NOT NULL, row_number INTEGER NOT NULL,
     raw_record TEXT NOT NULL, reason TEXT NOT NULL,
@@ -67,7 +79,7 @@ CREATE TABLE IF NOT EXISTS rejection (
 
 KINDS = {
     "canonical", "synonym", "alternate_spelling", "transliteration", "script_variant",
-    "question", "intent_phrase", "related",
+    "question", "intent_phrase", "related", "onsite_alias",
 }
 INTENTS = {
     "informational", "commercial", "transactional", "navigational", "regional",
@@ -119,6 +131,8 @@ def validate(record, locales, topics, source_digests, external):
         return "locale_out_of_scope", None
     if topic not in topics:
         return "unknown_topic", None
+    if external and record["kind"] == "onsite_alias":
+        return "requires_application_search_binding", None
     if record["kind"] not in KINDS or record["intent"] not in INTENTS:
         return "invalid_kind_or_intent", None
     if record["evidence"] not in source_digests and not (external and evidence_is_url(record["evidence"])):
@@ -246,6 +260,39 @@ def write_chunk(connection, inventory_id, batch_id, rows, locales, topics, sourc
         )
 
 
+def index_guide_aliases(connection, inventory_id, aliases):
+    with connection:
+        for row in aliases:
+            mapped = connection.execute(
+                "SELECT k.id FROM keyword k JOIN candidate c ON c.keyword_id=k.id AND c.inventory_id=k.inventory_id "
+                "JOIN target t ON t.inventory_id=c.inventory_id AND t.topic=c.topic "
+                "WHERE k.inventory_id=? AND k.locale=? AND k.normalized=? AND c.topic=? AND c.kind='onsite_alias' "
+                "AND t.locale=? AND t.path=? LIMIT 1",
+                (inventory_id, row["locale"], normal_form(row["text"]), row["topic"], row["pageLocale"], row["path"]),
+            ).fetchone()
+            if not mapped:
+                raise ValueError("Unresolved search guide alias for " + row["text"])
+            connection.execute("INSERT OR IGNORE INTO search_guide_alias VALUES (?, ?, ?, ?, ?)",
+                               (inventory_id, mapped[0], row["topic"], row["pageLocale"], row["path"]))
+
+
+def index_answers(connection, inventory_id, placements):
+    with connection:
+        for row in placements:
+            keyword = connection.execute(
+                "SELECT k.id FROM keyword k JOIN candidate c ON k.id = c.keyword_id "
+                "JOIN target t ON t.inventory_id = c.inventory_id AND t.topic = c.topic AND t.locale = k.locale "
+                "WHERE k.inventory_id = ? AND k.locale = ? AND k.normalized = ? AND c.topic = ? AND t.path = ? LIMIT 1",
+                (inventory_id, row["locale"], normal_form(row["text"]), row["topic"], row["path"]),
+            ).fetchone()
+            if not keyword or not row["anchor"].startswith("answer-") or not re.fullmatch("[0-9a-f]{64}", row["answerSha256"]):
+                raise ValueError("Answer does not resolve to its candidate and page: " + row["path"])
+            connection.execute(
+                "INSERT OR IGNORE INTO answer_placement VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (inventory_id, row["locale"], row["topic"], keyword[0], row["path"], row["anchor"], row["answerSha256"]),
+            )
+
+
 def report(connection, inventory_id, locales, topics, verify):
     def count(sql):
         return connection.execute(sql, (inventory_id,)).fetchone()[0]
@@ -264,7 +311,7 @@ def report(connection, inventory_id, locales, topics, verify):
     mapping = (
         "SELECT k.id, k.locale, k.normalized, c.intent, t.path FROM keyword k "
         "JOIN candidate c ON c.keyword_id = k.id JOIN target t ON t.inventory_id = c.inventory_id "
-        "AND t.topic = c.topic AND t.locale = k.locale WHERE k.inventory_id = ? AND c.kind != 'related'"
+        "AND t.topic = c.topic AND t.locale = k.locale WHERE k.inventory_id = ? AND c.kind NOT IN ('related','onsite_alias')"
     )
     conflicts = [
         {"locale": locale, "keyword": keyword, "intent": intent, "paths": sorted(paths.split(","))}
@@ -296,6 +343,9 @@ def report(connection, inventory_id, locales, topics, verify):
         "localesWithCandidates": sum(row["uniqueCandidates"] > 0 for row in coverage),
         "topicLocalePairsWithCandidates": sum(row["topicsWithCandidates"] for row in coverage),
         "rawCandidates": accepted + rejected,
+        "explicitSiteSearchGuideAliases": count("SELECT count(*) FROM search_guide_alias WHERE inventory_id = ?"),
+        "sourceAnswerPlacements": count("SELECT count(*) FROM answer_placement WHERE inventory_id = ?"),
+        "uniqueKeywordsWithSourceAnswers": count("SELECT count(DISTINCT keyword_id) FROM answer_placement WHERE inventory_id = ?"),
         "structurallyAcceptedRecords": accepted,
         "structurallyAcceptedUniqueLocaleKeywords": unique,
         "duplicateKeywordRecords": accepted - unique,
@@ -335,6 +385,8 @@ def main():
             rows = lambda cursor, offset: read_records(file, cursor, offset)
             ingest(connection, inventory_id, "import:" + sha256_file(file), file.name, rows,
                    locales, topics, source["sourceDigests"], external=True)
+        index_guide_aliases(connection, inventory_id, source.get("guideAliases", []))
+        index_answers(connection, inventory_id, source.get("answerPlacements", []))
         summary = report(connection, inventory_id, locales, topics, args.verify)
 
     encoded = json.dumps(summary, ensure_ascii=False, indent=2) + "\n"

@@ -22,6 +22,7 @@ function load(path, overrides = {}) {
       if (name === '@/lib/ai/provider-output') return output;
       if (name === '@/lib/global-languages.mjs') return globalLanguages;
       if (name === './core-language-packs.json') return {default:JSON.parse(readFileSync('lib/localization/core-language-packs.json','utf8'))};
+      if (name === './priority-editorial.json') return {default:JSON.parse(readFileSync('lib/localization/priority-editorial.json','utf8'))};
       if (name === './zodiac-language-packs.json') return {default:JSON.parse(readFileSync('lib/localization/zodiac-language-packs.json','utf8'))};
       if (name === '@/lib/localization/preview') return load('lib/localization/preview.ts',overrides);
       if (name === '@/lib/ai/preview-response-language') return load('lib/ai/preview-response-language.ts',overrides);

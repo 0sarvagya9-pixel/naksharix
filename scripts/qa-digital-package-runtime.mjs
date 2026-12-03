@@ -23,11 +23,12 @@ const defs=["business-name-numerology","complete-life","family-three","marriage-
 process.env.DIGITAL_PACKAGE_APPROVED_OFFERS=JSON.stringify(defs.map(key=>({key,version:"v1",pricePaise:10000})));
 globalThis.fetch=async()=>{throw Error("LIVE_NETWORK_FORBIDDEN_IN_PACKAGE_QA");};
 const require=createRequire(import.meta.url),ts=require("typescript");
+let fixtureAccount=null;
 const oldResolve=Module._resolveFilename,oldLoad=Module._load;
 Module._resolveFilename=function(name,...args){return oldResolve.call(this,name.startsWith("@/")?path.resolve(name.slice(2)):name,...args);};
-Module._load=function(name,...args){if(name==="server-only")return {};if(name==="razorpay")return class{constructor(){}};if(name==="@/lib/email/email-service")return {getEmailReadiness:()=>({emailEnabled:true}),sendEmail:async()=>{throw Error("DIRECT_EMAIL_FORBIDDEN_IN_QA");}};return oldLoad.call(this,name,...args);};
+Module._load=function(name,...args){if(name==="@/lib/auth/jwt")return {getCurrentUser:async()=>fixtureAccount};if(name==="server-only")return {};if(name==="razorpay")return class{constructor(){}};if(name==="@/lib/email/email-service")return {getEmailReadiness:()=>({emailEnabled:true}),sendEmail:async()=>{throw Error("DIRECT_EMAIL_FORBIDDEN_IN_QA");}};return oldLoad.call(this,name,...args);};
 require.extensions[".ts"]=function(module,file){module._compile(ts.transpileModule(fs.readFileSync(file,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,file);};
-const {prisma}=require("@/lib/db"),ledger=require("@/lib/digital-packages/ledger"),{packageDraftSchema}=require("@/lib/digital-packages/input"),{packageDefinitions,PACKAGE_TERMS_VERSION}=require("@/lib/digital-packages/catalogue");
+const {prisma}=require("@/lib/db"),ledger=require("@/lib/digital-packages/ledger"),{packageDraftSchema,preparePackageItems}=require("@/lib/digital-packages/input"),{packageDefinitions,PACKAGE_TERMS_VERSION}=require("@/lib/digital-packages/catalogue");
 const {renderPackageItem}=require("@/lib/digital-packages/render"),{PDFDocument}=require("pdf-lib");
 const {readPaidCourse,assessPaidCourse}=require("@/lib/learning/paid-course"),{courseModules}=require("@/lib/learning/paid-course-contract");
 const reminder=require("@/lib/calendar/reminder-ledger"),reference=require("@/lib/calendar/reminder-contract");
@@ -35,6 +36,7 @@ const id=randomUUID().replaceAll("-",""),userIds=[],receiptIds=[];
 const subject=(name,date,time,latitude,longitude,birthPlace)=>({birth:{name,gender:"not_specified",dateOfBirth:date,timeOfBirth:time,birthPlace,latitude,longitude,timezone:5.5},permission:true,romanName:name});
 const subjects=[subject("Synthetic Asha","1992-05-18","08:15",28.6139,77.209,"Delhi, India"),subject("Synthetic Ravi","1991-11-23","17:20",19.076,72.8777,"Mumbai, India"),subject("Synthetic Mira","1985-01-10","10:30",22.7196,75.8577,"Indore, India")];
 const draft=def=>packageDraftSchema.parse({clientIntent:randomUUID(),productKey:def.key,version:"v1",pricePaise:10000,termsVersion:PACKAGE_TERMS_VERSION,accepted:true,language:"en",subjects:subjects.slice(0,def.subjects),names:def.key==="business-name-numerology"?["Fixture Alpha","Fixture Beta"]:[],question:def.subjects?"Synthetic QA reflection.":""});
+const ceremony={date:"2027-02-15",place:"नई दिल्ली",latitude:28.6139,longitude:77.209,timezone:"Asia/Kolkata"};
 const proof=[];let docs=0;
 try{
  const user=await prisma.user.create({data:{email:"package-"+id+"@example.invalid",name:"Synthetic Package QA",emailVerified:new Date()}});
@@ -42,6 +44,29 @@ try{
  const other=await prisma.user.create({data:{email:"package-other-"+id+"@example.invalid",name:"Synthetic Other QA",emailVerified:new Date()}});
  userIds.push(other.id);
  assert.equal((await ledger.availablePackageOffers()).length,7);
+ const marriageDef=packageDefinitions.find(d=>d.key==="marriage-planning"),businessDef=packageDefinitions.find(d=>d.key==="business-name-numerology");
+ for(const bad of [{date:"2027-02-29"},{timezone:"Unknown/Planet"},{latitude:92},{date:"2027-02-15",timezone:""}]){
+  assert.equal(packageDraftSchema.safeParse({...draft(marriageDef),ceremony:{...ceremony,...bad}}).success,false);
+ }
+ assert.throws(()=>preparePackageItems({...draft(businessDef),ceremony}),/ceremony/);
+ const fixedDate=new Date("2026-12-01T00:00:00Z");
+ for(const language of ["en","hi","hinglish"]){
+  for(const def of [marriageDef,businessDef]){
+   const fixture={...draft(def),language,...(def===marriageDef?{ceremony}:{})};
+   const item=preparePackageItems(fixture).at(-1);
+   if(def===marriageDef)assert.ok(item.privateInput.people.every(person=>!Object.hasOwn(person,"latitude")&&!Object.hasOwn(person,"birthPlace")));
+   const bytes=await renderPackageItem({...item,id:"localized-fixture"},fixedDate);
+   const loaded=await PDFDocument.load(bytes);
+   assert.equal(loaded.getPageCount(),def===marriageDef?7:4);
+   assert.equal(loaded.catalog.get(require("pdf-lib").PDFName.of("Lang")).decodeText(),{en:"en-IN",hi:"hi-IN",hinglish:"hi-Latn-IN"}[language]);
+   if(process.env.PACKAGE_QA_DIR){fs.mkdirSync(process.env.PACKAGE_QA_DIR,{recursive:true});fs.writeFileSync(path.join(process.env.PACKAGE_QA_DIR,def.key+"-"+language+".pdf"),bytes);}
+  }
+ }
+ const legacy=await PDFDocument.load(await renderPackageItem({id:"historical",kind:"marriage-workbook",privateInput:{language:"en"}},fixedDate));
+ assert.equal(legacy.getPageCount(),6);
+ const legacyNames=await PDFDocument.load(await renderPackageItem({id:"historical",kind:"business-name",privateInput:{names:["ABC","XYZ"]}},fixedDate));
+ assert.equal(legacyNames.getPageCount(),4);
+ console.log("DIGITAL_PACKAGE_LOCALIZED_PDF_PASS "+JSON.stringify({languages:3,localizedPdfs:6,historicalInputs:2,rejectedCeremonies:5}));
  const cancellation=await ledger.preparePackage(user.id,draft(packageDefinitions.find(d=>d.key==="family-three")));
  assert.equal(cancellation.kind,"saved");
  assert.equal(await ledger.cancelPackageDraft(other.id,cancellation.order.id),false);
@@ -180,6 +205,25 @@ try{
   if(def.key==="astrology-course"){assert.equal(await readPaidCourse(user.id,order.id,undefined),null);assert.equal(await assessPaidCourse(user.id,order.id,courseModules[0].id,[1,0]),null);}
   proof.push({product:def.key,documents:order.items.length,ownerOnly:true,replaySafe:true,privateInputErased:true,refundGuard:true});
  }
+ // An owner can still reach an older order when many orders share one timestamp.
+ const at=new Date("2026-01-01T00:00:00Z");
+ await prisma.$transaction(Array.from({length:32},(_,i)=>prisma.digitalPackageOrder.create({data:{
+  userId:other.id,id:"page-"+id+"-"+String(i).padStart(2,"0"),clientIntent:randomUUID(),
+  productKey:businessDef.key,productVersion:"v1",pricePaise:10000,consentVersion:PACKAGE_TERMS_VERSION,inputDigest:"fixture",
+  createdAt:at,expiresAt:at,status:"CANCELED",items:{create:{position:0,kind:"business-name"}}
+ }})));
+ const {GET:list}=require("@/app/api/digital-packages/route");
+ const page=anchor=>list(new Request("http://localhost/api/digital-packages"+(anchor?"?before="+encodeURIComponent(anchor):"")));
+ assert.equal((await page()).status,401);
+ fixtureAccount=other;
+ const first=(await (await page()).json()).data;
+ assert.equal(first.orders.length,30);assert.equal(first.nextBefore,first.orders.at(-1).id);
+ const older=(await (await page(first.nextBefore)).json()).data;
+ assert.equal(older.orders.length,2);assert.equal(older.nextBefore,null);
+ assert.equal(new Set([...first.orders,...older.orders].map(r=>r.id)).size,32);
+ fixtureAccount=user;
+ assert.equal((await page(first.nextBefore)).status,404);assert.equal((await page("bad/reference")).status,422);
+ console.log("DIGITAL_PACKAGE_OWNER_PAGINATION_PASS "+JSON.stringify({orders:32,pages:2,tiedTimestamps:true,wrongOwnerRejected:true}));
  assert.equal(docs,14);
  console.log("DIGITAL_PACKAGE_DATABASE_RUNTIME_PASS "+JSON.stringify({products:proof.length,documents:docs,courseModules:7,proof,scope:"disposable PostgreSQL and isolated internal renderer; synthetic paid ledger; no actual merchant transaction"}));
 }finally{

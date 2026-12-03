@@ -165,6 +165,8 @@ function parseTimeParts(timeText: string): ParsedTimeParts {
     throw new Error("Invalid time of birth.");
   }
 
+  if (meridiem && (hour < 1 || hour > 12)) throw new Error("12-hour clock must use an hour between 1 and 12.");
+
   if (meridiem === "pm" && hour < 12) {
     hour += 12;
   }
@@ -182,6 +184,13 @@ function parseTimeParts(timeText: string): ParsedTimeParts {
     minute,
     second,
   };
+}
+
+/** A numeric offset has no civil-zone daylight-saving transitions. */
+export function namedTimezone(timezone?: string | number) {
+  if (typeof timezone !== "string") return undefined;
+  const text = timezone.trim();
+  return /^[+-]?\d/.test(text) ? undefined : text;
 }
 
 /** Resolve a civil birth time, including DST transitions. Unknown IANA zones

@@ -103,3 +103,39 @@ console.log("VARGA_DIVISION_RUNTIME_PASS="+JSON.stringify({placements,boundaries
  }
  console.log("SHATABHISHA_GUIDE_BOUNDARIES=PASS");
 }
+
+// Exact rational cusps use a half-open interval, tested at the nearest
+// representable number on each side as well as the canonical cusp itself.
+{
+ const {divisionCoordinates} = require("@/lib/astrology/varga/partition");
+ const {calculateVimshottariDasha} = require("@/lib/astrology/core-calculations");
+ const view = new DataView(new ArrayBuffer(8));
+ function neighbor(value, steps) {
+   view.setFloat64(0, value);
+   view.setBigUint64(0, view.getBigUint64(0) + BigInt(steps));
+   return view.getFloat64(0);
+ }
+ let vargaCases = 0, publicDashaCases = 0;
+ for (const divisor of [1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 40, 45, 60]) {
+   for (let index = 1; index < 12 * divisor; index++) {
+     const cusp = index * 30 / divisor;
+     for (const step of [-1, 0, 1]) {
+       const expected = step < 0 ? index - 1 : index;
+       const actual = divisionCoordinates(neighbor(cusp, step), divisor);
+       assert.equal(actual.signIndex * divisor + actual.part, expected);
+       assert.ok(actual.degree >= 0 && actual.degree < 30);
+       if (step === 0) assert.equal(actual.degree, 0);
+       vargaCases++;
+     }
+   }
+ }
+ const lords = ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"];
+ const birth = new Date("2000-01-01T00:00:00Z");
+ for (let index = 1; index < 27; index++) for (const step of [-1, 0, 1]) {
+   const moon = neighbor(index * 40 / 3, step);
+   const chart = calculateVimshottariDasha([{planet:"Moon", sign:"Aries", absoluteLongitude:moon}], birth, "en", birth);
+   assert.equal(chart.birthMahadasha, lords[(step < 0 ? index - 1 : index) % 9]);
+   publicDashaCases++;
+ }
+ console.log("RATIONAL_CUSP_RUNTIME_PASS", JSON.stringify({vargaCases, publicDashaCases}));
+}

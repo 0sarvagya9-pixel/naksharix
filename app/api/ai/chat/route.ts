@@ -12,11 +12,13 @@ import {getCurrentUser} from "@/lib/auth/jwt";
 import {creditUsageEnabled,creditSchemaReady,reserveAiCredit,finishAiCredit} from "@/lib/ai/credit-ledger";
 import {validCreditIntent} from "@/lib/ai/credit-contract";
 import {previewResponseLanguage} from "@/lib/ai/preview-response-language";
+import { savedChartContext } from "@/lib/ai/saved-chart-context";
 import {detectChatLanguage} from "@/lib/ai/detect-chat-language";
 
 const schema = z.object({
   messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(2000) })).min(1).max(24),
   language: z.union([z.enum(["English", "Hindi", "Hinglish"]), z.enum(["en", "hi", "hinglish"])]).optional(),
+  savedChartId: z.string().cuid().optional(),
   kundliContext: z.string().max(4000).optional(),
   responseLocale: z.string().min(2).max(35).optional(),
   detectLanguage: z.boolean().optional(),
@@ -42,10 +44,18 @@ export async function POST(request: NextRequest) {
     }
     const aiLanguage = toAiLanguage(language);
     if (!isGeminiConfigured()) return fail(translatedApiMessage(language, "aiChatNotConfigured"), 503);
+    let chartFacts: Awaited<ReturnType<typeof savedChartContext>> = null;
+    if (body.savedChartId) {
+      if (body.consent !== true) return fail("Consent is required to share chart placements.", 422);
+      const owner = await getCurrentUser();
+      if (!owner) return fail("Sign in to use your saved chart.", 401);
+      chartFacts = await savedChartContext(owner.id, body.savedChartId);
+      if (!chartFacts) return fail("The selected chart is unavailable.", 404);
+    }
     if(body.billing==="credit"){
       if(body.consent!==true||!body.creditRequestId)return fail("Choose paid credit use and accept AI processing consent before sending.",422);
       if(!creditUsageEnabled()||!await creditSchemaReady())return fail("Paid AI responses are temporarily unavailable; no credit used.",503);
-      if(body.messages.reduce((sum,m)=>sum+m.content.length,0)+(body.kundliContext?.length??0)>20000)return fail("Start a new chat to reduce the context length. No credit used.",422);
+      if(body.messages.reduce((sum,m)=>sum+m.content.length,0)+(body.kundliContext?.length??0)+(chartFacts ? JSON.stringify(chartFacts).length : 0)>20000)return fail("Start a new chat to reduce the context length. No credit used.",422);
       const user=await getCurrentUser();if(!user)return fail("Sign in to use paid AI credits.",401);
       const claim=await reserveAiCredit(user.id,body.creditRequestId);
       if(claim.kind!=="reserved")return fail(claim.kind==="empty"?"No available paid credits.":claim.kind==="account"?"A verified customer account is required.":claim.kind==="limit"?"Daily credit response attempt limit reached.": "A previous response request exists or is still running. Review your balance before sending again.",claim.kind==="empty"?402:claim.kind==="account"?403:claim.kind==="limit"?429:409);
@@ -69,6 +79,7 @@ export async function POST(request: NextRequest) {
         language: aiLanguage,
         responseLocale:responseLanguage?.code,
         kundliContext: memory,
+        chartFacts,
         parsedContext: parsed
       });
       if(reservation){

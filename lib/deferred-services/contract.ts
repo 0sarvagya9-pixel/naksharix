@@ -1,3 +1,5 @@
+import { isShippingCountry } from "../shop/shipping-rules";
+
 // Request bounds are anti-abuse limits, not provider capacity or approved offers.
 export const SERVICES = [
   {id:"R-18",kind:"follow-up",title:"Follow-up consultations",unit:"Sessions",min:2,max:12,target:"none",review:"Provider agreement, session entitlement, availability, expiry and refund terms"},
@@ -16,7 +18,7 @@ export function prepareServiceRequest(input:ServiceInput, today:string) {
   const target=input.target.trim();
   if(target.length>100||Array.from(target).some(char=>char.charCodeAt(0)<32||char.charCodeAt(0)===127||char==="<"||char===">"))return null;
   if(item.target==="none"&&target!=="")return null;
-  if(item.target==="country"&&!/^[A-Z]{2}$/.test(target))return null;
+  if(item.target==="country"&&!isShippingCountry(target))return null;
   if((item.target==="city"||item.target==="temple")&&target.length<2)return null;
   if(input.preferredDate){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(input.preferredDate))return null;

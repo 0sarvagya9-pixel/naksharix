@@ -91,7 +91,7 @@ def source_map(before, after, previous_contexts=None, current_contexts=None):
     return eligible
 
 
-def reanchor(previous_corpus, current_corpus, source_dir, output_dir, previous_root=None, current_root=None):
+def reanchor(previous_corpus, current_corpus, source_dir, output_dir, previous_root=None, current_root=None, selection_ledger=False):
     previous = checked_index(previous_corpus)
     current = checked_index(current_corpus)
     old_digest = previous_corpus["corpusSha256"]
@@ -106,6 +106,17 @@ def reanchor(previous_corpus, current_corpus, source_dir, output_dir, previous_r
     anchors = source_map(previous, current, previous_contexts, current_contexts)
     renamed = {old for old, new in anchors.items() if old != new}
     output_dir.mkdir(parents=True, exist_ok=True)
+    source_rows = {}
+    target_rows = []
+    if selection_ledger:
+        ledger = load(source_dir / "coverage.json")
+        source_rows = {row["locale"]: row for row in ledger["coverage"]}
+        if (ledger.get("status") != "DRAFT_ONLY" or ledger.get("releaseAuthorized") is not False
+                or ledger.get("nativeReviewPassed") != 0 or ledger.get("sourceUnits") != len(previous)
+                or ledger.get("inScopeCount") != len(locales) or set(source_rows) != locales
+                or len(ledger["coverage"]) != len(locales)
+                or sum(row["draftEntries"] for row in source_rows.values()) != ledger.get("draftEntries")):
+            raise ValueError("Historical draft selection ledger mismatch")
     total_drafts = total_conflicts = 0
     for path in sorted(source_dir.glob("*.json")):
         data = load(path)
@@ -114,6 +125,13 @@ def reanchor(previous_corpus, current_corpus, source_dir, output_dir, previous_r
             continue
         if data.get("schemaVersion") != 1 or data.get("releaseAuthorized") is not False or data.get("corpusSha256") != old_digest:
             raise ValueError("Unexpected draft memory provenance for " + locale)
+        if selection_ledger:
+            selected, missing = data["entries"], data["missingIds"]
+            if (set(selected).intersection(missing) or set(selected).union(missing) != set(previous)
+                    or len(missing) != len(set(missing)) or len(selected) != source_rows[locale]["draftEntries"]
+                    or len(missing) != source_rows[locale]["missing"]
+                    or any(row.get("sourceSha256") != previous[key]["sourceSha256"] for key, row in selected.items())):
+                raise ValueError("Historical draft selection differs from its ledger for " + locale)
         entries = {}
         conflicts = {}
         for key, row in data.get("entries", {}).items():
@@ -136,9 +154,21 @@ def reanchor(previous_corpus, current_corpus, source_dir, output_dir, previous_r
             "corpusSha256": current_digest, "reanchoredFromCorpusSha256": old_digest,
             "entries": entries, "conflicts": conflicts,
         }
+        if selection_ledger:
+            output["missingIds"] = sorted(current.keys() - entries.keys())
+            target_rows.append({"locale": locale, "draftEntries": len(entries), "missing": len(output["missingIds"])})
         (output_dir / path.name).write_text(
             json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
+    if selection_ledger:
+        if {row["locale"] for row in target_rows} != locales:
+            raise ValueError("Incomplete historical locale set")
+        target_ledger = {
+            "status": "DRAFT_ONLY", "releaseAuthorized": False, "nativeReviewPassed": 0,
+            "sourceUnits": len(current), "inScopeCount": len(locales), "coverage": target_rows,
+            "draftEntries": sum(row["draftEntries"] for row in target_rows),
+        }
+        (output_dir / "coverage.json").write_text(json.dumps(target_ledger, indent=2) + "\n", encoding="utf-8")
     return {
         "previousCorpusSha256": old_digest, "corpusSha256": current_digest,
         "shiftedSourceUnits": len(renamed), "shiftedDraftRows": total_drafts,
@@ -176,11 +206,18 @@ def self_test():
                 "authored.id2": {"existingRetained": False, "candidates": ["Aide"]},
             },
         }
+        draft["missingIds"] = []
+        ledger = {"status": "DRAFT_ONLY", "releaseAuthorized": False, "nativeReviewPassed": 0,
+                  "sourceUnits": 5, "inScopeCount": 1, "draftEntries": 5,
+                  "coverage": [{"locale": "fr", "draftEntries": 5, "missing": 0}]}
+        (source / "coverage.json").write_text(json.dumps(ledger), encoding="utf-8")
         (source / "fr.json").write_text(json.dumps(draft), encoding="utf-8")
-        r = reanchor(original, changed, source, target)
+        r = reanchor(original, changed, source, target, selection_ledger=True)
         rows = load(target / "fr.json")
         assert r["shiftedSourceUnits"] == r["shiftedDraftRows"] == r["shiftedConflictRows"] == 1
         assert list(rows["entries"]) == list(rows["conflicts"]) == ["authored.id6"]
+        assert rows["missingIds"] == ["authored.id7", "authored.id8", "authored.id9"]
+        assert load(target / "coverage.json")["coverage"] == [{"locale": "fr", "draftEntries": 1, "missing": 3}]
         assert rows["conflicts"]["authored.id6"]["sourceSha256"] == digest("Home")
         assert rows["corpusSha256"] == changed["corpusSha256"] and rows["releaseAuthorized"] is False
     old_contexts = {"authored.id4": ("Action", "reports route"), "authored.id5": ("Action", "checkout route")}
@@ -199,10 +236,11 @@ if __name__ == "__main__":
     parser.add_argument("--previous-root", type=Path)
     parser.add_argument("--current-root", type=Path)
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--selection-ledger", action="store_true")
     args = parser.parse_args()
     if args.self_test:
         self_test()
     elif args.previous_corpus and args.current_corpus and args.draft_dir and args.out:
-        print(json.dumps(reanchor(load(args.previous_corpus), load(args.current_corpus), args.draft_dir, args.out, args.previous_root, args.current_root)))
+        print(json.dumps(reanchor(load(args.previous_corpus), load(args.current_corpus), args.draft_dir, args.out, args.previous_root, args.current_root, args.selection_ledger)))
     else:
         parser.error("Previous corpus, current corpus, draft directory and output are required")

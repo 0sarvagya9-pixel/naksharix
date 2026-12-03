@@ -7,6 +7,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Section } from "@/components/section";
 import { isAiAstrologerReady } from "@/lib/ai/feature-status";
 import { seo } from "@/lib/seo";
+import { getCurrentUser } from "@/lib/auth/jwt";
+import { prisma } from "@/lib/db";
 import {creditUsageEnabled} from "@/lib/ai/credit-ledger";
 
 export function generateMetadata(): Metadata {
@@ -26,8 +28,13 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function AiAstrologerPage() {
-  return isAiAstrologerReady() ? <AiAstrologerChat creditFeature={creditUsageEnabled()} /> : <AiUnavailablePage />;
+export default async function AiAstrologerPage() {
+  if (!isAiAstrologerReady()) return <AiUnavailablePage />;
+  const user = await getCurrentUser();
+  const charts = user ? await prisma.kundliReport.findMany({
+    where: { userId: user.id }, select: { id: true, name: true }, orderBy: [{ createdAt: "desc" }, { id: "desc" }], take: 30
+  }).catch(() => []) : [];
+  return <AiAstrologerChat creditFeature={creditUsageEnabled()} charts={charts} />;
 }
 
 const ctaClassName = "mt-auto w-full bg-[#70283d] text-[#fff9f0] hover:bg-[#542032]";

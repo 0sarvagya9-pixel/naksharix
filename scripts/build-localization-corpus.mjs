@@ -5,6 +5,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
 import {authoredSentence, captureBlogParagraphs, captureCustomerFunction, captureKundliGuide, decodeJsxText, localeBranches, selectedLocale} from "./localization-authored-context.mjs";
+import {collectRoyalSources} from "./royal-editions/source.mjs";
 import {captureAuthoritativeTables} from "./localization-authoritative-tables.mjs";
 import { languageRegistry, inScopeLanguageRegistry, deferredLanguageCodes } from "../lib/global-languages.mjs";
 const require=createRequire(import.meta.url);
@@ -194,6 +195,30 @@ for(const file of allowedPublicFiles){
  }
  visit(tree);candidateFiles.push({file,count});
 }
+// Bind staged Royal IDs to source records consumed by the existing translation jobs.
+// Prefer the same authored text in the same module. Case-sensitive terms and
+// parameterized expressions retain their separate interpretation context.
+const royal=collectRoyalSources();
+for(const [file,module] of royal.modules)sourceHashes[file]=hash(module.code);
+const royalBindings={};
+const royalByContent=new Map();
+for(const item of royal.manifest.units){
+ const value=item.text.trim(),fixed=item.slots.length===0;
+ const candidates=fixed?(bySource.get(value)??[]).filter(id=>!id.startsWith("royal.")&&units.get(id).sourceRef.split(/[#:\s]/)[0]===item.file):[];
+ const equivalent=candidates.length===1?candidates[0]:undefined;
+ const identity=[item.file,item.kind,item.sourceHash].join(":");
+ const matching=equivalent??royalByContent.get(identity);
+ const id=matching??(fixed?item.id:item.id+"."+item.sourceHash.slice(0,16));
+ if(!matching)add(id,value,item.file+"#"+item.id);
+ const record=units.get(id);
+ if(!record||record.source!==value)throw Error("Royal translation unit not bound: "+item.id);
+ royalByContent.set(identity,id);
+ royalBindings[item.id]={id,sourceSha256:record.sourceSha256,royalSourceHash:item.sourceHash};
+ for(const [locale,text] of Object.entries(item.authored)){
+  // Preserve previously seeded text for the same existing application source.
+  if(!seedTranslations[locale]?.[id])addSeed(locale,id,text);
+ }
+}
 // Reuse a translation only when its exact English source and hash match.
 for(const copy of Object.values(seedTranslations)){
  const exact=new Map();
@@ -230,7 +255,7 @@ for(const row of extractionEvidence.sentenceContexts){
 }
 const sorted=[...units.values()].sort((a,b)=>a.id.localeCompare(b.id));
 const corpus={schemaVersion:1,scope:"public authored dictionary and explicitly selected public text candidates; not customer content or complete source coverage",
- sourceHashes,extractionEvidence,extractionEvidenceSha256:hash(JSON.stringify(extractionEvidence)),corpusSha256:hash(JSON.stringify(sorted)),units:sorted,candidateFiles,authoritativeTableUnits:authoritativeTables.length,
+ sourceHashes,royalEditorial:{fingerprint:royal.manifest.fingerprint,bindings:royalBindings},extractionEvidence,extractionEvidenceSha256:hash(JSON.stringify(extractionEvidence)),corpusSha256:hash(JSON.stringify(sorted)),units:sorted,candidateFiles,authoritativeTableUnits:authoritativeTables.length,
  seedTranslations,seedSha256:hash(JSON.stringify(seedTranslations)),
  targetLocales:inScopeLanguageRegistry.map(l=>l.code),deferredLocales:deferredLanguageCodes};
 const coverage=inScopeLanguageRegistry.map(entry=>({locale:entry.code,coreDraftUnits:Object.hasOwn(core.packs,entry.code)?core.keys.length:0,

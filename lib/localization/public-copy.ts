@@ -13,6 +13,7 @@ export function createPublicCopy(locale:string,preview:LanguagePreview|undefined
   const tx=(source:string)=>{
     // Only explicit source-bound review receipts may override draft public copy, and only in preview.
     if(activePreview&&Object.hasOwn(reviewedPacks,active)&&Object.hasOwn(reviewedPacks[active],source))return reviewedPacks[active][source];
+    if(activePreview?.editorialPublic&&Object.hasOwn(activePreview.editorialPublic,source))return activePreview.editorialPublic[source];
     if(Object.hasOwn(packs,active)&&Object.hasOwn(packs[active],source))return packs[active][source];
     // Partial packs are display-only, preview-only, and keyed to exact source text.
     if(activePreview&&Object.hasOwn(draftPacks,active)&&Object.hasOwn(draftPacks[active],source))return draftPacks[active][source];

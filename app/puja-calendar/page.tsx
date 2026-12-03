@@ -30,6 +30,7 @@ function displayDate(iso: string) {
 export default async function PujaCalendarPage() {
   const launch = await getPujaLaunchState();
   const calendar = nextTwoYearsPujaCalendar();
+  const nextEvent = calendar.events[0];
   const groups = new Map<string, typeof calendar.events>();
   for (const item of calendar.events) {
     const month = item.date.slice(0, 7);
@@ -55,6 +56,13 @@ export default async function PujaCalendarPage() {
           <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-[#FFD700]">
             <CalendarDays className="h-4 w-4" /> {displayDate(calendar.from)} to before {displayDate(calendar.untilExclusive)}
           </p>
+          {nextEvent && (
+            <p className="mt-4">
+              Next listed observance{" · "}<a href={"#observance-" + nextEvent.id} className="font-semibold underline">
+                {nextEvent.name}, {displayDate(nextEvent.date)}
+              </a>
+            </p>
+          )}
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild><Link href="/panchang">Verify local Panchang</Link></Button>
             <Button variant="outline" asChild><Link href="/kumbh-mela-2027">Kumbh Mela 2027 dates</Link></Button>
@@ -87,7 +95,7 @@ export default async function PujaCalendarPage() {
                   <Card key={event.id} className="h-full border-[#e9d0b0] bg-[#fffcf8] text-[#36252d] shadow-[0_12px_30px_rgba(80,39,45,.055)]">
                     <CardContent className="flex h-full flex-col p-5">
                       <CalendarDays className="h-5 w-5 text-[#a35b32]" />
-                      <h3 className="mt-3 font-cinzel text-xl font-bold text-[#412834]">{event.name}</h3>
+                      <h3 id={"observance-" + event.id} className="mt-3 font-cinzel text-xl font-bold text-[#412834]">{event.name}</h3>
                       <p className="mt-2 text-sm font-semibold text-[#863345]">{displayDate(event.date)}</p>
                       
                       <div className="mt-auto flex flex-wrap gap-4 pt-5 text-sm">

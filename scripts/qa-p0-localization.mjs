@@ -59,6 +59,24 @@ try{
   assert.equal(byId.get(`blog.${post.slug}.sections.${index}.paragraphs.${j}`).source,paragraph);checks++;
  }
  for(const id of ["report.intake.basic.0","report.intake.partner.1"]){assert.ok(c.seedTranslations.hi[id].text);checks++;}
+ for(const key of ["library","convention","mappings","checklist","registry","meaning.1","meaning.9"]){
+  const id="package.document."+key;
+  for(const code of ["hi","hinglish","bn","mr","fr","es"]){
+   const row=c.seedTranslations[code][id];
+   if(code==="hinglish"&&key==="library"){ assert.equal(row,undefined);checks++;continue; }
+   assert.equal(row?.sourceSha256,byId.get(id).sourceSha256);checks++;
+  }
+ }
+ for(const key of ["title","body.0","body.1","exercise","answer"]){
+  const id="package.workbook.marriage.4."+key;
+  assert.equal(c.seedTranslations.hi[id].sourceSha256,byId.get(id).sourceSha256);checks++;
+ }
+ for(const phrase of ["Two methods for each spelling","Your Guna Milan score","Your current Sade Sati phase","house {firstHouseFromMoon}","Tara count from Person 1 to Person 2 is {forward}"]){
+  const row=c.units.find(unit=>/^report\.(?:dateName|calculation)\./.test(unit.id)&&unit.source.includes(phrase));
+  assert.ok(row,phrase);
+  const markers=value=>(value.match(/\{\w+\}/g)??[]).sort();
+  assert.deepEqual(markers(c.seedTranslations.hi[row.id].text),markers(row.source));checks++;
+ }
  const joined=evidence.sentenceContexts.map(row=>({...row,source:byId.get(row.id).source}));
  const panchang=joined.find(row=>row.source.includes("{cityLabel}"));assert.deepEqual(panchang.expressions,{cityLabel:"city.label",selectedDate:"selectedDate",resolvedOffset:"resolvedOffset"});checks++;
  assert.ok(joined.some(row=>row.source.includes("Tithi is the lunar day and Vaar is the weekday.")&&row.source.includes("describes the Moon's traditional lunar mansion")));checks++;

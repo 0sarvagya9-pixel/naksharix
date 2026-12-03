@@ -1,0 +1,48 @@
+{
+  "model": "Helsinki-NLP/opus-mt-tc-bible-big-deu_eng_fra_por_spa-inc",
+  "revision": "fbdbc7e254bd11292c751508ef52c2a52ef4694f",
+  "licenseLabel": "apache-2.0",
+  "modelCard": "https://huggingface.co/Helsinki-NLP/opus-mt-tc-bible-big-deu_eng_fra_por_spa-inc/blob/fbdbc7e254bd11292c751508ef52c2a52ef4694f/README.md",
+  "files": {
+    "config.json": {
+      "sha256": "1cc20612a6a064474410661212dd7bf61a4981cf9898e805fd8f31f9b153de97",
+      "bytes": 1104,
+      "gitBlob": "8629bc57124749f6962312a99ffa481631af7d1b"
+    },
+    "generation_config.json": {
+      "sha256": "6707b2c845bf6e6a662ded254ea55ab30acc4cf7897336a8a2a6e051f5d114f9",
+      "bytes": 292,
+      "gitBlob": "3ece261dcbd58b35ea1da99e8391f514bb4844c9"
+    },
+    "model.safetensors": {
+      "sha256": "f47a0dfde3088a518b94a468d65064cbd2e0358b965575153e2d72a5829d6880",
+      "bytes": 959273720,
+      "gitBlob": "06962019a7720d3266237a9139ccb69815ad9e77"
+    },
+    "source.spm": {
+      "sha256": "beeeadf98e7c1cfb3609db2af734a2aad332091428d2c7d6d875073b31fdfd95",
+      "bytes": 802420,
+      "gitBlob": "ea919266b276861a686138edd10ef4def7dc4200"
+    },
+    "special_tokens_map.json": {
+      "sha256": "09059cedc26bc46bc09a52f05b92d4922e11917e87f3b92059bb1a63a59ab2c4",
+      "bytes": 65,
+      "gitBlob": "6dc4d430ddbd24171268d73da061ce9f0b092911"
+    },
+    "target.spm": {
+      "sha256": "6c7d11c29930951f01ab91b858356808d171afc5cb276211349c2706b09c576b",
+      "bytes": 967595,
+      "gitBlob": "c0cb09643b3f0dbb9da9563bfc88d01fa483c17c"
+    },
+    "tokenizer_config.json": {
+      "sha256": "aaac1e331048a3372ec8e0fd542ffc99fc3728be63daeb55d8657da3b3aafcc5",
+      "bytes": 384,
+      "gitBlob": "7b268d05618e1a8c11573ba571ddf46b87941849"
+    },
+    "vocab.json": {
+      "sha256": "4061e9d94fe5e8b7d88fb756c5d50585f12b6a195ac9085ee34727c6c5462592",
+      "bytes": 2041557,
+      "gitBlob": "690ef75fce2e70a247c2265aab20623440982037"
+    }
+  }
+}

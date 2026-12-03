@@ -97,16 +97,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (sessionEmail) {
         // Role lookup is read-only; never retry credential or account mutations.
         const dbUser = await retryTransientDatabaseRead(() => prisma.user.findUnique({ where: { email: sessionEmail }, select: { id: true, role: true } }));
-        if (dbUser) {
-          const reset=await retryTransientDatabaseRead(()=>prisma.otpToken.findFirst({where:{userId:dbUser.id,email:sessionEmail.toLowerCase(),purpose:PASSWORD_RESET_PURPOSE,consumedAt:{not:null}},orderBy:{consumedAt:"desc"},select:{consumedAt:true}}));
-          const authenticatedAt=typeof token.authenticatedAt==="number"?token.authenticatedAt:(typeof token.iat==="number"?token.iat*1000:NaN);
-          if(reset?.consumedAt&&resetSessionIsStale(authenticatedAt,reset.consumedAt.getTime()))return null;
-          if(Number.isFinite(authenticatedAt))token.authenticatedAt=authenticatedAt;
-          token.id = dbUser.id;
-          token.role = dbUser.role;
-          token.effectiveRole = token.isAdminLogin ? token.effectiveRole ?? "USER" : (dbUser.role === "ADMIN" || dbUser.role === "SUPER_ADMIN" ? "ADMIN" : dbUser.role === "ASTROLOGER" || dbUser.role === "CONSULTANT" ? dbUser.role : "USER");
-          token.canBypassPayment = Boolean(token.isAdminLogin);
-        }
+        if (!dbUser || (token.id && token.id !== dbUser.id) ||
+            (token.isAdminLogin && dbUser.role !== "ADMIN" && dbUser.role !== "SUPER_ADMIN")) return null;
+        const reset=await retryTransientDatabaseRead(()=>prisma.otpToken.findFirst({where:{userId:dbUser.id,email:sessionEmail.toLowerCase(),purpose:PASSWORD_RESET_PURPOSE,consumedAt:{not:null}},orderBy:{consumedAt:"desc"},select:{consumedAt:true}}));
+        const authenticatedAt=typeof token.authenticatedAt==="number"?token.authenticatedAt:(typeof token.iat==="number"?token.iat*1000:NaN);
+        if(reset?.consumedAt&&resetSessionIsStale(authenticatedAt,reset.consumedAt.getTime()))return null;
+        if(Number.isFinite(authenticatedAt))token.authenticatedAt=authenticatedAt;
+        token.id = dbUser.id;
+        token.role = dbUser.role;
+        token.effectiveRole = token.isAdminLogin ? token.effectiveRole ?? "USER" : (dbUser.role === "ADMIN" || dbUser.role === "SUPER_ADMIN" ? "ADMIN" : dbUser.role === "ASTROLOGER" || dbUser.role === "CONSULTANT" ? dbUser.role : "USER");
+        token.canBypassPayment = Boolean(token.isAdminLogin);
       }
       return token;
     },

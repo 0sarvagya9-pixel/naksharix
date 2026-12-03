@@ -130,6 +130,10 @@ export type DoshaStatus = {
 };
 
 export type SadeSatiStatus = {
+  asOfUtc?: string;
+  natalMoonSign?: string;
+  transitingSaturnSign?: string;
+  houseFromMoon?: number;
   status: string;
   phase?: string;
   guidance: string;
@@ -174,6 +178,7 @@ export type BirthChartData = {
   lagnaAnalysis: string;
   remedies: string[];
   calculationMeta?: {
+    natalCoordinatesVersion?: string;
     provider: string;
     ayanamsaName: string;
     ayanamsaDegree: number;

@@ -26,6 +26,9 @@ export type PremiumReportGenerationRequest = {
   reportTitle?: string;
   customerName?: string;
   language?: "en" | "hi" | "hinglish";
+  // Only the source-bound edition compiler supplies these server-side values.
+  editionLocale?: string;
+  editionFontSamples?: string[];
   // Never populated from public/request JSON. Opaque server-owned approval capability.
   brandContext?: ApprovedRoyalBrandContext;
 };
@@ -110,21 +113,6 @@ async function loadReportFonts(pdf: PDFDocument): Promise<Fonts> {
   };
 }
 
-// Fontsource distributes these OFL-licensed faces as pinned dependencies.
-// Static paths keep them in the server function's output trace. Royal pages
-// must fail generation if a required face cannot be embedded.
-async function loadRoyalFonts(pdf:PDFDocument,base:Fonts){
-  const paths=[
-    path.join(process.cwd(),"node_modules","@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff"),
-    path.join(process.cwd(),"node_modules","@fontsource/noto-sans/files/noto-sans-latin-700-normal.woff"),
-    path.join(process.cwd(),"node_modules","@fontsource/noto-serif/files/noto-serif-latin-700-normal.woff"),
-    path.join(process.cwd(),"node_modules","@fontsource/noto-serif-devanagari/files/noto-serif-devanagari-devanagari-700-normal.woff"),
-    path.join(process.cwd(),"public","fonts","NotoSansDevanagari-Bold.ttf")
-  ];
-  const [latin,bold,title,indicTitle,indicBold]=await Promise.all(paths.map(async file=>pdf.embedFont(await readFile(file),{subset:true})));
-  return {...base,latin,bold,title,indicTitle,indicBold};
-}
-
 function safePrint(value: string): string {
   // Keep Hindi, ₹, degrees and readable punctuation. Replace unsupported
   // glyphs visibly instead of silently deleting prices or measurements.
@@ -196,13 +184,11 @@ export async function generatePremiumReportPdf(request: PremiumReportGenerationR
   if (receipt) pdf.setKeywords([receipt]);
   pdf.setAuthor("NAKSHARIX");
   pdf.setSubject(automated ? "Personalized calculated astrology and numerology report; independent chart verification remains required" : "Admin-reviewed astrological working report; independent chart verification remains required");
-  pdf.setLanguage(request.language === "hi" ? "hi-IN" : "en-IN");
-  const fonts = await loadReportFonts(pdf);
+  pdf.setLanguage(request.editionLocale??(request.language === "hi" ? "hi-IN" : request.language === "hinglish" ? "hi-Latn-IN" : "en-IN"));
   if (automated||reviewedSpecialist) {
     const artDir=path.join(process.cwd(),"public","report-design","royal");
     const [[cover],[lotus]]=await Promise.all(["cover-art.pdf","celestial-lotus.pdf"].map(async file=>pdf.embedPdf(await readFile(path.join(artDir,file)),[0])));
-    const royalFonts=await loadRoyalFonts(pdf,fonts);
-    await renderEditorialReport(pdf, request.content, request, royalFonts, {cover,lotus},branding);
+    await renderEditorialReport(pdf, request.content, request, {cover,lotus},branding);
     // Provenance for fixed, body-free branding slots. Never retroactively mark legacy PDFs.
     pdf.catalog.set(PDFName.of(ROYAL_LAYOUT_PDF_KEY),PDFString.of(ROYAL_BRANDING_LAYOUT));
     pdf.catalog.set(PDFName.of(ROYAL_INPUT_PDF_KEY),PDFString.of(request.content.metadata.binding!.inputHash));
@@ -212,6 +198,7 @@ export async function generatePremiumReportPdf(request: PremiumReportGenerationR
     if(request.brandContext)await (await import("@/lib/business-integrations/white-label/context")).resolveApprovedRoyalBrandContext(request.brandContext);
     return {generated:true,status:"generated_internal_unverified",pdfUrl:null,bytes,byteLength:bytes.byteLength,deliveryEnabled:false,reason:"Personalized editorial report generated from validated input; independent chart certification is not claimed."};
   }
+  const fonts = await loadReportFonts(pdf);
   const logo = await pdf.embedPng(await readFile(path.join(process.cwd(), "public", "images", "naksharix-final-logo-symbol.png"))).catch(() => null);
   let page!: PDFPage;
   let y = TOP;

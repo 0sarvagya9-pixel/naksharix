@@ -19,7 +19,7 @@ export async function getCurrentUser() {
       where: session.user.id ? { id: session.user.id } : { email: session.user.email! },
       select: { id: true, email: true, name: true, role: true }
     });
-    if (!dbUser) return null;
+    if (!dbUser || (session.user.isAdminLogin && !["ADMIN", "SUPER_ADMIN"].includes(dbUser.role))) return null;
     return {
       id: dbUser.id,
       email: dbUser.email,
@@ -42,7 +42,7 @@ export async function getCurrentUser() {
     where: { id: tokenUser.id },
     select: { id: true, email: true, name: true, role: true }
   });
-  if (!dbUser) return null;
+  if (!dbUser || (tokenUser.isAdminLogin && !["ADMIN", "SUPER_ADMIN"].includes(dbUser.role))) return null;
   return {
     id: dbUser.id,
     email: dbUser.email,

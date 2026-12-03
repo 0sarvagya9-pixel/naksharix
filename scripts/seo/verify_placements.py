@@ -155,7 +155,7 @@ def fetch_candidates(db, inventory):
         SELECT DISTINCT t.path, k.locale, k.locale, k.normalized, k.display_text, 'source'
         FROM keyword k JOIN candidate c ON c.keyword_id=k.id AND c.inventory_id=k.inventory_id
         JOIN target t ON t.topic=c.topic AND t.locale=k.locale AND t.inventory_id=k.inventory_id
-        WHERE k.inventory_id=? AND c.kind!='related' ORDER BY t.path,k.locale,k.normalized
+        WHERE k.inventory_id=? AND c.kind NOT IN ('related','onsite_alias') ORDER BY t.path,k.locale,k.normalized
     """, (inventory,)).fetchall()
     if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='search_observation'").fetchone():
         rows.extend(db.execute("""

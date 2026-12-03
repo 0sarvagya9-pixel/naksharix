@@ -61,6 +61,7 @@ def editorial_intent_matches(index, english, source_corpus, expected_digest):
     for row in index["candidates"]:
         if row["locale"] == "en" and row["kind"] in {"question", "intent_phrase"}:
             targets[(row["evidence"], row.get("sourceSpelling", row["text"]))].add(row["topic"])
+    live_passages = {(row["topic"], row["text"]) for row in index.get("answerPlacements", []) if row["locale"] == "en"}
     matches = {}
     for unit in units:
         key = unit["id"]
@@ -69,7 +70,12 @@ def editorial_intent_matches(index, english, source_corpus, expected_digest):
         file = unit["sourceRef"].rsplit(":", 1)[0]
         label = unit["source"]
         topics = targets.get((file, label), set())
-        if len(topics) != 1 or file not in index["sourceDigests"] or index["sourceDigests"][file] != source_corpus["sourceHashes"].get(file):
+        if len(topics) != 1 or file not in index["sourceDigests"]:
+            continue
+        # Other paragraphs can change without invalidating this exact, source-bound heading.
+        # Unrendered research phrases retain their existing whole-file evidence requirement.
+        if (index["sourceDigests"][file] != source_corpus["sourceHashes"].get(file)
+                and (next(iter(topics)), label) not in live_passages):
             continue
         digest = sha256(label.encode()).hexdigest()
         row = english.get(key)

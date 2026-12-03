@@ -61,6 +61,8 @@ export const checkoutCopy={
     "create": "Create an account",
     "delivery": "Delivery details",
     "fullName": "Full name",
+    "phoneCountry": "Phone country code",
+    "invalidPhone": "Enter a valid national phone number for the selected calling code.",
     "mobile": "Mobile number",
     "address": "Delivery address",
     "city": "City",
@@ -164,6 +166,8 @@ export const checkoutCopy={
     "create": "खाता बनाएँ",
     "delivery": "डिलीवरी विवरण",
     "fullName": "पूरा नाम",
+    "phoneCountry": "फ़ोन का देश कोड",
+    "invalidPhone": "चुने हुए देश कोड के लिए सही स्थानीय फ़ोन नंबर दर्ज करें।",
     "mobile": "मोबाइल नंबर",
     "address": "डिलीवरी पता",
     "city": "शहर",
@@ -267,6 +271,8 @@ export const checkoutCopy={
     "create": "Account banayein",
     "delivery": "Delivery details",
     "fullName": "Poora naam",
+    "phoneCountry": "Phone country code",
+    "invalidPhone": "Selected country code ke liye valid local phone number daalein.",
     "mobile": "Mobile number",
     "address": "Delivery address",
     "city": "City",
@@ -315,6 +321,8 @@ type CheckoutLocale=keyof typeof checkoutCopy;
 // Independent native-language review is required before production promotion.
 export const checkoutPreviewCopy={
   "es": {
+    "phoneCountry": "Prefijo telefónico del país",
+    "invalidPhone": "Introduce un número nacional válido para el prefijo seleccionado.",
     "quoteError": "No se pudo confirmar el presupuesto de envío. Vuelve a solicitarlo.",
     "quoteExpired": "El presupuesto ha caducado. Revisa el nuevo antes de hacer el pedido.",
     "changed": "El precio o el presupuesto de envío ha cambiado. Actualiza el carrito y revisa el total actual.",
@@ -418,6 +426,8 @@ export const checkoutPreviewCopy={
     "withRazorpay": "con Razorpay"
   },
   "ar": {
+    "phoneCountry": "رمز الاتصال الدولي",
+    "invalidPhone": "أدخل رقم هاتف محليًا صالحًا لرمز الاتصال المحدد.",
     "quoteError": "تعذر تأكيد عرض الشحن. حاول طلب العرض مرة أخرى.",
     "quoteExpired": "انتهت صلاحية عرض الشحن. راجع العرض الجديد قبل الطلب.",
     "changed": "تغير السعر أو عرض الشحن. حدّث سلتك وراجع الإجمالي الحالي.",
@@ -521,6 +531,8 @@ export const checkoutPreviewCopy={
     "withRazorpay": "عبر Razorpay"
   },
   "ta": {
+    "phoneCountry": "தொலைபேசி நாட்டுக் குறியீடு",
+    "invalidPhone": "தேர்ந்தெடுத்த நாட்டுக் குறியீட்டுக்கு ஏற்ற உள்ளூர் தொலைபேசி எண்ணை உள்ளிடவும்.",
     "quoteError": "அனுப்புகைக் கட்டண மதிப்பீட்டை உறுதிப்படுத்த முடியவில்லை. மீண்டும் முயலவும்.",
     "quoteExpired": "மதிப்பீட்டின் செல்லுபடிக் காலம் முடிந்தது. ஆர்டர் செய்வதற்கு முன் புதுப்பித்த மதிப்பீட்டைப் பார்க்கவும்.",
     "changed": "விலை அல்லது அனுப்புகை மதிப்பீடு மாறிவிட்டது. கூடையைப் புதுப்பித்து தற்போதைய மொத்தத்தைப் பார்க்கவும்.",
@@ -624,6 +636,8 @@ export const checkoutPreviewCopy={
     "withRazorpay": "Razorpay மூலம்"
   },
   "bn": {
+    "phoneCountry": "ফোনের কান্ট্রি কোড",
+    "invalidPhone": "নির্বাচিত কান্ট্রি কোডের জন্য একটি বৈধ স্থানীয় ফোন নম্বর লিখুন।",
     "quoteError": "ডেলিভারির মূল্যপ্রস্তাব নিশ্চিত করা যায়নি। আবার চেষ্টা করুন।",
     "quoteExpired": "মূল্যপ্রস্তাবের মেয়াদ শেষ হয়েছে। অর্ডারের আগে নতুন প্রস্তাব দেখুন।",
     "changed": "দাম বা ডেলিভারির মূল্যপ্রস্তাব বদলেছে। কার্ট রিফ্রেশ করে বর্তমান মোট দেখুন।",

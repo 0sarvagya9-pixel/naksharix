@@ -15,7 +15,7 @@ export function readPackageOrder(value:unknown):PackageOrder|null{
  }
  return value as unknown as PackageOrder;
 }
-export function readPackageAccount(value:unknown):{offers:PackageOffer[];orders:PackageOrder[]}|null{
+export function readPackageAccount(value:unknown):{offers:PackageOffer[];orders:PackageOrder[];nextBefore:string|null}|null{
  if(!record(value)||value.available!==true||!Array.isArray(value.offers)||value.offers.length>7||!Array.isArray(value.orders)||value.orders.length>30)return null;
  const offers:PackageOffer[]=[],keys=new Set<string>();
  for(const row of value.offers){
@@ -25,7 +25,9 @@ export function readPackageAccount(value:unknown):{offers:PackageOffer[];orders:
  }
  const orders:PackageOrder[]=[],ids=new Set<string>();
  for(const row of value.orders){const order=readPackageOrder(row);if(!order||ids.has(order.id))return null;ids.add(order.id);orders.push(order);}
- return {offers,orders};
+ const nextBefore=value.nextBefore??null;
+ if(nextBefore!==null&&(!identifier(nextBefore)||orders.length!==30||orders[29].id!==nextBefore))return null;
+ return {offers,orders,nextBefore};
 }
 export function readPackageDraftAck(value:unknown,input:PackageDraft):PackageOrder|null{
  if(!record(value)||value.clientIntent!==input.clientIntent)return null;const order=readPackageOrder(value.order);

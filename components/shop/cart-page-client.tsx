@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { ResilientShopPhoto } from "@/components/shop/resilient-shop-photo";
 import { ShopOrderPayButton } from "@/components/shop/shop-order-pay-button";
 import {SHIPPING_COUNTRIES,SHIPPING_TERMS_VERSION,postalRequired,validPostal,normalizePostal,countryName,type ShippingSnapshot} from "@/lib/shop/shipping-rules";
+import { contactCountries, checkoutPhone } from "@/lib/regional/contact";
+import { formatInrPaise } from "@/lib/regional/money";
 import { secureFetch } from "@/lib/security/csrf";
 import {categoryLabel,type ShopProduct} from "@/lib/manual-catalogue";
 import {useLanguage} from "@/components/language-provider";
@@ -15,11 +17,11 @@ import { readCart, writeCart, reserveCartCheckoutIntent, clearConfirmedCart, SHO
 
 type Props={ products:ShopProduct[]; signedIn:boolean; checkoutAvailable:boolean };
 
-const money=(paise:number)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(paise/100);
 const inputClass="mt-1 block w-full min-h-11 rounded-xl border border-[#ddc8b5] bg-white px-3 py-2 text-[#372630] focus:border-[#8a3046] focus:outline-none focus:ring-2 focus:ring-[#8a3046]/10";
 export function CartPageClient({products,signedIn,checkoutAvailable}:Props){
  const router=useRouter();
  const {apiLocale,preview}=useLanguage(),copy=checkoutDisplayCopy(apiLocale,preview?.code,preview?.reviewedCheckoutCopy);
+ const money=(paise:number)=>formatInrPaise(paise,apiLocale);
  const inFlight=useRef(false);
  const [uncertain,setUncertain]=useState(false);
  const [serverCheckout,setServerCheckout]=useState(false);
@@ -37,6 +39,7 @@ export function CartPageClient({products,signedIn,checkoutAvailable}:Props){
  const [orderStatus,setOrderStatus]=useState("");
  const [buyerName,setBuyerName]=useState("");
  const [buyerPhone,setBuyerPhone]=useState("");
+ const [phoneCountry,setPhoneCountry]=useState("IN");
  const [address,setAddress]=useState("");
  const [city,setCity]=useState("");
  const [stateName,setStateName]=useState("");
@@ -108,6 +111,8 @@ export function CartPageClient({products,signedIn,checkoutAvailable}:Props){
    e.preventDefault();
    if(inFlight.current||locked||!signedIn||!valid.length||unpriced||unavailable||!postalOK)return;
    if(international&&(!quote||!accepted||!quoteStillCurrent(quote))){setIssue("reviewQuote");notice("reviewQuote");return;}
+   const phone=checkoutPhone(buyerPhone,phoneCountry);
+   if(!phone){setIssue("invalidPhone");notice("invalidPhone");return;}
    const fingerprint=cartFingerprint(lines);
    inFlight.current=true;
    setPending(true);setIssue(null);
@@ -119,7 +124,7 @@ export function CartPageClient({products,signedIn,checkoutAvailable}:Props){
        body:JSON.stringify({
          items:valid.map(l=>({productId:l.productId,quantity:l.quantity})),
          expectedSubtotalPaise:total,checkoutIntent,
-         customerName:buyerName.trim(),customerPhone:buyerPhone.trim(),
+         customerName:buyerName.trim(),customerPhone:phone,
          deliveryAddress:address.trim(),deliveryCity:city.trim(),
          deliveryState:stateName.trim(),deliveryCountry:country,postalCode:normalizedPostal,
          ...(international?{expectedShippingQuoteKey:quote?.quoteKey,shippingTermsVersion:SHIPPING_TERMS_VERSION}:{}),
@@ -211,7 +216,12 @@ export function CartPageClient({products,signedIn,checkoutAvailable}:Props){
        </div>:<form className="mt-6 space-y-3" onSubmit={submitOrder} aria-label={copy.delivery}>
          <h3 className="font-cinzel text-lg font-bold">{copy.delivery}</h3>
          <label className="block text-sm font-semibold">{copy.fullName}<input disabled={locked} required autoComplete="name" minLength={2} maxLength={120} className={inputClass} value={buyerName} onChange={e=>setBuyerName(e.target.value)}/></label>
-         <label className="block text-sm font-semibold">{copy.mobile}<input disabled={locked} required type="tel" autoComplete="tel" inputMode="tel" pattern="[+0-9() -]{8,20}" className={inputClass} value={buyerPhone} onChange={e=>setBuyerPhone(e.target.value)}/></label>
+         <div className="grid gap-3 sm:grid-cols-2">
+           <label className="block text-sm font-semibold">{copy.phoneCountry}<select disabled={locked} autoComplete="tel-country-code" className={inputClass} value={phoneCountry} onChange={e=>setPhoneCountry(e.target.value)}>
+             {contactCountries.map(({country:code,callingCode})=><option key={code} value={code}>{checkoutCountryLabel(code,countryName(code)==="Unknown destination"?code:countryName(code),apiLocale)} (+{callingCode})</option>)}
+           </select></label>
+           <label className="block text-sm font-semibold">{copy.mobile}<input disabled={locked} required type="tel" autoComplete="tel-national" inputMode="tel" pattern={phoneCountry==="IN"?"[0-9]{10}":undefined} maxLength={phoneCountry==="IN"?10:30} className={inputClass} value={buyerPhone} onChange={e=>setBuyerPhone(e.target.value)}/></label>
+         </div>
          <label className="block text-sm font-semibold">{copy.address}<textarea disabled={locked} required autoComplete="street-address" minLength={12} maxLength={350} rows={2} className={inputClass} value={address} onChange={e=>setAddress(e.target.value)}/></label>
          <div className="grid gap-3 sm:grid-cols-2">
            <label className="block text-sm font-semibold">{copy.city}<input disabled={locked} required autoComplete="address-level2" minLength={2} maxLength={90} className={inputClass} value={city} onChange={e=>setCity(e.target.value)}/></label>

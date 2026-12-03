@@ -1,14 +1,21 @@
+import {normalizeDegrees} from "../own-engine/time";
+
 /** Half-open sign/division boundaries. Compute the remainder from the
  * same integer sector as the sign, never floating modulo by 30/divisor.
  */
 export function divisionCoordinates(longitude:number,divisor:number){
  if(!Number.isFinite(longitude)||!Number.isInteger(divisor)||divisor<1||divisor>64)throw Error("INVALID_DIVISION_LONGITUDE");
- const rest=longitude%360;
- const normalized=rest>=0?rest:Math.min(360-Number.EPSILON*256,360+rest);
- const signIndex=Math.min(11,Math.floor(normalized/30));
- const scaled=(normalized-signIndex*30)*divisor;
- const part=Math.min(divisor-1,Math.floor(scaled/30));
- const degree=Math.max(0,Math.min(30-Number.EPSILON*32,scaled-part*30));
+ const normalized = normalizeDegrees(longitude);
+ // Classify against a single rounded representation of each rational
+ // boundary. Multiplying an adjacent float can round onto the boundary.
+ const count = 12 * divisor;
+ const boundary = (sector: number) => sector * 30 / divisor;
+ let sector = Math.min(count - 1, Math.floor(normalized * divisor / 30));
+ if (normalized < boundary(sector)) sector--;
+ else if (sector + 1 < count && normalized >= boundary(sector + 1)) sector++;
+ const signIndex = Math.floor(sector / divisor);
+ const part = sector % divisor;
+ const degree = Math.min(30 - Number.EPSILON * 16, (normalized - boundary(sector)) * divisor);
  return {signIndex,part,degree};
 }
 export function roundedDivisionDegree(degree:number){

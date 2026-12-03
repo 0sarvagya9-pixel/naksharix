@@ -639,11 +639,11 @@ export function editorialTerm(value:string,locale:EditorialLocale):string {
  if(locale==="en"||!Object.prototype.hasOwnProperty.call(TERMS,value))return value;
  return TERMS[value][locale==="hi"?0:1];
 }
-export function editorialDate(value:string,locale:EditorialLocale):string {
+export function editorialDate(value:string,locale:EditorialLocale,editionLocale?:string):string {
  const day=value.slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return value;
  const dt=new Date(day+"T00:00:00Z");
  if(!Number.isFinite(dt.getTime())||dt.toISOString().slice(0,10)!==day)return value;
- return new Intl.DateTimeFormat(locale==="hi"?"hi-IN":"en-GB",{day:"2-digit",month:"short",year:"numeric",numberingSystem:"latn",timeZone:"UTC"}).format(dt);
+ return new Intl.DateTimeFormat(editionLocale??(locale==="hi"?"hi-IN":"en-GB"),{day:"2-digit",month:"short",year:"numeric",calendar:"gregory",...(editionLocale?{}:{numberingSystem:"latn"}),timeZone:"UTC"}).format(dt);
 }
 export type EditorialDoshaKind="manglik"|"kaalSarp"|"factor";
 /** Describe the supplied rule evidence without turning a hit count into a

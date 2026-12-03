@@ -1,12 +1,13 @@
 import "server-only";
 import core from "./core-language-packs.json";
 import zodiac from "./zodiac-language-packs.json";
+import editorial from "./priority-editorial.json";
 import type { ZodiacSlug } from "@/lib/zodiac";
 import { findLanguage, normalizeGlobalLanguage, existingLocale, isDeferredLanguage } from "@/lib/global-languages.mjs";
 
 export type CorePreviewKey = keyof typeof core.packs.en;
 export type CorePreviewCopy = Record<CorePreviewKey, string>;
-export type LanguagePreview = {code:string;direction:"ltr"|"rtl";nativeName:string;copy:CorePreviewCopy;signs:Record<ZodiacSlug,string>;reviewedCheckoutCopy?:Readonly<Record<string,string>>};
+export type LanguagePreview = {code:string;direction:"ltr"|"rtl";nativeName:string;copy:CorePreviewCopy;signs:Record<ZodiacSlug,string>;editorialPublic?:Record<string,string>;editorialDictionary?:Record<string,{source:string;text:string}>;reviewedCheckoutCopy?:Readonly<Record<string,string>>};
 const packs:Readonly<Record<string,CorePreviewCopy>> = core.packs;
 const signs:Readonly<Record<string,Record<ZodiacSlug,string>>> = zodiac.packs;
 
@@ -24,7 +25,16 @@ export function getCoreLanguagePreview(value:unknown):LanguagePreview|undefined 
   const copy=packs[code];
   if(!core.keys.every(key=>typeof copy[key as CorePreviewKey]==="string"&&copy[key as CorePreviewKey].trim()))return undefined;
   if(!Object.hasOwn(signs,code)||!zodiac.signs.every(sign=>Boolean(signs[code][sign as ZodiacSlug])))return undefined;
-  return {code,direction:entry.direction,nativeName:entry.nativeName,copy,signs:signs[code]};
+  const editorialPublic:Record<string,string>={};
+  const editorialDictionary:Record<string,{source:string;text:string}>={};
+  for(const [id,segment] of Object.entries(editorial.segments)){
+    const locales:Partial<Record<string,{text:string}>>=segment.locales;
+    const translation=locales[code];
+    if(!translation)continue;
+    if(id.startsWith("public."))editorialPublic[segment.source]=translation.text;
+    if(id.startsWith("dictionary."))editorialDictionary[id.slice("dictionary.".length)]={source:segment.source,text:translation.text};
+  }
+  return {code,direction:entry.direction,nativeName:entry.nativeName,copy,signs:signs[code],editorialPublic,editorialDictionary};
 }
 
 /** One shared resolver for layout and server content. A stale draft cookie must not

@@ -225,6 +225,15 @@ export function normalizeNakshatraForMatching(value: string | undefined) {
   return ref ? { index: ref.index, name: ref.name, hindi: ref.hindi, lord: ref.lord, gana: ref.gana, nadi: ref.nadi, yoni: ref.yoni } : null;
 }
 
+export function nakshatraBirthAttributes(name: string, language: AstrologyLanguage = "en") {
+  const ref = resolveNakshatra(name);
+  if (!ref) {
+    const missing = copy(language).notAvailable;
+    return {gana: missing, nadi: missing, yoni: missing};
+  }
+  return {gana: translateGana(ref.gana, language), nadi: translateNadi(ref.nadi, language), yoni: translateYoni(ref.yoni, language)};
+}
+
 function buildAshtakoot(brideChart: BirthChartData, groomChart: BirthChartData, brideRef: NakshatraRef, groomRef: NakshatraRef, language: AstrologyLanguage): MatchingAshtakootFactor[] {
   const labels = copy(language);
   return [

@@ -1,3 +1,4 @@
+import { answerAnchor } from "@/lib/search/answer-anchor";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -20,6 +21,7 @@ export function SeoGrowthPage({ page }: { page: GrowthPage }) {
           mainEntity: page.faqs.map((faq) => ({
             "@type": "Question",
             name: faq.question,
+            url: page.path + "#" + answerAnchor(faq.question),
             acceptedAnswer: { "@type": "Answer", text: faq.answer }
           }))
         }}
@@ -58,7 +60,7 @@ export function SeoGrowthPage({ page }: { page: GrowthPage }) {
             {page.faqs.map((faq) => (
               <Card key={faq.question} className="border-[#D4AF37]/20 bg-[#061D3C]/75">
                 <CardContent className="p-5">
-                  <h2 className="font-cinzel text-lg font-bold">{faq.question}</h2>
+                  <h2 id={answerAnchor(faq.question)} className="font-cinzel text-lg font-bold">{faq.question}</h2>
                   <p className="mt-3 text-sm leading-6 naksh-muted-text">{faq.answer}</p>
                 </CardContent>
               </Card>
@@ -69,7 +71,7 @@ export function SeoGrowthPage({ page }: { page: GrowthPage }) {
         {page.sections?.length ? (
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {page.sections.map((section) => (
-              <section key={section.heading} className="rounded-lg border border-[#D4AF37]/20 bg-[#061D3C]/75 p-6">
+              <section id={answerAnchor(section.heading)} key={section.heading} className="rounded-lg border border-[#D4AF37]/20 bg-[#061D3C]/75 p-6">
                 <h2 className="text-xl font-bold">{section.heading}</h2>
                 <p className="mt-4 text-sm leading-7 naksh-muted-text">{section.body}</p>
               </section>

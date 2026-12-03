@@ -214,3 +214,28 @@ for (const {id, input, nonexistent, expected} of civilReference.cases) {
 }
 console.log("CIVIL_PANCHANG", JSON.stringify({cases: civilReference.cases.length, civilEndpoints, absentEvents, invalidDates,
   toleranceMinutes: provenance.riseSetToleranceMinutes, maxCivilMinutes, meanCivilMinutes: sumCivilMinutes / civilEndpoints}));
+
+// Projected whole-sign Saturn phase from each of twelve possible natal
+// Moon signs, using independent Swiss positions at ten dated instants.
+{
+ const {currentSadeSati} = require("@/lib/astrology/transit/sade-sati");
+ const signs = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+ const {resolveDashaBirthInstant} = require("@/lib/astrology/core-calculations");
+ let comparisons = 0;
+ for (const f of fixtures) {
+   const instant = resolveDashaBirthInstant({dateOfBirth: f.input.date, timeOfBirth: f.input.time, timezone: f.input.timezone});
+   const saturn = Math.floor(f.longitudeDegrees.Saturn / 30);
+   for (let natal = 0; natal < signs.length; natal++) {
+     const h = (saturn - natal + 12) % 12 + 1;
+     const status = currentSadeSati(signs[natal], instant, "en");
+     assert.equal(status.asOfUtc, instant.toISOString());
+     assert.equal(status.transitingSaturnSign, signs[saturn]);
+     assert.equal(status.houseFromMoon, h);
+     const label = ({1: "Middle / natal Moon sign", 2:"Setting / next sign", 12:"Rising / first sign"})[h] ?? "Outside three-sign Sade Sati";
+     assert.equal(status.phase, label);
+     comparisons++;
+   }
+ }
+ assert.equal(currentSadeSati("unavailable", new Date(), "en"), null);
+ console.log("SADE_SATI_SNAPSHOT_PASS", JSON.stringify({comparisons, datedSwissCharts:fixtures.length}));
+}

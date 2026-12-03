@@ -151,7 +151,7 @@ const { seasonalCopy } = data(seasonalCopyFile);
 const growthFile = "lib/growth-pages.ts";
 const { growthPages } = data(growthFile);
 const siteSearchFile = "lib/search/public-catalogue.ts";
-const { publicSearchTools } = data(siteSearchFile);
+const { publicSearchTools, publicSearchGuides } = data(siteSearchFile);
 const horoscopeFile = "lib/horoscope/constants.ts";
 const { zodiacOptions, horoscopePageConfig } = data(horoscopeFile);
 
@@ -164,6 +164,10 @@ function localeTargets(route) {
 }
 
 const canonicalPairByTranslatedPath = new Set(seo.publishedSeoPairs.map(pair => pair.hi));
+const passageFile = "lib/search/answer-passages.ts";
+const { indexedPassages, renderedGrowthGuideKeys } = data(passageFile);
+const { answerAnchor } = data("lib/search/answer-anchor.ts");
+const renderedGrowth = new Set(renderedGrowthGuideKeys.map(key => growthPages[key].path));
 const growthByPath = new Map(Object.values(growthPages).map(page => [page.path, page]));
 const searchByPath = new Map(publicSearchTools.map(tool => [tool.href, tool]));
 const horoscopeByPath = new Map(Object.values(horoscopePageConfig).map(page => [page.path, page]));
@@ -174,7 +178,7 @@ for (const route of staticRoutes) {
   if (canonicalPairByTranslatedPath.has(route) || route.startsWith("/hi/")) continue;
   const file = `app${route === "/" ? "" : route}/page.tsx`;
   if (!existsSync(path.join(root, file))) throw new Error(`Sitemap source route missing a page: ${route}`);
-  const growth = growthByPath.get(route);
+  const growth = renderedGrowth.has(route) ? growthByPath.get(route) : undefined;
   const tool = searchByPath.get(route);
   const horoscope = horoscopeByPath.get(route);
   const copy = seasonalByPath.get(route);
@@ -475,6 +479,43 @@ addEditorialCandidates({
   seasonal, seasonalFile, seasonalCopyFile, brandAnswers: data("lib/seo-brand.ts").brandAnswers
 });
 
+// Only count phrases from a visible passage with a named destination and a direct site-search answer.
+const articleTargets = new Map();
+for (const entry of topics.values()) {
+  if (entry.kind !== "education" && !entry.id.startsWith("page:")) continue;
+  for (const [locale, route] of Object.entries(entry.targets)) articleTargets.set(locale + ":" + route, entry);
+}
+// A search alias can point to a document in another language by user intent.
+// Keep the input language separate and leave the page's hreflang/canonical unaffected.
+const guideAliases = [];
+for (const guide of publicSearchGuides) {
+  const pageLocale = guide.href.startsWith("/hi/") ? "hi" : "en";
+  const topic = articleTargets.get(pageLocale + ":" + guide.href);
+  if (!topic) throw new Error("Search guide has no canonical source target: " + guide.href);
+  for (const term of guide.keywords) {
+    const romanHindi = /^(?:(?:kundali|kundli) )?(?:guna|gun) milan$/i.test(term);
+    const queryLocale = /\p{Script=Devanagari}/u.test(term) ? "hi" : romanHindi ? "hinglish" : "en";
+    addCandidate(topic, queryLocale, term, "onsite_alias", "navigational", siteSearchFile);
+    guideAliases.push({ topic: topic.id, locale: queryLocale, pageLocale, path: guide.href, text: term });
+  }
+}
+const existingPhrases = new Set(candidates.map(row => JSON.stringify([row.topic, row.locale, row.text])));
+const answerPlacements = [];
+for (const row of indexedPassages) {
+  const topic = articleTargets.get(row.locale + ":" + row.path);
+  if (!topic || !row.answer.trim() || !row.heading.trim()) throw new Error("Invalid answer passage on " + row.path);
+  const key = JSON.stringify([topic.id, row.locale, row.heading]);
+  if (!existingPhrases.has(key)) {
+    addCandidate(topic, row.locale, row.heading, row.heading.endsWith("?") ? "question" : "intent_phrase",
+      "informational", row.source);
+    existingPhrases.add(key);
+  }
+  answerPlacements.push({ topic: topic.id, locale: row.locale, path: row.path, text: row.heading,
+    anchor: answerAnchor(row.heading), answerSha256: createHash("sha256").update(row.answer).digest("hex") });
+}
+for (const consumer of ["app/search/page.tsx", "app/blog/[slug]/page.tsx", "components/seo-growth-page.tsx",
+  "components/seo/kundli-education-page.tsx", "components/seo/seasonal-guides.tsx"]) source(consumer);
+
 for (const topic of topics.values()) {
   if (topic.parent && !topics.has(topic.parent)) throw new Error(`Unresolved SEO parent ${topic.parent} for ${topic.id}`);
   source(topic.evidence);
@@ -491,7 +532,9 @@ const inventory = {
   sourceDigests: Object.fromEntries([...files].sort(([a], [b]) => a.localeCompare(b))
     .map(([file, value]) => [file, createHash("sha256").update(value).digest("hex")])),
   topics: [...topics.values()],
-  candidates
+  candidates,
+  answerPlacements,
+  guideAliases
 };
 const output = process.argv[2];
 if (!output) throw new Error("Usage: node scripts/seo/inventory.mjs OUTPUT.json");

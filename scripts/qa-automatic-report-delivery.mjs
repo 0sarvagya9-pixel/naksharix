@@ -201,6 +201,122 @@ async function checkDateNameStudyQuestions(){
 }
 await checkDateNameStudyQuestions();
 if(process.argv.includes("--date-name-study"))process.exit(0);
+if(process.argv.includes("--dasha-questions")){
+ const {editorialTerm}=require("@/lib/reports/editorial-display");
+ const prompts={en:"Which Mahadasha, Antardasha and Pratyantar Dasha am I currently in?",hi:"मेरी वर्तमान महादशा, अंतर्दशा और प्रत्यंतर दशा कौन सी हैं?",hinglish:"Abhi meri kaunsi mahadasha, antardasha aur pratyantar dasha chal rahi hai?"};
+ const products={"premium-kundli":"dasha","career-report":"career-dasha","wealth-report":"wealth-dasha","love-report":"relationship-timing","yearly-horoscope-report":"yearly-dasha","fortune-report":"fortune-dasha"};
+ let checked=0;
+ for(const [slug,key] of Object.entries(products))for(const language of ["en","hi","hinglish"]){
+  let now=new Date("2026-11-26T12:00:00Z");
+  let previous;
+  for(let i=0;i<2;i++){
+   const {content}=await assembleAutomaticPaidReport({slug,birth,extra,question:prompts[language],language,now});
+   const read=key=>content.sections.find(s=>s.key===key).data;
+   const timing=read(key),answer=read("editorial-insights").question.body;
+   const current=timing.pratyantarWindow.find(period=>Date.parse(period.startsAt)<=now.getTime()&&now.getTime()<Date.parse(period.endsAt));
+   for(const lord of [current.mahadashaLord,current.antardashaLord,current.lord])assert.ok(answer.includes(editorialTerm(lord,language)),slug+" "+language);
+   assert.ok(answer.includes(current.endsAt),slug+" "+language+" active period end");
+   assert.equal(read("your-question").focus,answer);
+   assert.notEqual(answer,previous);
+   previous=answer;now=new Date(current.endsAt);checked++;
+  }
+ }
+ console.log("DASHA_READER_QUESTION_PASS",{reports:6,locales:3,currentAndBoundaryCases:checked});process.exit(0);
+}
+if(process.argv.includes("--spelling-questions")){
+ const supplied={confirmed:true,romanName:"Anne",candidateNames:["Ann","Anna","Ann Marie","O’Neil","J. R."]};
+ const cases=[
+  ["What is the number for the name Anna?",["Anna"],["Ann","Ann Marie"]],
+  ["Ann Marie नाम का अंक क्या है?",["Ann Marie"],["Ann","Anna"]],
+  ["Ann aur Anna ke naam ke ank compare karo.",["Ann","Anna"],["Ann Marie"]],
+  ["What is the number for the spelling Annabelle?",[],["Ann","Anna","Ann Marie"]],
+  ["Compare the spellings O'Neil and J. R.",["O’Neil","J. R."],["Ann","Anna"]]
+ ];
+ let tested=0;
+ for(const language of ["en","hi","hinglish"])for(const [prompt,included,excluded] of cases){
+  const report=await assembleAutomaticPaidReport({slug:"name-correction-report",birth,extra:supplied,question:prompt,language});
+  const sections=report.content.sections,body=sections.find(s=>s.key==="editorial-insights").data.question.body;
+  for(const name of included){
+   const {all}=require("@/lib/reports/roman-name").calculateRomanNameEvidence(name);
+   assert.ok(body.includes(name+" ("+all.sum+" -> "+all.number+")"),prompt);
+  }
+  for(const name of excluded)assert.ok(!body.includes(name+" ("),prompt+" falsely attributed "+name);
+  assert.equal(sections.find(s=>s.key==="your-question").data.focus,body);
+  tested++;
+ }
+ console.log("REPORT_NAMED_SPELLING_PASS",{cases:tested});process.exit(0);
+}
+if(process.argv.includes("--product-questions")){
+ const {editorialTerm}=require("@/lib/reports/editorial-display");
+ const compareQuestions={en:"How many guna points do we have?",hi:"हमारे कितने गुण मिले?",hinglish:"Hamare kitne gun mile?"};
+ const saturnQuestions={en:"Which Sade Sati phase am I in?",hi:"मेरी साढ़ेसाती की कौन सी अवस्था है?",hinglish:"Meri sade sati ka kaunsa charan hai?"};
+ const now=new Date("2027-01-01T00:15:00Z");
+ const outputs={"sade-sati-report":new Set(),"couple-kundli":new Set()};
+ let tested=0;
+ for(const language of ["en","hi","hinglish"]){
+  for(const profile of [birth,{...partner,dateOfBirth:"1983-05-18"}]){
+   for(const [slug,questions] of [["couple-kundli",compareQuestions],["sade-sati-report",saturnQuestions]]){
+    const report=await assembleAutomaticPaidReport({slug,birth:profile,extra,question:questions[language],language,now});
+    const read=key=>report.content.sections.find(section=>section.key===key).data;
+    const answer=read("editorial-insights").question.body;
+    assert.equal(read("your-question").focus,answer);
+    if(slug==="couple-kundli"){
+     const factors=read("guna").ashtakoot;
+     const earned=factors.reduce((n,f)=>n+f.score,0),possible=factors.reduce((n,f)=>n+f.maxScore,0);
+     assert.ok(answer.includes(earned+" / "+possible));
+    }else{
+     const first=read("sade-sati-months")[0];
+     for(const value of [first.date,first.houseFromMoon,editorialTerm(first.sign,language),editorialTerm(first.traditionalPhase,language),editorialTerm(read("sade-sati-basis").natalMoon,language)]){
+      assert.ok(answer.includes(String(value)));
+     }
+    }
+    if(language==="en")outputs[slug].add(answer);
+    tested++;
+   }
+  }
+ }
+ for(const result of Object.values(outputs))assert.equal(result.size,2,"different calculations should change the answer");
+ const other=await assembleAutomaticPaidReport({slug:"couple-kundli",birth,extra,question:"Which guna describes communication?",language:"en",now});
+ assert.doesNotMatch(other.content.sections.find(s=>s.key==="editorial-insights").data.question.body,/add up to/);
+ console.log("PRODUCT_QUESTION_EVIDENCE_PASS",{boundAnswers:tested,unrelatedAnswersPreserved:1});process.exit(0);
+}
+if (process.argv.includes("--transit-calendar")) {
+ const cases = [
+  {offset:5.75,zone:"Asia/Kathmandu",instant:"2026-12-31T19:00:00Z",day:"2027-01-01",next:"2027-02-01"},
+  {offset:-5,zone:"America/New_York",instant:"2026-12-01T02:00:00Z",day:"2026-11-30",next:"2026-12-01"},
+  {offset:-3.5,instant:"2027-01-01T01:00:00Z",day:"2026-12-31",next:"2027-01-01"}
+ ];
+ const keys = {"transit-report":"transit-months","sade-sati-report":"sade-sati-months","rahu-ketu-report":"node-transits","jupiter-transit-report":"jupiter-transits","yearly-horoscope-report":"yearly-months"};
+ let count=0;
+ for (const scenario of cases) {
+  for (const [slug,key] of Object.entries(keys)) {
+   const birthInput={...birth,dateOfBirth:"1992-01-18",timezone:scenario.offset};
+   const result=await assembleAutomaticPaidReport({slug,birth:birthInput,extra:{confirmed:true,birthZone:scenario.zone},question,language:"en",now:new Date(scenario.instant)});
+   const read=key=>result.content.sections.find(s=>s.key===key).data;
+   const dates=read(key).map(item=>item.date);
+   if(slug==="transit-report")dates.unshift(read("current-transit").date);
+   if(slug==="yearly-horoscope-report"){
+    assert.equal(dates[0],scenario.day.endsWith("-01")?scenario.day:scenario.next);
+    assert.equal(dates.length,12);
+    assert.ok(dates.every(day=>day.endsWith("-01")&&day>=scenario.day));
+   }else{
+    assert.equal(dates[0],scenario.day,slug+" current local date");
+    assert.equal(dates[1],scenario.next,slug+" next calendar month");
+   }
+   assert.equal(new Set(dates).size,dates.length);
+   assert.deepEqual(dates,[...dates].sort());
+   assert.equal(read("birth").generatedOn,scenario.instant.slice(0,10),"UTC provenance stays bound to generation instant");
+   if(slug==="transit-report"){
+    const summary=read("editorial-depth").find(part=>part.key==="transit-context");
+    const saturn=summary.cards.find(card=>card.label.startsWith("Saturn"));
+    assert.ok(saturn.label.includes(scenario.day));
+    assert.match(saturn.body,/7 checkpoints/);
+   }
+   count++;
+  }
+ }
+ console.log("TRANSIT_REPORT_CALENDAR_PASS",{productBoundaryCases:count});process.exit(0);
+}
 if(process.argv.includes("--transit-civil-noon")){
  const london={...birth,dateOfBirth:"1987-07-05",timeOfBirth:"14:40",birthPlace:"London",latitude:51.5074,longitude:-0.1278,timezone:1};
  const chart=async(zone,when,localBirth=london)=>{
@@ -208,7 +324,7 @@ if(process.argv.includes("--transit-civil-noon")){
   const section=key=>result.content.sections.find(s=>s.key===key).data;
   const moon=section("current-transit").positions.find(p=>p.planet==="Moon");
   const sign=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"].indexOf(moon.sign);
-  return {longitude:sign*30+moon.degree,basis:section("birth").transitTimeBasis,zone:section("birth").transitTimezone};
+  return {longitude:sign*30+moon.degree,basis:section("birth").transitTimeBasis,zone:section("birth").transitTimezone,date:section("current-transit").date};
  };
  // Sidereal geocentric lunar longitudes from standalone Swiss Ephemeris 2.10.03 Moshier/Lahiri.
  for(const [zone,day,wanted,basis] of [
@@ -235,7 +351,10 @@ if(process.argv.includes("--transit-civil-noon")){
   }
  }
  const apia={...london,dateOfBirth:"2000-01-15",timeOfBirth:"10:00",birthPlace:"Apia",latitude:-13.84,longitude:-171.75,timezone:-11};
- await assert.rejects(chart("Pacific/Apia","2011-12-30",apia),/ambiguous or nonexistent/);
+ // At this UTC instant Apia had already advanced from December 29 to December 31.
+ assert.equal((await chart("Pacific/Apia","2011-12-30",apia)).date,"2011-12-31");
+ const {calculateInternalTransitSnapshot}=require("@/lib/astrology/transit/engine");
+ assert.throws(()=>calculateInternalTransitSnapshot({date:"2011-12-30",timezone:"Pacific/Apia",latitude:apia.latitude,longitude:apia.longitude,ayanamsa:"lahiri"}),/ambiguous or nonexistent/);
  console.log("TRANSIT_CIVIL_NOON_PASS",{datedLunarComparisons:4,skippedCivilDateRejections:1,disclosureCases});
  process.exit(0);
 }

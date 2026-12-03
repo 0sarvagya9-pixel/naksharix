@@ -4,36 +4,54 @@ import Link from "next/link";
 import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
 import {LocationAutocomplete,type ResolvedLocation} from "@/components/location-autocomplete";
+import {birthOffset} from "@/lib/regional/birth-offset";
+import {formatInrPaise} from "@/lib/regional/money";
 import {secureFetch} from "@/lib/security/csrf";
 import {RazorpayCheckoutButton} from "@/components/razorpay-checkout-button";
 import {PACKAGE_TERMS_VERSION,type PackageOffer} from "@/lib/digital-packages/catalogue";
 import {packageDraftSchema,preparePackageItems,type PackageDraft} from "@/lib/digital-packages/input";
 type Subject={name:string;dateOfBirth:string;timeOfBirth:string;place:string;location:ResolvedLocation|null;offset:string;permission:boolean;romanName:string};
 const blank=():Subject=>({name:"",dateOfBirth:"",timeOfBirth:"",place:"",location:null,offset:"",permission:false,romanName:""});
+import { regionalBusinessLocales, businessEditionLabels, isRegionalBusinessLocale, type RegionalBusinessLocale } from "@/lib/digital-packages/business-editions";
 import {useLanguage} from "@/components/language-provider";
+import type {PackageDisplayPreview} from "@/lib/localization/package-display";
 import {packageCustomerCopy,packageTitle,packageDescription,packageStatus,packageItemTitle,type PackageNotice} from "@/lib/digital-packages/customer-copy";
 import {readPackageAccount,readPackageDraftAck,type PackageOrder} from "@/lib/digital-packages/customer-contract";
-const price=(paise:number,locale:string)=>new Intl.NumberFormat(locale==="hi"?"hi-IN":"en-IN",{style:"currency",currency:"INR"}).format(paise/100);
-export function DigitalPackageWorkspace(){
- const {locale}=useLanguage(),copy=packageCustomerCopy(locale);
+const price=formatInrPaise;
+export function DigitalPackageWorkspace({display}: {display?: PackageDisplayPreview} = {}){
+ const {locale,previewEnabled,preview}=useLanguage();
+ const localized=previewEnabled && preview?.code===display?.code ? display : undefined;
+ const copy={...packageCustomerCopy(locale),...localized?.labels};
  const [offers,setOffers]=useState<PackageOffer[]>([]),[orders,setOrders]=useState<PackageOrder[]>([]);
- const [chosen,setChosen]=useState(""),[subjects,setSubjects]=useState<Subject[]>([]),[names,setNames]=useState(""),[question,setQuestion]=useState(""),[language,setLanguage]=useState<"en"|"hi"|"hinglish">("en"),[accepted,setAccepted]=useState(false),[status,setStatus]=useState<PackageNotice|null>(null),[ready,setReady]=useState(false),[loading,setLoading]=useState(true),[busy,setBusy]=useState(""),[signedOut,setSignedOut]=useState(false);
+ const [chosen,setChosen]=useState(""),[subjects,setSubjects]=useState<Subject[]>([]),[names,setNames]=useState(""),[question,setQuestion]=useState(""),[language,setLanguage]=useState<"en"|"hi"|"hinglish"|RegionalBusinessLocale>("en"),[accepted,setAccepted]=useState(false),[status,setStatus]=useState<PackageNotice|null>(null),[ready,setReady]=useState(false),[loading,setLoading]=useState(true),[busy,setBusy]=useState(""),[signedOut,setSignedOut]=useState(false);
+ const [ceremonyDate,setCeremonyDate]=useState(""),[ceremonyPlace,setCeremonyPlace]=useState(""),[ceremonyLocation,setCeremonyLocation]=useState<ResolvedLocation|null>(null);
+ const orderPage=useRef<string|null>(null);
+ const [nextBefore,setNextBefore]=useState<string|null>(null);
  const intent=useRef<string|null>(null),submitted=useRef<PackageDraft|null>(null),inflight=useRef(false),readSequence=useRef(0),uncertainAction=useRef(false);
  const offer=offers.find(o=>o.key===chosen);
- const refresh=useCallback(async()=>{
+ const refresh=useCallback(async(before:string|null=orderPage.current)=>{
   const sequence=++readSequence.current;setLoading(true);
   try{
-   const r=await fetch("/api/digital-packages",{cache:"no-store"});const j=await r.json().catch(()=>null);
+   const r=await fetch("/api/digital-packages"+(before?"?before="+encodeURIComponent(before):""),{cache:"no-store"});const j=await r.json().catch(()=>null);
    if(sequence!==readSequence.current)return;
    if(r.status===401){setSignedOut(true);setReady(false);return;}
    const account=readPackageAccount(j?.data);if(!r.ok||!account)throw Error("Unconfirmed account");
-   setSignedOut(false);setOffers(account.offers);setOrders(account.orders);setReady(true);uncertainAction.current=false;
+   orderPage.current=before;setNextBefore(account.nextBefore);setSignedOut(false);setOffers(account.offers);setOrders(account.orders);setReady(true);uncertainAction.current=false;
   }catch{if(sequence===readSequence.current){setReady(false);setStatus("unavailable");}}
   finally{if(sequence===readSequence.current)setLoading(false);}
  },[]);
  useEffect(()=>{void refresh();return()=>{readSequence.current++;};},[refresh]);
- function choose(key:string){if(submitted.current)return;const o=offers.find(x=>x.key===key);setChosen(key);setSubjects(Array.from({length:o?.subjects??0},blank));setNames("");setQuestion("");setLanguage(o?.language==="multilingual"?locale:"en");setAccepted(false);intent.current=null;setStatus(null);}
- function changeSubject(i:number,patch:Partial<Subject>){setSubjects(rows=>rows.map((s,j)=>j===i?{...s,...patch}:s));}
+ function choose(key:string){if(submitted.current)return;const o=offers.find(x=>x.key===key);setChosen(key);setCeremonyDate("");setCeremonyPlace("");setCeremonyLocation(null);setSubjects(Array.from({length:o?.subjects??0},blank));setNames("");setQuestion("");setLanguage(o?.language==="multilingual"?locale:"en");setAccepted(false);intent.current=null;setStatus(null);}
+ function changeSubject(i:number,patch:Partial<Subject>){
+   setSubjects(rows=>rows.map((subject,j)=>{
+     if(i!==j)return subject;
+     const next={...subject,...patch};
+     if("location" in patch||"dateOfBirth" in patch||"timeOfBirth" in patch){
+       next.offset=birthOffset(next.location,next.dateOfBirth,next.timeOfBirth);
+     }
+     return next;
+   }));
+ }
  async function prepare(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();if((!offer&&!submitted.current)||inflight.current||uncertainAction.current)return;
   setStatus(null);inflight.current=true;setBusy("prepare");
@@ -41,14 +59,19 @@ export function DigitalPackageWorkspace(){
    if(!submitted.current){
     if(!offer||!ready)return;
     intent.current??=crypto.randomUUID();
-    const input=packageDraftSchema.parse({clientIntent:intent.current,productKey:offer.key,version:offer.version,pricePaise:offer.pricePaise,termsVersion:PACKAGE_TERMS_VERSION,accepted,language,
+    const input=packageDraftSchema.parse({clientIntent:intent.current,productKey:offer.key,version:offer.version,pricePaise:offer.pricePaise,termsVersion:PACKAGE_TERMS_VERSION,accepted,language:isRegionalBusinessLocale(language)?locale:language,
+      ...(isRegionalBusinessLocale(language)?{documentLocale:language}:{}),
       subjects:subjects.map(s=>({permission:s.permission,birth:{name:s.name,dateOfBirth:s.dateOfBirth,timeOfBirth:s.timeOfBirth,birthPlace:s.location?.displayName??"",latitude:s.location?.latitude,longitude:s.location?.longitude,timezone:s.offset.trim()===""?undefined:Number(s.offset)},...(offer.key==="complete-life"?{romanName:s.romanName}:{})})),
+      ...(offer.key==="marriage-planning"&&(ceremonyDate||ceremonyPlace)?{ceremony:{
+       date:ceremonyDate,place:ceremonyLocation?.displayName,latitude:ceremonyLocation?.latitude,longitude:ceremonyLocation?.longitude,
+       timezone:ceremonyLocation?.timezone||ceremonyLocation?.timezoneOffset
+      }}:{}),
       names:offer.key==="business-name-numerology"?names.split(/\n/).map(s=>s.trim()).filter(Boolean):[],question});
-    preparePackageItems(input);submitted.current=input;
+    preparePackageItems(input,previewEnabled);submitted.current=input;
    }
    const r=await secureFetch("/api/digital-packages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(submitted.current),silent:true});const j=await r.json().catch(()=>null);
    if(!r.ok||!readPackageDraftAck(j?.data,submitted.current)){setStatus(r.ok||r.status>=500?"unknown":"rejected");if(r.status===422||r.status===403||r.status===409){submitted.current=null;intent.current=null;}return;}
-   submitted.current=null;intent.current=null;setChosen("");setSubjects([]);setNames("");setQuestion("");setAccepted(false);setStatus("saved");await refresh();
+   submitted.current=null;intent.current=null;setChosen("");setSubjects([]);setNames("");setQuestion("");setAccepted(false);setStatus("saved");await refresh(null);
   }catch{setStatus(submitted.current?"unknown":"invalid");}
   finally{inflight.current=false;setBusy("");}
  }
@@ -61,12 +84,21 @@ export function DigitalPackageWorkspace(){
  if(signedOut)return <p>{copy.signedOut} <Link href="/login?redirectTo=%2Fdigital-packages" className="underline font-semibold">{copy.signIn}</Link></p>;
  return <div className="space-y-8">
  <section className="rounded-2xl border border-[#dfc5ac] bg-white p-5"><h2 className="text-xl font-bold text-[#70283d]">{copy.available}</h2>
- {!ready?<p role="status" className="mt-4">{loading?copy.checking:copy.unavailable}</p>:!offers.length?<p className="mt-3">{copy.noOffers}</p>:<div className="mt-4 grid gap-4 sm:grid-cols-2">{offers.map(o=><article key={o.key} className="rounded-xl border border-[#ead8c7] p-4"><h3 className="font-semibold text-[#70283d]">{packageTitle(o.key,locale)}</h3><p className="mt-2 text-sm leading-6">{packageDescription(o.key,locale)}</p><p className="mt-3 text-lg font-bold">{price(o.pricePaise,locale)}</p><Button type="button" disabled={Boolean(busy)||Boolean(submitted.current)} variant={chosen===o.key?"default":"outline"} className="mt-3" onClick={()=>choose(o.key)}>{copy.prepare}</Button></article>)}</div>}
+ {!ready?<p role="status" className="mt-4">{loading?copy.checking:copy.unavailable}</p>:!offers.length?<p className="mt-3">{copy.noOffers}</p>:<div className="mt-4 grid gap-4 sm:grid-cols-2">{offers.map(o=><article key={o.key} className="rounded-xl border border-[#ead8c7] p-4"><h3 className="font-semibold text-[#70283d]">{packageTitle(o.key,locale)}</h3><p className="mt-2 text-sm leading-6">{localized?.catalogue["description."+o.key] ?? packageDescription(o.key,locale)}</p><p className="mt-3 text-lg font-bold">{price(o.pricePaise,locale)}</p><Button type="button" disabled={Boolean(busy)||Boolean(submitted.current)} variant={chosen===o.key?"default":"outline"} className="mt-3" onClick={()=>choose(o.key)}>{copy.prepare}</Button></article>)}</div>}
  {offer?<form className="mt-6 space-y-5" onSubmit={prepare}><h3 className="text-xl font-bold">{packageTitle(offer.key,locale)} · {price(offer.pricePaise,locale)}</h3><p className="text-sm">{copy.privacy}</p>
  <fieldset className="space-y-4" disabled={Boolean(busy)||Boolean(submitted.current)}>
  {offer.key==="business-name-numerology"?<label className="block text-sm font-medium">{copy.names}<textarea required maxLength={710} rows={6} value={names} onChange={e=>setNames(e.target.value)} className="mt-1 block w-full rounded-lg border border-[#bba392] p-3"/></label>:null}
- {subjects.map((s,i)=><fieldset key={i} className="grid gap-4 rounded-xl border border-[#ead8c7] p-4 sm:grid-cols-2"><legend className="px-2 font-semibold">{copy.person} {i+1}</legend><label className="block text-sm">{copy.name}<Input required maxLength={100} value={s.name} onChange={e=>changeSubject(i,{name:e.target.value})}/></label><label className="block text-sm">{copy.birthDate}<Input required type="date" value={s.dateOfBirth} onChange={e=>changeSubject(i,{dateOfBirth:e.target.value})}/></label><label className="block text-sm">{copy.birthTime}<Input required type="time" value={s.timeOfBirth} onChange={e=>changeSubject(i,{timeOfBirth:e.target.value})}/></label><label className="block text-sm">{copy.offset}<Input required type="number" min={-12} max={14} step="any" value={s.offset} onChange={e=>changeSubject(i,{offset:e.target.value})}/></label><div className="sm:col-span-2"><LocationAutocomplete label={copy.place} required value={s.place} onChange={value=>changeSubject(i,{place:value,...(value!==s.location?.displayName?{location:null,offset:""}:{})})} onResolvedLocation={next=>changeSubject(i,{location:next,offset:next?.timezoneOffset===undefined?"":String(next.timezoneOffset)})}/><p className="mt-1 text-xs">{copy.offsetHelp}</p></div>{offer.key==="complete-life"?<label className="block text-sm sm:col-span-2">{copy.romanName}<Input required maxLength={100} value={s.romanName} onChange={e=>changeSubject(i,{romanName:e.target.value})}/></label>:null}<label className="flex items-start gap-2 text-sm sm:col-span-2"><input type="checkbox" required checked={s.permission} onChange={e=>changeSubject(i,{permission:e.target.checked})}/>{copy.permission}</label></fieldset>)}
- {offer.subjects?<><label className="block text-sm">{copy.question}<textarea maxLength={1000} rows={3} value={question} onChange={e=>setQuestion(e.target.value)} className="mt-1 block w-full rounded-lg border border-[#bba392] p-3"/></label><label className="block text-sm">{copy.language}<select aria-label={copy.language} value={language} onChange={e=>setLanguage(e.target.value as typeof language)} className="mt-1 block min-h-11 rounded-lg border border-[#bba392] px-3"><option value="en">{copy.english}</option><option value="hi">{copy.hindi}</option><option value="hinglish">{copy.hinglish}</option></select></label>{offer.key==="marriage-planning"?<p className="text-xs">{copy.workbookEnglish}</p>:null}</>:null}
+ {subjects.map((s,i)=><fieldset key={i} className="grid gap-4 rounded-xl border border-[#ead8c7] p-4 sm:grid-cols-2"><legend className="px-2 font-semibold">{copy.person} {i+1}</legend><label className="block text-sm">{copy.name}<Input required maxLength={100} value={s.name} onChange={e=>changeSubject(i,{name:e.target.value})}/></label><label className="block text-sm">{copy.birthDate}<Input required type="date" value={s.dateOfBirth} onChange={e=>changeSubject(i,{dateOfBirth:e.target.value})}/></label><label className="block text-sm">{copy.birthTime}<Input required type="time" value={s.timeOfBirth} onChange={e=>changeSubject(i,{timeOfBirth:e.target.value})}/></label><label className="block text-sm">{copy.offset}<Input required type="number" min={-12} max={14} step="any" value={s.offset} onChange={e=>changeSubject(i,{offset:e.target.value})}/></label><div className="sm:col-span-2"><LocationAutocomplete label={copy.place} required value={s.place} onChange={value=>changeSubject(i,{place:value,...(value!==s.location?.displayName?{location:null,offset:""}:{})})} onResolvedLocation={next=>changeSubject(i,{location:next})}/><p className="mt-1 text-xs">{copy.offsetHelp}</p></div>{offer.key==="complete-life"?<label className="block text-sm sm:col-span-2">{copy.romanName}<Input required maxLength={100} value={s.romanName} onChange={e=>changeSubject(i,{romanName:e.target.value})}/></label>:null}<label className="flex items-start gap-2 text-sm sm:col-span-2"><input type="checkbox" required checked={s.permission} onChange={e=>changeSubject(i,{permission:e.target.checked})}/>{copy.permission}</label></fieldset>)}
+ {offer.key==="marriage-planning"?<fieldset className="grid gap-4 rounded-xl border border-[#ead8c7] p-4 sm:grid-cols-2">
+ <legend className="px-2 font-semibold">{copy.ceremony}</legend>
+ <label className="block text-sm">{copy.ceremonyDate}<Input type="date" required={Boolean(ceremonyPlace)} value={ceremonyDate} onChange={e=>setCeremonyDate(e.target.value)}/></label>
+ <LocationAutocomplete label={copy.ceremonyPlace} required={Boolean(ceremonyDate)} value={ceremonyPlace} onChange={value=>{setCeremonyPlace(value);if(value!==ceremonyLocation?.displayName)setCeremonyLocation(null);}} onResolvedLocation={setCeremonyLocation}/>
+ </fieldset>:null}
+ {offer.subjects>0?<label className="block text-sm">{copy.question}<textarea maxLength={1000} rows={3} value={question} onChange={e=>setQuestion(e.target.value)} className="mt-1 block w-full rounded-lg border border-[#bba392] p-3"/></label>:null}
+ {offer.language==="multilingual"?<label className="block text-sm">{copy.language}<select aria-label={copy.language} value={language} onChange={e=>setLanguage(e.target.value as typeof language)} className="mt-1 block min-h-11 rounded-lg border border-[#bba392] px-3"><option value="en">{copy.english}</option><option value="hi">{copy.hindi}</option><option value="hinglish">{copy.hinglish}</option>
+ {previewEnabled && offer.key==="business-name-numerology" && <optgroup label={locale==="hi"?"परीक्षण संस्करण":locale==="hinglish"?"Preview editions":"Preview editions"}>
+  {regionalBusinessLocales.map(code=><option key={code} lang={code} value={code}>{businessEditionLabels[code]}</option>)}
+ </optgroup>}</select></label>:null}
  <label className="flex items-start gap-2 text-sm"><input type="checkbox" required checked={accepted} onChange={e=>setAccepted(e.target.checked)}/>{copy.accept} <Link href="/refund-policy" target="_blank" rel="noopener noreferrer" className="underline">{copy.refund}</Link></label></fieldset>
  <Button type="submit" disabled={Boolean(busy)||!accepted}>{busy==="prepare"?copy.saving:submitted.current?copy.retry:copy.save}</Button>
 
@@ -82,7 +114,11 @@ export function DigitalPackageWorkspace(){
  {o.status==="PAYMENT_PENDING"&&!canPay?<p className="mt-3 text-sm">{copy.reconcile}</p>:null}
  {o.status==="PAID"&&o.productKey==="reference-reminders-2027"?<Button asChild className="mt-3"><Link href="/reference-reminders">{copy.reminders}</Link></Button>:null}
  {o.status==="PAID"&&o.productKey==="astrology-course"?<Button asChild className="mt-3"><Link href={"/learn/paid-course?orderId="+encodeURIComponent(o.id)}>{copy.course}</Link></Button>:null}
- {o.status==="PAID"?<ul className="mt-4 space-y-3">{o.items.map(item=><li key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#ead8c7] p-3"><div><p className="font-medium">{packageItemTitle(item.kind,locale)}{o.productKey==="family-three"?" · "+copy.person+" "+(item.position+1):""}</p><p className="text-xs">{item.status==="READY"?copy.documentReady:item.status==="GENERATING"?copy.generatingRecorded:item.attempts>=5?copy.needsSupport:copy.notGenerated}</p></div>{item.status==="READY"?<Button asChild variant="outline"><a href={"/api/digital-packages/"+encodeURIComponent(o.id)+"/items/"+encodeURIComponent(item.id)+"/download"}>{copy.download}</a></Button>:<Button disabled={Boolean(busy)||!ready||item.attempts>=5} onClick={()=>void mutate(o,item.id)}>{busy===item.id?copy.generating:copy.generate}</Button>}</li>)}</ul>:null}</article>;})}</div>
+ {o.status==="PAID"?<ul className="mt-4 space-y-3">{o.items.map(item=><li key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#ead8c7] p-3"><div><p className="font-medium">{localized?.catalogue["item."+item.kind] ?? packageItemTitle(item.kind,locale)}{o.productKey==="family-three"?" · "+copy.person+" "+(item.position+1):""}</p><p className="text-xs">{item.status==="READY"?copy.documentReady:item.status==="GENERATING"?copy.generatingRecorded:item.attempts>=5?copy.needsSupport:copy.notGenerated}</p></div>{item.status==="READY"?<Button asChild variant="outline"><a href={"/api/digital-packages/"+encodeURIComponent(o.id)+"/items/"+encodeURIComponent(item.id)+"/download"}>{copy.download}</a></Button>:<Button disabled={Boolean(busy)||!ready||item.attempts>=5} onClick={()=>void mutate(o,item.id)}>{busy===item.id?copy.generating:copy.generate}</Button>}</li>)}</ul>:null}</article>;})}</div>
+ {ready&&(nextBefore||orderPage.current)?<nav aria-label={copy.orders} className="mt-4 flex gap-3">
+ {orderPage.current?<Button type="button" variant="outline" disabled={loading||Boolean(busy)} onClick={()=>void refresh(null)}>{copy.latestOrders}</Button>:null}
+ {nextBefore?<Button type="button" variant="outline" disabled={loading||Boolean(busy)} onClick={()=>void refresh(nextBefore)}>{copy.olderOrders}</Button>:null}
+ </nav>:null}
  </section>
  {status?<p role="status" className="rounded-lg border border-[#dfc5ac] bg-white p-4 text-sm">{copy[status]}</p>:null}
  <div className="flex flex-wrap gap-4 text-sm font-semibold"><Link href="/dashboard" className="underline">{copy.history}</Link><Link href="/support" className="underline">{copy.support}</Link><Link href="/reports" className="underline">{copy.allReports}</Link></div></div>;

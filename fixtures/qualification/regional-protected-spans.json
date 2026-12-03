@@ -1,0 +1,9 @@
+[
+  {"id":"payment.token","source":"Do not pay {amount} INR until you see the invoice.","group":"previous-control"},
+  {"id":"account.security","source":"Keep your OTP private even if someone asks for it.","group":"previous-control"},
+  {"id":"reserve.token","source":"Do not share OTP {code} with your family.","group":"previous-control"},
+  {"id":"heldout.bank.positive","source":"The bank confirmed order {order_id} for 725 INR.","group":"new-heldout","opposite":"heldout.bank.negative"},
+  {"id":"heldout.bank.negative","source":"The bank did not confirm order {order_id} for 725 INR.","group":"new-heldout","opposite":"heldout.bank.positive"},
+  {"id":"heldout.download","source":"Download the PDF from {url} after verification.","group":"new-heldout"},
+  {"id":"heldout.security","source":"Never send OTP {code} to support@example.org.","group":"new-heldout"}
+]

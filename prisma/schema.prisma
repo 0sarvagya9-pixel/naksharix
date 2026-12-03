@@ -1552,3 +1552,12 @@ model PublicSearchDocument {
   domHash   String
   source    PublicSearchSource @relation(fields: [path], references: [path], onDelete: Cascade, onUpdate: Cascade)
 }
+
+model PreviewAnswerAlias {
+  revision String
+  locale   String
+  key      String
+  target   String
+
+  @@id([revision, locale, key])
+}

@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Section } from "@/components/section";
 import { calculatePremiumPanchang } from "@/lib/astrology/premium-engine/panchang";
-import { normalizeBirthDate } from "@/lib/astrology/own-engine/time";
-import { timezoneOffsetForDate, todayInTimezone } from "@/lib/astrology/timezone-offset";
+import { cityPresets, panchangSelection } from "@/lib/astrology/panchang-presets";
+import { timezoneOffsetForDate } from "@/lib/astrology/timezone-offset";
 import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = seo({
@@ -18,26 +18,13 @@ export const metadata: Metadata = seo({
   keywords: ["Panchang", "Today Panchang", "Tithi", "Rahu Kaal", "Abhijit Muhurat"]
 });
 
-const cityPresets = {
-  delhi:   { label: "Delhi, India",        latitude: 28.6139,  longitude: 77.209,   timezone: "Asia/Kolkata" },
-  mumbai:  { label: "Mumbai, India",        latitude: 19.076,   longitude: 72.8777,  timezone: "Asia/Kolkata" },
-  newyork: { label: "New York, USA",        latitude: 40.7128,  longitude: -74.006,  timezone: "America/New_York" },
-  london:  { label: "London, UK",           latitude: 51.5074,  longitude: -0.1278,  timezone: "Europe/London" },
-  sydney:  { label: "Sydney, Australia",    latitude: -33.8688, longitude: 151.2093, timezone: "Australia/Sydney" },
-} as const;
-
-type CityKey = keyof typeof cityPresets;
-
 export default async function PanchangPage({
   searchParams,
 }: {
   searchParams?: Promise<{ date?: string; city?: string }>;
 }) {
   const {tx}=await requestPublicCopy();
-  const params = await searchParams;
-  const selectedCity = normalizeCity(params?.city);
-  const city = cityPresets[selectedCity];
-  const selectedDate = validDate(params?.date) ? params!.date! : todayInTimezone(city.timezone);
+  const {selectedCity, city, selectedDate} = panchangSelection(await searchParams);
   const resolvedOffset = timezoneOffsetForDate(selectedDate, city.timezone);
   const panchang = calculatePremiumPanchang({
     date: selectedDate,
@@ -45,6 +32,7 @@ export default async function PanchangPage({
     longitude: city.longitude,
     timezone: city.timezone,
     place: city.label,
+    includeLunarTransitions: true,
   });
 
   const coreRows: Array<[string, string | null]> = [
@@ -147,6 +135,23 @@ export default async function PanchangPage({
           <PanchangCard title={tx("Lunar Details")} tx={tx} icon={<MoonStar className="h-5 w-5" />}     rows={lunarRows} />
           <PanchangCard title={tx("Day Windows")} tx={tx}   icon={<Sparkles className="h-5 w-5" />}     rows={muhuratRows} />
         </div>
+
+        {panchang.nextTransitions?.length ? (
+          <Card className="mt-8">
+            <CardContent className="p-5">
+              <h2 className="font-cinzel text-xl font-bold">When the lunar factors change</h2>
+              <p className="mt-2 text-sm">First change after local noon in {city.timezone}.</p>
+              <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+                {panchang.nextTransitions.map(change => (
+                  <div key={change.limb}>
+                    <dt className="font-semibold capitalize">{change.limb}</dt>
+                    <dd>{change.from} until <time dateTime={change.endsAtUtc}>{change.endsLocal}</time>, then {change.to}</dd>
+                  </div>
+                ))}
+              </dl>
+            </CardContent>
+          </Card>
+        ) : null}
 
         {/* About Panchang timings */}
         <Card className="mt-8">
@@ -258,17 +263,4 @@ function PanchangCard({ title, icon, rows, tx }: { title: string; icon: ReactNod
       </CardContent>
     </Card>
   );
-}
-
-function normalizeCity(value?: string): CityKey {
-  return value && Object.hasOwn(cityPresets,value) ? (value as CityKey) : "delhi";
-}
-
-function validDate(value?: string) {
-  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  try {
-    return normalizeBirthDate(value) === value;
-  } catch {
-    return false;
-  }
 }

@@ -38,7 +38,7 @@ function literal(raw,templates=false){
 }
 export function captureAuthoritativeTables(read,add,addSeed){
  const rows=[];
- function table(file,variable,templates=false){
+ function declaration(file,variable){
   const source=read(file),tree=ts.createSourceFile(file,source,ts.ScriptTarget.Latest,true);
   if(tree.parseDiagnostics.length)throw Error("Cannot parse "+file);
   const found=[];
@@ -47,7 +47,10 @@ export function captureAuthoritativeTables(read,add,addSeed){
    ts.forEachChild(n,visit);
   }
   visit(tree);if(found.length!==1)throw Error("Expected exactly one "+variable+" in "+file);
-  return literal(found[0],templates);
+  return unwrap(found[0]);
+ }
+ function table(file,variable,templates=false){
+  return literal(declaration(file,variable),templates);
  }
  function emit(id,file,variable,key,values){
   if(typeof values.en!=="string"||!values.en.trim())throw Error("Missing English source "+id);
@@ -70,6 +73,99 @@ export function captureAuthoritativeTables(read,add,addSeed){
    emit(prefix+"."+key,file,variable,key,val);
   }
  }
+ // Collect complete report sentences, including parameters shared by all three editions.
+ // Identifiers and property reads can be represented without evaluating report code.
+ function reportTriple(prefix,file){
+  const tree=ts.createSourceFile(file,read(file),ts.ScriptTarget.Latest,true);
+  if(tree.parseDiagnostics.length)throw Error("Cannot parse "+file);
+  const records=new Map();
+  function textPart(node){
+   if(ts.isStringLiteralLike(node))return {text:node.text,parameters:[]};
+   if(!ts.isTemplateExpression(node))return;
+   let text=node.head.text;
+   const parameters=[];
+   for(const span of node.templateSpans){
+    const expression=span.expression.getText(tree);
+    if(!/^[a-zA-Z_]\w*(?:\.[a-zA-Z_]\w*)*$/.test(expression))return;
+    const name=expression.replace(/\.([a-z])/g,(_,char)=>char.toUpperCase());
+    parameters.push([name,expression].join("="));
+    text+="{"+name+"}"+span.literal.text;
+   }
+   return {text,parameters:parameters.sort()};
+  }
+  function visit(node){
+   if(ts.isArrayLiteralExpression(node)&&node.elements.length===3){
+    const parts=node.elements.map(textPart);
+    if(parts.every(Boolean)&&/[A-Za-z]/.test(parts[0].text)&&/\p{Script=Devanagari}/u.test(parts[1].text)
+      &&parts.every(p=>JSON.stringify(p.parameters)===JSON.stringify(parts[0].parameters))){
+     const values=Object.fromEntries(locales.map((code,i)=>[code,parts[i].text]));
+     const systems=new Map(parts[0].parameters.map(pair=>pair.split("=")));
+     if(systems.size!==new Set(parts[0].parameters).size)throw Error("Colliding report expression");
+     const possible=records.get(values.en)??new Map();
+     possible.set(JSON.stringify(values),values);
+     records.set(values.en,possible);
+    }
+   }
+   ts.forEachChild(node,visit);
+  }
+  visit(tree);
+  for(const [english,possible] of records){
+   // A repeated label with different contextual wording requires separate source keys.
+   if(possible.size!==1)continue;
+   const key=createHash("sha256").update(english).digest("hex");
+   emit(prefix+"."+key,file,"localizedText",key,[...possible.values()][0]);
+  }
+ }
+ function packageDocuments(){
+  const copyFile="lib/digital-packages/package-document-copy.ts";
+  const workbookFile="lib/digital-packages/workbooks.ts";
+  const regional=table("lib/digital-packages/business-edition-copy.ts","businessEditionCopy");
+  byKey("package.document",copyFile,"messages",true);
+  const known=table(copyFile,"messages");
+  const chapters=[table(workbookFile,"marriageChapters"),table(copyFile,"marriageHindi"),table(copyFile,"marriageHinglish")];
+  if(chapters.some(list=>list.length!==chapters[0].length))throw Error("Unaligned planning workbook editions");
+  for(const i of chapters[0].keys()){
+   if(chapters.some(list=>list[i].body.length!==chapters[0][i].body.length))throw Error("Unaligned planning workbook paragraphs");
+   for(const key of ["title","exercise","answer",...chapters[0][i].body.map((_,j)=>"body."+j)]){
+    const values=Object.fromEntries(locales.map((code,j)=>[code,key.startsWith("body.")?chapters[j][i].body[Number(key.slice(5))]:chapters[j][i][key]]));
+    emit("package.workbook.marriage."+i+"."+key,workbookFile,"marriageChapters",i+"."+key,values);
+   }
+  }
+  const profileFile="lib/numerology/index.ts";
+  const profiles=declaration(profileFile,"numberProfiles");
+  const meanings=new Map();
+  for(const edition of profiles.properties){
+   const code=edition.name.text;
+   if(!locales.includes(code))continue;
+   for(const field of edition.initializer.properties){
+    const call=field.initializer;
+    if(!ts.isCallExpression(call)||!ts.isIdentifier(call.expression)||call.expression.text!=="profile"||!ts.isStringLiteral(call.arguments[0]))throw Error("Unsupported numerology profile");
+    const n=Number(field.name.text);
+    const entry=meanings.get(n)??{};
+    entry[code]=call.arguments[0].text;
+    meanings.set(n,entry);
+   }
+  }
+  for(let n=1;n<=9;n++){
+   const values=meanings.get(n);
+   if(locales.some(code=>!values?.[code]))throw Error("Missing document meaning "+n);
+   emit("package.document.meaning."+n,profileFile,"numberProfiles",n+".meaning",values);
+  }
+  for(const [code,pack] of Object.entries(regional)){
+   for(const [key,value] of Object.entries(pack)){
+    if(key==="meanings"){
+     if(!Array.isArray(value)||value.length!==9)throw Error("Incomplete business meanings "+code);
+     value.forEach((text,i)=>addSeed(code,"package.document.meaning."+(i+1),text));
+    }else{
+     if(!Object.hasOwn(known,key)||typeof value!=="string")throw Error("Unknown package document label "+key);
+     addSeed(code,"package.document."+key,value);
+    }
+   }
+  }
+ }
+ packageDocuments();
+ reportTriple("report.calculation","lib/reports/automatic-report-content.ts");
+ reportTriple("report.dateName","lib/reports/date-name-report.ts");
  byKey("account.workspace","lib/account/workspace-copy.ts","words",true);
  byKey("account.role","lib/account/workspace-copy.ts","roles",true);
  byKey("account.reportState","lib/account/workspace-copy.ts","reportStatuses",true);

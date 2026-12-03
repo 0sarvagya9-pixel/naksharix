@@ -1,3 +1,4 @@
+import { answerAnchor } from "@/lib/search/answer-anchor";
 import Link from "next/link";
 import { Section } from "@/components/section";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -48,7 +49,7 @@ export function KundliEducationPage({ locale }: { locale: KundliGuideLanguage })
           </div>
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {page.sections.map(([heading, body]) => (
-              <section key={heading} className="rounded-xl border border-[#D4AF37]/25 bg-[#061D3C]/70 p-6">
+              <section id={answerAnchor(heading)} key={heading} className="rounded-xl border border-[#D4AF37]/25 bg-[#061D3C]/70 p-6">
                 <h2 className="text-xl font-semibold">{heading}</h2>
                 <p className="mt-4 text-sm leading-7 naksh-muted-text">{body}</p>
               </section>
@@ -58,7 +59,7 @@ export function KundliEducationPage({ locale }: { locale: KundliGuideLanguage })
             <h2 className="text-2xl font-bold">{locale === "hi" ? "जन्म कुंडली से जुड़े सामान्य सवाल" : "FAQ"}</h2>
             <div className="mt-5 grid gap-4">
               {page.faq.map(([question, answer]) => (
-                <div key={question} className="rounded-lg border border-[#D4AF37]/20 bg-[#061D3C]/70 p-5">
+                <div id={answerAnchor(question)} key={question} className="rounded-lg border border-[#D4AF37]/20 bg-[#061D3C]/70 p-5">
                   <h3 className="font-semibold">{question}</h3>
                   <p className="mt-2 text-sm leading-7 naksh-muted-text">{answer}</p>
                 </div>

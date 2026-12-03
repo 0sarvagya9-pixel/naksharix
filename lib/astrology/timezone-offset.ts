@@ -6,14 +6,14 @@
 export function timezoneOffsetForDate(isoDate: string, zone: string): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) throw new Error("Invalid calendar date");
   const instant = new Date(isoDate + "T12:00:00.000Z");
-  if (!Number.isFinite(instant.getTime())) throw new Error("Invalid calendar date");
+  if (!Number.isFinite(instant.getTime()) || instant.toISOString().slice(0, 10) !== isoDate) throw new Error("Invalid calendar date");
   const timezoneName = new Intl.DateTimeFormat("en-US", {
     timeZone: zone, timeZoneName: "longOffset"
   }).formatToParts(instant).find(item => item.type === "timeZoneName")?.value ?? "";
   if (timezoneName === "GMT" || timezoneName === "UTC") return "+00:00";
-  const match = /^GMT([+-])(\d{1,2})(?::(\d{2}))?$/.exec(timezoneName);
+  const match = /^GMT([+-])(\d{1,2})(?::(\d{2}))?(?::(\d{2}))?$/.exec(timezoneName);
   if (!match) throw new Error("Cannot resolve timezone offset");
-  return match[1] + match[2].padStart(2, "0") + ":" + (match[3] ?? "00");
+  return match[1] + match[2].padStart(2, "0") + ":" + (match[3] ?? "00") + (match[4] ? ":" + match[4] : "");
 }
 
 export function todayInTimezone(zone: string, clock: Date = new Date()): string {

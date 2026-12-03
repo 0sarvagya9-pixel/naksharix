@@ -373,6 +373,20 @@ export const blogPosts = [
         ]
       },
       {
+        "heading": "How much of the first Mahadasha is left at birth?",
+        "paragraphs": [
+          "Use the untraversed fraction of the Moon’s birth Nakshatra. For example, a Moon three quarters of the way through a Venus-ruled Nakshatra has one quarter of the 20-year Venus period left. That gives a five-year birth balance in this convention.",
+          "This example explains the starting balance. To find your own dates, the calculator needs the Moon’s sidereal longitude at birth. Two people born under the same Nakshatra can start with different balances."
+        ]
+      },
+      {
+        "heading": "How long is an Antardasha within a Mahadasha?",
+        "paragraphs": [
+          "Each major period has nine subperiods. Multiply the major period’s duration by the subperiod ruler’s share of the 120-year cycle. For instance, Moon’s share is 10 out of 120. Within the 20-year Venus Mahadasha, the Moon Antardasha occupies one twelfth of those 20 years.",
+          "Read a label such as Venus–Moon from left to right. Venus labels the enclosing major period and Moon labels the subperiod. The order matters when looking up dates, even when reversing the two names gives the same duration."
+        ]
+      },
+      {
         "heading": "Why timelines can vary",
         "paragraphs": [
           "A calculator's ayanamsa, calendar conversion, time zone and period-length conventions all matter. Some implementations also display local dates differently around a midnight transition.",

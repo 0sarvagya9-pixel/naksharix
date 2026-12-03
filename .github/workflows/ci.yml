@@ -274,6 +274,8 @@ jobs:
           node -e 'const u = new URL(process.env.DATABASE_URL || ""); if (process.env.CI !== "true" || u.hostname !== "localhost" || u.port !== "5432" || u.pathname !== "/naksharix") { process.exit(1); }'
           npx prisma db push --skip-generate
           node scripts/qa-align-disposable-feature-schema.mjs
+      - name: Verify concurrent identity and order reservations, capture and refund replay
+        run: node scripts/qa-stage1-identity-order-runtime.mjs
       - name: Qualify preflight admission for all fifteen priced reports and private-input boundaries
         run: node scripts/qa-report-preflight-runtime.mjs
       - name: Qualify saved Kundli purchase identity, private PDF authorization and free cache isolation

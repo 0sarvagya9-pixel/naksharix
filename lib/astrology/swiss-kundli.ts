@@ -1,4 +1,8 @@
 import "server-only";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { localBirthToUtcDate, normalizeDegrees, parseBirthDateTime } from "./own-engine/time";
+import { boundedDegreeDisplay } from "./own-engine/zodiac";
 
 export type SwissKundliInput = {
   date: string;
@@ -23,6 +27,7 @@ export type SwissKundliPlanet = {
 export type SwissKundliResult = {
   julianDayUtc: number;
   ayanamsa: "Lahiri";
+  ayanamsaDegree: number;
   zodiac: "Sidereal";
   nodeType: "True Node";
   houseSystem: "Vedic Whole Sign";
@@ -114,7 +119,8 @@ export function calculateKundli(
 
   const julianDayUtc = localBirthTimeToJulianDayUtc(swisseph, date, time, timezoneOffset);
   const flags = (swisseph.SEFLG_SWIEPH ?? swisseph.SEFLG_MOSEPH ?? 0) | swisseph.SEFLG_SPEED | swisseph.SEFLG_SIDEREAL;
-  const ascendantLongitude = calculateAscendantLongitude(swisseph, julianDayUtc, latitude, longitude);
+  const ayanamsaDegree = getAyanamsa(swisseph, julianDayUtc);
+  const ascendantLongitude = calculateAscendantLongitude(swisseph, julianDayUtc, latitude, longitude, ayanamsaDegree);
   const ascendantInfo = longitudeToRashi(ascendantLongitude);
 
   const planets = planetBodies.map(({ name, key }) => {
@@ -122,8 +128,8 @@ export function calculateKundli(
     const info = longitudeToRashi(result.longitude);
     return {
       name,
-      longitude: round(result.longitude),
-      degreeInSign: round(info.degreeInSign),
+      longitude: normalizeDegrees(result.longitude),
+      degreeInSign: boundedDegreeDisplay(info.degreeInSign, 6),
       rashi: info.rashi,
       rashiNumber: info.rashiNumber,
       house: wholeSignHouse(info.rashiNumber, ascendantInfo.rashiNumber),
@@ -138,8 +144,8 @@ export function calculateKundli(
   const ketuInfo = longitudeToRashi(ketuLongitude);
   planets.push({
     name: "Ketu",
-    longitude: round(ketuLongitude),
-    degreeInSign: round(ketuInfo.degreeInSign),
+    longitude: ketuLongitude,
+    degreeInSign: boundedDegreeDisplay(ketuInfo.degreeInSign, 6),
     rashi: ketuInfo.rashi,
     rashiNumber: ketuInfo.rashiNumber,
     house: wholeSignHouse(ketuInfo.rashiNumber, ascendantInfo.rashiNumber),
@@ -149,12 +155,13 @@ export function calculateKundli(
   return {
     julianDayUtc: round(julianDayUtc, 8),
     ayanamsa: "Lahiri",
+    ayanamsaDegree,
     zodiac: "Sidereal",
     nodeType: "True Node",
     houseSystem: "Vedic Whole Sign",
     ascendant: {
-      longitude: round(ascendantLongitude),
-      degreeInSign: round(ascendantInfo.degreeInSign),
+      longitude: ascendantLongitude,
+      degreeInSign: boundedDegreeDisplay(ascendantInfo.degreeInSign, 6),
       rashi: ascendantInfo.rashi,
       rashiNumber: ascendantInfo.rashiNumber,
       house: 1
@@ -169,11 +176,8 @@ export function localBirthTimeToJulianDayUtc(
   time: string,
   timezoneOffset: string | number
 ) {
-  const { year, month, day } = parseDate(date);
-  const { hour, minute, second } = parseTime(time);
-  const offsetHours = parseTimezoneOffsetToHours(timezoneOffset);
-  const localUtcMillis = Date.UTC(year, month - 1, day, hour, minute, second);
-  const utcDate = new Date(localUtcMillis - offsetHours * 60 * 60 * 1000);
+  const parts = parseBirthDateTime(date, time);
+  const utcDate = localBirthToUtcDate(parts, parseTimezoneOffsetToHours(timezoneOffset));
   const utcHour = utcDate.getUTCHours() + utcDate.getUTCMinutes() / 60 + utcDate.getUTCSeconds() / 3600 + utcDate.getUTCMilliseconds() / 3600000;
   return swisseph.swe_julday(
     utcDate.getUTCFullYear(),
@@ -207,7 +211,7 @@ export function parseTimezoneOffsetToHours(offset: string | number) {
     }
   }
 
-  if (hours > 14 || minutes >= 60) throw new Error("Timezone offset must be between -14 and +14 hours.");
+  if (hours + minutes / 60 > 14 || minutes >= 60) throw new Error("Timezone offset must be between -14 and +14 hours.");
   return sign * (hours + minutes / 60);
 }
 
@@ -217,19 +221,11 @@ export function wholeSignHouse(planetRashiNumber: number, ascendantRashiNumber: 
 
 function loadSwissEph(): SwissEph {
   try {
-    return requireOptionalNative(getSwissEphPackageName()) as SwissEph;
+    const requireNative = createRequire(path.join(process.cwd(), "package.json"));
+    return requireNative(["swiss", "eph"].join("")) as SwissEph;
   } catch {
     throw new Error("Swiss Ephemeris native module is not installed. Install optional dependency swisseph and ensure node-gyp build tools are available.");
   }
-}
-
-function getSwissEphPackageName() {
-  return ["swiss", "eph"].join("");
-}
-
-function requireOptionalNative(packageName: string) {
-  const runtimeRequire = Function("name", "return require(name)") as (name: string) => unknown;
-  return runtimeRequire(packageName);
 }
 
 function configureVedicSwissEph(swisseph: SwissEph) {
@@ -239,29 +235,31 @@ function configureVedicSwissEph(swisseph: SwissEph) {
 
 function calculateBody(swisseph: SwissEph, julianDayUtc: number, body: number, flags: number) {
   const result = callSwiss<SwissCalcResult>((callback) => swisseph.swe_calc_ut(julianDayUtc, body, flags, callback));
-  if (result.error || typeof result.longitude !== "number") {
+  if (result.error || !Number.isFinite(result.longitude)) {
     throw new Error(result.error || "Swiss Ephemeris returned an invalid planet position.");
   }
   return result as Required<Pick<SwissCalcResult, "longitude">> & SwissCalcResult;
 }
 
-function calculateAscendantLongitude(swisseph: SwissEph, julianDayUtc: number, latitude: number, longitude: number) {
+function calculateAscendantLongitude(swisseph: SwissEph, julianDayUtc: number, latitude: number, longitude: number, ayanamsaDegree: number) {
   if (typeof swisseph.swe_houses === "function") {
     const result = callSwiss<SwissHouseResult>((callback) => swisseph.swe_houses?.(julianDayUtc, latitude, longitude, "W", callback));
     const ascendant = result.ascendant ?? result.ascmc?.[0];
-    if (result.error || typeof ascendant !== "number") throw new Error(result.error || "Swiss Ephemeris returned an invalid ascendant.");
-    return normalizeDegrees(ascendant - getAyanamsa(swisseph, julianDayUtc));
+    if (result.error || typeof ascendant !== "number" || !Number.isFinite(ascendant)) throw new Error(result.error || "Swiss Ephemeris returned an invalid ascendant.");
+    return normalizeDegrees(ascendant - ayanamsaDegree);
   }
   throw new Error("Installed swisseph binding does not expose swe_houses. Ascendant cannot be calculated accurately.");
 }
 
 function getAyanamsa(swisseph: SwissEph, julianDayUtc: number) {
-  if (typeof swisseph.swe_get_ayanamsa_ut !== "function") return 0;
+  if (typeof swisseph.swe_get_ayanamsa_ut !== "function") throw Error("Swiss Ephemeris does not expose Lahiri ayanamsa.");
   let callbackValue: number | undefined;
   const returnValue = swisseph.swe_get_ayanamsa_ut(julianDayUtc, (value) => {
     callbackValue = value;
   });
-  return Number(returnValue ?? callbackValue ?? 0);
+  const value = returnValue ?? callbackValue;
+  if (typeof value !== "number" || !Number.isFinite(value)) throw Error("Swiss Ephemeris returned no valid Lahiri ayanamsa.");
+  return value;
 }
 
 function callSwiss<T>(invoke: (callback: (result: T) => void) => T | void): T {
@@ -285,31 +283,16 @@ function longitudeToRashi(longitude: number) {
 }
 
 function planetSpeed(result: SwissCalcResult) {
-  return result.longitudeSpeed ?? result.longitude_speed ?? result.speedLong ?? 0;
-}
-
-function parseDate(date: string) {
-  const match = date.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (!match) throw new Error("Date must be in YYYY-MM-DD format.");
-  return { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) };
-}
-
-function parseTime(time: string) {
-  const match = time.trim().match(/^(\d{2}):(\d{2})(?::(\d{2}))?$/);
-  if (!match) throw new Error("Time must be in HH:MM or HH:MM:SS format.");
-  return { hour: Number(match[1]), minute: Number(match[2]), second: Number(match[3] ?? 0) };
+  const speed = result.longitudeSpeed ?? result.longitude_speed ?? result.speedLong;
+  if (typeof speed !== "number" || !Number.isFinite(speed)) throw Error("Swiss Ephemeris returned no valid speed.");
+  return speed;
 }
 
 function validateKundliInput(input: SwissKundliInput) {
-  parseDate(input.date);
-  parseTime(input.time);
+  parseBirthDateTime(input.date, input.time);
   parseTimezoneOffsetToHours(input.timezoneOffset);
   if (!Number.isFinite(input.latitude) || input.latitude < -90 || input.latitude > 90) throw new Error("Latitude must be between -90 and 90.");
   if (!Number.isFinite(input.longitude) || input.longitude < -180 || input.longitude > 180) throw new Error("Longitude must be between -180 and 180.");
-}
-
-function normalizeDegrees(value: number) {
-  return ((value % 360) + 360) % 360;
 }
 
 function round(value: number, digits = 6) {

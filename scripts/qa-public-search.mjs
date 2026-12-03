@@ -94,4 +94,17 @@ test("zodiac searches reach the same sign in the three existing UI languages", (
   for (const query of ["मेष राशिफल","Mesh rashifal","Aries horoscope"])
     assert.equal(searchPublicEntries(entries, query, "en")[0].href, "/horoscope/aries");
 });
+const { zodiacSearchPath } = load(path.join(root, "lib/search/zodiac-lookup.ts"));
+const { zodiacLabels } = load(path.join(root, "lib/search/zodiac-labels.ts"));
+test("every retained multilingual sign lookup reaches its real sign in the catalogue", () => {
+  for (const [locale, terms] of Object.entries(zodiacLabels)) {
+    for (const [term, slug] of Object.entries(terms)) {
+      const destination = "/horoscope/" + slug;
+      assert.equal(zodiacSearchPath(term, locale, true), destination);
+      assert.equal(searchPublicEntries(entries, term, "en", new Set([destination]))[0]?.href, destination);
+      if (locale !== "en" && locale !== "hi") assert.equal(zodiacSearchPath(term, locale, false), undefined);
+    }
+  }
+  assert.equal(zodiacSearchPath("unlisted sign", "en", true), undefined);
+});
 console.log("PUBLIC_SEARCH_CONTRACT=" + JSON.stringify({ checks, indexedPublicEntries: entries.length, externalRequests: 0 }));

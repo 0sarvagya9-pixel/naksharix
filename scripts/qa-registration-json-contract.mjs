@@ -186,12 +186,14 @@ try {
 
   // Exercise the existing canonical route the legacy page now uses. Only its
   // external side effects are substituted; actual schema/API/locale code runs.
-  let records, allowQuota, rejectProfile, delivered, quotaCalls, transactionCalls;
+  let records, allowQuota, rejectProfile, delivered, quotaCalls, transactionCalls, cohortWrites;
   function resetSignup() {
     records = { users: [], profiles: [], otps: [] };
-    allowQuota = true; rejectProfile = false; delivered = 0; quotaCalls = []; transactionCalls = 0;
+    allowQuota = true; rejectProfile = false; delivered = 0; quotaCalls = []; transactionCalls = 0; cohortWrites = 0;
   }
   modules["@/lib/db"] = { prisma: {
+    auditLog: { deleteMany: async () => ({ count: 0 }) },
+    $executeRaw: async () => { cohortWrites++; return 1; },
     user: { findFirst: async ({ where }) => records.users.find(row => where.email.mode === "insensitive"
       ? row.email.toLowerCase() === where.email.equals.toLowerCase()
       : row.email === where.email.equals) ?? null },
@@ -228,9 +230,13 @@ try {
     deliverEmailVerificationOtp: async () => { delivered++; return { sent: false }; }
   };
   modules["@/lib/validations/auth"] = load("lib/validations/auth.ts");
+  modules["server-only"] = {};
+  modules["node:crypto"] = require("node:crypto");
+  modules["@/lib/env"] = { env: { JWT_SECRET: "local-signup-contract-fixture-only" } };
+  modules["@/lib/analytics/onboarding"] = load("lib/analytics/onboarding.ts");
   const signup = load("app/api/auth/signup/route.ts");
-  function signupRequest(role, locale = "en") {
-    return request(JSON.stringify({ name: "Synthetic Reader", email: "Synthetic.Reader@example.invalid", password: "SyntheticOnly!7352", role, locale }), locale);
+  function signupRequest(role, locale = "en", onboardingMeasurement) {
+    return request(JSON.stringify({ name: "Synthetic Reader", email: "Synthetic.Reader@example.invalid", password: "SyntheticOnly!7352", role, locale, onboardingMeasurement }), locale);
   }
   for (const role of ["ASTROLOGER", "CONSULTANT"]) {
     await test(role + " canonical signup requires OTP and keeps review pending", async () => {
@@ -240,6 +246,8 @@ try {
       assert.equal(response.status, 201);
       assert.equal(body.data.verificationRequired, true);
       assert.equal(body.data.deliverySent, false);
+      assert.equal(body.data.onboardingReceipt, undefined);
+      assert.equal(cohortWrites, 0);
       assert.equal(records.users.length, 1);
       assert.equal(records.users[0].email, "synthetic.reader@example.invalid");
       assert.equal(records.users[0].emailVerified, false);
@@ -254,6 +262,17 @@ try {
       responseHeaders(response);
     });
   }
+  await test("only explicit signup measurement permission issues a private cohort receipt", async () => {
+    for (const consent of [false, "true", true]) {
+      resetSignup();
+      const response = await signup.POST(signupRequest("USER", "en", consent));
+      const body = await response.json();
+      assert.equal(response.status, 201);
+      if (consent === true) assert.match(body.data.onboardingReceipt, /^\d{4}-\d{2}-\d{2}\.[a-f0-9]{64}$/);
+      else assert.equal(body.data.onboardingReceipt, undefined);
+      assert.equal(cohortWrites, consent === true ? 1 : 0);
+    }
+  });
   await test("canonical signup profile failure rolls back account and OTP", async () => {
     resetSignup(); rejectProfile = true;
     const response = await signup.POST(signupRequest("ASTROLOGER"));

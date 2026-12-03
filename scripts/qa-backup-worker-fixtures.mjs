@@ -38,6 +38,7 @@ fs.writeFileSync(psql,[
 'echo on'].join("\n")+"\n");
 fs.writeFileSync(dump,[
 "#!/bin/sh",...guard,
+'for arg do case "$arg" in --schema*|--exclude-*|-n|-N) exit 93 ;; esac; done',
 'if [ "$TEST_DUMP_FAIL" = "query" ]; then echo "canceling statement due to statement timeout" >&2; exit 1; fi',
 'if [ "$TEST_DUMP_FAIL" = "net" ]; then echo "could not connect to server" >&2; exit 1; fi',
 'if [ "$TEST_PSQL_FAIL" = "once" ]; then test "$PGSSLNEGOTIATION" = direct || exit 92; fi',

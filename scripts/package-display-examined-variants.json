@@ -1,0 +1,218 @@
+{
+  "fr": {
+    "available": [
+      "Les forfaits disponibles"
+    ],
+    "orders": [
+      "Vos commandes de colis"
+    ],
+    "empty": [
+      "Aucune commande de paquet pour le moment."
+    ]
+  },
+  "es": {
+    "empty": [
+      "No hay pedidos de paquetes todavía."
+    ],
+    "download": [
+      "Descargar PDF (en inglés)"
+    ]
+  },
+  "it": {
+    "available": [
+      "I pacchetti disponibili"
+    ],
+    "empty": [
+      "Nessun ordine di pacchetto ancora."
+    ]
+  },
+  "pt": {
+    "orders": [
+      "Suas ordens de pacote"
+    ],
+    "empty": [
+      "Nenhum pacote de pedidos ainda."
+    ]
+  },
+  "ja": {
+    "pageTitle": [
+      "ユア・デジタル・パッケージ"
+    ],
+    "orders": [
+      "あなたの包装物の注文"
+    ],
+    "empty": [
+      "まだ配達はない"
+    ],
+    "name": [
+      "ネーム"
+    ],
+    "birthTime": [
+      "生年月日"
+    ],
+    "language": [
+      "レポート言語"
+    ]
+  },
+  "ko": {
+    "pageTitle": [
+      "디지털 패키지"
+    ],
+    "available": [
+      "사용 가능한 패키지"
+    ],
+    "orders": [
+      "귀하의 패키지 주문"
+    ],
+    "name": [
+      "메시지"
+    ],
+    "support": [
+      "지원"
+    ]
+  },
+  "ar": {
+    "orders": [
+      "طلبياتك"
+    ],
+    "empty": [
+      "لا توجد طلبيات طرود بعد"
+    ]
+  },
+  "zh-Hans": {
+    "pageTitle": [
+      "您的数字包"
+    ],
+    "available": [
+      "可用的软件包"
+    ],
+    "orders": [
+      "您的包裹订单"
+    ],
+    "empty": [
+      "尚无包裹订单。"
+    ],
+    "allReports": [
+      "所有个别报告"
+    ]
+  },
+  "zh-Hant": {
+    "pageTitle": [
+      "你的數位包裝"
+    ],
+    "available": [
+      "可用的軟體包"
+    ],
+    "orders": [
+      "你的包裹訂單"
+    ],
+    "empty": [
+      "還沒有包裹訂單"
+    ],
+    "download": [
+      "下載PDF"
+    ],
+    "refresh": [
+      "刷新狀態"
+    ],
+    "allReports": [
+      "所有的個人報告"
+    ],
+    "support": [
+      "支持"
+    ]
+  },
+  "mr": {
+    "available": [
+      "उपलब्ध संकुले"
+    ],
+    "orders": [
+      "तुमच्या पॅकेजच्या ऑर्डर्स"
+    ],
+    "empty": [
+      "अद्याप कोणतीही पॅकेज ऑर्डर नाही.",
+      "अद्याप पॅकेजची ऑर्डर आलेली नाही."
+    ],
+    "name": [
+      "नाव."
+    ],
+    "place": [
+      "जन्मस्थान"
+    ],
+    "language": [
+      "रिपोर्टची भाषा"
+    ],
+    "refresh": [
+      "स्टेटस रिफ्रेश करा"
+    ]
+  },
+  "bn": {
+    "orders": [
+      "আপনার প্যাকেজ অর্ডার"
+    ],
+    "empty": [
+      "এখনো কোন প্যাকেজ অর্ডার করা হয়নি।"
+    ],
+    "birthDate": [
+      "জন্ম তারিখ"
+    ],
+    "place": [
+      "জন্মস্থান।"
+    ],
+    "refresh": [
+      "অবস্থা আপডেট করো",
+      "অবস্থা রিফ্রেশ করুন"
+    ],
+    "allReports": [
+      "সকল ব্যক্তিগত রিপোর্ট"
+    ]
+  },
+  "gu": {
+    "orders": [
+      "તમારા પેકેજ આદેશો",
+      "તમારા પેકેજ ઓર્ડર"
+    ],
+    "empty": [
+      "હજુ સુધી કોઈ પેકેજ આદેશો નથી."
+    ],
+    "place": [
+      "જન્મ સ્થળ",
+      "જન્મનું સ્થાન"
+    ],
+    "language": [
+      "અહેવાલ ભાષા"
+    ],
+    "refresh": [
+      "સ્થિતિ તાજગી કરો",
+      "સ્થિતિ પુનઃતાજું કરો"
+    ]
+  },
+  "te": {
+    "available": [
+      "అందుబాటులో వున్న ప్యాకేజీలు"
+    ],
+    "orders": [
+      "మీ ప్యాకేజీ ఆదేశాలు"
+    ],
+    "empty": [
+      "ఇంకా ఏ ప్యాకేజీ ఆదేశములు లేవు.",
+      "ఇంకా ప్యాకేజీ ఆర్డర్లు లేవు."
+    ],
+    "name": [
+      "పేజీలు"
+    ],
+    "birthTime": [
+      "పుట్టిన సమయం"
+    ],
+    "place": [
+      "జన్మస్థలం"
+    ],
+    "download": [
+      "డౌన్ లోడ్ PDF"
+    ],
+    "refresh": [
+      "స్థితిని నవీకరించుము",
+      "స్థితిని రిఫ్రెష్ చేయండి"
+    ]
+  }
+}

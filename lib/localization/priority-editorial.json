@@ -1,0 +1,854 @@
+{
+  "status": "EDITORIAL_DRAFT",
+  "releaseAuthorized": false,
+  "sourceArtifactId": 15701053939,
+  "segments": {
+    "authored.0a661aee058a47f468f45b9cacb0435c": {
+      "source": "Begin with a free Kundli",
+      "sourceSha256": "240e54e0d49e526f207b11abe0d9ce6534a59ad0e8cee7de722b99e7fb1247e3",
+      "locales": {
+        "mr": {
+          "text": "मोफत कुंडलीपासून सुरुवात करा",
+          "examined": [
+            "मुक्त कुंडली बरोबर सुरू करा",
+            "मोफत कुंडली बरोबर सुरू करा"
+          ]
+        }
+      }
+    },
+    "authored.20d9353fdcc2739e086a5932a812bfb4": {
+      "source": "Birth chart appears after you submit your actual details",
+      "sourceSha256": "4015acc884fcc36eba7fe43ba477d94a9e0e881d16be4c77a5c09695b4162bf7",
+      "locales": {
+        "mr": {
+          "text": "तुमचे खरे जन्मतपशील दिल्यानंतर जन्मकुंडली दिसेल",
+          "examined": [
+            "जन्म चार्ट तुम्ही तुमच्या वास्तविक तपशील सादर केल्यावर दिसेल",
+            "जन्मपत्रिका तुम्ही तुमचे वास्तविक तपशील सादर केल्यावर दिसेल"
+          ]
+        }
+      }
+    },
+    "authored.321885c39ead0af4beaf1e1da46de7cf": {
+      "source": "Zodiac & Horoscope",
+      "sourceSha256": "3286db9691f4500c5f621f9e6eb518222636dc5c7182e75d5cc09c968a49a21b",
+      "locales": {
+        "mr": {
+          "text": "राशी आणि राशिभविष्य",
+          "examined": [
+            "राशीचक्र व भविष्यComment",
+            "राशीचक्र व राशीभविष्यName"
+          ]
+        }
+      }
+    },
+    "authored.394d06394e6dba8a23bca2e5ef16e7f3": {
+      "source": "Expert Consultations",
+      "sourceSha256": "1d44be00e2bf3c6511e3f3018de9199a566fbb8737593387fe02d33a90c5e163",
+      "locales": {
+        "mr": {
+          "text": "तज्ज्ञांचा सल्ला",
+          "examined": [
+            "तज्ज्ञांची चर्चा",
+            "तज्ज्ञांची सल्लामसलत"
+          ]
+        }
+      }
+    },
+    "authored.48c7cb3eab02056605d3d8fd488cb469": {
+      "source": "Request a Puja date before payment; Pandit availability must be confirmed.",
+      "sourceSha256": "1a3a789a3e4171ca78cbf40bba4d19142aca07f1029d083d45974f654e2ebd17",
+      "locales": {
+        "mr": {
+          "text": "भरणा करण्यापूर्वी पूजेच्या तारखेसाठी विनंती करा. पंडितांची उपलब्धता निश्चित करणे आवश्यक आहे.",
+          "examined": [
+            "यासाठी पूर्वी स्थापन झालेल्या बँकांचे खाते क्रमांक, बँकेचे नाव, बँकेचे नाव याची माहिती द्यावी लागते.",
+            "यासाठी पूर्वीपासूनच एक नियम आहे, तो म्हणजे खंडणी देऊन खंडणी वसूल करणे."
+          ]
+        }
+      }
+    },
+    "authored.87e63ef47d80618d2651da7bb7a2317c": {
+      "source": "Read today's sign-level guidance and transit influences.",
+      "sourceSha256": "32b343bf2a718f165aa648a0c1cf24374a1d504a03940c758d007df52b1f71b2",
+      "locales": {
+        "mr": {
+          "text": "आज तुमच्या राशीसाठी दिलेले मार्गदर्शन आणि ग्रहांच्या गोचराचे पारंपरिक अर्थ वाचा.",
+          "examined": [
+            "आजच्या काळात मुद्रण आणि प्रसारण माध्यमांचा वापर वाढला आहे.",
+            "आजच्या काळात या मार्गावरील वाहतूक व वाहतूक व्यवस्था सुधारली आहे."
+          ]
+        }
+      }
+    },
+    "authored.b988732a389c5fefa047a777c5ced72e": {
+      "source": "Tools for everyday reflection",
+      "sourceSha256": "2eba53196c53095add02e8877016dc33441f65f52058ccf53071a15c6a3cdb37",
+      "locales": {
+        "mr": {
+          "text": "दैनंदिन आत्मचिंतनाची साधने",
+          "examined": [
+            "रोजच्या प्रतिबिंबासाठी साधनेName",
+            "रोजच्या विचारासाठी साधनेName"
+          ]
+        }
+      }
+    },
+    "email.fulfilment.privacy": {
+      "source": "Do not reply with passwords, OTPs, complete birth details or payment credentials.",
+      "sourceSha256": "a35b2e514dd48cfa65110decb04970cd31a4c108c7c46fc66881d0ddb0281b65",
+      "locales": {
+        "mr": {
+          "text": "उत्तर देताना पासवर्ड, OTP, संपूर्ण जन्मतपशील किंवा पेमेंटची गोपनीय माहिती पाठवू नका.",
+          "examined": []
+        },
+        "ar": {
+          "text": "لا ترسل كلمات المرور أو رموز OTP أو بيانات الميلاد الكاملة أو بيانات الدفع السرية في ردك.",
+          "examined": []
+        },
+        "zh-Hant": {
+          "text": "回覆時請勿提供密碼、一次性驗證碼（OTP）、完整出生資料或付款憑證。",
+          "examined": []
+        }
+      }
+    },
+    "email.supportReply.privacy": {
+      "source": "We do not include private ticket messages, birth details, OTPs or passwords in this notification.",
+      "sourceSha256": "7b6880f0e4e3a89437fa14e57849a867e5ac0c3480309cc4eea7f93e41b161a9",
+      "locales": {
+        "mr": {
+          "text": "या सूचनेत तुमच्या सहाय्य विनंतीतील खाजगी संदेश, जन्मतपशील, OTP किंवा पासवर्ड दिलेले नाहीत.",
+          "examined": []
+        },
+        "ar": {
+          "text": "لا يتضمن هذا الإشعار رسائل طلب الدعم الخاصة أو بيانات الميلاد أو رموز OTP أو كلمات المرور.",
+          "examined": []
+        }
+      }
+    },
+    "pdf.kundliServer.dash": {
+      "source": "-",
+      "sourceSha256": "3973e022e93220f9212c18d0d0c543ae7c309e46640da93a4a0314de999f5112",
+      "locales": {
+        "mr": {
+          "text": "-",
+          "examined": []
+        }
+      }
+    },
+    "public.03f8c1273e3da99bb315fe7b71c8e451": {
+      "source": "Male",
+      "sourceSha256": "03f8c1273e3da99bb315fe7b71c8e45159c826e6d3f42eecd4612078248f73a1",
+      "locales": {
+        "mr": {
+          "text": "पुरुष",
+          "examined": [
+            "पुरुष.",
+            "मलेशियाName"
+          ]
+        }
+      }
+    },
+    "public.15e2241054fd12009b9f0a38650b96ee": {
+      "source": "FREE ASTROLOGY TOOLS",
+      "sourceSha256": "15e2241054fd12009b9f0a38650b96eee35e10d7f8df86f85e55b73e01fdf7b7",
+      "locales": {
+        "mr": {
+          "text": "मोफत ज्योतिष साधने",
+          "examined": [
+            "मुक्त ज्योतिष साधनेName",
+            "विनामूल्य खगोलशास्त्र साधने"
+          ]
+        }
+      }
+    },
+    "public.171f1b381aace7937399fd68e1d9b660": {
+      "source": "Personal Kundli",
+      "sourceSha256": "171f1b381aace7937399fd68e1d9b660de0ed9b872aae7790df905525a140764",
+      "locales": {
+        "mr": {
+          "text": "वैयक्तिक कुंडली",
+          "examined": [
+            "वैयक्तिक कुंडली",
+            "व्यक्तिगत कुंडलीName"
+          ]
+        }
+      }
+    },
+    "public.17798b447ed7f31495f51a285ed039ae": {
+      "source": "Listed selling price · checkout shows your full payable total.",
+      "sourceSha256": "17798b447ed7f31495f51a285ed039ae829d4a444c1505a22ac365522f5bed75",
+      "locales": {
+        "mr": {
+          "text": "येथे विक्रीची किंमत दिली आहे. भरणा करताना तुम्हाला देय असलेली एकूण रक्कम दिसेल.",
+          "examined": [
+            "याचा अर्थ असा की, प्रत्येक चेकचे मूल्य हे त्या चेकच्या खरेदी किंमतीवर अवलंबून असते.",
+            "याचा अर्थ असा की, प्रत्येक वेळी जेव्हा आपण पैसे देतो तेव्हा आपण त्या पैशाचे पूर्ण मूल्य देतो."
+          ]
+        }
+      }
+    },
+    "public.1a3a789a3e4171ca78cbf40bba4d1914": {
+      "source": "Request a Puja date before payment; Pandit availability must be confirmed.",
+      "sourceSha256": "1a3a789a3e4171ca78cbf40bba4d19142aca07f1029d083d45974f654e2ebd17",
+      "locales": {
+        "mr": {
+          "text": "भरणा करण्यापूर्वी पूजेच्या तारखेसाठी विनंती करा. पंडितांची उपलब्धता निश्चित करणे आवश्यक आहे.",
+          "examined": [
+            "यासाठी पूर्वी स्थापन झालेल्या बँकांचे खाते क्रमांक, बँकेचे नाव, बँकेचे नाव याची माहिती द्यावी लागते.",
+            "यासाठी पूर्वीपासूनच एक नियम आहे, तो म्हणजे खंडणी देऊन खंडणी वसूल करणे."
+          ]
+        }
+      }
+    },
+    "public.1b5b5cb117355a37d169ce0525ea8111": {
+      "source": "Personal Reports",
+      "sourceSha256": "1b5b5cb117355a37d169ce0525ea8111126028d9806c2926f45b52f717fca4b4",
+      "locales": {
+        "mr": {
+          "text": "वैयक्तिक अहवाल",
+          "examined": [
+            "वैयक्तिक अहवाल",
+            "वैयक्तिक अहवालName"
+          ]
+        }
+      }
+    },
+    "public.1d44be00e2bf3c6511e3f3018de9199a": {
+      "source": "Expert Consultations",
+      "sourceSha256": "1d44be00e2bf3c6511e3f3018de9199a566fbb8737593387fe02d33a90c5e163",
+      "locales": {
+        "mr": {
+          "text": "तज्ज्ञांचा सल्ला",
+          "examined": [
+            "तज्ज्ञांची चर्चा",
+            "तज्ज्ञांची सल्लामसलत"
+          ]
+        }
+      }
+    },
+    "public.240e54e0d49e526f207b11abe0d9ce65": {
+      "source": "Begin with a free Kundli",
+      "sourceSha256": "240e54e0d49e526f207b11abe0d9ce6534a59ad0e8cee7de722b99e7fb1247e3",
+      "locales": {
+        "mr": {
+          "text": "मोफत कुंडलीपासून सुरुवात करा",
+          "examined": [
+            "मुक्त कुंडली बरोबर सुरू करा",
+            "मोफत कुंडली बरोबर सुरू करा"
+          ]
+        }
+      }
+    },
+    "public.2eba53196c53095add02e8877016dc33": {
+      "source": "Tools for everyday reflection",
+      "sourceSha256": "2eba53196c53095add02e8877016dc33441f65f52058ccf53071a15c6a3cdb37",
+      "locales": {
+        "mr": {
+          "text": "दैनंदिन आत्मचिंतनाची साधने",
+          "examined": [
+            "रोजच्या प्रतिबिंबासाठी साधनेName",
+            "रोजच्या विचारासाठी साधनेName"
+          ]
+        }
+      }
+    },
+    "public.3286db9691f4500c5f621f9e6eb51822": {
+      "source": "Zodiac & Horoscope",
+      "sourceSha256": "3286db9691f4500c5f621f9e6eb518222636dc5c7182e75d5cc09c968a49a21b",
+      "locales": {
+        "mr": {
+          "text": "राशी आणि राशिभविष्य",
+          "examined": [
+            "राशीचक्र व भविष्यComment",
+            "राशीचक्र व राशीभविष्यName"
+          ]
+        }
+      }
+    },
+    "public.32b343bf2a718f165aa648a0c1cf2437": {
+      "source": "Read today's sign-level guidance and transit influences.",
+      "sourceSha256": "32b343bf2a718f165aa648a0c1cf24374a1d504a03940c758d007df52b1f71b2",
+      "locales": {
+        "mr": {
+          "text": "आज तुमच्या राशीसाठी दिलेले मार्गदर्शन आणि ग्रहांच्या गोचराचे पारंपरिक अर्थ वाचा.",
+          "examined": [
+            "आजच्या काळात मुद्रण आणि प्रसारण माध्यमांचा वापर वाढला आहे.",
+            "आजच्या काळात या मार्गावरील वाहतूक व वाहतूक व्यवस्था सुधारली आहे."
+          ]
+        }
+      }
+    },
+    "public.3ee72123fbdefe9351c6a1d9e4d85791": {
+      "source": "Day Windows",
+      "sourceSha256": "3ee72123fbdefe9351c6a1d9e4d857918c10fad7c11b3a45bf70501339ffd0d1",
+      "locales": {
+        "mr": {
+          "text": "दिवसातील कालखंड",
+          "examined": [
+            "दिवस चौकटComment",
+            "दिवसाच्या खिडक्या"
+          ]
+        }
+      }
+    },
+    "public.4015acc884fcc36eba7fe43ba477d94a": {
+      "source": "Birth chart appears after you submit your actual details",
+      "sourceSha256": "4015acc884fcc36eba7fe43ba477d94a9e0e881d16be4c77a5c09695b4162bf7",
+      "locales": {
+        "mr": {
+          "text": "तुमचे खरे जन्मतपशील दिल्यानंतर जन्मकुंडली दिसेल",
+          "examined": [
+            "जन्म चार्ट तुम्ही तुमच्या वास्तविक तपशील सादर केल्यावर दिसेल",
+            "जन्मपत्रिका तुम्ही तुमचे वास्तविक तपशील सादर केल्यावर दिसेल"
+          ]
+        }
+      }
+    },
+    "public.55d722a505f1ca487d7e28fe2ab90d82": {
+      "source": "SACRED ESSENTIALS",
+      "sourceSha256": "55d722a505f1ca487d7e28fe2ab90d827ce0d1d2925788911895bcac1dbe9ee0",
+      "locales": {
+        "mr": {
+          "text": "पूजेसाठी आवश्यक वस्तू",
+          "examined": [
+            "पवित्र essens",
+            "पवित्र गरजा"
+          ]
+        }
+      }
+    },
+    "public.5f51814abf6c6826b940266fdc68aa4e": {
+      "source": "How reports work",
+      "sourceSha256": "5f51814abf6c6826b940266fdc68aa4e9c7fdea01171c547b0612719c69adbdb",
+      "locales": {
+        "mr": {
+          "text": "अहवाल कसे मिळतात",
+          "examined": [
+            "अहवाल कसे कार्य करतात",
+            "अहवाल कसे कार्य करतातName"
+          ]
+        }
+      }
+    },
+    "public.7165c1b3fa3d332410fad3c52a712cde": {
+      "source": "YOUR PERSONAL COSMIC GUIDE",
+      "sourceSha256": "7165c1b3fa3d332410fad3c52a712cdee39d766d891a07a25fff6d43cd96b3b5",
+      "locales": {
+        "mr": {
+          "text": "तुमचा वैयक्तिक ज्योतिष मार्गदर्शक",
+          "examined": [
+            "तुमचा वैयक्तिक विनोदी मार्गदर्शक",
+            "तुमचे वैयक्तिक खगोलशास्त्रीय मार्गदर्शकConstellation name (optional)"
+          ]
+        }
+      }
+    },
+    "public.852f286e558cdec203f948e1603d6325": {
+      "source": "Your cosmic toolkit",
+      "sourceSha256": "852f286e558cdec203f948e1603d632516474b65eb52cef66b9552527a41902c",
+      "locales": {
+        "mr": {
+          "text": "तुमची ज्योतिष साधने",
+          "examined": [
+            "तुमची वैश्विक साधनसामग्री",
+            "तुमचे कॉस्मिकल टूलकिटName"
+          ]
+        }
+      }
+    },
+    "public.8e44979cce9cfccc71a68d22bb9adfa5": {
+      "source": "Zodiac Products",
+      "sourceSha256": "8e44979cce9cfccc71a68d22bb9adfa559fed567a34d29a09ba5e391a1eacb5f",
+      "locales": {
+        "mr": {
+          "text": "राशीनुसार उत्पादने",
+          "examined": [
+            "Zodiac उत्पादने",
+            "राशीजन्य उत्पादने"
+          ]
+        }
+      }
+    },
+    "public.97417af2b2485d1558e61c3ba8c223ee": {
+      "source": "Gemstones",
+      "sourceSha256": "97417af2b2485d1558e61c3ba8c223eeef7aab204c2f4838265db21fec0cd50d",
+      "locales": {
+        "mr": {
+          "text": "रत्ने",
+          "examined": [
+            "रत्ने",
+            "रत्नेName"
+          ]
+        }
+      }
+    },
+    "support.workspace.privacy": {
+      "source": "Support tickets are visible only to your account and authorized staff. Never include passwords, OTPs or card details.",
+      "sourceSha256": "8889c28fbf61dbf2df952b71648d6f52f5d7a7f1db9356d8a541a0c1e26ef200",
+      "locales": {
+        "mr": {
+          "text": "सहाय्य विनंत्या केवळ तुम्हाला तुमच्या खात्यात आणि अधिकृत कर्मचाऱ्यांना दिसतात. पासवर्ड, OTP किंवा कार्डचे तपशील कधीही देऊ नका.",
+          "examined": []
+        }
+      }
+    },
+    "support.workspace.replyHint": {
+      "source": "Reply without passwords, OTPs or card details.",
+      "sourceSha256": "0542cb8a029a378165132ec8bcc58b0c959e02d47a22f15a6122dbb1d5997132",
+      "locales": {
+        "mr": {
+          "text": "उत्तरात पासवर्ड, OTP किंवा कार्डचे तपशील देऊ नका.",
+          "examined": []
+        },
+        "ar": {
+          "text": "عند الرد، لا تُدرج كلمات المرور أو رموز OTP أو بيانات البطاقة.",
+          "examined": []
+        }
+      }
+    },
+    "authored.008bdfcf1dc2f0f1a36b2b64e0525f5f": {
+      "source": "Understand the traditional Ashtakoota Guna Milan total, why a score out of 36 is only one part of compatibility, and what to discuss together.",
+      "sourceSha256": "fe917a15959e2ca961d782710617b564a268342afd1f8e65a7d906936686647a",
+      "locales": {
+        "ar": {
+          "text": "تعرّف إلى مجموع نقاط أشتاكوتا غونا ميلان التقليدي، وإلى سبب كون النتيجة من أصل 36 جزءًا واحدًا من التوافق، والموضوعات التي يمكنكما مناقشتها معًا.",
+          "examined": [
+            "فهم أشتاكوتا غونا ميلان التقليدية الإجمالية، لماذا علامة من 36 هو جزء واحد فقط من التوافق، وماذا يناقش معاً.",
+            "فهم أشتاكوتا غونا ميلان التقليدية الإجمالية، لماذا نقطة من 36 هو جزء واحد فقط من التوافق، وماذا يناقش معاً."
+          ]
+        }
+      }
+    },
+    "authored.839b464cde635a869b391c4163f9b54d": {
+      "source": "AI Astrologer",
+      "sourceSha256": "254e947f35b2395ffde8fc8c78e69e498208299e063f1d6846aab1e723e605d4",
+      "locales": {
+        "ar": {
+          "text": "مستشار تنجيم بالذكاء الاصطناعي",
+          "examined": [
+            "أخصائي علم الفلك",
+            "علماء الفلك"
+          ]
+        }
+      }
+    },
+    "dictionary.gunaScoreNote": {
+      "source": "Guna Match Percent is calculated from Total Guna Score / 36. Emotional, mental, physical, family, and career insights are shown separately and are not mixed into the 36-point Guna score.",
+      "sourceSha256": "2793ae80ed1cbd93e183daf5f24d2fdd970416010e1114b313726be3ca87657c",
+      "locales": {
+        "ar": {
+          "text": "تُحسب نسبة التوافق بقسمة مجموع نقاط غونا على 36 وتحويل الناتج إلى نسبة مئوية. تُعرض الجوانب العاطفية والذهنية والجسدية والأسرية والمهنية على حدة ولا تدخل في نتيجة غونا المكوّنة من 36 نقطة.",
+          "examined": [
+            "وتحسب النسبة المئوية لمطابقة غونا من مجموع علامات غونا / 36. وتظهر الأفكار العاطفية والعقلية والبدنية والأسرية والوظيفية بشكل منفصل ولا تختلط في علامة غونا المؤلفة من 36 نقطة.",
+            "وتحسب النسبة المئوية لمطابقة غونا من مجموع علامات غونا / 36. وتظهر الرؤى العاطفية والعقلية والبدنية والأسرية والوظيفية بشكل منفصل ولا تختلط في علامة غونا المؤلفة من 36 نقطة."
+          ]
+        }
+      }
+    },
+    "dictionary.heroCopy": {
+      "source": "Generate Kundli, explore daily guidance, save reports, and book consultations through available Naksharix services.",
+      "sourceSha256": "449e8a2574a962654cf207d7cad398a756f9cc484b8552117f95af144bc69270",
+      "locales": {
+        "ar": {
+          "text": "أنشئ خريطة ميلادك (كوندلي)، واستكشف الإرشادات اليومية، واحفظ التقارير، واحجز الاستشارات من خلال خدمات Naksharix المتاحة.",
+          "examined": [
+            "إنشاء كوندلي، واستكشاف التوجيه اليومي، وحفظ التقارير، وإجراء استشارات عن طريق خدمات Naksharix المتاحة.",
+            "إنشاء كوندلي، واستكشاف التوجيه اليومي، وحفظ التقارير، وكتابة استشارات من خلال خدمات Naksharix المتاحة."
+          ]
+        }
+      }
+    },
+    "dictionary.homeAstrologerSubtitle": {
+      "source": "Review approved profiles and book an available consultation.",
+      "sourceSha256": "e4a7b56c404fb9ea4f4ea2a47f32fcbb69a4224da4b5b168a1f431bc920fd416",
+      "locales": {
+        "ar": {
+          "text": "اطّلع على الملفات الشخصية المعتمدة واحجز استشارة متاحة.",
+          "examined": [
+            "استعراض الموجزات المعتمدة وتحديد موعد لإجراء استشارة متاحة.",
+            "استعراض الموجزات المعتمدة وحجز استشارة متاحة."
+          ]
+        }
+      }
+    },
+    "dictionary.homeMarsGood": {
+      "source": "Mars overview",
+      "sourceSha256": "555ffee7e29bcd1d2aa494151ee55eb48952303a9565993054866cfb022ad132",
+      "locales": {
+        "ar": {
+          "text": "نظرة عامة على المريخ",
+          "examined": [
+            "لمحة عامة عن المريخ",
+            "نظرة عامة على المريخ"
+          ]
+        }
+      }
+    },
+    "dictionary.homePremiumReportPreview": {
+      "source": "Premium Report Preview",
+      "sourceSha256": "75d893909a34b112ffd2d48d7a11ebde7ba3f7de8c395ac073608763df366d92",
+      "locales": {
+        "ar": {
+          "text": "معاينة التقرير المميز",
+          "examined": [
+            "تقرير Premium",
+            "تقرير مسبق"
+          ]
+        }
+      }
+    },
+    "dictionary.homeSeeker": {
+      "source": "Seeker",
+      "sourceSha256": "c465c70b79b24e4f7c1b69387a508a0fa9114f0cc252c8282f535f789cd48db1",
+      "locales": {
+        "ar": {
+          "text": "الباحث عن الإرشاد",
+          "examined": [
+            "طالب",
+            "طالب اللجوء"
+          ]
+        }
+      }
+    },
+    "dictionary.homeVedicAstrologyCopy": {
+      "source": "Birth-chart calculations and guidance",
+      "sourceSha256": "0215bd2e8f913c22e607b60a5f35740677064cd78afbf75b44911cfde8ea260f",
+      "locales": {
+        "ar": {
+          "text": "حسابات خريطة الميلاد وإرشاداتها",
+          "examined": [
+            "حسابات وإرشادات نبذة عن الولادة",
+            "حسابات وتوجيهات نبذة عن الولادة"
+          ]
+        }
+      }
+    },
+    "dictionary.kundliEmpty": {
+      "source": "Your lagna chart, navamsa, dashas, yogas, dosha analysis, manglik status, panchang snapshot, and premium report actions will appear here after calculation.",
+      "sourceSha256": "0d0f74d8862e26f236d994e573975d7208ff43b6d0c650974bab754c8e33d3ec",
+      "locales": {
+        "ar": {
+          "text": "بعد إجراء الحسابات، ستظهر هنا خريطة الطالع ونافامشا وفترات داشا وتشكيلات اليوغا وتحليل الدوشا وحالة مانغليك وملخص البانشانغ وخيارات التقرير المميز.",
+          "examined": [
+            "رسمك البياني للاغنا، نافامسا، داشا، يوغا، تحليل دوشا، حالة مانغليك، لقطة بانشانغ، وإجراءات التقرير العلاوة سوف تظهر هنا بعد الحساب.",
+            "رسمك البياني للاغنا، نافامسا، داشا، يوغا، تحليل دوشا، حالة مانغليك، لقطة بانشانغ، وإجراءات التقرير العليا ستظهر هنا بعد الحساب."
+          ]
+        }
+      }
+    },
+    "dictionary.matchmakingPageDescription": {
+      "source": "Gun Milan, compatibility score, Manglik analysis, relationship guidance, charts, and downloadable reports.",
+      "sourceSha256": "0cc1dc4d7ad8fe4b6fed71029111744d83b4251438def789a0c831da498dabf4",
+      "locales": {
+        "ar": {
+          "text": "مطابقة غونا ميلان ودرجة التوافق وتحليل مانغليك وإرشادات العلاقة والخرائط والتقارير القابلة للتنزيل.",
+          "examined": [
+            "Gun Milan, score of compatibility, Manglik analysis, relationship guidance, رسوم بيانية, and downloadable reports. (باللغة الإنجليزية).",
+            "Gun Milan، معدل التوافق، تحليل Manglik، توجيه العلاقة، الرسوم البيانية، والتقارير القابلة للتنزيل."
+          ]
+        }
+      }
+    },
+    "dictionary.nakshatraCompatibility": {
+      "source": "Nakshatra Compatibility",
+      "sourceSha256": "217a3e04f2768caed8019a9c557f242da5647a85de0233eda7773fd03300d6c8",
+      "locales": {
+        "ar": {
+          "text": "التوافق بين منازل القمر (ناكشاترا)",
+          "examined": [
+            "التوافق",
+            "توافق النكسترا"
+          ]
+        }
+      }
+    },
+    "dictionary.navAiAstrologer": {
+      "source": "AI Astrologer",
+      "sourceSha256": "254e947f35b2395ffde8fc8c78e69e498208299e063f1d6846aab1e723e605d4",
+      "locales": {
+        "ar": {
+          "text": "مستشار تنجيم بالذكاء الاصطناعي",
+          "examined": [
+            "أخصائي علم الفلك",
+            "علماء الفلك"
+          ]
+        }
+      }
+    },
+    "dictionary.navHoroscopeComingSoon": {
+      "source": "Horoscope — Coming Soon",
+      "sourceSha256": "f824a1c9347cec93bded6f06a3bab8e1b5defc2ed09ab636e1b0161be910a703",
+      "locales": {
+        "ar": {
+          "text": "الأبراج — قريبًا",
+          "examined": [
+            "التوقعات - قادمة قريبا",
+            "التوقعات - قريبا"
+          ]
+        }
+      }
+    },
+    "dictionary.navShopComingSoon": {
+      "source": "Shop — Coming Soon",
+      "sourceSha256": "0fe7f9bdcf07fd991ff6feb39c2c56fc27337cb71ff26d5de3bf07fbe7f65377",
+      "locales": {
+        "ar": {
+          "text": "المتجر — قريبًا",
+          "examined": [
+            "متجر - سيأتي قريبا",
+            "متجر - قريبا"
+          ]
+        }
+      }
+    },
+    "dictionary.noSavedReports": {
+      "source": "No saved Kundli reports yet. Generate a Kundli while logged in to save it here.",
+      "sourceSha256": "c734d7e9705d9f1360853139ad89fd60c578b477a59b4a238806968c6c4f460f",
+      "locales": {
+        "ar": {
+          "text": "لا توجد تقارير كوندلي محفوظة بعد. أنشئ خريطة ميلاد وأنت مسجّل الدخول لحفظها هنا.",
+          "examined": [
+            "لا توجد تقارير Kundli محفوظة بعد. ولد Kundli بينما أنت مسجل في حسابك لحفظه هنا.",
+            "لا توجد تقارير Kundli محفوظة بعد. ولد Kundli بينما أنت مسجل هنا لحفظه."
+          ]
+        }
+      }
+    },
+    "dictionary.numerologyCoreNumbersCopy": {
+      "source": "Understand life path, destiny, soul urge, and personality number patterns.",
+      "sourceSha256": "4396f60d2632c8e41325dad239c9116a5faea20206facde8173d0082421cf7b5",
+      "locales": {
+        "ar": {
+          "text": "تعرّف إلى دلالات أرقام مسار الحياة والقدر والرغبة الداخلية والشخصية في علم الأعداد.",
+          "examined": [
+            "فهم مسار الحياة، القدر، الروح، ورغبة الشخصية، وأنماط الأرقام.",
+            "فهم مسار الحياة، والمصير، والرغبة الروح، وأنماط الشخصية الرقمية."
+          ]
+        }
+      }
+    },
+    "dictionary.numerologyDescription": {
+      "source": "Life path, destiny, soul urge, personality, name, mobile, vehicle, and daily numerology reflections.",
+      "sourceSha256": "f74c2817803764e59e56fbf9676b243cd142900d5208a4c16f89ab059aa274c1",
+      "locales": {
+        "ar": {
+          "text": "تأملات في علم الأعداد حول مسار الحياة والقدر والرغبة الداخلية والشخصية والاسم ورقم الهاتف والمركبة وأرقام اليوم.",
+          "examined": [
+            "مسار الحياة، القدر، الرغبة الروحانية، الشخصية، الاسم، الهاتف المحمول، السيارة، والانعكاسات اليومية للأرقام.",
+            "مسار الحياة، القدر، الروح، الشخصية، الاسم، الهاتف المحمول، السيارة، والانعكاسات اليومية للأرقام."
+          ]
+        }
+      }
+    },
+    "dictionary.numerologyLoShuCopy": {
+      "source": "A premium visual doorway into missing numbers, strengths, and energetic balance.",
+      "sourceSha256": "48b3b21fca80bec545d1346b188554e6a0bf21f2186505da332443ac09f508fb",
+      "locales": {
+        "ar": {
+          "text": "عرض بصري مميز للأرقام الغائبة ونقاط القوة وتوازن الطاقة وفق هذا التقليد.",
+          "examined": [
+            ".. صورة رائعة للأرقام المفقودة و نقاط القوة و التوازن الطاقوي",
+            ".. صورة رائعة للأرقام المفقودة و نقاط القوة و التوازن الطاقي"
+          ]
+        }
+      }
+    },
+    "dictionary.password": {
+      "source": "Password",
+      "sourceSha256": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+      "locales": {
+        "ar": {
+          "text": "كلمة المرور",
+          "examined": [
+            "كلمة السر",
+            "كلمة المرور"
+          ]
+        }
+      }
+    },
+    "dictionary.paymentRequired": {
+      "source": "Payment required. Please complete checkout first.",
+      "sourceSha256": "d2dddbb5cc8b1cfc469d30b459376f92201232c41a81877c80f9ef61bb4b111c",
+      "locales": {
+        "ar": {
+          "text": "يلزم الدفع. يرجى إكمال عملية الشراء أولًا.",
+          "examined": [
+            "الدفع مطلوب، يرجى إكمال عملية الدفع أولا.",
+            "يرجى إكمال عملية الدفع أولا."
+          ]
+        }
+      }
+    },
+    "dictionary.prioritySupport": {
+      "source": "Priority support",
+      "sourceSha256": "acea4b408437dfa3b5fda9399a178a94277b0d59669d3d82960efc4a414e236e",
+      "locales": {
+        "ar": {
+          "text": "دعم ذو أولوية",
+          "examined": [
+            "الدعم ذو الأولوية",
+            "الدعم ذي الأولوية"
+          ]
+        }
+      }
+    },
+    "dictionary.readArticle": {
+      "source": "Read article",
+      "sourceSha256": "5cba5417a8cb35898d2892ce03f27bea13ba970fa9dcff02535b584572cad248",
+      "locales": {
+        "ar": {
+          "text": "اقرأ المقال",
+          "examined": [
+            "اقرأ المقال",
+            "اقرأ المقالة"
+          ]
+        }
+      }
+    },
+    "dictionary.reportLanguageMismatch": {
+      "source": "This report was generated in another language. Regenerate it for guidance in the selected language.",
+      "sourceSha256": "0b14cc13f2b0ba030bb9f9aa2d32bc4f1e256b8f09b0d70347f0c0a4f6fc3618",
+      "locales": {
+        "ar": {
+          "text": "أُنشئ هذا التقرير بلغة أخرى. أعد إنشاءه لقراءة الإرشادات باللغة المحددة.",
+          "examined": [
+            "تم إنتاج هذا التقرير بلغة أخرى، لذا يرجى إعادة إنتاجه للحصول على التوجيه باللغة المختارة.",
+            "تم إنتاج هذا التقرير بلغة أخرى، يرجى إعادة إنتاجه للحصول على التوجيه باللغة المختارة."
+          ]
+        }
+      }
+    },
+    "dictionary.reportRequestDetails": {
+      "source": "Report request details",
+      "sourceSha256": "839940eebc58615af7acddac6de20d7cf3bb6de74796e1feea03bed8b4266bdf",
+      "locales": {
+        "ar": {
+          "text": "تفاصيل طلب التقرير",
+          "examined": [
+            "تفاصيل طلب الإبلاغ",
+            "تفاصيل طلب تقديم التقارير"
+          ]
+        }
+      }
+    },
+    "dictionary.reportsSubtitle": {
+      "source": "Explore detailed astrology reports including Kundli, match making, numerology, Lo Shu, career, wealth, love, and transit reports.",
+      "sourceSha256": "c62f40c27e00caf90f13cc047aa50c157488d34e9371a04df71772c2e2f941e1",
+      "locales": {
+        "ar": {
+          "text": "استكشف تقارير التنجيم المفصلة، بما فيها خريطة الميلاد والتوافق وعلم الأعداد ولو شو والمهنة والثروة والحب وعبور الكواكب.",
+          "examined": [
+            "استكشف التقارير التفصيلية للتنبؤ بما في ذلك كوندلي، وصنع التوافق، وعلم الأعداد، ولو شو، والحياة الوظيفية، والثروة، والحب، وتقارير المرور العابر.",
+            "استكشف تقارير التفسير الفلكي المفصلة بما في ذلك كوندلي، وصنع التوافق، وعلم الأعداد، ولو شو، والحياة الوظيفية، والثروة، والحب، وتقارير المرور العابر."
+          ]
+        }
+      }
+    },
+    "dictionary.reveal": {
+      "source": "Reveal",
+      "sourceSha256": "36b830bdb447f8c758a9b58f190eed468c4bd53e9c7662ee19bca9c53d3a3e3d",
+      "locales": {
+        "ar": {
+          "text": "إظهار",
+          "examined": [
+            "كشف",
+            "كشفت"
+          ]
+        }
+      }
+    },
+    "dictionary.tarotIntro": {
+      "source": "Choose a spread, ask one focused question, draw your cards, then reveal a reflective interpretation.",
+      "sourceSha256": "4900285b4dbe4dd772cb99c913739ff9f37934c99da0a8f3935ac7c835dae082",
+      "locales": {
+        "ar": {
+          "text": "اختر توزيعًا للبطاقات، واطرح سؤالًا محددًا، ثم اسحب بطاقاتك واعرض تفسيرًا يدعوك إلى التأمل.",
+          "examined": [
+            "إختاري لعبة، وطرحي سؤالاً مركزاً، وأخرج أوراقك، ثم كشفي تفسيراً متعمقاً.",
+            "اختار نطاقا، وطرح سؤال واحد مركز، ووضع بطاقاتك، ثم يكشف عن تفسير انعكاسي."
+          ]
+        }
+      }
+    },
+    "dictionary.vaarDay": {
+      "source": "Vaar / Day",
+      "sourceSha256": "dd6a361d3cc8525f2283ce76d8618cdad76383a04ce1e379145f3f9d7b74d8bc",
+      "locales": {
+        "ar": {
+          "text": "يوم الأسبوع (فار)",
+          "examined": [
+            "الرحلة/اليوم",
+            "رحلة/يوم"
+          ]
+        }
+      }
+    },
+    "glossary.yoga": {
+      "source": "Panchang element based on the combined Sun and Moon longitudes; distinguish from a chart combination.",
+      "sourceSha256": "738f9d98b7fc08d3e1cb2d1aa8d473f379c34e2d4c71cadeda70d3589f6e06b4",
+      "locales": {
+        "ar": {
+          "text": "عنصر من البانشانغ يعتمد على مجموع طولي الشمس والقمر على دائرة البروج، ويختلف عن اليوغا بمعنى تشكيل الكواكب في خريطة الميلاد.",
+          "examined": [
+            "عنصر بانتشنغ استنادا إلى خطوط الطول المشتركة للشمس والقمر؛ يميز عن مزيج من الخرائط.",
+            "عنصر بانتشنغ يستند إلى خطوط الطول المشتركة للشمس والقمر؛ يميز عن مزيج من الخرائط."
+          ]
+        }
+      }
+    },
+    "pdf.kundliServer.tob": {
+      "source": "Time of Birth",
+      "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+      "locales": {
+        "ar": {
+          "text": "وقت الميلاد",
+          "examined": [
+            "تاريخ الميلاد",
+            "وقت الميلاد"
+          ]
+        },
+        "zh-Hant": {
+          "text": "出生時間",
+          "examined": [
+            "出生日期",
+            "出生時間"
+          ]
+        },
+        "si": {
+          "text": "උපන් වේලාව",
+          "examined": [
+            "උපන් දිනය",
+            "උපන් වේලාව"
+          ]
+        }
+      }
+    },
+    "authored.5aa30c5c66af0f0026035197704ff9fb": {
+      "source": "Illustration of a traditional birth-chart",
+      "sourceSha256": "fe4b07dad8ee82d49849581bc07d06d56fabda617f3060bf4f3461d1d47a8508",
+      "locales": {
+        "zh-Hant": {
+          "text": "傳統出生星盤示意圖",
+          "examined": [
+            "傳統出生圖的圖解",
+            "傳統出生圖的插圖"
+          ]
+        }
+      }
+    },
+    "public.fe4b07dad8ee82d49849581bc07d06d5": {
+      "source": "Illustration of a traditional birth-chart",
+      "sourceSha256": "fe4b07dad8ee82d49849581bc07d06d56fabda617f3060bf4f3461d1d47a8508",
+      "locales": {
+        "zh-Hant": {
+          "text": "傳統出生星盤示意圖",
+          "examined": [
+            "傳統出生圖的圖解",
+            "傳統出生圖的插圖"
+          ]
+        }
+      }
+    }
+  }
+}

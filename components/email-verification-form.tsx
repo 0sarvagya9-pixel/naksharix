@@ -1,4 +1,5 @@
 "use client";
+import { pendingOnboardingReceipt, rememberOnboardingReceipt } from "@/lib/analytics/onboarding-client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -92,7 +93,8 @@ export function EmailVerificationForm() {
         },
         body: JSON.stringify({
           email: normalizedEmail,
-          code
+          code,
+          onboardingReceipt: pendingOnboardingReceipt()
         }),
         silent:true
       });
@@ -109,6 +111,7 @@ export function EmailVerificationForm() {
 
       const resume=safeInternalAuthPath(window.sessionStorage.getItem("naksharix-verification-return"));
       window.sessionStorage.removeItem("naksharix-verification-return");
+      rememberOnboardingReceipt();
       confirmed=true;
       setCompleted(true);
       // Read the newly issued secure session on a fresh server document.

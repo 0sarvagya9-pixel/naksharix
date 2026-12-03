@@ -99,13 +99,22 @@ export function buildDateNameReport(
       return card(t(["Relationships and communication","संबंध और संवाद","Rishte aur baatcheet"]),indicator.label+" "+indicator.value+" · "+indicator.meaning+" "+t(["Identify one preference you want to communicate. Ask the other person about theirs without inferring it from your own number.","अपनी एक प्राथमिकता पहचानें जिसे आप साझा करना चाहते हैं। दूसरे व्यक्ति की प्राथमिकता उनसे पूछें, अपने अंक से उसका अनुमान न लगाएँ।","Apni ek preference choose karein jo aap share karna chahte hain. Doosre vyakti ki preference unse poochhein; apne number se assume na karein."]));
     }
     if(slug==="name-correction-report"&&/name|spell|naam|नाम|वर्तनी/.test(q)){
-      const candidates=extra.candidateNames??[];
-      const named=candidates.find(n=>q.includes(n.toLowerCase()))??candidates[0];
-      const other=calculateRomanNameEvidence(named);
-      if(other){
-        const terms=name+" ("+nameEvidence.all.sum+" -> "+nameEvidence.all.number+") / "+named+" ("+other.all.sum+" -> "+other.all.number+"). ";
-        return card(t(["Compare the two spellings","दो वर्तनियों की तुलना","Dono spellings ka comparison"]),terms+t(["These are letter sums under the same method. Say each spelling aloud and check how it will appear on documents before choosing.","ये एक ही विधि से निकले अक्षर-योग हैं। चयन से पहले दोनों नाम बोलकर देखें और जाँचें कि वे दस्तावेजों पर कैसे लिखे जाएँगे।","Yeh ek hi method ke letter totals hain. Choose karne se pehle dono names bolkar dekhein aur documents par spelling check karein."]));
+      const spellings=[name,...(extra.candidateNames??[])];
+      const normalize=(spelling:string)=>spelling.toLowerCase().replace(/’/g,"'").replace(/\s+/g," ");
+      const originals=new Map(spellings.map(spelling=>[normalize(spelling),spelling]));
+      // Validated spellings use A–Z, spaces, apostrophes, hyphens and periods.
+      // Longest-first whole matches keep Ann, Anna and Ann Marie distinct.
+      const alternatives=[...originals.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/\./g,"\\."));
+      const pattern=new RegExp("(?<![\\p{L}\\p{N}])(?:"+alternatives.join("|")+")(?![\\p{L}\\p{N}])","gu");
+      const mentioned=[...normalize(q).matchAll(pattern)].map(match=>originals.get(match[0])!);
+      if(mentioned.length){
+        const terms=[...new Set([name,...mentioned])].map(spelling=>{
+          const {all}=calculateRomanNameEvidence(spelling)!;
+          return spelling+" ("+all.sum+" -> "+all.number+")";
+        });
+        return card(t(["Your spelling comparison","आपकी वर्तनियों की तुलना","Aapki spellings ki tulna"]),terms.join(" / ")+". "+t(["Each total uses the same Pythagorean letter table. Try saying the spellings aloud before deciding which you want to use.","हर योग एक ही पाइथागोरियन अक्षर तालिका से निकला है। अपनी पसंद तय करने से पहले वर्तनियाँ बोलकर देखें।","Har yog ek hi Pythagorean akshar taalika se nikla hai. Apni pasand tay karne se pehle spellings bolkar dekhein."]));
       }
+      return card(t(["Compare the submitted spellings","दी गई वर्तनियाँ मिलाएँ","Di gayi spellings milaayein"]),name+" ("+nameEvidence.all.sum+" -> "+nameEvidence.all.number+"). "+t(["The comparison table lists the alternatives submitted with this order. Use the row for the exact spelling you want to compare.","तुलना तालिका में इस आदेश के साथ दी गई वर्तनियाँ हैं। जिस वर्तनी की तुलना करनी है, उसकी पूरी पंक्ति देखें।","Tulna taalika mein is order ke saath di gayi spellings hain. Jis spelling ki tulna karni hai, uski poori pankti dekhein."]));
     }
     return card(t(["Applying this reading to your question","अपने प्रश्न के संदर्भ में पठन","Apne sawaal ke sandarbh mein"]),confirmedNameNumber.label+" "+confirmedNameNumber.value+" · "+confirmedNameNumber.meaning+" "+t(["Name one assumption in your question. Find an example from your experience that supports it and one that challenges it before deciding what to do.","अपने प्रश्न में एक धारणा पहचानें। आगे का कदम चुनने से पहले अपने अनुभव से उसके पक्ष और विपक्ष का एक-एक उदाहरण खोजें।","Apne question ka ek assumption pehchanein. Decision se pehle apne experience se uske favour aur against ek-ek example dhoondhein."]));
   };

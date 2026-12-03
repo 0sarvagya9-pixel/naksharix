@@ -108,6 +108,12 @@ export function buildReportDepth(chart:BirthChartData,slug:string,sections:Premi
  result.push(...buildNumerologyDepth(slug,chart.birthDetails.dateOfBirth,sections,locale,romanName));
  for(const key of ["yearly-months","transit-months","node-transits","jupiter-transits","sade-sati-months"]){
   const sample=rows(data(key));if(!sample.length)continue;
+  if(key==="transit-months"){
+   // Compare the first future checkpoint with the current noon printed above it.
+   const current=object(data("current-transit"));
+   const tracked=new Set(rows(sample[0].positions).map(p=>p.planet));
+   sample.unshift({...current,positions:rows(current.positions).filter(p=>tracked.has(p.planet))});
+  }
   const flat=sample.flatMap(r=>Array.isArray(r.positions)?rows(r.positions).map(p=>({...p,date:r.date})): [r]);
   const byPlanet=new Map<string,R[]>();for(const r of flat){const p=str(r.planet);if(!p)throw Error("REPORT_TRANSIT_PLANET_MISSING");byPlanet.set(p,[...(byPlanet.get(p)??[]),r]);}
   // Show actual changes between sampled endpoints; never infer an ingress

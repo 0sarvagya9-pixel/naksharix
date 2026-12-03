@@ -145,6 +145,10 @@ class KeywordInventoryTest(unittest.TestCase):
         self.assertEqual(run(), {unit["id"]: ("guide", phrase, digest)})
         corpus["sourceHashes"] = {"lib/guides.ts": "obsolete"}
         self.assertEqual(run(), {})
+        self.snapshot["answerPlacements"] = [{"topic": "guide", "locale": "en", "text": phrase}]
+        self.assertEqual(run(), {unit["id"]: ("guide", phrase, digest)})
+        self.snapshot["answerPlacements"][0]["text"] = "Reworded heading"
+        self.assertEqual(run(), {})
         corpus["sourceHashes"] = self.source_digests
         self.snapshot["candidates"].append({**item, "topic": "tool"})
         self.assertEqual(run(), {})

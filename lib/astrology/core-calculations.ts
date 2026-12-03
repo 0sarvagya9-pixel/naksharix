@@ -13,18 +13,23 @@ import type {
   YogaDetection
 } from "@/lib/astrology/types";
 
+import {currentSadeSati} from "./transit/sade-sati";
 import {calculateVimshottariDasha as calculateExactDasha, type DashaPeriod as ExactDashaPeriod} from "@/lib/astrology/premium-engine/dasha";
 import {evaluateNodalContainment,evaluateManglikReferenceEvidence} from "@/lib/astrology/strength/traditional-patterns";
-import {localBirthToUtcDate,normalizeBirthDate,normalizeBirthTime,parseBirthDateTime,parseTimezoneOffsetToHours} from "@/lib/astrology/own-engine/time";
+import {localBirthToUtcDate,normalizeBirthDate,normalizeBirthTime,normalizeDegrees,parseBirthDateTime,parseTimezoneOffsetToHours} from "@/lib/astrology/own-engine/time";
 
 type Locale = "en" | "hi" | "hinglish";
 
 const signs = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"] as const;
 
-export function enrichBirthChartWithCoreCalculations(chart: BirthChartData, input: AstrologyBirthInput): BirthChartData {
+export function enrichBirthChartWithCoreCalculations(chart: BirthChartData, input: AstrologyBirthInput, asOf = new Date()): BirthChartData {
   const locale = input.language ?? input.locale ?? "en";
   const ascendantLongitude = getAscendantLongitude(chart);
-  const dasha = calculateVimshottariDasha(chart.planetPositions, resolveDashaBirthInstant(input), locale);
+  const birth = resolveDashaBirthInstant(input);
+  const dasha = calculateVimshottariDasha(chart.planetPositions, birth, locale, asOf);
+  const provider = chart.calculationMeta?.provider;
+  const sadeSati = asOf >= birth && (provider === "own_engine" || provider === "swiss")
+    ? currentSadeSati(chart.avakhada.moonSign, asOf, locale) : null;
   const chalit = calculateChalitChart(chart.planetPositions, ascendantLongitude, locale);
   const dosha = calculateDoshaAnalysis(chart.planetPositions, chart.avakhada.ascendant, chart.avakhada.moonSign, locale);
   const yoga = detectBasicYogas(chart.planetPositions, chart.avakhada.ascendant, locale);
@@ -33,6 +38,7 @@ export function enrichBirthChartWithCoreCalculations(chart: BirthChartData, inpu
     ...chart,
     vimshottariDasha: dasha.available ? dasha.mahadashas : chart.vimshottariDasha,
     calculatedDasha: dasha,
+    sadeSati: sadeSati ?? chart.sadeSati,
     chalitChart: chalit,
     doshaAnalysis: dosha,
     yogaAnalysis: yoga,
@@ -41,7 +47,7 @@ export function enrichBirthChartWithCoreCalculations(chart: BirthChartData, inpu
   };
 }
 
-export function resolveDashaBirthInstant(input:Pick<AstrologyBirthInput,"dateOfBirth"|"timeOfBirth"|"timezone">):Date {
+export function resolveDashaBirthInstant(input:Pick<AstrologyBirthInput,"dateOfBirth"|"timeOfBirth"> & {timezone:string|number}):Date {
   const date=normalizeBirthDate(input.dateOfBirth),time=normalizeBirthTime(input.timeOfBirth);
   return localBirthToUtcDate(parseBirthDateTime(date,time),parseTimezoneOffsetToHours(input.timezone,date,time));
 }
@@ -229,10 +235,6 @@ function signIndex(sign: string | undefined) {
 
 function isKendra(house: number | undefined) {
   return house === 1 || house === 4 || house === 7 || house === 10;
-}
-
-function normalizeDegrees(value: number) {
-  return ((value % 360) + 360) % 360;
 }
 
 function round(value: number, digits = 2) {

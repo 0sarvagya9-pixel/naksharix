@@ -1,3 +1,4 @@
+import { normalizeDegrees as normalize } from "../own-engine/time";
 import type { CanonicalPlanet } from "@/lib/astrology/ephemeris/types";
 import {classicalVargaCoordinates,type ClassicalVargaKey} from "@/lib/astrology/varga/partition";
 import {calculateSaptavargajaEvidence,calculateExactDirectionalBala,calculateRamanSaptavargajaCandidate} from "@/lib/astrology/strength/classical-components";
@@ -31,10 +32,6 @@ export function getShadbalaFoundationStatus(): StrengthFoundationStatus {
 
 function isClassicalPlanet(planet: CanonicalPlanet["planet"]): planet is ClassicalPlanet {
   return classicalPlanets.includes(planet as ClassicalPlanet);
-}
-
-function normalize(value: number) {
-  return ((value % 360) + 360) % 360;
 }
 
 function angularDistance(a: number, b: number) {

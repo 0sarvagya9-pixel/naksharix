@@ -34,6 +34,7 @@ export function buildPreviewUiDictionary(preview:LanguagePreview|undefined,enabl
   if(key==="__proto__"||key==="constructor"||key==="prototype")continue;
   const english=safeTranslation("en",key,dictionary.en[key]);
   if(Object.hasOwn(approvedKeys,key)&&approvedKeys[key].source===english.trim()&&approvedKeys[key].text.trim())result[key]=approvedKeys[key].text;
+  else if(preview.editorialDictionary?.[key]?.source===english.trim())result[key]=preview.editorialDictionary[key].text;
   else if(Object.hasOwn(sourceToText,english))result[key]=sourceToText[english];
  }
  return result;

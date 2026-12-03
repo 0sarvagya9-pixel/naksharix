@@ -1,5 +1,6 @@
 import { EditorialServiceBanner } from "@/components/home/editorial-service-banner";
 import type { Metadata } from "next";
+import { PublicReadingGuide } from "@/components/public-reading-guide";
 import { seo } from "@/lib/seo";
 import { MatchmakingContent } from "@/components/matchmaking-content";
 import { RelevantReportDiscovery } from "@/components/relevant-report-discovery";
@@ -20,5 +21,5 @@ export default function MatchmakingPage() {
   <section className="mx-auto max-w-5xl px-5 py-6">
     <h2 className="text-xl font-semibold">How to read a Kundali matching score</h2>
     <p className="mt-2 leading-7">In Kundli matching for marriage, compare the eight individual scores before interpreting the total. Two pairs can have the same total with different factor scores. Discuss the result alongside your own priorities and decisions.</p>
-  </section><RelevantReportDiscovery topic="matching" /></>;
+  </section><RelevantReportDiscovery topic="matching" /><PublicReadingGuide topic="matching" /></>;
 }

@@ -11,6 +11,7 @@ export type PrecisionLevel =
   | "blocked_until_provider_ready";
 
 export type EphemerisProviderMetadata = {
+  natalCoordinatesVersion?: string;
   provider: string;
   calculationMode: string;
   precisionLevel: PrecisionLevel;

@@ -10,6 +10,10 @@ import sitemap from "@/app/sitemap";
 import { publishedSearchEntries, verifiedSearchDocuments } from "@/lib/search/verified-placements";
 import { getShopCatalogue } from "@/lib/shop/catalogue-store";
 import { publicSearchCatalogue, publicSearchTools } from "@/lib/search/public-catalogue";
+import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
+import { zodiacSearchPath } from "@/lib/search/zodiac-lookup";
+import { translatedAnswerPreview } from "@/lib/search/preview-answers";
+import { searchAnswerPassages } from "@/lib/search/answer-passages";
 import { readSearchQuery, searchCopy, searchPublicEntries } from "@/lib/search/public-search";
 
 export const metadata: Metadata = {
@@ -19,7 +23,7 @@ export const metadata: Metadata = {
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const [params, cookieStore, requestHeaders] = await Promise.all([searchParams, cookies(), headers()]);
-  const { active: locale } = resolveRegionalLanguage({
+  const { active: locale, suggested } = resolveRegionalLanguage({
     saved: cookieStore.get("naksharix-language")?.value,
     acceptLanguage: requestHeaders.get("accept-language"),
     country: requestHeaders.get("x-vercel-ip-country"),
@@ -27,15 +31,22 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   });
   const copy = searchCopy[locale];
   const query = readSearchQuery(params.q);
-  const [catalogue, placements] = query ? await Promise.all([
+  const localAnswers = searchAnswerPassages(query);
+  const [catalogue, placements, translated] = query ? await Promise.all([
     getShopCatalogue().catch(() => ({ products: [], storageReady: false })),
     verifiedSearchDocuments(query, locale),
-  ]) : [null, []];
+    localAnswers.length ? [] : translatedAnswerPreview(query, suggested),
+  ]) : [null, [], []];
   const entries = query ? await publishedSearchEntries(
     publicSearchCatalogue(catalogue?.storageReady ? catalogue.products : []), placements,
     async () => new Set((await sitemap()).map(entry => new URL(entry.url).pathname)),
   ) : [];
-  const results = query ? searchPublicEntries(entries, query, locale, new Set(placements.map(row => row.path))) : publicSearchTools.slice(0, 6);
+  const placedPaths = new Set(placements.map(row => row.path));
+  const zodiacPath = zodiacSearchPath(query, suggested, languagePreviewEnabled());
+  if (zodiacPath) placedPaths.add(zodiacPath);
+  const passages = localAnswers.length ? localAnswers : translated;
+  const answeredPaths = new Set(passages.map(passage => passage.path));
+  const results = query ? searchPublicEntries(entries, query, locale, placedPaths).filter(entry => !answeredPaths.has(entry.href)) : publicSearchTools.slice(0, 6);
   return (
     <div className="star-field">
       <Section>
@@ -49,10 +60,18 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <button type="submit" className="min-h-12 rounded-xl bg-[#70283d] px-6 py-3 font-semibold text-white">{copy.submit}</button>
           </div>
         </form>
-        <h2 className="mt-8 text-xl font-semibold" role="status">{query ? copy.found(results.length, query) : copy.popular}</h2>
+        <h2 className="mt-8 text-xl font-semibold" role="status">{query ? copy.found(results.length + passages.length, query) : copy.popular}</h2>
         {catalogue && !catalogue.storageReady ? <p role="note" className="mt-3 naksh-muted-text">{copy.unavailable}</p> : null}
-        {query && results.length === 0 ? <p className="mt-4 naksh-muted-text">{copy.empty}</p> : null}
+        {query && results.length + passages.length === 0 ? <p className="mt-4 naksh-muted-text">{copy.empty}</p> : null}
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-search-results>
+          {passages.map(passage => (
+            <Link key={passage.href} href={passage.href} lang={passage.locale}>
+              <Card className="glass h-full transition hover:border-[#D4AF37]/55">
+                <CardHeader><CardTitle className="font-cinzel">{passage.heading}</CardTitle></CardHeader>
+                <CardContent className="text-sm naksh-muted-text">{passage.answer}</CardContent>
+              </Card>
+            </Link>
+          ))}
           {results.map(result => (
             <Link key={result.href} href={result.href}>
               <Card className="glass h-full transition hover:border-[#D4AF37]/55">

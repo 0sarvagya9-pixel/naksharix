@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import {SERVICES,REQUEST_TERMS,prepareServiceRequest} from "../lib/deferred-services/contract.ts";
+import {sourceLoader} from "./qa-browser-module-loader.mjs";
+const {SERVICES,REQUEST_TERMS,prepareServiceRequest}=sourceLoader()("lib/deferred-services/contract.ts");
 let checks=0;
 const check=(value,message)=>{assert.ok(value,message);checks++;};
 const today="2026-11-25";

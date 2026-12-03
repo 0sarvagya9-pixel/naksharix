@@ -18,7 +18,10 @@ type ChatMessage = {
   content: string;
 };
 
-export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}={}) {
+type ChatProps = { creditFeature?: boolean; charts?: { id: string; name: string }[] };
+
+export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatProps = {}) {
+  const [chartId, setChartId] = useState("");
   const { locale, apiLocale, preview, previewEnabled, hasManualPreference } = useLanguage();
   const labels = chatLabels(locale), recoveryCopy=aiChatCustomerCopy(locale);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -68,6 +71,7 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
           detectLanguage: !paidForRequest && !hasManualPreference && !preview,
           responseLocale:paidForRequest?undefined:preview?.code,
           kundliContext: memory || undefined,
+          savedChartId: chartId || undefined,
           consent,
           billing:paidForRequest?"credit":"free",
           creditRequestId:paidForRequest?userMessage.id:undefined
@@ -109,6 +113,8 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
     if(inflight.current)return;
     setMessages([]);
     setMemory("");
+    setChartId("");
+    setConsent(false);
     setInput("");
     setStatus(null);
   }
@@ -188,6 +194,14 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
 
               <form onSubmit={submit} className="border-t border-[#263957] p-4 sm:p-5">
                 {preview?<p className="mb-2 text-xs nx-muted-copy">Free preview response language: <span lang={preview.code} dir={preview.direction}>{preview.nativeName}</span>. Model language quality is not independently verified. Paid responses retain the existing supported language.</p>:null}
+                {charts.length > 0 && <label className="mb-3 block text-sm nx-copy">
+                  {labels.chart}
+                  <select className="mt-1 block w-full rounded-md border p-2 nx-subtle-surface" value={chartId}
+                    disabled={loading || messages.length > 0} onChange={event => { setChartId(event.target.value); setConsent(false); }}>
+                    <option value="">{labels.noChart}</option>
+                    {charts.map(chart => <option key={chart.id} value={chart.id}>{chart.name}</option>)}
+                  </select>
+                </label>}
                 <label htmlFor="ai-astrologer-message" className="sr-only">{labels.inputLabel}</label>
                 <textarea
                   id="ai-astrologer-message"
@@ -265,6 +279,8 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
 
 function chatLabels(locale: "en" | "hi" | "hinglish") {
   if (locale === "hi") return {
+    chart: "इस बातचीत में चुनी हुई कुंडली के लग्न, नक्षत्र और ग्रह स्थितियाँ Gemini के साथ साझा करें",
+    noChart: "कोई कुंडली साझा न करें",
     eyebrow: "AI मार्गदर्शन",
     title: "Naksharix AI ज्योतिषी",
     subtitle: "करियर, विवाह, धन, प्रेम, समय, दोष या उपाय पर चिंतनात्मक मार्गदर्शन पूछें। अधिक व्यक्तिगत उत्तर के लिए जन्म तिथि, समय और स्थान दें।",
@@ -290,6 +306,8 @@ function chatLabels(locale: "en" | "hi" | "hinglish") {
     bookConsultation: "परामर्श बुक करें"
   };
   if (locale === "hinglish") return {
+    chart: "Is chat mein chuni hui Kundli ke Lagna, Nakshatra aur grah sthitiyan Gemini ke saath share karein",
+    noChart: "Kundli share na karein",
     eyebrow: "AI margdarshan",
     title: "Naksharix AI Astrologer",
     subtitle: "Career, marriage, finance, love, timing, dosha ya remedies par reflective guidance poochein. Personalized answer ke liye birth date, exact time aur place dein.",
@@ -315,6 +333,8 @@ function chatLabels(locale: "en" | "hi" | "hinglish") {
     bookConsultation: "Book Consultation"
   };
   return {
+    chart: "Share this chart’s ascendant, Nakshatra and planetary placements with Gemini for this conversation",
+    noChart: "Use chat without a saved chart",
     eyebrow: "AI Guidance",
     title: "Naksharix AI Astrologer",
     subtitle: "Ask reflective questions about career, marriage, finance, love, timing, dosha, or remedies. Add birth date, exact time, and place for more personal guidance.",

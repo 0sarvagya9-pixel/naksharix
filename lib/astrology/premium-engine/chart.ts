@@ -1,26 +1,24 @@
-import * as Astronomy from "astronomy-engine";
-import { apparentTropicalToMeanLahiri, meanLahiriOfDate, terrestrialTimeForCivilEphemeris } from "@/lib/astrology/own-engine/lahiri-reference";
+import { normalizeBirthCoordinates } from "@/lib/astrology/birth-coordinates";
 import { lahiriMoonLongitude } from "@/lib/astrology/own-engine/lahiri-moon";
-import {estimateSiderealMotion} from "@/lib/astrology/own-engine/motion";
+import * as Astronomy from "astronomy-engine";
+import { meanLahiriOfDate, terrestrialTimeForCivilEphemeris } from "@/lib/astrology/own-engine/lahiri-reference";
+import { calculateAscendant, calculatePlanetMotion, calculateSiderealLongitudes, NATAL_COORDINATES_VERSION } from "@/lib/astrology/own-engine/natal-coordinates";
 import { calculateVimshottariDasha } from "@/lib/astrology/premium-engine/dasha";
 import { nakshatraFromLongitude } from "@/lib/astrology/own-engine/nakshatra";
 import {
   julianDayFromUtc,
   localBirthToUtcDate,
-  localSiderealTimeDegrees,
   normalizeBirthDate,
   normalizeBirthTime,
   normalizeDegrees,
   parseBirthDateTime,
   parseTimezoneOffsetToHours
 } from "@/lib/astrology/own-engine/time";
-import { lahiriAyanamsa, longitudeToRashi, tropicalToSidereal, wholeSignHouse, boundedDegreeDisplay } from "@/lib/astrology/own-engine/zodiac";
+import { lahiriAyanamsa, longitudeToRashi, wholeSignHouse, boundedDegreeDisplay } from "@/lib/astrology/own-engine/zodiac";
 import type { CanonicalChartInput, CanonicalChartResult, CanonicalPlanet, PhysicalLongitudeMethod } from "@/lib/astrology/ephemeris/types";
 
-type SupportedBody = "Sun" | "Moon" | "Mars" | "Mercury" | "Jupiter" | "Venus" | "Saturn";
 type PlanetName = CanonicalPlanet["planet"];
 
-const physicalBodies: SupportedBody[] = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"];
 const planetOrder: PlanetName[] = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"];
 
 export type InternalChartInput = Partial<CanonicalChartInput> & {
@@ -48,8 +46,11 @@ export function calculateInternalChart(input: InternalChartInput, moonLongitude:
   if (physicalMethod !== "historical_nonlunar" && physicalMethod !== "apparent_iae_p03") {
     throw new Error("Unsupported physical longitude method.");
   }
-  if (physicalMethod === "apparent_iae_p03" && normalized.ayanamsa !== "lahiri") {
-    throw new Error("The apparent physical longitude method requires Lahiri ayanamsha.");
+  if (normalized.ayanamsa !== "lahiri") {
+    throw new Error("The internal chart requires Lahiri ayanamsha.");
+  }
+  if (!/^(?:vedic[ _-]+)?whole[ _-]+sign$/i.test(normalized.houseSystem ?? "")) {
+    throw new Error("The internal chart requires whole-sign houses.");
   }
   const longitudes = calculateSiderealLongitudes(time, julianDay, physicalMethod, moonLongitude);
   const planets = buildCanonicalPlanets(longitudes, ascendantRashi.rashiNumber, time, julianDay, physicalMethod, moonLongitude);
@@ -104,6 +105,7 @@ export function calculateInternalChart(input: InternalChartInput, moonLongitude:
         }
       : undefined,
     metadata: {
+      natalCoordinatesVersion: NATAL_COORDINATES_VERSION,
       provider: "naksharix_astronomy_engine_lahiri_internal",
       calculationMode: physicalMethod === "apparent_iae_p03"
         ? "internal_apparent_planets_iae_lahiri_p03_historical_nodes_houses"
@@ -127,13 +129,10 @@ function normalizeChartInput(input: InternalChartInput): CanonicalChartInput {
   const dateOfBirth = input.dateOfBirth ?? input.date;
   const timeOfBirth = input.timeOfBirth ?? input.time;
   const birthPlace = input.birthPlace ?? input.place ?? "Unknown";
-  const latitude = Number(input.latitude);
-  const longitude = Number(input.longitude);
+  const { latitude, longitude } = normalizeBirthCoordinates(input.latitude, input.longitude);
 
   if (!dateOfBirth) throw new Error("Date is required for chart calculation.");
   if (!timeOfBirth) throw new Error("Time is required for chart calculation.");
-  if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90) throw new Error("Latitude must be between -90 and 90.");
-  if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) throw new Error("Longitude must be between -180 and 180.");
 
   return {
     ...input,
@@ -151,28 +150,13 @@ function normalizeChartInput(input: InternalChartInput): CanonicalChartInput {
   };
 }
 
-function calculateSiderealLongitudes(time: Astronomy.AstroTime, julianDay: number, method: PhysicalLongitudeMethod, moonLongitude: LunarLongitude): Record<PlanetName, number> {
-  const entries: Array<[PlanetName, number]> = physicalBodies.map((body) => [body, siderealLongitude(body, time, julianDay, method, moonLongitude)]);
-  const rahu = meanRahuLongitude(julianDay);
-  entries.push(["Rahu", rahu], ["Ketu", normalizeDegrees(rahu + 180)]);
-  return Object.fromEntries(entries) as Record<PlanetName, number>;
-}
-
-function siderealLongitude(body: SupportedBody, time: Astronomy.AstroTime, julianDay: number, method: PhysicalLongitudeMethod, moonLongitude: LunarLongitude) {
-  if (body === "Moon") return moonLongitude(time);
-  const clock = method === "apparent_iae_p03" ? terrestrialTimeForCivilEphemeris(time) : time;
-  const tropical = Astronomy.Ecliptic(Astronomy.GeoVector(Astronomy.Body[body], clock, true)).elon;
-  if (method === "apparent_iae_p03") return apparentTropicalToMeanLahiri(tropical, clock);
-  return tropicalToSidereal(tropical, julianDay);
-}
-
 function buildCanonicalPlanets(longitudes: Record<PlanetName, number>, ascendantSignNumber: number, time: Astronomy.AstroTime, julianDay: number, method: PhysicalLongitudeMethod, moonLongitude: LunarLongitude): CanonicalPlanet[] {
   const sunLongitude = longitudes.Sun;
 
   return planetOrder.map((planet) => {
     const absoluteLongitude = longitudes[planet];
     const rashi = longitudeToRashi(absoluteLongitude);
-    const motion=estimateSiderealMotion(days=>planet==="Rahu"||planet==="Ketu"?normalizeDegrees(meanRahuLongitude(julianDay+days)+(planet==="Ketu"?180:0)):siderealLongitude(planet,Astronomy.MakeTime(new Date(time.date.getTime()+days*86400000)),julianDay+days,method,moonLongitude));
+    const motion = calculatePlanetMotion(planet, time, julianDay, method, moonLongitude);
 
     return {
       planet,
@@ -204,32 +188,9 @@ function buildWholeSignHouses(ascendantSignNumber: number, planets: CanonicalPla
   });
 }
 
-function calculateAscendant(julianDay: number, latitude: number, longitude: number) {
-  const lst = localSiderealTimeDegrees(julianDay, longitude);
-  const epsilon = degToRad(23.439291 - 0.00000036 * (julianDay - 2451545.0));
-  const phi = degToRad(latitude);
-  const theta = degToRad(lst);
-  const descendant = radToDeg(Math.atan2(-Math.cos(theta), Math.sin(theta) * Math.cos(epsilon) + Math.tan(phi) * Math.sin(epsilon)));
-  return tropicalToSidereal(normalizeDegrees(descendant + 180), julianDay);
-}
-
-function meanRahuLongitude(julianDay: number) {
-  const t = (julianDay - 2451545.0) / 36525;
-  const tropicalNode = 125.04455501 - 1934.1361849 * t + 0.0020762 * t * t + (t * t * t) / 467410 - (t * t * t * t) / 60616000;
-  return tropicalToSidereal(normalizeDegrees(tropicalNode), julianDay);
-}
-
 function signedDelta(value: number) {
   const normalized = normalizeDegrees(value);
   return normalized > 180 ? normalized - 360 : normalized;
-}
-
-function degToRad(value: number) {
-  return (value * Math.PI) / 180;
-}
-
-function radToDeg(value: number) {
-  return (value * 180) / Math.PI;
 }
 
 function round(value: number, digits = 6) {
