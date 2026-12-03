@@ -21,7 +21,7 @@ export const growthPages: Record<string, GrowthPage> = {
     h1: "Free Kundli Online — Janam Kundli & Birth Chart",
     h2: "What a Vedic birth chart can tell you",
     intro: "A Kundli (Janam Kundali or birth chart) is a traditional Vedic astrology map based on birth date, local time and place. Start with the free chart, then explore the meaning of its houses, planetary placements, lagna, rashi and dasha cycles.",
-    ctas: [{ label: "Generate Free Kundli", href: "/kundli" }, { label: "Read the Kundli Guide", href: "/learn/kundli-explained" }],
+    ctas: [{ label: "Generate Free Kundli", href: "/kundli" }, { label: "Read the Kundli Guide", href: "/learn/kundli-explained" }, { label: "फ्री जन्म कुंडली हिंदी में", href: "/hi/free-kundli" }],
     highlights: ["Birth date, time and place", "Lagna, rashi and houses explained", "Interpretation is traditional guidance, not a guaranteed prediction"],
     sections: [
       { heading: "Which birth details matter?", body: "Enter the recorded date, time and birthplace as precisely as you know them. The location helps determine the local time zone; even a small birth-time error may affect a rising sign or the house boundaries near a transition. If the exact time is unknown, avoid treating fine-grained timing as certain." },
@@ -45,7 +45,7 @@ export const growthPages: Record<string, GrowthPage> = {
     h1: "Kundli Matching Online — Guna Milan Explained",
     h2: "How the traditional Guna Milan system is read",
     intro: "Kundli matching (Kundali Milan) compares two traditional birth charts. Ashtakoota matching adds eight factors to a conventional total of 36 points. The result is one cultural reference point, never a guarantee of marriage success or a substitute for shared values, consent and conversation.",
-    ctas: [{ label: "Generate Match", href: "/matchmaking" }, { label: "What is a Kundli?", href: "/learn/kundli-explained" }],
+    ctas: [{ label: "Generate Match", href: "/matchmaking" }, { label: "What is a Kundli?", href: "/learn/kundli-explained" }, { label: "Guna Milan calculator and score", href: "/free-calculators/guna-milan-calculator" }, { label: "कुंडली मिलान हिंदी में", href: "/hi/kundli-milan" }],
     highlights: ["Ashtakoota compares eight traditional factors", "The classical total is 36 Guna points", "A score alone cannot decide a relationship"],
     sections: [
       { heading: "What does a score out of 36 mean?", body: "The eight conventional kootas are Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi. Their point totals are conventionally weighted to sum to 36. Different schools may interpret thresholds differently, and a single total hides the individual factor breakdown." },

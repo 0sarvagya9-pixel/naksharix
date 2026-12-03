@@ -6,8 +6,8 @@ import { RelevantReportDiscovery } from "@/components/relevant-report-discovery"
 import { PublicReadingGuide } from "@/components/public-reading-guide";
 
 export const metadata: Metadata = seo({
-  title: "Numerology - Life Path, Destiny and Name Numerology",
-  description: "Use Naksharix Numerology for life path, destiny, soul urge, personality, name, mobile, vehicle, and daily numerology predictions.",
+  title: "Numerology Reading | Life Path, Name Number and Lo Shu",
+  description: "Explore a free numerology reading using your recorded birth date and name. Compare Life Path, Name Number and Lo Shu methods before choosing an optional report.",
   path: "/numerology",
   keywords: ["Numerology", "Life Path Number", "Destiny Number", "Name Numerology"]
 });

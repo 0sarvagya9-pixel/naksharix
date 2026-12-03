@@ -1,5 +1,6 @@
 import { EditorialServiceBanner } from "@/components/home/editorial-service-banner";
 import type { Metadata } from "next";
+import { PublicReadingGuide } from "@/components/public-reading-guide";
 import { seo } from "@/lib/seo";
 import { MatchmakingContent } from "@/components/matchmaking-content";
 import { RelevantReportDiscovery } from "@/components/relevant-report-discovery";
@@ -16,5 +17,5 @@ export default function MatchmakingPage() {
   headline="Explore traditional compatibility"
   caption="Compare birth details with Guna Milan concepts and review the calculation caveats before drawing conclusions."
   image="/naksharix/editorial-kundli.svg" imageAlt="Original Vedic birth-chart geometry illustration"
-  link="/kundli" linkLabel="Generate your own Kundli" /><MatchmakingContent /><RelevantReportDiscovery topic="matching" /></>;
+  link="/kundli" linkLabel="Generate your own Kundli" /><MatchmakingContent /><RelevantReportDiscovery topic="matching" /><PublicReadingGuide topic="matching" /></>;
 }
