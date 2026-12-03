@@ -20,7 +20,7 @@ WITH namespaces AS (
   SELECT jsonb_build_array('schema',nspname) AS item FROM namespaces
   UNION ALL SELECT jsonb_build_array('relation',nspname,relname,relkind,relpersistence,relrowsecurity,relforcerowsecurity)
     FROM relations WHERE relkind IN ('r','p','v','m','S','f')
-  UNION ALL SELECT jsonb_build_array('column',c.nspname,c.relname,a.attname,format_type(a.atttypid,a.atttypmod),
+  UNION ALL SELECT jsonb_build_array('column',c.nspname,c.relname,row_number() OVER (PARTITION BY c.oid ORDER BY a.attnum),a.attname,format_type(a.atttypid,a.atttypmod),
     a.attnotnull,a.attidentity,a.attgenerated,pg_get_expr(d.adbin,d.adrelid))
     FROM relations c JOIN pg_attribute a ON a.attrelid=c.oid
     LEFT JOIN pg_attrdef d ON d.adrelid=c.oid AND d.adnum=a.attnum
@@ -30,6 +30,18 @@ WITH namespaces AS (
   UNION ALL SELECT jsonb_build_array('constraint',n.nspname,c.relname,k.conname,k.contype,
     pg_get_constraintdef(k.oid),k.convalidated)
     FROM namespaces n JOIN pg_constraint k ON k.connamespace=n.oid LEFT JOIN pg_class c ON c.oid=k.conrelid
+  UNION ALL SELECT jsonb_build_array('trigger',c.nspname,c.relname,t.tgname,t.tgenabled,pg_get_triggerdef(t.oid))
+    FROM relations c JOIN pg_trigger t ON t.tgrelid=c.oid WHERE NOT t.tgisinternal
+  UNION ALL SELECT jsonb_build_array('routine',n.nspname,p.proname,pg_get_function_identity_arguments(p.oid),pg_get_functiondef(p.oid))
+    FROM namespaces n JOIN pg_proc p ON p.pronamespace=n.oid WHERE p.prokind IN ('f','p','w')
+  UNION ALL SELECT jsonb_build_array('enum',n.nspname,t.typname,jsonb_agg(e.enumlabel ORDER BY e.enumsortorder))
+    FROM namespaces n JOIN pg_type t ON t.typnamespace=n.oid JOIN pg_enum e ON e.enumtypid=t.oid
+    GROUP BY n.nspname,t.typname
+  UNION ALL SELECT jsonb_build_array('policy',c.nspname,c.relname,p.polname,p.polcmd,p.polpermissive,
+    (SELECT jsonb_agg(role_name ORDER BY role_name COLLATE "C") FROM (
+       SELECT CASE WHEN id=0 THEN 'public' ELSE pg_get_userbyid(id) END AS role_name FROM unnest(p.polroles) AS id) policy_roles),
+    pg_get_expr(p.polqual,p.polrelid),pg_get_expr(p.polwithcheck,p.polrelid))
+    FROM relations c JOIN pg_policy p ON p.polrelid=c.oid
   UNION ALL SELECT jsonb_build_array('sequence',c.nspname,c.relname,s.seqtypid::regtype::text,s.seqstart,s.seqincrement,s.seqmax,s.seqmin,s.seqcache,s.seqcycle)
     FROM relations c JOIN pg_sequence s ON s.seqrelid=c.oid
   UNION ALL SELECT jsonb_build_array('view',nspname,relname,pg_get_viewdef(oid)) FROM relations WHERE relkind IN ('v','m')
@@ -46,10 +58,4 @@ WHERE left(n.nspname,3)<>'pg_' AND n.nspname<>'information_schema' AND c.relkind
 ORDER BY n.nspname COLLATE "C", c.relname COLLATE "C"
 \gexec
 
-SELECT format('SELECT jsonb_build_array(''sequence_state'',%L,%L,last_value,is_called)::text FROM %I.%I',
- n.nspname,c.relname,n.nspname,c.relname)
-FROM pg_namespace n JOIN pg_class c ON n.oid=c.relnamespace
-WHERE left(n.nspname,3)<>'pg_' AND n.nspname<>'information_schema' AND c.relkind='S'
-ORDER BY n.nspname COLLATE "C",c.relname COLLATE "C"
-\gexec
 COMMIT;

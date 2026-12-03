@@ -112,7 +112,8 @@ jobs:
         run: |
           set -euo pipefail
           docker run -d --name naksharix-recovery-proof \
-            --env POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine >/dev/null
+            --env POSTGRES_HOST_AUTH_METHOD=trust \
+            --volume "$PWD/scripts/ops:/proof:ro" postgres:17-alpine >/dev/null
           # The official PostgreSQL image briefly opens a temporary UNIX-socket
           # server during initialization, then stops it before starting the
           # final TCP postmaster. A socket-only pg_isready can pass too early.
@@ -153,6 +154,14 @@ jobs:
             -h 127.0.0.1 -U postgres -d postgres < scripts/ops/recovery-manifest.sql |
             sha256sum | cut -d' ' -f1 > "$RUNNER_TEMP/recovery-proof/restored.sha256"
           cmp --silent "$RUNNER_TEMP/recovery-proof/source.sha256" "$RUNNER_TEMP/recovery-proof/restored.sha256"
+          # Sequence values are not MVCC snapshots. Compare them to the sequence
+          # SET entries from the exact verified ciphertext, including is_called.
+          for phase in index compare; do
+            age --decrypt --identity "$RUNNER_TEMP/naksharix-restore-verifier.agekey" \
+              encrypted-backup/naksharix.dump.age |
+              docker exec -i -e PGHOST=127.0.0.1 -e PGUSER=postgres -e PGDATABASE=postgres \
+                naksharix-recovery-proof bash /proof/verify-restored-sequences.sh "$phase" /tmp
+          done
           marketing=$(docker exec naksharix-recovery-proof psql -X -qAt -h 127.0.0.1 -U postgres \
             -d postgres -c "SELECT count(*) FROM pg_tables WHERE schemaname='nx_marketing'")
           test "$marketing" -gt 0

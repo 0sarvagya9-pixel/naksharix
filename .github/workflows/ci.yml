@@ -34,6 +34,19 @@ jobs:
           cache: npm
       - name: Enforce independent encrypted backup and restore contracts
         run: node scripts/qa-independent-recovery-workflows.mjs
+      - name: Exercise full-schema restore proof with a disposable PostgreSQL 17
+        shell: bash
+        run: |
+          set -euo pipefail
+          container=$(docker run -d --network none -e POSTGRES_HOST_AUTH_METHOD=trust \
+            -v "$PWD/scripts/ops:/proof:ro" postgres:17-alpine)
+          trap 'docker rm -fv "$container" >/dev/null' EXIT
+          for attempt in $(seq 1 45); do
+            if docker exec "$container" pg_isready -h 127.0.0.1 -U postgres -q; then break; fi
+            sleep 1
+          done
+          docker exec -e QA_DISPOSABLE_POSTGRES=1 -e PGUSER=postgres -e PGHOST=127.0.0.1 \
+            "$container" bash /proof/qa-recovery-manifest.sh
       - name: Validate owner-local secret bridge (no credentials used)
         run: node scripts/qa-owner-backup-secret-bridge.mjs
       - name: Parse owner-local PowerShell script without executing it
