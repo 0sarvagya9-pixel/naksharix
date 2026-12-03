@@ -28,6 +28,28 @@ export const publicSearchTools: PublicSearchEntry[] = [
 // These public guides answer navigational questions even when the term-placement DB is offline.
 export const publicSearchGuides: PublicSearchEntry[] = [
   {
+    href: "/learn", category: "article", keywords: [],
+    title: text("Learn Vedic astrology", "वैदिक ज्योतिष सीखें", "Vedic jyotish seekhein"),
+    description: text("Start with free lessons on birth charts, Panchang, Nakshatras and Dashas.",
+      "जन्म कुंडली, पंचांग, नक्षत्र और दशा पर शुरुआती पाठ पढ़ें।", "Kundli, Panchang, Nakshatra aur Dasha ke shuruaati lessons padhein."),
+  },
+  {
+    href: "/weekly-horoscope", category: "article", keywords: [],
+    title: text("Weekly horoscope", "साप्ताहिक राशिफल", "Weekly rashifal"),
+    description: text("Read the weekly guide for your sign.", "अपनी राशि के लिए सप्ताह का राशिफल पढ़ें।", "Apni rashi ka weekly horoscope padhein."),
+  },
+  {
+    href: "/yearly-horoscope", category: "article", keywords: [],
+    title: text("Yearly horoscope", "वार्षिक राशिफल", "Yearly rashifal"),
+    description: text("Explore the current year's guide for each sign.", "हर राशि के लिए इस वर्ष का मार्गदर्शन पढ़ें।", "Har rashi ke liye is saal ka guide padhein."),
+  },
+  {
+    href: "/hi/grahan-2027", category: "article", keywords: [],
+    title: text("2027 eclipses in India (Hindi)", "भारत में 2027 के ग्रहण", "Bharat mein 2027 ke grahan"),
+    description: text("Read the Hindi guide to the lunar and solar eclipses visible from India.",
+      "भारत से दिखाई देने वाले चंद्र और सूर्य ग्रहण की तिथियाँ जानें।", "Bharat se dikhne wale Chandra aur Surya Grahan ki dates Hindi mein padhein."),
+  },
+  {
     href: "/hi/free-kundli", category: "article",
     title: text("Free Janam Kundli in Hindi", "हिंदी में नि:शुल्क जन्म कुंडली", "Hindi mein free janam kundli"),
     description: text("Learn what you can read by date of birth alone and when a recorded birth time and place are needed for a Hindi birth chart.",

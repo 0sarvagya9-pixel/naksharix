@@ -15,6 +15,7 @@ import { zodiacSearchPath } from "@/lib/search/zodiac-lookup";
 import { translatedSearchPreview } from "@/lib/search/preview-answers";
 import { matchingInputAnswers } from "@/components/public-reading-guide";
 import { searchAnswerPassages } from "@/lib/search/answer-passages";
+import { measuredNavigationPath } from "@/lib/search/measured-navigation";
 import { readSearchQuery, searchCopy, searchPublicEntries } from "@/lib/search/public-search";
 
 export const metadata: Metadata = {
@@ -43,6 +44,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     async () => new Set((await sitemap()).map(entry => new URL(entry.url).pathname)),
   ) : [];
   const placedPaths = new Set(placements.map(row => row.path));
+  const observedPath = measuredNavigationPath(query);
+  if (observedPath) placedPaths.add(observedPath);
   const zodiacPath = zodiacSearchPath(query, suggested, languagePreviewEnabled());
   if (zodiacPath) placedPaths.add(zodiacPath);
   if (translated?.cataloguePath) placedPaths.add(translated.cataloguePath);

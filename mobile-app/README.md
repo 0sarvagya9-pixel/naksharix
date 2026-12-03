@@ -51,3 +51,7 @@ Use Connect my website account from the Android Account tab; the phone opens the
 The native Account tab reads the same user ID's profile, saved Kundli, report requests, purchases, orders, Puja bookings, consultations, appointments and payments from the website's existing database. Older records are paginated. Name/language edits update the same website user record. No email-only guest record claim, native payments or customer data replication.
 
 Production release acceptance must cover a real Google/password pairing, relaunch, cross-device profile/history sync, logout/revoke and Android real-device testing. Source-only tests do not prove those steps. Android app version 1.2.0, versionCode 8.
+
+## Local regional language preview
+
+Start the local website bound to `127.0.0.1` with a compiled private localization snapshot and its matching corpus hash. Set `EXPO_PUBLIC_LOCALIZATION_PREVIEW_LOCALE` to a regional code such as `fr` when starting Expo. The app reads available navigation and account labels from `http://127.0.0.1:3000` and shows English for missing labels. Set `EXPO_PUBLIC_LOCALIZATION_PREVIEW_ORIGIN` for a different local port. On Android, run `adb reverse tcp:3000 tcp:3000` to reach that port over USB. The regular language selector continues to manage the saved account preference.

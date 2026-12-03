@@ -48,6 +48,10 @@ def count_inventory(database, validation, gsc):
         anchored_aliases = set(db.execute(
             'SELECT k.display_text,a.path FROM search_guide_alias_fragment a JOIN keyword k '
             'ON k.id=a.keyword_id AND k.inventory_id=a.inventory_id WHERE a.inventory_id=?', (inventory,)))
+        measured_navigation = set(db.execute(
+            'SELECT k.display_text,a.path FROM search_guide_alias a JOIN keyword k ON k.id=a.keyword_id '
+            'JOIN candidate c ON c.inventory_id=a.inventory_id AND c.keyword_id=a.keyword_id AND c.topic=a.topic '
+            "WHERE a.inventory_id=? AND c.evidence='lib/search/measured-navigation.ts'", (inventory,)))
         cldr_hashes = [r[0] for r in db.execute('SELECT DISTINCT archive_sha256 FROM cldr_zodiac_label WHERE inventory_id=?', (inventory,))]
     zodiac = extract_zodiac(database, inventory)
     compiled = (ROOT / 'lib/search/zodiac-labels.ts').read_text().split(' = ', 1)[1].strip().removesuffix(';')
@@ -86,7 +90,7 @@ def count_inventory(database, validation, gsc):
     if observed.get('hasMore') is not False:
         raise ValueError('Expected complete query-page export')
     measured_pairs = {(r['keys'][0], urlsplit(r['keys'][1]).path) for r in observed['rows']}
-    if not anchored_aliases <= measured_pairs:
+    if not (anchored_aliases | measured_navigation) <= measured_pairs:
         raise ValueError('Expected a first-party query/page observation for each measured answer alias')
     return {
         'inventory': inventory, 'applicationSourceGitRevision': revision,
@@ -111,6 +115,7 @@ def count_inventory(database, validation, gsc):
         'firstPartyMeasurements': {'start': observed['startDate'], 'end': observed['endDate'], 'queryPageRows': len(observed['rows']),
                                    'distinctObservedPhrases': len({row['keys'][0] for row in observed['rows']}),
                                    'observedQueryPagePairsBoundToExactFaqFragments': len(anchored_aliases),
+                                   'observedQueryPagePairsBoundToNavigation': len(measured_navigation),
                                    'includedAsAdditionalCandidates': 0},
     }
 

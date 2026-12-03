@@ -48,7 +48,9 @@ console.log(JSON.stringify({ localCanonicalPages: pages.size, exactDestinationHa
 
 
 async function verifyGuideAliases() {
-  for (const alias of inventory.guideAliases) {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const active = inventory.guideAliases.filter(alias => !alias.validFrom || (alias.validFrom <= today && today <= alias.validThrough));
+  for (const alias of active) {
     const result = await html("/search?q=" + encodeURIComponent(alias.text));
     const links = result.querySelectorAll("[data-search-results] a").map(item => item.getAttribute("href"));
     assert.ok(links.includes(alias.path), alias.text);
@@ -56,5 +58,5 @@ async function verifyGuideAliases() {
   const calendar = await html("/puja-calendar");
   const link = calendar.querySelector('a[href^="#observance-"]');
   assert.ok(link && calendar.getElementById(link.getAttribute("href").slice(1)));
-  console.log(JSON.stringify({ sourceAliasesWithHttpResults: inventory.guideAliases.length, nextObservanceAnchor: "pass" }));
+  console.log(JSON.stringify({ sourceAliasesWithHttpResults: active.length, nextObservanceAnchor: "pass" }));
 }

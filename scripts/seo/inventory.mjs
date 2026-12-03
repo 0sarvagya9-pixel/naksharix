@@ -508,6 +508,15 @@ for (const guide of publicSearchGuides) {
     guideAliases.push({ topic: topic.id, locale: queryLocale, pageLocale, path: guide.href, text: term });
   }
 }
+const measuredNavigationFile = "lib/search/measured-navigation.ts";
+const { measuredNavigation } = data(measuredNavigationFile);
+for (const { text, locale, path: route, validFrom, validThrough } of measuredNavigation) {
+  const pageLocale = route.startsWith("/hi/") ? "hi" : "en";
+  const topic = articleTargets.get(pageLocale + ":" + route);
+  if (!topic) throw new Error("Measured search destination missing: " + route);
+  addCandidate(topic, locale, text, "onsite_alias", "navigational", measuredNavigationFile);
+  guideAliases.push({ topic: topic.id, locale, pageLocale, path: route, text, ...(validFrom ? { validFrom, validThrough } : {}) });
+}
 const matchingIntentFile = "lib/search/matching-input-intents.ts";
 if (existsSync(path.join(root, matchingIntentFile))) {
   const { matchingInputIntents } = data(matchingIntentFile);

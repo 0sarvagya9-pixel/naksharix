@@ -3,6 +3,7 @@ import { AppState, Platform } from "react-native";
 import * as SecureStore from "expo-secure-store";
 import { accountExplore } from "./account-explore-copy";
 import { mobileWords } from "./mobile-copy";
+import { loadRegionalPreview, regionalPreviewRequest } from "./regional-preview";
 
 import { mobileRequest, onMobileSessionChange, savedAccessToken } from "../auth/mobile-session";
 import { AppLanguageSync, type AppLocale, type PreferenceState } from "./language-sync";
@@ -10,6 +11,10 @@ export type { AppLocale } from "./language-sync";
 export const appLanguages = { en: "English", hi: "हिन्दी", hinglish: "Hinglish" } as const;
 const storageKey = "naksharix-mobile-ui-language";
 const strings = new Map<string, readonly [string,string,string]>([...Object.values(accountExplore), ...Object.values(mobileWords)].map(row => [row[0], row]));
+
+// Expo inlines public variables. The dev gate keeps regional selection out of release builds.
+const regionalRequest = typeof __DEV__ !== "undefined" && __DEV__ ? regionalPreviewRequest(true,
+  process.env.EXPO_PUBLIC_LOCALIZATION_PREVIEW_LOCALE, process.env.EXPO_PUBLIC_LOCALIZATION_PREVIEW_ORIGIN) : undefined;
 
 function deviceLocale(): AppLocale {
   try {
@@ -42,6 +47,17 @@ export function AppLanguageProvider({ children }: {children: ReactNode}) {
     read:async token=>(await mobileRequest<{locale:unknown}>(preferencePath,{token})).locale,
     write:async(token,value)=>(await mobileRequest<{locale:unknown}>(preferencePath,{method:"PATCH",token,body:{preferredUiLocale:value}})).locale
   }));
+  const [regional, setRegional] = useState<ReadonlyMap<string, string>>(() => new Map());
+  useEffect(() => {
+    if (!regionalRequest) return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    void loadRegionalPreview(regionalRequest, controller.signal, strings)
+      .then(rows => { if (!controller.signal.aborted) setRegional(rows); })
+      .catch(() => {})
+      .finally(() => clearTimeout(timeout));
+    return () => { clearTimeout(timeout); controller.abort(); };
+  }, []);
   const snapshot=useSyncExternalStore(sync.subscribe,sync.snapshot,sync.snapshot);
   useEffect(()=>{
     const stop=sync.start();
@@ -50,8 +66,9 @@ export function AppLanguageProvider({ children }: {children: ReactNode}) {
   },[sync]);
   const value=useMemo(()=>({
     ...snapshot,setLocale:sync.select,refreshAccountLanguage:sync.refresh,useAccountLanguage:sync.useAccountDefault,
-    text:(english:string)=>strings.get(english)?.[snapshot.locale==="hi"?1:snapshot.locale==="hinglish"?2:0]??english
-  }),[snapshot,sync]);
+    text:(english:string)=>regionalRequest ? regional.get(english) ?? english
+      : strings.get(english)?.[snapshot.locale==="hi"?1:snapshot.locale==="hinglish"?2:0]??english
+  }),[snapshot,sync,regional]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 
