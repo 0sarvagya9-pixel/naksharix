@@ -1,5 +1,6 @@
 /** Run against a disposable local DB seeded with the verified search migrations. */
 import assert from "node:assert/strict";
+import * as globalLanguages from "../../lib/global-languages.mjs";
 import { createRequire } from "node:module";
 import { PrismaClient } from "@prisma/client";
 import { sourceLoader } from "../qa-browser-module-loader.mjs";
@@ -14,7 +15,7 @@ const pages = ["/astrology", "/hi/about"];
 let language = "en";
 const load = sourceLoader({
   "server-only": {}, "@/lib/db": { prisma: db }, "@/lib/seo": { seo: () => ({}) },
-  "@/lib/global-languages.mjs": { resolveRegionalLanguage: () => ({ active: language, suggested: language }) },
+  "@/lib/global-languages.mjs": { ...globalLanguages, resolveRegionalLanguage: () => ({ active: language, suggested: language }) },
   "@/app/sitemap": async () => pages.map(path => ({ url: "https://www.naksharix.com" + path })),
   "@/lib/shop/catalogue-store": { getShopCatalogue: async () => ({ products: [], storageReady: true }) },
   "@/lib/search/preview-answers": { translatedSearchPreview: async () => null },
