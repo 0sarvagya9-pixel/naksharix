@@ -3,6 +3,8 @@ import { isAiAstrologerReady } from "@/lib/ai/feature-status";
 import { env } from "@/lib/env";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
 
+export const dynamic = "force-dynamic";
+
 export default function robots(): MetadataRoute.Robots {
   const aiReady = isAiAstrologerReady();
   const seoOrigin = canonicalSeoOrigin(env.NEXT_PUBLIC_APP_URL);

@@ -151,6 +151,51 @@ export function AskAiAstroWidget() {
     return () => document.removeEventListener("focusin", onFocus);
   }, [open]);
 
+  // A report's sticky purchase action must remain clickable as it enters or leaves
+  // the viewport. Measure its actual box so translations and text zoom can wrap.
+  useEffect(() => {
+    const root = rootRef.current, launcher = launcherRef.current;
+    if (open || section !== "reports" || !subSection || !root || !launcher) return;
+    let lift = 0, frame = 0;
+    let observedBar: Element | null = null;
+    const observer = new ResizeObserver(schedule);
+
+    function measure() {
+      frame = 0;
+      const bar = document.querySelector("[data-report-mobile-action]");
+      if (bar !== observedBar) {
+        if (observedBar) observer.unobserve(observedBar);
+        if (bar) observer.observe(bar);
+        observedBar = bar;
+      }
+      const action = bar?.getBoundingClientRect();
+      const box = launcher!.getBoundingClientRect();
+      const bottom = box.bottom + lift, top = box.top + lift;
+      const overlaps = action && action.width > 0 && action.height > 0
+        && action.left < box.right && action.right > box.left
+        && action.bottom > top - 8 && action.top < bottom + 8;
+      const nextLift = overlaps ? Math.ceil(bottom - action.top + 8) : 0;
+      if (nextLift !== lift) {
+        lift = nextLift;
+        root!.style.translate = lift ? `0 -${lift}px` : "";
+      }
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(measure);
+    }
+    observer.observe(document.body);
+    document.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    measure();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      document.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      root.style.translate = "";
+    };
+  }, [pathname, section, subSection, open]);
+
   // Keep the panel inside the visual viewport when a mobile keyboard appears.
   useEffect(() => {
     const root = rootRef.current;

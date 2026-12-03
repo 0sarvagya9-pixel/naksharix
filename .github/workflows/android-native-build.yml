@@ -107,6 +107,9 @@ jobs:
       - name: Install native dependencies
         working-directory: mobile-app
         run: npm ci --no-audit --no-fund
+      - name: Verify Expo SDK 54 compatibility with patched tar 8
+        working-directory: mobile-app
+        run: node scripts/expo-tar8-compat.cjs
       - name: Generate Expo Android native project
         working-directory: mobile-app
         run: npx expo prebuild --platform android --clean --no-install
