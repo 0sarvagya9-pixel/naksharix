@@ -50,3 +50,29 @@ for (const [route, october] of [["/hi/yearly-horoscope-2027", "अक्टू�
     await expect(page.locator("main")).toHaveCount(1);
   });
 }
+
+test("a Tarot search opens the specific card disclosure across client navigation", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "naksharix-language", value: "en", url: baseURL! }]);
+  await page.goto("/search?q=tarot+the+fool+reversed");
+  const result = page.locator("[data-search-results] a").first();
+  await expect(result).toHaveAttribute("href", "/tarot#tarot-card-the-fool");
+  await expect(result).toContainText("Which risk deserves a closer look before you begin?");
+  await result.click();
+  await expect(page).toHaveURL(/\/tarot#tarot-card-the-fool$/);
+  const definition = page.locator("#tarot-card-the-fool");
+  await expect(definition).toBeFocused();
+  await expect(definition).toBeInViewport();
+  await expect(definition.getByText("Which risk deserves a closer look before you begin?", { exact: true })).toBeVisible();
+});
+
+test("a festival date link opens its month and focuses the observance", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/festival-calendar");
+  const target = page.locator("details:not([open]) h3[id^=observance-]").first();
+  test.skip(await target.count() === 0, "This calendar window contains no collapsed future dates.");
+  const id = await target.getAttribute("id");
+  await page.evaluate(id => { window.location.hash = id!; }, id);
+  const heading = page.locator(`#${id}`);
+  await expect(heading).toBeFocused();
+  await expect(heading).toBeInViewport();
+});

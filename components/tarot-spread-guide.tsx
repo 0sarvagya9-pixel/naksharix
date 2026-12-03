@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { RevealDetailsFragment } from "@/components/reveal-details-fragment";
 import { EditorialServiceBanner } from "@/components/home/editorial-service-banner";
 import { useLanguage } from "@/components/language-provider";
 import { tarotDisplayLocale, tarotLang, tarotReferenceCards, tarotSpanishLabels } from "@/lib/astrology/tarot-reading";
@@ -59,6 +60,7 @@ export function TarotSpreadGuide() {
   const {copy,display,lang,tr}=useGuide();
   const orientation = (key: "upright" | "reversed") => display === "es" ? tarotSpanishLabels[key] : tr(key);
   return <section aria-labelledby="tarot-spread-guide" lang={lang} className="mx-auto mb-12 max-w-6xl px-4 sm:px-6">
+    <RevealDetailsFragment idPrefix="tarot-card-" />
     <div className="rounded-3xl border border-[#e7cda3] nx-surface-panel p-5 nx-copy sm:p-8">
       <h2 id="tarot-spread-guide" className="font-cinzel text-2xl font-bold nx-accent-copy">{copy.title}</h2>
       <p className="mt-4 max-w-4xl leading-7 nx-muted-copy">{copy.steps}</p>

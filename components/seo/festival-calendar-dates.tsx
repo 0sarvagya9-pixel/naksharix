@@ -1,3 +1,4 @@
+import { RevealDetailsFragment } from "@/components/reveal-details-fragment";
 import type { PujaObservance } from "@/lib/puja/observances";
 import { festivalHindi, seasonalDateLabel } from "@/lib/seo-seasonal";
 
@@ -9,7 +10,7 @@ function FestivalDates({ events, locale }: { events: readonly PujaObservance[]; 
     {events.map(event => {
       const name = hi ? festivalHindi[event.name] : event.name;
       return <article key={event.id} className="rounded-xl border border-[#e8d5bb] bg-white p-4">
-        <h3 id={`observance-${event.id}`} lang={name ? locale : "en"} className="scroll-mt-24 font-semibold text-[#70283d]">{name || event.name}</h3>
+        <h3 id={`observance-${event.id}`} tabIndex={-1} lang={name ? locale : "en"} className="scroll-mt-24 font-semibold text-[#70283d]">{name || event.name}</h3>
         <time dateTime={event.date} className="mt-2 block">{seasonalDateLabel(event.date, locale)}</time>
         <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#70283d] underline underline-offset-4">{hi ? "तिथि का स्रोत" : "Date source"}</a>
       </article>;
@@ -31,6 +32,7 @@ export function FestivalCalendarDates({ events, locale }: { events: readonly Puj
   const formatter = new Intl.DateTimeFormat(hi ? "hi-IN" : "en-IN", { month: "long", year: "numeric", timeZone: "UTC" });
 
   return <>
+    <RevealDetailsFragment idPrefix="observance-" />
     <FestivalDates events={events.slice(0, 24)} locale={locale} />
     {months.size > 0 && <div className="mt-6 space-y-2">
       <h3 className="font-semibold">{hi ? "आगे की तिथियाँ, महीने के अनुसार" : "Later dates by month"}</h3>

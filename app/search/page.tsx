@@ -7,12 +7,13 @@ import { Section } from "@/components/section";
 import { seo } from "@/lib/seo";
 import { resolveRegionalLanguage } from "@/lib/global-languages.mjs";
 import sitemap from "@/app/sitemap";
-import { publishedSearchEntries, verifiedSearchDocuments } from "@/lib/search/verified-placements";
+import { publishedSearchEntries, searchPublishedDocuments, verifiedSearchDocuments } from "@/lib/search/verified-placements";
 import { getShopCatalogue } from "@/lib/shop/catalogue-store";
 import { publicSearchCatalogue, publicSearchTools } from "@/lib/search/public-catalogue";
 import { resolveCoreLanguagePreview } from "@/lib/localization/preview";
 import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
 import { moonPhaseAnswers } from "@/lib/search/moon-phase-answers";
+import { tarotCardAnswers } from "@/lib/search/tarot-card-answers";
 import { festivalAnswers } from "@/lib/search/festival-answers";
 import { zodiacSearchPath } from "@/lib/search/zodiac-lookup";
 import { translatedSearchPreview } from "@/lib/search/preview-answers";
@@ -42,16 +43,17 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     savedPreview: cookieStore.get("naksharix-preview-language")?.value,
   });
   const searchLanguage = preview?.code ?? suggested;
-  const localAnswers = [...searchAnswerPassages(query), ...matchingInputAnswers(query, locale),
+  const localAnswers = [...tarotCardAnswers(query, locale, preview?.code), ...searchAnswerPassages(query), ...matchingInputAnswers(query, locale),
     ...moonPhaseAnswers(query, searchLanguage, previewEnabled), ...festivalAnswers(query, searchLanguage, previewEnabled)];
   const [catalogue, placements, translated] = query ? await Promise.all([
     getShopCatalogue().catch(() => ({ products: [], storageReady: false })),
     verifiedSearchDocuments(query, locale),
     localAnswers.length ? null : translatedSearchPreview(query, searchLanguage),
   ]) : [null, [], null];
+  const getPublicPaths = async () => new Set((await sitemap()).map(entry => new URL(entry.url).pathname));
   const entries = query ? await publishedSearchEntries(
     publicSearchCatalogue(catalogue?.storageReady ? catalogue.products : []), placements,
-    async () => new Set((await sitemap()).map(entry => new URL(entry.url).pathname)),
+    getPublicPaths,
   ) : [];
   const placedPaths = new Set(placements.map(row => row.path));
   const observedPath = measuredNavigationPath(query);
@@ -61,7 +63,10 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   if (translated?.cataloguePath) placedPaths.add(translated.cataloguePath);
   const passages = localAnswers.length ? localAnswers : translated?.answers ?? [];
   const answeredPaths = new Set(passages.map(passage => passage.path));
-  const results = query ? searchPublicEntries(entries, query, locale, placedPaths).filter(entry => !answeredPaths.has(entry.href)) : publicSearchTools.slice(0, 6);
+  let results = query ? searchPublicEntries(entries, query, locale, placedPaths).filter(entry => !answeredPaths.has(entry.href)) : publicSearchTools.slice(0, 6);
+  if (query && !results.length && !passages.length) {
+    results = await searchPublishedDocuments(query, locale, entries, getPublicPaths);
+  }
   return (
     <div className="star-field">
       <Section>

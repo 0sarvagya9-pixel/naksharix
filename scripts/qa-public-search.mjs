@@ -184,6 +184,25 @@ test("sign-qualified CLDR keywords preserve language selection and the preview g
   assert.equal(zodiacSearchPath("bürcü", "az", true), undefined);
   assert.equal(zodiacSearchPath("তুলারাশি", "en", true), undefined);
 });
+const { observanceTitles } = load(path.join(root, "lib/search/observance-titles.ts"));
+const { festivalAnswers } = load(path.join(root, "lib/search/festival-answers.ts"));
+const { nextTwoYearsPujaCalendar } = load(path.join(root, "lib/puja/observances.ts"));
+test("sourced festival titles reach a dated entry in the visible calendar and expire with it", () => {
+  const now = new Date("2026-12-04T06:00:00Z");
+  const {events} = nextTwoYearsPujaCalendar(now);
+  for (const [locale, aliases] of Object.entries(observanceTitles)) {
+    for (const [title, name] of aliases) {
+      const event = events.find(row => row.name === name);
+      assert.ok(event, name);
+      const [answer] = festivalAnswers(title, locale, true, now);
+      assert.equal(answer.href, (locale === "hi" ? "/hi" : "") + "/festival-calendar#observance-" + event.id);
+      assert.equal(answer.locale, locale === "hi" ? "hi" : "en");
+      assert.deepEqual(festivalAnswers(title, locale, true, new Date("2040-01-01T12:00:00Z")), []);
+      if (locale !== "hi" && locale !== "en") assert.deepEqual(festivalAnswers(title, locale, false, now), []);
+    }
+  }
+  assert.deepEqual(festivalAnswers("unlisted community festival", "en", true, now), []);
+});
 const { searchAnswerPassages } = load(path.join(root, "lib/search/answer-passages.ts"));
 const { chartTermExamples } = load(path.join(root, "lib/blog-content.ts"));
 const { answerAnchor } = load(path.join(root, "lib/search/answer-anchor.ts"));

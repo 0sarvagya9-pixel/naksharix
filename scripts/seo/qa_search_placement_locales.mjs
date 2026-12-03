@@ -59,7 +59,60 @@ try {
       rendered++;
     }
   }
-  console.log(JSON.stringify({ verifiedPlacements: retained.length, distinctTerms: byTerm.size, lookups, rendered }));
+  // Isolated, synthetic metadata exercises the SQL ranker, publication gate and
+  // actual translation mapping. Roll the fixture back, including on success.
+  const rollback = new Error("Discard document retrieval fixture");
+  let documentChecks = 0;
+  await assert.rejects(db.$transaction(async tx => {
+    const { searchPublishedDocuments } = sourceLoader({
+      "server-only": {}, "@/lib/db": { prisma: tx },
+    })("lib/search/verified-placements.ts");
+    const english = "/kundli-matching", hindi = "/hi/kundli-milan";
+    const withheld = "/qa-private-compass", stale = "/qa-stale-compass", product = "/shop/qa-compass";
+    const publicPaths = new Set([english, hindi, stale, product]);
+    for (const path of [english, hindi, withheld, stale, product]) {
+      const source = { runId: "qa-compass", pageHash: "qa", checkedAt: new Date(0) };
+      await tx.publicSearchSource.upsert({ where: { path }, create: { path, ...source }, update: source });
+      const document = {
+        runId: path === stale ? "qa-previous" : source.runId,
+        locale: path === hindi ? "hi" : "en",
+        title: path === hindi ? "दिशा मापक" : "Amber compass calibration manual",
+        summary: path === hindi ? "दिशाओं की संदर्भ पुस्तिका।" : "Read the calibration procedure for amber compasses.",
+        domHash: "qa",
+      };
+      await tx.publicSearchDocument.upsert({ where: { path }, create: { path, ...document }, update: document });
+    }
+    const catalogue = [{ href: english, category: "tool", calculator: { names: ["amber compass"] } }];
+    const find = async (query, paths = publicPaths) =>
+      (await searchPublishedDocuments(query, "en", catalogue, async () => paths)).map(entry => entry.href);
+    for (const [query, expected] of [
+      ["amber compass calibration", [english]],
+      ["amber compass in Hindi", [hindi]],
+      ["amber compass in English", [english]],
+      ["open amber compass in Hindi", [hindi]],
+      ["open free amber compass in Hindi", []],
+      ["open amber telescope in Hindi", []],
+      ["amber compass in Hindi in English", []],
+      ["amber compass 2079", []],
+      ["amber compass offbrandwidget", []],
+      ["amber compass without calibration", []],
+      ["amber compass only with foil", []],
+      ["the to of", []],
+      ["calibration", []],
+    ]) {
+      assert.deepEqual(await find(query), expected);
+      documentChecks++;
+    }
+    assert.deepEqual(await find("amber compass in Hindi", new Set([english])), []);
+    assert.deepEqual(await searchPublishedDocuments("amber compass", "en", [], async () => { throw Error("Unavailable"); }), []);
+    const offline = sourceLoader({ "server-only": {}, "@/lib/db": { prisma: {
+      $queryRaw: async () => { throw Error("Unavailable"); },
+    } } })("lib/search/verified-placements.ts");
+    assert.deepEqual(await offline.searchPublishedDocuments("amber compass", "en", [], async () => publicPaths), []);
+    documentChecks += 3;
+    throw rollback;
+  }), error => error === rollback);
+  console.log(JSON.stringify({ verifiedPlacements: retained.length, distinctTerms: byTerm.size, lookups, rendered, documentChecks }));
 } finally {
   await db.$disconnect();
 }
