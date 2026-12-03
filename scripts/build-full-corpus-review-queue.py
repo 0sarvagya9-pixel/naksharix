@@ -68,7 +68,12 @@ def build(corpus_file,packs_dir,out):
                 uid=u["id"];source_sha=u["sourceSha256"];entry=entries.get(uid);conflict=conflicts.get(uid)
                 if entry is not None:
                     assert entry["sourceSha256"]==source_sha and isinstance(entry["text"],str) and entry["text"].strip()
-                    assert entry["reviewStatus"] in {"SOURCE","DRAFT_NATIVE_REVIEW_REQUIRED","MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
+                    status=entry["reviewStatus"]
+                    assert status in {"SOURCE","DRAFT_NATIVE_REVIEW_REQUIRED","MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED",
+                                      "IMMUTABLE_SOURCE_LITERAL","RETAINED_DISPLAY_TERM"}, (code,uid,status)
+                    if status=="SOURCE":assert code=="en" and entry["text"]==u["source"]
+                    if status=="IMMUTABLE_SOURCE_LITERAL":assert entry["text"]==u["source"]
+                    if status=="RETAINED_DISPLAY_TERM":assert code=="hinglish" and entry["text"].casefold()==u["source"].casefold()
                 if conflict is not None:
                     assert conflict["sourceSha256"]==source_sha
                     assert isinstance(conflict["candidates"],list) and conflict["candidates"]
@@ -76,7 +81,7 @@ def build(corpus_file,packs_dir,out):
                 if conflict is not None:
                     state="SELECTED_WITH_CONFLICT" if entry else "MISSING_WITH_CONFLICT"
                 elif entry:
-                    state="SOURCE_REFERENCE_ONLY" if code=="en" else "DRAFT_NATIVE_REVIEW_REQUIRED"
+                    state=("SOURCE_REFERENCE_ONLY" if code=="en" else "IMMUTABLE_LITERAL_REVIEW" if entry["reviewStatus"]=="IMMUTABLE_SOURCE_LITERAL" else "RETAINED_DISPLAY_TERM_REVIEW" if entry["reviewStatus"]=="RETAINED_DISPLAY_TERM" else "DRAFT_NATIVE_REVIEW_REQUIRED")
                 else:state="MISSING_NO_CANDIDATE"
                 row={"id":uid,"sourceSha256":source_sha,"domain":u["reviewDomain"],"state":state,
                      "decision":"PENDING","independentReview":False}
@@ -103,7 +108,7 @@ def build(corpus_file,packs_dir,out):
                           "queueFile":dst.name,"queueSha256":mt.sha_file(dst),"counts":dict(counts),
                           "domainCounts":{k:dict(v) for k,v in domains.items()},
                           "nativeReviewPassed":0,"releaseAuthorized":False})
-    selected=totals["SOURCE_REFERENCE_ONLY"]+totals["DRAFT_NATIVE_REVIEW_REQUIRED"]+totals["SELECTED_WITH_CONFLICT"]
+    selected=sum(totals[k] for k in ("SOURCE_REFERENCE_ONLY","DRAFT_NATIVE_REVIEW_REQUIRED","SELECTED_WITH_CONFLICT","IMMUTABLE_LITERAL_REVIEW","RETAINED_DISPLAY_TERM_REVIEW"))
     missing=totals["MISSING_NO_CANDIDATE"]+totals["MISSING_WITH_CONFLICT"]
     conflicts=totals["SELECTED_WITH_CONFLICT"]+totals["MISSING_WITH_CONFLICT"]
     assert sum(totals.values())==len(units)*len(codes)
@@ -131,6 +136,17 @@ def self_test():
         mt.write(packs/"fr.json",pack);mt.write(packs/"coverage.json",coverage)
         result=build(root/"corpus.json",packs,root/"queue")
         assert result["rows"]==2 and result["counts"]=={"SELECTED_WITH_CONFLICT":1,"MISSING_NO_CANDIDATE":1}
+        # Exact known immutable literals are kept distinct from translated drafts.
+        pack["entries"]["core.help"]={"sourceSha256":units[1]["sourceSha256"],"text":"Help","reviewStatus":"IMMUTABLE_SOURCE_LITERAL"}
+        pack["missingIds"]=[];coverage["draftEntries"]=2;coverage["missing"]=0
+        coverage["coverage"][0].update(draftEntries=2,missing=0)
+        mt.write(packs/"fr.json",pack);mt.write(packs/"coverage.json",coverage)
+        assert build(root/"corpus.json",packs,root/"literal")["counts"]["IMMUTABLE_LITERAL_REVIEW"]==1
+        pack["entries"]["core.help"]["reviewStatus"]="APPROVED";mt.write(packs/"fr.json",pack)
+        try:build(root/"corpus.json",packs,root/"fake-approval")
+        except AssertionError:pass
+        else:raise AssertionError("Fabricated review was accepted")
+        pack["entries"]["core.help"]["reviewStatus"]="IMMUTABLE_SOURCE_LITERAL"
         pack["conflicts"]["payment.pending"]["sourceSha256"]="bad";mt.write(packs/"fr.json",pack)
         try:build(root/"corpus.json",packs,root/"bad")
         except AssertionError:pass

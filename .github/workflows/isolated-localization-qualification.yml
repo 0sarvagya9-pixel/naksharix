@@ -58,7 +58,8 @@ jobs:
           retention-days: 14
           if-no-files-found: error
   regional-model-preflight:
-    if: github.ref_name == 'research/localization-qualification-20261203'
+    # Reuse the completed model receipt for review-queue-only repairs.
+    if: github.ref_name == 'research/localization-qualification-20261203' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.added, 'scripts/qualification-regional-model.py') || contains(github.event.head_commit.modified, 'scripts/qualification-regional-model.py'))
     runs-on: ubuntu-latest
     timeout-minutes: 18
     env:
