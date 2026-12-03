@@ -57,6 +57,12 @@ jobs:
           console.log('BACKUP_SOURCE_DIRECT_TLS_HOST_GUARD=PASS;OWNER_RECIPIENT_CONFIGURED=YES');
           NODE
 
+      - name: Check out the recovery verifier from this workflow revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/ops
+
       - name: Install age encryption utility
         shell: bash
         run: |
@@ -88,12 +94,14 @@ jobs:
           mkdir -p encrypted-backup
           # A second recipient is used only to test decryption on this runner.
           # The OWNER recipient remains necessary for recovering the archive later.
+          mkdir -m 700 "$RUNNER_TEMP/recovery-proof"
           docker run --rm --network host \
             --env BACKUP_DATABASE_URL --env PGOPTIONS \
-            postgres:17-alpine sh -ec '
-              test "$(psql "$BACKUP_DATABASE_URL" -Atqc "SHOW transaction_read_only")" = on
-              exec pg_dump --dbname="$BACKUP_DATABASE_URL" --format=custom --no-owner --no-privileges
-            ' | age -r "$BACKUP_AGE_RECIPIENT" -r "$NAKSHARIX_VERIFY_RECIPIENT" \
+            --user "$(id -u):$(id -g)" \
+            --volume "$PWD/scripts/ops:/proof:ro" \
+            --volume "$RUNNER_TEMP/recovery-proof:/receipt" \
+            postgres:17-alpine bash /proof/stream-verified-backup.sh /receipt |
+            age -r "$BACKUP_AGE_RECIPIENT" -r "$NAKSHARIX_VERIFY_RECIPIENT" \
                 -o encrypted-backup/naksharix.dump.age
           test -s encrypted-backup/naksharix.dump.age
           grep -aq '^age-encryption.org/v1' encrypted-backup/naksharix.dump.age
@@ -104,7 +112,8 @@ jobs:
         run: |
           set -euo pipefail
           docker run -d --name naksharix-recovery-proof \
-            --env POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine >/dev/null
+            --env POSTGRES_HOST_AUTH_METHOD=trust \
+            --volume "$PWD/scripts/ops:/proof:ro" postgres:17-alpine >/dev/null
           # The official PostgreSQL image briefly opens a temporary UNIX-socket
           # server during initialization, then stops it before starting the
           # final TCP postmaster. A socket-only pg_isready can pass too early.
@@ -139,6 +148,24 @@ jobs:
             echo "::error::Isolated restore failed minimum schema completeness checks."
             exit 1
           fi
+          # Historical minima remain in force. Qualify all application schemas, objects
+          # and row values against the exact source snapshot used by this dump.
+          docker exec -i naksharix-recovery-proof psql -X -qAt -v ON_ERROR_STOP=1 \
+            -h 127.0.0.1 -U postgres -d postgres < scripts/ops/recovery-manifest.sql |
+            sha256sum | cut -d' ' -f1 > "$RUNNER_TEMP/recovery-proof/restored.sha256"
+          cmp --silent "$RUNNER_TEMP/recovery-proof/source.sha256" "$RUNNER_TEMP/recovery-proof/restored.sha256"
+          # Sequence values are not MVCC snapshots. Compare them to the sequence
+          # SET entries from the exact verified ciphertext, including is_called.
+          for phase in index compare; do
+            age --decrypt --identity "$RUNNER_TEMP/naksharix-restore-verifier.agekey" \
+              encrypted-backup/naksharix.dump.age |
+              docker exec -i -e PGHOST=127.0.0.1 -e PGUSER=postgres -e PGDATABASE=postgres \
+                naksharix-recovery-proof bash /proof/verify-restored-sequences.sh "$phase" /tmp
+          done
+          marketing=$(docker exec naksharix-recovery-proof psql -X -qAt -h 127.0.0.1 -U postgres \
+            -d postgres -c "SELECT count(*) FROM pg_tables WHERE schemaname='nx_marketing'")
+          test "$marketing" -gt 0
+          echo "ALL_SCHEMA_AND_ROW_DIGEST_MATCH=YES;MARKETING_TABLES=$marketing"
           echo "RESTORE_FROM_ENCRYPTED_ARCHIVE=PASS;SCHEMA_COUNTS=$tables/$indexes/$foreign_keys"
           echo "NAKSHARIX_VERIFIED_RESTORE=YES" >> "$GITHUB_ENV"
 

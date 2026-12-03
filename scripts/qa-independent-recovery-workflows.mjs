@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 
 const backup=readFileSync(".github/workflows/free-encrypted-db-backup.yml","utf8");
+const exporter=readFileSync("scripts/ops/stream-verified-backup.sh","utf8");
 const watch=readFileSync(".github/workflows/encrypted-recovery-watch.yml","utf8");
 
 // Never automatically export customer data simply because a workflow changed.
@@ -24,8 +25,12 @@ assert.ok(!backup.includes("AGE-SECRET-KEY-"),
 assert.match(backup,/EXPECTED_SOURCE_HOST: ep-royal-glitter-aqy6jkqz\.c-8\.us-east-1\.aws\.neon\.tech/);
 assert.match(backup,/BACKUP_SOURCE_DIRECT_TLS_HOST_GUARD=PASS/);
 assert.match(backup,/PGOPTIONS: -c default_transaction_read_only=on/);
-assert.match(backup,/SHOW transaction_read_only/);
-assert.match(backup,/--format=custom --no-owner --no-privileges/);
+assert.match(backup,/bash \/proof\/stream-verified-backup\.sh/);
+assert.match(exporter,/SHOW transaction_read_only/);
+assert.match(exporter,/SELECT pg_export_snapshot\(\)/);
+assert.match(exporter,/--snapshot="\$snapshot"/);
+assert.match(backup,/compare; do[\s\S]*verify-restored-sequences\.sh/);
+assert.match(exporter,/--format=custom --no-owner --no-privileges/);
 assert.match(backup,/age -r "\$BACKUP_AGE_RECIPIENT" -r "\$NAKSHARIX_VERIFY_RECIPIENT"/);
 assert.match(backup,/age --decrypt --identity/);
 assert.match(backup,/pg_restore[\s\S]{0,200}--exit-on-error/);
@@ -39,7 +44,7 @@ assert.match(backup,/if: env\.NAKSHARIX_VERIFIED_RESTORE == 'YES'/);
 assert.match(backup,/shred -u/);
 assert.ok(backup.indexOf("age --decrypt --identity") < backup.indexOf("actions/upload-artifact@v4"),
   "Artifact must be uploaded only AFTER a real ciphertext decrypt and independent restore.");
-assert.ok(!backup.includes("--schema-only") && !backup.includes("BACKUP_ENCRYPTION_KEY"),
+assert.ok(!exporter.includes("--schema") && !backup.includes("--schema-only") && !backup.includes("BACKUP_ENCRYPTION_KEY"),
   "Backing up the schema alone or copying Vercel private encryption key is prohibited.");
 assert.ok(!backup.includes("actions/download-artifact"),
   "Encrypted backup must be produced from the live direct read-only source, not a fixture.");
