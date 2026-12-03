@@ -13,6 +13,9 @@ assert.deepEqual([...indicTargets].sort(),inScopeLanguageRegistry.filter(x=>x.gr
 assert.ok(deferredLanguageCodes.every(x=>!codes.includes(x)));
 const arg=name=>{const i=process.argv.indexOf(name);return i<0?undefined:process.argv[i+1];};
 const coveragePath=arg("--coverage"),corpusPath=arg("--corpus");
+const continuation=JSON.parse(fs.readFileSync(new URL("../.github/localization/continue.json",import.meta.url),"utf8"));
+const standardShardSize=Number(arg("--standard-shard-size")??continuation.standardShardSize??2);
+assert.ok([1,2].includes(standardShardSize),"Standard shard size must be one or two locales");
 const modelBlocked=new Set((arg("--blocked-model-locales")??"").split(",").filter(Boolean));
 assert.ok([...modelBlocked].every(code=>codes.includes(code)&&!special.has(code)),"Blocked model locale must be an in-scope standard locale");
 assert.equal(Boolean(coveragePath),Boolean(corpusPath),"Supply coverage and corpus together");
@@ -58,10 +61,10 @@ const byGap=(a,b)=>(inferableMissing(b.code)??0)-(inferableMissing(a.code)??0)||
 const standard=inScopeLanguageRegistry.filter(x=>!special.has(x.code)&&needsInference(x.code)).sort(byGap);
 const indic=inScopeLanguageRegistry.filter(x=>indicTargets.has(x.code)&&needsInference(x.code)).sort(byGap);
 const shards=[];
-// Two locales per standard runner gives every incomplete locale a full 30-minute
-// inference budget. Stable names bind the cache to the actual locale pair.
-for(let i=0;i<standard.length;i+=2){
- const pair=standard.slice(i,i+2).map(x=>x.code);
+// Configurable one- or two-locale shards preserve bounded missing-only inference.
+// Single-locale shards give slow language pairs independent runtime budgets.
+for(let i=0;i<standard.length;i+=standardShardSize){
+ const pair=standard.slice(i,i+standardShardSize).map(x=>x.code);
  shards.push({shard:"bulk-"+pair.join("-"),locales:pair.join(",")});
 }
 const completedMachineLocales=codes.filter(code=>!authoredOnly.has(code)&&missing(code)===0);
