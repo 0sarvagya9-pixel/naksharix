@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {PrismaClient} from "@prisma/client";
+import htmlParser from "next/dist/compiled/node-html-parser/index.js";
 const db=new URL(process.env.DATABASE_URL||"postgresql://invalid/invalid");
 assert.ok(process.env.CI==="true"&&["localhost","127.0.0.1"].includes(db.hostname)&&db.port==="5432"&&db.pathname==="/naksharix","DISPOSABLE_DATABASE_ONLY");
 const base=new URL("http://127.0.0.1:3000");
@@ -18,21 +19,55 @@ async function readFeed(){
  ok((response.headers.get("cache-control")||"").includes("no-store"),"no stale cache");
  return {count:Number(response.headers.get("x-merchant-items")),xml:await response.text()};
 }
+function productSchema(html, slug) {
+ const element = htmlParser.parse(html).querySelector("script#shop-product-" + slug);
+ assert.ok(element, "Product JSON-LD missing from its actual page");
+ return JSON.parse(element.innerHTML);
+}
 let original=null,stored=false;
 try{
  original=await prisma.shopCatalogueSnapshot.findUnique({where:{id:key}});
  const first=fixture("merchant-qa-first",123400),second=fixture("merchant-qa-future",567800);
- await prisma.shopCatalogueSnapshot.upsert({where:{id:key},create:{id:key,products:[first],version:1,updatedBy:"merchant-feed-ci-fixture"},update:{products:[first],version:{increment:1},updatedBy:"merchant-feed-ci-fixture"}});
+ const organic = fixture("organic-qa-supplier-item", 90000);
+ delete organic.merchantListing;
+ second.merchantListing = {confirmed:true, identifiers:"assigned", brand:"Synthetic Maker", mpn:"QA-5678"};
+ await prisma.shopCatalogueSnapshot.upsert({where:{id:key},create:{id:key,products:[first,organic],version:1,updatedBy:"merchant-feed-ci-fixture"},update:{products:[first,organic],version:{increment:1},updatedBy:"merchant-feed-ci-fixture"}});
  stored=true;
  let feed=await readFeed();
  ok(feed.count===1&&feed.xml.includes("<g:id>merchant-qa-first</g:id>")&&feed.xml.includes("1234.00 INR"),"first actual saved catalogue");
  ok(!feed.xml.includes("merchant-qa-future")&&!feed.xml.includes("disposable-qa-proof")&&!feed.xml.includes("<g:shipping>"),"no future item/private evidence/shipping override");
+ const primary = fixture("merchant-qa-primary-proof", 82000);
+ const swapped = fixture("merchant-qa-other-photo", 74000);
+ const ownGallery = fixture("merchant-qa-gallery-proof", 72000);
+ const changedRights = fixture("merchant-qa-rights-mismatch", 88000);
+ const otherPhoto = "/images/naksharix-final-logo-symbol.png";
+ const photo = (url, evidenceUrl) => ({url, alt:"Synthetic test photo", imageRights:"OWNED", evidenceUrl});
+ primary.galleryImages = [photo(primary.imageUrl, "")];
+ swapped.galleryImages = [photo(otherPhoto, "")];
+ ownGallery.galleryImages = [photo(otherPhoto, "https://example.invalid/gallery-specific-qa-proof")];
+ changedRights.galleryImages = [{...photo(changedRights.imageUrl, ""), imageRights:"SUPPLIER_AUTHORIZED"}];
+ await prisma.shopCatalogueSnapshot.update({where:{id:key},data:{products:[primary,swapped,ownGallery,organic,changedRights],version:{increment:1}}});
+ const galleryFeed = await readFeed();
+ ok(!galleryFeed.xml.includes(swapped.id), "a different gallery image cannot borrow primary-photo rights evidence");
+ ok(!galleryFeed.xml.includes(changedRights.id), "a different rights declaration requires its own evidence");
+ ok(galleryFeed.count === 2 && galleryFeed.xml.includes(primary.id) && galleryFeed.xml.includes(ownGallery.id),
+   "matching primary and separately documented gallery photos retain eligibility");
+ const detail = await fetch(new URL("/shop/" + organic.slug, base));
+ ok(detail.status === 200, "unbranded organic listing is readable");
+ const organicSchema = productSchema(await detail.text(), organic.slug);
+ ok(organicSchema.offers.seller.name === "Naksharix", "organic listing identifies the seller");
+ ok(!Object.hasOwn(organicSchema, "brand"), "seller must never be inferred as the product manufacturer");
+ ok(!feed.xml.includes(organic.id), "organic product without a Merchant listing stays out of the feed");
  await prisma.shopCatalogueSnapshot.update({where:{id:key},data:{products:[first,second],version:{increment:1}}});
  feed=await readFeed();
  ok(feed.count===2&&feed.xml.includes("<g:id>merchant-qa-future</g:id>")&&feed.xml.includes("5678.00 INR"),"future saved product automatically appears");
  const page=await fetch(new URL("/shop/merchant-qa-future",base),{redirect:"manual",signal:AbortSignal.timeout(25000)});
  ok(page.status===200,"future product page HTTP 200");
  const body=await page.text();
+ const confirmedSchema = productSchema(body, second.slug);
+ ok(confirmedSchema.brand.name === "Synthetic Maker" && confirmedSchema.offers.seller.name === "Naksharix",
+   "confirmed product brand and store seller are retained independently");
+ ok(feed.xml.includes("<g:brand>Synthetic Maker</g:brand>"), "feed uses the same confirmed brand");
  ok(body.includes("In stock")&&body.includes("5678.00")&&body.includes("https://schema.org/InStock"),"landing content / actual feed price and availability schema");
  await prisma.shopCatalogueSnapshot.update({where:{id:key},data:{products:[{...first,status:"inactive",merchantListing:undefined},{...second,unitPricePaise:678900}],version:{increment:1}}});
  feed=await readFeed();

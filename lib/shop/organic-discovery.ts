@@ -11,11 +11,13 @@ import { referencePhotoForProduct } from "@/lib/shop/real-photo-seeds";
 export function eligibleProductImage(product: ShopProduct, canonicalOrigin: string): string | null {
   const preferred = product.galleryImages?.[0];
   const image = preferred?.url || product.imageUrl;
-  const rights = preferred?.imageRights || product.imageRights;
-  const evidence = preferred?.evidenceUrl || product.imageEvidenceUrl || "";
+  const samePrimaryPhoto = !preferred || (preferred.url === product.imageUrl
+    && (!preferred.imageRights || preferred.imageRights === product.imageRights));
+  const rights = preferred?.imageRights || (samePrimaryPhoto ? product.imageRights : undefined);
+  const evidence = preferred?.evidenceUrl || (samePrimaryPhoto ? product.imageEvidenceUrl : undefined);
   if (product.status !== "active" || !product.unitPricePaise || !Number.isSafeInteger(product.unitPricePaise)) return null;
   if (rights !== "OWNED" && rights !== "SUPPLIER_AUTHORIZED") return null;
-  if (!/^https:\/\//i.test(evidence)) return null;
+  if (!evidence || !/^https:\/\//i.test(evidence)) return null;
   if (!image || image === referencePhotoForProduct(product.id)?.url ||
     /(?:placeholder|illustration|fallback|reference)/i.test(image)) return null;
   if (/^https:\/\//i.test(image)) {
@@ -43,7 +45,6 @@ export function productDiscoverySchema(product: ShopProduct, canonicalOrigin: st
     description: product.longDescription.en,
     sku: product.id,
     image: [image],
-    brand: { "@type": "Brand", name: "Naksharix" },
     offers: {
       "@type": "Offer",
       url,

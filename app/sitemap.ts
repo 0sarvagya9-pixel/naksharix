@@ -11,6 +11,9 @@ import { indexableKundliGuideLanguages, kundliGuidePath } from "@/lib/kundli-edu
 import { getPujaLaunchState } from "@/lib/puja/launch-readiness";
 import { findKumbhEvent } from "@/lib/puja/service-catalogue";
 
+// Use the running site’s canonical origin and current publication settings.
+export const dynamic = "force-dynamic";
+
 // Paused Puja booking/detail pages intentionally return noindex or redirect to the
 // Coming Soon notice. They must not be offered as indexable sitemap entries.
 const staticRoutes = [

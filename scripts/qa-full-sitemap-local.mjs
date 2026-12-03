@@ -1,8 +1,18 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 const base="http://localhost:3000";
 const db=new URL(process.env.DATABASE_URL||"postgresql://invalid/invalid");
 assert.ok(process.env.CI==="true"&&["localhost","127.0.0.1"].includes(db.hostname)&&db.pathname==="/naksharix"&&db.port==="5432"&&process.env.EMAIL_PROVIDER==="disabled","DISPOSABLE_CRAWL_ONLY");
 const get=path=>fetch(base+path,{redirect:"manual",cache:"no-store",signal:AbortSignal.timeout(25000)});
+const manifest = JSON.parse(await readFile(".next/prerender-manifest.json", "utf8"));
+for (const path of ["/robots.txt", "/sitemap.xml"]) {
+  assert.equal(manifest.routes[path], undefined, path + " must follow the running site's origin and publication state");
+}
+const robotsResponse = await get("/robots.txt");
+assert.equal(robotsResponse.status, 200);
+const robots = (await robotsResponse.text()).split(/\r?\n/);
+assert.ok(robots.includes("Host: " + base));
+assert.ok(robots.includes("Sitemap: " + base + "/sitemap.xml"));
 const sitemap=await get("/sitemap.xml");assert.equal(sitemap.status,200);
 const xml=await sitemap.text(),urls=[...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(x=>new URL(x[1].replaceAll("&amp;","&")));
 assert.ok(urls.length>=40&&urls.length<=1000);assert.equal(new Set(urls.map(u=>u.href)).size,urls.length);
