@@ -90,7 +90,7 @@ jobs:
           if-no-files-found: error
 
   angika-commercial-memory-preflight:
-    if: github.ref_name == 'research/localization-qualification-20261203' && github.event_name == 'push' && contains(github.event.head_commit.modified, '.github/workflows/isolated-localization-qualification.yml')
+    if: github.ref_name == 'research/localization-qualification-20261203' && github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
