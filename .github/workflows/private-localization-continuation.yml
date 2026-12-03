@@ -1,0 +1,84 @@
+name: Private bounded localization continuation
+on:
+  push:
+    branches: [development/stage1-fresh-locale-inference-20261203]
+    paths:
+      - .github/workflows/private-localization-continuation.yml
+      - .github/localization/fresh-id-commitments.json
+      - scripts/private-localization-continuation.py
+permissions:
+  actions: read
+  contents: read
+jobs:
+  fresh:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        locale: [bo, dz, fj, fo, gbm, ln, om, qu, raj, ti, to, yo]
+    env:
+      NX_TARGET: ${{ matrix.locale }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '120'
+      HF_HUB_ETAG_TIMEOUT: '30'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Generate recipient for this job
+        run: |
+          umask 077
+          work="$RUNNER_TEMP/nx-fresh"
+          mkdir -p "$work"
+          openssl req -new -x509 -newkey rsa:3072 -nodes -sha256 -days 1 \
+            -subj "/CN=nx-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$NX_TARGET" \
+            -keyout "$work/job.key" -out "$work/recipient.crt" 2>/dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fresh-recipient-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.locale }}
+          path: ${{ runner.temp }}/nx-fresh/recipient.crt
+          retention-days: 1
+          if-no-files-found: error
+      - name: Install pinned CPU inference runtime
+        run: |
+          python scripts/localization-offline-mt.py --self-test
+          python -m pip install --disable-pip-version-check --only-binary=:all: ctranslate2==4.6.0 tokenizers==0.21.2 huggingface-hub==0.34.4
+      - name: Receive and validate missing-only source IDs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/private-localization-continuation.py receive --work "$RUNNER_TEMP/nx-fresh" --locale "$NX_TARGET"
+      - name: Run first bounded inference checkpoint
+        run: |
+          work="$RUNNER_TEMP/nx-fresh"
+          python scripts/localization-offline-mt.py --corpus "$work/prepared/corpus.json" --registry "$work/prepared/registry.json" \
+            --seed-dir "$work/prepared/recovered" --out "$work/early" --locales "$NX_TARGET" \
+            --max-units 8 --seconds 900 --per-locale-seconds 600 --threads 4 || test -s "$work/early/receipt.json"
+          python scripts/localization-private-shards.py seal "$work/prepared" "$work/early" "$work/early-encrypted" .github/localization/implementation-61ec6015.crt.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fresh-early-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.locale }}
+          path: ${{ runner.temp }}/nx-fresh/early-encrypted/drafts.cms
+          retention-days: 2
+          if-no-files-found: error
+      - name: Continue without repeating the first checkpoint
+        run: |
+          work="$RUNNER_TEMP/nx-fresh"
+          python scripts/private-localization-continuation.py next-seed --work "$work" --locale "$NX_TARGET"
+          python scripts/localization-offline-mt.py --corpus "$work/prepared/corpus.json" --registry "$work/prepared/registry.json" \
+            --seed-dir "$work/prepared/recovered" --out "$work/final" --locales "$NX_TARGET" \
+            --max-units 4000 --seconds 3600 --per-locale-seconds 3500 --threads 4 || test -s "$work/final/receipt.json"
+          python scripts/localization-private-shards.py seal "$work/prepared" "$work/final" "$work/final-encrypted" .github/localization/implementation-61ec6015.crt.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fresh-result-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.locale }}
+          path: ${{ runner.temp }}/nx-fresh/final-encrypted/drafts.cms
+          retention-days: 2
+          if-no-files-found: error

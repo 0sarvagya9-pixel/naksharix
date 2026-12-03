@@ -1,0 +1,59 @@
+{
+  "completedHead": "2c6f581708d4792e427a3a99d11557ba272c42be",
+  "completedRun": 47086912522,
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "inputArchiveSha256": "89b54738dbc41bfca71b5504a4f725265fb8ca87c909e8d205c6c7af105c86e8",
+  "locales": {
+    "bo": {
+      "commitment": "9cec96c2efb39cb0a36717cf5ca1807b3f667fa255a2bab7e05514354e280085",
+      "count": 520
+    },
+    "dz": {
+      "commitment": "3486b7e6464501fa254f4554958c037140b33bfd93d9dda698136251613855bc",
+      "count": 65
+    },
+    "fj": {
+      "commitment": "5aae7aff58de6893cd05fcb888692d7878e7c8a305e76b39ec5df3734aa9e099",
+      "count": 172
+    },
+    "fo": {
+      "commitment": "a6a823408338745b0ca17d1d27be7c103f7b189e6d71d7e71bc0cfed8725bc85",
+      "count": 224
+    },
+    "gbm": {
+      "commitment": "33e445da84a862b31ca26de60abe0fd5e43622c8ff2f0126ff3810ecb5197784",
+      "count": 2625
+    },
+    "ln": {
+      "commitment": "6dd9e05e083864b5ba702286ec9e70187269bef91036cfaad3f9bbad9ff11e19",
+      "count": 866
+    },
+    "om": {
+      "commitment": "e2b6af28bf0a3855ea3201d78cfd688d65eb76cef8226511336475cd4e07e003",
+      "count": 1008
+    },
+    "qu": {
+      "commitment": "42c4e0aebfb57012b1018400cc1c28f04a79fca74b22efebe21d4f91a6a65f82",
+      "count": 1288
+    },
+    "raj": {
+      "commitment": "91d38478fc8f97f26a4a62309ab1b0002c4763521cd4d382b4172a4e3d74eb11",
+      "count": 2576
+    },
+    "ti": {
+      "commitment": "521b6250e1342c7b9e4714ae22bd7d3bb307d02980fa79fae3485bfd97f62f91",
+      "count": 518
+    },
+    "to": {
+      "commitment": "4eaddefbbbbc7636545f78757e08105c4ce2c2bdd22e743d496142c05ef87718",
+      "count": 461
+    },
+    "yo": {
+      "commitment": "1f37f54615d048b2047adbd94a01c06387e626585c3f2c6c37cab31a8bfdca39",
+      "count": 191
+    }
+  },
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "schemaVersion": 1
+}
