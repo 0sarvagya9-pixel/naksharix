@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { birthCoordinatesShape, birthDateInputSchema } from "@/lib/validations/birth-input";
 import {isNumerologyBirthDate, isNumerologyMobile, isNumerologyVehicle} from "@/lib/numerology/input";
 import {isFullRomanNumerologyName} from "@/lib/numerology/name";
 
@@ -10,11 +11,10 @@ export const birthDetailsSchema = z.object({
   zodiac: z.string().optional(),
   category: z.string().optional(),
   locale: z.enum(["en", "hi", "hinglish"]).default("en"),
-  birthDate: z.coerce.date(),
+  birthDate: birthDateInputSchema,
   birthTime: z.string().regex(/^\d{2}:\d{2}$/),
   birthPlace: z.string().min(2).max(120),
-  latitude: z.coerce.number().min(-90).max(90),
-  longitude: z.coerce.number().min(-180).max(180),
+  ...birthCoordinatesShape,
   timezone: z.string().default("Asia/Kolkata")
 });
 

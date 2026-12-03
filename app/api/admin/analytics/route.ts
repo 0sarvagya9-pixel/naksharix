@@ -1,3 +1,4 @@
+import { onboardingCohortSummary } from "@/lib/analytics/onboarding";
 import { fail, handleApiError, ok } from "@/lib/api";
 import { getCurrentUser } from "@/lib/auth/jwt";
 import { prisma } from "@/lib/db";
@@ -24,6 +25,7 @@ export async function GET() {
     const traffic = await aggregateAnalytics();
     return ok({
       traffic,
+      onboarding: await onboardingCohortSummary().catch(() => null),
       users,
       revenue: Number(payments._sum.amount ?? 0),
       paymentCount: payments._count,

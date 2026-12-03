@@ -37,7 +37,8 @@
   "overrides": {
     "brace-expansion@^1.1.7": "1.1.22",
     "@expo/metro-config": {
-      "postcss": "8.5.34"
+      "postcss": "8.5.34",
+      "glob": "14.0.6"
     },
     "metro": "0.83.8",
     "metro-babel-transformer": "0.83.8",
@@ -53,8 +54,22 @@
     "metro-symbolicate": "0.83.8",
     "metro-transform-plugins": "0.83.8",
     "metro-transform-worker": "0.83.8",
-    "glob@^13.0.0": "14.0.2",
-    "minimatch@^9.0.0": "11.0.1",
-    "minimatch@^10.2.2": "11.0.1"
+    "@expo/config": {
+      "glob": "14.0.6"
+    },
+    "@expo/config-plugins": {
+      "glob": "14.0.6"
+    },
+    "@expo/fingerprint": {
+      "glob": "14.0.6",
+      "minimatch": "11.0.9"
+    },
+    "@expo/cli": {
+      "glob": "14.0.6",
+      "minimatch": "11.0.9",
+      "tar": "8.0.2",
+      "ws": "8.23.1"
+    },
+    "terser": "5.51.3"
   }
 }

@@ -95,6 +95,19 @@ export async function reconcileProcessedRefund(refund: {
         metadata: { ...meta, verifiedRefundId: refund.id, refundVerifiedBy: "signed_webhook" } as Prisma.InputJsonObject
       }
     });
+    if (original.purpose === "SUBSCRIPTION" && original.subscriptionId &&
+        (updated.count === 1 || original.status === "REFUNDED")) {
+      // Current and historical one-time plan captures attach the payment to
+      // a local period. Preserve any separately funded period or mandate.
+      await tx.subscription.updateMany({
+        where: {
+          id: original.subscriptionId, userId: original.userId, provider: "RAZORPAY",
+          providerSubscriptionId: null, status: {in: ["ACTIVE", "TRIALING", "PAST_DUE"]},
+          payments: {some: {id: original.id, status: "REFUNDED"}, none: {status: "PAID"}}
+        },
+        data: {status: "CANCELED"}
+      });
+    }
     if (updated.count !== 1) return false;
     if(expertId){await tx.expertServiceRequest.updateMany({where:{id:expertId,userId:original.userId,paymentId:original.id},data:{status:"REFUNDED",settlementStatus:"REVIEW"}});}
     if(packageId)await tx.digitalPackageOrder.updateMany({where:{id:packageId,userId:original.userId,paymentId:original.id},data:{status:"REFUNDED"}});

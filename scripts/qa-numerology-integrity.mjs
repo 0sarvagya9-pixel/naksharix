@@ -19,7 +19,23 @@ const {calculateNumerologyReport} = require("@/lib/numerology");
 const {calculateNumerology} = require("@/lib/astrology/engine");
 const {calculateRomanNameEvidence} = require("@/lib/numerology/name");
 const {calculateNameNumberValue, calculatePersonalityNumberValue, dateDigitCounts, calculateFocusedNumerology} = require("@/lib/focused-calculators");
-const {numerologySchema} = require("@/lib/validations/astrology");
+const {numerologySchema, birthDetailsSchema} = require("@/lib/validations/astrology");
+// The shared public birth schema and provider entry point must preserve real zero,
+// while refusing absent or invalid data before JavaScript can coerce it to zero.
+const {normalizeBirthInput} = require("@/lib/astrology/normalize");
+const publicBirth = {name:"QA sample",birthDate:"2000-01-01",birthTime:"12:00",birthPlace:"QA city",latitude:"0",longitude:0};
+assert.equal(birthDetailsSchema.parse(publicBirth).latitude, 0);
+assert.equal(normalizeBirthInput(publicBirth).longitude, 0);
+for (const key of ["latitude", "longitude"]) {
+  for (const value of [null, undefined, false, "", " ", []]) {
+    assert.equal(birthDetailsSchema.safeParse({...publicBirth,[key]:value}).success, false);
+    assert.throws(() => normalizeBirthInput({...publicBirth,[key]:value}), /between/);
+  }
+}
+for (const invalidDate of [null, false, true, "", [], {}]) {
+  assert.equal(birthDetailsSchema.safeParse({...publicBirth,birthDate:invalidDate}).success, false);
+}
+assert.equal(birthDetailsSchema.parse({...publicBirth,birthDate:0}).birthDate.getTime(), 0);
 const {assembleAutomaticPaidReport} = require("@/lib/reports/automatic-report-content");
 const {assemblePremiumReportContent} = require("@/lib/reports/premium-report-content-engine");
 const {calculateInternalChart} = require("@/lib/astrology/premium-engine/chart");

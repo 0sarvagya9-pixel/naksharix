@@ -1,3 +1,4 @@
+import { completeOnboardingMeasurement } from "@/lib/analytics/onboarding";
 import { authErrorResponses } from "@/lib/auth/api-error-language";
 import { z } from "zod";
 import { ok, validateJson } from "@/lib/api";
@@ -8,6 +9,7 @@ import { toEffectiveRole } from "@/lib/auth/token";
 import { claimPublicAuthQuota, trustedPublicClientIp } from "@/lib/auth/public-quota";
 
 const verifySchema = z.object({
+  onboardingReceipt: z.string().regex(/^\d{4}-\d{2}-\d{2}\.[a-f0-9]{64}$/).optional().catch(undefined),
   email: z.string().email(),
   code: z.string().regex(/^\d{6}$/)
 });
@@ -39,7 +41,8 @@ export async function POST(request: Request) {
 
     const result = await verifyEmailVerificationOtp({
       email,
-      code: body.code
+      code: body.code,
+      measureFirstVerification: Boolean(body.onboardingReceipt)
     });
 
     if (!result.ok) {
@@ -62,6 +65,7 @@ export async function POST(request: Request) {
     );
 
     await setAuthCookie(token);
+    if (result.firstVerification) await completeOnboardingMeasurement(request, result.user.id, body.onboardingReceipt);
 
     return ok({
       verified: true,

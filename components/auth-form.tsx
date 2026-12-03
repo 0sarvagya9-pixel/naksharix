@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { onboardingConsented, rememberOnboardingReceipt } from "@/lib/analytics/onboarding-client";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { BriefcaseBusiness, Chrome, UserRound } from "lucide-react";
@@ -90,7 +91,7 @@ export function AuthForm({ mode, googleEnabled = false, loginMode = "USER", show
       ? roleIntent === "ASTROLOGER" ? professionalRole : "USER"
       : loginMode;
     const payload = mode === "signup"
-      ? { ...values, role: roleIntent === "USER" ? "USER" : professionalRole }
+      ? { ...values, ...(onboardingConsented() ? { onboardingMeasurement: true } : {}), role: roleIntent === "USER" ? "USER" : professionalRole }
       : { ...values, roleIntent, loginMode: selectedLoginMode };
     if (process.env.NODE_ENV === "development") {
       console.info("[Naksharix login]", { selectedMode: roleIntent, loginMode: selectedLoginMode });
@@ -128,6 +129,7 @@ export function AuthForm({ mode, googleEnabled = false, loginMode = "USER", show
     if (mode === "login") window.localStorage.setItem("naksharix-login-mode", selectedLoginMode);
 
     if (mode === "signup" && result.data?.verificationRequired) {
+      rememberOnboardingReceipt(result.data.onboardingReceipt);
       window.sessionStorage.setItem("naksharix-pending-email", values.email);
       window.sessionStorage.setItem(
         "naksharix-otp-delivery-sent",

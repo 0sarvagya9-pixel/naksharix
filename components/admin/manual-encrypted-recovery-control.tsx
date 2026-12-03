@@ -12,8 +12,8 @@ export function ManualEncryptedRecoveryControl({configured,verified,lastSuccessf
  useEffect(()=>()=>{sequence.current++;},[]);
  async function checkReceipt(){
   if(lock.current)return;lock.current=true;const n=++sequence.current;setPending(true);setConfirmed(false);
-  try{const response=await fetch("/api/ops/backup-status",{cache:"no-store"}),json=await response.json().catch(()=>null);if(n!==sequence.current)return;const receipt=response.ok?recoveryReceipt(json?.data,"status"):null;
-   if(receipt){setPassed(true);setLastSuccess(receipt);setUncertain(false);setNotice("verified");}else{setPassed(false);setNotice(explicitlyUnverified(json?.data)?"unverified":"unavailable");}
+  try{const response=await fetch("/api/ops/backup-status",{cache:"no-store"}),json=await response.json().catch(()=>null);if(n!==sequence.current)return;const legacy=json?.data?.providers?.vercel ?? json?.data;const receipt=response.ok?recoveryReceipt(legacy,"status"):null;
+   if(receipt){setPassed(true);setLastSuccess(receipt);setUncertain(false);setNotice("verified");}else{setPassed(false);setNotice(explicitlyUnverified(legacy)?"unverified":"unavailable");}
   }catch{if(n===sequence.current){setPassed(false);setNotice("unavailable");}}finally{lock.current=false;if(n===sequence.current)setPending(false);}
  }
  async function run(){

@@ -67,6 +67,7 @@ export function readShippingSnapshot(v:unknown):ShippingSnapshot|null{
  const r=v as ShippingSnapshot;
  if(!["DOMESTIC_INCLUDED","PUBLISHED_RATE","MANUAL_QUOTE"].includes(r.kind)||!isShippingCountry(r.country)||typeof r.postalCode!=="string"||!validPostal(r.country,r.postalCode)||!integer(r.shippingPaise)||!integer(r.taxPaise)||typeof r.carrier!=="string"||!r.carrier.trim()||!["INCLUDED","RECIPIENT_MAY_PAY"].includes(r.dutiesMode)||!Array.isArray(r.rateVersions))return null;
  if(!r.rateVersions.every(v=>typeof v==="string"&&v.trim().length>0&&v.length<=256)||new Set(r.rateVersions).size!==r.rateVersions.length)return null;
+ if(r.kind==="DOMESTIC_INCLUDED"&&(r.country!=="IN"||r.shippingPaise!==0||r.taxPaise!==0||r.expiresAt!==null||r.dutiesMode!=="INCLUDED"))return null;
  if(r.kind==="PUBLISHED_RATE"&&(!hasPublishedPostalPolicy(r.country)||!r.rateVersions.length))return null;
  if(r.kind!=="PUBLISHED_RATE"&&r.rateVersions.length!==0)return null;
  if(r.kind!=="DOMESTIC_INCLUDED"&&(r.country==="IN"||typeof r.expiresAt!=="string"||!Number.isFinite(Date.parse(r.expiresAt))))return null;
@@ -75,7 +76,8 @@ export function readShippingSnapshot(v:unknown):ShippingSnapshot|null{
 export function shippingPayable(order:{deliveryCountry:string;postalCode:string;shippingQuote:unknown;shippingPaise:number|null;taxPaise:number|null;subtotalPaise:number;totalPaise:number|null},now=Date.now()){
  if(!Number.isFinite(now)||!integer(order.subtotalPaise)||order.subtotalPaise<100||!isShippingCountry(order.deliveryCountry)||!validPostal(order.deliveryCountry,order.postalCode)||!integer(order.shippingPaise)||!integer(order.taxPaise)||!integer(order.totalPaise)||order.totalPaise!==order.subtotalPaise+order.shippingPaise!+order.taxPaise!)return false;
  // Preserve previous India orders, whose original shipping was seller-included.
- if(order.deliveryCountry==="IN")return true;
+ if(order.deliveryCountry==="IN"&&order.shippingQuote==null)return true;
  const quote=readShippingSnapshot(order.shippingQuote);
+ if(order.deliveryCountry==="IN")return quote?.kind==="DOMESTIC_INCLUDED"&&quote.postalCode===normalizePostal("IN",order.postalCode)&&order.shippingPaise===0&&order.taxPaise===0;
  return !!quote&&quote.country===order.deliveryCountry&&quote.kind!=="DOMESTIC_INCLUDED"&&quote.postalCode===normalizePostal(order.deliveryCountry,order.postalCode)&&quote.shippingPaise===order.shippingPaise&&quote.taxPaise===order.taxPaise&&Date.parse(quote.expiresAt??"")>now;
 }

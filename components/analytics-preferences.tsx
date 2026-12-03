@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { onboardingConsentKey, pendingOnboardingReceipt, setOnboardingConsent } from "@/lib/analytics/onboarding-client";
 import { usePathname } from "next/navigation";
 import { analyticsConsentKey, publicAnalyticsRoute } from "@/lib/analytics/public-routes";
 import { googleConsentKey, googleSessionKey } from "@/lib/analytics/google-contract";
@@ -9,11 +10,14 @@ type Choice = "unknown" | "granted" | "denied";
 export function AnalyticsPreferences({googleEnabled=false}:{googleEnabled?:boolean}) {
   const path=usePathname();
   const [choice,setChoice]=useState<Choice>("unknown");
+  const [onboarding,setOnboarding]=useState(false);
   const [google,setGoogle]=useState<Choice>("unknown");
   const [expanded,setExpanded]=useState(false);
   const lastFirst=useRef("");
   const lastGoogle=useRef("");
   useEffect(()=>{try{
+    pendingOnboardingReceipt();
+    setOnboarding(localStorage.getItem(onboardingConsentKey)==="granted");
     const first=localStorage.getItem(analyticsConsentKey);
     const other=localStorage.getItem(googleConsentKey);
     setChoice(first==="granted"||first==="denied"?first:"unknown");
@@ -45,6 +49,12 @@ export function AnalyticsPreferences({googleEnabled=false}:{googleEnabled?:boole
       <div className="mt-3 flex flex-wrap gap-3">
         <button type="button" className="min-h-11 rounded-lg border border-[#87525c] bg-white px-4 text-[#572735]" onClick={()=>choose("denied")}>Decline aggregate analytics</button>
         <button type="button" className="min-h-11 rounded-lg bg-[#76263b] px-4 text-white" onClick={()=>choose("granted")}>Allow aggregate analytics</button>
+      </div>
+      <div className="mt-4 border-t border-[#dcc1a8] pt-4">
+        <label className="flex min-h-11 items-center gap-3"><input type="checkbox" checked={onboarding} onChange={event=>{
+          try { setOnboardingConsent(event.target.checked); setOnboarding(event.target.checked); } catch { setOnboarding(false); }
+        }} />Allow anonymous signup and email verification counts</label>
+        <p>Optional. This browser can keep a short-lived signup receipt to count one completed email verification within seven UTC calendar days. You can turn this off here at any time. Only daily totals are stored on our server. Earlier totals remain anonymous.</p>
       </div>
       {googleEnabled?<div className="mt-4 border-t border-[#dcc1a8] pt-4">
         <p>Separately, optional Google Analytics receives a random session identifier, public page categories, general acquisition channel and verified report purchase totals. No name, contact details, birth details, private URLs, payment instrument details or report contents are sent. Advertising personalization is disabled. You can withdraw permission here.</p>

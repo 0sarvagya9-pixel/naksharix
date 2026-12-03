@@ -105,3 +105,12 @@ assert.equal(shippingPayable({...order,deliveryCountry:"AR",postalCode:"1234",sh
 const adminRateSource=readFileSync("app/api/admin/shop-shipping/route.ts","utf8");
 assert.ok(adminRateSource.includes("!hasPublishedPostalPolicy(input.country)"));
 console.log("POSTAL_POLICY_AND_SNAPSHOT_GUARDS_PASS");
+
+const savedDomestic={deliveryCountry:"IN",postalCode:"452001",subtotalPaise:domestic.subtotalPaise,shippingPaise:0,taxPaise:0,totalPaise:domestic.totalPaise,shippingQuote:domestic.snapshot};
+assert.equal(shippingPayable(savedDomestic,now),true);
+assert.equal(shippingPayable({...savedDomestic,shippingQuote:null},now),true);
+for(const patch of [{kind:"MANUAL_QUOTE"},{postalCode:"560001"},{taxPaise:100},{dutiesMode:"RECIPIENT_MAY_PAY"},{expiresAt:"2027-01-01"}]){
+ assert.equal(shippingPayable({...savedDomestic,shippingQuote:{...domestic.snapshot,...patch}},now),false);
+}
+assert.equal(shippingPayable({...savedDomestic,taxPaise:100,totalPaise:domestic.totalPaise+100},now),false);
+console.log("DOMESTIC_SNAPSHOT_AND_LEGACY_COMPATIBILITY_PASS");
