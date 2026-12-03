@@ -96,6 +96,50 @@ try{
   const payments=(await (await history()).json()).data.payments;
   assert.equal(payments.find(p=>p.id===payment.id).metadata.documentLocale,code);
  }
+ const studyOffers=packageDefinitions.filter(d=>["astrology-course","astrology-workbook"].includes(d.key));
+ for(const def of studyOffers){
+  for(const language of ["hi","hinglish"]){
+   const input={...draft(def),language},tag=language==="hi"?"hi-IN":"hi-Latn-IN";
+   assert.throws(()=>preparePackageItems(input),/English/);
+   assert.throws(()=>preparePackageItems({...input,documentLocale:"mr"},true),/business-name/);
+   const saved=await ledger.preparePackage(user.id,input);
+   assert.equal(saved.kind,"saved");
+   const order=saved.order,itemId=order.items[0].id;
+   assert.equal(order.documentLocale,language);
+   const ack={clientIntent:input.clientIntent,order:JSON.parse(JSON.stringify(order))};
+   assert.ok(readPackageDraftAck(ack,input));
+   assert.equal(readPackageDraftAck({...ack,order:{...ack.order,documentLocale:null}},input),null);
+   const terms=await ledger.resolvePackageCheckout(user.id,order.id,"v1",10000);
+   assert.equal(terms.metadata.documentLocale,language);
+   const payment=await prisma.payment.create({data:{userId:user.id,provider:"RAZORPAY",purpose:"DIGITAL_PACKAGE",status:"PAID",amount:100,currency:"INR",providerPaymentId:"pay_study"+id+def.key+language,metadata:{...terms.metadata,gatewayStatus:"captured"}}});
+   await prisma.digitalPackageOrder.update({where:{id:order.id},data:{status:"PAID",paymentId:payment.id}});
+   const claim=await ledger.claimPackageItem(user.id,order.id,itemId);
+   assert.equal(claim.kind,"claimed");
+   const bytes=await renderPackageItem(claim.item,claim.createdAt),pdf=await PDFDocument.load(bytes);
+   assert.equal(pdf.catalog.get(require("pdf-lib").PDFName.of("Lang")).decodeText(),tag);
+   assert.equal(pdf.getPageCount(),8);
+   pdf.setLanguage("en-IN");
+   await assert.rejects(ledger.completePackageItem(user.id,order.id,itemId,claim.leaseToken,Buffer.from(await pdf.save())),/EDITION_MISMATCH/);
+   assert.equal(await ledger.completePackageItem(user.id,order.id,itemId,claim.leaseToken,bytes),true);
+   assert.equal((await prisma.digitalPackageItem.findUniqueOrThrow({where:{id:itemId}})).privateInput,null);
+   assert.equal(await ledger.loadPackageItemForDownload(other.id,order.id,itemId),null);
+   assert.equal((await ledger.loadPackageItemForDownload(user.id,order.id,itemId)).language,tag);
+   if(def.key==="astrology-course"){
+    for(const mod of courseModules){
+     const lesson=await readPaidCourse(user.id,order.id,mod.id);
+     assert.equal(lesson.contentLocale,language);
+     assert.notEqual(lesson.lesson.caseStudy,mod.caseStudy);
+     assert.ok(lesson.lesson.questions.every(q=>!Object.hasOwn(q,"correct")&&!Object.hasOwn(q,"explanation")));
+     const check=await assessPaidCourse(user.id,order.id,mod.id,mod.questions.map(q=>q.correct));
+     assert.ok(check.passed);
+     assert.ok(check.feedback.every((q,i)=>q.explanation!==mod.questions[i].explanation));
+    }
+    assert.ok((await readPaidCourse(user.id,order.id)).modules.every(m=>m.completed));
+    assert.equal(await readPaidCourse(other.id,order.id),null);
+   }
+  }
+ }
+ console.log("STUDY_EDITION_DELIVERY_PASS products=2 newEditions=2 localizedLessons=14");
  fixtureAccount=null;
  delete process.env.GLOBAL_LANGUAGE_PREVIEW;
  console.log("BUSINESS_EDITION_DELIVERY_PASS languages=7 mismatchRejected=7 privateDownloads=7 historicalRecovery=1");

@@ -1,4 +1,4 @@
-import { regionalBusinessLocales } from "./business-editions";
+import { isStudyProduct, regionalBusinessLocales } from "./business-editions";
 import {z} from "zod";
 import {normalizeBirthDate,parseTimezoneOffsetToHours} from "@/lib/astrology/own-engine/time";
 import {dateNameBirth,reportBirthSchema,automaticExtraSchema,checkAutomaticInputs,checkDateNameReportInputs} from "@/lib/reports/automatic-report-input";
@@ -29,13 +29,14 @@ export const packageDraftSchema=z.object({
 export type PackageDraft=z.infer<typeof packageDraftSchema>;
 export const reportItemSchema=z.object({birth:z.union([reportBirthSchema,dateNameBirth.strict()]),extra:automaticExtraSchema,language:packageLanguage,question:z.string().max(1000)}).strict();
 export const nameItemSchema=z.object({language:packageLanguage.optional(),documentLocale:z.enum(regionalBusinessLocales).optional(),names:z.array(z.string().max(70)).min(2).max(10)}).strict();
-export type ItemInput=z.infer<typeof reportItemSchema>|z.infer<typeof nameItemSchema>|z.infer<typeof marriageItemSchema>|{language:"en"};
+export const studyItemSchema=z.object({language:packageLanguage}).strict();
+export type ItemInput=z.infer<typeof reportItemSchema>|z.infer<typeof nameItemSchema>|z.infer<typeof marriageItemSchema>|z.infer<typeof studyItemSchema>;
 export function preparePackageItems(input:PackageDraft, allowRegionalEdition=false):{kind:string;privateInput:ItemInput}[]{
  const def=getPackageDefinition(input.productKey);
  if(!def||input.subjects.length!==def.subjects||input.version!==def.version)throw Error("Select the correct package and complete every required subject.");
  if(input.documentLocale && (!allowRegionalEdition || def.key!=="business-name-numerology"))throw Error("This document edition is available only in the business-name preview.");
  if(input.ceremony&&def.key!=="marriage-planning")throw Error("The ceremony date and place belong to the marriage planning package.");
- if(def.language==="en"&&input.language!=="en")throw Error("This document is currently offered in English.");
+ if(def.language==="en"&&input.language!=="en"&&!(allowRegionalEdition&&isStudyProduct(def.key)))throw Error("This document is currently offered in English.");
  if(def.key==="business-name-numerology"){
   compareBusinessNames(input.names);
   if(input.question)throw Error("Business-name comparisons require names only; do not add personal information.");
@@ -43,9 +44,9 @@ export function preparePackageItems(input:PackageDraft, allowRegionalEdition=fal
  }
  if(input.names.length)throw Error("Candidate business names are only used in the business-name report.");
  if(def.key==="reference-reminders-2027"){if(input.question)throw Error("No personal details are needed for the reference calendar.");return [{kind:"reference-calendar-2027",privateInput:{language:"en"}}];}
- if(def.key==="astrology-workbook"||def.key==="astrology-course"){
+ if(isStudyProduct(def.key)){
   if(input.question)throw Error("This learning product does not require personal details.");
-  return [{kind:"study-workbook",privateInput:{language:"en"}}];
+  return [{kind:"study-workbook",privateInput:{language:input.language}}];
  }
  if(def.key==="marriage-planning"&&JSON.stringify(input.subjects[0].birth)===JSON.stringify(input.subjects[1].birth))throw Error("Provide distinct birth profiles for the two people.");
  if(def.key==="family-three"&&new Set(input.subjects.map(s=>JSON.stringify([s.birth.name.toLowerCase(),s.birth.dateOfBirth,s.birth.timeOfBirth,s.birth.latitude,s.birth.longitude]))).size!==3)throw Error("Enter three distinct family-member records.");

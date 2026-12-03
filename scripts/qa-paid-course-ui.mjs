@@ -33,7 +33,12 @@ try{
    await h.mount({locale,entry:'@/app/learn/paid-course/page',page:true,searchParams:{orderId:'../private'},responses:{}});await expect(page.getByRole('link',{name:c.select,exact:true})).toHaveAttribute('href','/digital-packages');assert.equal((await h.requests('GET')).length,0);browserCases++;
    await assert.rejects(()=>h.mount({locale,entry:'@/app/learn/paid-course/page',page:true,signedIn:false,searchParams:{orderId},responses:{}}),/REDIRECT \/login\?redirectTo=/);browserCases++;
   }
-  assert.deepEqual(h.errors,[]);console.log('PAID_COURSE_UI_PASS',JSON.stringify({browserCases,locales:3,scope:'actual components, LanguageProvider and private server page; transport isolated; authored lessons remain English'}));
+  for(const [contentLocale,language] of [['hi','hi'],['hinglish','hi-Latn']]){
+   await mount('en',{responses:{GET:[response({...data,contentLocale})]}});
+   await expect(page.locator('article h2')).toHaveAttribute('lang',language);
+   await expect(page.locator('fieldset').first()).toHaveAttribute('lang',language);browserCases++;
+  }
+  assert.deepEqual(h.errors,[]);console.log('PAID_COURSE_UI_PASS',JSON.stringify({browserCases,locales:3,scope:'actual components, LanguageProvider and private server page; transport isolated; legacy English and selected study edition language attributes'}));
  }
 }finally{await h.close();}
 if(!baseline){

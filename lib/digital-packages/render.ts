@@ -2,7 +2,7 @@ import "server-only";
 import {PDFDocument,rgb,type PDFPage,type RGB} from "pdf-lib";
 import {assembleAutomaticPaidReport} from "@/lib/reports/automatic-report-content";
 import {generatePremiumReportPdf} from "@/lib/reports/premium-report-generation-service";
-import {reportItemSchema,nameItemSchema,marriageItemSchema} from "@/lib/digital-packages/input";
+import {reportItemSchema,nameItemSchema,marriageItemSchema,studyItemSchema} from "@/lib/digital-packages/input";
 import {compareBusinessNames} from "@/lib/digital-packages/business-names";
 import {referenceReminderEvents} from "@/lib/calendar/reminder-contract";
 import {createMultiscriptText} from "@/lib/pdf/multiscript-text";
@@ -18,7 +18,8 @@ import type {Locale} from "@/lib/i18n";
 import {translateAstroValue} from "@/lib/kundli/chart-mapping";
 import {editorialDate,editorialTerm} from "@/lib/reports/editorial-display";
 import {documentCopy,planningChapters} from "./package-document-copy";
-import {studyChapters,marriageChapters,type WorkbookChapter} from "@/lib/digital-packages/workbooks";
+import {studyWorkbookChapters} from "@/lib/learning/study-editions";
+import {marriageChapters,type WorkbookChapter} from "@/lib/digital-packages/workbooks";
 
 const INK=rgb(.19,.15,.17),WINE=rgb(.42,.13,.22),GOLD=rgb(.7,.52,.24),PAPER=rgb(.99,.97,.94),MUTED=rgb(.35,.30,.32),WHITE=rgb(1,1,1);
 const W=595.28,H=841.89,LEFT=48,RIGHT=48,WIDTH=W-LEFT-RIGHT;
@@ -65,18 +66,23 @@ async function simpleDocument(title:string,write:(doc:ReturnType<typeof prepareP
  });
  return Buffer.from(await pdf.save({useObjectStreams:true}));
 }
-function workbook(title:string,chapters:WorkbookChapter[]){
+function workbook(title:string,chapters:WorkbookChapter[],language:Locale="en"){
+ const copy=documentCopy(language);
  return simpleDocument(title,doc=>{
-  doc.paragraph("Original Naksharix study material. For reflective learning, not a scientific prediction, professional qualification or substitute for qualified advice.");
-  doc.heading("How to use this workbook");doc.paragraph("Read one chapter, complete its exercise independently, then compare with the answer explanation. Mark uncertain inputs and distinguish arithmetic, tradition and evidence.");
-  doc.heading("Contents");chapters.forEach(c=>doc.paragraph(c.title));
-  for(const c of chapters){doc.newPage();doc.heading(c.title);c.body.forEach(p=>doc.paragraph(p));doc.heading("Practice");doc.paragraph(c.exercise);doc.paragraph("Your notes:");for(let i=0;i<3;i++)doc.paragraph("________________________________________________________________");
-   doc.heading("Answer explanation");doc.paragraph(c.answer);}
- });
+  doc.paragraph(language==="hi"?"नक्षारिक्स की मौलिक अध्ययन सामग्री। यह चिंतन और अभ्यास के लिए है। इससे वैज्ञानिक भविष्यवाणी या पेशेवर योग्यता प्राप्त नहीं होती।":language==="hinglish"?"Naksharix ki maulik adhyayan samagri. Yeh chintan aur abhyas ke liye hai. Isse scientific prediction ya professional qualification nahi milti.":"Original Naksharix study material. For reflective learning, not a scientific prediction, professional qualification or substitute for qualified advice.");
+  doc.heading(language==="hi"?"इस पुस्तिका का उपयोग":language==="hinglish"?"Workbook ka istemaal":"How to use this workbook");doc.paragraph(language==="hi"?"एक अध्याय पढ़ें और अभ्यास स्वयं हल करें। फिर उत्तर की व्याख्या से मिलाएँ। अनिश्चित विवरण दर्ज करें और गणना, परंपरा और प्रमाण की पहचान करें।":language==="hinglish"?"Ek chapter padhein aur abhyas khud karein. Phir jawaab ki vyakhya se milaayein. Anishchit inputs likhein aur calculation, parampara aur pramaan pehchaanein.":"Read one chapter, complete its exercise independently, then compare with the answer explanation. Mark uncertain inputs and distinguish arithmetic, tradition and evidence.");
+  doc.heading(copy.contents);chapters.forEach(c=>doc.paragraph(c.title));
+  for(const c of chapters){doc.newPage();doc.heading(c.title);c.body.forEach(p=>doc.paragraph(p));doc.heading(copy.practice);doc.paragraph(c.exercise);doc.paragraph(copy.notes+":");for(let i=0;i<3;i++)doc.paragraph("________________________________________________________________");
+   doc.heading(copy.answer);doc.paragraph(c.answer);}
+ },language);
 }
 export async function renderPackageItem(item:{id:string;kind:string;privateInput:unknown},referenceDate:Date){
  if(item.kind==="reference-calendar-2027")return simpleDocument("2027 India-reference Calendar",doc=>{doc.paragraph("Reviewed dates only. Verify the local Panchang and current official notices. No booking or guaranteed muhurat. Manage optional reminders in your private account at www.naksharix.com/reference-reminders.");for(const e of referenceReminderEvents()){doc.paragraph(e.date+" | "+e.name,11,true);doc.paragraph("Reference: "+e.sourceUrl,9);}});
- if(item.kind==="study-workbook")return workbook("Understanding Your Kundli",studyChapters);
+ if(item.kind==="study-workbook"){
+  const {language}=studyItemSchema.parse(item.privateInput);
+  const titles={en:"Understanding Your Kundli",hi:"अपनी कुंडली समझें",hinglish:"Apni Kundli samjhein"};
+  return workbook(titles[language],studyWorkbookChapters(language),language);
+ }
  if(item.kind==="marriage-workbook"){
   // Previously sold orders only stored the English workbook marker.
   const raw=item.privateInput;

@@ -1,6 +1,6 @@
 import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
 import "server-only";
-import {businessDocumentLanguageTag,businessDocumentLocaleForTag,isBusinessDocumentLocale} from "./business-editions";
+import {businessDocumentLanguageTag,businessDocumentLocaleForTag,isBusinessDocumentLocale,isStudyProduct,packageEditionAllowed} from "./business-editions";
 import {PDFDocument,PDFName,PDFString,PDFHexString} from "pdf-lib";
 import {createHmac,randomUUID,createHash} from "node:crypto";
 import {Prisma as RuntimePrisma,type Prisma,type Payment,type DigitalPackageOrder} from "@prisma/client";
@@ -53,7 +53,7 @@ export async function preparePackage(userId:string,input:PackageDraft){
   // while an earlier order remains active has no additional benefit.
   if(input.productKey==="reference-reminders-2027"&&await tx.digitalPackageOrder.findFirst({where:{userId,productKey:input.productKey,status:{in:["DRAFT","PAYMENT_PENDING","REVIEW","PAID"]}},select:{id:true}}))return {kind:"conflict" as const};
   if(await tx.digitalPackageOrder.count({where:{userId,status:{in:["DRAFT","PAYMENT_PENDING","REVIEW"]}}})>=5)return {kind:"limit" as const};
-  const order=await tx.digitalPackageOrder.create({data:{userId,clientIntent:input.clientIntent,productKey:offer.key,productVersion:offer.version,documentLocale:offer.key==="business-name-numerology"?(input.documentLocale??input.language):null,pricePaise:offer.pricePaise,consentVersion:PACKAGE_TERMS_VERSION,inputDigest:digest,expiresAt:new Date(now.getTime()+24*3600000),items:{create:items.map((item,position)=>({position,kind:item.kind,privateInput:JSON.parse(JSON.stringify(item.privateInput)) as Prisma.InputJsonValue}))}},select:packageOrderSelect});
+  const order=await tx.digitalPackageOrder.create({data:{userId,clientIntent:input.clientIntent,productKey:offer.key,productVersion:offer.version,documentLocale:offer.key==="business-name-numerology" || isStudyProduct(offer.key) ? (input.documentLocale??input.language) : null,pricePaise:offer.pricePaise,consentVersion:PACKAGE_TERMS_VERSION,inputDigest:digest,expiresAt:new Date(now.getTime()+24*3600000),items:{create:items.map((item,position)=>({position,kind:item.kind,privateInput:JSON.parse(JSON.stringify(item.privateInput)) as Prisma.InputJsonValue}))}},select:packageOrderSelect});
   return {kind:"saved" as const,order};
  });
 }
@@ -74,7 +74,7 @@ export async function resolvePackageCheckout(userId:string,orderId:string,versio
  const offers=await availablePackageOffers();
  if(!offers.some(o=>o.key===order.productKey&&packagePriceMatches(o,{version,pricePaise})))return null;
  if(order.status==="DRAFT"&&order.expiresAt<=new Date())return null;
- return {name:def.title,amount:order.pricePaise/100,metadata:{digitalPackageId:order.id,digitalPackageKey:order.productKey,...(order.productKey==="business-name-numerology"&&isBusinessDocumentLocale(order.documentLocale)?{documentLocale:order.documentLocale}:{}),digitalPackageVersion:version,digitalPackagePricePaise:pricePaise,digitalPackageTermsVersion:PACKAGE_TERMS_VERSION}};
+ return {name:def.title,amount:order.pricePaise/100,metadata:{digitalPackageId:order.id,digitalPackageKey:order.productKey,...(packageEditionAllowed(order.productKey,order.documentLocale)?{documentLocale:order.documentLocale}:{}),digitalPackageVersion:version,digitalPackagePricePaise:pricePaise,digitalPackageTermsVersion:PACKAGE_TERMS_VERSION}};
 }
 export function exactPackagePayment(order:DigitalPackageOrder,payment:Payment){
  const m=payment.metadata as Record<string,unknown>|null;
@@ -111,7 +111,7 @@ export async function claimPackageItem(userId:string,orderId:string,itemId:strin
  });
 }
 
-async function businessPdfLocale(bytes: Buffer) {
+async function packagePdfLocale(bytes: Buffer) {
  const pdf=await PDFDocument.load(bytes,{updateMetadata:false});
  const entry=pdf.catalog.lookup(PDFName.of("Lang"));
  if(!(entry instanceof PDFString||entry instanceof PDFHexString))return undefined;
@@ -127,8 +127,9 @@ export async function completePackageItem(userId:string,orderId:string,itemId:st
   if(!order||!await hasUnrefundedPackageEntitlement(tx,order,order.payment))return false;
   const item=await tx.digitalPackageItem.findFirst({where:{id:itemId,orderId},select:{position:true,kind:true}});
   if(!item||getPackageDefinition(order.productKey)?.kinds[item.position]!==item.kind)return false;
+  if(item.kind==="study-workbook" && await packagePdfLocale(bytes)!==(order.documentLocale??"en"))throw Error("PACKAGE_DOCUMENT_EDITION_MISMATCH");
   if(item.kind==="business-name"&&isBusinessDocumentLocale(order.documentLocale)&&
-    await businessPdfLocale(bytes)!==order.documentLocale)throw Error("PACKAGE_DOCUMENT_EDITION_MISMATCH");
+    await packagePdfLocale(bytes)!==order.documentLocale)throw Error("PACKAGE_DOCUMENT_EDITION_MISMATCH");
   const updated=await tx.digitalPackageItem.updateMany({where:{id:itemId,orderId,status:"GENERATING",leaseToken,leaseUntil:{gt:new Date()}},data:{status:"READY",pdfBytes:new Uint8Array(bytes),pdfChecksum:checksum,pdfSize:bytes.length,pdfStorageDriver:"database",pdfStorageKey:"db://digital-package-items/"+itemId,generatedAt:new Date(),leaseToken:null,leaseUntil:null,privateInput:RuntimePrisma.DbNull}});
   return updated.count===1;
  });
@@ -145,8 +146,15 @@ export async function loadPackageItemForDownload(userId:string,orderId:string,it
  if(createHash("sha256").update(bytes).digest("hex")!==item.pdfChecksum||bytes.subarray(0,5).toString("ascii")!=="%PDF-")throw Error("PACKAGE_PDF_CHECKSUM_INVALID");
  const current=await prisma.digitalPackageOrder.findFirst({where:{id:orderId,userId},include:{payment:true}});
  if(!current||!await hasUnrefundedPackageEntitlement(prisma,current,current.payment))return null;
+ if(item.kind==="study-workbook"){
+  const expected=current.documentLocale??"en";
+  const actual=await packagePdfLocale(bytes);
+  // Earlier English orders may contain a PDF created before language tagging.
+  if(!packageEditionAllowed(current.productKey,expected) || (actual??(current.documentLocale?undefined:"en"))!==expected)throw Error("PACKAGE_DOCUMENT_EDITION_MISMATCH");
+  return {bytes,kind:item.kind,language:businessDocumentLanguageTag(expected)};
+ }
  if(item.kind!=="business-name")return {bytes,kind:item.kind,language:undefined};
- const locale=await businessPdfLocale(bytes);
+ const locale=await packagePdfLocale(bytes);
  if(current.documentLocale && current.documentLocale!==locale)throw Error("PACKAGE_DOCUMENT_EDITION_MISMATCH");
  // Older completed orders have no remaining input. Recover only the language
  // of their verified, owned file, without reconstructing personal inputs.
