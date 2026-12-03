@@ -17,6 +17,7 @@ import { decodeAutomaticReportInput,autoReportDeliveryMessage,needsOriginalGuard
 import { AutomaticReportProgress } from "@/components/report-request/automatic-report-progress";
 import {correctionCopy} from "@/lib/reports/report-correction-copy";
 import {fixedReportCheckout,hasCurrentPaidReportEntitlement} from "@/lib/reports/paid-entitlement";
+import {requestReportDeliveryDisplay} from "@/lib/localization/report-delivery-display";
 import {reportDeliveryCopy} from "@/lib/reports/delivery-copy";
 
 type SearchParams = Promise<{ id?: string }>;
@@ -28,10 +29,11 @@ export default async function ReportRequestSuccessPage({ searchParams }: { searc
   if (!params.id) redirect("/profile");
 
   const locale = await readLocale();
-  const copy = reportDeliveryCopy(locale);
   const report = await prisma.reportRequest.findUnique({ where: { id: params.id } });
   if (!report || (!isAdmin(user) && report.userId !== user.id)) redirect("/profile");
 
+  const display=await requestReportDeliveryDisplay();
+  const copy={...reportDeliveryCopy(locale),...display?.labels};
   const catalogueReport = getManualReport(report.reportSlug);
   const reportName = catalogueReport?.name[locale] ?? report.reportSlug;
   const showAdminBypass = report.adminBypass && isAdmin(user);
@@ -86,7 +88,7 @@ export default async function ReportRequestSuccessPage({ searchParams }: { searc
               v.status==="DECLINED"?revisionCopy.declined:v.status==="GENERATING"?revisionCopy.generating:revisionCopy.pending}</p>)}</section>}
           {canCorrect&&<Button asChild variant="outline"><Link href={`/report-request/${report.id}/correct`}>{revisionCopy.title}</Link></Button>}
           {automatic&&paid&&!sent&&report.deliveryError?<p className="rounded-lg border border-[#D4AF37]/20 p-3 text-sm">{report.deliveryStatus==="auto_email_uncertain"?copy.emailUncertain:copy.deliveryReview}</p>:null}
-          {automatic&&paid&&<AutomaticReportProgress id={report.id} pending={pending} canRetry={canRetry}/>}
+          {automatic&&paid&&<AutomaticReportProgress id={report.id} pending={pending} canRetry={canRetry} display={display}/>}
           {automatic&&!sent&&paid&&<p className="text-xs">{copy.verifyEmail}</p>}
           <p className="text-xs break-all">{copy.reference}: {report.id}</p>
           <p>{copy.email}: <span className="text-foreground">{report.deliveryEmail}</span></p>

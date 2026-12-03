@@ -1,0 +1,609 @@
+{
+  "schemaVersion": 1,
+  "releaseAuthorized": false,
+  "decisions": [
+    {
+      "source": "Your session expired. Connect your account again.",
+      "id": "mobile.accountExplore.03cc41f42e8669388a86d0e2842e5bea661b4325e9a9ae965be973461fdbce71",
+      "sourceSha256": "03cc41f42e8669388a86d0e2842e5bea661b4325e9a9ae965be973461fdbce71",
+      "locales": {
+        "fr": {
+          "examinedSha256": "6385ac360ca82eab63938962f8c05beeac3faa916cfdba8e7925bc0f0625daa2",
+          "text": "Votre session a expiré. Reconnectez votre compte."
+        },
+        "es": {
+          "examinedSha256": "bf10c3bc74230740317b7a0aa6ef87fc08f12ae6b375804611349a759066f015",
+          "text": "Tu sesión ha caducado. Vuelve a conectar tu cuenta."
+        }
+      }
+    },
+    {
+      "source": "Connection expired.",
+      "id": "mobile.accountExplore.131e7bc9b1f851662f6aa018341fd78fb6ecf3d8afcf93f23b580fc48ac5af6c",
+      "sourceSha256": "131e7bc9b1f851662f6aa018341fd78fb6ecf3d8afcf93f23b580fc48ac5af6c",
+      "locales": {
+        "fr": {
+          "examinedSha256": "0399eb8ebcc606c95afe771a470d3ee245965434ea1df616f0369c7b8de7e7eb",
+          "text": "La connexion a expiré."
+        },
+        "es": {
+          "examinedSha256": "b2d041f6b28ace8d39979ff73b2f7e4580a880a055f50a9635866bb0abc7906d",
+          "text": "La conexión ha caducado."
+        }
+      }
+    },
+    {
+      "source": "View details ↗",
+      "id": "mobile.accountExplore.1a6b7c35fb18b36761b44a6fa8b58f7de5c6f6442da805a6c86713328b54af20",
+      "sourceSha256": "1a6b7c35fb18b36761b44a6fa8b58f7de5c6f6442da805a6c86713328b54af20",
+      "locales": {
+        "fr": {
+          "examinedSha256": "185b3476186318dd66f0961b6bcf959e4916b18fc1da66884b209ef21f4d4889",
+          "text": "Voir les détails ↗"
+        }
+      }
+    },
+    {
+      "source": "Pairing link already used or expired.",
+      "id": "mobile.accountExplore.1d727ed10fd537f6b97c8d202ae1965d0584f529a25ce9cd0eae6328c2b5f106",
+      "sourceSha256": "1d727ed10fd537f6b97c8d202ae1965d0584f529a25ce9cd0eae6328c2b5f106",
+      "locales": {
+        "fr": {
+          "examinedSha256": "b02c31162248fb2ee20aa6545710290705a995df59b77a9bb293fef6a9c2cc60",
+          "text": "Le lien d’association a déjà été utilisé ou a expiré."
+        }
+      }
+    },
+    {
+      "source": "Too many requests. Please try shortly.",
+      "id": "mobile.accountExplore.1e7f34c641ca45b6cf8ad1b8fec5c6a39516ea96bcade90a26632625cecd1e45",
+      "sourceSha256": "1e7f34c641ca45b6cf8ad1b8fec5c6a39516ea96bcade90a26632625cecd1e45",
+      "locales": {
+        "fr": {
+          "examinedSha256": "0e0eeb223f687faab2ce04eb07633ff5da464279a3cc13926b190b8a1f92bbc1",
+          "text": "Trop de requêtes. Réessayez dans un instant."
+        },
+        "es": {
+          "examinedSha256": "02f9e751e1da5d5a7c410c776a6bcc2f158d67284f92bb49c48ad4a256e82f97",
+          "text": "Demasiadas solicitudes. Inténtalo de nuevo en unos instantes."
+        }
+      }
+    },
+    {
+      "source": "Start pairing without browser cookies.",
+      "id": "mobile.accountExplore.201ce7960045e6cbd403ddf80c4e57b9b4e736c573339f7e1dbce9f48151fe18",
+      "sourceSha256": "201ce7960045e6cbd403ddf80c4e57b9b4e736c573339f7e1dbce9f48151fe18",
+      "locales": {
+        "fr": {
+          "examinedSha256": "e034e45e5d0589920e33bf6eab812cedd604bc1239b64de285f140b3d3d87396",
+          "text": "Lancer l’association sans utiliser les cookies du navigateur."
+        },
+        "es": {
+          "examinedSha256": "9ced54052085bb753e9057d6ec82a55e397fb9d7a53dfd82a5829f042642954b",
+          "text": "Iniciar la vinculación sin usar las cookies del navegador."
+        }
+      }
+    },
+    {
+      "source": "Loading your secure account...",
+      "id": "mobile.accountExplore.2881ee1e97377d3c86894c1a2433cbeb7d32b914d07f92adfffae91f631ab2c9",
+      "sourceSha256": "2881ee1e97377d3c86894c1a2433cbeb7d32b914d07f92adfffae91f631ab2c9",
+      "locales": {
+        "fr": {
+          "examinedSha256": "41125ee52fd08e2a4c30fc5f992fc10e3748fdead1c62907e8dd60be6587847a",
+          "text": "Chargement de votre compte sécurisé…"
+        },
+        "es": {
+          "examinedSha256": "ab0dbd33105882b60fc94f305adae39868a0a4a4118fec9227855e94fcae3b50",
+          "text": "Cargando tu cuenta segura…"
+        }
+      }
+    },
+    {
+      "source": "Pairing request limit exceeded.",
+      "id": "mobile.accountExplore.34231daf09c98b79b3c9f633a1d0762556cda2d5f8b3a00b7342f79653c8f039",
+      "sourceSha256": "34231daf09c98b79b3c9f633a1d0762556cda2d5f8b3a00b7342f79653c8f039",
+      "locales": {
+        "fr": {
+          "examinedSha256": "90ecc08338097eb4131c960796d13cfb5b2da791ffd51391a497fb5460d4ef6d",
+          "text": "La limite de demandes d’association a été dépassée."
+        },
+        "es": {
+          "examinedSha256": "86662e70f7a059b94ce4a96090f11d587d40a04d29a7d079d06bf567cf46902c",
+          "text": "Se ha superado el límite de solicitudes de vinculación."
+        }
+      }
+    },
+    {
+      "source": "Sign in to your website account first.",
+      "id": "mobile.accountExplore.3848eb8afe8a7f4eb325cdd179d88fe19c48fa5ee81e42b4fda9790961a47229",
+      "sourceSha256": "3848eb8afe8a7f4eb325cdd179d88fe19c48fa5ee81e42b4fda9790961a47229",
+      "locales": {
+        "fr": {
+          "examinedSha256": "de92c856290300cedc2d3a57fe6f1eab578ae929d753ae49665d2bcb010ed4b0",
+          "text": "Connectez-vous d’abord à votre compte sur le site web."
+        },
+        "es": {
+          "examinedSha256": "fc353876d6f0686a1d808388a2d642fdeb0890518346a039c76de01155f0c67b",
+          "text": "Primero, inicia sesión en tu cuenta del sitio web."
+        }
+      }
+    },
+    {
+      "source": "Shop Orders",
+      "id": "mobile.accountExplore.3e0a11f96a26b32f3df7bca7f993c193a93e3c13579e21d6b6f9f0bb8385d3a3",
+      "sourceSha256": "3e0a11f96a26b32f3df7bca7f993c193a93e3c13579e21d6b6f9f0bb8385d3a3",
+      "locales": {
+        "fr": {
+          "examinedSha256": "3edfae199058fceefea093675d9f5a9a0bfa670d6cb51a4e7173b63a49e1c0c3",
+          "text": "Commandes de la boutique"
+        },
+        "es": {
+          "examinedSha256": "57f0ef5dcd4a3d6909da0a7445d6eb864f61ae8c6dfe2d7d87d17e5a3f78f10a",
+          "text": "Pedidos de la tienda"
+        }
+      }
+    },
+    {
+      "source": "WEBSITE + ANDROID • ONE ACCOUNT",
+      "id": "mobile.accountExplore.502c3632a5d6083587c06e9c27a52e85c83c49064949849d9d4c6b37d8b02096",
+      "sourceSha256": "502c3632a5d6083587c06e9c27a52e85c83c49064949849d9d4c6b37d8b02096",
+      "locales": {
+        "fr": {
+          "examinedSha256": "50182583169dcaa85628a494fb872c58a0f44410b390d931153ba78ec2d825e5",
+          "text": "SITE WEB + ANDROID • UN SEUL COMPTE"
+        }
+      }
+    },
+    {
+      "source": "Too many requests. Try again shortly.",
+      "id": "mobile.accountExplore.5063fc19cf22ad871756f81c73f808f5e95758749e1679debe1d94ca89d23693",
+      "sourceSha256": "5063fc19cf22ad871756f81c73f808f5e95758749e1679debe1d94ca89d23693",
+      "locales": {
+        "fr": {
+          "examinedSha256": "1b13cf57f68bf6debade3ac9f98a41bd88d7270bdf84fe09f3754211b488de6e",
+          "text": "Trop de requêtes. Réessayez dans un instant."
+        },
+        "es": {
+          "examinedSha256": "8344b95175d21419fa9ad7d8b5dce1c55118a743574fb6d2117f9483d34a1359",
+          "text": "Demasiadas solicitudes. Inténtalo de nuevo en unos instantes."
+        }
+      }
+    },
+    {
+      "source": "Invalid account destination.",
+      "id": "mobile.accountExplore.5850bc83aa4e15747f120c907201be13ad8db8520275072c778cf901546b5c80",
+      "sourceSha256": "5850bc83aa4e15747f120c907201be13ad8db8520275072c778cf901546b5c80",
+      "locales": {
+        "fr": {
+          "examinedSha256": "117e93c58cc168b55ebac1813bac81269a7b333f10dcf5211603d30f0620d344",
+          "text": "La destination demandée pour ce compte est incorrecte."
+        }
+      }
+    },
+    {
+      "source": "Digital report checkout is not offered in this Google Play application. This list is informational.",
+      "id": "mobile.accountExplore.5d56a7e5a0697834adb8a0c18c69df6d00f10f5771cf780da4291eded86d0f45",
+      "sourceSha256": "5d56a7e5a0697834adb8a0c18c69df6d00f10f5771cf780da4291eded86d0f45",
+      "locales": {
+        "fr": {
+          "examinedSha256": "208cf478045ab3bf92b49e3c1b816a1d8af0ecdba034b1c8365e1b70b70f6fea",
+          "text": "Cette application Google Play ne permet pas d’acheter de rapports numériques. Cette liste est fournie à titre informatif."
+        },
+        "es": {
+          "examinedSha256": "a22835e1ac5e7a4797d7617a92748da93ea8fa5d46124c7ebd71aee137095254",
+          "text": "Esta aplicación de Google Play no permite comprar informes digitales. La lista es solo informativa."
+        }
+      }
+    },
+    {
+      "source": "Name and language changes sync with the website.",
+      "id": "mobile.accountExplore.5d5aa655f122eddf1e7d69ba03cb21a1db9181cb8286b5ee8235bbe5fd8f751a",
+      "sourceSha256": "5d5aa655f122eddf1e7d69ba03cb21a1db9181cb8286b5ee8235bbe5fd8f751a",
+      "locales": {
+        "fr": {
+          "examinedSha256": "d702d1a6a0652776fcfb02294c23ccd60c9cc5c88e019bbba74d35bf6faa2bf9",
+          "text": "Les changements de nom et de langue sont synchronisés avec le site web."
+        },
+        "es": {
+          "examinedSha256": "6397f7e0e79499594ad5048a0fcf03cc350914b4444c1704a21e936fac254a9f",
+          "text": "Los cambios de nombre e idioma se sincronizan con el sitio web."
+        }
+      }
+    },
+    {
+      "source": "Invalid account response.",
+      "id": "mobile.accountExplore.6938c35ea3bddcb83eb53c5f40b1e3ac36139b0aa28996f09276a08439b090af",
+      "sourceSha256": "6938c35ea3bddcb83eb53c5f40b1e3ac36139b0aa28996f09276a08439b090af",
+      "locales": {
+        "fr": {
+          "examinedSha256": "783dbac87cfe5577ee7eac433e65e50e0ce749c12a0e757760e1fe566c2a4f81",
+          "text": "La réponse du service de compte est incorrecte."
+        }
+      }
+    },
+    {
+      "source": "Account unavailable",
+      "id": "mobile.accountExplore.72830405351a45632576d57c20f875b54a1a83e55ca22da3266f4f7a1e82844a",
+      "sourceSha256": "72830405351a45632576d57c20f875b54a1a83e55ca22da3266f4f7a1e82844a",
+      "locales": {
+        "fr": {
+          "examinedSha256": "6c4b521fc979e5e985032e841525538a41b076d3108b562e6e9284e71d3b235a",
+          "text": "Compte indisponible"
+        }
+      }
+    },
+    {
+      "source": "Connect my website account ↗",
+      "id": "mobile.accountExplore.73ebccf1da73e9f9912945c84ba45beac59450d516ec33270ca4cf6a6f8fb874",
+      "sourceSha256": "73ebccf1da73e9f9912945c84ba45beac59450d516ec33270ca4cf6a6f8fb874",
+      "locales": {
+        "fr": {
+          "examinedSha256": "abcd2a534e28bc9eb2251e097d1dd1ab7827f69859789395ccf50502418f352f",
+          "text": "Associer mon compte du site web ↗"
+        },
+        "es": {
+          "examinedSha256": "2096b4151811a9ab9aac0753da4e7e4694961f217f083ec190baf4b2fd380ab6",
+          "text": "Vincular mi cuenta del sitio web ↗"
+        }
+      }
+    },
+    {
+      "source": "Open detailed records on website ↗",
+      "id": "mobile.accountExplore.7639d6d514767486c5f761a096cc2e309790ad42242e7a3f0455bb51d50084fd",
+      "sourceSha256": "7639d6d514767486c5f761a096cc2e309790ad42242e7a3f0455bb51d50084fd",
+      "locales": {
+        "fr": {
+          "examinedSha256": "10703a46822a6ee7cdc524e87d7e00bed31fed0fa039752d1da0b2ac877aa030",
+          "text": "Consulter les dossiers détaillés sur le site web ↗"
+        }
+      }
+    },
+    {
+      "source": "Your profile, bookings and saved history come from the same website database.",
+      "id": "mobile.accountExplore.7ecd61b6ed6cf27a6293a56050223681476b75145d504bba6c99856596458dc6",
+      "sourceSha256": "7ecd61b6ed6cf27a6293a56050223681476b75145d504bba6c99856596458dc6",
+      "locales": {
+        "fr": {
+          "examinedSha256": "0b214604b97106e77f8378f4201465ff35f889a2b4718d5e065747f319ae1a85",
+          "text": "Votre profil, vos réservations et votre historique enregistré proviennent de la même base de données que celle du site web."
+        }
+      }
+    },
+    {
+      "source": "Connection timed out.",
+      "id": "mobile.accountExplore.87d75c777cece30cb89fad14e04daebba029110613e60ba55ffabb417702b26f",
+      "sourceSha256": "87d75c777cece30cb89fad14e04daebba029110613e60ba55ffabb417702b26f",
+      "locales": {
+        "fr": {
+          "examinedSha256": "9282e4b12dd10076259f0f05e112cf506f30ef3bd49808537a4d7da009e49937",
+          "text": "Le délai de connexion a été dépassé."
+        },
+        "es": {
+          "examinedSha256": "709c22e5d2c0bdc09ccc6719b308ffdd465d8a03fd671ac948fc13124a669767",
+          "text": "Se ha agotado el tiempo de espera de la conexión."
+        }
+      }
+    },
+    {
+      "source": "Mobile pairing requires no browser cookies.",
+      "id": "mobile.accountExplore.920e51fa11c6c1606a88d831081e97c300ed9a042f961895a4642513b3228613",
+      "sourceSha256": "920e51fa11c6c1606a88d831081e97c300ed9a042f961895a4642513b3228613",
+      "locales": {
+        "fr": {
+          "examinedSha256": "f5eaae9380072e031159135914b0dcebd58a668d65a6d165d3b3a5df2213ad93",
+          "text": "L’association du téléphone ne nécessite aucun cookie du navigateur."
+        }
+      }
+    },
+    {
+      "source": "Try again with a network connection.",
+      "id": "mobile.accountExplore.9ba06c5931b6d2a5a1a6f2ab22034cf551d69147ccb61700f289dec8a9c79d9f",
+      "sourceSha256": "9ba06c5931b6d2a5a1a6f2ab22034cf551d69147ccb61700f289dec8a9c79d9f",
+      "locales": {
+        "fr": {
+          "examinedSha256": "88c7ebe8e4b6f8a78ad7c23d27b5d86b61ff706955513ce41a4242839bf7a12e",
+          "text": "Réessayez une fois connecté au réseau."
+        },
+        "es": {
+          "examinedSha256": "f42c19b54c82c12be360c2be89cf326ec9525b8c8fc09c0095a867d4ef7e9aaa",
+          "text": "Vuelve a intentarlo cuando tengas conexión a la red."
+        }
+      }
+    },
+    {
+      "source": "Priest and date availability are not confirmed.",
+      "id": "mobile.accountExplore.ad474415a10696e84367bf276076f8afc06f3060301ba2caf4138db72aa94844",
+      "sourceSha256": "ad474415a10696e84367bf276076f8afc06f3060301ba2caf4138db72aa94844",
+      "locales": {
+        "fr": {
+          "examinedSha256": "c67077101bd98e5d93a1dcaa653e880f3f08632cfe7e25ea00cb180793076af8",
+          "text": "La disponibilité du prêtre et la date restent à confirmer."
+        },
+        "es": {
+          "examinedSha256": "ba69c3646f2f67e02b0ea22745992c900112a3325ad04b373ad4a077972d5e81",
+          "text": "Todavía deben confirmarse la disponibilidad del sacerdote y la fecha."
+        }
+      }
+    },
+    {
+      "source": "Connect your existing website account",
+      "id": "mobile.accountExplore.aed9bc320812308cae56055dada1c4675bbc56ac573e2527241e3eb27115e370",
+      "sourceSha256": "aed9bc320812308cae56055dada1c4675bbc56ac573e2527241e3eb27115e370",
+      "locales": {
+        "fr": {
+          "examinedSha256": "6ce0623c9bff5c329b5de67c2a926780eeb82c34ad3cc000dea3884e732716ae",
+          "text": "Associer votre compte existant sur le site web"
+        },
+        "es": {
+          "examinedSha256": "c82bc3043fea891e03f9ed7210417f95060caa967ad99011c21870fdb2176807",
+          "text": "Vincular la cuenta que ya tienes en el sitio web"
+        }
+      }
+    },
+    {
+      "source": "Mobile account session required.",
+      "id": "mobile.accountExplore.b25a09b7680328e6bf00bbbcd52c6225570e5688bd26133e6d3fe379599d220f",
+      "sourceSha256": "b25a09b7680328e6bf00bbbcd52c6225570e5688bd26133e6d3fe379599d220f",
+      "locales": {
+        "fr": {
+          "examinedSha256": "3781127714b7e0e1ba22158c8325813e4e284129fb70c2532cf4520f94df3e0a",
+          "text": "Connectez-vous à votre compte dans l’application mobile."
+        },
+        "es": {
+          "examinedSha256": "14839c74c24cace84ce35c7a197a7c5fde02747159fd46b1e28daada81ce253b",
+          "text": "Inicia sesión en tu cuenta desde la aplicación móvil."
+        }
+      }
+    },
+    {
+      "source": "Saved birth place:",
+      "id": "mobile.accountExplore.b5dae809537066be96b5655555695f55ac92174656c6e7c17aa21fca969a4f96",
+      "sourceSha256": "b5dae809537066be96b5655555695f55ac92174656c6e7c17aa21fca969a4f96",
+      "locales": {
+        "fr": {
+          "examinedSha256": "9eafb49e423e4b77102bafc26a50d3d790ec3072117f7278c0ffd7354ecd1c55",
+          "text": "Lieu de naissance enregistré :"
+        },
+        "es": {
+          "examinedSha256": "7b25686a829a18c57e850b39c5cf9bc4611b4fca37f1c1b2a79edb173edd0935",
+          "text": "Lugar de nacimiento guardado:"
+        }
+      }
+    },
+    {
+      "source": "Only records linked to this verified user ID appear. Guest records are never claimed by matching email. Sensitive downloads and payment details stay on the secure website.",
+      "id": "mobile.accountExplore.b8aece1fd83939f9c69d4ae62fc30f7bebc67e56abe848638f7f37f0841e7099",
+      "sourceSha256": "b8aece1fd83939f9c69d4ae62fc30f7bebc67e56abe848638f7f37f0841e7099",
+      "locales": {
+        "fr": {
+          "examinedSha256": "83fa26089b359ae17480488aafc7b9ce1a7b3cc8a04d563829001effff47ee70",
+          "text": "Seuls les dossiers liés à cet identifiant utilisateur vérifié s’affichent. Une adresse e-mail identique ne permet jamais de rattacher un dossier créé en tant qu’invité. Les téléchargements sensibles et les informations de paiement restent sur le site web sécurisé."
+        },
+        "es": {
+          "examinedSha256": "e7779e3bc087678180e5298a023e8bba4d4438dfa6e18a90d7768b8e7821c8ba",
+          "text": "Solo se muestran los registros vinculados a este identificador de usuario verificado. Una coincidencia en la dirección de correo nunca vincula los registros creados como invitado. Las descargas confidenciales y los datos de pago permanecen en el sitio web seguro."
+        }
+      }
+    },
+    {
+      "source": "Save to website account",
+      "id": "mobile.accountExplore.bf902d634d0c2395f45450673cc3a4aadeb90085c6c50110a43ada93dc256672",
+      "sourceSha256": "bf902d634d0c2395f45450673cc3a4aadeb90085c6c50110a43ada93dc256672",
+      "locales": {
+        "fr": {
+          "examinedSha256": "e10cda0325fb1109b58d33222621d2f558bec4005f9a0dbc1ee22431b12473b9",
+          "text": "Enregistrer dans le compte du site web"
+        }
+      }
+    },
+    {
+      "source": "Please try again with an internet connection.",
+      "id": "mobile.accountExplore.c072f55eb8569247591d51286ffa695eeecd40f4785810ea6809ea1057412c80",
+      "sourceSha256": "c072f55eb8569247591d51286ffa695eeecd40f4785810ea6809ea1057412c80",
+      "locales": {
+        "fr": {
+          "examinedSha256": "c39580feab978dc3130552c1fe2382f018c9e8ee6e9a7879a596365ee1feb779",
+          "text": "Réessayez une fois connecté à Internet."
+        },
+        "es": {
+          "examinedSha256": "8af995b0ab16945a66ea6c0fad8e2e71fa4734b58132f033d79dfcaeca3718da",
+          "text": "Vuelve a intentarlo cuando tengas conexión a internet."
+        }
+      }
+    },
+    {
+      "source": "The shared account response was incomplete.",
+      "id": "mobile.accountExplore.c07db575cdf900f1f8950527838c19da289de894ef0bad47fdae477791cff999",
+      "sourceSha256": "c07db575cdf900f1f8950527838c19da289de894ef0bad47fdae477791cff999",
+      "locales": {
+        "fr": {
+          "examinedSha256": "acee4dd2ec8e29281e60427ea6ab056199dcb7d235400b378bd60d8e21fe28b7",
+          "text": "La réponse du service de compte partagé était incomplète."
+        }
+      }
+    },
+    {
+      "source": "No records saved under this account yet.",
+      "id": "mobile.accountExplore.c1221050c72f604aaba63cc9c64fac8b2c316179c475e6423740266ce51b0eab",
+      "sourceSha256": "c1221050c72f604aaba63cc9c64fac8b2c316179c475e6423740266ce51b0eab",
+      "locales": {
+        "fr": {
+          "examinedSha256": "a5eb7d6ffa3d5b0912c714c3bcf08abb386f068663200aad1c508d785442d848",
+          "text": "Aucun dossier n’a encore été enregistré dans ce compte."
+        },
+        "es": {
+          "examinedSha256": "5f5d1f6037be47dcc7f217df7fe8cd7f873773e1f6f802639f13755163cae05a",
+          "text": "Aún no hay registros guardados en esta cuenta."
+        }
+      }
+    },
+    {
+      "source": "Could not connect. Check your network and retry.",
+      "id": "mobile.accountExplore.c3a72eec2b182812429afc3971f275bf2b93c1909e1f3127b3bbb1f60d344cfd",
+      "sourceSha256": "c3a72eec2b182812429afc3971f275bf2b93c1909e1f3127b3bbb1f60d344cfd",
+      "locales": {
+        "fr": {
+          "examinedSha256": "46c44e0d792335671eead1e7004e879377ed447b4f89d2aabcaf99c92bf6c43c",
+          "text": "Connexion impossible. Vérifiez votre réseau et réessayez."
+        },
+        "es": {
+          "examinedSha256": "227fc10ea1b705b1c456756c8d30b8d1fd05500c83d2611fd27ff12e8c9f88d5",
+          "text": "No se pudo establecer la conexión. Comprueba tu red y vuelve a intentarlo."
+        }
+      }
+    },
+    {
+      "source": "Connection expired. Start again.",
+      "id": "mobile.accountExplore.c7fa8b0a6c84ec5010abfcd2c4c79bdb4113bfd62b8331d25caee0423be91deb",
+      "sourceSha256": "c7fa8b0a6c84ec5010abfcd2c4c79bdb4113bfd62b8331d25caee0423be91deb",
+      "locales": {
+        "fr": {
+          "examinedSha256": "2664ac484851bf58faa955bf97e059cd9e022687acff6584b6735decaf6847c1",
+          "text": "La connexion a expiré. Recommencez."
+        },
+        "es": {
+          "examinedSha256": "7796cede0d7c438c4033c22c516c01e871c11fed2289d2bcabbc47435ecff103",
+          "text": "La conexión ha caducado. Vuelve a empezar."
+        }
+      }
+    },
+    {
+      "source": "Too many profile changes.",
+      "id": "mobile.accountExplore.cbf421eda0f37ca99560a53de819020e62ba974a8668bfea3cfa5ba648c63b89",
+      "sourceSha256": "cbf421eda0f37ca99560a53de819020e62ba974a8668bfea3cfa5ba648c63b89",
+      "locales": {
+        "fr": {
+          "examinedSha256": "ee6bb3af1bba1c156355f578cefd8fba7fd56f0d8974d033998e52cbd8864569",
+          "text": "Trop de modifications du profil."
+        }
+      }
+    },
+    {
+      "source": "Use your Google or email login in the official browser and approve this phone. Your website password and cookies never enter the Android app.",
+      "id": "mobile.accountExplore.d2667ffcd56de5911ff1cb6f3b5d1cda88e3c926df596a0fa73b52f6e5d62db0",
+      "sourceSha256": "d2667ffcd56de5911ff1cb6f3b5d1cda88e3c926df596a0fa73b52f6e5d62db0",
+      "locales": {
+        "fr": {
+          "examinedSha256": "24fa6f80993241c4fa4fdde4ed05879aae9fdf367444d125b6100bc041a0ffe0",
+          "text": "Dans le navigateur officiel, connectez-vous avec Google ou avec votre adresse e-mail, puis autorisez ce téléphone. Ni votre mot de passe du site web ni ses cookies ne sont transmis à l’application Android."
+        },
+        "es": {
+          "examinedSha256": "1995586a0d40a7d45016e10bd7ab40a50056468ce36c76bc7271f7ad129711b0",
+          "text": "Inicia sesión con Google o con tu correo electrónico en el navegador oficial y autoriza este teléfono. La aplicación de Android nunca recibe la contraseña ni las cookies del sitio web."
+        }
+      }
+    },
+    {
+      "source": "Information only • no booking confirmed",
+      "id": "mobile.accountExplore.de1f635445b6d21eab8bb128404b6ec1e1839ac806e1e6429084d62fb9fc49cf",
+      "sourceSha256": "de1f635445b6d21eab8bb128404b6ec1e1839ac806e1e6429084d62fb9fc49cf",
+      "locales": {
+        "fr": {
+          "examinedSha256": "f3d271d26cb173976e17545241e635352ba70ce8c97a71027a491ebcfa0b930f",
+          "text": "À titre informatif • aucune réservation confirmée"
+        },
+        "es": {
+          "examinedSha256": "85d17a499019ed67c3c04c53956f1427166cd2c8d62d8cb51a19035204d5ca43",
+          "text": "Solo información • ninguna reserva confirmada"
+        }
+      }
+    },
+    {
+      "source": "Cannot connect",
+      "id": "mobile.accountExplore.e504e13a888d5348dd0ffd5cdc650fa91d49f750be403ccec76155d974ca26c2",
+      "sourceSha256": "e504e13a888d5348dd0ffd5cdc650fa91d49f750be403ccec76155d974ca26c2",
+      "locales": {
+        "fr": {
+          "examinedSha256": "2b85eb22c62be8cc5a4f8b623ffeb5ae5330c8d2d3f0e7788b90883c24c55537",
+          "text": "Connexion impossible"
+        }
+      }
+    },
+    {
+      "source": "Mobile session is not active.",
+      "id": "mobile.accountExplore.e62fbdcb57a166427d3fb1c8afc2f3c02982d3d381e913c2401f96e635d183b6",
+      "sourceSha256": "e62fbdcb57a166427d3fb1c8afc2f3c02982d3d381e913c2401f96e635d183b6",
+      "locales": {
+        "fr": {
+          "examinedSha256": "f954fd852e23d9b603b019e23fd0ce45bee775d04f89cc3139d34e6f7143c04f",
+          "text": "La session mobile est inactive."
+        }
+      }
+    },
+    {
+      "source": "Prices are listings, not proof of physical stock, expert availability or fulfilled services. No in-app payment or background purchase is performed.",
+      "id": "mobile.accountExplore.fa550d3795b8b0e6da8c7c73aa0a6710068b8359122fd2974c1e02ff1c3d90be",
+      "sourceSha256": "fa550d3795b8b0e6da8c7c73aa0a6710068b8359122fd2974c1e02ff1c3d90be",
+      "locales": {
+        "fr": {
+          "examinedSha256": "5a2a649784b81322ab3bf5b7b7cec01c0330613131f6e2cf412a17045e890de7",
+          "text": "Les prix affichés n’attestent ni de la disponibilité des articles en stock ou des spécialistes ni de la réalisation d’une prestation. Aucun paiement n’est effectué dans l’application et aucun achat n’a lieu en arrière-plan."
+        },
+        "es": {
+          "examinedSha256": "fd238b3be1a4b79ea5a40ae3b46ae787e97f54e515191fb9ddfd62e0c03d0725",
+          "text": "Los precios publicados no acreditan que haya existencias, que un especialista esté disponible ni que se haya prestado un servicio. No se efectúan pagos dentro de la aplicación ni compras en segundo plano."
+        }
+      }
+    },
+    {
+      "source": "Waiting for approval. Return here after approving in the browser.",
+      "id": "mobile.accountExplore.fa5c4f036937a34ad0378b78a332fa4fb609db6fb76df2df1bf1a75a6064c3c2",
+      "sourceSha256": "fa5c4f036937a34ad0378b78a332fa4fb609db6fb76df2df1bf1a75a6064c3c2",
+      "locales": {
+        "fr": {
+          "examinedSha256": "2c390cfa0a19277b43abedf13cdd3833aa61730e9a73406bf36a5daa809e313c",
+          "text": "En attente d’autorisation. Revenez ici après avoir donné votre accord dans le navigateur."
+        },
+        "es": {
+          "examinedSha256": "7fe48cbceee0abe0e608b8d223461b3873f98e7e16cd16449140cdc71485fd82",
+          "text": "Pendiente de autorización. Vuelve aquí después de autorizar la solicitud en el navegador."
+        }
+      }
+    },
+    {
+      "source": "Account is no longer available.",
+      "id": "mobile.accountExplore.fb1651efae714ebf62fb05c8e503c9f1396cda433d63c2ccfb314412c31487c8",
+      "sourceSha256": "fb1651efae714ebf62fb05c8e503c9f1396cda433d63c2ccfb314412c31487c8",
+      "locales": {
+        "fr": {
+          "examinedSha256": "4576e9ad79f0887b8f847dc6321fa7cf034d42ee6e66efb7ac559b6c6a30e8f9",
+          "text": "Ce compte n’est plus disponible."
+        }
+      }
+    },
+    {
+      "source": "Sign in to your Naksharix account on this phone.",
+      "id": "mobile.accountExplore.07bfdbca288b414a266c815b2f0007e11b0958cab51ff60fd361b7b87636ac6d",
+      "sourceSha256": "07bfdbca288b414a266c815b2f0007e11b0958cab51ff60fd361b7b87636ac6d",
+      "locales": {
+        "es": {
+          "examinedSha256": "03eb323e3434dc7b0e406c6ea247c64175632c90710aae56bace26bb125d9b40",
+          "text": "Inicia sesión en tu cuenta de Naksharix en este teléfono."
+        }
+      }
+    },
+    {
+      "source": "Disconnect this Android device",
+      "id": "mobile.accountExplore.3428e5b77b029d5a7c5b31dc5f208076f80a16b11caace2e6bbdd7db0492ac5e",
+      "sourceSha256": "3428e5b77b029d5a7c5b31dc5f208076f80a16b11caace2e6bbdd7db0492ac5e",
+      "locales": {
+        "es": {
+          "examinedSha256": "8491f7261291613789e0b2a2910e11fa2b262f0cefae43a5b1c99a61544bdf94",
+          "text": "Desvincular este dispositivo Android"
+        }
+      }
+    },
+    {
+      "source": "Profile details",
+      "id": "mobile.accountExplore.73949bb1bdba3444e4e1a5e3810c789db7ee4aa7630f869d8106abbd4e62aff8",
+      "sourceSha256": "73949bb1bdba3444e4e1a5e3810c789db7ee4aa7630f869d8106abbd4e62aff8",
+      "locales": {
+        "es": {
+          "examinedSha256": "0584d7e9fcc17b89deb88e4a2d224f450b0901084c6f2e86c9fd5e7749c2486e",
+          "text": "Datos del perfil"
+        }
+      }
+    }
+  ]
+}

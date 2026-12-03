@@ -5,8 +5,10 @@ import { Button } from "@/components/ui/button";
 import { secureFetch } from "@/lib/security/csrf";
 import {useLanguage} from "@/components/language-provider";
 import {reportDeliveryCopy, reportRetryMessage, type ReportDeliveryMessage} from "@/lib/reports/delivery-copy";
-export function AutomaticReportProgress({id,canRetry,pending}:{id:string;canRetry:boolean;pending:boolean}){
-  const {locale}=useLanguage(),copy=reportDeliveryCopy(locale);
+import type {ReportDeliveryDisplay} from "@/lib/localization/report-delivery-display";
+export function AutomaticReportProgress({id,canRetry,pending,display}:{id:string;canRetry:boolean;pending:boolean;display?:ReportDeliveryDisplay}){
+  const {locale,preview,previewEnabled}=useLanguage();
+  const copy={...reportDeliveryCopy(locale),...(previewEnabled && preview?.code===display?.code ? display?.labels : undefined)};
   const router=useRouter();
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState<ReportDeliveryMessage|null>(null);

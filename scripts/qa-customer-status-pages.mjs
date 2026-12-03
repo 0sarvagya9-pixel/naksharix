@@ -7,12 +7,18 @@ const {renderToStaticMarkup}=require("react-dom/server");
 const state={locale:"en",user:{id:"synthetic-user",role:"USER"},entitled:true,automatic:false,report:null,payment:null,paymentReads:0};
 const box=tag=>function HtmlBox(props){const htmlProps={...props};delete htmlProps.asChild;return React.createElement(tag,htmlProps,props.children);};
 const resolve=Module._resolveFilename,load=Module._load;
-Module._resolveFilename=function(name,...args){return resolve.call(this,name.startsWith("@/")?path.resolve(name.slice(2)):name,...args);};
+Module._resolveFilename=function(name,...args){
+ const file=name.startsWith("@/")?path.resolve(name.slice(2)):name;
+ return resolve.call(this,name.startsWith("@/") && fs.existsSync(file+".ts")?file+".ts":file,...args);
+};
 Module._load=function(name,...args){
  if(name==="server-only")return {};
  if(name==="react")return React;
- if(name==="next/headers")return {cookies:async()=>({get:()=>({value:state.locale})})};
- if(name==="next/navigation")return {redirect:href=>{throw Error("REDIRECT:"+href);}};
+ if(name==="next/headers")return {
+  cookies:async()=>({get:key=>key==="naksharix-preview-language"?(state.preview?{value:state.preview}:undefined):{value:state.locale}}),
+  headers:async()=>new Headers()
+ };
+ if(name==="next/navigation")return {useRouter:()=>({refresh(){}}),redirect:href=>{throw Error("REDIRECT:"+href);}};
  if(name==="next/link")return {__esModule:true,default:box("a")};
  if(name==="lucide-react")return new Proxy({},{get:()=>()=>null});
  if(name==="@prisma/client")return {ReportPaymentStatus:{PAID:"PAID"}};
@@ -24,7 +30,12 @@ Module._load=function(name,...args){
  if(name==="@/lib/env")return {env:{AUTO_REPORT_DELIVERY_ENABLED:"true"}};
  if(name==="@/lib/reports/paid-entitlement")return {fixedReportCheckout:()=>true,hasCurrentPaidReportEntitlement:async()=>state.entitled};
  if(name==="@/lib/reports/automatic-report-input")return {decodeAutomaticReportInput:()=>state.automatic?{}:null,needsOriginalGuardianConfirmation:()=>false,autoReportDeliveryMessage:locale=>"Synthetic pending copy "+locale};
- if(name==="@/components/report-request/automatic-report-progress")return {AutomaticReportProgress:()=>null};
+ if(name==="@/components/language-provider")return {useLanguage:()=>({locale:state.locale,previewEnabled:true,preview:{code:state.componentPreview??state.preview}})};
+ if(name==="@/components/report-request/automatic-report-progress")return {AutomaticReportProgress:props=>{
+  if(!state.testPrivateProgress)return null;
+  const Progress=require(path.resolve("components/report-request/automatic-report-progress.tsx")).AutomaticReportProgress;
+  return React.createElement(Progress,props);
+ }};
  return load.call(this,name,...args);
 };
 for(const extension of [".ts",".tsx"])require.extensions[extension]=function(module,file){module._compile(ts.transpileModule(fs.readFileSync(file,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.React,esModuleInterop:true}}).outputText,file);};
@@ -102,3 +113,49 @@ for(const locale of ["en","hi","hinglish"]){
  }
 }
 console.log("CUSTOMER_STATUS_PAGES_PASS "+JSON.stringify({locales:3,cases,scope:"actual server page rendering and copy; isolated identity, database and entitlement decisions; no-charge admin, stored purchase SKU/plan, linked-request and generic receipt continuations, private download visibility and ownership redirects; no real PDF/payment/provider acceptance"}));
+
+if(process.env.NAKSHARIX_PRIVATE_LOCALIZATION_PREVIEW_DIR){
+ const directory=process.env.NAKSHARIX_PRIVATE_LOCALIZATION_PREVIEW_DIR;
+ const {reportDeliveryDisplay}=require("@/lib/localization/report-delivery-display");
+ state.user={id:"synthetic-user",role:"USER"};state.automatic=false;state.entitled=true;state.locale="en";
+ const english=reportDeliveryCopy("en"), key="report.delivery.";
+ let locales=0, translated=0, fallbacks=0, retryViews=0;
+ const rendered=value=>renderToStaticMarkup(React.createElement("span",null,value)).slice(6,-7);
+ for(const filename of fs.readdirSync(directory).filter(file=>file.endsWith(".json"))){
+  const pack=JSON.parse(fs.readFileSync(path.join(directory,filename),"utf8"));
+  const rows=Object.entries(pack.entries).filter(([id])=>id.startsWith(key));
+  if(!rows.length)continue;
+  state.preview=pack.locale;state.report={...baseReport};
+  const preview=reportDeliveryDisplay(state.preview);
+  assert.ok(preview,pack.locale);
+  const html=await reportHtml();
+  for(const [field,current] of Object.entries(english)){
+   const row=pack.entries[key+field];
+   if(row && row[0]===current){assert.equal(preview.labels[field],row[1]);translated++;}
+   else {assert.equal(preview.labels[field],undefined);fallbacks++;}
+  }
+  for(const field of ["download","ready"])assert.ok(html.includes(rendered(preview.labels[field]??english[field])),pack.locale+" "+field);
+  assert.ok(html.includes('href="/api/report-requests/synthetic-report/download"'));
+  if(preview.labels.retry){
+   state.automatic=true;state.testPrivateProgress=true;
+   state.report={...baseReport,generatedPdfBytes:null,generatedPdfSize:null,deliveryStatus:"auto_generation_retry"};
+   assert.ok((await reportHtml()).includes(rendered(preview.labels.retry)),pack.locale+" retry");
+   state.componentPreview="another-preview";
+   assert.ok((await reportHtml()).includes(rendered(english.retry)),pack.locale+" stale client preview");
+   delete state.componentPreview;state.testPrivateProgress=false;state.automatic=false;
+   retryViews++;
+  }
+  locales++;
+ }
+ assert.ok(locales>0 && translated>0 && retryViews>0);
+ state.entitled=false;
+ assert.ok(!(await reportHtml()).includes('href="/api/report-requests/synthetic-report/download"'));
+ state.report={...baseReport,userId:"another-user"};
+ await assert.rejects(reportHtml(),/REDIRECT:/);
+ assert.equal(reportDeliveryDisplay("../de"),undefined);
+ const original=process.env.VERCEL_ENV;process.env.VERCEL_ENV="production";
+ try{assert.equal(reportDeliveryDisplay(state.preview),undefined);}finally{
+  if(original===undefined)delete process.env.VERCEL_ENV;else process.env.VERCEL_ENV=original;
+ }
+ console.log("ROYAL_PRIVATE_DELIVERY_DISPLAY_PASS",JSON.stringify({locales,translated,fallbacks,retryViews,scope:"synthetic owner, source-checked local ready/download text, immutable download target, failed entitlement and wrong owner"}));
+}

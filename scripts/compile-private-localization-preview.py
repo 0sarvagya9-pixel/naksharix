@@ -14,7 +14,7 @@ def digest(data):
 
 def compile_preview(source, target):
     # Exactly these consumer-owned namespaces are eligible for this local display surface.
-    allowed = {"public", "dictionary", "package.customer", "package.description", "package.item"}
+    allowed = {"public", "dictionary", "package.customer", "package.description", "package.item", "report.delivery"}
     target.mkdir(parents=True, exist_ok=True, mode=0o700)
     count = 0
     with zipfile.ZipFile(source) as archive:
