@@ -59,6 +59,9 @@ def apply(code, units, entries, conflicts, mt):
         if variants - {value} - set(desired["examined"]):
             continue
         if old and old["text"] == value and not dispute:
+            if "evidence" in desired:
+                old["editorialEvidence"] = "SOURCE_BOUND_PROJECT_EDITORIAL"
+                old["lexicalEvidence"] = desired["evidence"]
             continue
         filled += old is None
         corrected += bool(old and old["text"] != value)

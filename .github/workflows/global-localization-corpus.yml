@@ -71,6 +71,10 @@ jobs:
           unzip -tq "$RUNNER_TEMP/prior-memory.zip"
           unzip -q "$RUNNER_TEMP/prior-memory.zip" 'scoped-review-memory/*' -d "$RUNNER_TEMP/historical"
           test -f "$RUNNER_TEMP/historical/scoped-review-memory/coverage.json"
+          node -e 'const pointer=require("./.github/localization/continue.json"); for(const a of pointer.alternativeRecovery?.artifacts??[]) {if(!Number.isSafeInteger(a.id)||a.id<=0||!/^[a-f0-9]{64}$/.test(a.sha256)) throw Error("Invalid alternative receipt"); console.log(a.id)}' > "$RUNNER_TEMP/historical/alternative-ids"
+          while IFS= read -r id; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/historical/artifact-$id.zip"
+          done < "$RUNNER_TEMP/historical/alternative-ids"
       - uses: actions/checkout@v4
         with:
           ref: ${{ steps.historical.outputs.revision }}
@@ -81,8 +85,9 @@ jobs:
           set -euo pipefail
           test "$(git -C localization-prior-source rev-parse HEAD)" = "${{ steps.historical.outputs.revision }}"
           (cd localization-prior-source && node scripts/build-localization-corpus.mjs --out "$RUNNER_TEMP/historical/prior-corpus.json")
+          python scripts/recover-localization-alternatives.py --pointer .github/localization/continue.json --corpus "$RUNNER_TEMP/historical/prior-corpus.json" --selected "$RUNNER_TEMP/historical/scoped-review-memory" --archive-dir "$RUNNER_TEMP/historical" --out "$RUNNER_TEMP/historical/restored"
           python scripts/reanchor-localization-memory.py --self-test
-          python scripts/reanchor-localization-memory.py --selection-ledger --previous-corpus "$RUNNER_TEMP/historical/prior-corpus.json" --current-corpus "$RUNNER_TEMP/prepared/corpus.json" --previous-root localization-prior-source --current-root . --draft-dir "$RUNNER_TEMP/historical/scoped-review-memory" --out "$RUNNER_TEMP/historical/reanchored"
+          python scripts/reanchor-localization-memory.py --selection-ledger --previous-corpus "$RUNNER_TEMP/historical/prior-corpus.json" --current-corpus "$RUNNER_TEMP/prepared/corpus.json" --previous-root localization-prior-source --current-root . --draft-dir "$RUNNER_TEMP/historical/restored" --out "$RUNNER_TEMP/historical/reanchored"
       - name: Reconcile source-bound seed memory
         run: |
           python scripts/reconcile-scoped-localization.py --self-test

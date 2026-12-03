@@ -16,5 +16,27 @@
     "mwr"
   ],
   "reason": "Continue from the SHA-256-verified 487597-selection aggregate. Preserve exact selected texts and all disputes; infer only remaining missing non-disputed units. Keep one standard locale per runner so slow locales retain independent bounded runtime. Seven exact model-tag gaps remain held for a commercially usable qualified route. No paid providers or production writes.",
-  "releaseAuthorized": false
+  "releaseAuthorized": false,
+  "alternativeRecovery": {
+    "selectionArtifactId": 15701053939,
+    "corpusSha256": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+    "artifacts": [
+      {
+        "id": 15690785485,
+        "sha256": "0c80b036be82e7d447759de63d3db7b95bd8700c515b0c3994a8b27a2c9f168e"
+      },
+      {
+        "id": 15640390039,
+        "sha256": "be9b2c5d9c4b34c1eb8a69e16b5ed22f9af074b60daa022ea97da744031b0f69"
+      },
+      {
+        "id": 15659076524,
+        "sha256": "d6744f9e3086f6bb8fc5fe722743121c4f234ada4bfc8ebbee158cb9d7d33931"
+      },
+      {
+        "id": 15686051632,
+        "sha256": "2659aa180d5ff84d43892d12e2219deb687de73b88bfed1506f4deaef0724f51"
+      }
+    ]
+  }
 }

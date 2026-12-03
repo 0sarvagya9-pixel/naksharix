@@ -443,6 +443,11 @@ def self_test():
     assert not restore_protected("ZQX1QXZ ZQX2QXZ ZQX3QXZ ZQX", tokens)
     assert not mask_protected("ZQX1QXZ {name}")
     assert not mask_protected("Pick a sign")
+    sample={**a,"sourceSha256":sha_text(a["source"])}
+    seed={"locale":"de","releaseAuthorized":False,"corpusSha256":"current","missingIds":[],
+          "entries":{sample["id"]:{"sourceSha256":sample["sourceSha256"]}}}
+    assert selected_but_not_reusable([sample],"de",seed,{},"current")=={sample["id"]}
+    assert not selected_but_not_reusable([sample],"de",seed,{},"other")
     assert [u["id"] for u in unique_missing([a,b,c], {}, {a["id"]}, {b["id"]})] == [c["id"], b["id"]]
     skipped = {a["id"]: {"sourceSha256": a["sourceSha256"], "text": "Bonjour"}}
     reuse_exact_text([a,b], skipped, "fr", {a["id"]})
@@ -489,6 +494,20 @@ def reuse_exact_text(units, entries, code, blocked=()):
             text = next(iter(values))
             if valid(unit, text, code) is None:
                 entries[unit["id"]] = {"sourceSha256":unit["sourceSha256"],"text":text,"reviewStatus":"DRAFT_NATIVE_REVIEW_REQUIRED"}
+
+def selected_but_not_reusable(units, code, seed, entries, corpus_sha):
+    """A retained draft can be ineligible as a model example and still be selected."""
+    if not corpus_sha or seed.get("corpusSha256") != corpus_sha or "missingIds" not in seed:
+        return set()
+    by_id = {u["id"]: u for u in units}
+    selected = seed.get("entries", {})
+    missing = set(seed["missingIds"])
+    if (seed.get("locale") != code or seed.get("releaseAuthorized") is not False
+            or set(selected).intersection(missing) or set(selected).union(missing) != set(by_id)
+            or any(row.get("sourceSha256") != by_id[uid]["sourceSha256"] for uid, row in selected.items())):
+        raise ValueError("Invalid current missing-only selection")
+    return selected.keys() - entries.keys()
+
 
 def unique_missing(units, entries, blocked=(), prior_rejections=()):
     seen = set()
@@ -562,6 +581,7 @@ def main():
     if args.per_locale_seconds and not 30 <= args.per_locale_seconds <= args.seconds:
         p.error("per-locale seconds must be between 30 and total seconds")
     source_digest = sha_text(json.dumps(units, ensure_ascii=False, separators=(",", ":")))
+    frozen_corpus_sha = read(args.corpus)["corpusSha256"] if args.corpus else None
     if args.locales:
         requested = list(dict.fromkeys(args.locales.split(",")))
         if any(code not in by_code or code in ("en", "hinglish") for code in requested):
@@ -625,6 +645,7 @@ def main():
         blocked = {unit["id"] for unit in units if current_seed and
                    isinstance(seed.get("conflicts", {}).get(unit["id"]), dict) and
                    seed["conflicts"][unit["id"]].get("sourceSha256") == unit["sourceSha256"]}
+        blocked.update(selected_but_not_reusable(units, code, seed, entries, frozen_corpus_sha))
         prior_rejections = set()
         if (previous.get("locale") == code and previous.get("releaseAuthorized") is False
                 and previous.get("model") == REPO and previous.get("revision") == REVISION):

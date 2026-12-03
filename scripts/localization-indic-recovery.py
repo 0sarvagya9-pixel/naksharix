@@ -269,6 +269,7 @@ def main():
         protected_retries=protected_repairs=0
         conflicts=seed.get("conflicts",{}) if seed.get("locale")==code and seed.get("releaseAuthorized") is False else {}
         blocked={uid for uid,row in conflicts.items() if uid in by_id and isinstance(row,dict) and row.get("sourceSha256")==by_id[uid]["sourceSha256"]}
+        blocked.update(base.selected_but_not_reusable(units, code, seed, entries, receipt.get("corpusSha256")))
         prior_rejections={row["id"] for row in previous.get("rejected",[]) if isinstance(row,dict) and "id" in row} if previous.get("sourceSha256")==digest else set()
         missing=base.unique_missing(units,entries,blocked,prior_rejections)[:a.max_units]
         def save():
