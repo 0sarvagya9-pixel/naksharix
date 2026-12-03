@@ -1,13 +1,9 @@
 {
   "schemaVersion": 1,
   "priorArtifactIds": [
-    15518730402,
-    15500110744,
-    15594978165
+    15659076524
   ],
-  "priorRunIds": [
-    46800684929
-  ],
+  "priorRunIds": [],
   "releaseAuthorized": false,
-  "reason": "Reconcile the newest verified complete 21-job translation wave with prior source-bound artifacts and the exact Hindi editorial and immutable display-literal repairs. Preserve unknown competing translations, four deferred locales and all native review and release gates. No duplicate model inference."
+  "reason": "Recover the newest successful reconciliation-job artifact from corpus run 46935956248 (78/81 jobs; three unsupported-model shards), SHA256 d6744f9e3086f6bb8fc5fe722743121c4f234ada4bfc8ebbee158cb9d7d33931. Reconcile all exact source-bound entries against the current authored and committed draft packs; preserve held conflicts and rejected variants. History-only recovery: no model inference, no native approval, no publication. Retain the historical 477704-entry local-only receipt until the exact new coverage can be compared; never substitute an older coverage count as closure."
 }
