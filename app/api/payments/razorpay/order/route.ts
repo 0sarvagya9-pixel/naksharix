@@ -15,6 +15,7 @@ import { getPujaLaunchState, partnerSupportsTopic } from "@/lib/puja/launch-read
 import { writeAuditLog, writeReportStatusHistory } from "@/lib/reports/report-audit";
 import { getReportPricing } from "@/lib/reports/pricing";
 import { getSubscriptionPlan, finalizePaidPayment } from "@/lib/revenue";
+import { reconcileCapturedPurpose } from "@/lib/payments/purpose-reconciliation";
 import { checkExistingReportOrder } from "@/lib/payments/report-order-recovery";
 import { getReportSlugForPaidId, getManualReportCheckout } from "@/lib/reports/checkout-catalogue";
 import {isSavedKundliCheckout,hasSavedKundliPayload} from "@/lib/reports/saved-kundli-contract";
@@ -111,7 +112,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const reusable = await findReusablePayment(body, user.id);
+    const reusable = await findReusablePayment(prisma, body, user.id);
     if(reusable&&reviewed){
       const prior=await prisma.reportCheckoutDraft.findUnique({where:{paymentId:reusable.id},select:{inputDigest:true,expiresAt:true}});
       if(!prior||prior.inputDigest!==reviewed.inputDigest||prior.expiresAt<=new Date())return fail("An earlier report order has different or expired details. Review Payment History before paying.",409);
@@ -127,15 +128,18 @@ export async function POST(request: NextRequest) {
       const prior=creditSnapshot(reusable.metadata,Math.round(Number(reusable.amount)*100),reusable.currency);
       if(!prior||!offerMatches(prior,body))return fail("Prior credit order terms need reconciliation. Do not pay again.",409);
     }
-    if (reusable && (reportCheckout||creditCheckout||packageCheckout||expertCheckout)) {
+    if (reusable) {
       // A missing order ID may be an in-flight reservation or ambiguous
       // gateway-create failure. Never replace it with a second order.
       const decision=await checkExistingReportOrder(reusable);
       if(decision.kind==="captured"&&reusable.providerOrderId){
         const paid=await finalizePaidPayment(reusable.providerOrderId,decision.providerPaymentId,{verifiedBy:"merchant_order_recovery",gatewayStatus:"captured"});
-        if(paid&&reportRequestId){
+        if (!paid) return fail("Payment requires merchant reconciliation before acknowledgement.", 409);
+        await reconcileCapturedPurpose(paid);
+        if(reportRequestId){
           await prisma.reportRequest.updateMany({where:{id:reportRequestId,userId:user.id,paymentId:paid.id,status:{in:[ReportRequestStatus.RECEIVED,ReportRequestStatus.PENDING_REVIEW,ReportRequestStatus.PAYMENT_PENDING]},paymentStatus:{in:[ReportPaymentStatus.PENDING,ReportPaymentStatus.FAILED]}},data:{paymentStatus:ReportPaymentStatus.PAID,status:ReportRequestStatus.PAID}});
         }
+        if (!reportCheckout && !expertCheckout && !packageCheckout && !creditCheckout) return fail("Payment already captured. Check Payment History before trying again.", 409);
         return fail(expertCheckout?"Payment already captured. Refresh your expert service requests. Do not pay again.":packageCheckout?"Payment already captured. Refresh your digital package account. Do not pay again.":creditCheckout?"Payment already captured. Refresh your AI credit balance and check Payment History. Do not pay again.":"Payment already captured. Open your dashboard Payment History to continue the report. Do not pay again.",409);
       }
       if(decision.kind!=="retry_same_order"||!reusable.providerOrderId)
@@ -143,7 +147,7 @@ export async function POST(request: NextRequest) {
     }
     if (!reportCheckout && !creditCheckout && !packageCheckout && !expertCheckout && reusable?.status === "PENDING" && Date.now() - reusable.createdAt.getTime() > 24 * 60 * 60 * 1000)
       return fail("An old payment attempt needs merchant reconciliation. Check payment history or contact support before paying again.", 409);
-    if (reusable && (reusable.status === "PENDING" || ((reportCheckout||creditCheckout||packageCheckout||expertCheckout)&&reusable.status==="FAILED")) && reusable.providerOrderId) {
+    if (reusable && reusable.providerOrderId) {
       if (body.purpose === "PUJA_BOOKING") await writeAuditLog({ actor: user, action: "puja.fee_terms_accepted", targetType: "Payment", targetId: reusable.id, metadata: { feeTermsVersion: body.feeTermsVersion } });
       if ("analyticsSession" in body) await sendGoogleCheckout(request,body.analyticsSession,body.purpose,item.amount);
       return ok({
@@ -175,7 +179,7 @@ export async function POST(request: NextRequest) {
       const fresh=await tx.shopOrder.findUnique({where:{id:body.shopOrderId}});
       if(!fresh||fresh.userId!==user.id||fresh.status!=="CONFIRMED"||!["UNPAID","FAILED"].includes(fresh.paymentStatus)||
          !("shopOrderVersion" in item.metadata)||fresh.version!==item.metadata.shopOrderVersion||fresh.totalPaise!==Math.round(item.amount*100)||!shippingPayable(fresh))return null;
-      const outstanding=await tx.payment.findFirst({where:{userId:user.id,provider:"RAZORPAY",purpose:"SHOP_ORDER",status:{in:["PENDING","PAID"]},metadata:{path:["shopOrderId"],equals:body.shopOrderId}},select:{id:true}});
+      const outstanding=await tx.payment.findFirst({where:{userId:user.id,provider:"RAZORPAY",purpose:"SHOP_ORDER",status:{in:["PENDING","PAID","FAILED"]},metadata:{path:["shopOrderId"],equals:body.shopOrderId}},select:{id:true}});
       if(outstanding)return null;
       return tx.payment.create({data:paymentData});
     }):body.purpose==="EXPERT_SERVICE"?await prisma.$transaction(async tx=>{
@@ -221,7 +225,22 @@ export async function POST(request: NextRequest) {
       const reservation=await tx.payment.create({data:paymentData});
       if(reviewed)await tx.reportCheckoutDraft.create({data:{paymentId:reservation.id,inputDigest:reviewed.inputDigest,fields:JSON.parse(JSON.stringify(reviewed.fields)),expiresAt:new Date(Date.now()+CHECKOUT_DRAFT_LIFETIME_MS)}});
       return reservation;
-    }):await prisma.payment.create({data:paymentData});
+    }):await prisma.$transaction(async tx => {
+      // Lock the booking against both concurrent checkout and booking changes.
+      // A one-time plan has no booking row; its reservation is account/plan scoped.
+      if (body.purpose === "CONSULTATION") {
+        await tx.$queryRaw`SELECT id FROM public."ConsultationBooking" WHERE id=${body.bookingId} AND "userId"=${user.id} FOR UPDATE`;
+      } else if (body.purpose === "PUJA_BOOKING") {
+        await tx.$queryRaw`SELECT id FROM public."PujaBookingRequest" WHERE id=${body.bookingId} AND "userId"=${user.id} FOR UPDATE`;
+      } else if (body.purpose === "SUBSCRIPTION") {
+        await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${user.id}), hashtext(${"naksharix-plan:" + body.plan}))::text`;
+      } else {
+        return null;
+      }
+      const fresh = await resolveCheckoutItem(body, user.id, tx);
+      if (!fresh || fresh.amount !== item.amount || await findReusablePayment(tx, body, user.id)) return null;
+      return tx.payment.create({data:paymentData});
+    });
     if(!payment)return fail("An order or payment attempt already exists. Review Payment History or My Orders before trying again.",409);
 
     let order;
@@ -280,7 +299,7 @@ export async function POST(request: NextRequest) {
       reused: false
     });
   } catch (error) {
-    if(error instanceof ReportContextConflict)return fail("An earlier report order requires reconciliation. Do not pay again; contact support.",409);
+    if(error instanceof ReportContextConflict)return fail("An earlier order requires reconciliation. Do not pay again; contact support.",409);
     return handleApiError(error);
   }
 }
@@ -293,9 +312,9 @@ async function findReportReservations(db:Pick<Prisma.TransactionClient,"payment"
   return candidates.filter(p=>reportReservationScope(p.metadata,context));
 }
 
-async function findReusablePayment(body: CheckoutBody, userId: string) {
+async function findReusablePayment(db: Pick<Prisma.TransactionClient, "payment">, body: CheckoutBody, userId: string) {
   if("reportId" in body){
-    const scoped=await findReportReservations(prisma,userId,body);
+    const scoped=await findReportReservations(db,userId,body);
     if(scoped.some(p=>p.purpose!==body.purpose||!matchesReportCheckoutContext(p.metadata,body)))throw new ReportContextConflict();
     const paid=scoped.find(p=>p.status==="PAID");
     if(paid)return paid;
@@ -305,24 +324,36 @@ async function findReusablePayment(body: CheckoutBody, userId: string) {
   const identity = checkoutIdentity(body);
   if (!identity) return null;
 
-  return prisma.payment.findFirst({
+  const statusFilter: Prisma.PaymentWhereInput = body.purpose === "SUBSCRIPTION" ? {
+    OR: [
+      {status: {in: ["PENDING", "FAILED"]}},
+      {status: "PAID", OR: [
+        {subscriptionId: null},
+        {subscription: {is: {currentPeriodEnd: {gt: new Date()}}}}
+      ]}
+    ]
+  } : {status: {in: ["PENDING", "PAID", "FAILED"]}};
+  const reservations = await db.payment.findMany({
+    take: 2,
     where: {
       userId,
       provider: "RAZORPAY",
       purpose: body.purpose as PaymentPurpose,
-      status: { in: (body.purpose==="AI_CREDITS"||body.purpose==="DIGITAL_PACKAGE"||body.purpose==="EXPERT_SERVICE") ? ["PENDING", "PAID", "FAILED"] : ["PENDING", "PAID"] },
+      ...statusFilter,
       metadata: { path: [identity.key], equals: identity.value }
     },
     orderBy: { createdAt: "desc" },
     select: { id: true, status: true, providerOrderId: true, amount: true, currency: true, createdAt: true, metadata:true }
   });
+  if (reservations.length > 1) throw new ReportContextConflict();
+  return reservations[0] ?? null;
 }
 
 function checkoutIdentity(body: CheckoutBody) {
   if (body.purpose === "CONSULTATION") return { key: "bookingId", value: body.bookingId };
   if (body.purpose === "PUJA_BOOKING") return { key: "pujaBookingId", value: body.bookingId };
   if (body.purpose === "SHOP_ORDER") return { key: "shopOrderId", value: body.shopOrderId };
-  if (body.purpose === "SUBSCRIPTION") return null;
+  if (body.purpose === "SUBSCRIPTION") return { key: "plan", value: body.plan };
   if (body.purpose === "AI_CREDITS") return {key:"aiCreditIntent",value:body.intent};
   if (body.purpose === "DIGITAL_PACKAGE") return {key:"digitalPackageId",value:body.packageOrderId};
   if (body.purpose === "EXPERT_SERVICE") return {key:"expertServiceId",value:body.expertServiceId};
@@ -334,7 +365,7 @@ function checkoutIdentity(body: CheckoutBody) {
   return null;
 }
 
-async function resolveCheckoutItem(body: CheckoutBody, userId: string) {
+async function resolveCheckoutItem(body: CheckoutBody, userId: string, db: Prisma.TransactionClient = prisma) {
   if(body.purpose==="EXPERT_SERVICE")return resolveExpertCheckout(userId,body.expertServiceId,body.quoteVersion,body.pricePaise);
   if(body.purpose==="DIGITAL_PACKAGE")return resolvePackageCheckout(userId,body.packageOrderId,body.version,body.pricePaise);
   if(body.purpose==="AI_CREDITS"){
@@ -350,7 +381,7 @@ async function resolveCheckoutItem(body: CheckoutBody, userId: string) {
     return { name: `${plan.name} Plan`, amount: plan.amount, metadata: { plan: plan.id, interval: plan.interval } };
   }
   if (body.purpose === "PUJA_BOOKING") {
-    const booking = await prisma.pujaBookingRequest.findUnique({ where: { id: body.bookingId } });
+    const booking = await db.pujaBookingRequest.findUnique({ where: { id: body.bookingId } });
     // No buyer is charged for an unaccepted date, missing Pandit, stale fee,
     // old canceled request or a service whose partner is no longer verified.
     if (!booking || booking.userId !== userId || booking.status !== "SCHEDULED" ||
@@ -358,8 +389,8 @@ async function resolveCheckoutItem(body: CheckoutBody, userId: string) {
     const event = findKumbhEvent(booking.topicId);
     if (event && (!kumbhEventVisible(event) || !kumbhEventScheduleMatches(event,booking.scheduledAt) || booking.city !== event.city)) return null;
     const [offer, partner] = await Promise.all([
-      prisma.pujaOffering.findUnique({ where: { topicId: booking.topicId } }),
-      prisma.pujaPartner.findUnique({ where: { id: booking.partnerId } })
+      db.pujaOffering.findUnique({ where: { topicId: booking.topicId } }),
+      db.pujaPartner.findUnique({ where: { id: booking.partnerId } })
     ]);
     if (!partner || !partnerSupportsTopic(partner, booking.topicId) ||
         !offer?.available || offer.pricePaise !== booking.quotedPricePaise ||
@@ -382,7 +413,7 @@ async function resolveCheckoutItem(body: CheckoutBody, userId: string) {
       metadata: { shopOrderId: order.id,shopOrderVersion:order.version,shopCountry:order.deliveryCountry,shopShippingPaise:order.shippingPaise,shopTaxPaise:order.taxPaise,shopDutiesMode:shippingQuote?.dutiesMode??"INCLUDED",...(order.deliveryCountry!=="IN"?{shippingTermsVersion:body.shippingTermsVersion,shippingTermsAcceptedAt:new Date().toISOString()}: {}) } };
   }
   if (body.purpose === "CONSULTATION") {
-    const booking = await prisma.consultationBooking.findUnique({ where: { id: body.bookingId } });
+    const booking = await db.consultationBooking.findUnique({ where: { id: body.bookingId } });
     if (!booking || booking.userId !== userId) return null;
     if (["PAID", "ADMIN_BYPASS", "REFUNDED"].includes(booking.paymentStatus)) return null;
     if (["CANCELED", "COMPLETED", "REJECTED"].includes(booking.status)) return null;

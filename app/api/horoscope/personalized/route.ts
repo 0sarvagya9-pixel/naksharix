@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
+import { birthCoordinatesShape, birthDateInputSchema } from "@/lib/validations/birth-input";
 import { fail, handleApiError, ok, validateJson } from "@/lib/api";
 import { completeAstrologyPrompt } from "@/lib/ai/gemini";
 import { buildPersonalizedHoroscopePrompt } from "@/lib/ai/prompts/personalized-horoscope";
@@ -14,11 +15,10 @@ import type { PersonalizedHoroscopeReport } from "@/lib/astrology/types";
 const schema = z.object({
   name: z.string().trim().min(2).max(80),
   gender: z.string().trim().min(1),
-  dateOfBirth: z.coerce.date(),
+  dateOfBirth: birthDateInputSchema,
   timeOfBirth: z.string().regex(/^\d{2}:\d{2}$/),
   birthPlace: z.string().trim().min(2).max(160),
-  latitude: z.coerce.number().min(-90).max(90),
-  longitude: z.coerce.number().min(-180).max(180),
+  ...birthCoordinatesShape,
   timezone: z.string().trim().min(1).default("Asia/Kolkata"),
   period: z.enum(["daily", "weekly", "monthly", "yearly"]).default("daily"),
   language: z.enum(["en", "hi", "hinglish"]).optional(),

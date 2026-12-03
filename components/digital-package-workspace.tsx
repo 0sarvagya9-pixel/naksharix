@@ -4,6 +4,8 @@ import Link from "next/link";
 import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
 import {LocationAutocomplete,type ResolvedLocation} from "@/components/location-autocomplete";
+import {birthOffset} from "@/lib/regional/birth-offset";
+import {formatInrPaise} from "@/lib/regional/money";
 import {secureFetch} from "@/lib/security/csrf";
 import {RazorpayCheckoutButton} from "@/components/razorpay-checkout-button";
 import {PACKAGE_TERMS_VERSION,type PackageOffer} from "@/lib/digital-packages/catalogue";
@@ -13,7 +15,7 @@ const blank=():Subject=>({name:"",dateOfBirth:"",timeOfBirth:"",place:"",locatio
 import {useLanguage} from "@/components/language-provider";
 import {packageCustomerCopy,packageTitle,packageDescription,packageStatus,packageItemTitle,type PackageNotice} from "@/lib/digital-packages/customer-copy";
 import {readPackageAccount,readPackageDraftAck,type PackageOrder} from "@/lib/digital-packages/customer-contract";
-const price=(paise:number,locale:string)=>new Intl.NumberFormat(locale==="hi"?"hi-IN":"en-IN",{style:"currency",currency:"INR"}).format(paise/100);
+const price=formatInrPaise;
 export function DigitalPackageWorkspace(){
  const {locale}=useLanguage(),copy=packageCustomerCopy(locale);
  const [offers,setOffers]=useState<PackageOffer[]>([]),[orders,setOrders]=useState<PackageOrder[]>([]);
@@ -33,7 +35,16 @@ export function DigitalPackageWorkspace(){
  },[]);
  useEffect(()=>{void refresh();return()=>{readSequence.current++;};},[refresh]);
  function choose(key:string){if(submitted.current)return;const o=offers.find(x=>x.key===key);setChosen(key);setSubjects(Array.from({length:o?.subjects??0},blank));setNames("");setQuestion("");setLanguage(o?.language==="multilingual"?locale:"en");setAccepted(false);intent.current=null;setStatus(null);}
- function changeSubject(i:number,patch:Partial<Subject>){setSubjects(rows=>rows.map((s,j)=>j===i?{...s,...patch}:s));}
+ function changeSubject(i:number,patch:Partial<Subject>){
+   setSubjects(rows=>rows.map((subject,j)=>{
+     if(i!==j)return subject;
+     const next={...subject,...patch};
+     if("location" in patch||"dateOfBirth" in patch||"timeOfBirth" in patch){
+       next.offset=birthOffset(next.location,next.dateOfBirth,next.timeOfBirth);
+     }
+     return next;
+   }));
+ }
  async function prepare(event:React.FormEvent<HTMLFormElement>){
   event.preventDefault();if((!offer&&!submitted.current)||inflight.current||uncertainAction.current)return;
   setStatus(null);inflight.current=true;setBusy("prepare");
@@ -65,7 +76,7 @@ export function DigitalPackageWorkspace(){
  {offer?<form className="mt-6 space-y-5" onSubmit={prepare}><h3 className="text-xl font-bold">{packageTitle(offer.key,locale)} · {price(offer.pricePaise,locale)}</h3><p className="text-sm">{copy.privacy}</p>
  <fieldset className="space-y-4" disabled={Boolean(busy)||Boolean(submitted.current)}>
  {offer.key==="business-name-numerology"?<label className="block text-sm font-medium">{copy.names}<textarea required maxLength={710} rows={6} value={names} onChange={e=>setNames(e.target.value)} className="mt-1 block w-full rounded-lg border border-[#bba392] p-3"/></label>:null}
- {subjects.map((s,i)=><fieldset key={i} className="grid gap-4 rounded-xl border border-[#ead8c7] p-4 sm:grid-cols-2"><legend className="px-2 font-semibold">{copy.person} {i+1}</legend><label className="block text-sm">{copy.name}<Input required maxLength={100} value={s.name} onChange={e=>changeSubject(i,{name:e.target.value})}/></label><label className="block text-sm">{copy.birthDate}<Input required type="date" value={s.dateOfBirth} onChange={e=>changeSubject(i,{dateOfBirth:e.target.value})}/></label><label className="block text-sm">{copy.birthTime}<Input required type="time" value={s.timeOfBirth} onChange={e=>changeSubject(i,{timeOfBirth:e.target.value})}/></label><label className="block text-sm">{copy.offset}<Input required type="number" min={-12} max={14} step="any" value={s.offset} onChange={e=>changeSubject(i,{offset:e.target.value})}/></label><div className="sm:col-span-2"><LocationAutocomplete label={copy.place} required value={s.place} onChange={value=>changeSubject(i,{place:value,...(value!==s.location?.displayName?{location:null,offset:""}:{})})} onResolvedLocation={next=>changeSubject(i,{location:next,offset:next?.timezoneOffset===undefined?"":String(next.timezoneOffset)})}/><p className="mt-1 text-xs">{copy.offsetHelp}</p></div>{offer.key==="complete-life"?<label className="block text-sm sm:col-span-2">{copy.romanName}<Input required maxLength={100} value={s.romanName} onChange={e=>changeSubject(i,{romanName:e.target.value})}/></label>:null}<label className="flex items-start gap-2 text-sm sm:col-span-2"><input type="checkbox" required checked={s.permission} onChange={e=>changeSubject(i,{permission:e.target.checked})}/>{copy.permission}</label></fieldset>)}
+ {subjects.map((s,i)=><fieldset key={i} className="grid gap-4 rounded-xl border border-[#ead8c7] p-4 sm:grid-cols-2"><legend className="px-2 font-semibold">{copy.person} {i+1}</legend><label className="block text-sm">{copy.name}<Input required maxLength={100} value={s.name} onChange={e=>changeSubject(i,{name:e.target.value})}/></label><label className="block text-sm">{copy.birthDate}<Input required type="date" value={s.dateOfBirth} onChange={e=>changeSubject(i,{dateOfBirth:e.target.value})}/></label><label className="block text-sm">{copy.birthTime}<Input required type="time" value={s.timeOfBirth} onChange={e=>changeSubject(i,{timeOfBirth:e.target.value})}/></label><label className="block text-sm">{copy.offset}<Input required type="number" min={-12} max={14} step="any" value={s.offset} onChange={e=>changeSubject(i,{offset:e.target.value})}/></label><div className="sm:col-span-2"><LocationAutocomplete label={copy.place} required value={s.place} onChange={value=>changeSubject(i,{place:value,...(value!==s.location?.displayName?{location:null,offset:""}:{})})} onResolvedLocation={next=>changeSubject(i,{location:next})}/><p className="mt-1 text-xs">{copy.offsetHelp}</p></div>{offer.key==="complete-life"?<label className="block text-sm sm:col-span-2">{copy.romanName}<Input required maxLength={100} value={s.romanName} onChange={e=>changeSubject(i,{romanName:e.target.value})}/></label>:null}<label className="flex items-start gap-2 text-sm sm:col-span-2"><input type="checkbox" required checked={s.permission} onChange={e=>changeSubject(i,{permission:e.target.checked})}/>{copy.permission}</label></fieldset>)}
  {offer.subjects?<><label className="block text-sm">{copy.question}<textarea maxLength={1000} rows={3} value={question} onChange={e=>setQuestion(e.target.value)} className="mt-1 block w-full rounded-lg border border-[#bba392] p-3"/></label><label className="block text-sm">{copy.language}<select aria-label={copy.language} value={language} onChange={e=>setLanguage(e.target.value as typeof language)} className="mt-1 block min-h-11 rounded-lg border border-[#bba392] px-3"><option value="en">{copy.english}</option><option value="hi">{copy.hindi}</option><option value="hinglish">{copy.hinglish}</option></select></label>{offer.key==="marriage-planning"?<p className="text-xs">{copy.workbookEnglish}</p>:null}</>:null}
  <label className="flex items-start gap-2 text-sm"><input type="checkbox" required checked={accepted} onChange={e=>setAccepted(e.target.checked)}/>{copy.accept} <Link href="/refund-policy" target="_blank" rel="noopener noreferrer" className="underline">{copy.refund}</Link></label></fieldset>
  <Button type="submit" disabled={Boolean(busy)||!accepted}>{busy==="prepare"?copy.saving:submitted.current?copy.retry:copy.save}</Button>

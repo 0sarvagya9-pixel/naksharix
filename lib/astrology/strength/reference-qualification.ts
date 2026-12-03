@@ -28,13 +28,13 @@ function validate(snapshot: StrengthReferenceSnapshot) {
   ] as const) {
     for (const key of keys) {
       const values = (snapshot?.[kind] as Record<string, unknown>)?.[key];
-      if (!Array.isArray(values) || values.length !== size || !values.every(Number.isFinite)) {
+      if (!Array.isArray(values) || values.length !== size || !Array.from(values).every(Number.isFinite)) {
         throw Error(`INCOMPLETE_STRENGTH_REFERENCE:${kind}/${key}`);
       }
     }
   }
   if (!Array.isArray(snapshot.houseLords) || snapshot.houseLords.length !== 12 ||
-    !snapshot.houseLords.every(g => REFERENCE_GRAHAS.includes(g))) {
+    !Array.from(snapshot.houseLords).every(g => REFERENCE_GRAHAS.includes(g))) {
     throw Error("INCOMPLETE_STRENGTH_REFERENCE:houseLords");
   }
 }

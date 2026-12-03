@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { birthCoordinatesShape } from "@/lib/validations/birth-input";
 import { calculateKundli } from "@/lib/astrology/swiss-kundli";
 
 export const runtime = "nodejs";
@@ -7,8 +8,7 @@ export const runtime = "nodejs";
 const schema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/),
-  latitude: z.coerce.number().min(-90).max(90),
-  longitude: z.coerce.number().min(-180).max(180),
+  ...birthCoordinatesShape,
   timezoneOffset: z.union([z.string(), z.number()])
 });
 

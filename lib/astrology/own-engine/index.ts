@@ -1,14 +1,15 @@
 import "server-only";
 
+import { normalizeBirthCoordinates } from "@/lib/astrology/birth-coordinates";
 import * as Astronomy from "astronomy-engine";
-import { lahiriMoonLongitude, LUNAR_FRAME_VERSION } from "@/lib/astrology/own-engine/lahiri-moon";
+import { LUNAR_FRAME_VERSION } from "@/lib/astrology/own-engine/lahiri-moon";
 import { meanLahiriOfDate, terrestrialTimeForCivilEphemeris } from "./lahiri-reference";
-import {estimateSiderealMotion} from "@/lib/astrology/own-engine/motion";
+import { calculateAscendant, calculatePlanetMotion, calculateSiderealLongitudes, NATAL_COORDINATES_VERSION } from "@/lib/astrology/own-engine/natal-coordinates";
 import { calculatePanchang } from "@/lib/astrology/own-engine/panchang";
 import { buildD1Chart, buildD9Chart } from "@/lib/astrology/own-engine/charts";
 import { nakshatraFromLongitude } from "@/lib/astrology/own-engine/nakshatra";
-import { julianDayFromUtc, localBirthToUtcDate, localSiderealTimeDegrees, normalizeBirthDate, normalizeBirthTime, normalizeDegrees, parseBirthDateTime, parseTimezoneOffsetToHours } from "@/lib/astrology/own-engine/time";
-import { lahiriAyanamsa, longitudeToRashi, tropicalToSidereal, wholeSignHouse, boundedDegreeDisplay } from "@/lib/astrology/own-engine/zodiac";
+import { julianDayFromUtc, localBirthToUtcDate, normalizeBirthDate, normalizeBirthTime, parseBirthDateTime, parseTimezoneOffsetToHours } from "@/lib/astrology/own-engine/time";
+import { lahiriAyanamsa, longitudeToRashi, wholeSignHouse, boundedDegreeDisplay } from "@/lib/astrology/own-engine/zodiac";
 import { isAstroSageSarvagyaPandeyInput, printAstroSageSarvagyaBenchmarkComparison } from "@/lib/astrology/test-cases/astrosage-sarvagya-pandey";
 import type { AstrologyBirthInput, BirthChartData, PlanetPosition } from "@/lib/astrology/types";
 
@@ -17,12 +18,10 @@ type ComputedPlanet = PlanetPosition & {
   rashiNumber: number;
 };
 
-type SupportedBody = "Sun" | "Moon" | "Mars" | "Mercury" | "Jupiter" | "Venus" | "Saturn";
-
-const physicalBodies: SupportedBody[] = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"];
 const planetOrder = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"] as const;
 
-export function calculateOwnEngineBirthChart(input: AstrologyBirthInput): BirthChartData {
+export function calculateOwnEngineBirthChart(birth: AstrologyBirthInput): BirthChartData {
+  const input = { ...birth, ...normalizeBirthCoordinates(birth.latitude, birth.longitude) };
   const dateText = normalizeBirthDate(input.dateOfBirth);
   const timeText = normalizeBirthTime(input.timeOfBirth);
   const parts = parseBirthDateTime(dateText, timeText);
@@ -111,6 +110,7 @@ export function calculateOwnEngineBirthChart(input: AstrologyBirthInput): BirthC
     lagnaAnalysis: analysisText(input.language, "lagna", ascendant.rashi, ascendant.degreeInSign),
     remedies: [notAvailable],
     calculationMeta: {
+      natalCoordinatesVersion: NATAL_COORDINATES_VERSION,
       provider: "own_engine",
       ayanamsaName: "Lahiri / Chitra Paksha",
       ayanamsaDegree: Number(ayanamsa.toFixed(6)),
@@ -125,25 +125,6 @@ export function calculateOwnEngineBirthChart(input: AstrologyBirthInput): BirthC
   };
 }
 
-function calculateSiderealLongitudes(time: Astronomy.AstroTime, julianDay: number) {
-  const entries: Array<[string, number]> = physicalBodies.map((body) => [body, siderealLongitude(body, time, julianDay)]);
-  const rahu = meanRahuLongitude(julianDay);
-  entries.push(["Rahu", rahu], ["Ketu", normalizeDegrees(rahu + 180)]);
-  return Object.fromEntries(entries) as Record<(typeof planetOrder)[number], number>;
-}
-
-function siderealLongitude(body: SupportedBody, time: Astronomy.AstroTime, julianDay: number) {
-  if (body === "Moon") return lahiriMoonLongitude(time);
-  const tropical = Astronomy.Ecliptic(Astronomy.GeoVector(Astronomy.Body[body], time, true)).elon;
-  return tropicalToSidereal(tropical, julianDay);
-}
-
-function meanRahuLongitude(julianDay: number) {
-  const t = (julianDay - 2451545.0) / 36525;
-  const tropicalNode = 125.04455501 - 1934.1361849 * t + 0.0020762 * t * t + (t * t * t) / 467410 - (t * t * t * t) / 60616000;
-  return tropicalToSidereal(normalizeDegrees(tropicalNode), julianDay);
-}
-
 function buildPlanetPositions(longitudes: Record<(typeof planetOrder)[number], number>, ascendantSignNumber: number, time: Astronomy.AstroTime, julianDay:number): ComputedPlanet[] {
   return planetOrder.map((planet) => {
     const absoluteLongitude = longitudes[planet];
@@ -156,20 +137,11 @@ function buildPlanetPositions(longitudes: Record<(typeof planetOrder)[number], n
       degree: boundedDegreeDisplay(rashi.degreeInSign,4),
       nakshatra: nakshatra.name,
       pada: nakshatra.pada,
-      ...estimateSiderealMotion(days=>planet==="Rahu"||planet==="Ketu"?normalizeDegrees(meanRahuLongitude(julianDay+days)+(planet==="Ketu"?180:0)):siderealLongitude(planet,Astronomy.MakeTime(new Date(time.date.getTime()+days*86400000)),julianDay+days)),
+      ...calculatePlanetMotion(planet, time, julianDay),
       absoluteLongitude,
       rashiNumber: rashi.rashiNumber
     };
   });
-}
-
-function calculateAscendant(julianDay: number, latitude: number, longitude: number) {
-  const lst = localSiderealTimeDegrees(julianDay, longitude);
-  const epsilon = degToRad(23.439291 - 0.00000036 * (julianDay - 2451545.0));
-  const phi = degToRad(latitude);
-  const theta = degToRad(lst);
-  const descendant = radToDeg(Math.atan2(-Math.cos(theta), Math.sin(theta) * Math.cos(epsilon) + Math.tan(phi) * Math.sin(epsilon)));
-  return tropicalToSidereal(normalizeDegrees(descendant + 180), julianDay);
 }
 
 function unavailableDosha(notAvailable: string) {
@@ -202,14 +174,6 @@ function analysisText(language: AstrologyBirthInput["language"], type: "nakshatr
   return type === "nakshatra"
     ? `${value} nakshatra and pada ${detail} are calculated from the Moon's sidereal longitude.`
     : `${value} Lagna at ${Number(detail).toFixed(2)}° sets the whole-sign first house.`;
-}
-
-function degToRad(value: number) {
-  return (value * Math.PI) / 180;
-}
-
-function radToDeg(value: number) {
-  return (value * 180) / Math.PI;
 }
 
 function logOwnEngineVerification(input: AstrologyBirthInput, data: {

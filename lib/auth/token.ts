@@ -34,6 +34,7 @@ export async function signAuthToken(user: AuthUser) {
     canBypassPayment: Boolean(user.isAdminLogin)
   })
     .setProtectedHeader({ alg: "HS256" })
+    .setJti(crypto.randomUUID())
     .setIssuedAt()
     .setExpirationTime("7d")
     .sign(secret);

@@ -9,7 +9,7 @@ export async function checkEncryptedRecovery(fetcher=fetch,now=Date.now()){
   }catch{return {passed:false,reason:"FETCH_UNAVAILABLE"};}
   if(response.status!==200)return {passed:false,reason:"STATUS_"+response.status};
   let data;
-  try{data=(await response.json()).data;}catch{return {passed:false,reason:"INVALID_JSON"};}
+  try{const summary=(await response.json()).data;data=summary?.providers?.vercel ?? summary;}catch{return {passed:false,reason:"INVALID_JSON"};}
   if(data?.configured!==true||data?.operational!==true||data?.encrypted!==true||
      data?.restoreVerified!==true||!Number.isFinite(data?.retentionDays)||data.retentionDays<7)
     return {passed:false,reason:"UNVERIFIED_BACKUP"};

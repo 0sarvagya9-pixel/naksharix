@@ -6,7 +6,7 @@
 export function timezoneOffsetForDate(isoDate: string, zone: string): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) throw new Error("Invalid calendar date");
   const instant = new Date(isoDate + "T12:00:00.000Z");
-  if (!Number.isFinite(instant.getTime())) throw new Error("Invalid calendar date");
+  if (!Number.isFinite(instant.getTime()) || instant.toISOString().slice(0, 10) !== isoDate) throw new Error("Invalid calendar date");
   const timezoneName = new Intl.DateTimeFormat("en-US", {
     timeZone: zone, timeZoneName: "longOffset"
   }).formatToParts(instant).find(item => item.type === "timeZoneName")?.value ?? "";

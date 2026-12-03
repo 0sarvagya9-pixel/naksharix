@@ -59,6 +59,8 @@ export async function replaceEmailVerificationOtpRecord(
 ) {
   const email = normalizeAuthEmail(input.email);
 
+  // Serialize code replacement, including concurrent requests with no previous code.
+  await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${input.userId}), hashtext('naksharix-email-verification-v1'))::text`;
   await tx.otpToken.deleteMany({
     where: {
       userId: input.userId,
@@ -148,6 +150,7 @@ export async function issueEmailVerificationOtp(input: {
 }
 
 export async function verifyEmailVerificationOtp(input: {
+  measureFirstVerification?: boolean;
   email: string;
   code: string;
 }) {
@@ -205,7 +208,7 @@ export async function verifyEmailVerificationOtp(input: {
 
   const verifiedAt = new Date();
 
-  const user = await prisma.$transaction(async (tx) => {
+  const verification = await prisma.$transaction(async (tx) => {
     const claim = await tx.otpToken.updateMany({
       where: {
         id: token.id,
@@ -224,7 +227,12 @@ export async function verifyEmailVerificationOtp(input: {
 
     if (claim.count !== 1) return null;
 
-    return tx.user.update({
+    // Count the first verification once, even if distinct valid codes race.
+    const first = input.measureFirstVerification ? await tx.user.updateMany({
+      where: { id: token.userId!, emailVerified: null, emailVerifiedAt: null },
+      data: { emailVerified: verifiedAt, emailVerifiedAt: verifiedAt }
+    }) : null;
+    const user = await tx.user.update({
       where: {
         id: token.userId!
       },
@@ -239,9 +247,10 @@ export async function verifyEmailVerificationOtp(input: {
         role: true
       }
     });
+    return { user, firstVerification: first?.count === 1 };
   });
 
-  if (!user) {
+  if (!verification) {
     return {
       ok: false as const,
       reason: "INVALID_OR_EXPIRED" as const
@@ -250,6 +259,6 @@ export async function verifyEmailVerificationOtp(input: {
 
   return {
     ok: true as const,
-    user
+    ...verification
   };
 }

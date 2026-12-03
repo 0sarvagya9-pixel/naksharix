@@ -56,7 +56,7 @@ try {
   if(!preflight)throw new Error('source connection unavailable');
   diagnostic='PG_DUMP';
   const result=spawnSync('pg_dump',['--no-password','--format=custom','--no-owner','--no-privileges',
-    '--schema=public','--file=/tmp/naksh-source.dump'],{
+    '--file=/tmp/naksh-source.dump'],{
     timeout:110000,maxBuffer:1024*1024,encoding:'utf8',env:pgEnv
   });
   if(result.status !== 0) {
@@ -91,8 +91,8 @@ cleanup() {
 trap cleanup EXIT
 initdb -D "$data" -A trust -U naksh_restore >"$work/init.log" 2>&1
 stage=CLUSTER_START
-# Private Unix socket directory, explicit TCP listener and bounded readiness.
-pg_ctl -D "$data" -l "$work/postgres.log" -w -t 12 -o "-h 127.0.0.1 -p 55432 -k $work" start >"$work/start.log" 2>&1
+# The sandbox verifier connects over loopback TCP only.
+pg_ctl -D "$data" -l "$work/postgres.log" -w -t 12 -o "-h 127.0.0.1 -p 55432 -k ''" start >"$work/start.log" 2>&1
 stage=TCP_READY
 test "$(psql --no-psqlrc --no-password -d postgres -Atqc 'SELECT 1')" = 1
 stage=CREATE_DATABASE
@@ -107,6 +107,13 @@ if grep -Eq '^[0-9]+;[[:space:]]+[0-9]+[[:space:]]+[0-9]+[[:space:]]+SCHEMA - pu
 fi
 stage=PG_RESTORE
 pg_restore --exit-on-error --no-owner --no-privileges --no-password --dbname=naksharix_restore /tmp/naksh-roundtrip.dump >"$work/restore.log" 2>&1
+# Older public-only ciphertext remains decryptable, but cannot qualify as a
+# full-platform restore. Count the marketing tables in this exact archive
+# and require all of them to be present after pg_restore completes.
+stage=MARKETING_COVERAGE
+archived_marketing=$(awk '$4 == "TABLE" && $5 == "nx_marketing" { n++ } END { print n+0 }' "$work/archive.list")
+restored_marketing=$(psql --no-psqlrc --no-password --dbname=naksharix_restore -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='nx_marketing' AND c.relkind IN ('r','p')")
+test "$archived_marketing" -gt 0 && test "$restored_marketing" -eq "$archived_marketing" || exit 1
 stage=RESTORE_COUNTS
 psql --no-psqlrc --no-password --dbname=naksharix_restore -v ON_ERROR_STOP=1 -At -c "SELECT json_build_object('tables',(SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE'),'indexes',(SELECT count(*) FROM pg_indexes WHERE schemaname='public'),'foreignKeys',(SELECT count(*) FROM information_schema.table_constraints WHERE table_schema='public' AND constraint_type='FOREIGN KEY'))" > /tmp/naksh-restore-receipt.json
 `;

@@ -174,6 +174,7 @@ export type BirthChartData = {
   lagnaAnalysis: string;
   remedies: string[];
   calculationMeta?: {
+    natalCoordinatesVersion?: string;
     provider: string;
     ayanamsaName: string;
     ayanamsaDegree: number;

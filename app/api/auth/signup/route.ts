@@ -1,3 +1,4 @@
+import { beginOnboardingMeasurement } from "@/lib/analytics/onboarding";
 import { authErrorResponses } from "@/lib/auth/api-error-language";
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
@@ -113,6 +114,8 @@ export async function POST(request: NextRequest) {
       code: preparedOtp.code
     });
 
+    const onboardingReceipt = await beginOnboardingMeasurement(request, body.onboardingMeasurement, user.id);
+
     return ok(
       {
         user: {
@@ -121,12 +124,20 @@ export async function POST(request: NextRequest) {
           name: user.name,
           role: user.role
         },
+        ...(onboardingReceipt ? { onboardingReceipt } : {}),
         verificationRequired: true,
         deliverySent: delivery.sent
       },
       { status: 201 }
     );
   } catch (error) {
+    // A concurrent signup may commit after the preflight read. Only the
+    // unique email conflict has the same public outcome as an existing user.
+    const conflict = error as { code?: unknown; meta?: { target?: unknown } } | null;
+    if (conflict?.code === "P2002" && Array.isArray(conflict.meta?.target) &&
+        conflict.meta.target.length === 1 && conflict.meta.target[0] === "email") {
+      return fail("Email is already registered", 409);
+    }
     return handleApiError(error);
   }
 }

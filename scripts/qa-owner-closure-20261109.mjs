@@ -16,10 +16,11 @@ assert.ok(listing.includes('source.length > 0 ? (') &&
 assert.ok(gallery.includes('hasAvailableExperts ? "/astrologers" : "/ask-astrologer"') &&
   page.includes("hasAvailableExperts={profiles.length > 0}"),
   "Consultation gallery must route zero-provider users to a working written enquiry");
-assert.ok(booking.includes('if (sessionPrice === null) { setStatus(') &&
-  booking.indexOf('if (sessionPrice === null)') < booking.indexOf('setLoading(true)') &&
-  booking.includes('}).catch(() => null);') &&
-  booking.includes('setStatus("The booking response was incomplete.'),
+const priceCheck = booking.indexOf('if (sessionPrice === null||!Number.isFinite(sessionPrice)||sessionPrice<=0)');
+assert.ok(priceCheck !== -1 && priceCheck < booking.indexOf('setLoading(true)') &&
+  booking.includes('setStatus("notPriced"); return;') && booking.includes('}).catch(() => null);') &&
+  booking.includes('hold("connection");') && booking.includes('hold("incomplete");') &&
+  booking.includes('setStatus(message);finish();') && booking.includes('busy.current=false;setLoading(false);'),
   "Consultation booking must not get stuck for unavailable fees or failed network");
 assert.ok(monitor.includes('const recovery = await recoveryHealth()') &&
   !monitor.includes('runDailyRecovery(') &&

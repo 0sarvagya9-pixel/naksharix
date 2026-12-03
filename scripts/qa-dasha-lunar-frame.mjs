@@ -160,6 +160,17 @@ const physicalSummaryBy = key => Object.fromEntries([...new Set(measurements.map
 const guardInput={dateOfBirth:"2000-01-01",timeOfBirth:"12:00",timezone:"UTC",latitude:0,longitude:0};
 assert.throws(()=>calculateInternalChart({...guardInput,physicalLongitudeMethod:"unsupported"}),/Unsupported physical/);
 assert.throws(()=>calculateInternalChart({...guardInput,physicalLongitudeMethod:"apparent_iae_p03",ayanamsa:"raman"}),/requires Lahiri/);
+for (const ayanamsa of ["raman", "kp", "fagan_bradley"]) {
+  assert.throws(() => calculateInternalChart({...guardInput, ayanamsa}), /requires Lahiri/);
+}
+assert.throws(() => calculateInternalChart({...guardInput, house_system: "placidus"}), /requires whole-sign/);
+for (const key of ["latitude", "longitude"]) {
+  for (const value of [null, false, "", "  "]) {
+    assert.throws(() => calculateInternalChart({...guardInput, [key]: value}), /between/);
+  }
+}
+const historical = calculateInternalChart({...guardInput, latitude: "0", houseSystem: "whole_sign"});
+assert.equal(historical.metadata.natalCoordinatesVersion, "naksharix-natal-coordinates/1");
 console.log("OPTIONAL_PHYSICAL_FRAME "+JSON.stringify({charts:physicalFixture.reference.length,
   summary:physicalSummary(measurements),byPlanet:physicalSummaryBy("body"),bySample:physicalSummaryBy("group"),errors}));
 assert.equal(physicalFixture.reference.length,147);

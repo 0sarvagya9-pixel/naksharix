@@ -14,7 +14,7 @@ export function portableRestoreScript(root){
  s=replace(s,"/tmp/naksh-restore-receipt.json",root+"/restore-receipt.json");
  s=replace(s,"export PGHOST=127.0.0.1 PGPORT=55432 PGUSER=naksh_restore PGCONNECT_TIMEOUT=3","export PGPORT=55432 PGUSER=naksh_restore PGCONNECT_TIMEOUT=3");
  s=replace(s,"work=$(mktemp -d /tmp/naksh-restore.XXXXXX)","work="+root+"/restore\nmkdir -m 700 \"$work\"\nexport PGHOST=\"$work\"");
- s=replace(s,"-h 127.0.0.1 -p 55432 -k $work","-h '' -p 55432 -k $work -c unix_socket_permissions=0700");
+ s=replace(s,"-h 127.0.0.1 -p 55432 -k ''","-h '' -p 55432 -k $work -c unix_socket_permissions=0700");
  return s;
 }
 export function portableExportScript(root){

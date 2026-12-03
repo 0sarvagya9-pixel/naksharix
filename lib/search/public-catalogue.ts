@@ -1,4 +1,5 @@
 import { manualReports, type ShopProduct } from "@/lib/manual-catalogue";
+import { canonicalEntityId } from "@/lib/knowledge/entity-id";
 import { blogPosts } from "@/lib/blog-content";
 import type { PublicSearchEntry, SearchText } from "./public-search";
 
@@ -24,11 +25,11 @@ export const publicSearchTools: PublicSearchEntry[] = [
 export function publicSearchCatalogue(products: readonly ShopProduct[]): PublicSearchEntry[] {
   return [
     ...publicSearchTools,
-    ...manualReports.map(report => ({ href: `/reports/${report.slug}`, title: report.name, description: report.description, category: "report" as const, keywords: [report.category, report.slug] })),
+    ...manualReports.map(report => ({ entityId:canonicalEntityId("report",report.slug), href: `/reports/${report.slug}`, title: report.name, description: report.description, category: "report" as const, keywords: [report.category, report.slug] })),
     ...products.filter(product => product && product.status === "active" && typeof product.slug === "string"
       && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.slug) && hasSearchText(product.name) && hasSearchText(product.shortDescription))
-      .map(product => ({ href: `/shop/${product.slug}`, title: product.name, description: product.shortDescription, category: "product" as const,
+      .map(product => ({ ...(typeof product.id==="string" && product.id.trim()===product.id && product.id ? {entityId:canonicalEntityId("product",product.id)} : {}), href: `/shop/${product.slug}`, title: product.name, description: product.shortDescription, category: "product" as const,
         keywords: [typeof product.category === "string" ? product.category : "", ...(Array.isArray(product.tags) ? product.tags.filter(tag => typeof tag === "string") : [])] })),
-    ...blogPosts.map(post => ({ href: `/blog/${post.slug}`, title: text(post.title, post.title), description: text(post.description, post.description), category: "article" as const, keywords: [post.category, ...post.tags] }))
+    ...blogPosts.map(post => ({ entityId:canonicalEntityId("article",post.slug), href: `/blog/${post.slug}`, title: text(post.title, post.title), description: text(post.description, post.description), category: "article" as const, keywords: [post.category, ...post.tags] }))
   ];
 }

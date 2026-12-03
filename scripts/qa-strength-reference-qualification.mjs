@@ -124,6 +124,13 @@ for (const group of ["planets", "houses"]) {
   const mutated = structuredClone(pristine); mutated[group].total.pop();
   assert.throws(() => qualifyStrengthReference(mutated, pristine), /INCOMPLETE_STRENGTH_REFERENCE/); checks++;
 }
+for (const field of ["planet component", "house component", "house lord"]) {
+  const mutated = structuredClone(pristine);
+  const values = field === "planet component" ? mutated.planets.kala :
+    field === "house component" ? mutated.houses.lord : mutated.houseLords;
+  delete values[1];
+  assert.throws(() => qualifyStrengthReference(mutated, pristine), /INCOMPLETE_STRENGTH_REFERENCE/); checks++;
+}
 const badTotal = structuredClone(pristine); badTotal.planets.total[0] += 1;
 check(qualifyStrengthReference(badTotal, pristine).unattributedDiscrepancies === 1, "an unexplained total cannot be labeled inherited");
 const wrongLord = structuredClone(pristine); wrongLord.houseLords[0] = "Sun";
