@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "priorArtifactId": 15704883629,
+  "priorRun": 47072580242,
+  "priorArtifactSha256": "20c5e3a8ff45c9b004a8c6d2f0ccb88c9879330702ccda4325baa6711650bf4f",
+  "priorRevision": "3774a8c316cb20597e7d6d600922f20ea4e0e1b7",
+  "retainExactPriorSelection": true,
+  "standardShardSize": 1,
+  "blockedModelLocales": [
+    "anp",
+    "bfy",
+    "bgc",
+    "bns",
+    "bra",
+    "kfy",
+    "mwr"
+  ],
+  "reason": "Continue from the SHA-256-verified 489828-selection aggregate. Preserve exact selected texts and every verified private alternative; infer only the 54772 remaining missing non-disputed units. Keep one standard locale per runner so slow locales retain independent bounded runtime. Seven exact model-tag gaps remain held for a commercially usable qualified route. No paid providers or production writes.",
+  "releaseAuthorized": false
+}

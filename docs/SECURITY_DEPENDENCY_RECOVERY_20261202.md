@@ -1,0 +1,3 @@
+# Web dependency security repair
+
+The December 2 root audit reported GHSA-37g9-w4hg-h9qr in ws 8.21.1. The isolated npm registry repair run 46801113281, artifact 15566607704, generated ws 8.23.1 with its actual tarball integrity. Its root `npm ci --ignore-scripts` and `npm audit --omit=dev --audit-level=high` passed with zero vulnerabilities. The production PR now pins only that direct dependency and its lock record, preserving the previous unrelated optional platform metadata. Exact-head full CI is still required. The same isolated run exposed additional mobile tar/glob/terser issues; these are not waived or declared fixed by this web patch.

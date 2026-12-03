@@ -3,6 +3,8 @@ import {z} from "zod";
 import {prisma} from "@/lib/db";
 import {getMobileAccountUser} from "@/lib/mobile/account-link";
 import {fail,handleApiError,ok,validateJson} from "@/lib/api";
+import {existingLocale} from "@/lib/global-languages.mjs";
+import {rateLimit} from "@/lib/rate-limit";
 import {claimPublicAuthQuota,trustedPublicClientIp} from "@/lib/auth/public-quota";
 export const dynamic="force-dynamic";
 export async function GET(request:NextRequest){
@@ -10,6 +12,13 @@ export async function GET(request:NextRequest){
   const user=await getMobileAccountUser(request);
   if(!user)return fail("Sign in to your Naksharix account on this phone.",401);
   const id=user.id;
+  const view=request.nextUrl.searchParams.get("view");
+  if(view!==null){
+    if(view!=="ui-language")return fail("Unknown account view.",422);
+    const row=await prisma.user.findUnique({where:{id},select:{preferredUiLocale:true}});
+    if(!row)return fail("Account is no longer available.",401);
+    return ok({locale:existingLocale(row.preferredUiLocale)??null});
+  }
   const [profile,kundlis,kundliReports,numerologyReports,horoscopeHistory,tarotReadings,reportRequests,purchasedReports,shopOrders,
     pujaBookings,consultations,payments,appointments]=await Promise.all([
     prisma.user.findUnique({where:{id},select:{id:true,email:true,name:true,phone:true,
@@ -49,10 +58,20 @@ export async function GET(request:NextRequest){
 }
 const profileSchema=z.object({name:z.string().trim().min(2).max(80),
   locale:z.enum(["en","hi","hinglish"])}).strict();
+const uiLanguageSchema=z.object({preferredUiLocale:z.enum(["en","hi","hinglish"]).nullable()}).strict();
 export async function PATCH(request:NextRequest){
  try{
   const user=await getMobileAccountUser(request);
   if(!user)return fail("Unauthenticated mobile session.",401);
+  const view=request.nextUrl.searchParams.get("view");
+  if(view!==null){
+    if(view!=="ui-language")return fail("Unknown account view.",422);
+    const quota=await rateLimit("ui-language:"+user.id,30,60);
+    if(!quota.allowed)return fail("Too many language changes.",429);
+    const {preferredUiLocale}=await validateJson(request,uiLanguageSchema);
+    const updated=await prisma.user.update({where:{id:user.id},data:{preferredUiLocale},select:{preferredUiLocale:true}});
+    return ok({locale:existingLocale(updated.preferredUiLocale)??null});
+  }
   const allowed=await claimPublicAuthQuota({scope:"mobile-profile-update-ip",
     key:trustedPublicClientIp(request),limit:12,windowSeconds:3600});
   if(!allowed)return fail("Too many profile changes.",429);

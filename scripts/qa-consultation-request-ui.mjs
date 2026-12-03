@@ -5,6 +5,7 @@ import {execFileSync} from "node:child_process";
 import path from "node:path";
 const require=createRequire(import.meta.url),ts=require("typescript");
 const {chromium}=require("playwright"),{expect}=require("@playwright/test");
+// A deferred validation focus must not resolve against a replacement form.
 const baseline=process.env.CONSULTATION_UI_BASELINE;
 if(baseline&&!/^[a-f0-9]{7,40}$/.test(baseline))throw Error("Use an immutable local Git revision");
 const files=["components/consultation-request-form.tsx","components/ui/input.tsx","components/ui/label.tsx","components/ui/textarea.tsx","lib/i18n.ts","lib/form-validation.ts","lib/consultations/booking-copy.ts","lib/payments/client-checkout-contract.ts"];
@@ -36,15 +37,34 @@ function require(name){
  if(!modules[name])throw Error('Unconfigured browser dependency '+name);
  const module={exports:{}};cache[name]=module;modules[name](module,module.exports,require);return module.exports;
 }
-let root;
+let root, generation=0;
+function Fixture({generation:id}){
+ React.useLayoutEffect(()=>{window.caseState.readyGeneration=id;},[id]);
+ return React.createElement(require('@/components/consultation-request-form').ConsultationRequestForm,{astrologerId:'synthetic-provider',astrologerName:'Synthetic Practitioner',userEmail:'synthetic@example.invalid',userName:'Synthetic Customer',slots:[{id:'synthetic-slot',dayOfWeek:1,startTime:'10:00',endTime:'10:30',consultationType:'CHAT',isActive:true}],sessionPrice:300});
+}
 window.mountCase=(input)=>{
  if(root)root.unmount();
  window.caseState={...input,requests:[],pushes:[],checkout:null,openCount:0};
  window.Razorpay=class{constructor(options){if(input.throwCheckout)throw Error('isolated checkout unavailable');window.caseState.checkout=options;}open(){window.caseState.openCount++;}};
  root=ReactDOM.createRoot(document.getElementById('root'));
- root.render(React.createElement(require('@/components/consultation-request-form').ConsultationRequestForm,{astrologerId:'synthetic-provider',astrologerName:'Synthetic Practitioner',userEmail:'synthetic@example.invalid',userName:'Synthetic Customer',slots:[{id:'synthetic-slot',dayOfWeek:1,startTime:'10:00',endTime:'10:30',consultationType:'CHAT',isActive:true}],sessionPrice:300}));
+ const id=++generation;root.render(React.createElement(Fixture,{generation:id}));return id;
 };
 window.copyFor=locale=>require('@/lib/consultations/booking-copy').consultationBookingCopy[locale];
+window.checkDeferredFocus=()=>{
+ const validation=require('@/lib/form-validation'), sandbox=document.createElement('div');
+ document.body.append(sandbox);
+ const field=()=>{const node=document.createElement('input');node.dataset.field='isolated-deferred-field';return node;};
+ const old=field();sandbox.append(old);
+ const priorRAF=window.requestAnimationFrame, queued=[];
+ window.requestAnimationFrame=cb=>{queued.push(cb);return 1;};
+ let nextFocused=false;
+ try{
+  validation.scrollToFirstError({'isolated-deferred-field':'Required'});
+  old.remove();const fresh=field();fresh.focus=()=>{nextFocused=true;};sandbox.append(fresh);
+  queued.forEach(cb=>cb(0));
+  return {nextFocused,queued:queued.length};
+ }finally{window.requestAnimationFrame=priorRAF;sandbox.remove();}
+};
 })()`;
 const directory=path.dirname(require.resolve("react/package.json"));
 const domDirectory=path.dirname(require.resolve("react-dom/package.json"));
@@ -59,8 +79,8 @@ const payment={id:"synthetic-payment",providerOrderId:"order_synthetic",provider
 const callback={razorpay_order_id:"order_synthetic",razorpay_payment_id:"pay_synthetic",razorpay_signature:"synthetic-signature-not-a-provider-receipt"};
 const responses={"/api/consultation-bookings":{body:booking},"/api/payments/razorpay/order":{body:order},"/api/payments/razorpay/verify":{body:{data:{payment}}}};
 let scenarios=0,labelChecks=0;
-async function mount(locale,overrides={},extra={}){await page.evaluate(args=>window.mountCase(args),{locale,responses:{...responses,...overrides},...extra});await expect(page.locator('input[name="customerName"]')).toHaveValue("Synthetic Customer");}
-async function submit(){await page.locator('input[name="bookingDate"]').fill("2030-01-07");await page.locator('textarea[name="question"]').fill("Synthetic isolated consultation question.");await page.locator('form').evaluate(form=>{form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));});}
+async function mount(locale,overrides={},extra={}){const generation=await page.evaluate(args=>window.mountCase(args),{locale,responses:{...responses,...overrides},...extra});await expect.poll(()=>page.evaluate(()=>window.caseState.readyGeneration)).toBe(generation);await expect(page.locator('input[name="customerName"]')).toHaveValue("Synthetic Customer");await expect(page.getByRole("status")).toHaveCount(0);}
+async function submit(){await page.locator('input[name="bookingDate"]').fill("2030-01-07");await page.locator('textarea[name="question"]').fill("Synthetic isolated consultation question.");await expect(page.locator('input[name="bookingDate"]')).toHaveValue("2030-01-07");await expect(page.locator('textarea[name="question"]')).toHaveValue("Synthetic isolated consultation question.");await page.locator('form').evaluate(form=>{form.requestSubmit();form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));});await expect.poll(()=>page.evaluate(()=>window.caseState.requests.filter(r=>r.url==='/api/consultation-bookings').length)).toBe(1);const request=await page.evaluate(()=>window.caseState.requests.find(r=>r.url==='/api/consultation-bookings').body);assert.equal(request.bookingDate,"2030-01-07");assert.equal(request.question,"Synthetic isolated consultation question.");}
 async function verify(reply=callback){await expect.poll(()=>page.evaluate(()=>window.caseState.openCount)).toBe(1);await page.evaluate(async payload=>{await Promise.all([window.caseState.checkout.handler(payload),window.caseState.checkout.handler(payload)]);},reply);}
 async function pending(copy){await expect(page.getByRole("status")).toHaveText(copy.paymentPending);await expect(page.locator('form')).toHaveAttribute("aria-busy","false");await expect(page.locator('button[type="submit"]')).toBeDisabled();assert.deepEqual(await page.evaluate(()=>window.caseState.pushes),[]);}
 try{
@@ -68,6 +88,7 @@ try{
  await page.addScriptTag({path:path.join(directory,"umd/react.development.js")});
  await page.addScriptTag({path:path.join(domDirectory,"umd/react-dom.development.js")});
  await page.addScriptTag({content:bundle});
+ assert.deepEqual(await page.evaluate(()=>window.checkDeferredFocus()),{nextFocused:false,queued:1},"A validation callback from an old form cannot steal focus in its replacement");
  for(const locale of ["en","hi","hinglish"]){
   await mount(locale);
   const copy=await page.evaluate(l=>window.copyFor(l),locale);

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "locale": "sa",
+  "sourceCommit": "29d3b111aea7016e7ed1927f22980b0255189d0c",
+  "corpusSha256": "9437e185037f2c642a890cd45d4fdcd2b80b1d7bbe689a47f924b804b28667ca",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "method": "Exact concept or attested regional usage for private PDF labels; technical review only.",
+  "entries": {
+    "pdf.kundliServer.birth": {
+      "sourceSha256": "7f78a7c36d5b62df146b867f0292694c55e477e6350e938ee7c8d9e44ab4628a",
+      "text": "जन्मविवरणम्",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://csu-balahar.edu.in/%E0%A4%96%E0%A4%97%E0%A5%8B%E0%A4%B22021%20%281%29.pdf",
+        "https://www.vedpandit.in/sa/kundli"
+      ]
+    },
+    "pdf.kundliServer.dob": {
+      "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+      "text": "जन्मदिनाङ्कः",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://kosha.sanskrit.today/word/sa/दिनाङ्क"
+      ]
+    },
+    "pdf.kundliServer.tob": {
+      "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+      "text": "जन्मसमयः",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://sanskrit.nic.in/msp/upload/digitized_slm_pdf/Shastri_Bridge/FJSB_04_Patha_6_9.pdf",
+        "https://sanskrit.nic.in/msp/upload/digitized_slm_pdf/Acharya/1st_year/FJA_I_01_Path_6_9.pdf"
+      ]
+    },
+    "pdf.kundliServer.degree": {
+      "sourceSha256": "719738a85289bde89782cdc9f92288606868fbb05dddad5a18b8b4c8fb7a3937",
+      "text": "अंशः",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://sanskrit.nic.in/msp/upload/digitized_slm_pdf/Acharya/2nd_year/FJA_II_02_Path_1_5.pdf"
+      ]
+    },
+    "pdf.kundliServer.moonSign": {
+      "sourceSha256": "84bdea84a8589322859cd1956e2af1663f70570766b0cad4267af2279586f21d",
+      "text": "चन्द्रराशिः",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/jaiminiH/jaiminisUtram/",
+        "https://jyotisha.pro/sa/"
+      ]
+    }
+  }
+}

@@ -439,7 +439,12 @@ export async function renderBundledKundliPdf(data: PdfData, language: Locale, pd
     row(labels[lang].karan, translateByCategory(data.panchang?.karan, lang, "karan"))
   ];
 
-  const document = h(PdfDocument, { title: `${labels[lang].title} - ${safeText(data.personDetails?.name, lang)}`, author: "Naksharix" }, [
+  let indicLayout: unknown;
+  const document = h(PdfDocument, {
+    title: `${labels[lang].title} - ${safeText(data.personDetails?.name, lang)}`, author: "Naksharix",
+    language: lang === "hinglish" ? "hi-Latn" : lang,
+    ...(isHindi ? { onRender: (result: { _INTERNAL__LAYOUT__DATA_?: unknown }) => { indicLayout = result._INTERNAL__LAYOUT__DATA_; } } : {})
+  }, [
     makePage(labels[lang].title, [
       h(PdfView, { key: "cover", style: styles.coverPanel }, [
         h(PdfView, { key: "cover-brand", style: styles.coverBrandRow }, [
@@ -543,7 +548,9 @@ export async function renderBundledKundliPdf(data: PdfData, language: Locale, pd
   }
   const buffer = Buffer.concat(chunks);
   if (!buffer.length) throw new Error("Generated PDF buffer is empty");
-  return buffer;
+  if (!isHindi || !indicLayout) return buffer;
+  const { preserveIndicActualText } = await import("@/lib/pdf/indic-actual-text");
+  return preserveIndicActualText(buffer, indicLayout).catch(() => buffer);
 }
 
 function page(

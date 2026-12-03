@@ -26,7 +26,7 @@ export function OptionalReportNextStep({ reportSlug, locale }: { reportSlug: Rep
     action: "View report details"
   };
   return (
-    <aside className="mt-8 rounded-2xl border border-[#e4d0ac] bg-[#fffaf2] p-5 text-[#432d31] sm:p-6" aria-label={labels.heading}>
+    <aside className="nx-card-surface mt-8 rounded-2xl border border-[#e4d0ac] bg-[#fffaf2] p-5 text-[#432d31] sm:p-6" aria-label={labels.heading}>
       <p className="text-sm font-semibold text-[#77434a]">{labels.heading}</p>
       <h2 className="mt-2 font-cinzel text-xl font-bold">{report.name[locale]}</h2>
       <p className="mt-2 text-sm leading-7">{labels.copy}</p>

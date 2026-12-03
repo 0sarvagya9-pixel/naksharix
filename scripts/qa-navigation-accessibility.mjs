@@ -59,6 +59,8 @@ async function focusedOption(page, index) {
 }
 async function verifyLanguageKeys(page, trigger, initialLocale) {
   const index = locales.indexOf(initialLocale);
+  const visibleCode = (await trigger.innerText()).trim();
+  check((await trigger.ariaSnapshot()).includes(`"${visibleCode} —`), "Language trigger accessible name must begin with its visible code");
   await trigger.focus();
   await page.keyboard.press("Enter");
   await focusedOption(page, index);
@@ -114,7 +116,7 @@ async function drawerCase(browser, locale) {
     await focusEdge("first");
     await page.keyboard.press("Shift+Tab");
     check((await active(page)).inDialog, "Shift+Tab from the first drawer control escaped");
-    const language = dialog.getByRole("button", { name: "Language", exact: true });
+    const language = dialog.locator("[data-language-trigger]");
     await verifyLanguageKeys(page, language, locale);
     check(await dialog.isVisible(), "Closing the nested language popup also closed the navigation dialog");
     await page.keyboard.press("Escape");
@@ -137,7 +139,7 @@ async function languageCase(browser, locale) {
   try {
     const page = await context.newPage();
     await ready(page, "/reports?qa=language#navigation-check");
-    const trigger = page.locator("header").getByRole("button", { name: "Language", exact: true });
+    const trigger = page.locator("header [data-language-trigger]");
     await verifyLanguageKeys(page, trigger, locale);
     await trigger.focus();
     await page.keyboard.press("ArrowDown");
@@ -265,7 +267,7 @@ try {
           const dialog = page.getByRole("dialog", { name: "Navigation menu", exact: true });
           await dialog.waitFor({ state: "visible" });
           const enlargedDrawer = await dialog.locator("aside").evaluate((element) => {
-            const wordmark = element.querySelector('a[aria-label="Naksharix home"] > span:last-child > span:first-child');
+            const wordmark = element.querySelector('a[data-brand-logo] > span:last-child > span:first-child');
             const range = document.createRange(); range.selectNodeContents(wordmark);
             return { rect: element.getBoundingClientRect().toJSON(), wordmarkLines: [...range.getClientRects()].map((rect) => rect.toJSON()) };
           });
@@ -273,7 +275,8 @@ try {
           check(enlargedDrawer.wordmarkLines.length === 1, "Enlarged drawer wordmark split across lines");
           const drawerTargets = [];
           for (const href of ["/reports", "/shop", "/consultation", "/search", "/saved-reports", "/cart"]) drawerTargets.push(await ownCenterHit(dialog.locator(`a[href="${href}"]`).first()));
-          for (const name of ["Language", "Toggle dark and light mode", "Close navigation menu"]) drawerTargets.push(await ownCenterHit(dialog.getByRole("button", { name, exact: true })));
+          drawerTargets.push(await ownCenterHit(dialog.locator("[data-language-trigger]")));
+          for (const name of ["Toggle dark and light mode", "Close navigation menu"]) drawerTargets.push(await ownCenterHit(dialog.getByRole("button", { name, exact: true })));
           check(drawerTargets.every((item) => item.centerHitOwnControl), `Enlarged drawer control collision: ${JSON.stringify(drawerTargets)}`);
           await page.screenshot({ path: path.join(output, `${stem}-drawer.png`) });
           await page.keyboard.press("Escape");

@@ -26,8 +26,9 @@ const essential = [
 ];
 for (const file of essential) assert.ok(fs.existsSync(path.join(root, file)), "Missing release bundle file: " + file);
 has("app/page.tsx", "<EditorialHome featuredShopPrices={featuredShopPrices} pujaEnabled={puja.enabled}");
-has("app/page.tsx", "getPujaLaunchState()");
-has("app/page.tsx", "availablePujaIds={Object.keys(puja.offers)}");
+has("app/page.tsx", "const availability = getPujaRequestState()");
+has("app/page.tsx", "const availablePujaIds = Object.keys(puja.offers)");
+has("app/page.tsx", "availablePujaIds={availablePujaIds}");
 has("app/page.tsx", "getShopCatalogue()");
 has("lib/ops/schema-readiness.ts", 'to_regclass(\'public."LearningProgress"\')');
 has("lib/ops/schema-readiness.ts", 'to_regclass(\'public."PujaPartner"\')');

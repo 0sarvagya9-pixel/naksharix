@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { ShoppingCart } from "lucide-react";
 import { siteNotice } from "@/lib/ui/site-notification";
 import {useLanguage} from "@/components/language-provider";
-import {checkoutCopy} from "@/lib/shop/checkout-copy";
+import {checkoutDisplayCopy} from "@/lib/shop/checkout-copy";
 import {cartFingerprint,normalizeCartLines,readCartIntent,type CartLine} from "@/lib/shop/checkout-contract";
 export type {CartLine} from "@/lib/shop/checkout-contract";
 
@@ -57,7 +57,7 @@ type CartResult="idle"|"added"|"limit"|"full"|"unavailable";
 export function AddToCartButton({productId}:{productId:string}){
   const [result,setResult]=useState<CartResult>("idle");
   const router=useRouter();
-  const {apiLocale}=useLanguage(),copy=checkoutCopy[apiLocale];
+  const {apiLocale,preview}=useLanguage(),copy=checkoutDisplayCopy(apiLocale,preview?.code,preview?.reviewedCheckoutCopy);
   function add(goToCart=false){
     const list=readCart();
     const index=list.findIndex(line=>line.productId===productId);

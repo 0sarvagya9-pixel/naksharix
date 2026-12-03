@@ -4,6 +4,8 @@ import { prisma } from "@/lib/db";
 import { env } from "@/lib/env";
 import { sendEmail } from "@/lib/email/email-service";
 import { logger } from "@/lib/monitoring/logger";
+import { normalizeLocale } from "@/lib/i18n";
+import { pujaTransactionEmail } from "@/lib/puja/transaction-email-copy";
 
 /** Payment capture evidence comes from the existing Razorpay signature and
  * provider capture verification, never from a customer-submitted screenshot.
@@ -18,7 +20,7 @@ export async function notifyCapturedPujaPayment(payment: Payment): Promise<void>
       where: { id: bookingId, userId: payment.userId },
       select: { id: true, status: true, scheduledAt: true, topicId: true }
     }),
-    prisma.user.findUnique({ where: { id: payment.userId }, select: { email: true } })
+    prisma.user.findUnique({ where: { id: payment.userId }, select: { email: true, locale: true } })
   ]);
   if (!booking || !user?.email) return;
   const accountUrl = new URL("/puja-bookings", env.NEXT_PUBLIC_APP_URL).toString();
@@ -38,15 +40,16 @@ export async function notifyCapturedPujaPayment(payment: Payment): Promise<void>
   ].join("\n");
   const targets = [
     { to: user.email, key: "puja-captured-customer-" + payment.id,
-      subject: "NAKSHARIX Puja payment verified — booking reference" },
+      ...pujaTransactionEmail({kind:"paid",locale:normalizeLocale(user.locale),reference:booking.id,accountUrl,
+        amount:Number(payment.amount),status:booking.status}) },
     ...(env.ADMIN_EMAIL ? [{to: env.ADMIN_EMAIL,key:"puja-captured-admin-" + payment.id,
-      subject:"NAKSHARIX — Puja payment captured; fulfilment due"}] : [])
+      subject:"NAKSHARIX — Puja payment captured; fulfilment due",text:details}] : [])
   ];
   for (const target of targets) {
     try {
       const result = await sendEmail({
         to: target.to, subject: target.subject,
-        idempotencyKey: target.key, text: details
+        idempotencyKey: target.key, text: target.text
       });
       if (!result.sent) logger.warn("puja_payment_notification_unavailable");
     } catch { logger.warn("puja_payment_notification_failed"); }
@@ -63,7 +66,7 @@ export async function notifyProcessedPujaRefund(
   const bookingId = typeof meta.pujaBookingId === "string" ? meta.pujaBookingId : null;
   if (!bookingId) return;
   const user = await prisma.user.findUnique({
-    where: {id: payment.userId}, select: {email: true}
+    where: {id: payment.userId}, select: {email: true, locale: true}
   });
   if (!user?.email) return;
   const amount = new Intl.NumberFormat("en-IN", {
@@ -82,15 +85,17 @@ export async function notifyProcessedPujaRefund(
     "This email does not request an OTP, UPI PIN, card number or password."
   ].join("\n");
   const targets = [
-    {to:user.email, key: "puja-refund-customer-" + providerRefundId, subject:"NAKSHARIX — Puja refund processed"},
+    {to:user.email, key: "puja-refund-customer-" + providerRefundId,
+      ...pujaTransactionEmail({kind:"refund",locale:normalizeLocale(user.locale),reference:bookingId,
+        amount:Number(payment.amount),refundReference:providerRefundId,accountUrl:new URL("/puja-bookings",env.NEXT_PUBLIC_APP_URL).toString()})},
     ...(env.ADMIN_EMAIL ? [{to:env.ADMIN_EMAIL,key:"puja-refund-admin-" + providerRefundId,
-      subject:"NAKSHARIX — Puja refund processed; reconcile booking"}] : [])
+      subject:"NAKSHARIX — Puja refund processed; reconcile booking",text:message}] : [])
   ];
   for(const target of targets){
     try{
       const result = await sendEmail({
         to: target.to, subject: target.subject,
-        idempotencyKey: target.key, text: message
+        idempotencyKey: target.key, text: target.text
       });
       if(!result.sent)logger.warn("puja_refund_email_unavailable");
     }catch{logger.warn("puja_refund_email_failed");}

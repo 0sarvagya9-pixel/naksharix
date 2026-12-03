@@ -19,7 +19,7 @@ type ChatMessage = {
 };
 
 export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}={}) {
-  const { locale, apiLocale } = useLanguage();
+  const { locale, apiLocale, preview, previewEnabled, hasManualPreference } = useLanguage();
   const labels = chatLabels(locale), recoveryCopy=aiChatCustomerCopy(locale);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -65,6 +65,8 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
         body: JSON.stringify({
           messages: outbound,
           language: apiLocale,
+          detectLanguage: !paidForRequest && !hasManualPreference && !preview,
+          responseLocale:paidForRequest?undefined:preview?.code,
           kundliContext: memory || undefined,
           consent,
           billing:paidForRequest?"credit":"free",
@@ -167,7 +169,7 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
                           {message.role === "user" ? <UserRound className="h-3.5 w-3.5" /> : <Bot className="h-3.5 w-3.5" />}
                           {message.role === "user" ? labels.you : "Naksharix"}
                         </div>
-                        <p className="whitespace-pre-wrap break-words nx-copy">{message.content}</p>
+                        <p dir="auto" className="whitespace-pre-wrap break-words nx-copy">{message.content}</p>
                       </div>
                     </div>
                   ))}
@@ -185,6 +187,7 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
               </div>
 
               <form onSubmit={submit} className="border-t border-[#263957] p-4 sm:p-5">
+                {preview?<p className="mb-2 text-xs nx-muted-copy">Free preview response language: <span lang={preview.code} dir={preview.direction}>{preview.nativeName}</span>. Model language quality is not independently verified. Paid responses retain the existing supported language.</p>:null}
                 <label htmlFor="ai-astrologer-message" className="sr-only">{labels.inputLabel}</label>
                 <textarea
                   id="ai-astrologer-message"
@@ -210,7 +213,7 @@ export function AiAstrologerChat({creditFeature=false}:{creditFeature?:boolean}=
                 </label> : null}
                 {status?.kind==="signedOut"?<Link className="mt-3 inline-block font-semibold underline" href="/login?redirectTo=%2Fai-astrologer">{recoveryCopy.signIn}</Link>:null}
                 {status?.paid?<Link className="mt-3 inline-block font-semibold underline" href="/dashboard">{recoveryCopy.history}</Link>:null}
-                {status ? <p className="mt-3 rounded-lg border border-amber-300/25 nx-subtle-surface px-3 py-2 text-sm font-semibold nx-copy" role="alert">{aiChatNoticeText(status,locale)}</p> : null}
+                {status ? <p className="mt-3 rounded-lg border border-amber-300/25 nx-subtle-surface px-3 py-2 text-sm font-semibold nx-copy" role="alert">{aiChatNoticeText(status,locale,preview?.code,previewEnabled)}</p> : null}
               </form>
             </CardContent>
           </Card>

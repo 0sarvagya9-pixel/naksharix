@@ -1,0 +1,806 @@
+{
+  "schemaVersion": 1,
+  "locale": "hinglish",
+  "sourceCommit": "cf29fc48bf69add567754af6fc7e232c1e3f8252",
+  "corpusSha256": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "method": "Full Roman Hindi–English source-bound editorial paragraphs and interface labels, with protected inline links, quantities and placeholders preserved.",
+  "entries": {
+    "authored.0048ee091a35c198b7211d0ec65e4d3a": {
+      "sourceSha256": "15a70566e2ad4add46dbe63cb6c86f2d38bf16c8a9566220f268d96ef20c51ce",
+      "text": "Parampara, soch-samajhkar aapki bhasha mein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.065506f3d50da99df5a58b73891cb4c2": {
+      "sourceSha256": "e407da2ed81a261eda8a11c8b576a137fa232e600fff43a05286e9ced8bbaee6",
+      "text": "{link1Start}Premium Kundli report dekhein{link1End} aur apne janm chart par uski jaankari ki tulna muft Kundli calculator se karein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.1d9b88a9ebd99d181289685b656c684e": {
+      "sourceSha256": "c132a7223bbcf8d9353c9adee65bbb7429ec5346e0fff5d3d01307bb28fa539b",
+      "text": "Aaj ka Panchang: aaj ki Tithi aur Nakshatra kaise padhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.1e47fa7c0c0e0d5e7ec7433994cbfaac": {
+      "sourceSha256": "83b620c9144a17998455f4d195d092e4c4d0c28b8c01bbe92fea461354ad4b1d",
+      "text": "Naksharix ek online Vedic jyotish platform hai jahan muft Kundli tools, Panchang, rashifal aur aadhyaatmik paramparaaon ki jaankari milti hai. Aap chahein to personalized reports bhi chun sakte hain. {link1Start}Naksharix ke baare mein{link1End}",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.21fbfb58ceaa2959a0b6944a3b783237": {
+      "sourceSha256": "654336628433f0250a00228a51ad73d7fc9338d628c99b0ef66e6016fd4db512",
+      "text": "Draft translation ka preview: {previewNativeName}. Sirf chune hue navigation aur public labels ka anuvaad hua hai. Baaki content, reports, account aur payments apni maujooda bhasha mein hain. Paramparik jyotish apne vichaar samajhne ke liye hai. Isse pakki bhavishyavani ya professional salah na maanein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.2e9381fb9e0d33261454ce94e6062ec2": {
+      "sourceSha256": "e9431388a3048f012b62b4ef3ce5ba3635c15aa79da9909a5b83cc293f3c64d1",
+      "text": "Upar ka Panchang {selectedDate} ko {cityLabel} ke liye nikaala gaya hai. Ismein chune hue sthaan aur uske time zone offset ({resolvedOffset}) ka istemal hua hai. Shehar ya tareekh badalne par ganana dobara hoti hai. Delhi ki aaj ki Tithi ya Rahu Kaal kisi doosre shehar se alag ho sakte hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.376faf576bf03259a5bf8f761540a48b": {
+      "sourceSha256": "5468fe2b9af2dd039ee2038859e1e7ed69ea0eba45c74b4920a744a3af19a65b",
+      "text": "Nahi. Yeh Panchang chune hue din ki jaankari dikhata hai. Janm Nakshatra ke liye vyakti ka theek janm samay aur janm sthaan chahiye.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.3ad8fadd3ab88859e22b2c908e381adb": {
+      "sourceSha256": "ebe7b178055ad259734275a7ca6ab821e241eb6a306ca2665fb13be4046d2f90",
+      "text": "Kya aap shaadi ya jyotish par shikshaprad content publish karte hain? {link1Start}Editorial sahyog ka vaikalpik mauka dekhein{link1End}.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.7584bafb240c44e31b6bf2d099e83699": {
+      "sourceSha256": "e245adca6fdd546708a7c0bd4ecaa63cf02fb5b4b0fdcbe0aede28d869359379",
+      "text": "Shehar badalne par aaj ka Panchang kyun badalta hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9e25abd0379d0e9aaaf9a53e486667b5": {
+      "sourceSha256": "a1da64717412055f972c7b5e22ed3190a56591790febaf28cc65c78e31faeb85",
+      "text": "Lagna, Rashi, Nakshatra ya Dasha aapke liye naye hain? Chart ki vyakhya karne se pehle {link1Start}Kundli ki muft guide padhein{link1End}.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.b4522ed04d4baa2cd752f37f1092312c": {
+      "sourceSha256": "809ceac511055be3b37b740855c1aeaeb837ce90207c496554be6fca896f60d9",
+      "text": "Apni jyotish yaatra ko jaaniye.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.bcda1b3d52f6a2ac2c145bd46dc9524a": {
+      "sourceSha256": "5871d32ca6d262f7944d77aa21e0900f9f21531660c5be4f76df8d57a2db26bc",
+      "text": "Tithi Chandra din hai aur Vaar hafte ka din. Nakshatra Chandra ka paramparik nakshatra-khand darshata hai. Yoga aur Karana calendar ke anya ang hain. Inke naam upar diye gaye din aur Chandra ke vivaran waale cards mein milenge.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d8b05e25463fea168ac022996aad3a90": {
+      "sourceSha256": "f072cb9773a27865bcefb85e55bcf8a723f44f84ddd53c1a9f28826dddbffaa3",
+      "text": "Muft preview mein jawaab ki bhasha: {previewNativeName}. Model ki bhasha ki gunvatta ki swatantra jaanch nahi hui hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ea6375afcf90e2aad3896e544b906b37": {
+      "sourceSha256": "e85f7cb954baa136e38d369392b9b7242e07f6a010ee7381e7e1edd04964c6e7",
+      "text": "Apni personalized rashifal report chunne se pehle {link1Start}padhein ki janm vivaran, PDF banaana aur surakshit delivery kaise kaam karte hain{link1End}.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.edf24a1509332ab0eb3fc9ffd8e3a453": {
+      "sourceSha256": "8ea382e973b6c7bcefde9e1c27da23cc4e5ed802f206828fbeb42d2c69d6c1b2",
+      "text": "Muft preview mein jawaab ki bhasha: {previewNativeName}. Model ki bhasha ki gunvatta ki swatantra jaanch nahi hui hai. Paid jawaab pehle se samarthit bhasha mein hi milte hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.daily-horoscope-personalization.sections.0.paragraphs.0": {
+      "sourceSha256": "44273312f0160827da9676bc9d1c0d22a708661db7a1caa82eb4701d0217d120",
+      "text": "Zyaadatar chhote rozana rashifal ek hi rashi ke bade samooh ke liye hote hain. Salah jaan-boojhkar saamaanya rakhi jaati hai. Laakhon logon ko ek hi rashi ka ek hi sandesh mil sakta hai, bhale hi unki paristhitiyaan alag hon.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.daily-horoscope-personalization.sections.0.paragraphs.1": {
+      "sourceSha256": "808d1189e24b0ae678e09daf950e1cb8e0a57d64f44ac4fc83a149606aa54fa8",
+      "text": "Bharatiya jyotish mein Chandra rashi ka rashifal aur pashchimi Surya rashi ka rashifal alag paddhatiyon par bante hain. Do websites ke nateeje alag dikhein to ganana ko galat maanne se pehle jaanchein ki dono kaunsi rashi-paddhati istemal karti hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.daily-horoscope-personalization.sections.1.paragraphs.0": {
+      "sourceSha256": "ff8119d8a634d3cdc8b9a5a73728209efce50d10860fb656c5c9c84c3c0f5bf9",
+      "text": "Janm chart di hui tareekh, samay aur jagah ke aakaash ko ek bataayi hui khagoliya aur rashi-paddhati ke anusaar dikhata hai. Paramparik jyotishi phir Lagna, grahon ki sthiti, bhav aur dashaaon ko saath dekh sakte hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.daily-horoscope-personalization.sections.1.paragraphs.1": {
+      "sourceSha256": "f217743c489534a5d20c3eab204c55ec1d1d9efa0a8693c137749d8ef3dfe614",
+      "text": "Lagna ya bhav badalne ki seema ke kareeb janm samay ka farq sabse zyada maayne rakhta hai. Andaaze ka samay, galat time zone ya aspasht janm sthaan chart ke kuch vivaran badal sakte hain. Sabse bharosemand jaankari bharein aur jahaan anishchitata hai, use saaf rakhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.daily-horoscope-personalization.sections.2.paragraphs.0": {
+      "sourceSha256": "8d2ad51a3cbd5bb78df79099c13a371ead5e2c4a8dce047844a08cb9262f2a32",
+      "text": "Rashifal ko vichaar ka sanket samjhein. Yeh satyapit bhavishyavani nahi hai. Yeh kisi zaroori baatcheet ya yojana par dobara nazar daalne ki yaad dila sakta hai. Isse yeh saabit nahi hota ki career, beemaari ya paison se juda koi nateeja zaroor hoga.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.daily-horoscope-personalization.sections.2.paragraphs.1": {
+      "sourceSha256": "7c8007ee08792bad5dc2dcbc0f4d2f0bbba368da7ce65eb04c647a3dfd66759a",
+      "text": "Sehat, kanoon ya paison ke faislon mein yogya peshevar ki salah aur thos saboot ka sahaara lein. Jyotish ko inki jagah na dein aur kisi ko upaay kharidne ke liye dabaav mein na laayein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.daily-horoscope-personalization.sections.3.paragraphs.0": {
+      "sourceSha256": "2980af2227eab7a3de1fab254528534ac7071d11a5a835f5cb4193a753429ba2",
+      "text": "Apni rashi par keval saamaanya manan chahte hain to muft rozana rashifal se shuru karein. Chart ke shabd samajhne hain to apna niji janm vivaran bharne se pehle muft Kundli guide padhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.daily-horoscope-personalization.sections.3.paragraphs.1": {
+      "sourceSha256": "422a068530e7ee4eb128aecd7195915bf5ec7c6a728d1281614d11a0eaa705fe",
+      "text": "Alag tools ka andaaz milaakar dekhein. Kya input, ganana ki paddhati aur seemaaen saaf likhi hain? Galti sudhaarna kitna aasaan hai? Sateekta ke bade daavon se zyada in baaton par dhyaan dein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.how-to-book-puja-online.sections.0.paragraphs.0": {
+      "sourceSha256": "6b592d3c43a3b681a0f6c7eaa343a507ad335e1c5ffff9f7002a07334744547f",
+      "text": "Sabse pehle Puja ka vivaran aur prakashit seva shulk padhein. Milte-julte naamon mein parampara, chadhaava, paath ki avadhi aur sthaaniya vyavastha alag ho sakti hai. Listing se yeh na maan lein ki har samaan ya mandir ki bhaagidaari tay hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.how-to-book-puja-online.sections.0.paragraphs.1": {
+      "sourceSha256": "0dc389de45ec1adf8455310ee9c572c1e593ddf494146fb65b29909348be7665",
+      "text": "Public Puja calendar ki tareekhein sandarbh ke liye hain. Aap inke aadhar par sawaal taiyaar kar sakte hain, lekin tyohar ki tareekh se samaroh ka slot reserve nahi hota. Sthaan par nirbhar parv ke liye sthaaniya Panchang ka niyam aur sahi time zone pakka karein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.how-to-book-puja-online.sections.1.paragraphs.0": {
+      "sourceSha256": "804648905e845d18ed73e1ac56c626485ab5acb51defceb493e800f73b2358f4",
+      "text": "Request bhejte waqt Puja ka prakar, shehar, aapse sampark ka upalabdh tareeka aur ek ya adhik sambhav tareekhein dein. Vyaktigat Sankalp private rakhein. Public pages par naam ya parivaar ki jaankari na daalein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.how-to-book-puja-online.sections.1.paragraphs.1": {
+      "sourceSha256": "0f46b4af2c9e9f00696bc6b93812e6c23d726a3d1c2b8fe5dbeafa0b7a7bb6a8",
+      "text": "Tay samay par bharosa karne se pehle coordinator se spasht pushti lein. Account mein koi samay na dikhe to request ko samanvay ke intezaar mein samjhein, chahe seva listing par Book Now ka link dikh raha ho.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.how-to-book-puja-online.sections.2.paragraphs.0": {
+      "sourceSha256": "bfb0327d38e054f1276969bbd3f1f5c0d3b1e518adfcc6e0de6d73deaf0b635d",
+      "text": "Naksharix ki owner team khud Puja ki vyavastha kar sakti hai ya kisi manzoor baahari provider ke saath kar sakti hai. Dono ki vyavastha alag hai. Partner ka field khaali hone se zaroori nahi ki request kho gayi ho. Admin ki jaanchi hui listing se bhi yeh saabit nahi hota ki pandit ne koi khaas tareekh sweekar kar li hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.how-to-book-puja-online.sections.2.paragraphs.1": {
+      "sourceSha256": "cf6ee6ce2b54254be99abfbd2f9ac5e6498ca849075b278f3402ac233032a6f6",
+      "text": "Puja se pehle jaan lein kaun Puja karaayega, kis shehar aur jagah par hogi ya remote tareeka kya hoga, kya tay hua hai, saamagri kaun laayega, kitna samay lagega aur sampark kaise hoga. Prasad, tasveerein, livestream ya home delivery tabhi shaamil maanein jab seva ki shartein saaf taur par aisa kahein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.how-to-book-puja-online.sections.3.paragraphs.0": {
+      "sourceSha256": "af5af07eeae699871ece51bdc83a11c239809efb7e6f4e9e61c3aec803847ae5",
+      "text": "Sign in karne ke baad My Puja Requests mein samanvay ka maujooda status aur pusht samay dikhta hai. SCHEDULED ya IN_PROGRESS jaise status owner ke record ko dikhate hain. Ye apne aap mein Puja ho chukne ka swatantra saboot nahi hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.how-to-book-puja-online.sections.3.paragraphs.1": {
+      "sourceSha256": "e09a64527e22f8bf0dd2945776de0aa7c52b761902144e899be570075def7580",
+      "text": "Puja poori hone ke daave ke saath zimmedaar operator ka asli note ya saboot hona chahiye. Koi completion link mile to saboot maanne se pehle dekhein ki woh aapki hi Puja se juda hai. Aadhyaatmik nateeje ki guarantee par bharosa na karein. Dhaarmik abhyaas vyaktigat hain aur kisi khaas medical, rishte ya paison ke nateeje ka vaada nahi kar sakte.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.how-to-book-puja-online.sections.4.paragraphs.0": {
+      "sourceSha256": "2f4143092aaace0308bb99e55d432ad3b57a6d97c2f65bd927ce57f67d3642b8",
+      "text": "Maangi hui tareekh mumkin na rahe to booking ke samanvay ke dauraan hi support se sampark karein. Likhit pushti ki copy rakhein. Cancellation, nayi tareekh ya seva ki seemaon ke liye prakashit shartein dekhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.how-to-book-puja-online.sections.4.paragraphs.1": {
+      "sourceSha256": "effdda540993dfca3399da3f434d48eab5a65b3d8a33a5570bbc7c7de57fa3dc",
+      "text": "Achhi seva mein status saaf dikhta hai, agla kadam kiski zimmedaari hai yeh pata hota hai aur tay samay se pehle galatfahmi sudhaari ja sakti hai. Uplabdhata ke bina saboot ke vaade se zyada bharosemand ek saaf record hota hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.kundli-matching-score.sections.0.paragraphs.0": {
+      "sourceSha256": "891f0dc71ac8c4aeb10a4537dd46fea4cab2a10c3d8e3ba7c6ca230b00dcbf5f",
+      "text": "Ashtakoot Milan do janm Kundliyon ki paramparik tulna hai, jismein aam taur par Chandra ka Nakshatra aur rashi liye jaate hain. Aath shreniyon ke ank milaakar adhiktam 36 gun bante hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.kundli-matching-score.sections.0.paragraphs.1": {
+      "sourceSha256": "ee60de80a8f3e44c184db19bedbf1b9d91d59cf17c9d72ebc356c43af72b6646",
+      "text": "Har shreni ka bhaar alag hai. Ek hi kul score do alag sanyojanon se ban sakta hai. Har hisse ke ank aur paddhati ki maanyataaen padhein. Kul ank ko kisi vyakti ka grade na banaayein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.kundli-matching-score.sections.1.paragraphs.0": {
+      "sourceSha256": "0939f7d6a6d74bed1dad16abac6fd7dc6d23fc6d101b0e77725ed94219895603",
+      "text": "Kundli ke ank bharosa, sahmati, sammaan, suraksha ya bhaavnatmak taiyaari ko naap nahi sakte. Zyada gun swasth rishte ki guarantee nahi dete. Kam gunon se yeh saabit nahi hota ki do log saath nahi reh sakte.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.kundli-matching-score.sections.1.paragraphs.1": {
+      "sourceSha256": "a5959be143d29ff88ef11112056b117b09efc479cd98ffa7aaa5eccc01cd1474",
+      "text": "Paramparik Milan ki reet vidya-parampara, samudaay aur parivaar ke hisaab se badalti hai. Paramparik vyakhya karne se pehle bhi poochhein ki janm vivaran sahi hai aur har tatva ka arth kya hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.kundli-matching-score.sections.2.paragraphs.0": {
+      "sourceSha256": "5b8b96c18edb4e6e47700d42243f87b4af6cb53712a39ec0ed3c469e5ea800d3",
+      "text": "Nadi aur Bhakoot Ashtakoot Milan ke do paramparik tatva hain jinki aksar charcha hoti hai. Manglik sthiti aam taur par aath tatvon ke saral score se alag dekhi jaati hai. Iski reet parampara ke anusaar badal sakti hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.kundli-matching-score.sections.2.paragraphs.1": {
+      "sourceSha256": "5f21fbb651a185e4d987b3ef2c4e7283248f4a89e10db0c9287fd3f13b4fa48a",
+      "text": "In shreniyon ko diagnosis, vaigyanik risk ka anumaan ya bhedbhaav ka aadhar na maanein. Nateeje se ghabraahat ho to paddhati ki seemaon aur jode ki asal zindagi ki prathmiktaaon par dhyaan dein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.kundli-matching-score.sections.3.paragraphs.0": {
+      "sourceSha256": "1893a6528086a373723154032f9fa617fa1e13c2c3485e9dcc261300baba4d8d",
+      "text": "Paison ka prabandh, career ki yojana, parivaar ki ummeedein, matbhed suljhaane ke tareeke, seemaaen aur lambe samay ke lakshya milkar discuss karein. In baaton se seedhi jaankari milti hai jo automated chart comparison nahi de sakta.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.kundli-matching-score.sections.3.paragraphs.1": {
+      "sourceSha256": "36c8ede07477834bf0a4de4865e1c8ae17f98db626e75434dbd1f62282f4f8b5",
+      "text": "Agar aap phir bhi paramparik ank dekhna chahte hain, to saaf inputs wala calculator chunein aur har hisse ka score padhein. Janm vivaran private rakhein. Bina ijaazat kisi ki Kundli public na karein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lagna-vs-rashi.sections.0.paragraphs.0": {
+      "sourceSha256": "37102c590a0c1227bdfd138111d6fcc8cf2da9f0dca755f167f98f566fbbb386",
+      "text": "Lagna ko English mein ascendant ya rising sign kehte hain. Yeh janm samay aur sthaan par poorab ke kshitij par ug rahi rashi hai. Kai Bharatiya Kundli roopon mein ise pehle bhav ka aadhar maana jaata hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lagna-vs-rashi.sections.0.paragraphs.1": {
+      "sourceSha256": "0971cf48982e120ba94d59a196e7c0840d0e7b17204c84f23c4e99d69dc625c9",
+      "text": "Kya sirf janm ki tareekh se Lagna rashi pata chalti hai? Iske liye sthaaniya janm samay aur janm sthaan bhi chahiye. Lagna din bhar badalta hai, isliye ek hi tareekh ko janme do logon ke Lagna alag ho sakte hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lagna-vs-rashi.sections.1.paragraphs.0": {
+      "sourceSha256": "7ab160ec6f89df46d07bf631217ecf86e4a18b557e1df47610f76a874b7fb89a",
+      "text": "Rashi ka arth zodiac sign hai. Bharat mein rozmarra ke rashifal ki baatcheet mein “aapki rashi” aksar khaas taur par Chandra rashi hoti hai, yaani janm ke samay Chandra jis rashi mein tha.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lagna-vs-rashi.sections.1.paragraphs.1": {
+      "sourceSha256": "4ff3bc52c4558fc72352491e529f03485da2c03d18591dd48ec19e92ccae7533",
+      "text": "Rashi apne aap pashchimi Sun sign nahi hoti. Ek vyakti ke Lagna, Chandra aur Surya ki rashiyaan alag ho sakti hain. Ismein virodh nahi hai kyunki har rashi chart ke ek alag bindu ko darshati hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lagna-vs-rashi.sections.2.paragraphs.0": {
+      "sourceSha256": "746202f700643c04a7c9de8e7ed84e4aa801b41170fd1c1df5126c3578ce464d",
+      "text": "Calculators rashi-paddhati, ayanansh setting, janm samay ki vyakhya ya bhaugolik coordinates alag le sakte hain. Rashi ki seema ke paas chhota sa fark bhi dikhayi gayi rashi badal sakta hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lagna-vs-rashi.sections.2.paragraphs.1": {
+      "sourceSha256": "ae0ef9ba2c914eb3e075206c788f31106810d6d8e33e606a1f6e870fd28b375f",
+      "text": "Kisi calculator ko galat kehne se pehle theek tareekh, sthaaniya samay, janm sthaan, time zone aur rashi settings milaayein. Tool jo paddhati batata hai use note karein. Alag maanyataaon par bane nateejon ki tulna bhatka sakti hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lagna-vs-rashi.sections.3.paragraphs.0": {
+      "sourceSha256": "5000a5b65acf822e2a511b1fb00cba33975585d0527cc68be12a82b79bb9da3c",
+      "text": "Lagna aur Chandra rashi ko chart ke do ang samjhein. Inse pehle se tay vyaktitva saabit nahi hota. Paramparik vyakhya mein bhav ki sthiti aur anya tatva bhi dekhe jaate hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lagna-vs-rashi.sections.3.paragraphs.1": {
+      "sourceSha256": "b206893e33ccdcad6a6bdeccbaf6f1c393591fd114e718e6604c334171ffe08d",
+      "text": "Janm samay maaloom nahi hai to theek Lagna ka daava na karein. Pehle shabd samjhein, phir muft tools mein daale gaye anumaan dekhein. Bina jaanch ek pakki lagne wali bhavishyavani par nirbhar na rahein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lo-shu-grid-beginners.sections.0.paragraphs.0": {
+      "sourceSha256": "3190e440075558a27aad5dcab9d245447ff457b4a9455d29e971e1fa1733f8b5",
+      "text": "Mashhoor Lo Shu magic square mein ek se nau tak ke ank teen guna teen ke varg mein aise rakhe jaate hain ki har pankti, har stambh aur dono mukhya vikarnon ka jod pandrah ho. Yeh is vyavastha ka ganitiya gun hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lo-shu-grid-beginners.sections.0.paragraphs.1": {
+      "sourceSha256": "a0ed70f235c513da305d61f91b517db0b98b721d9e581a97a39c15fded23b9f8",
+      "text": "Aaj ka janm-tareekh wala ank jyotish aksar grid ko doosre tareeke se istemal karta hai. Janm tareekh ke chune hue ankon ko ginkar unke nishaan sambandhit khaanon mein rakhe jaate hain. Kaunse ank shaamil hon, iske niyam parampara ke hisaab se badal sakte hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lo-shu-grid-beginners.sections.1.paragraphs.0": {
+      "sourceSha256": "e791399d4753397c6f69a8388b47d195fbebe1e41f57c5d12da07a66ce30f9d5",
+      "text": "Agar janm tareekh mein koi ank ek se zyada baar hai to calculator use baar-baar dikha sakta hai. Khaali khaane ka arth itna hi hai ki us paddhati ke ginti ke niyam mein woh ank nahi aaya.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lo-shu-grid-beginners.sections.1.paragraphs.1": {
+      "sourceSha256": "77a9d567ff23b76f7f94d8ea0207efd11e4be3d567e000814518cbcf076f33ee",
+      "text": "Kuch paramparaaen ginti aur khaali khaanon ko vyaktitva se jodti hain. Ye prateekaatmak daave hain. Ye yogyata, maansik sehat ya bhagya ke satyapit maap nahi hain. Gaayab ank ko apni kami na samjhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lo-shu-grid-beginners.sections.2.paragraphs.0": {
+      "sourceSha256": "47daae578103bff92b87cd87fd2f443230c3522e75ba963d4c62d3a66737676b",
+      "text": "Pehle janm ki tareekh, din-mahina-saal ka format aur ank ginne ke niyam jaanchein. Vyakhya padhne se pehle bani hui ginti ko apne daale hue ankon se milaayein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lo-shu-grid-beginners.sections.2.paragraphs.1": {
+      "sourceSha256": "eb820bfeb4dc534984d8e91b3dc63af66651032fcfde1a72dfb4d6b476369667",
+      "text": "Agar site grid mein driver, conductor ya destiny number bhi jodti hai to dekhein ki usne yeh atirikt niyam samjhaaya hai ya nahi. Do tools ke algorithms alag paramparaaen darshaate hon to nateeje alag aa sakte hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lo-shu-grid-beginners.sections.3.paragraphs.0": {
+      "sourceSha256": "2648308e3eec6a0b48fa0a5c86ab33ec7b6e187062364e37cfc85c35fda44681",
+      "text": "Grid ko aadaton par vichaar ke liye saanskritik ya rachnaatmak sanket ki tarah dekhein. Naukri ki chhantai, medical, vittiya ya rishte ki screening ke liye iska istemal na karein. Asli hunar aur vyavahaar ko seedha dekhne se behtar samjha jaata hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.lo-shu-grid-beginners.sections.3.paragraphs.1": {
+      "sourceSha256": "204221da61c03126605e0aaf77838b9f54d7e80248f11f02a1f6dbbbef63cbda",
+      "text": "Muft calculator aazma sakte hain aur nateeje ke saath uski maanyataaen note kar sakte hain. Koi vyakhya bahut nishchit lage to aisi jaankari ko tarjeeh dein jo anishchitata aur ank jyotish ki alag paramparaaon ko bhi samjhaati ho.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.panchang-five-elements.sections.0.paragraphs.0": {
+      "sourceSha256": "3ed067fcba2a6a92cb001b618aa06e0c2043d4687131b0622bd43c478c8abcaa",
+      "text": "Panchang ka shaabdik arth paramparik kaal-ganana ke paanch ang hain: Tithi, Vaar, Nakshatra, Yoga aur Karana. Ye Surya-Chandra calendar ke alag hisse samjhaate hain. Ye paanch alag bhavishyavaniyaan nahi hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.panchang-five-elements.sections.0.paragraphs.1": {
+      "sourceSha256": "676eebb2b914f182cbef1c896f91abf0f26157510f2241754c2e2735bda6efc4",
+      "text": "Kai Panchang pages suryoday, sooryaast, Rahu Kaal aur tyoharon ki reet bhi dikhate hain. Yeh atirikt jaankari kaam aa sakti hai, lekin ise paanch angon ki aupchaarik paribhasha se alag samjhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.panchang-five-elements.sections.1.paragraphs.0": {
+      "sourceSha256": "42269e1f2cdacf45507ccbd691d3a6775cf51ba80bd72e1f36f29fedaf37d622",
+      "text": "Tithi Surya aur Chandra ke beech ke koniya antar se nikalti hai. Uska badalna zaroori nahi ki aadhi raat ko ho. Isliye chune hue samay ke anusaar ek hi calendar tareekh par ek se zyada tithiyaan aa sakti hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.panchang-five-elements.sections.1.paragraphs.1": {
+      "sourceSha256": "042ae0f4c80491fbd36e02d5f7bfecb530ac30e3998fae4e33786e54bcc43a4e",
+      "text": "Vaar sambandhit calendar paddhati mein hafte ke din ko kehte hain. Kuch dhaarmik avsaron mein civil ghadi par nayi tareekh shuru hone se zyada maayne sthaaniya suryoday ke niyam ka hota hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.panchang-five-elements.sections.2.paragraphs.0": {
+      "sourceSha256": "c9ba3ddb011e309958eeedbd86815b57e35eb51aa84ad99f8dcec7f91e5d80bc",
+      "text": "Nakshatra, Chandra ko paramparik sattaais chandra-khandon mein se ek mein dikhaata hai. Yoga paramparik niyamon se Surya aur Chandra ki sthitiyon ko jodta hai. Karana aadhi tithi ke vibhaajan se juda hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.panchang-five-elements.sections.2.paragraphs.1": {
+      "sourceSha256": "0428d6baf95dc48ce59b63cdd1701e189e727711bd003cc57748b5f802ebf63d",
+      "text": "Inke naam aur seemaaen paddhati par nirbhar hain. Badlaav ke kareeb do sevaon ke nateeje alag hon to ganana ki settings, jagah aur tulna ka theek pal jaanchein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.panchang-five-elements.sections.3.paragraphs.0": {
+      "sourceSha256": "46f6861054932b39d9bdf312cc696f8ea4746f348b695ebbec3578df16cec98b",
+      "text": "Suryoday aur sooryaast deshaantar, akshaansh, oonchaai aur tareekh par nirbhar karte hain. Isliye sthaaniya suryoday par aadharit tyohar ya Muhurat do shehron mein alag dikh sakta hai, bhale hi mool khagoliya ghatna ek ho.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.panchang-five-elements.sections.3.paragraphs.1": {
+      "sourceSha256": "b9cd93b4ba02acf90985b18ed2c64b668a53f7c816181bd0c293bfa00ce859f3",
+      "text": "Sthaan par nirbhar tool mein apna sahi shehar aur tareekh bharein. Tyohar manaane ka faisla samudaay ke khaas niyamon par bhi nirbhar kar sakta hai. Kisi ek apne aap bani samay-saarani ko sabke liye laagu na maanein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.0.paragraphs.0": {
+      "sourceSha256": "b98532a1843dd7dd944d07138638211f1bdcc09d327595e08ff3c9a86190686a",
+      "text": "Personalized jyotish report order karne se pehle dekhein ki woh kis sawaal ko cover karti hai. Kundli report ek janm chart ko samjhaati hai. Compatibility report do charts ki tulna karti hai. Chuni hui report mein kya shaamil hai, yeh uske vivaran mein diya hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.0.paragraphs.1": {
+      "sourceSha256": "1b6379c7952d2be07c28ed3c58616583c9de46e4a84d3a167a21cb47b58ce684",
+      "text": "Checkout se pehle prakashit fees dikhni chahiye. Agar aapka maksad sirf Kundli ke shabd samajhna hai, to muft guides aur calculators kaafi ho sakte hain. Buniyaadi baatein seekhne ke liye kharid zaroori nahi hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.1.paragraphs.0": {
+      "sourceSha256": "89d4a7721d9365f08d9f1d7bc5c3963e01886c78edd8f2b8af45ce630c1bb50d",
+      "text": "Kundli ke liye janm ki tareekh, sthaaniya samay, janm sthaan aur uske saath sahi time zone chaahiye ho sakte hain. Samay nishchit na ho to Lagna aur kuch bhavon ki sthiti badal sakti hai, khaaskar seema ke paas. Jo maaloom hai use darj karein aur andaaze ko satyapit record se alag rakhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.1.paragraphs.1": {
+      "sourceSha256": "f198e9c88c3903f3b92cb7c1256e1e47d5d15339d55b9b8920270637a549c5a1",
+      "text": "Janm vivaran aur report requests niji hain. Sign in karke private form se bhejein. Public comment ya social media post mein na daalein. Account aur jyotish ki jaankari kaise sambhaali jaati hai, iske liye privacy policy dekhein. Bina ijaazat kisi aur ka niji data na bharein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.2.paragraphs.0": {
+      "sourceSha256": "cff9500059e4b8231c0b7f7912d88359d845f868c2b39e020c68f8f78d73018b",
+      "text": "Gananaaon aur pehle se likhe vyakhya ke sections se PDF apne aap ban sakta hai. Koi operator alag se nateeje ki jaanch kar sakta hai ya kisi khaas sawaal ka jawaab de sakta hai. Document ko swatantra roop se reviewed tabhi bataayein jab waakai woh review hua ho.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.2.paragraphs.1": {
+      "sourceSha256": "3957ab99816587f2c6368314daacb492695c331e9b07503871250d3d618b0815",
+      "text": "Agar specialist report mein manual taiyaari ka vaada hai to niyukt operator aur report ki seema ki pushti karein. Jahaan zaroori ho, report ko ganana ki paddhati aur uski seemaaen saaf bataani chaahiye. Pakki bhavishyavaniyon se bachein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.3.paragraphs.0": {
+      "sourceSha256": "e33b2a5209f3ed2b46de8359b4111970a4a6121da7a2ed86c021674df5742003",
+      "text": "Report sach mein banne aur store hone ke baad, sahi account ko anumati milne par surakshit download uplabdh ho sakta hai. Delivery notification ko email provider ka sweekar karna aur message ka recipient ke inbox mein pahunchna alag baatein hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.3.paragraphs.1": {
+      "sourceSha256": "c2252918d43396518648630753d28b95e71cedcdf4f728ca30d865662120c014",
+      "text": "Account credentials private rakhein aur sign in ki hui website se hi report download kholein. Email na mile to pehle apni report history aur spam folder jaanchein. Phir report ka reference dekar support se sampark karein. Password ya payment credentials na dein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.4.paragraphs.0": {
+      "sourceSha256": "6cabdf2a43425e617b6eb5364713b19ab8df2d6bbb35b143e340e2efbaf3e6a4",
+      "text": "Jyotishiya margdarshan paramparik vyakhya hai. Isse medical, rishte, kanoon ya nivesh ke nateejon ki guarantee nahi milti. Achha document aapko sawaal banaane aur vikalpon par vichaar karne mein madad kare. Daraa kar aur sevaen kharidne par zor na de.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.4.paragraphs.1": {
+      "sourceSha256": "75a96231f2471e531ecb8c6618b967d222e3820e3a43dc53770ecaf3005912b4",
+      "text": "Reports milaate waqt asal input, maanyataaen, chart ki ganana, vyakhya, istemal mein aasaan rachna aur galti sudhaarne ka tareeka dekhein. Lamba PDF ya oonchi keemat apne aap mein zyada sateek bhavishyavani ya yogya vyakti ki jaanch ka saboot nahi hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.0.paragraphs.0": {
+      "sourceSha256": "51495e6923af2a270c420ce3dff972196494698a47d0b654a4c9af7c7cc52c5b",
+      "text": "Rudraksha ka daana, mala, yantra aur pooja ka saamaan alag products hain. Sirf shreni ki aam tasveer par nirbhar na karein. Item ka naam, aakaar ya naap, sankhya, saamagri aur shaamil hisse padhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.0.paragraphs.1": {
+      "sourceSha256": "2c1b49d368c9df50d14616c32c64bbaa567154c7b897e797261d4384e858defc",
+      "text": "Kuch websites utpaad ka prakar samjhaane ke liye license prapt reference photos lagaati hain. Credit ke saath diya gaya photo jaankari ke liye sahi ho sakta hai. Isse yeh saabit nahi hota ki seller ke paas tasveer mein dikh raha wahi SKU hai. Agar roop maayne rakhta hai, to supplier ki anumati se li gayi ya owner ki khud ki spasht product photos dekhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.1.paragraphs.0": {
+      "sourceSha256": "02ced4934bc1609ea3a27c71c350cf6d45ed47702e412f981e8eee68de6b44d0",
+      "text": "Mukhi ki sankhya Rudraksha ke daane ki satah par dikhne waale paramparik vibhaag bataati hai. Sirf isse vanaspati prajaati, mool, treatment, certification ya koi shaareerik asar saabit nahi hota. Seller testing ka daava kare to poochhein ki jaanch kisne ki aur saboot isi beche ja rahe daane se juda hai ya nahi.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.1.paragraphs.1": {
+      "sourceSha256": "f3f74dcba5672acff550483ff340fca18edc0b64cb95f0dca7609583a7f260e1",
+      "text": "Pakki kismat, ilaaj, naukri mein safalta ya turant raahat jaise bade vaadon par bharosa na karein. Aastha ki vastu ka vyaktigat, saanskritik ya bhakti sambandhi mahatva ho sakta hai. Yeh medical, vittiya ya kanooni nateejon ke swatantra saboot se alag hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.2.paragraphs.0": {
+      "sourceSha256": "b149c3436007f489d30ee16d6f0b3c6b943ddcf02652c61f27d58176b6f49c2a",
+      "text": "Chuni hui vastu aur sankhya ke liye dikhi aakhri keemat dekhein. Usmein bataayi gayi packing, shipping aur laagu tax ko shaamil karke rakam jaanchein. Delivery charge ya seva kshetra ki pushti baaki ho to anumaanit upjod ko antim dey rakam na maanein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.2.paragraphs.1": {
+      "sourceSha256": "6b464fac6271d9e472486cc782d2ac441c17c1508517a7fd8d23e224fce2920b",
+      "text": "Seller ki delivery policy mein seva kshetra, dispatch ka samay, courier tracking aur jahaan delivery nahi ho sakti un paton ke niyam jaanchein. Order aapke account mein track ho sake aur dispatch ke baad asli carrier reference dikhe. Banaavati tracking number sweekar na karein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.3.paragraphs.0": {
+      "sourceSha256": "a39dac901b4b65d16195bcae60aa1e328cfa2dbbd1276ce7e880fded75333fe9",
+      "text": "Faisla karne se pehle prakashit refund, replacement aur delivery shartein padhein. Praakritik roop se alag-alag dikhne waale daane ya istemal ho chuki pooja vastu ki vaapsi uski haalat aur bataaye gaye shreni ke niyamon par nirbhar kar sakti hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.3.paragraphs.1": {
+      "sourceSha256": "03404f91587376f714c8153c8782af136d63bfb520f91f1182f2201ee465ce71",
+      "text": "Package aane par nuksaan dekhein aur vastu ko apne order ke SKU se milaayein. Koi bada antar ho to order ka reference aur saboot ki photos sambhaal kar rakhein aur seller ke official support se sampark karein. Kharid ka saboot dene ke liye OTPs, passwords ya card details na bhejein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.4.paragraphs.0": {
+      "sourceSha256": "c0563d308361b47506a600f0f7ca208e54835bcd9e547028cd9bc980f65289b3",
+      "text": "Praakritik daane, dhaage aur dhaatu ki cheezon ko lambi nami, satah ghisne waale cleaners aur bekaar ke khinchaav se bachaayein. Vastu ke saath di gayi saamagri-vishesh hidaayat maanein. Product warranty ki pushti ke liye lamba anushthaan zaroori nahi hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.4.paragraphs.1": {
+      "sourceSha256": "a18cf1e2040097e8937517048da649b7246f764bb4a3401640cf699dbf1b92e0",
+      "text": "Apni suvidha, parampara aur seller ke saaf saboot dekhkar chunein. Pushti karein ki vaastav mein kaunsa product milega. Prateekaatmak arth aur vastu ki saamagri se jude daavon ko alag samjhein. Keemat aur vaapsi ki sharton par vyavahaarik faisla lein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.tarot-reflection.sections.0.paragraphs.0": {
+      "sourceSha256": "ee59096c85c1cd7895156176035bcbffa1078e2e8398526f57c8a78a527d3307",
+      "text": "“Kya mujhe naukri zaroor milegi?” ki tulna “Interview se pehle taiyaari ka kaunsa kadam mere haath mein hai?” se karein. Doosre sawaal se aapko ek kaam milta hai jo cards ke saath ya unke bina bhi kiya ja sakta hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.tarot-reflection.sections.0.paragraphs.1": {
+      "sourceSha256": "eb53fe6805c624986eecb2efc6908af7c14af76d6360375b6969fbae37ee825e",
+      "text": "Isi tarah “Main apni baat aur saaf kaise rakh sakta ya sakti hoon?” poochhna kisi aur ke niji vichaar ek card se khulwaane se zyada upyogi hai. Doosron ki apni marzi aur privacy ka sammaan karein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.tarot-reflection.sections.1.paragraphs.0": {
+      "sourceSha256": "ef44fd0b295e90b11b034cb1dac0c943442c42724e4db639f465c0473b37c6fb",
+      "text": "Teen cards ya sirf teen likhe hue sawaal le sakte hain: sthiti kya hai, ek mumkin rukaavat kya hai aur agla ek rachnaatmak kadam kya hai? Apni vyakhya likhein aur phir koi aisi dekhne yogya baat chunein jisse aapka nazariya badal sakta ho.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.tarot-reflection.sections.1.paragraphs.1": {
+      "sourceSha256": "9d0f9c12ba9ad3540dc06893862584767658b8e133fdd296534d83cd95a931b9",
+      "text": "Alag readers prateekon ko alag tareeke se samajhte hain. Koi satyapit niyam yeh saabit nahi karta ki kisi card se ek khaas ghatna, rishta ya sehat ka nateeja zaroor hoga. Card ka arth sochne ke sanket ke taur par rakhna behtar hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.tarot-reflection.sections.2.paragraphs.0": {
+      "sourceSha256": "d82eaba0236b1d198049bc679a4d347eacb0ec811207e96e4453d67d2c8f7d9c",
+      "text": "Daraavni tasveer ko diagnosis ya tay aafat na samjhein. Dekhein ki kahin aap har ghatna ko ek hi aspasht kahaani mein to nahi fit kar rahe hain. Yojana badalne se pehle aam wajahen bhi talaashein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.tarot-reflection.sections.2.paragraphs.1": {
+      "sourceSha256": "cb4ff60d4d7c2c0b69f3743a8edc41135fa6655ea48a576c492fbcb81e7084bf",
+      "text": "Dawa, nivesh, kanooni vivaad ya apni suraksha par faisla keval reading se na lein. Gambheer faisle ke liye seedhe saboot aur sambandhit yogya peshevaron ki madad lein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.tarot-reflection.sections.3.paragraphs.0": {
+      "sourceSha256": "bee2a0187d3b5fdaf5a394e37119d367a726ab773f649ee144fc8512d84af2c8",
+      "text": "Ek chhota kaam likhein jo aap poora kar sakte hain aur use dobara dekhne ka uchit samay tay karein. Misal ke liye jaankari jutaana, seema tay karna, feedback maangna ya khulkar baat karna.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.tarot-reflection.sections.3.paragraphs.1": {
+      "sourceSha256": "f92692be6a213d8c2bf9f112bc945d0b8dff7b0ead8e7615d838647d6f95fcfc",
+      "text": "Agar is abhyaas se darr badhe ya baar-baar reading par nirbharta mehsoos ho to ruk jaayein aur thos sahaara lein. Manan ka tool aapko apne faisle lene mein madad kare, aur bhavishyavaniyaan kharidne ka dabaav na banaaye.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.vimshottari-dasha-timeline.sections.0.paragraphs.0": {
+      "sourceSha256": "36dc9ce8a89e1e453f53292a059250d0018aacb28c0cd585aae4997b468fc4f3",
+      "text": "Paramparik Vimshottari paddhati 120 saal ke chakra ko nau grahon se judi mukhya dashaaon mein baantati hai. Inki avadhi paddhati ke niyamon ka hissa hai. Inse kisi vyakti ki aayu nahi naapi jaati.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.vimshottari-dasha-timeline.sections.0.paragraphs.1": {
+      "sourceSha256": "fa7802934558dddb4d42690fbe62caca5b091e0ed20e042e013b1ee555fb404d",
+      "text": "Vimshottari Dasha ki samayrekha par pehle apni tareekh dhundhein. Us tareekh waali mukhya avadhi, yaani Mahadasha, padhein. Phir uske bheetar ki Antardasha dekhein. Ye tareekhein isi paramparik paddhati ke daur darshaati hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.vimshottari-dasha-timeline.sections.1.paragraphs.0": {
+      "sourceSha256": "bf008d1ddb65d7e3a2ebc478b5b2f6288a7f4da9c381c6b04d4434d495564206",
+      "text": "Aam ganana mein janm ke samay Chandra ka Nakshatra pehli grah Dasha bataata hai. Nakshatra ke andar Chandra ki sthiti se nikaala jaata hai ki us Dasha ka kitna hissa baaki hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.vimshottari-dasha-timeline.sections.1.paragraphs.1": {
+      "sourceSha256": "0ad149d7645d09e2d771195519abe5307c7b383934c64f7eb7e37de0b4f1b518",
+      "text": "Isliye theek janm samay, tareekh, khagoliya sthiti aur chuni hui sidereal paddhati maayne rakhti hain. Nakshatra ki seema ke kareeb input mein chhota antar bhi shuruaati tareekhein badal sakta hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.vimshottari-dasha-timeline.sections.2.paragraphs.0": {
+      "sourceSha256": "9d4188c433ee272373ce39ee549a24de46c11bb6fc8bd53bc7dc08137d79cb95",
+      "text": "Calculator ka ayanansh, calendar conversion, time zone aur Dasha ki avadhi tay karne ke niyam maayne rakhte hain. Aadhi raat ke aas-paas kuch systems sthaaniya tareekh alag bhi dikha sakte hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.vimshottari-dasha-timeline.sections.2.paragraphs.1": {
+      "sourceSha256": "a3d76a0eb3de3f9cf4ea2baf3375649e9672bf901d3395deaa0176b4a9c57f5c",
+      "text": "Do nateejon ki tulna tabhi karein jab ye settings ek jaisi hon. Settings prakashit na hon to ganana ki dikhaayi gayi sateekta ki swatantra jaanch mushkil ho sakti hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.vimshottari-dasha-timeline.sections.3.paragraphs.0": {
+      "sourceSha256": "6739a72ad61d87ac66ddddd49947018a6d91398045a3b553da94cd6462ebcc2b",
+      "text": "Samayrekha se seekhein ki paramparik chart ko kaise vyavasthit kiya jaata hai. Dasha ka naam dekhkar pakki shaadi, promotion, beemaari ya nivesh mein laabh ka nateeja na nikaalein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "blog.vimshottari-dasha-timeline.sections.3.paragraphs.1": {
+      "sourceSha256": "c1063fe4772124669d6c90799a3f942452842f8320cd04872ad82f88abe22f3a",
+      "text": "Vishay padh rahe hain to settings likhein aur samjhein ki Antardasha apni Mahadasha ke andar kaise aati hai. Asal zindagi ke faislon mein dekhne yogya saboot, seedhi baatcheet aur yogya salah ko pehli jagah dein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.bookConsultation": {
+      "sourceSha256": "46a080201ad57fad300b42c9f799bde4ece5fd03a4a46cbb8058a778ba7c1982",
+      "text": "Paramarsh book karein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.clear": {
+      "sourceSha256": "83b12c2216efb4fdc924e1deb5182e905e4926ed0c1c324d467107f46d5a26a9",
+      "text": "Saaf karein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.consent": {
+      "sourceSha256": "4aae9a230d62128b1ee82f673015de80b48c46cf5d900d2c5a8ebd84a23f16b9",
+      "text": "Main samajhta ya samajhti hoon ki AI jawaab banaane ke liye mera message Gemini seva ko bheja jaayega.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.deeperCopy": {
+      "sourceSha256": "d206bebe6dbd82a603c1b04baca5f16f34b831d4cf934f5564988251715445c4",
+      "text": "Chart ki theek jaankari ke liye Kundli banaayein ya kisi manzoor jyotishi se paramarsh book karein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.deeperTitle": {
+      "sourceSha256": "9ed7452d83e85e3fca74311964cb2e9245627aa15d4cc75271a8e51f8f0b29b4",
+      "text": "Aur gehra margdarshan chaahiye?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.eyebrow": {
+      "sourceSha256": "b32cd06d0b8938afc58caa8e68ff712e1f017ec25b3c6426ec9e20b43f183ea4",
+      "text": "AI se margdarshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.inputLabel": {
+      "sourceSha256": "e98ba88e8d6cbabd4b32463952b7387091315ebc66f6d942af4245ef8581deb1",
+      "text": "Apna sawaal likhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.openKundli": {
+      "sourceSha256": "a712f09de061eeb125b381023db67effad39fc7dc361aeb2cce525b77048752d",
+      "text": "Kundli kholein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.placeholder": {
+      "sourceSha256": "14de0a39d2e29b4fe3449b3186a34f7f35b50fd22918ade50eee497b247d158f",
+      "text": "Misaal: career ke agle daur mein mujhe kis baat par dhyaan dena chahiye?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.privacy": {
+      "sourceSha256": "825908fffde25dd2a2570042ffa2523ddb1e75f3125780263df751c2a9875736",
+      "text": "Sarkaari IDs, bank ki jaankari, passwords, poore medical records ya doosri bahut samvedansheel jaankari share na karein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.safety": {
+      "sourceSha256": "3d2921e6d4c269ff2617432a0b3804002414224423e762bd6b30b4b1d0826711",
+      "text": "Yeh AI se bana manan ke liye margdarshan hai. Yeh pakki bhavishyavani ya medical, kanooni ya vittiya salah nahi hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.send": {
+      "sourceSha256": "f6f4688ff23d50c67053963c251fa0ce64a925cf283537cf066b1f362cb9b778",
+      "text": "Bhejein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.shortcut": {
+      "sourceSha256": "7134f1a6e8ad7c57a0cbab9eff41a586f5e61fefc2e70574281c99b11dca6f0f",
+      "text": "Bhejne ke liye Enter · nayi line ke liye Shift+Enter",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.subtitle": {
+      "sourceSha256": "b5a6ca589f7660c6af63b5c5c470a1b0cfa4264b3e01c5e2f6f0b07128c65306",
+      "text": "Career, vivaah, paison, pyaar, samay, dosh ya upaay par vichaar ke sawaal poochhein. Zyada vyaktigat margdarshan ke liye janm ki tareekh, theek samay aur jagah dein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.suggestions.0": {
+      "sourceSha256": "e3229f7d606a05fc23874e203d9f1feaa5c039f6a89fb09bdffd0b3387885e5b",
+      "text": "Abhi apne career mein kis disha par dhyaan doon?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.suggestions.1": {
+      "sourceSha256": "fae50e63882ba8d0b374d6f0dcaeca15e3f8dbdbe655ca10f927bbd2b1b5dbf3",
+      "text": "Vivaah ke margdarshan ke liye aapko kya vivaran chaahiye?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.suggestions.2": {
+      "sourceSha256": "c943fc2add8b3ab6dae287921268ed6736d15af6660098679d46b38619a08438",
+      "text": "Mere sawaal ki sateekta badhaane ke liye kaunsi jaankari zaroori hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.title": {
+      "sourceSha256": "a2b2a0a4b01b339e9be47823d423e3758c42009b495743aef383904be6d36683",
+      "text": "Naksharix ka AI jyotishi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.tryTitle": {
+      "sourceSha256": "695b5a73b62752bf3528d1b307cb2e2fff41e1fc598775cc057e41fbdac3654e",
+      "text": "Ye sawaal poochhkar dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "chat.customer.welcome": {
+      "sourceSha256": "c50a47e03486dd949f49a2ee5272edf7e0cfb7a1a334410fa90d1c417d4f3707",
+      "text": "Namaste. Apna sawaal likhein. Vyaktigat margdarshan ke liye janm ki tareekh, theek janm samay aur janm sthaan bhi bataayein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.caution": {
+      "sourceSha256": "df7974fef5adcc115ce4bc28564a4886846eea6829bfffa3b705e0968afa7f88",
+      "text": "Paramparik vyakhyaaon par vichaar karein. Sehat, paison, kanoon ya rishton ke faislon ki jagah inhe na rakhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.cta": {
+      "sourceSha256": "1e66381a1d801f4c08f2c05d977bde00b9bfe2ca75498629880343ed4af5e340",
+      "text": "Muft Kundli banaayein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.description": {
+      "sourceSha256": "ab33874b2d1c7979404b1a42f71a8fdb2efb92a89e1c51000f34b6d61c38edcb",
+      "text": "Vedic Kundli ki banaavat samjhein. Jaanein ki janm ki tareekh, samay aur sthaan se kya badalta hai aur Lagna, Rashi, Nakshatra, bhav aur Dasha ko zimmedaari se kaise padhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.faq.0.0": {
+      "sourceSha256": "16a9a589ce1bf6109e462c5ecd288b411f9c24dba0a4d2aa794217c348915f05",
+      "text": "Kundli banaane ke liye kya mujhe coordinates chaahiye?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.faq.0.1": {
+      "sourceSha256": "9b74d72c6c285cd2fb839070c27d1390575e9da80c21a2ddf364e92d3d9ba6b1",
+      "text": "Naksharix par apna janm sthaan bharein. App us jagah ke coordinates dhundhne ki koshish karta hai. Akshaansh aur deshaantar khud nikaalne ki zaroorat nahi hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.faq.1.0": {
+      "sourceSha256": "263a5dfc41001a472b0d88b78a61475efb793b5e2b25f9b18f4735f8cae66e80",
+      "text": "Kya janm Kundli mera bhavishya nishchit taur par bata sakti hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.faq.1.1": {
+      "sourceSha256": "d91003a95fe04a259bfe45175ffdf5d0b6e7f103414616c9a2782ea79ef67160",
+      "text": "Nahi. Vedic jyotish vyakhya ki ek saanskritik parampara hai. Vyakti ke nateeje bataane ki yeh vaigyanik roop se siddh vidhi nahi hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.faq.2.0": {
+      "sourceSha256": "12101b46c85608ccde3acbefe619c1e78cc7665826ed961807a1aa5895d8aa23",
+      "text": "Do Kundli websites ke nateeje alag kyun ho sakte hain?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.faq.2.1": {
+      "sourceSha256": "d95f8f1f3943770ecb742ddc255dbb1fbf6b2355f59852469a30f75a7bc90881",
+      "text": "Unka ayanansh, bhav, time zone ya Rahu-Ketu ki ganana ki settings alag ho sakti hain. Koi nateeja galat maanne se pehle ganana ki paddhatiyaan milaayein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.heading": {
+      "sourceSha256": "1464a38bc860fdd3d276929d1e4c78f598d5dfcfe999d6f45eec8d3ae761e974",
+      "text": "Kundli kya hai? Janm chart, Lagna, Rashi aur Dasha ki guide",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.intro": {
+      "sourceSha256": "f783de26f8fc082648cafce7dbbad84f0cb550fd607bcd4e1718d0405cc4d367",
+      "text": "Kundli ko Janm Kundli, Janmapatri ya Vedic birth chart bhi kehte hain. Yeh bataaye gaye janm samay aur sthaan par grahon ki sthiti ka paramparik naksha hai. Kundli aur horoscope dono isi vyaktigat chart ke liye istemal ho sakte hain. Rozana rashifal ka daayra bada hai aur ek hi rashi waale logon par laagu hota hai. Vedic jyotish mein Kundli ki ahmiyat ek janm kshan ke aadhar par bhavon, grahon ki sthiti aur dashaaon ki vyakhya karne mein hai. Yeh padhne ki ek saanskritik parampara hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.matching": {
+      "sourceSha256": "125595698d48935b1088fd69f78e7cbd8691ca8841d3917c07756af343f081ea",
+      "text": "Kundli Milan dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.sections.0.0": {
+      "sourceSha256": "10332a0a0e1cb515c57b7cc6783441175963b1671004085de8c77f43b67f5e27",
+      "text": "Baarah bhav aur Lagna",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.sections.0.1": {
+      "sourceSha256": "78295e7fe240f6b7802ac792ed3873bc83c668465aa60abe20ef7eda29abd78a",
+      "text": "Lagna ya ascendant woh rashi hai jo chune hue sthaan aur samay par poorab ke kshitij par ug rahi ho. Paramparik chart mein jeevan ke vishaal kshetron ko darshaane waale baarah bhav hote hain. Grah ka arth uski rashi, bhav aur doosre tatvon ke saath padha jaata hai. Usi chart ko Uttar ya Dakshin Bharatiya shaili mein dikhaane se mool grah sthitiyaan nahi badalti.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.sections.1.0": {
+      "sourceSha256": "545a6cbe3dae2b17f6fc35283c28dd7a52aae53e0113d972c413983ce91b5553",
+      "text": "Rashi, Nakshatra aur Dasha ko samjhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.sections.1.1": {
+      "sourceSha256": "1f87697a2c694053d3293c11e72c48bd27a33fc068de9bb21a632a08650818de",
+      "text": "Vedic istemal mein Rashi aksar Chandra rashi hoti hai. Nakshatra raashichakra ko 27 chandra-khandon mein baantte hain. Vimshottari Dasha grahon ki avadhiyon ka paramparik kram hai. Ye alag sankalpanaaen hain. Ek shubh ya ashubh label ko kisi ghatna ki bhavishyavani na samjhein. Ganana ki settings alag hon to websites ke nateeje bhi alag ho sakte hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.sections.2.0": {
+      "sourceSha256": "78287a75188aeed0bc540a0d3deea34ef685a904f2cf02e3b1de92974c552754",
+      "text": "Janm samay aur janm sthaan ki sateekta",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.sections.2.1": {
+      "sourceSha256": "e1517dd4c2e8ff09ee7a3cb6e79da2f9e9cac37db7b1df714348a9e3d0145180",
+      "text": "Jab mumkin ho, darj janm samay aur sahi sthaaniya janm sthaan istemal karein. Khaaskar seema ke paas samay badalne se Lagna ya bhav sthiti badal sakti hai. Us samay ka time zone aur daylight-saving niyam bhi maayne rakhte hain. Janm samay ka andaaza ho ya pata na ho to Lagna par nirbhar bareek nishkarsh na nikaalein. Dekhein ki charts mein ayanansh aur chandra nodes ki ganana ka tareeka ek jaisa hai ya nahi.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "guide.kundli.title": {
+      "sourceSha256": "1464a38bc860fdd3d276929d1e4c78f598d5dfcfe999d6f45eec8d3ae761e974",
+      "text": "Kundli kya hai? Janm chart, Lagna, Rashi aur Dasha ki guide",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "kundli.calculation.birthMahadasha": {
+      "sourceSha256": "0fd4e890a9240a19929f4556669210b6b11551e3805b28cc23511a36aae0e77c",
+      "text": "Janm ke samay ki Mahadasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "kundli.calculation.chalit": {
+      "sourceSha256": "0110f6e060fff351fdd93a50c40cbd3e70d9bae3f1fc15406969b3e90d947fc4",
+      "text": "Chalit ki Kundli",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "kundli.calculation.chalitMissing": {
+      "sourceSha256": "5f3fe5c6ef489737bc92c4ed0a46da3fec292a031ace1ba1c4c55e3789ef3bc7",
+      "text": "Chalit ki ganana ke liye Lagna ke ansh aur grahon ke deshaantar ki jaankari chaahiye.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "kundli.calculation.changed": {
+      "sourceSha256": "131c2bbacda8a7b8b6128ed4278af4e74c3a67f6006ed58e9516796afda77c71",
+      "text": "Badle hue bhav",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "kundli.calculation.currentAntardasha": {
+      "sourceSha256": "79ea93c2b302f0d0e707336f6165eb3fccf9da0c5615367a5d628fe576efea11",
+      "text": "Chal rahi Antardasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "kundli.calculation.currentMahadasha": {
+      "sourceSha256": "7bf2e2cc44e23b5bce1806deba188ac740dcd6e3e4ab83b68c35f3ad7ec9ec63",
+      "text": "Chal rahi Mahadasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "kundli.calculation.dasha": {
+      "sourceSha256": "cf489a5852ac30e6e86a976184601e58c93714d6f04f5d831d4886fd17553303",
+      "text": "Vimshottari ki Dasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "kundli.calculation.dashaMissing": {
+      "sourceSha256": "905af1c83be4add9aa0c1d7bce4d175f46e9e966f63673bb863d389dcc70b21e",
+      "text": "Dasha ki ganana ke liye Nakshatra mein Chandra ke ansh ki jaankari chaahiye.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "kundli.calculation.dosha": {
+      "sourceSha256": "62638cebe5253242af3c9844e5516224c4f8bc63f049d6aa351d1c4c5e16b080",
+      "text": "Dosh ka vishleshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "kundli.calculation.kaalSarp": {
+      "sourceSha256": "6557064ada32daca7bedaf99ebbbbf190f5541cd859e57bd9be2d964fa53837c",
+      "text": "Kaal Sarp ka sanket",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "kundli.calculation.manglik": {
+      "sourceSha256": "3c8ae45cd3f157b89b8d843f959dedc37c2517c03ab330a59ad5e1a000ef3a3f",
+      "text": "Manglik hone ki sthiti",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "kundli.calculation.noChanged": {
+      "sourceSha256": "5e18929f0c5bb11d173f1495346dc33c3e9372e84a28a82cf53d70d98d748ec7",
+      "text": "Bhavon mein koi bada badlaav nahi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "kundli.calculation.years": {
+      "sourceSha256": "1a87c727b69c23779fdcecaaff3ec2087c86e83df5fa7b2fcce2c2ef8d5a1d28",
+      "text": "baaki saal",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "kundli.calculation.yoga": {
+      "sourceSha256": "afb1ead48cffe26df958d36eb036f5d7d0817e4c1f7a5d35ce4d452f3daf6630",
+      "text": "Yog ka vishleshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.catalogue.secureCheckout": {
+      "sourceSha256": "5cefd025af52001c64d8a8c4c19e8076905e7c0eb06c2b03d4e078f27f579772",
+      "text": "Surakshit online payment",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.catalogue.stepOneCopy": {
+      "sourceSha256": "bcb50cb85cc3e5f22fea67d2d3916ac866911f791195163f51f3c7daf20589e2",
+      "text": "Report listing mein fees dekhein. Agar fees ki pushti baaki hai, to payment se pehle quote maangein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.catalogue.subtitle": {
+      "sourceSha256": "f634ba40dea8d68eed9d0fb232f938a4413e0eb356e0d526a5c61b74d7c8f995",
+      "text": "Personalized reports ke 15 vishayon ki tulna karein. Payment se pehle apna janm vivaran aur chuni hui report ki fees jaanchein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.catalogue.viewDetails": {
+      "sourceSha256": "90789c12d0731b4405f2065d3dc5a31651f31ff7c84edef11c0e9c97eab4a75b",
+      "text": "Vivaran dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "shop.catalogue.categoryLabel": {
+      "sourceSha256": "292c06f0045a45d044be282b132b7055ae224e18e02b523a451d8ea96fadfd24",
+      "text": "Shreni",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

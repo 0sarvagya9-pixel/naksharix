@@ -30,7 +30,9 @@ export type InternalChartInput = Partial<CanonicalChartInput> & {
   house_system?: string;
 };
 
-export function calculateInternalChart(input: InternalChartInput): CanonicalChartResult {
+type LunarLongitude = (time: Astronomy.AstroTime) => number;
+
+export function calculateInternalChart(input: InternalChartInput, moonLongitude: LunarLongitude = lahiriMoonLongitude): CanonicalChartResult {
   const normalized = normalizeChartInput(input);
   const dateText = normalizeBirthDate(normalized.dateOfBirth);
   const timeText = normalizeBirthTime(normalized.timeOfBirth);
@@ -49,8 +51,8 @@ export function calculateInternalChart(input: InternalChartInput): CanonicalChar
   if (physicalMethod === "apparent_iae_p03" && normalized.ayanamsa !== "lahiri") {
     throw new Error("The apparent physical longitude method requires Lahiri ayanamsha.");
   }
-  const longitudes = calculateSiderealLongitudes(time, julianDay, physicalMethod);
-  const planets = buildCanonicalPlanets(longitudes, ascendantRashi.rashiNumber, time, julianDay, physicalMethod);
+  const longitudes = calculateSiderealLongitudes(time, julianDay, physicalMethod, moonLongitude);
+  const planets = buildCanonicalPlanets(longitudes, ascendantRashi.rashiNumber, time, julianDay, physicalMethod, moonLongitude);
   const moon = planets.find((planet) => planet.planet === "Moon");
   const moonNakshatra = moon?.absoluteLongitude != null ? nakshatraFromLongitude(moon.absoluteLongitude) : { name: null, pada: null };
   const dasha = moon?.absoluteLongitude != null
@@ -149,28 +151,28 @@ function normalizeChartInput(input: InternalChartInput): CanonicalChartInput {
   };
 }
 
-function calculateSiderealLongitudes(time: Astronomy.AstroTime, julianDay: number, method: PhysicalLongitudeMethod): Record<PlanetName, number> {
-  const entries: Array<[PlanetName, number]> = physicalBodies.map((body) => [body, siderealLongitude(body, time, julianDay, method)]);
+function calculateSiderealLongitudes(time: Astronomy.AstroTime, julianDay: number, method: PhysicalLongitudeMethod, moonLongitude: LunarLongitude): Record<PlanetName, number> {
+  const entries: Array<[PlanetName, number]> = physicalBodies.map((body) => [body, siderealLongitude(body, time, julianDay, method, moonLongitude)]);
   const rahu = meanRahuLongitude(julianDay);
   entries.push(["Rahu", rahu], ["Ketu", normalizeDegrees(rahu + 180)]);
   return Object.fromEntries(entries) as Record<PlanetName, number>;
 }
 
-function siderealLongitude(body: SupportedBody, time: Astronomy.AstroTime, julianDay: number, method: PhysicalLongitudeMethod) {
-  if (body === "Moon") return lahiriMoonLongitude(time);
+function siderealLongitude(body: SupportedBody, time: Astronomy.AstroTime, julianDay: number, method: PhysicalLongitudeMethod, moonLongitude: LunarLongitude) {
+  if (body === "Moon") return moonLongitude(time);
   const clock = method === "apparent_iae_p03" ? terrestrialTimeForCivilEphemeris(time) : time;
   const tropical = Astronomy.Ecliptic(Astronomy.GeoVector(Astronomy.Body[body], clock, true)).elon;
   if (method === "apparent_iae_p03") return apparentTropicalToMeanLahiri(tropical, clock);
   return tropicalToSidereal(tropical, julianDay);
 }
 
-function buildCanonicalPlanets(longitudes: Record<PlanetName, number>, ascendantSignNumber: number, time: Astronomy.AstroTime, julianDay: number, method: PhysicalLongitudeMethod): CanonicalPlanet[] {
+function buildCanonicalPlanets(longitudes: Record<PlanetName, number>, ascendantSignNumber: number, time: Astronomy.AstroTime, julianDay: number, method: PhysicalLongitudeMethod, moonLongitude: LunarLongitude): CanonicalPlanet[] {
   const sunLongitude = longitudes.Sun;
 
   return planetOrder.map((planet) => {
     const absoluteLongitude = longitudes[planet];
     const rashi = longitudeToRashi(absoluteLongitude);
-    const motion=estimateSiderealMotion(days=>planet==="Rahu"||planet==="Ketu"?normalizeDegrees(meanRahuLongitude(julianDay+days)+(planet==="Ketu"?180:0)):siderealLongitude(planet,Astronomy.MakeTime(new Date(time.date.getTime()+days*86400000)),julianDay+days,method));
+    const motion=estimateSiderealMotion(days=>planet==="Rahu"||planet==="Ketu"?normalizeDegrees(meanRahuLongitude(julianDay+days)+(planet==="Ketu"?180:0)):siderealLongitude(planet,Astronomy.MakeTime(new Date(time.date.getTime()+days*86400000)),julianDay+days,method,moonLongitude));
 
     return {
       planet,

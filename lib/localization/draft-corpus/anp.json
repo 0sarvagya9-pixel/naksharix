@@ -1,0 +1,621 @@
+{
+  "schemaVersion": 1,
+  "locale": "anp",
+  "corpusSha256": "3b7e21b4d5580c13446fbaf4635497363799042ec38cc232aadc1b0fb4b19940",
+  "sourceCommit": "3ab663ffbfb67614ce284da013f8250a1def7d9d",
+  "method": "Project-authored Angika drafts for native review",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "entries": {
+    "checkout.acceptToPay": {
+      "sourceSha256": "ef74c8e3fc95255cd1b0c55238ae8f6fa75ec08021eea48a0ea8ba9561adcee3",
+      "text": "भुगतान करै ले शर्त मानौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.add": {
+      "sourceSha256": "0e9408353c729c32f0526ff76154d8ba7111e88d81d11ca46458feb04e83350f",
+      "text": "झोली मँ जोड़ौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.added": {
+      "sourceSha256": "1b03d087daa8efe32a35293572c4e18297e49bf82d6c92714b49d540451d8abf",
+      "text": "झोली मँ जुड़ि गेलै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.address": {
+      "sourceSha256": "eb4c6f56408609651b538a59bed20c0f65192c443e4a5efa5b5de59882de887f",
+      "text": "सामान पहुँचाबै के पता",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.awaiting": {
+      "sourceSha256": "68d4c0a7c6060bb067be859536804f07434ef117a8074d9f3b3df12c97ce9661",
+      "text": "ढुलाई आरू कर तय होय के बाट देखल जा रहल छै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.calculating": {
+      "sourceSha256": "224798dd3e432670e86dc8a54aad59ebf84ebdc60b591187ef49c61a7b2595d7",
+      "text": "हिसाब होय रहल छै…",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.city": {
+      "sourceSha256": "fc33f73246f48295702f404001e74d56f14d2f82689b2816422dc1a4c2ec4fb2",
+      "text": "शहर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.confirmDelivery": {
+      "sourceSha256": "f51b401b90758b95ba6f0c5d599650e3f2f3162805a4da5854c5d6001356542e",
+      "text": "एहि पता पर सामान पहुँचाबै के पक्का करौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.continue": {
+      "sourceSha256": "264a224fd18a1bf56b080cb6e2087555c6144c482f7a2e3322662e90eaf1bbfe",
+      "text": "खरीदारी जारी रखौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.country": {
+      "sourceSha256": "1c01e3dd18bbcac094783286383bdc850ee1fcd73d67dc62b7912aa13df91632",
+      "text": "जे देश मँ सामान पहुँचतै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.courier": {
+      "sourceSha256": "bbc5df524d41b1e3bf11709dc12e69563b07d87e3706ededd847ad6a5e59a8f0",
+      "text": "कूरियर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.create": {
+      "sourceSha256": "86033f75a4c0876adfabca55e558f0ae8f9fa098506123fae47b7601411cc3e2",
+      "text": "नया खाता बनाबौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.decrease": {
+      "sourceSha256": "6c15c542ce67f0a9726d104774049c33b61591b66fe9429526a9b33f46efeffa",
+      "text": "मात्रा घटाबौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.delivery": {
+      "sourceSha256": "dbebda550bfb1d59cd0ae231389ce307901b0d5bea932d4c9ee8a3f4ae5a29c6",
+      "text": "सामान पहुँचाबै के ब्योरा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.destination": {
+      "sourceSha256": "293d404a500f5f9a149916d810ff4f4231bd5d6ecd25eb0f55a867e2095eca48",
+      "text": "जे ठाम सामान पहुँचतै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.empty": {
+      "sourceSha256": "cdefccfa695c9a3a243a32a642f9f455f9d0a78f2def75395c363e00e48b0ebe",
+      "text": "तोहर खरीदारी के झोली खाली छै।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.explore": {
+      "sourceSha256": "441f92dae8595af2e9c0496ff1dec7da7c7153a82b4f482b311f76cfa0f71bb8",
+      "text": "सामान देखौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.fullName": {
+      "sourceSha256": "f13a64ba2fea87ef6360c1f2e9bcd3286cc1551a90cb62a8d9345ebf97fbc29f",
+      "text": "पूरा नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.fullTitle": {
+      "sourceSha256": "2b7c2518b24a12d1674502df54eb2e4ce5f31268fe2a1381ea35b0c34f0d4221",
+      "text": "झोली भरि गेल छै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.included": {
+      "sourceSha256": "ba829a98b799408899294035fa50f73daa14b204e672049da9697d5b3e8d5757",
+      "text": "शामिल छै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.increase": {
+      "sourceSha256": "6248346eae8d0df79105561801573f5c4a2d68365e10ecf929edac407dc15d68",
+      "text": "मात्रा बढ़ाबौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.items": {
+      "sourceSha256": "fb8e7a1a3cb7b25d262793159145759e97eb540a2b61dbbdf8f58841a81cf1a8",
+      "text": "सामान",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.limitTitle": {
+      "sourceSha256": "33f104de488a42afd6e5ec46799e15d24b6138f249281fa9024a6e9a0893f7fd",
+      "text": "मात्रा के सीमा पूरा भऽ गेलै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.mobile": {
+      "sourceSha256": "187e80ba4d8a22bb316d5fae2817e57b0e325ccf894731eab77a365a891de9f6",
+      "text": "मोबाइल नंबर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.note": {
+      "sourceSha256": "2bc8e5b385fcf582370e3355db12ba5d5b702d5705e1f5eaaad0d939f382a53c",
+      "text": "ऑर्डर के बारे मँ बात (जरूरी नै)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.orderNow": {
+      "sourceSha256": "8e67777a3b7f6ef319698c7e9633d90a5d02f4bf4c4404cade8cd6afac3048bd",
+      "text": "अखन ऑर्डर करौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.orders": {
+      "sourceSha256": "e397b33e872f44996d06ff0dc9b45cc930a8e03d43f55aa87bd6d5c2c5acfb5a",
+      "text": "हमर ऑर्डर देखौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.orderSaved": {
+      "sourceSha256": "3f35f424e9b5380f54db385be7504a144ccfa926d6e5771924eac084abc1b4a3",
+      "text": "ऑर्डर सहेजल गेलै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.orderUpdate": {
+      "sourceSha256": "e5bf64ce687036f683c2da2fc9bc6d6b93a56586b9154b2aaa91c4580b36c264",
+      "text": "ऑर्डर के ताजा खबर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.pay": {
+      "sourceSha256": "723afa394daeea97f5db0ca8be09fd8e43e1c22fcc209057b89d2a1fd12114f6",
+      "text": "भुगतान करौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.pending": {
+      "sourceSha256": "331551b0de4157c9abc7b72b61b96a2a928fd6db3cdf029c1fc44b08ad633aa6",
+      "text": "बाकी छै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.pin": {
+      "sourceSha256": "63701dfdc693869346b749007a098dde5cc0b4d60203694ff7660149209ebe07",
+      "text": "पिन कोड",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.pinHint": {
+      "sourceSha256": "9e677a6f1b5958b1cf1b50db78b5aecf98b6c63e2ab06e4127e989c375b3f9ab",
+      "text": "6 अंक के पिन कोड",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.placeAndPay": {
+      "sourceSha256": "4598235717bfdd778da059bd36e5a3120e7856b642edc92a25c057b4e8f188fb",
+      "text": "ऑर्डर करौ आरू भुगतान दिस बढ़ौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.placeOrder": {
+      "sourceSha256": "17eb518d8561b2c69dbce85ae89b64c20c26c1a8aebef4447a9c48337bb4848c",
+      "text": "ऑर्डर करौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.priceUnavailable": {
+      "sourceSha256": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d",
+      "text": "दाम उपलब्ध नै छै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.products": {
+      "sourceSha256": "967e67ededb2ea1fc8663d0ee98e06af0aa567f5703978c5d6b286af552de261",
+      "text": "तोहर झोली मँ रखल सामान",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.quantity": {
+      "sourceSha256": "822bab8d41bca8d7976cd69963d93a335ee21fa46160c4b866e0df7ea4b33196",
+      "text": "मात्रा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.quotePending": {
+      "sourceSha256": "a8b17f25e5180a21f39b1fcaef3e4916663baead8e92bc182a9d9544e2171fad",
+      "text": "खर्च के अनुमान आबै के बाकी छै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.quoteRequested": {
+      "sourceSha256": "f977fd1ab083cfa04eec0636e447a687aa4efe15d5ee6958f5f075fb19d06456",
+      "text": "परदेस भेजै के खर्च के अनुमान माँगल गेलै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.quoteRequired": {
+      "sourceSha256": "3afd9cd1f5d0a2a012225669c7b6797c9518f0d20608c9c806c31eae1bde5102",
+      "text": "खर्च के अनुमान चाही",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.reference": {
+      "sourceSha256": "04db5ae332e5dc58d8750474869f7727947fff4d17e4cd46e58acd14a76b018c",
+      "text": "ऑर्डर के संदर्भ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.region": {
+      "sourceSha256": "1654657e7b5848d721b27a6425d64e4652c47e2f0731e50861561e234f019026",
+      "text": "राज्य / प्रांत / इलाका",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.remove": {
+      "sourceSha256": "c3812fc4acb861d5182fc2b8155f327f736fbe5e5eb86a7bd7afcb6dc5497282",
+      "text": "हटाबौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.removeUnavailable": {
+      "sourceSha256": "768e17bc185b43a8ef64baf927101bec53d54f2387081b415ad3c58a9a023a69",
+      "text": "जे सामान उपलब्ध नै छै से हटाबौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.requestQuote": {
+      "sourceSha256": "ebeb44a5352a8d12bd8c8b4173078fad89f41daa8057e55cdfef8b1c2a0447ba",
+      "text": "परदेस भेजै के खर्च के अनुमान माँगौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.retryQuote": {
+      "sourceSha256": "9dfe841c4110ff2e23dfc79afdf4d0a8f93971e06e164b44737aa4ef67bd483d",
+      "text": "खर्च के अनुमान फेर माँगौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.review": {
+      "sourceSha256": "d9ad8a0233e065898212ef14c876c870c5f7ad25ee30e920c3e3ec56cc97b43a",
+      "text": "किरपा करी कऽ जाँचि लिअ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.shipping": {
+      "sourceSha256": "ad5751430e295f0cec2699f46778f40bdb2eb477a14312407eabade774472435",
+      "text": "ढुलाई",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.shop": {
+      "sourceSha256": "e337d4063c3260508320523583137d4edf811450c59ac885f317e8d543772df0",
+      "text": "Naksharix के दोकान",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.signIn": {
+      "sourceSha256": "a3f73fb56ffe4ac377aca07fb4ecbcfead00a15c44d6f93fc9d09404b62e757b",
+      "text": "खाता मँ प्रवेश करौ आरू आगू बढ़ौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.signInTitle": {
+      "sourceSha256": "95a0d38c7252245b7801c2db2cfe565eca878b1d0563251605fcfdac4b646f8b",
+      "text": "खरीद पूरा करै ले खाता मँ प्रवेश करौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.state": {
+      "sourceSha256": "a3b50c476732c7409d297c3d7d0e23569fee5e08318553ae76041ab5fe60582e",
+      "text": "राज्य",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.storageTitle": {
+      "sourceSha256": "f4f6a627fc4a3043095b52f39736dd99025fdc2804ea2d9af1253ad8271b2a35",
+      "text": "झोली सहेजल नै गेलै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.submitting": {
+      "sourceSha256": "49195f559e4a9f5b08de63a11b91827883385c819ddd46b0d6f0ec9df8b5e4b0",
+      "text": "भेजल जा रहल छै…",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.summary": {
+      "sourceSha256": "6c200a8a390e2b618fe06d74e80dcc18e84963a37f87e1fd4945f63bce2b9170",
+      "text": "ऑर्डर के सार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.tax": {
+      "sourceSha256": "5e2d13f51fa0dd99a3eec9dcbf27c55491b1b40c2dbf8ff2715e3684834da496",
+      "text": "खरीद पर अतिरिक्त कर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.title": {
+      "sourceSha256": "e62bb3ecffb796a30091d73daa799c42cc04ae36bbc437c6723ca9ce6f157370",
+      "text": "खरीदारी के झोली",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.total": {
+      "sourceSha256": "c9b3c38247f744e17dd26fda097d6a9ba9332586b6bdaa038bf8f313a863f2b8",
+      "text": "जोड़",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.totalINR": {
+      "sourceSha256": "00181b626a260d470d2acc3385180f7fb0d52b0870fbb4cb4d2d6e2aba8ea5b9",
+      "text": "कुल देय रकम (INR)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.validUntil": {
+      "sourceSha256": "f943ba07af9cdaa181ad77f96a5cfd4f516c0b38ce3b496cbbc2e54acb9ad6e1",
+      "text": "खर्च के अनुमान एतय तक मान्य छै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.viewCart": {
+      "sourceSha256": "793b854b875bfef010387fad3ec5ea38d7bc2352f75920d2c801cb98eb03a60c",
+      "text": "झोली देखौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.withRazorpay": {
+      "sourceSha256": "5e51602ca4199aa4854314df7b12c50671cc2ca7ff028c7f0595865cf384d4e3",
+      "text": "Razorpay के संग",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.about": {
+      "sourceSha256": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+      "text": "परिचय",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.aboutEyebrow": {
+      "sourceSha256": "f363e5710d0a12f6c22e268ae9eed164a62fdcb3b7463be822e8f9a642cc1087",
+      "text": "Naksharix के बारे मँ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.all": {
+      "sourceSha256": "a52ace420f2175d08b1577a1bea5445e36801229c074ef9ed6c55a73401fd9c2",
+      "text": "सब्भे",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.ascendant": {
+      "sourceSha256": "89a6cfe9b782f530366e94322eaed481d1d7c2137e91c3fe783b7930a31a58be",
+      "text": "लग्न",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.astrologer": {
+      "sourceSha256": "9843cc3713c9258bec95bb67a51a3c0b8281259e99cc39a123112d9cb48a419f",
+      "text": "ज्योतिषी",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.astrologers": {
+      "sourceSha256": "6965d030e9d476fa13e5e101ddab92207718f6afeed630df379c3c017315bc38",
+      "text": "ज्योतिषी सब",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.birthDetails": {
+      "sourceSha256": "7f78a7c36d5b62df146b867f0292694c55e477e6350e938ee7c8d9e44ab4628a",
+      "text": "जनम के ब्योरा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.birthPlace": {
+      "sourceSha256": "024d388a267e0ca90919dddc2fccc99a3f445cac6827bad5763c68b202eac6a4",
+      "text": "जनम के ठाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.birthPlaceOptional": {
+      "sourceSha256": "e32c481b76228a8b2dac771765c1d5ef047a5c601fb81cc73ca2980a60f41198",
+      "text": "जनम के ठाम (जरूरी नै)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.birthDateOptional": {
+      "sourceSha256": "9ae7ae643d0656675b12bc02bacb53990c5c40af5cbf15d077626580df9c5f6d",
+      "text": "जनम के तारीख (जरूरी नै)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.birthTimeOptional": {
+      "sourceSha256": "78394b8abcf9e3a77c1309287adce6b1896a4e06b9669e327540e52c9746f74e",
+      "text": "जनम के समय (जरूरी नै)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.date": {
+      "sourceSha256": "99c40ab405926cb5ad1def9cff4d7ce624f8f8abfff4e85f655347fcb949d08e",
+      "text": "तारीख",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.email": {
+      "sourceSha256": "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621",
+      "text": "ईमेल",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.genderFemale": {
+      "sourceSha256": "e8cca808ae5aaa03a7fc3060856e6d4ad776fb1cb8cfe441a9bd240988cde151",
+      "text": "महिला",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.genderMale": {
+      "sourceSha256": "03f8c1273e3da99bb315fe7b71c8e45159c826e6d3f42eecd4612078248f73a1",
+      "text": "पुरुष",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.language": {
+      "sourceSha256": "a4fe65264ef7dbb38d104b1e81eb3350f3142f3d16f32bdec39b1d9b42c1b8d1",
+      "text": "भाषा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.moon": {
+      "sourceSha256": "5fc165254f4f817ba6f8b6f80c08b3174c0fea225398b5b84c17c0af975feacf",
+      "text": "चंद्रमा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.place": {
+      "sourceSha256": "e9463dccf0541a9778589691543fd69249759d5de6a97cd57d6420c3e5d92baa",
+      "text": "ठाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.termsConditions": {
+      "sourceSha256": "ede5489964834a514b61c7a4a8370be2452dd4a7d807180f14991ccc11ad2430",
+      "text": "शर्त सब",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.thursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "बृहस्पतिवार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.timeOfBirth": {
+      "sourceSha256": "4a72dd92c0aede0540eaf4620d1f695ed9ec33e828884a0d22a095a2b97689f3",
+      "text": "जनम के समय",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.tryAgain": {
+      "sourceSha256": "d8b8392e2c542950ca64867168e4ef87d4ad606882d5898f826b51c6d553988f",
+      "text": "फेर कोशिश करौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.viewDetails": {
+      "sourceSha256": "90789c12d0731b4405f2065d3dc5a31651f31ff7c84edef11c0e9c97eab4a75b",
+      "text": "ब्योरा देखौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.viewReport": {
+      "sourceSha256": "45e1eb06a4e2e64e8bea61f419e5edbd3c59135f98f991c748e6b47bf72d8737",
+      "text": "रिपोर्ट देखौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.viewProfile": {
+      "sourceSha256": "41a634bed37381ba1bd3b4353d5579ebea99894310b4e3ffb6f628b85e5df631",
+      "text": "परिचय देखौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.yearly": {
+      "sourceSha256": "6e69b59ed34d42ef337ccc1910152d2cfa4b6ff831c21c5af5ef0f3bc84cbe89",
+      "text": "सालाना",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.zodiac": {
+      "sourceSha256": "6ebcd2a68574bfd69a5f263f8cc18a6f82070eb65b1b1be34e56b355ca1fde81",
+      "text": "राशिचक्र",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.auth.greeting": {
+      "sourceSha256": "ec6b334e36ce8a7e89ae1d7104d00a40caa27a33e8e0a5c0645ffacb6b3ba64a",
+      "text": "नमस्कार {name},",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.auth.otpIntro": {
+      "sourceSha256": "0364a753475e334fecc6066ef607072d0158c000c03c737e3b18f5758eaec5b4",
+      "text": "तोहर Naksharix जाँच कोड ई छै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.auth.otpPrivate": {
+      "sourceSha256": "bfa8568acd252a51b236b24a87e6fd190d4bd3df1979484f56652099070126f5",
+      "text": "ई कोड केकरो संग नै बाँटौ।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.auth.otpSubject": {
+      "sourceSha256": "f5e221fb01a05a2f6e83d3d4605d79500d338ef5a9d7405d9a1636848c112bc2",
+      "text": "तोहर Naksharix जाँच कोड",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.auth.resetSubject": {
+      "sourceSha256": "65a2cde1371ebcc2abf810ffdf06bcacda7bf63deb700f8a57e839b300d4c94e",
+      "text": "अपनौ Naksharix पासवर्ड फेर तय करौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.fulfilment.greeting": {
+      "sourceSha256": "e203b8137479f101ce7eb5ae0f9e1a012ca8ea8d69b757f9867b415f461e4c40",
+      "text": "नमस्कार,",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.fulfilment.reference": {
+      "sourceSha256": "71bf90935fc231d20126e2087eeb583c6aa419fc3dd1b6847bfe376b9200eaa0",
+      "text": "संदर्भ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.fulfilment.status": {
+      "sourceSha256": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+      "text": "स्थिति",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.fulfilment.tracking": {
+      "sourceSha256": "df1714ffd20fec540e91057a38690a669146ddd3b45b96163a5dfb7edc2e19db",
+      "text": "खाता मँ प्रवेश करी कऽ अपनौ अनुरोध के हाल देखौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.pujaTransaction.paidAmount": {
+      "sourceSha256": "8ceb7388d9421123180b9baddea01efae6ce7f96ec4dd006d2f5f68b183a2351",
+      "text": "चुकाओल रकम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.pujaTransaction.refundAmount": {
+      "sourceSha256": "27a697382a04e3147c2c80c7564f72db0b86784315903fee429f69418e44b347",
+      "text": "लौटाओल रकम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.pujaTransaction.account": {
+      "sourceSha256": "8914b80b7b351416f0144ab893ce3ff6b752aa3e6b09083916320bccd72479c4",
+      "text": "खाता मँ प्रवेश करी कऽ अनुरोध देखौ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.pujaTransaction.support": {
+      "sourceSha256": "be91940b79f469101df9a50544b6873aa5509a12f1f93f1cb5e3be3990d344b3",
+      "text": "सहायता",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.birthDetails": {
+      "sourceSha256": "7f78a7c36d5b62df146b867f0292694c55e477e6350e938ee7c8d9e44ab4628a",
+      "text": "जनम के ब्योरा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.birthPlace": {
+      "sourceSha256": "024d388a267e0ca90919dddc2fccc99a3f445cac6827bad5763c68b202eac6a4",
+      "text": "जनम के ठाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.dateOfBirth": {
+      "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+      "text": "जनम के तारीख",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.timeOfBirth": {
+      "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+      "text": "जनम के समय",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.lagna": {
+      "sourceSha256": "35c10997ff0b3c3782e203a00888368d8f9aa7de719ea65e5b540b0a7796f8a5",
+      "text": "लग्न",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.nakshatra": {
+      "sourceSha256": "8de63a47717238f97c8d3407f86bd0391ff5538b11ff7963be05fce1f599abcf",
+      "text": "नक्षत्र",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.moonSign": {
+      "sourceSha256": "84bdea84a8589322859cd1956e2af1663f70570766b0cad4267af2279586f21d",
+      "text": "चंद्र राशि",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.sunSign": {
+      "sourceSha256": "87b328a682711380c44ea5cd79f117bea10f9d02f5fdac5ba8eda0636234b7e7",
+      "text": "सूर्य राशि",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.sunrise": {
+      "sourceSha256": "9c7c53e80a4e74d56bf54bdc6ff3157b90254c3a4dd0ecdfa11c7b855ed178d3",
+      "text": "सूरज उगै के समय",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.sunset": {
+      "sourceSha256": "275dbda9dedbb4a219a49e2ec4b35d325d3c5929a5ba1474264f09ae3d5492e9",
+      "text": "सूरज डूबै के समय",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.gender": {
+      "sourceSha256": "a04630ef8bc3da8c864af0161fde9d42cc9c801a27228b3cf7c07237dec5a612",
+      "text": "लिंग",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.available": {
+      "sourceSha256": "e674447337e83c1346f6122ed69f35bf5526e2a11842b2f2b788f3fb67d714ca",
+      "text": "उपलब्ध छै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.startDate": {
+      "sourceSha256": "4c52faad5dc6e248b23dcb6441d4f1bc3858c1008852b10246d739c3b6454cbc",
+      "text": "शुरू होय के तारीख",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.endDate": {
+      "sourceSha256": "e970951cfb6b60b18418085390e962287c0234722262e048452d64cfa07b2634",
+      "text": "खतम होय के तारीख",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.month": {
+      "sourceSha256": "310ca503ef36f177ddbc760463fcaec1edc6eca12bfd590ad7bb244b31e59543",
+      "text": "महीना",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.page": {
+      "sourceSha256": "0a30a815d67d7dd2018fe18f4e995a26f3b753369cd4327e9b6034b50a2cd153",
+      "text": "पन्ना",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.reviewRequired": {
+      "sourceSha256": "f0742e3a82fe8b57c37b57a9e81cf8b1ff50df2d1378496cffd8f118ab5359ef",
+      "text": "जाँच जरूरी छै",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

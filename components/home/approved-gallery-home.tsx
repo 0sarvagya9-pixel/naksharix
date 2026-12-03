@@ -1,4 +1,9 @@
+"use client";
+
 import Image from "next/image";
+import type { ReactNode } from "react";
+import { useLanguage } from "@/components/language-provider";
+import { usePublicCopy } from "@/components/localized-public-copy";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, HeartHandshake, Hash, MoonStar, Sparkles, SunMedium } from "lucide-react";
 
@@ -51,58 +56,67 @@ const cards = [
   },
 ];
 
-export function ApprovedGalleryHome({ pujaEnabled }: { pujaEnabled: boolean }) {
+type PujaLinkLabel = "Puja & Traditions" | "Check Puja availability" | "Puja services · Coming Soon";
+
+export function GalleryPujaLink({ label = "Puja & Traditions" }: { label?: PujaLinkLabel }) {
+  const {tx} = usePublicCopy();
+  return <Link href="/pujas" className="underline underline-offset-4">{tx(label)}</Link>;
+}
+
+export function ApprovedGalleryHome({ pujaLink }: { pujaLink: ReactNode }) {
+  const {preview}=useLanguage();
+  const {tx,attrs}=usePublicCopy();
   return (
     <div className="nx-approved-home" data-visual-source="NAKSHARIX_DESIGN_APPROVAL_20261106">
-      <link rel="preload" as="image" href="/approved-gallery/hero-astrolabe.jpg" fetchPriority="high" />
+      <link rel="preload" as="image" href="/approved-gallery/hero-astrolabe.webp" type="image/webp" fetchPriority="high" />
       <section className="nx-a-hero" aria-labelledby="nx-a-heading">
-        <div className="nx-a-hero-copy">
-          <span className="nx-a-eyebrow">NAKSHARIX · Ancient wisdom for modern life</span>
-          <h1 id="nx-a-heading">Discover your <span>cosmic journey.</span></h1>
-          <p>Naksharix is an online Vedic astrology platform for free Kundli tools, Panchang, horoscopes, spiritual traditions and optional personalized reports. <Link href="/about" className="underline underline-offset-4">About Naksharix</Link></p>
+        <div className="nx-a-hero-copy" dir={preview?.direction}>
+          <span className="nx-a-eyebrow">{tx("NAKSHARIX · Ancient wisdom for modern life")}</span>
+          <h1 id="nx-a-heading" {...attrs("Discover your")}>{tx("Discover your")} <span>{tx("cosmic journey.")}</span></h1>
+          <p {...attrs("Naksharix is an online Vedic astrology platform for free Kundli tools, Panchang, horoscopes, spiritual traditions and optional personalized reports.")}>{tx("Naksharix is an online Vedic astrology platform for free Kundli tools, Panchang, horoscopes, spiritual traditions and optional personalized reports.")} <Link href="/about" className="underline underline-offset-4">{tx("About Naksharix")}</Link></p>
           <div className="nx-a-actions">
             <Link href="/kundli" className="nx-a-button nx-a-primary">
-              <MoonStar size={17} aria-hidden="true"/> Create Free Kundli <ArrowRight size={16} aria-hidden="true"/>
+              <MoonStar size={17} aria-hidden="true"/> {tx("Create Free Kundli")} <ArrowRight size={16} aria-hidden="true"/>
             </Link>
             <Link href="/free-calculators" className="nx-a-button">
-              Explore Free Tools <ArrowRight size={16} aria-hidden="true"/>
+              {tx("Explore Free Tools")} <ArrowRight size={16} aria-hidden="true"/>
             </Link>
           </div>
         </div>
-        <div className="nx-a-hero-art" role="img" aria-label="Golden Vedic zodiac artwork, symbolizing traditional astrology" />
+        <div className="nx-a-hero-art" role="img" aria-label={tx("Golden Vedic zodiac artwork, symbolizing traditional astrology")} />
       </section>
       <div className="nx-a-container">
-        <nav className="nx-a-tools" aria-label="Popular astrology tools">
+        <nav className="nx-a-tools" aria-label={tx("Popular astrology tools")}>
           {tools.map(({ title, subtitle, href, icon: Icon }) => (
             <Link href={href} key={href} className="nx-a-tool">
               <Icon size={30} strokeWidth={1.45} aria-hidden="true"/>
-              <strong>{title}</strong>
-              <small>{subtitle}</small>
+              <strong {...attrs(title)}>{tx(title)}</strong>
+              <small {...attrs(subtitle)}>{tx(subtitle)}</small>
             </Link>
           ))}
         </nav>
-        <nav aria-label="Explore personal services" className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
-          <Link href="/reports" className="underline underline-offset-4">Compare personalized reports</Link>
-          <Link href="/pujas" className="underline underline-offset-4">{pujaEnabled ? "Check Puja availability" : "Puja services · Coming Soon"}</Link>
-          <Link href="/consultation" className="underline underline-offset-4">Check astrologer availability</Link>
+        <nav aria-label={tx("Explore personal services")} className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
+          <Link href="/reports" className="underline underline-offset-4">{tx("Compare personalized reports")}</Link>
+          {pujaLink}
+          <Link href="/consultation" className="underline underline-offset-4">{tx("Check astrologer availability")}</Link>
         </nav>
         <section className="nx-a-section" aria-labelledby="nx-a-services">
           <div className="nx-a-section-heading">
-            <span>Curated experiences</span>
-            <h2 id="nx-a-services">Our key services</h2>
-            <p>Clear navigation, thoughtful imagery and genuinely useful features.</p>
+            <span>{tx("Curated experiences")}</span>
+            <h2 id="nx-a-services">{tx("Our key services")}</h2>
+            <p>{tx("Clear navigation, thoughtful imagery and genuinely useful features.")}</p>
           </div>
           <div className="nx-a-services">
             {cards.map(card => (
               <article className="nx-a-card" key={card.href}>
-                <Link href={card.href} aria-label={card.action} className="nx-a-image-link">
-                  <Image src={card.image} alt={card.alt} width={680} height={360}
+                <Link href={card.href} aria-label={tx(card.action)} className="nx-a-image-link">
+                  <Image src={card.image} alt={tx(card.alt)} width={680} height={360}
                     unoptimized className="nx-a-card-image"/>
                 </Link>
                 <div className="nx-a-card-copy">
-                  <h3>{card.title}</h3>
-                  <p>{card.copy}</p>
-                  <Link href={card.href}>{card.action} <ArrowRight size={14} aria-hidden="true"/></Link>
+                  <h3 {...attrs(card.title)}>{tx(card.title)}</h3>
+                  <p {...attrs(card.copy)}>{tx(card.copy)}</p>
+                  <Link href={card.href}>{tx(card.action)} <ArrowRight size={14} aria-hidden="true"/></Link>
                 </div>
               </article>
             ))}
@@ -112,33 +126,33 @@ export function ApprovedGalleryHome({ pujaEnabled }: { pujaEnabled: boolean }) {
       <section className="nx-a-section nx-a-extra" aria-labelledby="nx-a-tools-extra">
         <div className="nx-a-container">
           <div className="nx-a-section-heading">
-            <span>Explore more</span>
-            <h2 id="nx-a-tools-extra">Tools for everyday reflection</h2>
-            <p>Traditional insights, clearly explained without exaggerated promises.</p>
+            <span>{tx("Explore more")}</span>
+            <h2 id="nx-a-tools-extra">{tx("Tools for everyday reflection")}</h2>
+            <p>{tx("Traditional insights, clearly explained without exaggerated promises.")}</p>
           </div>
           <div className="nx-a-extra-grid">
             <Link href="/horoscope" className="nx-a-extra-card">
               <span aria-hidden="true">♈</span>
-              <strong>Zodiac & Horoscope</strong>
-              <p>Explore daily, weekly and yearly horoscope topics.</p>
-              <b>Explore <ArrowRight size={14} aria-hidden="true"/></b>
+              <strong>{tx("Zodiac & Horoscope")}</strong>
+              <p>{tx("Explore daily, weekly and yearly horoscope topics.")}</p>
+              <b>{tx("Explore")} <ArrowRight size={14} aria-hidden="true"/></b>
             </Link>
             <Link href="/free-calculators" className="nx-a-extra-card">
               <span aria-hidden="true">◇</span>
-              <strong>Free calculators</strong>
-              <p>Discover Nakshatra, Lagna and numerology tools.</p>
-              <b>Explore <ArrowRight size={14} aria-hidden="true"/></b>
+              <strong>{tx("Free calculators")}</strong>
+              <p>{tx("Discover Nakshatra, Lagna and numerology tools.")}</p>
+              <b>{tx("Explore")} <ArrowRight size={14} aria-hidden="true"/></b>
             </Link>
             <Link href="/festival-calendar" className="nx-a-extra-card">
               <span aria-hidden="true">❖</span>
-              <strong>Festival calendar</strong>
-              <p>Find traditional festival and puja reference dates.</p>
-              <b>Explore <ArrowRight size={14} aria-hidden="true"/></b>
+              <strong>{tx("Festival calendar")}</strong>
+              <p>{tx("Find traditional festival and puja reference dates.")}</p>
+              <b>{tx("Explore")} <ArrowRight size={14} aria-hidden="true"/></b>
             </Link>
           </div>
         </div>
       </section>
-      <div className="nx-a-band">✧ &nbsp; Designed for clarity, trust and the joy of discovery &nbsp; ✧</div>
+      <div className="nx-a-band">✧ &nbsp; {tx("Designed for clarity, trust and the joy of discovery")} &nbsp; ✧</div>
       <div className="nx-a-bridge" aria-hidden="true" />
     </div>
   );

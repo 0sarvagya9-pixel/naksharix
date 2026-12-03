@@ -33,12 +33,45 @@ self.addEventListener("fetch", (event) => {
 
 // Payloadless account-update signals. Never show private birth, payment, order,
 // support or practitioner details on a lock screen. No marketing pushes.
-self.addEventListener("push",(event)=>{
- event.waitUntil(self.registration.showNotification("Naksharix account update",{
-  body:"Sign in to check your account for an update.",
-  tag:"naksharix-account-update",renotify:false,
-  icon:"/images/naksharix-final-logo-symbol.png"
- }));
+const accountUpdateMessages = {
+  title: ["Naksharix account update", "Naksharix खाते में नई सूचना", "Naksharix account mein naya update"],
+  body: ["Sign in to check your account for an update.", "अपने खाते में नई सूचना देखने के लिए साइन इन करें।", "Apne account ka update dekhne ke liye sign in karein."],
+};
+const pushLocales = ["en", "hi", "hinglish"];
+let pendingLocaleWrite = Promise.resolve();
+const pushLocaleKey = new URL("/__internal/push-locale", self.location.origin).href;
+// Only the released display language is persisted. Push events remain payloadless.
+self.addEventListener("message", (event) => {
+  const locale = event.data?.locale;
+  if (event.data?.type !== "naksharix-push-locale" || !pushLocales.includes(locale)
+      || !event.source?.url || new URL(event.source.url).origin !== self.location.origin) return;
+  pendingLocaleWrite = pendingLocaleWrite.catch(() => undefined)
+    .then(() => caches.open(CACHE_NAME))
+    .then(cache => cache.put(pushLocaleKey, new Response(locale)));
+  event.waitUntil(pendingLocaleWrite);
+});
+async function accountUpdateLanguage() {
+  try {
+    await pendingLocaleWrite;
+    const stored = await (await caches.open(CACHE_NAME)).match(pushLocaleKey);
+    const value = stored && await stored.text();
+    if (pushLocales.includes(value)) return value;
+  } catch { /* Storage can be unavailable while a push can still be displayed. */ }
+  const language = self.navigator.language?.toLowerCase() ?? "en";
+  if (/^hi-latn(?:-|$)/.test(language)) return "hinglish";
+  return /^hi(?:-|$)/.test(language) ? "hi" : "en";
+}
+self.addEventListener("push", (event) => {
+  event.waitUntil((async () => {
+    const locale = await accountUpdateLanguage();
+    const index = pushLocales.indexOf(locale);
+    await self.registration.showNotification(accountUpdateMessages.title[index], {
+      body: accountUpdateMessages.body[index],
+      lang: locale === "hinglish" ? "hi-Latn" : locale,
+      tag: "naksharix-account-update", renotify: false,
+      icon: "/images/naksharix-final-logo-symbol.png"
+    });
+  })());
 });
 self.addEventListener("notificationclick",(event)=>{
  event.notification.close();

@@ -4,6 +4,7 @@ import type { ChatLanguage, ParsedChatContext } from "@/lib/ai/gemini";
 import { env } from "@/lib/env";
 import { logger } from "@/lib/monitoring/logger";
 import { GeminiOutputError, geminiTextBudget, readCompleteGeminiText } from "@/lib/ai/provider-output";
+import {previewResponseLanguage} from "@/lib/ai/preview-response-language";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
@@ -32,6 +33,7 @@ export function isGeminiChatProviderError(error: unknown): error is GeminiChatPr
 export async function chatWithAstrologerAIStrict(input: {
   messages: ChatMessage[];
   language: ChatLanguage;
+  responseLocale?: string;
   kundliContext?: string;
   parsedContext: ParsedChatContext;
 }) {
@@ -39,7 +41,9 @@ export async function chatWithAstrologerAIStrict(input: {
     throw new GeminiChatProviderError("NOT_CONFIGURED");
   }
 
-  const languageInstruction = languageInstructionForChat(input.language);
+  const requested=input.responseLocale===undefined?undefined:previewResponseLanguage(input.responseLocale);
+  if(input.responseLocale!==undefined&&!requested)throw new GeminiChatProviderError("NOT_CONFIGURED");
+  const languageInstruction = requested?`Respond in natural ${requested.name} (language code ${requested.code}). Keep proper names, canonical Vedic terms and exact numeric values intact. If the language is uncertain, explain that limitation honestly. Never claim a verified translation.`:languageInstructionForChat(input.language);
   const transcript = input.messages
     .map((message) => `${message.role === "assistant" ? "Assistant" : "User"}: ${message.content}`)
     .join("\n");

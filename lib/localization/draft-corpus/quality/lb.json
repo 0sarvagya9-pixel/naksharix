@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "locale": "lb",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "checkout.requestQuote": {
+      "sourceSha256": "ebeb44a5352a8d12bd8c8b4173078fad89f41daa8057e55cdfef8b1c2a0447ba",
+      "text": "En Devis fir den internationale Versand ufroen",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.manualUnconfirmed": {
+      "sourceSha256": "ffe45e1c136fb7c8f85275ac4f28c9c462d496602532e0da86d741ba74bc4b7f",
+      "text": "D’Ufro konnt net bestätegt ginn. Iwwerpréift Är Donnéeën a probéiert et nach eng Kéier.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.expiry": {
+      "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+      "text": "D’Validéierung ass 20 Minutte gülteg. Wann se ofgelaf ass, lued dës Säit nei a validéier nach eng Kéier. Wann e Betrag ofgebucht gouf, kuck fir d’éischt de Verlaf vun de Bezuelungen.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

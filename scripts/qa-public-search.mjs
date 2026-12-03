@@ -75,4 +75,23 @@ test("legacy incomplete public snapshot cannot break all search", () => {
   assert.equal(available.filter(entry => entry.category === "product").length, 1);
   assert.ok(searchPublicEntries(available, "rudraksha", "en").some(entry => entry.href === "/shop/5-mukhi-rudraksha"));
 });
+const { nakshatraDirectory } = load(path.join(root, "lib/nakshatra/directory.ts"));
+const { nakshatraFromLongitude } = load(path.join(root, "lib/astrology/own-engine/nakshatra.ts"));
+test("all 27 directory names and their existing regional aliases resolve to the correct page", () => {
+  assert.equal(nakshatraDirectory.length, 27);
+  for (const guide of nakshatraDirectory) {
+    for (const name of [guide.hindi, guide.name, ...guide.aliases]) {
+      assert.ok(searchPublicEntries(entries, name, "hi").some(entry => entry.href === "/nakshatra/" + guide.slug), name);
+    }
+    for (const row of guide.padas) {
+      const start = row.startMinutes / 60, end = row.endMinutes / 60;
+      assert.deepEqual(nakshatraFromLongitude(start), { name: guide.name, pada: row.number });
+      assert.deepEqual(nakshatraFromLongitude(end - 1e-8), { name: guide.name, pada: row.number });
+    }
+  }
+});
+test("zodiac searches reach the same sign in the three existing UI languages", () => {
+  for (const query of ["मेष राशिफल","Mesh rashifal","Aries horoscope"])
+    assert.equal(searchPublicEntries(entries, query, "en")[0].href, "/horoscope/aries");
+});
 console.log("PUBLIC_SEARCH_CONTRACT=" + JSON.stringify({ checks, indexedPublicEntries: entries.length, externalRequests: 0 }));

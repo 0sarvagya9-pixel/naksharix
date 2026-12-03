@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/components/language-provider";
+import { adminOverviewCopy, profileApprovalLabel } from "@/lib/admin/overview-copy";
+import { fulfilmentCopy, fulfilmentDate, fulfilmentState } from "@/lib/admin/fulfilment-copy";
+import { accountPlanLabel, accountReportStatusLabel } from "@/lib/account/workspace-copy";
+import { paymentStatusLabel } from "@/lib/payments/customer-copy";
 import Link from "next/link";
 import { CalendarClock, Newspaper, PackageSearch, ShieldCheck, Ticket, Users, Wallet } from "lucide-react";
 import { Section } from "@/components/section";
@@ -10,6 +15,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 type AdminAnalytics = {
   users: number;
   revenue: number;
+  paidByCurrency: { currency: string; amount: number }[];
   appointments: number;
   posts: number;
   operational?: {
@@ -64,239 +70,273 @@ type ConsultationBookingRow = {
 };
 const adminMetricKeys = ["users", "revenue", "appointments", "posts"] as const;
 const operations = [
-  { title: "User Management", copy: "Review roles, subscriptions, account status, and support history.", icon: Users },
-  { title: "Kundli Submissions", copy: "Audit birth detail submissions, saved charts, failed calculations, and report upsells.", icon: ShieldCheck },
-  { title: "Report Orders", copy: "Track paid kundli, career, marriage, finance, health, yearly, and numerology reports.", icon: Wallet },
-  { title: "Astrologer Queue", copy: "Approve profiles, consultation pricing, ratings, and language coverage.", icon: ShieldCheck },
-  { title: "Revenue Ops", copy: "Track subscriptions, paid reports, wallet credits, coupons, and refunds.", icon: Wallet },
-  { title: "Shop Catalogue", copy: "Manage spiritual products, images, active status, featured items, and WhatsApp request readiness.", icon: PackageSearch },
-  { title: "Consultations", copy: "Monitor bookings, missed sessions, escalations, and customer feedback.", icon: CalendarClock },
-  { title: "Testimonials", copy: "Moderate homepage reviews, video placeholders, ratings, and social proof cards.", icon: Ticket },
-  { title: "Blog CMS", copy: "Publish SEO articles and moderate astrology content workflows.", icon: Newspaper },
-  { title: "SEO Pages", copy: "Review horoscope, zodiac, nakshatra, panchang, numerology, and compatibility landing pages.", icon: Newspaper },
-  { title: "Pricing Plans", copy: "Manage free, premium monthly, yearly, one-time reports, and consultation packages.", icon: Wallet },
-  { title: "Support Desk", copy: "Prioritize open tickets, billing issues, report delivery, and abuse flags.", icon: Ticket }
-];
+  { title: "manageUsers", copy: "manageUsersInfo", icon: Users },
+  { title: "kundli", copy: "kundliInfo", icon: ShieldCheck },
+  { title: "reportOrders", copy: "reportOrdersInfo", icon: Wallet },
+  { title: "queue", copy: "queueInfo", icon: ShieldCheck },
+  { title: "revenueOps", copy: "revenueOpsInfo", icon: Wallet },
+  { title: "shop", copy: "shopInfo", icon: PackageSearch },
+  { title: "consultations", copy: "consultationsInfo", icon: CalendarClock },
+  { title: "testimonials", copy: "testimonialsInfo", icon: Ticket },
+  { title: "blog", copy: "blogInfo", icon: Newspaper },
+  { title: "seo", copy: "seoInfo", icon: Newspaper },
+  { title: "pricing", copy: "pricingInfo", icon: Wallet },
+  { title: "support", copy: "supportInfo", icon: Ticket }
+] as const;
+
+function useOverviewData<T>(url: string, field?: string) {
+  const [value, setValue] = useState<T | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      try {
+        const response = await fetch(url, { signal: controller.signal, cache: "no-store" });
+        if (!response.ok) throw new Error();
+        const { data } = await response.json();
+        const result = field ? data?.[field] : data;
+        if (field ? !Array.isArray(result) : !result || !Array.isArray(result.paidByCurrency)) throw new Error();
+        if (!controller.signal.aborted) setValue(result);
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      }
+    }
+    void load();
+    return () => controller.abort();
+  }, [url, field, attempt]);
+  return { value, failed, retry: () => { setFailed(false); setAttempt(current => current + 1); } };
+}
 
 export default function AdminPage() {
-  const [analytics, setAnalytics] = useState<AdminAnalytics | null>(null);
-  const [reportRequests, setReportRequests] = useState<ReportRequestRow[]>([]);
-  const [astrologerApprovals, setAstrologerApprovals] = useState<AstrologerApprovalRow[]>([]);
-  const [bookings, setBookings] = useState<ConsultationBookingRow[]>([]);
-
-  useEffect(() => {
-    fetch("/api/admin/analytics").then((r) => r.json()).then((json) => setAnalytics(json.data)).catch(() => setAnalytics(null));
-    fetch("/api/admin/report-requests").then((r) => r.json()).then((json) => setReportRequests(json.data?.reportRequests ?? [])).catch(() => setReportRequests([]));
-    fetch("/api/admin/astrologers").then((r) => r.json()).then((json) => setAstrologerApprovals(json.data?.profiles ?? [])).catch(() => setAstrologerApprovals([]));
-    fetch("/api/admin/bookings").then((r) => r.json()).then((json) => setBookings(json.data?.bookings ?? [])).catch(() => setBookings([]));
-  }, []);
+  const { locale } = useLanguage();
+  const copy = adminOverviewCopy(locale);
+  const regional = locale === "hi" ? "hi-IN" : "en-IN";
+  const numbers = new Intl.NumberFormat(regional);
+  const currency = new Intl.NumberFormat(regional, { style: "currency", currency: "INR", maximumFractionDigits: 2, minimumFractionDigits: 0 });
+  const messages = fulfilmentCopy(locale);
+  const metrics = useOverviewData<AdminAnalytics>("/api/admin/analytics");
+  const reports = useOverviewData<ReportRequestRow[]>("/api/admin/report-requests", "reportRequests");
+  const approvals = useOverviewData<AstrologerApprovalRow[]>("/api/admin/astrologers", "profiles");
+  const requests = useOverviewData<ConsultationBookingRow[]>("/api/admin/bookings", "bookings");
+  const analytics = metrics.value;
+  const paidAmounts = analytics?.paidByCurrency.map(row => {
+    if (!/^[A-Z]{3}$/.test(row.currency)) return numbers.format(row.amount) + " " + row.currency;
+    return new Intl.NumberFormat(regional, { style: "currency", currency: row.currency }).format(row.amount);
+  }).join(" · ");
+  function loadMessage(state: { failed: boolean; retry: () => void }) {
+    return state.failed
+      ? <span role="alert">{messages.unavailable} <button type="button" className="underline" onClick={state.retry}>{messages.refresh}</button></span>
+      : <span role="status">{messages.loading}</span>;
+  }
 
   return (
-    <Section>
-      <h1 className="text-4xl font-black">Admin Panel</h1>
-      <p className="mt-3 naksh-muted-text">Manage users, astrologers, subscriptions, revenue, blogs, moderation, support tickets, and analytics.</p>
+    <Section lang={locale === "hinglish" ? "hi-Latn" : locale}>
+      <h1 className="text-4xl font-black">{copy.title}</h1>
+      <p className="mt-3 naksh-muted-text">{copy.intro}</p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Button asChild>
-          <Link href="/admin/blog">Open Blog CMS</Link>
+          <Link href="/admin/blog">{copy.openBlog}</Link>
         </Button>
         <Button variant="outline" asChild>
-          <Link href="/admin/revenue">Revenue Dashboard</Link>
+          <Link href="/admin/revenue">{copy.revenueLink}</Link>
         </Button>
         <Button variant="outline" asChild>
-          <Link href="/admin/astrologers">Review Astrologers</Link>
+          <Link href="/admin/astrologers">{copy.reviewAstrologers}</Link>
         </Button>
         <Button variant="outline" asChild>
-          <Link href="/admin/payouts">Payout Dashboard</Link>
+          <Link href="/admin/payouts">{copy.payout}</Link>
         </Button>
         <Button variant="outline" asChild>
-          <Link href="/admin/support">Support Desk</Link>
+          <Link href="/admin/support">{copy.support}</Link>
         </Button>
-        <Button variant="outline" asChild><Link href="/admin/puja-offerings">Puja Prices & Availability</Link></Button>
-        <Button variant="outline" asChild><Link href="/admin/puja-bookings">Puja Booking Management</Link></Button>
-        <Button variant="outline" asChild><Link href="/admin/puja-partners">Puja Partner Review</Link>
-        </Button>
-        <Button variant="outline" asChild>
-          <Link href="/admin/shop">Shop Catalogue</Link>
+        <Button variant="outline" asChild><Link href="/admin/puja-offerings">{copy.pujaPrices}</Link></Button>
+        <Button variant="outline" asChild><Link href="/admin/puja-bookings">{copy.pujaBookings}</Link></Button>
+        <Button variant="outline" asChild><Link href="/admin/puja-partners">{copy.partners}</Link>
         </Button>
         <Button variant="outline" asChild>
-          <Link href="/admin/shop-orders">Shop Orders and Fulfilment</Link>
+          <Link href="/admin/shop">{copy.shop}</Link>
         </Button>
         <Button variant="outline" asChild>
-          <Link href="/admin/manual-report-prices">Manual Report Prices</Link>
+          <Link href="/admin/shop-orders">{copy.shopOrdersLink}</Link>
         </Button>
         <Button variant="outline" asChild>
-          <Link href="/admin/operations">Operations, Recovery & Traffic</Link>
+          <Link href="/admin/manual-report-prices">{copy.reportPrices}</Link>
+        </Button>
+        <Button variant="outline" asChild>
+          <Link href="/admin/operations">{copy.operationsLink}</Link>
         </Button>
       </div>
+      {!analytics && <p className="mt-6">{loadMessage(metrics)}</p>}
       <div className="mt-8 grid gap-5 md:grid-cols-4">
         {adminMetricKeys.map((key) => (
           <Card key={key}>
             <CardContent className="pt-5">
-              <p className="text-2xl font-black">{analytics?.[key] ?? "-"}</p>
-              <p className="capitalize text-sm naksh-muted-text">{key}</p>
+              <p className="text-2xl font-black">{analytics ? (key === "revenue" ? paidAmounts || currency.format(0) : numbers.format(analytics[key])) : "—"}</p>
+              <p className="capitalize text-sm naksh-muted-text">{copy[key]}</p>
             </CardContent>
           </Card>
         ))}
       </div>
-      <section className="mt-7" aria-label="Actual non-payment operational metrics">
-        <h2 className="font-cinzel text-2xl font-semibold">Operations — database counts</h2>
-        <p className="mt-2 text-sm naksh-muted-text">These are authenticated production records, not anonymous visitor analytics, courier proof, paid conversions or independent ceremony verification.</p>
+      <section className="mt-7" aria-label={copy.metricsLabel}>
+        <h2 className="font-cinzel text-2xl font-semibold">{copy.counts}</h2>
+        <p className="mt-2 text-sm naksh-muted-text">{copy.metricSource}</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {([
-            ["Shop orders", analytics?.operational?.shopOrders],
-            ["Orders marked delivered", analytics?.operational?.shopDelivered],
-            ["Puja requests", analytics?.operational?.pujaRequests],
-            ["Pujas marked completed", analytics?.operational?.pujasCompleted],
-            ["PDFs generated", analytics?.operational?.reportsGenerated],
-            ["Reports marked delivered", analytics?.operational?.reportsDelivered],
-            ["Open support tickets", analytics?.operational?.supportOpen],
-            ["Verified Puja partners", analytics?.operational?.verifiedPujaPartners]
+            [copy.orders, analytics?.operational?.shopOrders],
+            [copy.deliveredOrders, analytics?.operational?.shopDelivered],
+            [copy.pujaRequests, analytics?.operational?.pujaRequests],
+            [copy.completedPujas, analytics?.operational?.pujasCompleted],
+            [copy.pdfs, analytics?.operational?.reportsGenerated],
+            [copy.deliveredReports, analytics?.operational?.reportsDelivered],
+            [copy.tickets, analytics?.operational?.supportOpen],
+            [copy.verifiedPartners, analytics?.operational?.verifiedPujaPartners]
           ] as const).map(([label, value])=>(
             <Card key={label}><CardContent className="pt-5">
-              <p className="text-2xl font-black">{value ?? "-"}</p>
+              <p className="text-2xl font-black">{value == null ? "—" : numbers.format(value)}</p>
               <p className="text-sm naksh-muted-text">{label}</p>
             </CardContent></Card>
           ))}
         </div>
       </section>
       <Card className="mt-6 overflow-hidden">
-        <CardHeader><CardTitle>Astrologer Approvals</CardTitle></CardHeader>
+        <CardHeader><CardTitle>{copy.approvals}</CardTitle></CardHeader>
         <CardContent className="overflow-x-auto">
           <table className="w-full min-w-[820px] text-left text-sm">
             <thead className="text-xs uppercase tracking-[0.18em] text-[#FFD700]">
               <tr className="border-b border-[#D4AF37]/20">
-                <th className="py-3 pr-4">Created</th>
-                <th className="py-3 pr-4">Astrologer</th>
-                <th className="py-3 pr-4">Email</th>
-                <th className="py-3 pr-4">Expertise</th>
-                <th className="py-3 pr-4">Languages</th>
-                <th className="py-3 pr-4">Experience</th>
-                <th className="py-3 pr-4">Price</th>
-                <th className="py-3 pr-4">Status</th>
-                <th className="py-3 pr-4">Action</th>
+                <th className="py-3 pr-4">{copy.created}</th>
+                <th className="py-3 pr-4">{copy.astrologer}</th>
+                <th className="py-3 pr-4">{copy.email}</th>
+                <th className="py-3 pr-4">{copy.expertise}</th>
+                <th className="py-3 pr-4">{copy.languages}</th>
+                <th className="py-3 pr-4">{copy.experience}</th>
+                <th className="py-3 pr-4">{copy.price}</th>
+                <th className="py-3 pr-4">{copy.status}</th>
+                <th className="py-3 pr-4">{copy.action}</th>
               </tr>
             </thead>
             <tbody>
-              {astrologerApprovals.map((profile) => (
+              {approvals.value?.map((profile) => (
                 <tr key={profile.id} className="border-b border-[#D4AF37]/15 naksh-muted-text">
-                  <td className="py-3 pr-4">{new Date(profile.createdAt).toLocaleString()}</td>
+                  <td className="py-3 pr-4">{fulfilmentDate(profile.createdAt, locale)}</td>
                   <td className="py-3 pr-4 text-[#FFFFFF]">{profile.displayName}</td>
                   <td className="py-3 pr-4">{profile.user?.email}</td>
                   <td className="py-3 pr-4">{profile.specialization}</td>
                   <td className="py-3 pr-4">{profile.languages?.join(", ")}</td>
-                  <td className="py-3 pr-4">{profile.experienceYears}+ years</td>
-                  <td className="py-3 pr-4">INR {Number(profile.consultationPrice).toLocaleString("en-IN")}</td>
-                  <td className="py-3 pr-4">{profile.status}</td>
-                  <td className="py-3 pr-4"><Link className="text-[#FFD700] hover:underline" href="/admin/astrologers">Review</Link></td>
+                  <td className="py-3 pr-4">{numbers.format(profile.experienceYears)}+ {copy.years}</td>
+                  <td className="py-3 pr-4">{currency.format(Number(profile.consultationPrice))}</td>
+                  <td className="py-3 pr-4">{profileApprovalLabel(profile.status, locale)}</td>
+                  <td className="py-3 pr-4"><Link className="text-[#FFD700] hover:underline" href="/admin/astrologers">{copy.review}</Link></td>
                 </tr>
               ))}
-              {!astrologerApprovals.length ? <tr><td colSpan={9} className="py-6 text-center naksh-muted-text">No astrologer profiles submitted yet.</td></tr> : null}
+              {!approvals.value?.length ? <tr><td colSpan={9} className="py-6 text-center naksh-muted-text">{approvals.value ? copy.noAstrologers : loadMessage(approvals)}</td></tr> : null}
             </tbody>
           </table>
         </CardContent>
       </Card>
       <Card className="mt-6 overflow-hidden">
-        <CardHeader><CardTitle>Booking Requests</CardTitle></CardHeader>
+        <CardHeader><CardTitle>{copy.bookings}</CardTitle></CardHeader>
         <CardContent className="overflow-x-auto">
           <table className="w-full min-w-[1080px] text-left text-sm">
             <thead className="text-xs uppercase tracking-[0.18em] text-[#FFD700]">
               <tr className="border-b border-[#D4AF37]/20">
-                <th className="py-3 pr-4">Created</th>
-                <th className="py-3 pr-4">Customer</th>
-                <th className="py-3 pr-4">Customer Email</th>
-                <th className="py-3 pr-4">Astrologer</th>
-                <th className="py-3 pr-4">Astrologer Email</th>
-                <th className="py-3 pr-4">Type</th>
-                <th className="py-3 pr-4">Booking Time</th>
-                <th className="py-3 pr-4">Status</th>
-                <th className="py-3 pr-4">Payment</th>
-                <th className="py-3 pr-4">Amount</th>
-                <th className="py-3 pr-4">Question</th>
+                <th className="py-3 pr-4">{copy.created}</th>
+                <th className="py-3 pr-4">{copy.customer}</th>
+                <th className="py-3 pr-4">{copy.customerEmail}</th>
+                <th className="py-3 pr-4">{copy.astrologer}</th>
+                <th className="py-3 pr-4">{copy.astrologerEmail}</th>
+                <th className="py-3 pr-4">{copy.type}</th>
+                <th className="py-3 pr-4">{copy.bookingTime}</th>
+                <th className="py-3 pr-4">{copy.status}</th>
+                <th className="py-3 pr-4">{copy.payment}</th>
+                <th className="py-3 pr-4">{copy.amount}</th>
+                <th className="py-3 pr-4">{copy.question}</th>
               </tr>
             </thead>
             <tbody>
-              {bookings.map((booking) => {
+              {requests.value?.map((booking) => {
                 const metadata = booking.metadata ?? {};
                 const customerName = String(metadata.customerName ?? booking.user?.name ?? "-");
                 const customerEmail = String(metadata.customerEmail ?? booking.user?.email ?? "-");
                 return (
                   <tr key={booking.id} className="border-b border-[#D4AF37]/15 naksh-muted-text">
-                    <td className="py-3 pr-4">{new Date(booking.createdAt).toLocaleString()}</td>
+                    <td className="py-3 pr-4">{fulfilmentDate(booking.createdAt, locale)}</td>
                     <td className="py-3 pr-4 text-[#FFFFFF]">{customerName}</td>
                     <td className="py-3 pr-4">{customerEmail}</td>
                     <td className="py-3 pr-4">{booking.astrologerProfile?.displayName ?? booking.astrologerProfile?.user?.name ?? "-"}</td>
                     <td className="py-3 pr-4">{booking.astrologerProfile?.user?.email ?? "-"}</td>
-                    <td className="py-3 pr-4">{booking.mode}</td>
-                    <td className="py-3 pr-4">{new Date(booking.scheduledAt).toLocaleString()}</td>
-                    <td className="py-3 pr-4">{booking.status}</td>
-                    <td className="py-3 pr-4">{booking.paymentStatus}</td>
-                    <td className="py-3 pr-4">INR {Number(booking.amount ?? 0).toLocaleString("en-IN")}</td>
+                    <td className="py-3 pr-4">{fulfilmentState(booking.mode, locale)}</td>
+                    <td className="py-3 pr-4">{fulfilmentDate(booking.scheduledAt, locale)}</td>
+                    <td className="py-3 pr-4">{fulfilmentState(booking.status, locale)}</td>
+                    <td className="py-3 pr-4">{paymentStatusLabel(booking.paymentStatus, locale)}</td>
+                    <td className="py-3 pr-4">{currency.format(Number(booking.amount ?? 0))}</td>
                     <td className="max-w-[18rem] truncate py-3 pr-4">{booking.question}</td>
                   </tr>
                 );
               })}
-              {!bookings.length ? <tr><td colSpan={11} className="py-6 text-center naksh-muted-text">No booking requests yet.</td></tr> : null}
+              {!requests.value?.length ? <tr><td colSpan={11} className="py-6 text-center naksh-muted-text">{requests.value ? copy.noBookings : loadMessage(requests)}</td></tr> : null}
             </tbody>
           </table>
         </CardContent>
       </Card>
       <Card id="report-requests" className="mt-6 overflow-hidden scroll-mt-24">
-        <CardHeader><CardTitle>Report Requests</CardTitle></CardHeader>
+        <CardHeader><CardTitle>{copy.reports}</CardTitle></CardHeader>
         <CardContent className="overflow-x-auto">
           <table className="w-full min-w-[980px] text-left text-sm">
             <thead className="text-xs uppercase tracking-[0.18em] text-[#FFD700]">
               <tr className="border-b border-[#D4AF37]/20">
-                <th className="py-3 pr-4">Created</th>
-                <th className="py-3 pr-4">User</th>
-                <th className="py-3 pr-4">Email</th>
-                <th className="py-3 pr-4">Plan</th>
-                <th className="py-3 pr-4">Payment</th>
-                <th className="py-3 pr-4">Status</th>
-                <th className="py-3 pr-4">DOB</th>
-                <th className="py-3 pr-4">Time</th>
-                <th className="py-3 pr-4">Place</th>
-                <th className="py-3 pr-4">Phone</th>
-                <th className="py-3 pr-4">Concern</th>
-                <th className="py-3 pr-4">Action</th>
+                <th className="py-3 pr-4">{copy.created}</th>
+                <th className="py-3 pr-4">{copy.user}</th>
+                <th className="py-3 pr-4">{copy.email}</th>
+                <th className="py-3 pr-4">{copy.plan}</th>
+                <th className="py-3 pr-4">{copy.payment}</th>
+                <th className="py-3 pr-4">{copy.status}</th>
+                <th className="py-3 pr-4">{copy.dob}</th>
+                <th className="py-3 pr-4">{copy.time}</th>
+                <th className="py-3 pr-4">{copy.place}</th>
+                <th className="py-3 pr-4">{copy.phone}</th>
+                <th className="py-3 pr-4">{copy.concern}</th>
+                <th className="py-3 pr-4">{copy.action}</th>
               </tr>
             </thead>
             <tbody>
-              {reportRequests.map((request) => (
+              {reports.value?.map((request) => (
                 <tr key={request.id} className="border-b border-[#D4AF37]/15 naksh-muted-text">
-                  <td className="py-3 pr-4">{new Date(request.createdAt).toLocaleString()}</td>
+                  <td className="py-3 pr-4">{fulfilmentDate(request.createdAt, locale)}</td>
                   <td className="py-3 pr-4 text-[#FFFFFF]">{request.fullName}</td>
                   <td className="py-3 pr-4">{request.deliveryEmail || request.user?.email}</td>
-                  <td className="py-3 pr-4">{request.planType}</td>
-                  <td className="py-3 pr-4">{request.paymentStatus}</td>
-                  <td className="py-3 pr-4">{request.status}</td>
-                  <td className="py-3 pr-4">{request.dateOfBirth}</td>
+                  <td className="py-3 pr-4">{accountPlanLabel(request.planType, locale)}</td>
+                  <td className="py-3 pr-4">{paymentStatusLabel(request.paymentStatus, locale)}</td>
+                  <td className="py-3 pr-4">{accountReportStatusLabel(request.status, locale)}</td>
+                  <td className="py-3 pr-4">{fulfilmentDate(request.dateOfBirth, locale, true)}</td>
                   <td className="py-3 pr-4">{request.timeOfBirth ?? "-"}</td>
                   <td className="py-3 pr-4">{request.birthPlace ?? "-"}</td>
                   <td className="py-3 pr-4">{request.phone ?? "-"}</td>
                   <td className="max-w-[16rem] truncate py-3 pr-4">{request.concern ?? "-"}</td>
-                  <td className="py-3 pr-4"><Link className="text-[#FFD700] hover:underline" href={`/admin/report-requests/${request.id}`}>View details</Link></td>
+                  <td className="py-3 pr-4"><Link className="text-[#FFD700] hover:underline" href={`/admin/report-requests/${request.id}`}>{copy.details}</Link></td>
                 </tr>
               ))}
-              {!reportRequests.length ? <tr><td colSpan={12} className="py-6 text-center naksh-muted-text">No report requests yet.</td></tr> : null}
+              {!reports.value?.length ? <tr><td colSpan={12} className="py-6 text-center naksh-muted-text">{reports.value ? copy.noReports : loadMessage(reports)}</td></tr> : null}
             </tbody>
           </table>
         </CardContent>
       </Card>
       <Card className="mt-6">
-        <CardHeader><CardTitle>Operational reporting</CardTitle></CardHeader>
+        <CardHeader><CardTitle>{copy.operationalReporting}</CardTitle></CardHeader>
         <CardContent className="space-y-3 text-sm naksh-muted-text">
-          <p>Production metrics above come from authenticated APIs. No sample values are presented as business performance.</p>
-          <p>For real service status and availability checks, open the read-only System Readiness view.</p>
-          <Button variant="outline" asChild><Link href="/admin/readiness">View System Readiness</Link></Button>
+          <p>{copy.reportingInfo}</p>
+          <p>{copy.readinessInfo}</p>
+          <Button variant="outline" asChild><Link href="/admin/readiness">{copy.readiness}</Link></Button>
         </CardContent>
       </Card>
       <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {operations.map(({ title, copy, icon: Icon }) => (
+        {operations.map(({ title, copy: description, icon: Icon }) => (
           <Card key={title} className="border-[#D4AF37]/20 bg-[#061D3C]/80">
             <CardContent className="p-5">
               <Icon className="h-5 w-5 text-[#FFD700]" />
-              <h2 className="mt-4 font-cinzel text-lg font-bold">{title}</h2>
-              <p className="mt-2 text-sm leading-6 naksh-muted-text">{copy}</p>
+              <h2 className="mt-4 font-cinzel text-lg font-bold">{copy[title]}</h2>
+              <p className="mt-2 text-sm leading-6 naksh-muted-text">{copy[description]}</p>
             </CardContent>
           </Card>
         ))}

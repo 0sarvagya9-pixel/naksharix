@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "hi",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.pagePrivacy": {
+      "sourceSha256": "49daf05d8da8e5cdbfa43a4eef96cc377d1b1847daafe246852cdfb4fb2adf1a",
+      "text": "भुगतान शुरू करने पर आपके जाँचे हुए विवरण निजी रूप से अधिकतम सात दिनों के लिए सहेजे जाते हैं, ताकि बीच में रुका हुआ ऑर्डर फिर से शुरू किया जा सके। रिपोर्ट का अनुरोध बनते ही अस्थायी प्रति से ये विवरण हटा दिए जाते हैं।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.manualIntro": {
+      "sourceSha256": "23a427d7efce0208c73b3d8ed20c21bd2f8fcf25bcb6fd994c815bf29012dc0d",
+      "text": "मैन्युअल समीक्षा के लिए सही जन्म विवरण भेजें। केवल समीक्षा के इस अनुरोध के लिए कोई भुगतान नहीं लिया जाता।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

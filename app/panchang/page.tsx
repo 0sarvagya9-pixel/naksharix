@@ -1,3 +1,4 @@
+import { requestPublicCopy } from "@/lib/localization/request-public-copy";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -12,7 +13,7 @@ import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = seo({
   title: "Aaj Ka Panchang - Today's Tithi & Nakshatra",
-  description: "Check Panchang for your chosen date and city: Tithi, Nakshatra, Yoga, Karana, sunrise, Rahu Kaal and Muhurat timings. Locations and conventions matter.",
+  description: "Check the local Panchang for your city and date. Find sunrise, Tithi, Nakshatra, Yoga, Karana, Rahu Kaal and Muhurat timings for that location.",
   path: "/panchang",
   keywords: ["Panchang", "Today Panchang", "Tithi", "Rahu Kaal", "Abhijit Muhurat"]
 });
@@ -32,6 +33,7 @@ export default async function PanchangPage({
 }: {
   searchParams?: Promise<{ date?: string; city?: string }>;
 }) {
+  const {tx}=await requestPublicCopy();
   const params = await searchParams;
   const selectedCity = normalizeCity(params?.city);
   const city = cityPresets[selectedCity];
@@ -78,14 +80,13 @@ export default async function PanchangPage({
               <span
                 className="inline-flex rounded-full px-3 py-1 text-xs font-semibold bg-[rgba(216,154,43,0.08)] border border-[rgba(216,154,43,0.18)] text-[#c98924]"
               >
-                Daily Panchang
+                {tx("Daily Panchang")}
               </span>
               <h1 className="mt-4 font-cinzel text-4xl font-black text-[#17181d] sm:text-5xl">
-                Today&apos;s Panchang
+                {tx("Today's Panchang")}
               </h1>
               <p className="mt-4 max-w-3xl text-base leading-8 text-[#525866]">
-                Explore today&apos;s Tithi, Nakshatra, Yoga, Karana and other Panchang details for your selected place.
-                Dates and timings may differ by local tradition.
+                {tx("Explore today's Tithi, Nakshatra, Yoga, Karana and other Panchang details for your selected place. Dates and timings may differ by local tradition.")}
               </p>
               <div className="mt-6 flex flex-wrap gap-3 text-sm">
                 {[
@@ -97,7 +98,7 @@ export default async function PanchangPage({
                     key={label}
                     className="inline-flex items-center gap-2 rounded-full px-4 py-2 border border-[rgba(255,255,255,0.50)] bg-[rgba(255,255,255,0.52)] text-[#525866] shadow-sm"
                   >
-                    {icon}{label}
+                    {icon}{tx(label)}
                   </span>
                 ))}
               </div>
@@ -108,7 +109,7 @@ export default async function PanchangPage({
               <CardContent className="p-5">
                 <form className="grid gap-4" action="/panchang">
                   <label className="grid gap-2 text-sm font-semibold text-[#17181d]">
-                    Date
+                    {tx("Date")}
                     <input
                       type="date"
                       name="date"
@@ -117,7 +118,7 @@ export default async function PanchangPage({
                     />
                   </label>
                   <label className="grid gap-2 text-sm font-semibold text-[#17181d]">
-                    Location preset
+                    {tx("Location preset")}
                     <select
                       name="city"
                       defaultValue={selectedCity}
@@ -132,7 +133,7 @@ export default async function PanchangPage({
                   </label>
                   <Button type="submit" className="h-12">
                     <CalendarDays className="h-4 w-4" />
-                    Calculate Panchang
+                    {tx("Calculate Panchang")}
                   </Button>
                 </form>
               </CardContent>
@@ -142,9 +143,9 @@ export default async function PanchangPage({
 
         {/* Panchang data cards */}
         <div className="grid gap-5 lg:grid-cols-3">
-          <PanchangCard title="Core Day"      icon={<CalendarDays className="h-5 w-5" />} rows={coreRows} />
-          <PanchangCard title="Lunar Details" icon={<MoonStar className="h-5 w-5" />}     rows={lunarRows} />
-          <PanchangCard title="Day Windows"   icon={<Sparkles className="h-5 w-5" />}     rows={muhuratRows} />
+          <PanchangCard title={tx("Core Day")} tx={tx}      icon={<CalendarDays className="h-5 w-5" />} rows={coreRows} />
+          <PanchangCard title={tx("Lunar Details")} tx={tx} icon={<MoonStar className="h-5 w-5" />}     rows={lunarRows} />
+          <PanchangCard title={tx("Day Windows")} tx={tx}   icon={<Sparkles className="h-5 w-5" />}     rows={muhuratRows} />
         </div>
 
         {/* About Panchang timings */}
@@ -154,18 +155,17 @@ export default async function PanchangPage({
               <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-[#c98924]" />
               <div>
                 <h2 className="font-cinzel text-xl font-bold text-[#17181d]">
-                  Trust note
+                  {tx("Trust note")}
                 </h2>
                 <p className="mt-2 text-sm leading-7 text-[#525866]">
-                  Panchang timings can vary by location, calendar method and tradition.
-                  For important ceremonies, confirm the local muhurat.
+                  {tx("Panchang timings can vary by location, calendar method and tradition. For important ceremonies, confirm the local muhurat.")}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Button asChild variant="outline">
-                    <Link href="/kundli">Use Kundli Generator</Link>
+                    <Link href="/kundli">{tx("Use Kundli Generator")}</Link>
                   </Button>
                   <Button asChild variant="outline">
-                    <Link href="/reports/premium-kundli">Explore Detailed Reports</Link>
+                    <Link href="/reports/premium-kundli">{tx("Explore Detailed Reports")}</Link>
                   </Button>
                 </div>
               </div>
@@ -188,9 +188,9 @@ export default async function PanchangPage({
             <div>
               <h3 className="font-semibold text-[#17181d]">The five elements of Panchang</h3>
               <p className="mt-2 text-sm leading-7 text-[#525866]">
-                <strong>Tithi</strong> is the lunar day and <strong>Vaar</strong> is the weekday.
+                <strong>{tx("Tithi")}</strong> is the lunar day and <strong>{tx("Vaar")}</strong> is the weekday.
                 <strong> Nakshatra</strong> describes the Moon&apos;s traditional lunar mansion;
-                <strong> Yoga</strong> and <strong>Karana</strong> are additional calendar factors.
+                <strong> Yoga</strong> and <strong>{tx("Karana")}</strong> are additional calendar factors.
                 Their names appear in the day and lunar-details cards above.
               </p>
             </div>
@@ -232,7 +232,7 @@ export default async function PanchangPage({
   );
 }
 
-function PanchangCard({ title, icon, rows }: { title: string; icon: ReactNode; rows: Array<[string, string | null]> }) {
+function PanchangCard({ title, icon, rows, tx }: { title: string; icon: ReactNode; rows: Array<[string, string | null]>; tx:(source:string)=>string }) {
   return (
     <Card className="h-full">
       <CardContent className="p-5">
@@ -247,10 +247,10 @@ function PanchangCard({ title, icon, rows }: { title: string; icon: ReactNode; r
               className="rounded-xl p-3 border border-[rgba(255,255,255,0.50)] bg-[rgba(255,255,255,0.52)] shadow-sm"
             >
               <p className="text-xs uppercase tracking-[0.16em] text-[#525866]">
-                {label}
+                {tx(label)}
               </p>
-              <p className="mt-1 text-sm font-semibold text-[#17181d]">
-                {value ?? "Unavailable"}
+              <p data-panchang-value={label} className="mt-1 text-sm font-semibold text-[#17181d]">
+                {value ?? tx("Unavailable")}
               </p>
             </div>
           ))}
@@ -261,7 +261,7 @@ function PanchangCard({ title, icon, rows }: { title: string; icon: ReactNode; r
 }
 
 function normalizeCity(value?: string): CityKey {
-  return value && value in cityPresets ? (value as CityKey) : "delhi";
+  return value && Object.hasOwn(cityPresets,value) ? (value as CityKey) : "delhi";
 }
 
 function validDate(value?: string) {

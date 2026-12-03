@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "locale": "st",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.noCharge": {
+      "sourceSha256": "5ac31e92c99f2d543c254775add206b7b0a3a93d892d2a4d338e7732301ae786",
+      "text": "Lintlha tsa hao li tla netefatsoa pele. Ha ho tefo e bokelloang ka foromo ena.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.pagePrivacy": {
+      "sourceSha256": "49daf05d8da8e5cdbfa43a4eef96cc377d1b1847daafe246852cdfb4fb2adf1a",
+      "text": "Ha u qala ho lefa, lintlha tseo u li hlahlobileng li bolokoa e le lekunutu nako e sa feteng matsatsi a supileng, e le hore odara e ileng ea sitisoa e ka fumanoa hape. Lintlha tsena li tlosoa koping ea nakoana ha kopo ea tlaleho ea hao e etsoa.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.expiry": {
+      "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+      "text": "Netefatso e sebetsa metsotso e 20. Ha nako e felile, bula leqephe lena hape ’me u netefatse hape. Haeba chelete e ntšitsoe akhaonteng ea hao, sheba histori ea litefo pele.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://studyres.com/doc/7894910/the-sesotho-book---friends-of-lesotho?page=57",
+        "https://admin.opentran.net/pdf/upload/st-en.pdf#page=136"
+      ]
+    }
+  }
+}

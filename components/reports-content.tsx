@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { RazorpayCheckoutButton } from "@/components/razorpay-checkout-button";
 import { Section } from "@/components/section";
 import { useLanguage } from "@/components/language-provider";
+import {createPublicCopy,translateDisplayRecord} from "@/lib/localization/public-copy";
 import { manualReports } from "@/lib/manual-catalogue";
 import { getManualReportCheckout } from "@/lib/reports/checkout-catalogue";
 
@@ -17,10 +18,13 @@ import { automaticReportPublicPreview } from "@/lib/reports/public-preview";
 import { ReportComparison } from "@/components/report-comparison";
 import {reportSurfaceCopy} from "@/lib/reports/public-intake";
 export function ReportsContent({manualOfferings,automaticDelivery=false}:{automaticDelivery?:boolean;manualOfferings:Record<string,{pricePaise:number;deliveryDays:number|null;note:string}>}) {
-  const { locale } = useLanguage();
+  const { locale,preview,previewEnabled } = useLanguage();
+  const draftDisplay=Boolean(preview)||(previewEnabled&&locale==="hinglish");
+  const {tx}=createPublicCopy(locale,preview,previewEnabled);
+  const baseLocale=draftDisplay?"en":locale;
   const [comparisonHydrated,setComparisonHydrated]=useState(false);
   useEffect(()=>setComparisonHydrated(true),[]);
-  const labels = reportLabels(locale),surface=reportSurfaceCopy[locale];
+  const labels = translateDisplayRecord(reportLabels(baseLocale),tx),surface=translateDisplayRecord(reportSurfaceCopy[baseLocale],tx);
 
   return (
     <div className="min-h-screen bg-[#fffbf5] text-[#372630]">
@@ -34,7 +38,7 @@ export function ReportsContent({manualOfferings,automaticDelivery=false}:{automa
           <a href="#report-information">{surface.how}</a>
         </div>
         <details className="mt-2 rounded-xl border border-[#e7d8be] bg-white px-3 py-2 sm:px-4" id="compare-reports" data-hydrated={comparisonHydrated ? "true" : "false"}>
-          <summary tabIndex={0} className="min-h-10 cursor-pointer py-2 text-sm font-semibold text-[#70283d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{locale === "hi" ? "अधिकतम तीन रिपोर्ट की तुलना करें" : locale==="hinglish"?"Teen reports tak compare karein":"Compare up to three reports"}</summary>
+          <summary tabIndex={0} className="min-h-10 cursor-pointer py-2 text-sm font-semibold text-[#70283d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">{draftDisplay?tx("Compare up to three reports"):locale === "hi" ? "अधिकतम तीन रिपोर्ट की तुलना करें" : locale==="hinglish"?"Teen reports tak compare karein":"Compare up to three reports"}</summary>
           <ReportComparison/>
         </details>
         <div id="report-catalogue" className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -56,7 +60,7 @@ export function ReportsContent({manualOfferings,automaticDelivery=false}:{automa
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#b8862e]">{report.category}</p>
-                      <h2 className="mt-2 font-cinzel text-2xl font-bold text-[#372630]">{report.name[locale]}</h2>
+                      <h2 className="mt-2 font-cinzel text-2xl font-bold text-[#372630]">{draftDisplay?tx(report.name.en):report.name[locale]}</h2>
                     </div>
                     <FileText className="h-5 w-5 shrink-0 text-[#b8862e]" />
                   </div>
@@ -70,7 +74,7 @@ export function ReportsContent({manualOfferings,automaticDelivery=false}:{automa
                     {checkout?.price ?? formattedManualPrice ?? labels.manualReview}
                   </p>
                   <p className="mt-2 text-xs text-[#6b7280]">{checkout ? labels.secureCheckout :
-                      manualPrice ? "We will confirm the service fee before you pay." :
+                      manualPrice ? tx("We will confirm the service fee before you pay.") :
                       labels.manualWorkflow}</p>
                   <div className="mt-auto grid gap-2 pt-5 sm:grid-cols-2">
                     <Button variant="outline" asChild className="border-[#d8af66] bg-white text-[#372630]"><Link href={`/reports/${report.slug}`}>{labels.viewDetails}</Link></Button>
@@ -146,7 +150,7 @@ function reportLabels(locale: "en" | "hi" | "hinglish") {
     return {
       eyebrow: "Premium Astrology Reports",
       title: "प्रीमियम ज्योतिष रिपोर्ट",
-      subtitle: "सभी 15 रिपोर्टों की कीमत पहले से दिखाई गई है। जन्म विवरण की जाँच के बाद ही सुरक्षित Razorpay भुगतान करें।",
+      subtitle: "15 व्यक्तिगत रिपोर्टों के विषयों की तुलना करें। भुगतान से पहले अपना जन्म विवरण और चुनी हुई रिपोर्ट का शुल्क जाँचें।",
       exploreReports: "रिपोर्ट देखें",
       contactSupport: "सपोर्ट से संपर्क करें",
       deliveryTitle: "सुरक्षित और स्पष्ट workflow",
@@ -158,7 +162,7 @@ function reportLabels(locale: "en" | "hi" | "hinglish") {
       pay: "विवरण जाँचें",
       requestReview: "शुल्क पूछें",
       stepOneTitle: "1. सही report चुनें",
-      stepOneCopy: "सभी प्रकाशित रिपोर्टों की एकमुश्त कीमत checkout से पहले स्पष्ट दिखाई देती है।",
+      stepOneCopy: "रिपोर्ट की सूची में शुल्क देखें। यदि शुल्क की पुष्टि अभी बाकी है, तो भुगतान से पहले उसका अनुमान माँगें।",
       stepTwoTitle: "2. सुरक्षित details दें",
       stepTwoCopy: "भुगतान शुरू करने से पहले सटीक जन्म स्थान, तिथि, समय और प्रश्न की जाँच करें।",
       stepThreeTitle: "3. वास्तविक delivery",
@@ -172,7 +176,7 @@ function reportLabels(locale: "en" | "hi" | "hinglish") {
     return {
       eyebrow: "Premium Astrology Reports",
       title: "Premium Astrology Reports",
-      subtitle: "Sabhi 15 reports ke fixed prices listed hain. Pehle birth details validate karein, phir secure Razorpay checkout se pay karein.",
+      subtitle: "15 personalized reports ke topics compare karein. Payment se pehle apni birth details aur chuni hui report ki fee check karein.",
       exploreReports: "Explore Reports",
       contactSupport: "Contact Support",
       deliveryTitle: "Secure aur clear workflow",
@@ -184,7 +188,7 @@ function reportLabels(locale: "en" | "hi" | "hinglish") {
       pay: "Validate details",
       requestReview: "Get a quote",
       stepOneTitle: "1. Sahi report choose karein",
-      stepOneCopy: "Sabhi published reports me exact one-time price checkout se pehle dikhta hai.",
+      stepOneCopy: "Report listing mein fee dekhein. Agar fee confirm nahi hui hai, to payment se pehle quote maangein.",
       stepTwoTitle: "2. Secure details submit karein",
       stepTwoCopy: "Payment se pehle accurate birth place, date, time aur concern validate karein.",
       stepThreeTitle: "3. Real delivery",
@@ -197,7 +201,7 @@ function reportLabels(locale: "en" | "hi" | "hinglish") {
   return {
     eyebrow: "Premium Astrology Reports",
     title: "Premium Astrology Reports",
-    subtitle: "Choose from 15 clearly priced personalized reports. Validate your birth details first, then pay securely through the single Razorpay checkout.",
+    subtitle: "Compare 15 personalized report topics. Check your birth details and the fee for your chosen report before paying.",
     exploreReports: "Explore Reports",
     contactSupport: "Contact Support",
     deliveryTitle: "A secure, transparent workflow",
@@ -209,7 +213,7 @@ function reportLabels(locale: "en" | "hi" | "hinglish") {
     pay: "Validate details",
     requestReview: "Get a quote",
     stepOneTitle: "1. Choose the right report",
-    stepOneCopy: "All published reports show their exact one-time payable price before secure checkout.",
+    stepOneCopy: "Check the fee on the report listing. If the fee needs confirmation, request a quote before paying.",
     stepTwoTitle: "2. Submit secure details",
     stepTwoCopy: "Enter and validate accurate birth place, date, time and concern before starting payment.",
     stepThreeTitle: "3. Receive a real deliverable",

@@ -1,0 +1,971 @@
+{
+  "schemaVersion": 1,
+  "locale": "hinglish",
+  "sourceCommit": "971cc3a8657ec7a62641b0fc3e4ed045e764117e",
+  "corpusSha256": "3fe0571b76365e372ac65cd78a7a82eb93e46b69c086fecd7bc034bdf32ba19c",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "method": "Individually enumerated exact script-shared names, acronyms, transliterated Indian astrology terms and non-linguistic layout glyphs. Each term is attached only to the named source ID with the exact source text hash.",
+  "entries": {
+    "authored.70fe9a56644a49e3e43bccb694cbafc3": {
+      "sourceSha256": "a908dd1c19d31db80a96610eda3649909b921894bb446228c51246aa18331d58",
+      "text": "Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "authored.99375ab5ac6a17dfd5c1e5ed735fd52b": {
+      "sourceSha256": "a908dd1c19d31db80a96610eda3649909b921894bb446228c51246aa18331d58",
+      "text": "Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "authored.c133181d435955887a92c50afc8afe56": {
+      "sourceSha256": "a908dd1c19d31db80a96610eda3649909b921894bb446228c51246aa18331d58",
+      "text": "Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "core.panchang": {
+      "sourceSha256": "a908dd1c19d31db80a96610eda3649909b921894bb446228c51246aa18331d58",
+      "text": "Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "dictionary.navPanchang": {
+      "sourceSha256": "a908dd1c19d31db80a96610eda3649909b921894bb446228c51246aa18331d58",
+      "text": "Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "dictionary.panchangWord": {
+      "sourceSha256": "a908dd1c19d31db80a96610eda3649909b921894bb446228c51246aa18331d58",
+      "text": "Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.panchang": {
+      "sourceSha256": "a908dd1c19d31db80a96610eda3649909b921894bb446228c51246aa18331d58",
+      "text": "Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliServer.panchang": {
+      "sourceSha256": "a908dd1c19d31db80a96610eda3649909b921894bb446228c51246aa18331d58",
+      "text": "Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "public.a908dd1c19d31db80a96610eda364990": {
+      "sourceSha256": "a908dd1c19d31db80a96610eda3649909b921894bb446228c51246aa18331d58",
+      "text": "Panchang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "authored.2dd51163cab0b8a66f57cd3c90c92280": {
+      "sourceSha256": "8de63a47717238f97c8d3407f86bd0391ff5538b11ff7963be05fce1f599abcf",
+      "text": "Nakshatra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "authored.a3eac58c9644bff9601d44621e3cdc9a": {
+      "sourceSha256": "8de63a47717238f97c8d3407f86bd0391ff5538b11ff7963be05fce1f599abcf",
+      "text": "Nakshatra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "dictionary.nakshatra": {
+      "sourceSha256": "8de63a47717238f97c8d3407f86bd0391ff5538b11ff7963be05fce1f599abcf",
+      "text": "Nakshatra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.labelNakshatra": {
+      "sourceSha256": "8de63a47717238f97c8d3407f86bd0391ff5538b11ff7963be05fce1f599abcf",
+      "text": "Nakshatra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliClient.nakshatra": {
+      "sourceSha256": "8de63a47717238f97c8d3407f86bd0391ff5538b11ff7963be05fce1f599abcf",
+      "text": "Nakshatra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliServer.nakshatra": {
+      "sourceSha256": "8de63a47717238f97c8d3407f86bd0391ff5538b11ff7963be05fce1f599abcf",
+      "text": "Nakshatra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "public.8de63a47717238f97c8d3407f86bd039": {
+      "sourceSha256": "8de63a47717238f97c8d3407f86bd0391ff5538b11ff7963be05fce1f599abcf",
+      "text": "Nakshatra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "dictionary.tithi": {
+      "sourceSha256": "15a8bdfc234e160c3ad8a70fcd7ae40d9edaff701a4432e8b8b19b2d1a0e5896",
+      "text": "Tithi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.labelTithi": {
+      "sourceSha256": "15a8bdfc234e160c3ad8a70fcd7ae40d9edaff701a4432e8b8b19b2d1a0e5896",
+      "text": "Tithi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliClient.tithi": {
+      "sourceSha256": "15a8bdfc234e160c3ad8a70fcd7ae40d9edaff701a4432e8b8b19b2d1a0e5896",
+      "text": "Tithi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliServer.tithi": {
+      "sourceSha256": "15a8bdfc234e160c3ad8a70fcd7ae40d9edaff701a4432e8b8b19b2d1a0e5896",
+      "text": "Tithi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "public.15a8bdfc234e160c3ad8a70fcd7ae40d": {
+      "sourceSha256": "15a8bdfc234e160c3ad8a70fcd7ae40d9edaff701a4432e8b8b19b2d1a0e5896",
+      "text": "Tithi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "authored.a6ea39b6a394cc1909041576069d5d4e": {
+      "sourceSha256": "545cb75b8461e71d56e211723bc8fef5beaffe5033603b6bb22dbe479f56462a",
+      "text": "Tarot",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "dictionary.navTarot": {
+      "sourceSha256": "545cb75b8461e71d56e211723bc8fef5beaffe5033603b6bb22dbe479f56462a",
+      "text": "Tarot",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "dictionary.tarot": {
+      "sourceSha256": "545cb75b8461e71d56e211723bc8fef5beaffe5033603b6bb22dbe479f56462a",
+      "text": "Tarot",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "dictionary.tarotWord": {
+      "sourceSha256": "545cb75b8461e71d56e211723bc8fef5beaffe5033603b6bb22dbe479f56462a",
+      "text": "Tarot",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.accountExplore.545cb75b8461e71d56e211723bc8fef5beaffe5033603b6bb22dbe479f56462a": {
+      "sourceSha256": "545cb75b8461e71d56e211723bc8fef5beaffe5033603b6bb22dbe479f56462a",
+      "text": "Tarot",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "public.545cb75b8461e71d56e211723bc8fef5": {
+      "sourceSha256": "545cb75b8461e71d56e211723bc8fef5beaffe5033603b6bb22dbe479f56462a",
+      "text": "Tarot",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.labelVaar": {
+      "sourceSha256": "7e187e1083778ff1ce153d2d1b92706651fb01e01ca3b93d45fd6f911aba17d0",
+      "text": "Vaar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliClient.vaar": {
+      "sourceSha256": "7e187e1083778ff1ce153d2d1b92706651fb01e01ca3b93d45fd6f911aba17d0",
+      "text": "Vaar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "public.7e187e1083778ff1ce153d2d1b927066": {
+      "sourceSha256": "7e187e1083778ff1ce153d2d1b92706651fb01e01ca3b93d45fd6f911aba17d0",
+      "text": "Vaar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "authored.36d1167d62ef2635ea4346c27bbaa424": {
+      "sourceSha256": "35c10997ff0b3c3782e203a00888368d8f9aa7de719ea65e5b540b0a7796f8a5",
+      "text": "Lagna",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "dictionary.lagna": {
+      "sourceSha256": "35c10997ff0b3c3782e203a00888368d8f9aa7de719ea65e5b540b0a7796f8a5",
+      "text": "Lagna",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliClient.lagna": {
+      "sourceSha256": "35c10997ff0b3c3782e203a00888368d8f9aa7de719ea65e5b540b0a7796f8a5",
+      "text": "Lagna",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliServer.lagna": {
+      "sourceSha256": "35c10997ff0b3c3782e203a00888368d8f9aa7de719ea65e5b540b0a7796f8a5",
+      "text": "Lagna",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "authored.6a530e4b8fb8606ed508ad10b8f375d6": {
+      "sourceSha256": "b8fe10f6162fea2aaeb6869210bb60972e64fec5d4d3669aa87cc1f266ef6364",
+      "text": "Puja",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "core.puja": {
+      "sourceSha256": "b8fe10f6162fea2aaeb6869210bb60972e64fec5d4d3669aa87cc1f266ef6364",
+      "text": "Puja",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "email.pujaTransaction.topic": {
+      "sourceSha256": "b8fe10f6162fea2aaeb6869210bb60972e64fec5d4d3669aa87cc1f266ef6364",
+      "text": "Puja",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.accountExplore.b8fe10f6162fea2aaeb6869210bb60972e64fec5d4d3669aa87cc1f266ef6364": {
+      "sourceSha256": "b8fe10f6162fea2aaeb6869210bb60972e64fec5d4d3669aa87cc1f266ef6364",
+      "text": "Puja",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "dictionary.karan": {
+      "sourceSha256": "5c5b6fa21080a9aa87ff8eaa32f3e765937b70d069e6b3bca553b16553b2f672",
+      "text": "Karan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliClient.karan": {
+      "sourceSha256": "5c5b6fa21080a9aa87ff8eaa32f3e765937b70d069e6b3bca553b16553b2f672",
+      "text": "Karan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliServer.karan": {
+      "sourceSha256": "5c5b6fa21080a9aa87ff8eaa32f3e765937b70d069e6b3bca553b16553b2f672",
+      "text": "Karan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "dictionary.paksha": {
+      "sourceSha256": "3efce6b8a412e22f5595ce1fc18e464f7a1e82fd64b8ab12e470ffd20af564fa",
+      "text": "Paksha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliClient.paksha": {
+      "sourceSha256": "3efce6b8a412e22f5595ce1fc18e464f7a1e82fd64b8ab12e470ffd20af564fa",
+      "text": "Paksha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliServer.paksha": {
+      "sourceSha256": "3efce6b8a412e22f5595ce1fc18e464f7a1e82fd64b8ab12e470ffd20af564fa",
+      "text": "Paksha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "authored.46bd1f8e9c13536e3de12ea4c0b2fa51": {
+      "sourceSha256": "c31f11d753b8ebf32a2f577a6cf70d3579b3325fb6ff800778218d54e710279b",
+      "text": "Naksharix",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "BRAND_OR_LANGUAGE_IDENTIFIER"
+    },
+    "authored.da4c697c8524ed5d0b3095f1b3a1cc12": {
+      "sourceSha256": "c31f11d753b8ebf32a2f577a6cf70d3579b3325fb6ff800778218d54e710279b",
+      "text": "Naksharix",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "BRAND_OR_LANGUAGE_IDENTIFIER"
+    },
+    "dictionary.dashas": {
+      "sourceSha256": "cf489a5852ac30e6e86a976184601e58c93714d6f04f5d831d4886fd17553303",
+      "text": "Vimshottari Dasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "dictionary.vimshottariDasha": {
+      "sourceSha256": "cf489a5852ac30e6e86a976184601e58c93714d6f04f5d831d4886fd17553303",
+      "text": "Vimshottari Dasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.accountExplore.467d3ef23ce11acec83fecb0c76c6c067ea854cc799725db2eb80a29b221050c": {
+      "sourceSha256": "467d3ef23ce11acec83fecb0c76c6c067ea854cc799725db2eb80a29b221050c",
+      "text": "Hinglish",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "BRAND_OR_LANGUAGE_IDENTIFIER"
+    },
+    "package.customer.hinglish": {
+      "sourceSha256": "467d3ef23ce11acec83fecb0c76c6c067ea854cc799725db2eb80a29b221050c",
+      "text": "Hinglish",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "BRAND_OR_LANGUAGE_IDENTIFIER"
+    },
+    "mobile.shell.muhurta2": {
+      "sourceSha256": "ddc185a502f2216112a1ac7cae0af29a850d3a81497b659c7c3189c3149e665c",
+      "text": "Yamaganda",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "public.ddc185a502f2216112a1ac7cae0af29a": {
+      "sourceSha256": "ddc185a502f2216112a1ac7cae0af29a850d3a81497b659c7c3189c3149e665c",
+      "text": "Yamaganda",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "admin.fulfilment.gotra": {
+      "sourceSha256": "6eb104f128e74aef82176e8dd01b4d6a9301e20e3bbbfed39748dddbac520593",
+      "text": "Gotra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "authored.655e47d2518fdac60175c01fd762669e": {
+      "sourceSha256": "e9e722c3e7fa949460af2764a8c4b9eaab82f3b82e6969860c7e70f9a65f54e8",
+      "text": "Sydney, Australia",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "GEOGRAPHICAL_PROPER_NAME"
+    },
+    "authored.f15639750bcf6cf812d2594173b75fc6": {
+      "sourceSha256": "e1ecd442d6c04f69094f3eb41f21701188d73263fbfbd11f45a4bf251747199f",
+      "text": "Naksharix.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "BRAND_OR_LANGUAGE_IDENTIFIER"
+    },
+    "consultation.booking.timeZone": {
+      "sourceSha256": "3ac483217e193455ea2c71273634dabf702ed46c9b82c475e154aa5c7c99d829",
+      "text": "IST",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "BRAND_OR_LANGUAGE_IDENTIFIER"
+    },
+    "dictionary.navLoShu": {
+      "sourceSha256": "15bccd83c64d341b12f76c421fd29d08f2e091b1a069ad696ebaff26e5e4cd45",
+      "text": "Lo Shu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "dictionary.vip": {
+      "sourceSha256": "986e2890737d7abe583e75e30c3d93b1a209289aee87e4a8a46af45394e4095f",
+      "text": "VIP",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "BRAND_OR_LANGUAGE_IDENTIFIER"
+    },
+    "mobile.accountExplore.909453c008c3e766679ee5fda1bc84a6bbf0cae73936a80613413a140f3084a9": {
+      "sourceSha256": "909453c008c3e766679ee5fda1bc84a6bbf0cae73936a80613413a140f3084a9",
+      "text": "Devi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.accountExplore.be0cfdb94b5bf4295744420d95382b0e447528d4beed967c9dd4eb17b84098fb": {
+      "sourceSha256": "be0cfdb94b5bf4295744420d95382b0e447528d4beed967c9dd4eb17b84098fb",
+      "text": "Homa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.accountExplore.c7a8446568750cd6061883e6ac650d7f0852488c285a9bedeb50f239e828f4be": {
+      "sourceSha256": "c7a8446568750cd6061883e6ac650d7f0852488c285a9bedeb50f239e828f4be",
+      "text": "Vishnu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.labelBengaluru": {
+      "sourceSha256": "282f96b099630502f8bb5033849c69982dd147015853061ed938c2a254fd8dcf",
+      "text": "Bengaluru",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "GEOGRAPHICAL_PROPER_NAME"
+    },
+    "mobile.shell.labelBhopal": {
+      "sourceSha256": "4c64978b2f6bc313b64c6a0aa0b453c40e4ccc364e3d08902f071dd435588c67",
+      "text": "Bhopal",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "GEOGRAPHICAL_PROPER_NAME"
+    },
+    "mobile.shell.labelChennai": {
+      "sourceSha256": "7b7f15f9ffbeb905caaee265ac39d267d0512ab5333f2fa25d523204af13c5a6",
+      "text": "Chennai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "GEOGRAPHICAL_PROPER_NAME"
+    },
+    "mobile.shell.labelKolkata": {
+      "sourceSha256": "cde7276e7bb8fe013aabe5c66fe102b16a54f469f4e7c8d14132fa1c2362b328",
+      "text": "Kolkata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "GEOGRAPHICAL_PROPER_NAME"
+    },
+    "mobile.shell.labelMumbai": {
+      "sourceSha256": "9f2ba6981e36ea0fca6c16f42e6413d788d2a7499b8b7f418c5d76f12d191f02",
+      "text": "Mumbai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "GEOGRAPHICAL_PROPER_NAME"
+    },
+    "mobile.shell.repeatingKaranas0": {
+      "sourceSha256": "06040b407e906b96cb3c1c00e5c9ef12f2e30e452b1c46600baa1f3a81e08f58",
+      "text": "Bava",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.repeatingKaranas1": {
+      "sourceSha256": "620c57326cbb01fe7521f0db69607b3571aa6b992830ea98ca9ec0b319d4f855",
+      "text": "Balava",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.repeatingKaranas2": {
+      "sourceSha256": "f9a253c78fc9fdf10c5cabec142d4ea709f8a0a65200ef4a9fb080b806720223",
+      "text": "Kaulava",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.repeatingKaranas3": {
+      "sourceSha256": "e3a3a8e575c400032f2b7d053edc8af73104edd8ea8329fddd6c40069f283c60",
+      "text": "Taitila",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.repeatingKaranas4": {
+      "sourceSha256": "cd6f50ff5c453d6ac60418a2c12f7d8a1f3cc08ae95219f986b7698d64ca66e7",
+      "text": "Garaja",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.repeatingKaranas5": {
+      "sourceSha256": "dc994c35b3e42e02acd166e3601e57120821200ee7d29b253cff4f45d184ca67",
+      "text": "Vanija",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.repeatingKaranas6": {
+      "sourceSha256": "63f18a74c925f7dc66cf00f6570f23587e6ccc589a74b38c1ff99f55b8a03f14",
+      "text": "Vishti",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star0": {
+      "sourceSha256": "7be8aa3d91e8a4a36b03e581b5ab899a3ee5421a2020fb781560c24869c15793",
+      "text": "Ashwini",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star1": {
+      "sourceSha256": "58b5d8c0cb3a96b20ec1ed3dadcfa5b8d6260f1b461e0d726f25df8064b7d722",
+      "text": "Bharani",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star10": {
+      "sourceSha256": "dd7ff7681c7d193439a630255a20e288299c361bf9f72a4f660896db76fa2b51",
+      "text": "Purva Phalguni",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star11": {
+      "sourceSha256": "156771e3e2761911bb55a88e5aae69afc5993880176002a732542f1875a4084b",
+      "text": "Uttara Phalguni",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star12": {
+      "sourceSha256": "3c83e355810781839bb102092e5c96eb57f5217c0dcb9f617e44b011a952740e",
+      "text": "Hasta",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star13": {
+      "sourceSha256": "2083e34e124b5ed0bf99a9969b9661cc1c263366749319f4504e2eeda5a10d58",
+      "text": "Chitra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star14": {
+      "sourceSha256": "1974ecc3151edc86d7a121a9aa8abeeced58ab94ac280688a3e1def92064a60a",
+      "text": "Swati",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star15": {
+      "sourceSha256": "ca04671c698a6220cc3169d088b40eab4ebcb83794c2697fa823a5b66664b3a5",
+      "text": "Vishakha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star16": {
+      "sourceSha256": "8116ac8579e2b935159d884ab54688d7f54805c962d34ae6b9e55fa2d75de63e",
+      "text": "Anuradha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star17": {
+      "sourceSha256": "3e9dfb8df5557c896d10edd51d10247b856796840741e1bb6ecbfe836d333320",
+      "text": "Jyeshtha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star18": {
+      "sourceSha256": "d65493922094a3ea7b7e60f3243e89697808d06e8f9327f31072f6ef3fb9477a",
+      "text": "Mula",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star19": {
+      "sourceSha256": "00b6f83b795099b652c438976ef23b080d7225d6c5ad4dfefe6ea7592402200f",
+      "text": "Purva Ashadha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star2": {
+      "sourceSha256": "02fa79b4754463cd10768712a3328ca5905f9dd2484e4618a380b3cf6dd148f6",
+      "text": "Krittika",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star20": {
+      "sourceSha256": "aa5c8ea1629cd532ed87d27084afa9a196e39f5abb7d3f7fc629342f04451242",
+      "text": "Uttara Ashadha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star21": {
+      "sourceSha256": "66cc65e87bfb7f7edda1ce529ecfa445efdde75810c79ddbb17522e1c8e95d26",
+      "text": "Shravana",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star22": {
+      "sourceSha256": "742377c4f0ad7091862fc2d1d343f6e0389be687cf91a371f88acf8e0ca68e36",
+      "text": "Dhanishta",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star23": {
+      "sourceSha256": "416d56f2a0f3f8b2542d10b3759a657c7c2285b3b46e4fb648200088c3c00bcb",
+      "text": "Shatabhisha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star24": {
+      "sourceSha256": "373266900ec1c26785985a9c24761d75ff50881829efa284d8fc64f9d7c598ef",
+      "text": "Purva Bhadrapada",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star25": {
+      "sourceSha256": "689c60cddd2880d9a23f85f5c74bab12a3ec426576876e7c904c71cf12aca3e6",
+      "text": "Uttara Bhadrapada",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star26": {
+      "sourceSha256": "2dddc1331eb06ac6c9fd19f8f8f2b139ba5c1126a91bcfb30e8b632e18417203",
+      "text": "Revati",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star3": {
+      "sourceSha256": "e797523c820d89152b169e8fa3cae9139c329adaa1bfb873f5dd2000abfe2146",
+      "text": "Rohini",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star4": {
+      "sourceSha256": "ba3797499df332de66d9bcb6b79a7e5c5a410b9cebcd0e772aaa28092361711d",
+      "text": "Mrigashira",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star5": {
+      "sourceSha256": "7f2dfd115f9e4a4f16e68cf91f266c8adeb2b902c4e9b61ee5e022b8df754116",
+      "text": "Ardra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star6": {
+      "sourceSha256": "994bb0865905eb367a9ace25e1970206297b9489e4e085a8821272b8a594b711",
+      "text": "Punarvasu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star7": {
+      "sourceSha256": "b7309a82c610ed24fb5fd70153290a2ffbe196fa2911cb7a1017d638d09bab31",
+      "text": "Pushya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star8": {
+      "sourceSha256": "9ac66fe4ab1c8623cda1460a159e0946c4ac5d58970203aee5b26ba3f9260ed8",
+      "text": "Ashlesha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.star9": {
+      "sourceSha256": "0d0e99af8de855080e96eb9c3ff337dea61cef4a84829ffd580dfe59b092a3ac",
+      "text": "Magha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.termChatushpada": {
+      "sourceSha256": "ac2a86a74ed498796642c87f531968ce53d0731c6bd0638a5cdb14b5658572b3",
+      "text": "Chatushpada",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.termKimstughna": {
+      "sourceSha256": "2a384484f951c23dba2820aa03951d03ed15d3d6e55e425e2bff881d28f921ea",
+      "text": "Kimstughna",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.termKrishnaPaksha": {
+      "sourceSha256": "65d24930271eeb69cdd63ca0f569b8ec1ed3eb5404477fc6b3e96942a87106e6",
+      "text": "Krishna Paksha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.termNaga": {
+      "sourceSha256": "0e6166a9a60567038d721b493eabe82705c3eeaa67295049769104df34f70be8",
+      "text": "Naga",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.termShakuni": {
+      "sourceSha256": "e606036c24cf73f31de1b73edddf27a99cb10005cedf7fb65695df53db4d0d89",
+      "text": "Shakuni",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.termShuklaPaksha": {
+      "sourceSha256": "19ba48b6e76af1b1d862ba1c820e3217b600846ee799c0c883f9b366b4d68c8c",
+      "text": "Shukla Paksha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis0": {
+      "sourceSha256": "c087bd52b646c5a2eec3850d01eddba74bf26cfe4d83d1863bdad41d8e31a439",
+      "text": "Pratipada",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis1": {
+      "sourceSha256": "998292f7e77a8cc141fefc06028ba8a5be358e3c8239ea6d635fc2ac13ae93d9",
+      "text": "Dwitiya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis10": {
+      "sourceSha256": "cec1dd4f3a1418f20d2920afc932dc3f69b178af0cbe853dd176cca866f81bff",
+      "text": "Ekadashi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis11": {
+      "sourceSha256": "4ed06e1c592c4783832c0d3985a36023482b77bcc051c19f9e4ab9a87281f74a",
+      "text": "Dwadashi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis12": {
+      "sourceSha256": "ba6f8c87aef1b03a578ee6e9e6874ee86ff5e3075d741903815a68617ec96fe6",
+      "text": "Trayodashi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis13": {
+      "sourceSha256": "00c3c7eab28f792f031f006fa50359cf3a1013db822bfc63d00060dc1128abb3",
+      "text": "Chaturdashi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis14": {
+      "sourceSha256": "d4513e31f8c53d03c7b9c033967199926b7bde119e7dce80148bb449d35e7dcd",
+      "text": "Purnima",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis15": {
+      "sourceSha256": "45d6a26e86f56716317305eb8c059d17b5b5af266a69f1ceafb65dae50572862",
+      "text": "Amavasya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis2": {
+      "sourceSha256": "b85666689b73bac4b6b0b33b8fce51e84cdd882fe3aff38d5b33d186cab79229",
+      "text": "Tritiya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis3": {
+      "sourceSha256": "fec49c7eec7b5e637234ff3a9f6eb2c1c58ba4f804b1a10890be3e2153eeaa90",
+      "text": "Chaturthi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis4": {
+      "sourceSha256": "ac16d60355a3c7caba1c5fd9975c5082216736ffa6dd79f09d6c1fcefecd123f",
+      "text": "Panchami",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis5": {
+      "sourceSha256": "43e46caae8086bdf3d32d381bfc3e45e4881ab23c6e072966c46300187760647",
+      "text": "Shashthi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis6": {
+      "sourceSha256": "b1eb7cbc84f3d5c7ab60c23ca9c6c301f291c4800516257db161084c28abc039",
+      "text": "Saptami",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis7": {
+      "sourceSha256": "16ce4b35343632e4f531a4c3a66a9b42def987e41b9af3075a4071314aec69b5",
+      "text": "Ashtami",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis8": {
+      "sourceSha256": "7fb567b49376e41c4de194c749bdcc5232a15e813b2b47e48c43758e55c93c10",
+      "text": "Navami",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.tithis9": {
+      "sourceSha256": "565b41181eaaa3e65d7d56fe3916506bd2beaab3e9c7aa931b9bddab51d5a616",
+      "text": "Dashami",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas0": {
+      "sourceSha256": "a8e4df31bea897b622e4260857c601183b7290a398962f5402a0eab6747d32e5",
+      "text": "Vishkambha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas1": {
+      "sourceSha256": "95de8e658b7625d115e6190467b21a0779a7c87f40d8fe0d54076d24a87bab68",
+      "text": "Priti",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas10": {
+      "sourceSha256": "be9fecf2b3eb2cf1ca4578a13322a89c2a271b36a17020c730dd985d4ebdc117",
+      "text": "Vriddhi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas11": {
+      "sourceSha256": "3ab542e7337239c1f505ca48c2203cac8f264a66bf7d0fca476f36e8270981cd",
+      "text": "Dhruva",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas12": {
+      "sourceSha256": "8ae482b4b3b608fdf2d0094a32e0d0e2a761a9eae3716706b071be4297e275b7",
+      "text": "Vyaghata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas13": {
+      "sourceSha256": "43907a72e8fc5dde7af9b7b41060df19c0d5f2ae7e6a40c9a68c476d7b3ae0c1",
+      "text": "Harshana",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas14": {
+      "sourceSha256": "3c1ae69a9b2e531adadf0aa6d7ce39ad7e65bc99df185e265696b11b60f88fa9",
+      "text": "Vajra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas15": {
+      "sourceSha256": "8e4b467d493e300a1c74034d69b2b44c82611a084286679d31811e3f8b465528",
+      "text": "Siddhi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas16": {
+      "sourceSha256": "18e884296cf58435cab578d32ab2ba4863dc588a7cfcfbfd7dfebc62a4c64975",
+      "text": "Vyatipata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas17": {
+      "sourceSha256": "bbe2b71ac486e205e9987ff19c6c0773cc862a5d4e826b45651de8a54cc4191e",
+      "text": "Variyana",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas18": {
+      "sourceSha256": "59e177490ecce8f5c3e5c0feae8e8df7788e2da3064e698a5fbd3b0ad7675cc4",
+      "text": "Parigha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas2": {
+      "sourceSha256": "bc50299ec91c16ab164ae48e1581e542be7ff36cce1723ca38f9303b03f43cd8",
+      "text": "Ayushman",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas20": {
+      "sourceSha256": "ad1957c13ef225a8a9fb55e58523879c5eb5fe4bb9bfd9963d7ab7b48ef6573f",
+      "text": "Siddha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas21": {
+      "sourceSha256": "9a460ae6842e2ea3b5bd9b39d47b30e041e2b6c6cc3cb466d3b1d596bac79272",
+      "text": "Sadhya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas22": {
+      "sourceSha256": "63685a44bfd08d885a540fe62b47e4136b5a41ef21535a7bf7a40395cee3f63e",
+      "text": "Shubha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas23": {
+      "sourceSha256": "3a0a4c52fecfff95eb29af9685c712a09252fa47f905865d3bba9ce454dfdd30",
+      "text": "Shukla",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas24": {
+      "sourceSha256": "923d3de735b577bf3991a65b9f5e48b0011f1543d3ffa3e199ed0191508a9a68",
+      "text": "Brahma",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas25": {
+      "sourceSha256": "4cce8b25488a59b72f98b81b662eb92887f0e03b1705a05d6572f3dbd7d22094",
+      "text": "Indra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas26": {
+      "sourceSha256": "69ca004582049068cbc5b47cc90691da1aeaa47da70657f33644f9c6c009f549",
+      "text": "Vaidhriti",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas3": {
+      "sourceSha256": "83f606949e68854bcad9d160c043724f62357663cb63d66eca8a73902f29a559",
+      "text": "Saubhagya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas4": {
+      "sourceSha256": "53a8cb6b8debceb807da0ca3b3ee5d3ab4db5aff5bcce92dcb4cc803cfa94491",
+      "text": "Shobhana",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas5": {
+      "sourceSha256": "cb4d4454c9a9acf9d5f53188eac098bc41980e65cf3eb518bad8f3c747cd57f3",
+      "text": "Atiganda",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas6": {
+      "sourceSha256": "1f16a48928ee60106cb4a2d3d74ff6a6f82c4a85c464ea9454e279949d662cec",
+      "text": "Sukarma",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas7": {
+      "sourceSha256": "3912a5c466e3dff5639a89616f4eb9f2e4de20f50dde1842e0393aa1df64ffda",
+      "text": "Dhriti",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas8": {
+      "sourceSha256": "f86c984d4449f2cc66a5ee40c1d2aa63449d5bd9e75a264998b60fee5680539b",
+      "text": "Shoola",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "mobile.shell.yogas9": {
+      "sourceSha256": "ef1b2893290240fd315bdbabacc2f803790c6deafe786481be922a3f80965b3d",
+      "text": "Ganda",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliClient.antardasha": {
+      "sourceSha256": "7d3e70e5eab2935ec9068b5a5a1448be1b925bb02f52a5b4a7240b7d8d740312",
+      "text": "Antardasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliClient.gana": {
+      "sourceSha256": "2ba628ca608c6ed94ee65677a589fcc1cbfbf43a0e3cc96c8c890c631dba9fa8",
+      "text": "Gana",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliClient.mahadasha": {
+      "sourceSha256": "904b154d06119ff06e8fc15472dce6562c669474ca97a40e6a9cba6817101689",
+      "text": "Mahadasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliClient.nadi": {
+      "sourceSha256": "a99a14c9ba1c4dd0015ee37acfd4fb5db790c0c5de07943053b37bb7d40f0a9e",
+      "text": "Nadi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliClient.prastara": {
+      "sourceSha256": "c47cdf139249541877cfe5a50aac1df82ea792de9b1d5e953e67482e26abbbcb",
+      "text": "Prastara Ashtakavarga",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliClient.yoni": {
+      "sourceSha256": "9c241b370f68198d691acedbb59acccbac1f0685edb0794e5f3306e3c2dc2e6c",
+      "text": "Yoni",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "pdf.kundliServer.dash": {
+      "sourceSha256": "3973e022e93220f9212c18d0d0c543ae7c309e46640da93a4a0314de999f5112",
+      "text": "-",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "PRESERVED_LAYOUT_LITERAL"
+    },
+    "public.457224958f01162548a9395ecf71687a": {
+      "sourceSha256": "457224958f01162548a9395ecf71687aa1cf820493f55258ab877ee0626fdb21",
+      "text": "Mala",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "public.47328a7e595758b4537ec891c57181b4": {
+      "sourceSha256": "47328a7e595758b4537ec891c57181b4f2665991ce545b921ce220f352a76751",
+      "text": "5 Mukhi Rudraksha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "public.78283d2fb7dcb68dcab63494b33b2fde": {
+      "sourceSha256": "78283d2fb7dcb68dcab63494b33b2fdecf74e080fb945e93d8769ae51d62f22c",
+      "text": "Shri Yantra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "public.8a933dcb56f98c3d97f2ed3008a08711": {
+      "sourceSha256": "8a933dcb56f98c3d97f2ed3008a087117700844d4dbda16660accd6c8eb61c14",
+      "text": "Rudrabhishek",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    },
+    "public.aba904ea25e06fa30e8ea8d80258ac6c": {
+      "sourceSha256": "aba904ea25e06fa30e8ea8d80258ac6cea8cdfe9587f6590f0191a3450461326",
+      "text": "Rudraksha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "basis": "ESTABLISHED_TRANSLITERATED_TERM"
+    }
+  }
+}

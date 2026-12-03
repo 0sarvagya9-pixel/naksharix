@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "locale": "hr",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.membership.membershipTerms": {
+      "sourceSha256": "0a7c42e0e7872edbe9ba7e127b03be449068f221d1c449291caf4dfc46db303f",
+      "text": "Neiskorišteni krediti za članstvo istječu na kraju svakog razdoblja naplate. Postojeći jednokratni krediti ostaju odvojeni. Krediti se koriste samo kada odaberete način plaćenog odgovora. Primjenjuje se dnevna granica pokušaja. Davatelj usluga prikuplja buduće mjesečne naknade prema vašem ovlaštenom mandatu. Otkazajte ovdje ili kontaktirajte podršku; davatelj usluga mora potvrditi otkazivanje. Otkazivanje zaustavlja buduće naknade i ne vraća automatski već naplaćeni iznos.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.expiry": {
+      "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+      "text": "Provjera vrijedi 20 minuta. Ako istekne, ponovno učitajte ovu stranicu i ponovite provjeru. Ako je novac skinut s računa, prvo provjerite povijest plaćanja.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.widget.safety": {
+      "sourceSha256": "b7fc644fde63048ea9b842abf1e246a419574cbc121851fdde7ff1b36bfe09f2",
+      "text": "Smjernice umjetne inteligencije služe za osobno promišljanje. Ne predstavljaju zajamčena predviđanja ni stručni savjet. Ne dijelite osjetljive podatke.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

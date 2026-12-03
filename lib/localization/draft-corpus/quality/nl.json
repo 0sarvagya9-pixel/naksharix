@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "locale": "nl",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.pujaStatus.CANCELED": {
+      "sourceSha256": "6d4a07b5f428285fb217768c96fdb35c501f1fe7f31c5ecc14392f50367d9904",
+      "text": "Je puja-aanvraag is geannuleerd. Als je hebt betaald, controleer dan de status van de terugbetaling in je account en neem contact op met de klantenservice om de betalingsgegevens te laten controleren.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.completeAfterPayment": {
+      "sourceSha256": "dbe563e9a0e66176f595f47c6428d142bae37a72ccd43dc48eddf5e26f68d221",
+      "text": "Vul hieronder uw gegevens in en verifieer uw geregistreerde e-mailadres. Uw betaling is al geregistreerd; u hoeft niet opnieuw te betalen.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.birthTime": {
+      "sourceSha256": "4a72dd92c0aede0540eaf4620d1f695ed9ec33e828884a0d22a095a2b97689f3",
+      "text": "Geboortetijd",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": "https://www.nederlandwereldwijd.nl/kind-krijgen-buiten-nederland/geboorteakte"
+    },
+    "dictionary.timeOfBirth": {
+      "sourceSha256": "4a72dd92c0aede0540eaf4620d1f695ed9ec33e828884a0d22a095a2b97689f3",
+      "text": "Geboortetijd",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": "https://www.nederlandwereldwijd.nl/kind-krijgen-buiten-nederland/geboorteakte"
+    },
+    "pdf.kundliClient.timeOfBirth": {
+      "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+      "text": "Geboortetijd",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": "https://www.nederlandwereldwijd.nl/kind-krijgen-buiten-nederland/geboorteakte"
+    },
+    "pdf.kundliServer.tob": {
+      "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+      "text": "Geboortetijd",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": "https://www.nederlandwereldwijd.nl/kind-krijgen-buiten-nederland/geboorteakte"
+    },
+    "public.4a72dd92c0aede0540eaf4620d1f695e": {
+      "sourceSha256": "4a72dd92c0aede0540eaf4620d1f695ed9ec33e828884a0d22a095a2b97689f3",
+      "text": "Geboortetijd",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": "https://www.nederlandwereldwijd.nl/kind-krijgen-buiten-nederland/geboorteakte"
+    }
+  }
+}

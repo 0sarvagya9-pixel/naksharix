@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "locale": "rw",
+  "corpusSha256": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "sourceCommit": "2671cedd5cf3b3a00c04fac36ef154f9843dc135",
+  "method": "Direct native Gregorian calendar or name fields in CLDR 48. Exact source-bound candidate agrees with ICU 78.3 standalone use, after Unicode normalization and case folding.",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "sourceEvidence": {
+    "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+    "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+    "license": "Unicode-3.0",
+    "member": "common/main/rw.xml",
+    "memberSha256": "88fea847fb4a4e18591af476a84303a4a2dbd893b74553e6d34a30999e89ba61",
+    "selectorsByEnglish": {
+      "sunday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='sun']",
+      "monday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='mon']",
+      "tuesday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='tue']",
+      "wednesday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='wed']",
+      "thursday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='thu']",
+      "friday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='fri']",
+      "saturday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='sat']",
+      "hindi": "./localeDisplayNames/languages/language[@type='hi']",
+      "today": "./dates/fields/field[@type='day']/relative[@type='0']"
+    },
+    "matchingWikidataLabelsOrAliases": {
+      "sunday": {
+        "entity": "Q132",
+        "revision": 2575341017,
+        "matchingFields": [
+          "labels"
+        ]
+      }
+    },
+    "wikidataLicense": "CC0-1.0"
+  },
+  "entries": {
+    "mobile.shell.labelSunday": {
+      "sourceSha256": "873fef760e5d001ba0a843bf1846713fd92538699f323ef00d51f97a2ad2756c",
+      "text": "Ku cyumweru",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelMonday": {
+      "sourceSha256": "6a00dfc1dc867e8454c2c8856e1512d9bf02a76710e3411c0972aec886c76c61",
+      "text": "Kuwa mbere",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelTuesday": {
+      "sourceSha256": "7d8af1de1262f150187d5938bf649d6c35726970685f916d1ec6392a801b9762",
+      "text": "Kuwa kabiri",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelWednesday": {
+      "sourceSha256": "c0a6cc829cd08735294765c75938a7da2b0f222d52e98bff13cb237cd99deaac",
+      "text": "Kuwa gatatu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.thursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "Kuwa kane",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelThursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "Kuwa kane",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelFriday": {
+      "sourceSha256": "e21f3f372a46d4be7b49f6809fc91baefeadae004af06485518e124a142c0271",
+      "text": "Kuwa gatanu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelSaturday": {
+      "sourceSha256": "dbe35c7363c2f7ec747b902fb240907fc58ae00b98f107be2d4c7b9cd7f6226e",
+      "text": "Kuwa gatandatu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.hindi": {
+      "sourceSha256": "63c2dc51d089559ce10804e8184e2a80b717548fd33930b780214b2997c034cf",
+      "text": "Igihindi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.accountExplore.63c2dc51d089559ce10804e8184e2a80b717548fd33930b780214b2997c034cf": {
+      "sourceSha256": "63c2dc51d089559ce10804e8184e2a80b717548fd33930b780214b2997c034cf",
+      "text": "Igihindi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.customer.hindi": {
+      "sourceSha256": "63c2dc51d089559ce10804e8184e2a80b717548fd33930b780214b2997c034cf",
+      "text": "Igihindi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.today": {
+      "sourceSha256": "2b065c7c9ce466e5ebcad757987d5d660ee4c9ea708bc62c43444b53334738ba",
+      "text": "uyu munsi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

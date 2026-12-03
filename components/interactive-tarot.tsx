@@ -9,20 +9,15 @@ import { Textarea } from "@/components/ui/textarea";
 import { secureFetch } from "@/lib/security/csrf";
 import { useLanguage } from "@/components/language-provider";
 import { errorClass, isBlank, scrollToFirstError } from "@/lib/form-validation";
+import { publicTarotSpreads } from "@/lib/astrology/tarot-spreads";
 
 type TarotCard = { name?: string; position?: string; reversed?: boolean };
 type TarotReading = { spread?: string; question?: string; cards?: TarotCard[]; interpretation?: string };
 type Stage = "setup" | "shuffled" | "drawn" | "revealed";
 
-const spreads = [
-  { id: "three-card", label: "Past / Present / Future", positions: ["Past", "Present", "Future"] },
-  { id: "love", label: "Love Clarity", positions: ["Heart", "Block", "Guidance"] },
-  { id: "career", label: "Career Path", positions: ["Current", "Challenge", "Next Step"] }
-];
-
 export function InteractiveTarot() {
   const { apiLocale, requiredMessage, tr } = useLanguage();
-  const [spread, setSpread] = useState(spreads[0]);
+  const [spread, setSpread] = useState<(typeof publicTarotSpreads)[number]>(publicTarotSpreads[0]);
   const [question, setQuestion] = useState("");
   const [stage, setStage] = useState<Stage>("setup");
   const [reading, setReading] = useState<TarotReading | null>(null);
@@ -79,10 +74,11 @@ export function InteractiveTarot() {
             <p className="mt-3 text-sm leading-6 text-[rgba(255,255,255,0.70)]">{tr("tarotIntro")}</p>
           </div>
           <div className="grid gap-3">
-            {spreads.map((item) => (
+            {publicTarotSpreads.map((item) => (
               <button
                 key={item.id}
                 type="button"
+                aria-pressed={spread.id === item.id}
                 onClick={() => { setSpread(item); setStage("setup"); setReading(null); }}
                 className={`rounded-lg border p-4 text-left transition ${
                   spread.id === item.id
@@ -90,14 +86,14 @@ export function InteractiveTarot() {
                     : "border-[rgba(255,255,255,0.18)] bg-[rgba(8,14,30,0.56)] text-[rgba(255,255,255,0.80)] hover:border-[#f2c56b]/55 hover:bg-[rgba(8,14,30,0.78)]"
                 }`}
               >
-                <span className="font-cinzel font-bold">{tr(spreadLabelKey(item.id))}</span>
+                <span className="font-cinzel font-bold">{tr(item.labelKey)}</span>
                 <span className="mt-1 block text-xs text-[rgba(255,255,255,0.60)]">{item.positions.map((position) => tr(positionKey(position))).join(" | ")}</span>
               </button>
             ))}
           </div>
           <div className="space-y-2">
-            <Textarea data-field="tarotQuestion" value={question} onChange={(event) => { setQuestion(event.target.value); setError(null); }} className={errorClass(Boolean(error))} placeholder={tr("tarotQuestionPlaceholder")} aria-invalid={Boolean(error)} />
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
+            <Textarea data-field="tarotQuestion" value={question} onChange={(event) => { setQuestion(event.target.value); setError(null); }} className={errorClass(Boolean(error))} placeholder={tr("tarotQuestionPlaceholder")} aria-label={tr("tarotQuestionPlaceholder")} aria-invalid={Boolean(error)} aria-describedby={error ? "tarot-question-error" : undefined} />
+            {error ? <p id="tarot-question-error" role="alert" className="text-sm text-destructive">{error}</p> : null}
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
             <Button onClick={shuffle} className="bg-[#c98924] text-white hover:bg-[#c98924]/90"><Sparkles className="h-4 w-4" />{tr("shuffle")}</Button>
@@ -157,25 +153,19 @@ function TarotCardView({ position, card, revealed, index }: { position: string; 
       animate={{ rotateY: revealed ? 180 : 0, y: revealed ? 0 : index * 8 }}
       transition={{ duration: 0.7, delay: index * 0.12 }}
     >
-      <div className="[backface-visibility:hidden]">
+      <div aria-hidden={revealed} className="[backface-visibility:hidden]">
         <p className="text-xs uppercase tracking-[0.22em] text-[#f2c56b]">{position}</p>
         <div className="mx-auto mt-5 grid h-28 w-20 place-items-center rounded-lg border border-[rgba(242,197,107,0.30)] bg-[linear-gradient(135deg,rgba(88,28,135,0.76),rgba(242,197,107,0.16))]">
           <Sparkles className="h-6 w-6 text-[#f2c56b]" />
         </div>
       </div>
-      <div className="-mt-40 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+      <div aria-hidden={!revealed} className="-mt-40 [backface-visibility:hidden] [transform:rotateY(180deg)]">
         <p className="text-xs uppercase tracking-[0.22em] text-[#f2c56b]">{position}</p>
         <h3 className="mt-10 font-cinzel text-xl font-black text-[#fffaf0]">{card?.name ?? tr("mysticCard")}</h3>
         <p className="mt-2 text-xs text-[rgba(255,255,255,0.65)]">{card?.reversed ? tr("reversed") : tr("upright")}</p>
       </div>
     </motion.div>
   );
-}
-
-function spreadLabelKey(id: string) {
-  if (id === "love") return "loveClarity" as const;
-  if (id === "career") return "careerPath" as const;
-  return "pastPresentFuture" as const;
 }
 
 function positionKey(position: string) {

@@ -1,5 +1,6 @@
 import "server-only";
 import { prisma } from "@/lib/db";
+import { reportEmailCopy } from "@/lib/reports/report-email-copy";
 import { getManualReport } from "@/lib/manual-catalogue";
 import { hasCurrentPaidReportEntitlement } from "@/lib/reports/paid-entitlement";
 import { REPORT_LEASE_MS, reportDeliveryMessage, sendReportDeliveryEmail } from "@/lib/reports/report-delivery-service";
@@ -30,7 +31,7 @@ export async function notifyReportRevision(id:string) {
   const {language,birth}=input.data;
   const message=reportDeliveryMessage({id:parent.id,reportSlug:parent.reportSlug,language,fullName:birth.name},recipient.email);
   const product=getManualReport(parent.reportSlug)?.name[language] ?? message.reportName;
-  const sent=await sendReportDeliveryEmail({...message,version:row.version,reportName:product+" · "+(language==="hi"?"संस्करण":"Version")+" "+row.version});
+  const sent=await sendReportDeliveryEmail({...message,version:row.version,reportName:product+" · "+reportEmailCopy(language).version+" "+row.version});
   const status=sent.sent?"ACCEPTED":ambiguous||sent.acceptanceUncertain?"UNCERTAIN":"RETRY";
   const updated=await prisma.reportRevision.updateMany({where:{id,emailStatus:"SENDING",updatedAt:now},
     data:{emailStatus:status,acceptedEmailAt:sent.sent?new Date():null,providerEmailId:sent.providerMessageId}});

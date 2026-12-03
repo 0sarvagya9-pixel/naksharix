@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "locale": "tr",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.preflightFailed": {
+      "sourceSha256": "20dadb747fa1b2e6e9541e517955f0b160c30a372bde1a8446783812c2c88b15",
+      "text": "Bilgiler doğrulanamadı. Herhangi bir ödeme işlemi başlatılmadı.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.actionUnconfirmed": {
+      "sourceSha256": "666cb5b7e4568452118ce4ba1b67755f9ad85f68be343db7ab0c2d00e86b7303",
+      "text": "Sağlayıcının durumu doğrulanamadı. Yeniden denemeden önce kayıtları yenileyin veya destek ekibiyle iletişime geçin.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.chatStatus.empty": {
+      "sourceSha256": "9d790bcecc02f48f25ead9a766846b7aae0d00b00d2b3151a1bdd89f4e3112d4",
+      "text": "Kullanılabilir ücretli yanıt krediniz yok. Ücretli bir yanıt seçmeden önce bakiyenizi ve ödeme geçmişinizi kontrol edin.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.expiry": {
+      "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+      "text": "Doğrulama 20 dakika geçerlidir. Süresi dolduysa bu sayfayı yeniden yükleyin ve doğrulamayı tekrarlayın. Hesabınızdan para çekildiyse önce Ödeme Geçmişi bölümünü kontrol edin.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

@@ -6,6 +6,57 @@ on:
   pull_request:
 
 jobs:
+  offline-language-drafts:
+    if: github.event_name == 'pull_request' && github.head_ref == 'feat/global-multilingual-regional-engine-20261201'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source-bound validation without model
+        run: |
+          python scripts/localization-offline-mt.py --self-test
+          mkdir -p "$RUNNER_TEMP/localization-offline"
+          node --input-type=module -e 'import { inScopeLanguageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(inScopeLanguageRegistry));' > "$RUNNER_TEMP/language-registry.json"
+      - name: Verify no in-scope missing core drafts without downloading a model
+        run: |
+          node scripts/qa-core-language-packs.mjs
+          python scripts/localization-offline-mt.py --registry "$RUNNER_TEMP/language-registry.json" --out "$RUNNER_TEMP/localization-offline" --max-locales 100 --max-units 28 --seconds 1200 --threads 2
+      - name: Preserve generated drafts and actual coverage receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-offline-translation-drafts-${{ github.sha }}
+          path: ${{ runner.temp }}/localization-offline
+          retention-days: 14
+          if-no-files-found: warn
+  indic-language-recovery:
+    if: github.event_name == 'pull_request' && github.head_ref == 'feat/global-multilingual-regional-engine-20261201'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate Indic script isolation
+        run: python scripts/localization-indic-recovery.py --self-test
+      - name: Verify all scheduled-language core drafts exist
+        run: node scripts/qa-core-language-packs.mjs
+      # Full Indic inference runs in the scoped corpus workflow.
   static-audit:
     runs-on: ubuntu-latest
     steps:
@@ -47,6 +98,20 @@ jobs:
           if [ "$FREE_OPS_EXIT" -ne 0 ] || [ "$THREE_PHASE_EXIT" -ne 0 ] || [ "$PHASE1_EXIT" -ne 0 ] || [ "$CSRF_EXIT" -ne 0 ] || [ "$I18N_EXIT" -ne 0 ] || [ "$SEO_EXIT" -ne 0 ] || [ "$ADSENSE_EXIT" -ne 0 ] || [ "$ADS_LAUNCH_EXIT" -ne 0 ] || [ "$CONTENT_EXIT" -ne 0 ] || [ "$ORGANIC_SALES_EXIT" -ne 0 ] || [ "$HYGIENE_EXIT" -ne 0 ] || [ "$RELEASE_STATE_EXIT" -ne 0 ] || [ "$FINAL_EXIT" -ne 0 ]; then
             exit 1
           fi
+      - name: Test global locale registry and location/manual precedence
+        run: node scripts/qa-global-languages.mjs
+      - name: Validate actual core translation packs
+        run: node scripts/qa-core-language-packs.mjs
+      - name: Validate scope and resumable review pipeline
+        run: |
+          node scripts/plan-localization-scope.mjs
+          python scripts/reconcile-scoped-localization.py --self-test
+          python scripts/compile-public-review-packs.py --self-test
+          python scripts/compile-scoped-ui-reviews.py --self-test
+      - name: Validate authored public localization and preserved values
+        run: node scripts/qa-public-localization-copy.mjs
+      - name: Verify checkout preview copy and payment invariants
+        run: node scripts/qa-global-commerce-copy.mjs
       - name: Verify Puja Coming Soon and API checkout closure
         run: node scripts/qa-puja-coming-soon.mjs
       - name: Upload static audit log
@@ -100,6 +165,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Exercise reviewed public copy in the actual runtime
+        run: |
+          node scripts/qa-public-review-runtime.mjs
+          node scripts/qa-preview-ui-dictionary.mjs
+          node scripts/qa-scoped-ui-review-runtime.mjs
+          node scripts/qa-p0-localization.mjs
+      - name: Verify source-backed multilingual SEO inventory
+        run: |
+          python3 scripts/seo/qa_keyword_inventory.py
+          node scripts/seo/inventory.mjs "$RUNNER_TEMP/seo-source-inventory.json"
+          node scripts/seo/qa_inventory_research.mjs "$RUNNER_TEMP/seo-source-inventory.json"
+          python3 scripts/seo/keyword_inventory.py "$RUNNER_TEMP/seo-source-inventory.json" "$RUNNER_TEMP/seo-keywords.sqlite" --report "$RUNNER_TEMP/seo-language-coverage.json" --verify
       - run: npx prisma generate
       - run: npm run typecheck
       - name: Preserve supported image paths and requested image qualities
@@ -110,6 +187,28 @@ jobs:
         env:
           AUTHORED_CONTENT_INVENTORY_OUTPUT: ${{ runner.temp }}/authored-content-inventory.json
         run: node scripts/inventory-authored-content.mjs
+      - name: Generate global language qualification matrix from the actual inventory
+        run: node scripts/qualify-global-language.mjs --inventory "${{ runner.temp }}/authored-content-inventory.json" --out "${{ runner.temp }}/global-language-qualification.json"
+      - name: Preserve global localization release evidence matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-language-qualification
+          path: ${{ runner.temp }}/global-language-qualification.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Generate real public localization corpus and offline draft packs
+        run: |
+          node scripts/build-localization-corpus.mjs --out "${{ runner.temp }}/localization-corpus.json"
+          node scripts/localization-draft-pipeline.mjs --corpus "${{ runner.temp }}/localization-corpus.json" --out "${{ runner.temp }}/localization-drafts"
+      - name: Preserve actual localization corpus and draft evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-localization-corpus-and-drafts
+          path: |
+            ${{ runner.temp }}/localization-corpus.json
+            ${{ runner.temp }}/localization-drafts
+          retention-days: 14
+          if-no-files-found: error
       - name: Preserve A44 source and journey review inventory
         uses: actions/upload-artifact@v4
         with:
@@ -479,6 +578,8 @@ jobs:
           node scripts/qa-admin-refresh-ordering.mjs | tee admin-refresh-ordering.log
           node scripts/qa-consultation-admin-concurrency.mjs | tee consultation-admin-concurrency.log
           node scripts/qa-fulfilment-locale-email.mjs | tee fulfilment-locale-email.log
+          node scripts/qa-scoped-multilingual-flows.mjs | tee scoped-multilingual-flows.log
+          node scripts/qa-kundli-hindi-pdf-text.mjs | tee kundli-hindi-pdf-text.log
           node scripts/qa-paid-course-ui.mjs | tee paid-course-ui.log
           node scripts/qa-expert-operations-ui.mjs | tee expert-operations-ui.log
           node scripts/qa-admin-editorial-ui.mjs | tee admin-editorial-ui.log
@@ -502,7 +603,9 @@ jobs:
           node -e 'const u = new URL(process.env.DATABASE_URL || ""); if (process.env.CI !== "true" || u.hostname !== "postgres" || u.pathname !== "/naksharix") process.exit(1);'
           npx prisma db push --skip-generate
           node scripts/qa-align-disposable-feature-schema.mjs
-      - run: npm run build
+      - name: Build isolated browser acceptance application
+        id: browser_build
+        run: npm run build
       - name: Run browser release QA
         shell: bash
         # Firefox refuses root if HOME points to the unowned /github/home mount.
@@ -534,6 +637,27 @@ jobs:
           BROWSER_EXIT=$?
           cat navigation-accessibility.log registration-continuation.log browser-qa.log
           if [ "$NAVIGATION_EXIT" -ne 0 ] || [ "$REGISTRATION_EXIT" -ne 0 ] || [ "$BROWSER_EXIT" -ne 0 ]; then exit 1; fi
+      - name: Run actual draft-language preview browser acceptance
+        if: ${{ !cancelled() && steps.browser_build.outcome == 'success' }}
+        env:
+          GLOBAL_LANGUAGE_PREVIEW: "true"
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:3011
+          NEXT_PUBLIC_APP_URL: http://127.0.0.1:3011
+          HOME: /root
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start -- -p 3011 > /tmp/naksharix-global-preview-server.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          READY=0
+          for n in {1..60}; do
+            if curl -fsS http://127.0.0.1:3011/api/health >/dev/null; then READY=1; break; fi
+            if ! kill -0 "$PID" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [ "$READY" -ne 1 ]; then cat /tmp/naksharix-global-preview-server.log; exit 1; fi
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts global-language-preview.spec.ts --workers=1
       - name: Upload browser QA evidence
         if: always()
         uses: actions/upload-artifact@v4

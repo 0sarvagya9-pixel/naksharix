@@ -25,7 +25,10 @@ import { AskAiAstroWidget } from "@/components/ask-ai-astro-widget";
 import { cn } from "@/lib/utils";
 import { seo } from "@/lib/seo";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
-import { normalizeLocale } from "@/lib/i18n";
+import { resolveRegionalLanguage, existingLocale } from "@/lib/global-languages.mjs";
+import { languagePreviewEnabled, corePreviewCodes, resolveCoreLanguagePreview } from "@/lib/localization/preview";
+import { buildPreviewUiDictionary } from "@/lib/preview-ui-dictionary";
+import { buildReviewedCheckoutCopy } from "@/lib/preview-checkout-copy";
 
 if (process.env.VERCEL_ENV === "production") validateProductionEnv();
 
@@ -69,17 +72,38 @@ import { PremiumGlassShell } from "@/components/layout/premium-glass-shell";
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [cookieStore, requestHeaders] = await Promise.all([cookies(), headers()]);
+  // Dedicated published routes win over location and saved preferences. Country and
+  // region are only hints from the hosting platform; never infer a birth location.
   const requestedLanguage = requestHeaders.get("x-naksharix-route-locale");
-  const documentLanguage = ["hi", "mr", "bn", "es", "fr"].includes(requestedLanguage ?? "") ? requestedLanguage! : "en";
-  const routeLocale = documentLanguage === "hi" ? "hi" : undefined;
-  const initialLocale = routeLocale ?? (documentLanguage !== "en" ? "en" : normalizeLocale(cookieStore.get("naksharix-language")?.value));
+  const routeLanguage = ["hi", "mr", "bn", "es", "fr"].includes(requestedLanguage ?? "") ? requestedLanguage! : undefined;
+  const recommendation = resolveRegionalLanguage({
+    route: routeLanguage,
+    saved: cookieStore.get("naksharix-language")?.value,
+    acceptLanguage: requestHeaders.get("accept-language"),
+    country: requestHeaders.get("x-vercel-ip-country"),
+    region: requestHeaders.get("x-vercel-ip-country-region"),
+  });
+  const documentLanguage = routeLanguage ?? "en";
+  const routeLocale = routeLanguage ? existingLocale(routeLanguage) : undefined;
+  const initialLocale = recommendation.active;
+  const previewEnabled=languagePreviewEnabled();
+  const previewPreference=cookieStore.get("naksharix-preview-language")?.value;
+  const {preview,manual:previewManualPreference}=resolveCoreLanguagePreview({enabled:previewEnabled,dedicated:Boolean(routeLanguage),savedPreview:previewPreference,suggested:recommendation.suggested,hasPreference:recommendation.hasPreference});
+  const previewForClient=preview?{...preview,reviewedCheckoutCopy:buildReviewedCheckoutCopy(preview,previewEnabled&&!routeLanguage)}:undefined;
+  const mayBeSignedIn = [
+    "__Host-naksharix_session", "naksharix_session",
+    "authjs.session-token", "__Secure-authjs.session-token",
+    "next-auth.session-token", "__Secure-next-auth.session-token",
+  ].some(name => Boolean(cookieStore.get(name)?.value));
+  // The editorial English page contains English source text even when parts of
+  // the shell use a legacy translated dictionary. Do not mislabel its content.
   const htmlLang = documentLanguage;
 
   return (
     <html lang={htmlLang} suppressHydrationWarning>
       <body className={cn("naksh-page-bg font-sans", cinzel.variable, cinzelDecorative.variable, poppins.variable, inter.variable)}>
         <a href="#main-content" className="sr-only fixed left-4 top-4 z-[9999] rounded-lg bg-white px-4 py-3 font-semibold text-[#72273a] shadow-lg focus:not-sr-only focus:outline focus:outline-2 focus:outline-offset-2">Skip to main content</a>
-        <LanguageProvider initialLocale={initialLocale} routeLocale={routeLocale} documentLanguage={documentLanguage}>
+        <LanguageProvider initialLocale={initialLocale} routeLocale={routeLocale} documentLanguage={documentLanguage} recommendation={recommendation} mayBeSignedIn={mayBeSignedIn} previewEnabled={previewEnabled&&!routeLanguage} previewCodes={previewEnabled&&!routeLanguage?corePreviewCodes():[]} preview={previewForClient} previewManualPreference={previewManualPreference} previewDictionary={buildPreviewUiDictionary(preview,previewEnabled&&!routeLanguage)}>
           <AppBackgroundScene />
           <PremiumGlassShell>
             <MainNav />
@@ -91,8 +115,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </PremiumGlassShell>
           <SiteNotificationCenter />
           <AskAiAstroWidget />
+          <PwaRegister />
         </LanguageProvider>
-        <PwaRegister />
         <SchemaMarkup />
       </body>
     </html>

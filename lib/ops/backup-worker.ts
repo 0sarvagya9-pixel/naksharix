@@ -1,3 +1,7 @@
+export function backupSourceUrl(env: Readonly<Record<string, string | undefined>>) {
+  return env.BACKUP_DATABASE_URL || env.DIRECT_URL || env.DATABASE_URL;
+}
+
 /** Fixed reviewed worker: no user-supplied commands, paths, hostnames or SQL. */
 export const EXPORT_WORKER = String.raw`
 import { spawnSync } from 'node:child_process';
@@ -51,9 +55,15 @@ try {
     }
     diagnostic=classify(probe);
     if(attempt===1 || !['NETWORK','DNS','CLIENT_TIMEOUT'].includes(diagnostic))break;
+    // PostgreSQL 17 can also negotiate verified TLS directly using ALPN.
+    // Only a transport failure selects this second handshake on the same host.
+    if(diagnostic==='NETWORK')pgEnv.PGSSLNEGOTIATION='direct';
     await new Promise(resolve=>setTimeout(resolve,1500));
   }
-  if(!preflight)throw new Error('source connection unavailable');
+  if(!preflight){
+    if(diagnostic==='NETWORK')diagnostic='PROBE_NETWORK';
+    throw new Error('source connection unavailable');
+  }
   diagnostic='PG_DUMP';
   const result=spawnSync('pg_dump',['--no-password','--format=custom','--no-owner','--no-privileges',
     '--schema=public','--file=/tmp/naksh-source.dump'],{
@@ -61,6 +71,7 @@ try {
   });
   if(result.status !== 0) {
     diagnostic=classify(result);
+    if(diagnostic==='NETWORK')diagnostic='DUMP_NETWORK';
     throw new Error('export unavailable');
   }
   diagnostic = 'ARCHIVE_FILE';

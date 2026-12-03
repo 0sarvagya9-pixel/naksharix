@@ -16,10 +16,17 @@ export const zodiacOptions: HoroscopeOption[] = [
   { slug: "pisces", value: "Pisces", labels: { en: "Pisces / Meen", hi: "मीन", hinglish: "Pisces / Meen" } }
 ];
 
-export const chineseOptions: HoroscopeOption[] = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"].map((name) => ({
+const chineseAnimals = [
+  ["Rat", "चूहा", "Chooha"], ["Ox", "बैल", "Bail"], ["Tiger", "बाघ", "Baagh"],
+  ["Rabbit", "खरगोश", "Khargosh"], ["Dragon", "ड्रैगन", "Dragon"], ["Snake", "साँप", "Saanp"],
+  ["Horse", "घोड़ा", "Ghoda"], ["Goat", "बकरी", "Bakri"], ["Monkey", "बंदर", "Bandar"],
+  ["Rooster", "मुर्गा", "Murga"], ["Dog", "कुत्ता", "Kutta"], ["Pig", "सूअर", "Suar"],
+] as const;
+
+export const chineseOptions: HoroscopeOption[] = chineseAnimals.map(([name, hi, hinglish]) => ({
   slug: name.toLowerCase(),
   value: name,
-  labels: { en: name, hi: name, hinglish: name }
+  labels: { en: name, hi, hinglish },
 }));
 
 export const numerologyOptions: HoroscopeOption[] = Array.from({ length: 9 }, (_, index) => {
@@ -79,7 +86,7 @@ export const horoscopePageConfig: Record<HoroscopePageKind, {
     titles: { en: "Weekly Love Horoscope", hi: "साप्ताहिक प्रेम राशिफल", hinglish: "Weekly Love Horoscope" },
     subtitles: { en: "Relationship-focused weekly guidance for your zodiac/rashi.", hi: "आपकी राशि के लिए संबंध-केंद्रित साप्ताहिक मार्गदर्शन।", hinglish: "Aapki rashi ke liye relationship-focused weekly guidance." },
     selectorLabel: { en: "Select zodiac/rashi", hi: "राशि चुनें", hinglish: "Rashi select karein" },
-    metadata: { title: "Weekly Love Horoscope | Naksharix", description: "Read weekly love horoscope guidance for singles, couples, emotional clarity, communication, and practical relationship care.", keywords: ["Weekly Love Horoscope", "Love Horoscope"] }
+    metadata: { title: "Weekly Love Horoscope | Naksharix", description: "Read your love horoscope this week by zodiac sign. Explore relationship themes for singles and couples and choose a practical prompt for a conversation.", keywords: ["Weekly Love Horoscope", "Love Horoscope"] }
   },
   "yearly-2026": {
     path: "/yearly-horoscope-2026",
@@ -97,8 +104,8 @@ export const horoscopePageConfig: Record<HoroscopePageKind, {
     defaultSlug: "rat",
     reportHref: "/reports/yearly-horoscope-report",
     titles: { en: "Chinese Horoscope 2026", hi: "चीनी राशिफल 2026", hinglish: "Chinese Horoscope 2026" },
-    subtitles: { en: "Choose one Chinese zodiac animal for general 2026 reflection.", hi: "2026 के सामान्य मार्गदर्शन के लिए चीनी zodiac animal चुनें।", hinglish: "2026 ke general reflection ke liye Chinese zodiac animal select karein." },
-    selectorLabel: { en: "Select Chinese zodiac", hi: "चीनी zodiac चुनें", hinglish: "Chinese zodiac select karein" },
+    subtitles: { en: "Choose one Chinese zodiac animal for general 2026 reflection.", hi: "2026 के सामान्य मार्गदर्शन के लिए चीनी राशिचक्र का एक पशु चुनें।", hinglish: "2026 ke general reflection ke liye Chinese zodiac animal select karein." },
+    selectorLabel: { en: "Select Chinese zodiac", hi: "चीनी राशिचक्र का पशु चुनें", hinglish: "Chinese zodiac select karein" },
     metadata: { title: "Chinese Horoscope 2026 | Naksharix", description: "Read general Chinese Horoscope 2026 guidance by animal sign with career, wealth, love, wellness, and practical advice.", keywords: ["Chinese Horoscope 2026"] }
   },
   "numerology-monthly": {
@@ -109,6 +116,6 @@ export const horoscopePageConfig: Record<HoroscopePageKind, {
     titles: { en: "Numerology Monthly Horoscope", hi: "अंक ज्योतिष मासिक राशिफल", hinglish: "Numerology Monthly Horoscope" },
     subtitles: { en: "Select a numerology number from 1 to 9 for general monthly guidance.", hi: "सामान्य मासिक मार्गदर्शन के लिए 1 से 9 तक अंक चुनें।", hinglish: "General monthly guidance ke liye 1 se 9 tak number select karein." },
     selectorLabel: { en: "Select numerology number", hi: "अंक चुनें", hinglish: "Numerology number select karein" },
-    metadata: { title: "Numerology Monthly Horoscope | Naksharix", description: "Explore monthly numerology guidance for numbers 1 to 9 with career, planning, relationships, energy, and remedies.", keywords: ["Numerology Monthly Horoscope"] }
+    metadata: { title: "Numerology Monthly Horoscope | Naksharix", description: "Monthly numerology predictions here are general readings for numbers 1 to 9. Choose your number for reflection prompts about work, relationships and planning.", keywords: ["Numerology Monthly Horoscope"] }
   }
 };

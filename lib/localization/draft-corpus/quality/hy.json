@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "locale": "hy",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.membership.membershipTerms": {
+      "sourceSha256": "0a7c42e0e7872edbe9ba7e127b03be449068f221d1c449291caf4dfc46db303f",
+      "text": "Չօգտագործված անդամակցության կրեդիտների ժամկետը լրանում է յուրաքանչյուր վճարված հաշվարկային շրջանի վերջում։ Առկա միանվագ կրեդիտները հաշվառվում են առանձին։ Կրեդիտներն օգտագործվում են միայն վճարովի պատասխանի ռեժիմն ընտրելիս։ Գործում է փորձերի օրական սահմանաչափ։ Ձեր տված թույլտվության համաձայն՝ ծառայության մատակարարը հետագա ամսական վճարները կգանձի ինքնաշխատ։ Անդամակցությունը դադարեցնելու համար ընտրեք այս տարբերակը կամ դիմեք աջակցության ծառայությանը։ Մատակարարը պետք է հաստատի դադարեցումը։ Դադարեցումը կասեցնում է հետագա գանձումները, սակայն արդեն գանձված վճարն ինքնաշխատ չի վերադարձվում։",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.pendingCredit": {
+      "sourceSha256": "dae46a5a5009d7108ad8efe17b49fc9a7a9d5e2e9f3a7cdbead398d17f143395",
+      "text": "Անհրաժեշտ է համադրել նախկինում գնված կրեդիտների վճարման տվյալները։ Նախքան նոր վճարում կատարելը ստուգեք վճարումների պատմությունը կամ կապվեք աջակցության ծառայության հետ։",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.chatStatus.limited": {
+      "sourceSha256": "7d99a6b04c5c7a81b8aa41c0c257acc7ec8e744b2b96238e8fa63e823b290951",
+      "text": "Հարցումների սահմանաչափը սպառվել է։ Մի փոքր սպասեք, ապա նորից փորձեք։ Հարցումն ինքնաշխատ չի կրկնվի, և վճարովի ռեժիմ չի միացվի։",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

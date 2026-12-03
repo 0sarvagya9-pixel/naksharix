@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "locale": "lo",
+  "sourceCommit": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "corpusSha256": "dac37b5d00ba9270fe69b0ae7bda608d1aef52bf61d21b865065c762311b1461",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "method": "Unicode CLDR 48 Lao date-field name for time zone; private review candidate.",
+  "entries": {
+    "dictionary.timezone": {
+      "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+      "text": "ເຂດເວລາ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.unicode.org/cldr/charts/48/summary/lo.html",
+        "https://www.unicode.org/Public/cldr/48/core.zip#common/main/lo.xml .//field[@type='zone']/displayName"
+      ]
+    },
+    "pdf.kundliClient.timezone": {
+      "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+      "text": "ເຂດເວລາ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.unicode.org/cldr/charts/48/summary/lo.html",
+        "https://www.unicode.org/Public/cldr/48/core.zip#common/main/lo.xml .//field[@type='zone']/displayName"
+      ]
+    },
+    "pdf.kundliServer.timezone": {
+      "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+      "text": "ເຂດເວລາ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.unicode.org/cldr/charts/48/summary/lo.html",
+        "https://www.unicode.org/Public/cldr/48/core.zip#common/main/lo.xml .//field[@type='zone']/displayName"
+      ]
+    },
+    "public.4ceca1d52cede44de32f74ad326272e3": {
+      "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+      "text": "ເຂດເວລາ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.unicode.org/cldr/charts/48/summary/lo.html",
+        "https://www.unicode.org/Public/cldr/48/core.zip#common/main/lo.xml .//field[@type='zone']/displayName"
+      ]
+    }
+  }
+}

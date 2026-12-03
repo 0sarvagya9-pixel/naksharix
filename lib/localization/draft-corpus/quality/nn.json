@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "nn",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.surface.buyingDescription": {
+      "sourceSha256": "9683efd44651f9f8ac141ec148d928987cf1fdfc373e6e70710a9b1e2b2dee15",
+      "text": "Sjå gjennom kva som er inkludert, korleis du får rapporten din og gjeldande refusjonsregler før du betaler. Dei personlege resultata dine er private.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

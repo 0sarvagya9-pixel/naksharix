@@ -34,7 +34,7 @@ function load(file) {
     if (Object.hasOwn(overrides, name)) return overrides[name];
     if (name.startsWith('@/') || name.startsWith('.')) {
       const base = name.startsWith('@/') ? path.resolve(name.slice(2)) : path.resolve(path.dirname(file), name);
-      const target = [base, base + '.ts', base + '/index.ts'].find(p => existsSync(p) && p.endsWith('.ts'));
+      const target = [base, base + '.ts', base + '/index.ts'].find(p => existsSync(p) && /\.(?:ts|mjs)$/.test(p));
       if (!target) throw Error('Unconfigured actual source ' + name);
       return load(target);
     }

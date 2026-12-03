@@ -22,8 +22,11 @@ for(const x of ['label: "Reports"','label: "Consultation"','label: "Puja"','labe
 assert.ok(read("app/layout.tsx").includes("reference-redesign.css"),"REDESIGN_NOT_IMPORTED");
 const header=read("components/main-nav.tsx");
 assert.ok(header.includes('bg-[#fff8ee] text-[#852f3c]') && !header.includes('hover:text-white"'),"IVORY_HEADER_CONTRAST_REGRESSION");
-assert.ok(header.includes('Sign in</Link>') && header.includes('My account</Link>') && header.includes('<LanguageSwitcher className="!block w-20" />'),"MOBILE_ACCOUNT_OR_LANGUAGE_MISSING");
-assert.ok(read("components/language-switcher.tsx").includes('bg-[#fff8ee]'),"LANGUAGE_THEME_INCONSISTENT");
+assert.ok(header.includes('Sign in</Link>') && header.includes('My account</Link>'), "MOBILE_ACCOUNT_MISSING");
+const languageSwitcher = read("components/language-switcher.tsx");
+assert.ok(header.includes('<LanguageSwitcher drawerLabel=') && languageSwitcher.includes('drawerLabel ? "w-full basis-full"'),
+  "MOBILE_LANGUAGE_PICKER_MUST_FIT_INSIDE_DRAWER");
+assert.ok(languageSwitcher.includes('bg-[#fff8ee]'), "LANGUAGE_THEME_INCONSISTENT");
 const accountMenu=read("components/auth-profile-menu.tsx");
 assert.ok(accountMenu.includes('bg-[#fffaf3]') && accountMenu.includes('text-[#45252f]') &&
   accountMenu.includes('bg-[#74263b]') && accountMenu.includes('text-white') &&

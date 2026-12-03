@@ -8,17 +8,32 @@ export async function GET() {
   try {
     const user = await getCurrentUser();
     if (!user || !["ADMIN", "SUPER_ADMIN"].includes(user.role)) return fail("Forbidden", 403);
-    const [paid, pending, invoices, subscriptions, reports, reportSales, amountsByCurrency] = await Promise.all([
-      prisma.payment.aggregate({ where: { status: "PAID" }, _sum: { amount: true }, _count: true }),
-      prisma.payment.aggregate({ where: { status: "PENDING" }, _sum: { amount: true }, _count: true }),
+    const [invoices, subscriptions, reports, reportSales, amountsByCurrency] = await Promise.all([
       prisma.invoice.count(),
       prisma.subscription.count({ where: { status: "ACTIVE" } }),
       prisma.purchasedReport.count(),
       countLiveReportOrders(prisma),
-      prisma.payment.groupBy({ by: ["status", "currency"], where: { status: { in: ["PAID", "PENDING"] } }, _sum: { amount: true }, orderBy: { currency: "asc" } })
+      prisma.payment.groupBy({ by: ["status", "currency"], where: { status: { in: ["PAID", "PENDING"] } }, _sum: { amount: true }, _count: true, orderBy: { currency: "asc" } })
     ]);
-    const recent = await prisma.payment.findMany({ orderBy: { createdAt: "desc" }, take: 10, include: { user: { select: { email: true, name: true } }, invoice: true } });
-    return ok({ paid, pending, invoices, subscriptions, reports, reportSales, amountsByCurrency, recent });
+    // Preserve the legacy scalar summary in its declared currency. Other currencies
+    // are available individually and payment counts continue to cover every currency.
+    const summary = (status: "PAID" | "PENDING") => {
+      const groups = amountsByCurrency.filter(row => row.status === status);
+      return {
+        _sum: { amount: groups.find(row => row.currency === "INR")?._sum.amount ?? null },
+        _count: groups.reduce((total, row) => total + row._count, 0),
+      };
+    };
+    const recent = await prisma.payment.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 10,
+      select: {
+        id: true, amount: true, currency: true, status: true, purpose: true,
+        user: { select: { email: true, name: true } },
+        invoice: { select: { number: true } },
+      },
+    });
+    return ok({ paid: summary("PAID"), pending: summary("PENDING"), summaryCurrency: "INR", invoices, subscriptions, reports, reportSales, amountsByCurrency, recent });
   } catch (error) {
     return handleApiError(error);
   }

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "locale": "nl",
+  "sourceCommit": "29d3b111aea7016e7ed1927f22980b0255189d0c",
+  "corpusSha256": "9437e185037f2c642a890cd45d4fdcd2b80b1d7bbe689a47f924b804b28667ca",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "method": "Exact concept or attested regional usage for private PDF labels; technical review only.",
+  "entries": {
+    "pdf.kundliServer.moonSign": {
+      "sourceSha256": "84bdea84a8589322859cd1956e2af1663f70570766b0cad4267af2279586f21d",
+      "text": "Maanteken",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://astrologican.com/nl/woordenlijst/maanteken/",
+        "https://elnathia.com/nl/gids/maanteken-berekenen"
+      ]
+    }
+  }
+}

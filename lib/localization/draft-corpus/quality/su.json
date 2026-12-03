@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "su",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.pujaStatus.COMPLETED": {
+      "sourceSha256": "1c4315815bd74988f6bc5830efbe45aa2e7b54d36c5255e41cb64cae066e773e",
+      "text": "Tim kami parantos nyatet yén puja ieu parantos réngsé. Pariksa katerangan ngeunaan réngséna puja dina akun anjeun. Upami aya anu lepat, hubungi tim pangrojong.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.chatStatus.paidReview": {
+      "sourceSha256": "3d75b903cc5a4d3a66949da79c138e14f231ebab31ea5a4df33a5d7f7de654d5",
+      "text": "Pariksa saldo kiridit anu parantos diropéa sareng riwayat pamayaran sateuacan milih jawaban mayar anu sanés. Dina layar ieu teu tiasa dipastikeun naha pamenta anu kapegat tadi nganggo kiridit.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

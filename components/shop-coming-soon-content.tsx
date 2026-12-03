@@ -10,11 +10,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Section } from "@/components/section";
 import { useLanguage } from "@/components/language-provider";
+import {createPublicCopy,translateDisplayRecord} from "@/lib/localization/public-copy";
 import { categoryLabel, shopCategories, type ShopProduct } from "@/lib/manual-catalogue";
 
 export function ShopComingSoonContent({ initialProducts }: { initialProducts: ShopProduct[] }) {
-  const { locale } = useLanguage();
-  const labels = shopLabels(locale);
+  const { locale,preview,previewEnabled } = useLanguage();
+  const draftDisplay=Boolean(preview)||(previewEnabled&&locale==="hinglish");
+  const {tx}=createPublicCopy(locale,preview,previewEnabled);
+  const labels = translateDisplayRecord(shopLabels(draftDisplay?"en":locale),tx);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
 
@@ -32,10 +35,10 @@ export function ShopComingSoonContent({ initialProducts }: { initialProducts: Sh
     <div className="inner-page-shell star-field min-h-screen bg-[#fffaf3]">
       <Section>
         <div className="nx-gallery-shop-intro">
-          <p>BROWSE BY INTENTION &amp; CATEGORY</p>
+          <p>{tx("BROWSE BY INTENTION & CATEGORY")}</p>
           <h1>{labels.title}</h1>
-          <h2>{locale === "hi" ? "आध्यात्मिक वस्तुएँ देखें" : "Discover spiritual essentials"}</h2>
-          <a href="#shop-information">Buying guidance</a>
+          <h2>{draftDisplay?tx("Discover spiritual essentials"):locale === "hi" ? "आध्यात्मिक वस्तुएँ देखें" : "Discover spiritual essentials"}</h2>
+          <a href="#shop-information">{tx("Buying guidance")}</a>
         </div>
         <div id="catalogue" className="mt-8 rounded-2xl border border-[#ecd7c3] bg-white p-4">
           <div className="grid gap-3 md:grid-cols-[1fr_240px]">
@@ -45,12 +48,12 @@ export function ShopComingSoonContent({ initialProducts }: { initialProducts: Sh
             </div>
             <select aria-label={labels.categoryLabel} value={category} onChange={(event) => setCategory(event.target.value)} className="h-10 rounded-md border border-[#ecd7c3] bg-white px-3 text-sm text-[#402831]">
               <option value="all">{labels.allCategories}</option>
-              {shopCategories.map((item) => <option key={item.key} value={item.key}>{item[locale]}</option>)}
+              {shopCategories.map((item) => <option key={item.key} value={item.key}>{draftDisplay?tx(item.en):item[locale]}</option>)}
             </select>
           </div>
         </div>
 
-        <p className="mt-4 text-xs leading-5 text-[#665968]">Images are for reference; please check item details before ordering.</p>
+        <p className="mt-4 text-xs leading-5 text-[#665968]">{tx("Images are for reference; please check item details before ordering.")}</p>
         <div className="nx-gallery-shop-grid mt-6 grid grid-cols-2 gap-3 xl:grid-cols-4">
           {products.map((product) => (
             <Card key={product.id} className="inner-card flex h-full flex-col transition hover:-translate-y-1 hover:border-[#dca956]/50">
@@ -65,7 +68,7 @@ export function ShopComingSoonContent({ initialProducts }: { initialProducts: Sh
                 </div>
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8c2e3b]">{categoryLabel(product.category, locale)}</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8c2e3b]">{draftDisplay?tx(categoryLabel(product.category,"en")):categoryLabel(product.category, locale)}</p>
                     <h2 className="mt-2 font-cinzel text-2xl font-bold text-[#402831]"><Link href={"/shop/"+encodeURIComponent(product.slug)} className="hover:text-[#f4c87d]">{product.name[locale]}</Link></h2>
                   </div>
                   <PackageSearch className="h-6 w-6 shrink-0 text-[#8c2e3b]" />
@@ -85,11 +88,11 @@ export function ShopComingSoonContent({ initialProducts }: { initialProducts: Sh
                 <div className="mt-auto space-y-3 pt-5">
                   <p className="text-lg font-extrabold text-[#722536]">{product.unitPricePaise
                     ? new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(product.unitPricePaise/100)
-                    : "Price awaiting verification"}</p>
-                  <p className="text-xs leading-5 text-[#745864]">Listed selling price · checkout shows your full payable total.</p>
+                    : tx("Price awaiting verification")}</p>
+                  <p className="text-xs leading-5 text-[#745864]">{tx("Listed selling price · checkout shows your full payable total.")}</p>
                   <AddToCartButton productId={product.id} />
                   <Link href={"/shop/"+encodeURIComponent(product.slug)} className="flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#d2ae87] text-sm font-semibold text-[#773344] hover:bg-[#fff3e8]">
-                    <ShoppingBag className="h-4 w-4" /> View details
+                    <ShoppingBag className="h-4 w-4" /> {tx("View details")}
                   </Link>
                 </div>
               </CardContent>
@@ -106,7 +109,7 @@ export function ShopComingSoonContent({ initialProducts }: { initialProducts: Sh
             </div>
             <div className="flex flex-wrap gap-3">
               <Button asChild className="bg-[#922f40] text-white hover:bg-[#762436]"><a href="#catalogue">{labels.explore}</a></Button>
-              <Button variant="outline" asChild><Link href="/cart">View cart</Link></Button>
+              <Button variant="outline" asChild><Link href="/cart">{tx("View cart")}</Link></Button>
             </div>
           </div>
         </div>

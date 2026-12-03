@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "locale": "be",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored replacements for source-bound private drafts that lost the exact support address.",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "entries": {
+    "report.delivery.retryUnavailable": {
+      "sourceSha256": "48b8b2c056f35619cfd1c1be0df7ae1d035cbc9f336dd617b8014d25428c74d8",
+      "text": "Паўторная спроба недаступная. Напішыце на care@naksharix.com.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

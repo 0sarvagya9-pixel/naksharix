@@ -172,6 +172,8 @@ try {
     assert.equal(fs.existsSync(path.join(root, "components/astrologer-onboarding-form.tsx")), false);
   });
   await test("actual middleware routes both legacy page forms to the same verified signup", async () => {
+    modules["@/lib/kundli-guide-routes"] = load("lib/kundli-guide-routes.ts");
+    modules["@/lib/localization/preview-availability"] = load("lib/localization/preview-availability.ts");
     const { middleware } = load("middleware.ts");
     const { NextRequest } = modules["next/server"];
     for (const pathname of ["/astrologer/onboarding", "/astrologer/onboarding/"]) {

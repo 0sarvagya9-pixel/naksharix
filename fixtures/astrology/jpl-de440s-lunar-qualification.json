@@ -1,0 +1,377 @@
+{
+  "source": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp",
+  "frame": "native-mean-ecliptic apparent geocentric Moon at runtime civil TT, IAE J2000/P03 mean Lahiri",
+  "cases": [
+    {
+      "id": "centre-001",
+      "utc": "1987-03-03T09:37:49+00:00",
+      "expectedLongitude": 1.6662662537731947,
+      "expectedSector": 1,
+      "expectedLord": "Ketu"
+    },
+    {
+      "id": "after-010",
+      "utc": "1999-11-22T20:32:57+00:00",
+      "expectedLongitude": 30.001234868454436,
+      "expectedSector": 10,
+      "expectedLord": "Sun"
+    },
+    {
+      "id": "before-020",
+      "utc": "2021-02-21T22:57:46+00:00",
+      "expectedLongitude": 63.332934757144656,
+      "expectedSector": 19,
+      "expectedLord": "Mars"
+    },
+    {
+      "id": "centre-030",
+      "utc": "1999-11-27T09:58:20+00:00",
+      "expectedLongitude": 98.33303093728483,
+      "expectedSector": 30,
+      "expectedLord": "Saturn"
+    },
+    {
+      "id": "after-039",
+      "utc": "2009-07-24T04:27:06+00:00",
+      "expectedLongitude": 126.66728041444472,
+      "expectedSector": 39,
+      "expectedLord": "Ketu"
+    },
+    {
+      "id": "before-049",
+      "utc": "1987-03-16T06:20:43+00:00",
+      "expectedLongitude": 159.99943056446932,
+      "expectedSector": 48,
+      "expectedLord": "Sun"
+    },
+    {
+      "id": "centre-059",
+      "utc": "2009-07-01T21:22:47+00:00",
+      "expectedLongitude": 195.00006503576256,
+      "expectedSector": 59,
+      "expectedLord": "Rahu"
+    },
+    {
+      "id": "after-068",
+      "utc": "2021-02-06T06:04:39+00:00",
+      "expectedLongitude": 223.333293769541,
+      "expectedSector": 67,
+      "expectedLord": "Saturn"
+    },
+    {
+      "id": "before-078",
+      "utc": "1999-11-12T19:24:01+00:00",
+      "expectedLongitude": 256.66636720395456,
+      "expectedSector": 77,
+      "expectedLord": "Venus"
+    },
+    {
+      "id": "centre-088",
+      "utc": "2021-02-11T05:34:34+00:00",
+      "expectedLongitude": 291.66649987548897,
+      "expectedSector": 88,
+      "expectedLord": "Moon"
+    },
+    {
+      "id": "after-097",
+      "utc": "1987-03-27T18:01:22+00:00",
+      "expectedLongitude": 320.00029619201854,
+      "expectedSector": 97,
+      "expectedLord": "Jupiter"
+    },
+    {
+      "id": "before-107",
+      "utc": "2009-07-14T23:21:00+00:00",
+      "expectedLongitude": 353.33287416080066,
+      "expectedSector": 106,
+      "expectedLord": "Mercury"
+    },
+    {
+      "id": "offgrid-025",
+      "utc": "2036-11-24T22:42:34+00:00",
+      "expectedLongitude": 298.1952320604805,
+      "expectedSector": 90,
+      "expectedLord": "Mars"
+    },
+    {
+      "id": "offgrid-054",
+      "utc": "1997-10-03T01:43:52+00:00",
+      "expectedLongitude": 181.0524896538452,
+      "expectedSector": 55,
+      "expectedLord": "Mars"
+    },
+    {
+      "id": "offgrid-083",
+      "utc": "1999-07-17T13:08:53+00:00",
+      "expectedLongitude": 148.03139758313526,
+      "expectedSector": 45,
+      "expectedLord": "Sun"
+    },
+    {
+      "id": "offgrid-112",
+      "utc": "2087-10-11T13:13:20+00:00",
+      "expectedLongitude": 345.84442334333994,
+      "expectedSector": 104,
+      "expectedLord": "Saturn"
+    },
+    {
+      "id": "offgrid-141",
+      "utc": "1995-06-03T18:49:17+00:00",
+      "expectedLongitude": 108.12971082559221,
+      "expectedSector": 33,
+      "expectedLord": "Mercury"
+    },
+    {
+      "id": "offgrid-170",
+      "utc": "2053-12-27T15:04:37+00:00",
+      "expectedLongitude": 103.3568843173514,
+      "expectedSector": 32,
+      "expectedLord": "Saturn"
+    },
+    {
+      "id": "offgrid-199",
+      "utc": "2010-02-11T12:10:30+00:00",
+      "expectedLongitude": 270.482367023909,
+      "expectedSector": 82,
+      "expectedLord": "Sun"
+    },
+    {
+      "id": "offgrid-228",
+      "utc": "2069-05-31T01:37:39+00:00",
+      "expectedLongitude": 170.99479861967995,
+      "expectedSector": 52,
+      "expectedLord": "Moon"
+    },
+    {
+      "id": "offgrid-257",
+      "utc": "1960-01-07T11:43:05+00:00",
+      "expectedLongitude": 11.894281820515662,
+      "expectedSector": 4,
+      "expectedLord": "Ketu"
+    },
+    {
+      "id": "offgrid-286",
+      "utc": "1960-08-30T16:13:43+00:00",
+      "expectedLongitude": 235.40312255499214,
+      "expectedSector": 71,
+      "expectedLord": "Mercury"
+    },
+    {
+      "id": "offgrid-315",
+      "utc": "1913-08-30T14:19:24+00:00",
+      "expectedLongitude": 116.08685996538986,
+      "expectedSector": 35,
+      "expectedLord": "Mercury"
+    },
+    {
+      "id": "offgrid-344",
+      "utc": "2069-01-21T04:24:05+00:00",
+      "expectedLongitude": 251.7383326431046,
+      "expectedSector": 76,
+      "expectedLord": "Ketu"
+    },
+    {
+      "id": "offgrid-373",
+      "utc": "2018-11-27T17:42:20+00:00",
+      "expectedLongitude": 101.3370037870762,
+      "expectedSector": 31,
+      "expectedLord": "Saturn"
+    },
+    {
+      "id": "offgrid-402",
+      "utc": "1939-09-09T15:54:25+00:00",
+      "expectedLongitude": 89.49004376595482,
+      "expectedSector": 27,
+      "expectedLord": "Jupiter"
+    },
+    {
+      "id": "offgrid-431",
+      "utc": "2068-11-24T23:50:49+00:00",
+      "expectedLongitude": 219.73108726107105,
+      "expectedSector": 66,
+      "expectedLord": "Saturn"
+    },
+    {
+      "id": "offgrid-460",
+      "utc": "2069-06-10T07:05:02+00:00",
+      "expectedLongitude": 298.14683423419564,
+      "expectedSector": 90,
+      "expectedLord": "Mars"
+    },
+    {
+      "id": "offgrid-489",
+      "utc": "2007-12-29T11:51:44+00:00",
+      "expectedLongitude": 142.69533950555885,
+      "expectedSector": 43,
+      "expectedLord": "Venus"
+    },
+    {
+      "id": "offgrid-518",
+      "utc": "1915-06-27T14:10:41+00:00",
+      "expectedLongitude": 257.8426580717225,
+      "expectedSector": 78,
+      "expectedLord": "Venus"
+    },
+    {
+      "id": "offgrid-547",
+      "utc": "1916-06-29T11:09:26+00:00",
+      "expectedLongitude": 63.9703301801326,
+      "expectedSector": 20,
+      "expectedLord": "Mars"
+    },
+    {
+      "id": "offgrid-576",
+      "utc": "2023-05-13T07:24:57+00:00",
+      "expectedLongitude": 307.4515395003911,
+      "expectedSector": 93,
+      "expectedLord": "Rahu"
+    },
+    {
+      "id": "offgrid-605",
+      "utc": "1928-05-03T07:44:50+00:00",
+      "expectedLongitude": 183.24559886472406,
+      "expectedSector": 55,
+      "expectedLord": "Mars"
+    },
+    {
+      "id": "offgrid-634",
+      "utc": "1967-01-09T21:23:37+00:00",
+      "expectedLongitude": 255.14946467424704,
+      "expectedSector": 77,
+      "expectedLord": "Venus"
+    },
+    {
+      "id": "offgrid-663",
+      "utc": "1904-09-30T03:30:58+00:00",
+      "expectedLongitude": 44.604979484983104,
+      "expectedSector": 14,
+      "expectedLord": "Moon"
+    },
+    {
+      "id": "offgrid-692",
+      "utc": "1918-06-16T21:47:27+00:00",
+      "expectedLongitude": 156.1038924459222,
+      "expectedSector": 47,
+      "expectedLord": "Sun"
+    },
+    {
+      "id": "offgrid-721",
+      "utc": "2042-08-31T18:20:30+00:00",
+      "expectedLongitude": 323.47321398578663,
+      "expectedSector": 98,
+      "expectedLord": "Jupiter"
+    },
+    {
+      "id": "offgrid-750",
+      "utc": "1919-01-05T20:57:31+00:00",
+      "expectedLongitude": 305.3484282450506,
+      "expectedSector": 92,
+      "expectedLord": "Mars"
+    },
+    {
+      "id": "offgrid-779",
+      "utc": "1905-01-24T12:53:47+00:00",
+      "expectedLongitude": 145.20881745402988,
+      "expectedSector": 44,
+      "expectedLord": "Venus"
+    },
+    {
+      "id": "offgrid-808",
+      "utc": "1971-11-25T08:59:30+00:00",
+      "expectedLongitude": 304.93583000544004,
+      "expectedSector": 92,
+      "expectedLord": "Mars"
+    },
+    {
+      "id": "offgrid-837",
+      "utc": "1957-03-12T12:10:34+00:00",
+      "expectedLongitude": 97.95024719210261,
+      "expectedSector": 30,
+      "expectedLord": "Saturn"
+    },
+    {
+      "id": "jpl-before-016",
+      "utc": "2041-01-13T17:23:51+00:00",
+      "expectedLongitude": 49.99947066974421,
+      "expectedSector": 15,
+      "expectedLord": "Moon"
+    },
+    {
+      "id": "jpl-before-045",
+      "utc": "1975-04-22T18:44:35+00:00",
+      "expectedLongitude": 146.66615163198784,
+      "expectedSector": 44,
+      "expectedLord": "Venus"
+    },
+    {
+      "id": "jpl-before-074",
+      "utc": "2003-11-25T16:06:35+00:00",
+      "expectedLongitude": 243.33275564579537,
+      "expectedSector": 73,
+      "expectedLord": "Ketu"
+    },
+    {
+      "id": "jpl-before-103",
+      "utc": "2015-08-04T06:06:07+00:00",
+      "expectedLongitude": 339.9993632534097,
+      "expectedSector": 102,
+      "expectedLord": "Saturn"
+    },
+    {
+      "id": "jpl-after-024",
+      "utc": "2041-01-15T22:12:02+00:00",
+      "expectedLongitude": 76.66696438271411,
+      "expectedSector": 24,
+      "expectedLord": "Rahu"
+    },
+    {
+      "id": "jpl-after-053",
+      "utc": "1975-04-24T14:05:06+00:00",
+      "expectedLongitude": 173.3337018074021,
+      "expectedSector": 53,
+      "expectedLord": "Mars"
+    },
+    {
+      "id": "jpl-after-082",
+      "utc": "2003-11-27T11:33:44+00:00",
+      "expectedLongitude": 270.00037911963364,
+      "expectedSector": 82,
+      "expectedLord": "Sun"
+    },
+    {
+      "id": "after-001",
+      "utc": "1987-03-03T06:35:25+00:00",
+      "expectedLongitude": 5.531228524802145e-05,
+      "expectedSector": 1,
+      "expectedLord": "Ketu"
+    },
+    {
+      "id": "after-060",
+      "utc": "2021-02-04T08:35:21+00:00",
+      "expectedLongitude": 196.6666814412569,
+      "expectedSector": 60,
+      "expectedLord": "Rahu"
+    },
+    {
+      "id": "after-087",
+      "utc": "2009-07-09T12:43:10+00:00",
+      "expectedLongitude": 286.66690421548316,
+      "expectedSector": 87,
+      "expectedLord": "Moon"
+    },
+    {
+      "id": "after-091",
+      "utc": "2009-07-10T15:40:21+00:00",
+      "expectedLongitude": 300.0003266922146,
+      "expectedSector": 91,
+      "expectedLord": "Mars"
+    },
+    {
+      "id": "after-105",
+      "utc": "1987-03-02T06:40:45+00:00",
+      "expectedLongitude": 346.6666790834947,
+      "expectedSector": 105,
+      "expectedLord": "Mercury"
+    }
+  ]
+}

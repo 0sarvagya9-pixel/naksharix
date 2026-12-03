@@ -1,0 +1,246 @@
+name: Global localization corpus recovery
+on:
+  push:
+    branches:
+      - 'feat/global-multilingual-regional-engine-20261201'
+    paths:
+      - '.github/localization/continue.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: global-localization-corpus-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  prepare-source:
+    if: github.ref_name == 'feat/global-multilingual-regional-engine-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      standard: ${{ steps.plan.outputs.standard }}
+      indic: ${{ steps.plan.outputs.indic }}
+      standard_count: ${{ steps.plan.outputs.standard_count }}
+      indic_count: ${{ steps.plan.outputs.indic_count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reconstruct the public corpus and authored seeds
+        run: |
+          npm ci --ignore-scripts
+          mkdir -p "$RUNNER_TEMP/prepared" "$RUNNER_TEMP/historical"
+          node scripts/build-localization-corpus.mjs --out "$RUNNER_TEMP/prepared/corpus.json"
+          node scripts/localization-draft-pipeline.mjs --corpus "$RUNNER_TEMP/prepared/corpus.json" --out "$RUNNER_TEMP/prepared/authored"
+          node --input-type=module -e 'import { inScopeLanguageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(inScopeLanguageRegistry));' > "$RUNNER_TEMP/prepared/registry.json"
+      - name: Recover final source-bound memory from completed retry
+        id: historical
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          artifact_id="$(node -p 'require("./.github/localization/continue.json").priorArtifactId')"
+          case "$artifact_id" in ''|*[!0-9]*) exit 1;; esac
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" > "$RUNNER_TEMP/prior-artifact.json"
+          node - "$RUNNER_TEMP/prior-artifact.json" <<'NODE' >> "$GITHUB_OUTPUT"
+          const assert = require('node:assert/strict');
+          const artifact = require(process.argv[2]);
+          const pointer = require('./.github/localization/continue.json');
+          const sha = artifact.workflow_run?.head_sha;
+          assert.equal(artifact.id, pointer.priorArtifactId);
+          assert.equal(artifact.workflow_run?.id, pointer.priorRun);
+          assert.equal(sha, pointer.priorRevision);
+          assert.match(pointer.priorArtifactSha256, /^[a-f0-9]{64}$/);
+          assert.equal(artifact.digest, 'sha256:' + pointer.priorArtifactSha256);
+          assert.equal(pointer.releaseAuthorized, false);
+          assert.match(sha, /^[a-f0-9]{40}$/);
+          assert.equal(artifact.name, 'scoped-language-review-evidence-' + sha);
+          assert.equal(artifact.expired, false);
+          console.log('revision=' + sha);
+          NODE
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" > "$RUNNER_TEMP/prior-memory.zip"
+          digest="$(node -p 'require("./.github/localization/continue.json").priorArtifactSha256')"
+          echo "$digest  $RUNNER_TEMP/prior-memory.zip" | sha256sum --check --strict
+          unzip -tq "$RUNNER_TEMP/prior-memory.zip"
+          unzip -q "$RUNNER_TEMP/prior-memory.zip" 'scoped-review-memory/*' -d "$RUNNER_TEMP/historical"
+          test -f "$RUNNER_TEMP/historical/scoped-review-memory/coverage.json"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.historical.outputs.revision }}
+          path: localization-prior-source
+          persist-credentials: false
+      - name: Rebind unchanged sources whose positions moved
+        run: |
+          set -euo pipefail
+          test "$(git -C localization-prior-source rev-parse HEAD)" = "${{ steps.historical.outputs.revision }}"
+          (cd localization-prior-source && node scripts/build-localization-corpus.mjs --out "$RUNNER_TEMP/historical/prior-corpus.json")
+          python scripts/reanchor-localization-memory.py --self-test
+          python scripts/reanchor-localization-memory.py --previous-corpus "$RUNNER_TEMP/historical/prior-corpus.json" --current-corpus "$RUNNER_TEMP/prepared/corpus.json" --previous-root localization-prior-source --current-root . --draft-dir "$RUNNER_TEMP/historical/scoped-review-memory" --out "$RUNNER_TEMP/historical/reanchored"
+      - name: Reconcile source-bound seed memory
+        run: |
+          python scripts/reconcile-scoped-localization.py --self-test
+          prior_args=()
+          if [ "$(node -p 'require("./.github/localization/continue.json").retainExactPriorSelection === true')" = true ]; then
+            node -e 'const assert=require("node:assert/strict");const p=require(process.argv[1]),c=require(process.argv[2]);assert.equal(p.corpusSha256,c.corpusSha256,"Exact prior selection requires unchanged corpus");assert.deepEqual(p.targetLocales,c.targetLocales)' "$RUNNER_TEMP/historical/prior-corpus.json" "$RUNNER_TEMP/prepared/corpus.json"
+            prior_args=(--prior-selected-dir "$RUNNER_TEMP/historical/scoped-review-memory")
+          fi
+          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/historical/reanchored" --draft-dir lib/localization/draft-corpus "${prior_args[@]}" --out "$RUNNER_TEMP/prepared/recovered"
+      - name: Plan only actual missing source-bound locales after reconciliation
+        id: plan
+        run: |
+          blocked="$(node -p '(require("./.github/localization/continue.json").blockedModelLocales ?? []).join(",")')"
+          node scripts/plan-localization-scope.mjs --coverage "$RUNNER_TEMP/prepared/recovered/coverage.json" --corpus "$RUNNER_TEMP/prepared/corpus.json" --blocked-model-locales "$blocked" > "$RUNNER_TEMP/prepared/plan.json"
+          node -e 'const p=require(process.argv[1]); console.log("standard="+JSON.stringify(p.standardMatrix));console.log("indic="+JSON.stringify(p.indicMatrix));console.log("standard_count="+p.standardJobs);console.log("indic_count="+p.indicJobs);' "$RUNNER_TEMP/prepared/plan.json" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/prepared/plan.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scoped-source-input-${{ github.sha }}
+          path: ${{ runner.temp }}/prepared
+          retention-days: 14
+          if-no-files-found: error
+  public-corpus-drafts:
+    needs: prepare-source
+    if: needs.prepare-source.outputs.standard_count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.prepare-source.outputs.standard) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: scoped-source-input-${{ github.sha }}
+          path: ${{ runner.temp }}/prepared
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/public-corpus-drafts
+          key: global-corpus-draft-bulk-v3-${{ matrix.shard }}-${{ github.sha }}
+          restore-keys: |
+            global-corpus-draft-bulk-v3-${{ matrix.shard }}-
+      - name: Verify inference contract and install pinned CPU runtime
+        run: |
+          python scripts/localization-offline-mt.py --self-test
+          python -m pip install --disable-pip-version-check --only-binary=:all: ctranslate2==4.6.0 tokenizers==0.21.2 huggingface-hub==0.34.4
+      - name: Translate public source with actual bounded model inference
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+          HF_HUB_ETAG_TIMEOUT: '30'
+          OMP_NUM_THREADS: '4'
+        run: |
+          python scripts/localization-offline-mt.py \
+            --registry "$RUNNER_TEMP/prepared/registry.json" \
+            --corpus "$RUNNER_TEMP/prepared/corpus.json" \
+            --seed-dir "$RUNNER_TEMP/prepared/recovered" \
+            --out "${{ runner.temp }}/public-corpus-drafts" \
+            --locales "${{ matrix.locales }}" --max-units 4000 \
+            --seconds 3600 --per-locale-seconds 1800 --threads 4
+      - name: Isolate packs named by this inference receipt
+        run: python scripts/export-current-translation-shard.py "$RUNNER_TEMP/public-corpus-drafts" "$RUNNER_TEMP/current-public-drafts"
+      - name: Preserve draft texts and real coverage evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scoped-corpus-drafts-${{ matrix.shard }}-${{ github.sha }}
+          path: ${{ runner.temp }}/current-public-drafts
+          retention-days: 14
+          if-no-files-found: error
+
+  indic-corpus-drafts:
+    needs: prepare-source
+    if: needs.prepare-source.outputs.indic_count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: ${{ fromJSON(needs.prepare-source.outputs.indic) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: scoped-source-input-${{ github.sha }}
+          path: ${{ runner.temp }}/prepared
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/indic-corpus-drafts
+          key: indic-scoped-draft-v1-${{ matrix.locale }}-${{ github.sha }}
+          restore-keys: |
+            indic-scoped-draft-v1-${{ matrix.locale }}-
+      - name: Verify script and install pinned Indic adapter
+        run: |
+          python scripts/localization-indic-recovery.py --self-test
+          python -m pip install --disable-pip-version-check ctranslate2==4.6.0 sentencepiece==0.2.1 sacremoses==0.1.1 regex==2025.11.3 huggingface-hub==0.34.4
+          python -m pip download --only-binary=:all: --no-deps bhashantar==0.1.1 -d "$RUNNER_TEMP/indic-wheel"
+          echo "5c192b66a2a354470f31c7757e53806bd5d709f3553f01245fedbc4b34e89f67  $RUNNER_TEMP/indic-wheel/bhashantar-0.1.1-py3-none-any.whl" | sha256sum -c -
+          python -m pip install --no-deps "$RUNNER_TEMP/indic-wheel/bhashantar-0.1.1-py3-none-any.whl"
+      - name: Translate selected public source with isolated Indic inference
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+          OMP_NUM_THREADS: '2'
+          INDIC_LOCALE: ${{ matrix.locale }}
+        run: |
+          python scripts/localization-indic-recovery.py --out "$RUNNER_TEMP/indic-corpus-drafts" --corpus "$RUNNER_TEMP/prepared/corpus.json" --seed-dir "$RUNNER_TEMP/prepared/recovered" --locale "$INDIC_LOCALE" --max-units 4000 --seconds 3600
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scoped-indic-drafts-${{ matrix.locale }}-${{ github.sha }}
+          path: ${{ runner.temp }}/indic-corpus-drafts
+          retention-days: 14
+          if-no-files-found: error
+  prepare-review-queue:
+    needs: [prepare-source, public-corpus-drafts, indic-corpus-drafts]
+    if: ${{ always() && needs.prepare-source.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: scoped-source-input-${{ github.sha }}
+          path: ${{ runner.temp }}/prepared
+      - run: mkdir -p "$RUNNER_TEMP/new-drafts"
+      - uses: actions/download-artifact@v4
+        if: needs.public-corpus-drafts.result != 'skipped' || needs.indic-corpus-drafts.result != 'skipped'
+        with:
+          pattern: scoped-*-drafts-*-${{ github.sha }}
+          path: ${{ runner.temp }}/new-drafts
+      - name: Reconcile actual scope coverage and separate public review candidates
+        run: |
+          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/prepared/recovered" --draft-dir "$RUNNER_TEMP/new-drafts" --prior-selected-dir "$RUNNER_TEMP/prepared/recovered" --out "$RUNNER_TEMP/scoped-review-memory"
+          python scripts/build-public-translation-review-queue.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --draft-dir "$RUNNER_TEMP/scoped-review-memory" --out "$RUNNER_TEMP/scoped-public-review-queue.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scoped-language-review-evidence-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/scoped-review-memory
+            ${{ runner.temp }}/scoped-public-review-queue.json
+          retention-days: 14
+          if-no-files-found: error

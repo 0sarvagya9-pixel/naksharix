@@ -23,7 +23,16 @@ export function readLanguageFromRequest(request: Request, explicit?: unknown): L
     .find((part) => part.startsWith("naksharix-language="))
     ?.split("=")[1];
 
-  return normalizeLocale(cookieValue ? decodeURIComponent(cookieValue) : undefined);
+  // Transactional and diagnostic locale retains its exact legacy contract:
+  // an explicitly present but invalid cookie must fail to English, not silently
+  // reinterpret it as a different purchased report or email language.
+  if (cookieValue !== undefined) {
+    try { return normalizeLocale(decodeURIComponent(cookieValue)); }
+    catch { return "en"; }
+  }
+  // Without an explicit report language or a saved cookie, preserve the existing
+  // transactional default; public UI detection is handled by the root layout.
+  return "en";
 }
 
 export function toAiLanguage(locale: Locale): AiLanguage {

@@ -22,6 +22,8 @@ export function seo({ title, description, path = "/", image = "/og.png", keyword
   const origin = canonicalSeoOrigin(env.NEXT_PUBLIC_APP_URL);
   const url = new URL(path, origin).toString();
   const languages = publishedSeoAlternates(path, origin);
+  const hindiPage = path === "/hi" || path.startsWith("/hi/");
+  const hasPublishedPair = Boolean(languages?.en && languages.hi);
   return {
     title: normalizedTitle,
     description,
@@ -32,6 +34,8 @@ export function seo({ title, description, path = "/", image = "/og.png", keyword
       description,
       url,
       siteName: env.NEXT_PUBLIC_APP_NAME,
+      ...(hindiPage || hasPublishedPair ? { locale: hindiPage ? "hi_IN" : "en_IN" } : {}),
+      ...(hasPublishedPair ? { alternateLocale: hindiPage ? "en_IN" : "hi_IN" } : {}),
       type,
       images: [{ url: image, width: 1200, height: 630, alt: `${normalizedTitle} - ${env.NEXT_PUBLIC_APP_NAME}` }]
     },

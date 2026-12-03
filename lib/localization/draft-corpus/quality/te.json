@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "te",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.membership.refreshed": {
+      "sourceSha256": "b016f6df3917509eaa36b37f642d04b93a063067a562d9a40b47a2fd5b8cd475",
+      "text": "సేవా ప్రదాత స్థితిని నవీకరించాం. బిల్లింగ్ చక్రానికి చెల్లింపు వసూలైనట్లు ధృవీకరించిన తర్వాతే క్రెడిట్లు లభిస్తాయి.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.widget.invalidFile": {
+      "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+      "text": "1500 బైట్లకు మించని సాధారణ టెక్స్ట్ (.txt) ఫైల్‌ను ఎంచుకోండి.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

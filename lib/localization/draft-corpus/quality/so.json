@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "locale": "so",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "checkout.placeAndPay": {
+      "sourceSha256": "4598235717bfdd778da059bd36e5a3120e7856b642edc92a25c057b4e8f188fb",
+      "text": "Dalabka gudbi oo u gudub lacag-bixinta",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.delivery.emailUncertain": {
+      "sourceSha256": "e482749385c842a61e59eb21e16dda8566c40b74246a5201536464019699eea9",
+      "text": "Jawaabta adeeg bixiyaha iimaylka lama hubo. Isticmaal xiriiriyaha ammaanka ah ee wax lagu soo dejiyo haddii uu jiro, ama la xiriir taageerada. Mar kale wax lacag ah ha bixin.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.linguacommons.com/language-learning/guides/somali-from-english",
+        "https://www.axelsoft.net/SBO/Certification/Tmp/Tmp_eLearning%2088%20Financials_SOv.htm"
+      ]
+    }
+  }
+}

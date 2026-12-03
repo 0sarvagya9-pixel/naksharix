@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "locale": "as",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "dictionary.degree": {
+      "sourceSha256": "b308a7f43bba8e7a366b727432ab89f76b3608937163b6b4e517ac9d3a5f0b3e",
+      "text": "ডিগ্ৰী",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.degree": {
+      "sourceSha256": "719738a85289bde89782cdc9f92288606868fbb05dddad5a18b8b4c8fb7a3937",
+      "text": "ডিগ্ৰী",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliServer.degree": {
+      "sourceSha256": "719738a85289bde89782cdc9f92288606868fbb05dddad5a18b8b4c8fb7a3937",
+      "text": "ডিগ্ৰী",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.changed": {
+      "sourceSha256": "621aa991e16369066c28e3ba449b35884a8e2e4bdb2eb5c9fa55d4b2e17e137e",
+      "text": "দাম বা সামগ্ৰী পঠোৱাৰ খৰচৰ প্ৰস্তাৱ সলনি হৈছে। আপোনাৰ কাৰ্ট পুনৰ লোড কৰক আৰু বৰ্তমানৰ মুঠ ধন চাওক।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.cancelConfirm": {
+      "sourceSha256": "74ce812a68cfe11ceb318db5dd7f30b913e827dadcb4cfb16360dfaa6b99fdf3",
+      "text": "ভৱিষ্যতে স্বয়ংক্ৰিয়ভাৱে ধন কটা তৎক্ষণাৎ বন্ধ কৰিবলৈ অনুৰোধ জনাবনে? ধন আদায় হোৱা ক্ৰেডিট কেৱল সংশ্লিষ্ট পৰিশোধিত সময়সীমালৈকেহে বৈধ থাকে। ধন স্বয়ংক্ৰিয়ভাৱে ঘূৰাই দিয়া নহয়।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

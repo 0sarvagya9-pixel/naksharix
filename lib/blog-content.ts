@@ -178,7 +178,7 @@ export const blogPosts = [
   {
     "slug": "lagna-vs-rashi",
     "title": "Lagna vs Rashi: Two Common Birth-Chart Terms Explained",
-    "description": "Understand the traditional difference between ascendant (Lagna) and Moon sign (Rashi), and why accurate birth time matters.",
+    "description": "Learn the difference between Lagna and Rashi. Compare the rising sign with the Moon sign in a birth chart and see how birth time changes the result.",
     "category": "kundli",
     "tags": [
       "Lagna",
@@ -186,13 +186,13 @@ export const blogPosts = [
       "Ascendant",
       "Moon Sign"
     ],
-    "body": "Lagna and Rashi describe different parts of the traditional birth-chart system. They are not competing names for the same sign.",
+    "body": "Lagna is the sign rising on the eastern horizon at birth. Janma Rashi is the sign occupied by the Moon at that moment. A chart can have the same sign for both, but the two labels come from different positions.",
     "sections": [
       {
-        "heading": "What is Lagna?",
+        "heading": "What is the difference between Lagna and Rashi?",
         "paragraphs": [
-          "Lagna, or the ascendant, is the zodiacal region rising at the eastern horizon for the entered birth time and location. It is used as the first-house reference in many traditional Indian chart layouts.",
-          "Because the sky appears to rotate through the day, the ascendant can change across a relatively short interval. Approximate birth time and incorrect time zones can therefore materially affect a calculated Lagna."
+          "What is Lagna in English? It is the ascendant, also called the rising sign. It marks the zodiac sign on the eastern horizon at the birth time and place and serves as the first-house reference in many Indian chart layouts.",
+          "Can you find your Lagna Rashi by date of birth alone? You also need the local birth time and birthplace. The rising sign changes through the day, so people born on the same date can have different ascendants."
         ]
       },
       {
@@ -362,11 +362,11 @@ export const blogPosts = [
         "heading": "Why is it called Vimshottari?",
         "paragraphs": [
           "The traditional Vimshottari framework describes a 120-year cycle divided among nine graha-linked major periods. The period lengths are part of the system's rules; they are not measurements of an individual's lifespan.",
-          "Different sources may describe major periods (Mahadasha) and nested subperiods (Antardasha). A list of dates is a schedule within a traditional interpretation method, not a prediction that a specific event must occur."
+          "To read a Vimshottari Dasha timeline, locate the date you want to check. Read the major period (Mahadasha) that contains that date, then its nested subperiod (Antardasha). The dates mark periods within the traditional system."
         ]
       },
       {
-        "heading": "How the first period is selected",
+        "heading": "Vimshottari Dasha meaning and the first period",
         "paragraphs": [
           "In common implementations, the Moon's birth Nakshatra identifies the initial graha period. The Moon's position within that Nakshatra is then used to calculate how much of the period remains.",
           "This makes accurate birth time, date, astronomical position and chosen sidereal convention important. Near a Nakshatra boundary, relatively small input differences may affect the starting dates."
@@ -482,7 +482,7 @@ export const blogPosts = [
     "body": "A spiritual product page should help a buyer identify the exact item and practical delivery terms. Symbolic claims are not proof of material authenticity or guaranteed effects.",
     "sections": [
       {
-        "heading": "Identify the exact item rather than a representative category image",
+        "heading": "Checklist before buying any Rudraksha online",
         "paragraphs": [
           "A Rudraksha bead, mala, yantra and prayer accessory are different products. Read the item name, size or dimension, count, materials and included components, not only a generic photograph of a product category.",
           "Some websites use licensed reference photographs to illustrate the type of item sold. A credited reference picture can be legitimate educational imagery, but it is not evidence that the merchant possesses the exact SKU shown. Look for clearly labeled supplier-authorized or owner-taken product photos when exact appearance matters."
@@ -551,19 +551,19 @@ export const blogPosts = [
   {
     "slug": "personalized-astrology-report-delivery-guide",
     "title": "Personalized Astrology Reports: What Happens After You Choose a Report?",
-    "description": "Understand transparent report pricing, birth-detail privacy, manual review, PDF generation and secure download without exaggerated delivery promises.",
+    "description": "Learn how personalized astrology reports work, from choosing a report and entering birth details to checking its status and downloading the PDF from your account.",
     "category": "kundli",
     "tags": [
       "Astrology Reports",
       "PDF Kundli",
       "Data Privacy"
     ],
-    "body": "A personalized astrology report is a documented reading prepared from submitted details. A listed fee or automated PDF template is not evidence of expert review or guaranteed outcomes.",
+    "body": "Start with the report description and check which details it requires. A birth-chart report uses the date, time and birthplace you submit. Your report history shows the request status and provides the private download when the PDF is ready. Check the selected offering for any human review.",
     "sections": [
       {
-        "heading": "Choose the report whose scope matches your question",
+        "heading": "How personalized astrology reports work",
         "paragraphs": [
-          "Different report names cover distinct topics: a Kundli explanation, compatibility summary, transit overview and numerology reflection are not interchangeable. Read the description and expected components before ordering instead of choosing solely by a dramatic headline.",
+          "Before ordering a personalized astrology report, check which question it covers. A Kundli report explains one birth chart, while a compatibility report compares two. The description lists what your chosen report includes.",
           "A published fee should be visible before checkout. If your goal is simply to understand chart vocabulary, free educational guides and calculators may be sufficient; purchasing is not necessary to learn the basics."
         ]
       },

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "ta",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.membership.introduction": {
+      "sourceSha256": "455648765eff52fc24d0b86319c707af64e33c5d8c07697cb03a6404a5c15c5b",
+      "text": "தொடர்ச்சியான கட்டண வசூலையும் காலவரம்புள்ள பதில் கிரெடிட்களையும் நிர்வகிக்கலாம். அங்கீகாரம் அளித்தால் மட்டும் கட்டணச் சேவைக்கான அணுகல் கிடைக்காது. கட்டணம் வசூலிக்கப்பட்டது உறுதிசெய்யப்பட்ட பில்லிங் சுழற்சிகளுக்கு மட்டுமே கிரெடிட்கள் வழங்கப்படும்.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.delivery.verifyEmail": {
+      "sourceSha256": "2567263b7074eaf79b94dc36d4349133aca18c047aba330c55a33d3d634133f4",
+      "text": "அறிக்கை இணைப்பைப் பெற, உங்கள் கணக்கில் பதிவு செய்த மின்னஞ்சல் முகவரியைச் சரிபார்க்கவும். அறிக்கை கிடைக்கத் தாமதமானால், உங்கள் கோரிக்கையின் குறிப்பு எண்ணுடன் care@naksharix.com என்ற முகவரியைத் தொடர்புகொள்ளவும். கூடுதல் கட்டணம் தேவையில்லை.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

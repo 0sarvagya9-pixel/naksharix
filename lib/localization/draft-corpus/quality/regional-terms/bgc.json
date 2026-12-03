@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "locale": "bgc",
+  "corpusSha256": "dac37b5d00ba9270fe69b0ae7bda608d1aef52bf61d21b865065c762311b1461",
+  "sourceCommit": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "method": "Source-bound lexical candidates, checked against named target-language field records or direct native spellings",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "mobile.shell.labelSunday": {
+      "sourceSha256": "873fef760e5d001ba0a843bf1846713fd92538699f323ef00d51f97a2ad2756c",
+      "text": "ऐतवार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='sun']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "mobile.shell.labelMonday": {
+      "sourceSha256": "6a00dfc1dc867e8454c2c8856e1512d9bf02a76710e3411c0972aec886c76c61",
+      "text": "सोमवार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='mon']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "mobile.shell.labelTuesday": {
+      "sourceSha256": "7d8af1de1262f150187d5938bf649d6c35726970685f916d1ec6392a801b9762",
+      "text": "मंगलवार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='tue']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "mobile.shell.labelWednesday": {
+      "sourceSha256": "c0a6cc829cd08735294765c75938a7da2b0f222d52e98bff13cb237cd99deaac",
+      "text": "बुधवार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='wed']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "dictionary.thursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "बृहस्पतवार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='thu']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "mobile.shell.labelThursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "बृहस्पतवार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='thu']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "mobile.shell.labelFriday": {
+      "sourceSha256": "e21f3f372a46d4be7b49f6809fc91baefeadae004af06485518e124a142c0271",
+      "text": "शुक्रवार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='fri']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "mobile.shell.labelSaturday": {
+      "sourceSha256": "dbe35c7363c2f7ec747b902fb240907fc58ae00b98f107be2d4c7b9cd7f6226e",
+      "text": "शनिवार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='sat']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "authored.74cd23b4d0f5e2fec664c8ace0b30f8d": {
+      "sourceSha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+      "text": "अंग्रेजी",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/localeDisplayNames/languages/language[@type='en']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "dictionary.english": {
+      "sourceSha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+      "text": "अंग्रेजी",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/localeDisplayNames/languages/language[@type='en']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "mobile.accountExplore.ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06": {
+      "sourceSha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+      "text": "अंग्रेजी",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/localeDisplayNames/languages/language[@type='en']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "package.customer.english": {
+      "sourceSha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+      "text": "अंग्रेजी",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/localeDisplayNames/languages/language[@type='en']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "report.surface.sampleLanguage": {
+      "sourceSha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+      "text": "अंग्रेजी",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/localeDisplayNames/languages/language[@type='en']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "mobile.shell.labelIndia": {
+      "sourceSha256": "abd149214539d9f222d25de6358735b9fa0efd3956f66102b2c119ae2d9f6348",
+      "text": "भारत",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/localeDisplayNames/territories/territory[@type='IN']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "mobile.shell.today": {
+      "sourceSha256": "2b065c7c9ce466e5ebcad757987d5d660ee4c9ea708bc62c43444b53334738ba",
+      "text": "आज",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "member": "common/main/bgc.xml",
+        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+        "xpath": "/ldml/dates/fields/field[@type='day']/relative[@type='0']",
+        "license": "Unicode-3.0"
+      }
+    },
+    "account.workspace.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://github.com/lexibank/asjp/tree/cf4bf0d13c95256b1b48f440d07c5c098500a770",
+        "formsFileSha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+        "formId": "HARYANVI-100-1",
+        "archivalForm": "nam",
+        "sourceIds": "3321",
+        "license": "CC-BY-4.0",
+        "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
+      }
+    },
+    "consultation.booking.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://github.com/lexibank/asjp/tree/cf4bf0d13c95256b1b48f440d07c5c098500a770",
+        "formsFileSha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+        "formId": "HARYANVI-100-1",
+        "archivalForm": "nam",
+        "sourceIds": "3321",
+        "license": "CC-BY-4.0",
+        "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
+      }
+    },
+    "mobile.accountExplore.dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://github.com/lexibank/asjp/tree/cf4bf0d13c95256b1b48f440d07c5c098500a770",
+        "formsFileSha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+        "formId": "HARYANVI-100-1",
+        "archivalForm": "nam",
+        "sourceIds": "3321",
+        "license": "CC-BY-4.0",
+        "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
+      }
+    },
+    "package.customer.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://github.com/lexibank/asjp/tree/cf4bf0d13c95256b1b48f440d07c5c098500a770",
+        "formsFileSha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+        "formId": "HARYANVI-100-1",
+        "archivalForm": "nam",
+        "sourceIds": "3321",
+        "license": "CC-BY-4.0",
+        "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
+      }
+    },
+    "pdf.kundliClient.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://github.com/lexibank/asjp/tree/cf4bf0d13c95256b1b48f440d07c5c098500a770",
+        "formsFileSha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+        "formId": "HARYANVI-100-1",
+        "archivalForm": "nam",
+        "sourceIds": "3321",
+        "license": "CC-BY-4.0",
+        "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
+      }
+    },
+    "pdf.kundliServer.name": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://github.com/lexibank/asjp/tree/cf4bf0d13c95256b1b48f440d07c5c098500a770",
+        "formsFileSha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+        "formId": "HARYANVI-100-1",
+        "archivalForm": "nam",
+        "sourceIds": "3321",
+        "license": "CC-BY-4.0",
+        "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
+      }
+    },
+    "public.dcd1d5223f73b3a965c07e3ff5dbee3e": {
+      "sourceSha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50",
+      "text": "नाम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://github.com/lexibank/asjp/tree/cf4bf0d13c95256b1b48f440d07c5c098500a770",
+        "formsFileSha256": "66df8d109ee078538901810de051f17202f08bb708c3866f68ed6fb8ec93509c",
+        "formId": "HARYANVI-100-1",
+        "archivalForm": "nam",
+        "sourceIds": "3321",
+        "license": "CC-BY-4.0",
+        "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
+      }
+    }
+  }
+}

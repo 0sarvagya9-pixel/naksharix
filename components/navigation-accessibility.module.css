@@ -1,6 +1,6 @@
 /* Preserve the approved desktop row until the real text/control widths stop
    fitting. Native text-only zoom does not change media-query breakpoints. */
-.header[data-header-compact="true"] {
+.header {
   height: auto;
 }
 

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "fa",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.surface.buyingDescription": {
+      "sourceSha256": "9683efd44651f9f8ac141ec148d928987cf1fdfc373e6e70710a9b1e2b2dee15",
+      "text": "پیش از پرداخت، مواردی را که در گزارش گنجانده شده‌اند، نحوهٔ دریافت گزارش و سیاست بازپرداخت مربوط را بررسی کنید. نتایج شخصی شما محرمانه‌اند.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.pujaStatus.REJECTED": {
+      "sourceSha256": "d93d06de8a7558055a54c424c1793e5a83033e4f6308a75b4c053c5152fe51dd",
+      "text": "نتوانستیم این درخواست پوجا را بپذیریم. نیازی به پرداخت جدید نیست. اگر به کمک نیاز دارید، با پشتیبانی تماس بگیرید.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "locale": "sm",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.pagePrivacy": {
+      "sourceSha256": "49daf05d8da8e5cdbfa43a4eef96cc377d1b1847daafe246852cdfb4fb2adf1a",
+      "text": "Pe a amata ona e totogi, e teu faalilolilo faamatalaga na e siakiina mo se vaitaimi e lē sili atu i le fitu aso, ina ia mafai ai ona toe faaauau se oka na motusia. E aveese ia faamatalaga mai le kopi lē tumau pe a faia lau talosaga mo se lipoti.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.reviewQuote": {
+      "sourceSha256": "6d6e7235e15fe2480ba54e7a6429f511374b86d4d6a1bc37314eace6eefa258b",
+      "text": "Iloilo muamua le tau fuafuaina o le lafoina ma talia aiaiga o le tilivaina.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://gagana-samoa.com/dictionary/fa%27atali",
+        "https://samoan.ws/word/fa%27atali"
+      ]
+    },
+    "report.request.manualInterrupted": {
+      "sourceSha256": "1338c4ae189693544be47770ec3cb09041a99865683abee6bcd1de1f0eccc22d",
+      "text": "Ua motusia le fesoʻotaʻiga. E leʻi amataina se totogi. Faamolemole toe taumafai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://pure.mpg.de/rest/items/item_404545_3/component/file_404544/content#page=120"
+      ]
+    }
+  }
+}

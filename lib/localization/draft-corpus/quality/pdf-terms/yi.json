@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "locale": "yi",
+  "sourceCommit": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "corpusSha256": "dac37b5d00ba9270fe69b0ae7bda608d1aef52bf61d21b865065c762311b1461",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "method": "Yiddish civil date and angular unit terms from public technical glossaries; exact undifferentiated verb held for native clock wording review.",
+  "entries": {
+    "admin.reportOperations.birthDate": {
+      "sourceSha256": "eb4c4e239122d42d1ca7a7af175d6fe393926cb14aaab56b7ab7fc056b2ccb86",
+      "text": "געבורט־דאַטום",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www2.census.gov/programs-surveys/decennial/2020/resources/language-materials/glossaries/Yiddish-Glossary.pdf#page=6"
+      ]
+    },
+    "consultation.booking.dateOfBirth": {
+      "sourceSha256": "eb4c4e239122d42d1ca7a7af175d6fe393926cb14aaab56b7ab7fc056b2ccb86",
+      "text": "געבורט־דאַטום",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www2.census.gov/programs-surveys/decennial/2020/resources/language-materials/glossaries/Yiddish-Glossary.pdf#page=6"
+      ]
+    },
+    "dictionary.dateOfBirth": {
+      "sourceSha256": "eb4c4e239122d42d1ca7a7af175d6fe393926cb14aaab56b7ab7fc056b2ccb86",
+      "text": "געבורט־דאַטום",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www2.census.gov/programs-surveys/decennial/2020/resources/language-materials/glossaries/Yiddish-Glossary.pdf#page=6"
+      ]
+    },
+    "mobile.shell.birthDate": {
+      "sourceSha256": "eb4c4e239122d42d1ca7a7af175d6fe393926cb14aaab56b7ab7fc056b2ccb86",
+      "text": "געבורט־דאַטום",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www2.census.gov/programs-surveys/decennial/2020/resources/language-materials/glossaries/Yiddish-Glossary.pdf#page=6"
+      ]
+    },
+    "pdf.kundliClient.degree": {
+      "sourceSha256": "719738a85289bde89782cdc9f92288606868fbb05dddad5a18b8b4c8fb7a3937",
+      "text": "גראַד",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.skolverket.se/download/18.7e0257b21a12f86d21f2379/1791867600530/Termer%20f%C3%B6r%20matematikundervisning_jiddisch-2.pdf#page=23",
+        "https://leagueforyiddish.org/en/vfdv/geometry/",
+        "https://en.wiktionary.org/w/index.php?title=גראַד&oldid=65645759"
+      ]
+    },
+    "pdf.kundliServer.degree": {
+      "sourceSha256": "719738a85289bde89782cdc9f92288606868fbb05dddad5a18b8b4c8fb7a3937",
+      "text": "גראַד",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.skolverket.se/download/18.7e0257b21a12f86d21f2379/1791867600530/Termer%20f%C3%B6r%20matematikundervisning_jiddisch-2.pdf#page=23",
+        "https://leagueforyiddish.org/en/vfdv/geometry/",
+        "https://en.wiktionary.org/w/index.php?title=גראַד&oldid=65645759"
+      ]
+    },
+    "public.eb4c4e239122d42d1ca7a7af175d6fe3": {
+      "sourceSha256": "eb4c4e239122d42d1ca7a7af175d6fe393926cb14aaab56b7ab7fc056b2ccb86",
+      "text": "געבורט־דאַטום",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www2.census.gov/programs-surveys/decennial/2020/resources/language-materials/glossaries/Yiddish-Glossary.pdf#page=6"
+      ]
+    }
+  }
+}

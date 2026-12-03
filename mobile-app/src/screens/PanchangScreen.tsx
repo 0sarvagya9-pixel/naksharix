@@ -1,6 +1,7 @@
 import {useEffect,useState} from "react";
 import {ActivityIndicator,Pressable,ScrollView,StyleSheet,Text,View} from "react-native";
 import {getPublicData} from "../config/api";
+import {useAppLanguage} from "../ui/language";
 import {colors,sharedStyles as S} from "../ui/theme";
 
 type Panchang={
@@ -26,9 +27,9 @@ function moveDate(date:string,days:number){
   d.setUTCDate(d.getUTCDate()+days);
   return d.toISOString().slice(0,10);
 }
-const core=(p:Panchang):ReadonlyArray<[string,string|number|null]>=>[
+const core=(p:Panchang,text:(value:string)=>string):ReadonlyArray<[string,string|number|null]>=>[
   ["Vaar",p.vaar],["Sunrise",p.sunrise],["Sunset",p.sunset],
-  ["Tithi",p.tithi+" · "+p.paksha],["Nakshatra",p.nakshatra+" · Pada "+p.nakshatraPada],
+  ["Tithi",text(p.tithi)+" · "+text(p.paksha)],["Nakshatra",text(p.nakshatra)+" · "+text("Pada")+" "+p.nakshatraPada],
   ["Yoga",p.yoga],["Karana",p.karana],["Moonrise",p.moonrise],["Moonset",p.moonset]
 ];
 const timings=(p:Panchang):ReadonlyArray<[string,string|null]>=>[
@@ -37,6 +38,7 @@ const timings=(p:Panchang):ReadonlyArray<[string,string|null]>=>[
 ];
 
 export function PanchangScreen(){
+  const { text, locale: appLocale } = useAppLanguage();
   const [index,setIndex]=useState(0);
   const [date,setDate]=useState(todayIndia);
   const [state,setState]=useState<{loading:boolean;data:Panchang|null;error:string}>({loading:true,data:null,error:""});
@@ -59,49 +61,49 @@ export function PanchangScreen(){
     return()=>controller.abort();
   },[index,date,retry]);
   return <ScrollView contentContainerStyle={S.scroll} showsVerticalScrollIndicator={false}>
-    <Text style={S.eyebrow}>YOUR TRADITIONAL CALENDAR</Text>
-    <Text style={S.title}>Daily Panchang</Text>
-    <Text style={S.subtitle}>Calculated for the selected Indian city and date. No device location permission needed.</Text>
-    <Text style={S.cardTitle}>Choose your city</Text>
+    <Text style={S.eyebrow}>{text("YOUR TRADITIONAL CALENDAR")}</Text>
+    <Text style={S.title}>{text("Daily Panchang")}</Text>
+    <Text style={S.subtitle}>{text("Calculated for the selected Indian city and date. No device location permission needed.")}</Text>
+    <Text style={S.cardTitle}>{text("Choose your city")}</Text>
     <View style={styles.pills}>
       {cities.map((city,i)=><Pressable key={city.name} style={[S.pill,i===index&&S.pillSelected]}
         accessibilityRole="button" accessibilityState={{selected:i===index}} onPress={()=>setIndex(i)}>
-        <Text style={[S.pillText,i===index&&S.pillTextSelected]}>{city.name}</Text>
+        <Text style={[S.pillText,i===index&&S.pillTextSelected]}>{text(city.name)}</Text>
       </Pressable>)}
     </View>
     <View style={styles.dateBar}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Previous day"
+      <Pressable accessibilityRole="button" accessibilityLabel={text("Previous day")}
         onPress={()=>setDate(d=>moveDate(d,-1))} style={styles.dayControl}><Text style={styles.dayGlyph}>‹</Text></Pressable>
       <Pressable onPress={()=>setDate(todayIndia())} accessibilityRole="button" style={{flex:1,alignItems:"center"}}>
-        <Text style={styles.dateMain}>{date}</Text>
-        <Text style={styles.dateHint}>Tap to return to today (IST)</Text>
+        <Text style={styles.dateMain}>{new Intl.DateTimeFormat(appLocale === "hi" ? "hi-IN" : "en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium" }).format(new Date(date+"T12:00:00Z"))}</Text>
+        <Text style={styles.dateHint}>{text("Tap to return to today (IST)")}</Text>
       </Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel="Next day"
+      <Pressable accessibilityRole="button" accessibilityLabel={text("Next day")}
         onPress={()=>setDate(d=>moveDate(d,1))} style={styles.dayControl}><Text style={styles.dayGlyph}>›</Text></Pressable>
     </View>
     {state.loading?<View style={styles.loading}><ActivityIndicator color={colors.burgundy} size="large"/>
-      <Text style={S.cardText}>Calculating local solar and lunar details...</Text></View>:
-    state.error?<View style={S.card}><Text accessibilityRole="alert" style={styles.error}>{state.error}</Text>
+      <Text style={S.cardText}>{text("Calculating local solar and lunar details...")}</Text></View>:
+    state.error?<View style={S.card}><Text accessibilityRole="alert" style={styles.error}>{text(state.error)}</Text>
       <Pressable onPress={()=>setRetry(i=>i+1)} accessibilityRole="button" style={S.button}>
-        <Text style={S.buttonText}>Try again</Text></Pressable></View>:
+        <Text style={S.buttonText}>{text("Try again")}</Text></Pressable></View>:
     state.data?<View style={{gap:13}}>
       <View style={[S.card,{backgroundColor:colors.softGold}]}>
-        <Text style={S.eyebrow}>{state.data.location||city.name}</Text>
-        <Text style={styles.highlight}>{state.data.tithi}</Text>
-        <Text style={S.cardText}>{state.data.paksha}  •  {state.data.vaar}</Text>
+        <Text style={S.eyebrow}>{text(city.name)} · {text("India")}</Text>
+        <Text style={styles.highlight}>{text(state.data.tithi)}</Text>
+        <Text style={S.cardText}>{text(state.data.paksha)}  •  {text(state.data.vaar)}</Text>
       </View>
       <View style={S.card}>
-        <Text style={S.sectionTitle}>Lunar calendar</Text>
-        {core(state.data).map(([label,value])=><View style={styles.row} key={label}>
-          <Text style={styles.rowLabel}>{label}</Text><Text style={styles.rowValue}>{value??"Not available"}</Text></View>)}
+        <Text style={S.sectionTitle}>{text("Lunar calendar")}</Text>
+        {core(state.data,text).map(([label,value])=><View style={styles.row} key={label}>
+          <Text style={styles.rowLabel}>{text(label)}</Text><Text style={styles.rowValue}>{value == null ? text("Not available") : text(String(value))}</Text></View>)}
       </View>
       <View style={S.card}>
-        <Text style={S.sectionTitle}>Day's timings</Text>
+        <Text style={S.sectionTitle}>{text("Day's timings")}</Text>
         {timings(state.data).map(([label,value])=><View style={styles.row} key={label}>
-          <Text style={styles.rowLabel}>{label}</Text><Text style={styles.rowValue}>{value??"Not available"}</Text></View>)}
+          <Text style={styles.rowLabel}>{text(label)}</Text><Text style={styles.rowValue}>{value == null ? text("Not available") : text(String(value))}</Text></View>)}
       </View>
     </View>:null}
-    <Text style={S.disclaimer}>These calculations follow the Naksharix internal astronomical engine and have not been independently verified for exact ritual muhurat. Confirm local traditions and timings with a qualified practitioner before booking.</Text>
+    <Text style={S.disclaimer}>{text("These calculations follow the Naksharix internal astronomical engine and have not been independently verified for exact ritual muhurat. Confirm local traditions and timings with a qualified practitioner before booking.")}</Text>
   </ScrollView>;
 }
 const styles=StyleSheet.create({

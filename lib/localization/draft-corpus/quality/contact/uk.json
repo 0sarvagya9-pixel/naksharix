@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "locale": "uk",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored replacements for source-bound private drafts that lost the exact support address.",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "entries": {
+    "report.delivery.deliveryReview": {
+      "sourceSha256": "787e0e8bf4a85d09a5fb3a65a69f11baeb61e65ae84001e209adab61c2553260",
+      "text": "Автоматична обробка потребує перевірки. Вашу покупку збережено. Перевірте статус звіту або напишіть на care@naksharix.com. Не платіть повторно.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.delivery.verifyEmail": {
+      "sourceSha256": "2567263b7074eaf79b94dc36d4349133aca18c047aba330c55a33d3d634133f4",
+      "text": "Підтвердьте електронну адресу, зареєстровану у вашому обліковому записі, щоб отримати посилання на звіт. Якщо звіт затримується, напишіть на care@naksharix.com і вкажіть номер запиту. Додаткова оплата не потрібна.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

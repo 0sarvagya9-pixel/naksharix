@@ -13,21 +13,23 @@ export function readSearchQuery(value: string | string[] | undefined): string {
   return (Array.isArray(value) ? value[0] ?? "" : value ?? "").trim().slice(0, 160);
 }
 
-function normalize(value: string) {
+export function normalizeSearchTerm(value: string) {
   // Keep combining marks: stripping them changes Hindi words and breaks matches.
   return value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
 }
 
-export function searchPublicEntries(entries: readonly PublicSearchEntry[], query: string, locale: SearchLocale) {
-  const normalized = normalize(readSearchQuery(query));
+export function searchPublicEntries(entries: readonly PublicSearchEntry[], query: string, locale: SearchLocale, verifiedPaths?: ReadonlySet<string>) {
+  const normalized = normalizeSearchTerm(readSearchQuery(query));
   const terms = normalized.split(/\s+/u).filter(Boolean);
   if (!terms.length) return [];
   return entries.map((entry, index) => {
-    const title = normalize(entry.title[locale]);
-    const allTitles = normalize(Object.values(entry.title).join(" "));
-    const haystack = normalize([allTitles, ...Object.values(entry.description), ...(entry.keywords ?? [])].join(" "));
-    if (!terms.every(term => haystack.includes(term))) return null;
-    const score = (title === normalized ? 100 : 0) + (title.startsWith(normalized) ? 30 : 0)
+    const title = normalizeSearchTerm(entry.title[locale]);
+    const allTitles = normalizeSearchTerm(Object.values(entry.title).join(" "));
+    const haystack = normalizeSearchTerm([allTitles, ...Object.values(entry.description), ...(entry.keywords ?? [])].join(" "));
+    const placed = verifiedPaths?.has(entry.href);
+    if (!placed && !terms.every(term => haystack.includes(term))) return null;
+    const exactAlias = placed || entry.keywords?.some(term => normalizeSearchTerm(term) === normalized);
+    const score = (title === normalized ? 100 : exactAlias ? 50 : 0) + (title.startsWith(normalized) ? 30 : 0)
       + terms.reduce((sum, term) => sum + (title.includes(term) ? 5 : allTitles.includes(term) ? 3 : 1), 0);
     return { entry, score, index };
   }).filter((item): item is NonNullable<typeof item> => item !== null)

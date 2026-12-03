@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "locale": "ur",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.delivery.refunded": {
+      "sourceSha256": "8f6f7b85f26ce68513186bf0cca329c5f07a9502f8ecb423ae649c5c6ec5ac67",
+      "text": "اس خریداری کی رقم واپس کر دی گئی ہے۔ اب بامعاوضہ PDF تک رسائی دستیاب نہیں ہے۔",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.pendingCredit": {
+      "sourceSha256": "dae46a5a5009d7108ad8efe17b49fc9a7a9d5e2e9f3a7cdbead398d17f143395",
+      "text": "کریڈٹ کی ایک سابقہ خریداری کے حساب کی جانچ ضروری ہے۔ دوبارہ ادائیگی کرنے سے پہلے ادائیگیوں کی سابقہ تفصیل دیکھیں یا ہماری معاونت ٹیم سے رابطہ کریں۔",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.thursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "جمعرات",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "source": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "license": "Unicode-3.0",
+        "xmlMember": "common/main/ur.xml",
+        "xmlSha256": "05108e5e14ce30b55576940a2829d51a3a58164a1754683b439dd8f712ec7df9",
+        "correctSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='thu']",
+        "wrongSenseSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='fri']",
+        "wrongWeekday": "Friday"
+      }
+    },
+    "mobile.shell.labelThursday": {
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "text": "جمعرات",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "source": "https://www.unicode.org/Public/cldr/48/core.zip",
+        "license": "Unicode-3.0",
+        "xmlMember": "common/main/ur.xml",
+        "xmlSha256": "05108e5e14ce30b55576940a2829d51a3a58164a1754683b439dd8f712ec7df9",
+        "correctSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='thu']",
+        "wrongSenseSelector": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='fri']",
+        "wrongWeekday": "Friday"
+      }
+    }
+  }
+}

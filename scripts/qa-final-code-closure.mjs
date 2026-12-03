@@ -105,7 +105,9 @@ assert(pkg.scripts["qa:final-closure"] === "node scripts/qa-final-code-closure.m
 assert(pkg.scripts["qa:prod-db-readonly"] === "node scripts/qa-production-db-readonly.mjs", "Production DB read-only QA registered", "manual evidence command available");
 
 assert(shopSource.includes("AddToCartButton") && shopContent.includes("quote-cart-controls"), "Shop cart UI exists", "stored cart does not charge by itself");
-assert(source("components/shop/cart-page-client.tsx").includes('copy=checkoutCopy[apiLocale]') &&
+assert(source("components/shop/cart-page-client.tsx").includes('copy=checkoutDisplayCopy(apiLocale,preview?.code,preview?.reviewedCheckoutCopy)') &&
+  source("lib/shop/checkout-copy.ts").includes('Object.hasOwn(checkoutPreviewCopy,previewCode)') &&
+  source("lib/shop/checkout-copy.ts").includes(':checkoutCopy[locale]') &&
   source("components/shop/cart-page-client.tsx").includes('{!signedIn?') &&
   source("components/shop/cart-page-client.tsx").includes('{copy.signInTitle}') &&
   source("components/shop/cart-page-client.tsx").includes('href="/login?redirectTo=%2Fcart"') &&

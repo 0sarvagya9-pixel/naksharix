@@ -1,6 +1,10 @@
 import { chineseOptions, numerologyOptions, zodiacOptions } from "@/lib/horoscope/constants";
 import type { HoroscopeContent, HoroscopePageKind, HoroscopeOption } from "@/lib/horoscope/types";
 
+import type { Locale } from "@/lib/i18n";
+import { localizedChineseReading, localizedMonthlyNumber } from "./animal-and-number-locales";
+import { localizedShortHoroscope } from "./short-period-locales";
+
 const colors = ["Gold", "Emerald green", "Pearl white", "Royal blue", "Rose", "Saffron", "Silver", "Deep violet", "Sky blue", "Copper", "Turquoise", "Cream"];
 const times = ["7:30 AM - 9:00 AM", "10:00 AM - 11:30 AM", "12:15 PM - 1:15 PM", "3:00 PM - 4:30 PM", "5:30 PM - 7:00 PM", "8:00 PM - 9:00 PM"];
 
@@ -25,17 +29,20 @@ export function getHoroscopeOptions(kind: HoroscopePageKind): HoroscopeOption[] 
   return zodiacOptions;
 }
 
-export function getHoroscopeContent(kind: HoroscopePageKind, slug: string): HoroscopeContent {
-  if (kind === "chinese-2026") return chineseContent(slug);
-  if (kind === "numerology-monthly") return numerologyContent(slug);
-  return zodiacContent(kind, slug);
+export function getHoroscopeContent(kind: HoroscopePageKind, slug: string, locale: Locale = "en"): HoroscopeContent {
+  if (kind === "chinese-2026") return chineseContent(slug, locale);
+  if (kind === "numerology-monthly") return numerologyContent(slug, locale);
+  return zodiacContent(kind, slug, locale);
 }
 
-function zodiacContent(kind: HoroscopePageKind, slug: string): HoroscopeContent {
+function zodiacContent(kind: HoroscopePageKind, slug: string, locale: Locale): HoroscopeContent {
   const option = zodiacOptions.find((item) => item.slug === slug) ?? zodiacOptions[0];
   const tone = zodiacTone[option.slug] ?? zodiacTone.aries;
   const label = option.value;
   const index = Math.max(0, zodiacOptions.findIndex((item) => item.slug === option.slug));
+  if (locale !== "en" && (kind === "daily" || kind === "weekly" || kind === "monthly" || kind === "weekly-love")) {
+    return localizedShortHoroscope(kind, option, index, locale);
+  }
   const period = periodLabel(kind);
   const loveMode = kind === "weekly-love";
 
@@ -78,9 +85,10 @@ function zodiacContent(kind: HoroscopePageKind, slug: string): HoroscopeContent 
   };
 }
 
-function chineseContent(slug: string): HoroscopeContent {
+function chineseContent(slug: string, locale: Locale): HoroscopeContent {
   const option = chineseOptions.find((item) => item.slug === slug) ?? chineseOptions[0];
   const index = Math.max(0, chineseOptions.findIndex((item) => item.slug === option.slug));
+  if (locale !== "en") return localizedChineseReading(option.labels[locale], index, locale);
   return {
     title: `${option.value} Chinese Horoscope 2026`,
     subtitle: `General 2026 guidance for the ${option.value}.`,
@@ -100,8 +108,10 @@ function chineseContent(slug: string): HoroscopeContent {
   };
 }
 
-function numerologyContent(slug: string): HoroscopeContent {
-  const number = Number(slug) >= 1 && Number(slug) <= 9 ? Number(slug) : 1;
+function numerologyContent(slug: string, locale: Locale): HoroscopeContent {
+  const value = Number(slug);
+  const number = Number.isInteger(value) && value >= 1 && value <= 9 ? value : 1;
+  if (locale !== "en") return localizedMonthlyNumber(number, locale);
   const meanings = ["leadership", "cooperation", "expression", "discipline", "adaptability", "responsibility", "reflection", "management", "compassion"];
   const theme = meanings[number - 1];
   return {

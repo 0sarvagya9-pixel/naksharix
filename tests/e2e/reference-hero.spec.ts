@@ -12,7 +12,16 @@ test.describe("Owner-approved NAKSHARIX gallery reference fidelity", () => {
     // A seasonal offer can render its dialog between the two homepage sections.
     await retained.evaluate(section => section.before(document.createElement("dialog")));
     await expect(retained.locator(".nx-ed-hero")).toBeHidden();
-    await expect(page.locator('link[rel="preload"][as="image"][href="/approved-gallery/hero-astrolabe.jpg"]')).toHaveCount(1);
+    const heroImage = "/approved-gallery/hero-astrolabe.webp";
+    const preload = page.locator(`link[rel="preload"][as="image"][href="${heroImage}"]`);
+    await expect(preload).toHaveCount(1);
+    await expect(preload).toHaveAttribute("type", "image/webp");
+    await expect(preload).toHaveAttribute("fetchpriority", "high");
+    await expect(surface.locator(".nx-a-hero-art")).toHaveCSS("background-image", /hero-astrolabe\.webp/);
+    await expect.poll(() => page.evaluate(path => {
+      const url = new URL(path, document.baseURI).href;
+      return performance.getEntriesByName(url).some(entry => entry.entryType === "resource");
+    }, heroImage)).toBe(true);
 
     const expectedLinks = [
       ["Create Free Kundli", "/kundli"],

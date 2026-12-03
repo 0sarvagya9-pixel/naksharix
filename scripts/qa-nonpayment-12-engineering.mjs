@@ -100,8 +100,9 @@ assert.ok(!emailAdmin.includes("razorpay") && !emailAdmin.includes("prisma.payme
 for(const c of ["shopOrder.count","pujaBookingRequest.count","reportRequest.count","supportTicket.count","pujaPartner.count"]){
   assert.ok(analytics.includes(c), "Operational metrics require real production aggregate "+c);
 }
-assert.ok(admin.includes("Operations — database counts") &&
-  admin.includes("not anonymous visitor analytics") &&
+const overviewCopy = source("lib/admin/overview-copy.ts");
+assert.ok(admin.includes("{copy.counts}") && admin.includes("{copy.metricSource}") &&
+  overviewCopy.includes("Operations — database counts") && overviewCopy.includes("not anonymous visitor analytics") &&
   analytics.includes('visitorAnalytics: "consented_first_party_aggregate"') && analytics.includes("aggregateAnalytics()"),
   "Admin metrics must not fake website visitor counts or external delivery acceptance");
 

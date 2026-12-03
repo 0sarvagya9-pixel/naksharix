@@ -1,3 +1,5 @@
+import {AccountLanguagePreference} from "../ui/account-language-preference";
+import {useAppLanguage} from "../ui/language";
 import {useCallback,useEffect,useRef,useState} from "react";
 import {ActivityIndicator,Alert,AppState,Linking,Pressable,ScrollView,StyleSheet,Text,TextInput,View} from "react-native";
 import {colors,sharedStyles as S} from "../ui/theme";
@@ -30,14 +32,15 @@ const groups:ReadonlyArray<{key:Section;title:string;url:string}>=[
   {key:"payments",title:"Payments",url:"/dashboard"},
   {key:"appointments",title:"Appointments",url:"/dashboard"}
 ];
-function open(path:string){
-  Linking.openURL(webUrl(path)).catch(()=>Alert.alert("Link unavailable","Try again with a network connection."));
+function open(path:string,text:(key:string)=>string){
+  Linking.openURL(webUrl(path)).catch(()=>Alert.alert(text("Link unavailable"),text("Try again with a network connection.")));
 }
-function dateLabel(row:RecordRow){
+function dateLabel(row:RecordRow,locale:string){
   const d=new Date(row.scheduledAt||row.preferredDate||row.createdAt||"");
-  return Number.isNaN(d.getTime())?"":d.toLocaleDateString("en-IN",{year:"numeric",month:"short",day:"numeric"});
+  return Number.isNaN(d.getTime())?"":d.toLocaleDateString(locale==="hi"?"hi-IN":"en-IN",{year:"numeric",month:"short",day:"numeric"});
 }
 export function AccountScreen(){
+  const {locale: appLocale,text}=useAppLanguage();
   const mounted=useRef(true),tokenRef=useRef<string|null>(null);
   const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false);
   const [account,setAccount]=useState<Account|null>(null),[pair,setPair]=useState<Pair|null>(null);
@@ -147,74 +150,73 @@ export function AccountScreen(){
     finally{await deleteAccessToken().catch(()=>{});setAccount(null);setPair(null);setError("");setBusy(false);}
   }
   if(loading)return <View style={styles.loading}><ActivityIndicator color={colors.burgundy}/>
-    <Text style={S.cardText}>Loading your secure account...</Text></View>;
+    <Text style={S.cardText}>{text("Loading your secure account...")}</Text></View>;
   const records=[...(account?.history[section]||[]),...(older[section]||[])];
   return <ScrollView contentContainerStyle={S.scroll} keyboardShouldPersistTaps="handled">
-    <Text style={S.eyebrow}>WEBSITE + ANDROID • ONE ACCOUNT</Text>
-    <Text style={S.title}>Your Naksharix</Text>
-    <Text style={S.subtitle}>Your profile, bookings and saved history come from the same website database.</Text>
+    <Text style={S.eyebrow}>{text("WEBSITE + ANDROID • ONE ACCOUNT")}</Text>
+    <Text style={S.title}>{text("Your Naksharix")}</Text>
+    <Text style={S.subtitle}>{text("Your profile, bookings and saved history come from the same website database.")}</Text>
     {!account?<View style={[S.card,{backgroundColor:colors.softGold}]}>
-      <Text style={S.cardTitle}>Connect your existing website account</Text>
-      <Text style={S.cardText}>Use your Google or email login in the official browser and approve this phone.
-        Your website password and cookies never enter the Android app.</Text>
+      <Text style={S.cardTitle}>{text("Connect your existing website account")}</Text>
+      <Text style={S.cardText}>{text("Use your Google or email login in the official browser and approve this phone. Your website password and cookies never enter the Android app.")}</Text>
       {pair?<View style={{gap:12}}>
-        <Text style={S.cardText}>Waiting for approval. Return here after approving in the browser.</Text>
+        <Text style={S.cardText}>{text("Waiting for approval. Return here after approving in the browser.")}</Text>
         <Pressable style={S.mutedButton} onPress={()=>Linking.openURL(pair.approvalUrl)}>
-          <Text style={S.mutedButtonText}>Reopen approval page ↗</Text></Pressable>
+          <Text style={S.mutedButtonText}>{text("Reopen approval page ↗")}</Text></Pressable>
         <Pressable style={S.mutedButton} onPress={()=>setPair(null)}>
-          <Text style={S.mutedButtonText}>Cancel</Text></Pressable>
+          <Text style={S.mutedButtonText}>{text("Cancel")}</Text></Pressable>
       </View>:<Pressable style={S.button} onPress={connect} disabled={busy}>
-        <Text style={S.buttonText}>Connect my website account ↗</Text></Pressable>}
+        <Text style={S.buttonText}>{text("Connect my website account ↗")}</Text></Pressable>}
     </View>:<>
       <View style={[S.card,{backgroundColor:colors.softGold}]}>
-        <Text style={S.eyebrow}>CONNECTED</Text>
+        <Text style={S.eyebrow}>{text("CONNECTED")}</Text>
         <Text style={styles.accountName}>{account.profile.name}</Text>
         <Text style={S.cardText}>{account.profile.email}</Text>
       </View>
       <View style={S.card}>
-        <Text style={S.sectionTitle}>Profile details</Text>
-        <Text style={S.cardText}>Name and language changes sync with the website.</Text>
-        <TextInput accessibilityLabel="Your display name" value={name} onChangeText={setName}
+        <Text style={S.sectionTitle}>{text("Profile details")}</Text>
+        <Text style={S.cardText}>{text("Name and language changes sync with the website.")}</Text>
+        <TextInput accessibilityLabel={text("Your display name")} value={name} onChangeText={setName}
           maxLength={80} autoCapitalize="words" style={styles.input}/>
         <View style={styles.group}>
           {(["en","hi","hinglish"] as const).map(l=><Pressable key={l}
             onPress={()=>setLocale(l)} style={[S.pill,locale===l&&S.pillSelected]}>
             <Text style={[S.pillText,locale===l&&S.pillTextSelected]}>
-              {l==="en"?"English":l==="hi"?"Hindi":"Hinglish"}
+              {text(l==="en"?"English":l==="hi"?"Hindi":"Hinglish")}
             </Text></Pressable>)}
         </View>
-        {account.profile.birthPlace?<Text style={S.cardText}>Saved birth place: {account.profile.birthPlace}</Text>:null}
+        {account.profile.birthPlace?<Text style={S.cardText}>{text("Saved birth place:")} {account.profile.birthPlace}</Text>:null}
         <Pressable style={S.button} disabled={busy||name.trim().length<2} onPress={saveProfile}>
-          <Text style={S.buttonText}>Save to website account</Text></Pressable>
+          <Text style={S.buttonText}>{text("Save to website account")}</Text></Pressable>
+        <AccountLanguagePreference />
       </View>
       <View style={S.card}>
-        <View style={styles.headingRow}><Text style={S.sectionTitle}>Your history</Text>
+        <View style={styles.headingRow}><Text style={S.sectionTitle}>{text("Your history")}</Text>
           <Pressable style={S.mutedButton} disabled={busy} onPress={refresh}>
-            <Text style={S.mutedButtonText}>Refresh</Text></Pressable></View>
+            <Text style={S.mutedButtonText}>{text("Refresh")}</Text></Pressable></View>
         <View style={styles.group}>{groups.map(item=><Pressable key={item.key}
           onPress={()=>setSection(item.key)} style={[styles.historyTab,section===item.key&&S.pillSelected]}>
           <Text style={[styles.tabText,section===item.key&&{color:colors.white}]}>
-            {item.title} ({account.history[item.key].length+(older[item.key]?.length||0)})
+            {text(item.title)} ({account.history[item.key].length+(older[item.key]?.length||0)})
           </Text></Pressable>)}</View>
-        {records.length===0?<Text style={S.cardText}>No records saved under this account yet.</Text>:
+        {records.length===0?<Text style={S.cardText}>{text("No records saved under this account yet.")}</Text>:
           records.map(row=><View key={row.id} style={styles.historyItem}>
-            <Text style={S.cardTitle}>{row.name||row.title||row.reportSlug||row.topicId||row.purpose||(row.zodiac?row.zodiac+" "+(row.period||"horoscope"):"")||row.spread||"Saved record"}</Text>
-            <Text style={S.cardText}>{row.status||row.paymentStatus||row.deliveryStatus||"Saved"}
-              {dateLabel(row)?" · "+dateLabel(row):""}{row.lifePathNumber!==undefined?" · Life path "+row.lifePathNumber:""}</Text>
-            {row.trackingReference?<Text style={S.cardText}>Tracking: {row.trackingReference}</Text>:null}
+            <Text style={S.cardTitle}>{row.name||row.title||row.reportSlug||row.topicId||row.purpose||(row.zodiac?row.zodiac+" "+(row.period||text("horoscope")):"")||row.spread||text("Saved record")}</Text>
+            <Text style={S.cardText}>{text(row.status||row.paymentStatus||row.deliveryStatus||"Saved")}
+              {dateLabel(row,appLocale)?" · "+dateLabel(row,appLocale):""}{row.lifePathNumber!==undefined?" · "+text("Life path")+" "+row.lifePathNumber:""}</Text>
+            {row.trackingReference?<Text style={S.cardText}>{text("Tracking:")} {row.trackingReference}</Text>:null}
           </View>)}
         {account.history[section].length===30&&nextPage[section]!==null?
           <Pressable style={S.mutedButton} disabled={busy} onPress={loadOlder}>
-            <Text style={S.mutedButtonText}>{busy?"Loading...":"Load older history"}</Text></Pressable>:null}
-        <Pressable style={S.mutedButton} onPress={()=>open(groups.find(g=>g.key===section)?.url||"/dashboard")}>
-          <Text style={S.mutedButtonText}>Open detailed records on website ↗</Text></Pressable>
+            <Text style={S.mutedButtonText}>{text(busy?"Loading...":"Load older history")}</Text></Pressable>:null}
+        <Pressable style={S.mutedButton} onPress={()=>open(groups.find(g=>g.key===section)?.url||"/dashboard",text)}>
+          <Text style={S.mutedButtonText}>{text("Open detailed records on website ↗")}</Text></Pressable>
       </View>
       <Pressable style={S.mutedButton} onPress={signOut} disabled={busy}>
-        <Text style={S.mutedButtonText}>Disconnect this Android device</Text></Pressable>
+        <Text style={S.mutedButtonText}>{text("Disconnect this Android device")}</Text></Pressable>
     </>}
-    {error?<Text accessibilityRole="alert" style={styles.error}>{error}</Text>:null}
-    <Text style={S.disclaimer}>Only records linked to this verified user ID appear.
-      Guest records are never claimed by matching email. Sensitive downloads and payment details stay on the secure website.</Text>
+    {error?<Text accessibilityRole="alert" style={styles.error}>{text(error)}</Text>:null}
+    <Text style={S.disclaimer}>{text("Only records linked to this verified user ID appear. Guest records are never claimed by matching email. Sensitive downloads and payment details stay on the secure website.")}</Text>
   </ScrollView>;
 }
 const styles=StyleSheet.create({

@@ -1,0 +1,3 @@
+# Four public-copy draft editions
+
+The four existing 280-key Spanish, Arabic, Bengali and Tamil public packs now each contain all 432 keys of the exact Hindi source inventory. Added 608 explicitly authored entries; preserved all previously present entries, canonical identifiers, numeric tokens, payment wording, Puja restrictions, and source paths. Existing public copy preview gating is unchanged. This closes the enumerated public-copy draft inventory for these four languages only. It does not certify the full website, private or dynamic content, actual PDF report translation, SEO, or independent native review, and does not authorize production promotion.

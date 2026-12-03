@@ -1,0 +1,1403 @@
+{
+  "schemaVersion": 1,
+  "locale": "hinglish",
+  "corpusSha256": "183d4b9af10cfef555eebd66555886446fe3b3676e59ca6e6238a9d14a99f16d",
+  "sourceCommit": "7cad17cdd34057ca76a9cbe591e4095b013c57bd",
+  "method": "Recovered authored Latin-script Hindi-English editorial translations for exactly matching source text. Short strings also require matching ID or source file. Missing, uncontested IDs only.",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "authored.00023d91e1885749a0c792dbff8419aa": {
+      "sourceSha256": "a7e34bb67856e2a4451115ba5bb156af79d33bcfb70e1edd3a822e1ada8c537d",
+      "text": "Tarot ko kaam ke sawaalon ke saath apne vicharon par gaur karne ka tareeka samjhein. Card nikalne ko bhavishya ki ghatnaon ka pakka saboot na maanein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.00023d91e1885749a0c792dbff8419aa",
+        "originalSourceRef": "lib/blog-content.ts:125",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "a5d2062a28cf8f1bbd7c7e903d7b1f6d5f43968ca015b81a9f25b4443d87a48e"
+      }
+    },
+    "authored.0008483b58b383386274980cba87dc41": {
+      "sourceSha256": "02f18737b3152586a4564e0a2048b84f3ce6ad5ec1b6c9b2b9d78b3b7116fb9f",
+      "text": "Guna Milan ki ganana karein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.0008483b58b383386274980cba87dc41",
+        "originalSourceRef": "lib/blog-content.ts:114",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "4f25c8ac2f525250abc6a4f619cf8c28a04003debf9f225f9e7f7e23b1ce2315"
+      }
+    },
+    "authored.008bdfcf1dc2f0f1a36b2b64e0525f5f": {
+      "sourceSha256": "fe917a15959e2ca961d782710617b564a268342afd1f8e65a7d906936686647a",
+      "text": "Paramparik Ashtakoota Guna Milan ka total samjhein, dekhein 36 mein se mila score compatibility ka sirf ek hissa kyun hai, aur baat karne ke liye zaroori mudde jaanein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.008bdfcf1dc2f0f1a36b2b64e0525f5f",
+        "originalSourceRef": "lib/blog-content.ts:69",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "e837db28534e174ae2e780dc96c91dc41eca3f64eadf3353507b9be735057dbe"
+      }
+    },
+    "authored.03ba3ded8b1419dd59e9aa6e12d6216c": {
+      "sourceSha256": "6e2407cb45051e411bff34529b5f5e569bb0bacde850c8e96f96302ae1f5ecfc",
+      "text": "Kundli ke shabd muft mein seekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.6fff025efb3158a06b5953e12c6f4ce4",
+        "originalSourceRef": "lib/blog-content.ts:606",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "0535d5fdec37e66670d909deaacb23159fdca5e31b36e5ed8ab57e1690c49469"
+      }
+    },
+    "authored.04d615d7ec43c9e30ebbb3785de96cc4": {
+      "sourceSha256": "b3c33806b49145cef60065eb764809362b3ec61b74a13b799b6ab94f745b3558",
+      "text": "Naksharix ki Kundli report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "pdf.kundliServer.title",
+        "originalSourceRef": "lib/pdf/kundli-renderer.ts#labels.title",
+        "translationFile": "report-pdf.tsv",
+        "translationFileSha256": "3c496d5ca12a8ad9048bff963e5304de2c7d9824b7a6b63c065de6fb50920516",
+        "originalTextSha256": "eaabb267bdfae378f69e317d568ab1f2bd46d3f2ceae203a76c43c2d0bfa82af"
+      }
+    },
+    "authored.0502ef487506d9ff2d342973bdca4d7b": {
+      "sourceSha256": "472d50db424d3b46f747ed210ac031cd8234839c8493ab0efbbcbe2c048ed930",
+      "text": "Tithi, nakshatra, rahu kaal, choghadiya, tyohar, muhurat aur Hindu calendar ki jaankari.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.e64427941b4e2005441f590a19d6fcec",
+        "originalSourceRef": "lib/blog-content.ts:644",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "fbda1cc87cf89fedb4dbce7defc377984d5e9584b196db7a6a0bf5f10f5c8ce0"
+      }
+    },
+    "authored.0f8b8f69b9647fd38467f792d8576a84": {
+      "sourceSha256": "c1fce33c237aca225e93abf21f21fbb63bcc9de8f7e272905b0da5ea21849dc6",
+      "text": "36 mein se Guna Milan score ko zimmedari se kaise padhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.0f8b8f69b9647fd38467f792d8576a84",
+        "originalSourceRef": "lib/blog-content.ts:68",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "56ef2586f8257509432fdef9b7f26c9a5e5eeb5a08ca962231ad417fcf324439"
+      }
+    },
+    "authored.1614ab4db389640ce4dbc9e8e2175688": {
+      "sourceSha256": "77b458ea2abad0eaff639a1c38610b623f51e613d89243b822dc3a1161e334a2",
+      "text": "Panchang ke paanch paramparik angon, sthaniya tareekh aur samay ki ahmiyat aur roz ke nateejon ko padhne ki shuruaati guide.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.6cfb060b8c9dff8d8cfcda2bff931aca",
+        "originalSourceRef": "lib/blog-content.ts:238",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "f9b597854e79e1861f2545b1d803e2c5cdf6ca7c8bb042a177dbab8cb37f2a62"
+      }
+    },
+    "authored.183a47ebb0b47ca2e624ff517fc82f0c": {
+      "sourceSha256": "3bdb8fdb55f491ff036270d4f3ca0fd5efaaa8f93ada8599e7cac3ec947c283a",
+      "text": "Sthaniya Panchang dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.95adf598b93bddb3f2a1e87780dcea8e",
+        "originalSourceRef": "lib/blog-content.ts:281",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "2efab31992c04e5ba75f5d276e84374854785e264b02f7341b6578c9f4e486d6"
+      }
+    },
+    "authored.1940190a579434961e29dede3c79ff72": {
+      "sourceSha256": "cea3ca48159fd655558312cb3673a61c92c7c0fa0ca8bf60c8e2e37531cdc894",
+      "text": "Agla kaam ka kadam",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.1940190a579434961e29dede3c79ff72",
+        "originalSourceRef": "lib/blog-content.ts:44",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "d461b403f11aba6f6f1a7bf95dfb7514509935e8d1902fb83deddfea3ee3e01a"
+      }
+    },
+    "authored.1d3b73218487c84908442630fa062679": {
+      "sourceSha256": "7ac22ee7e82287556ecba09ffffdbd07e9dd6fcf9ea3659fdaa2ebdcc48c0fa6",
+      "text": "Adhyatmik product ka panna kharidaar ko theek item aur delivery ki shartein samjhaye. Sanketik daave material ki asliyat ya pakke asar ka saboot nahi hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.eaf6a43e9f24da2dd309bc057e5d0017",
+        "originalSourceRef": "lib/blog-content.ts:482",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "a60b2c0d1eb11c8b6c0eb574da58fadea56101d7750d9d3c461028e1b7796b32"
+      }
+    },
+    "authored.1e6d737fdc39f2e67e13da10eb73cddd": {
+      "sourceSha256": "2b402eaab645bf50b7e95d858f581c019ce0e452b8fb9888dc616dd6b4a83120",
+      "text": "Tareekh chunne se pehle rasm ke baare mein padhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.f3701258f49797e6d46b5a94ea67f40a",
+        "originalSourceRef": "lib/blog-content.ts:418",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "a9c9dbe5c415aa9c1f850f9a8c49b3c9ed1470d218a2ecf88b64bccd96bebb0a"
+      }
+    },
+    "authored.1fdefb27e669fe74602520d0dbad52c0": {
+      "sourceSha256": "c26af06e4a6896d3b4b8d9e133aaa9dced519a607ee2fda2774a75e5432cc37a",
+      "text": "Roz ka rashifal aur janm kundli ki reading: kya badalta hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.1fdefb27e669fe74602520d0dbad52c0",
+        "originalSourceRef": "lib/blog-content.ts:12",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "63dd899d26f9662faed47adc2bfd8f70198389d170b5de444c9f41159b850c16"
+      }
+    },
+    "authored.22589f1e1097260fad62db2415845cfe": {
+      "sourceSha256": "cdf9c39be74303f230879b586e4f9979020760b9bb782c3052c7e76d7a99d931",
+      "text": "Product ki pehchan, tasveeron ka srot, delivery ki shartein aur zimmedari se kharidari karne ki jaankari.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.4771b3f40de9be8a562b8f955edabb5a",
+        "originalSourceRef": "lib/blog-content.ts:654",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "8362e18f3ad7c889a0c43800c04cb12a2027295ebc9a6fa7b08f76a75879073e"
+      }
+    },
+    "authored.2361d74e25a970016f3c28296d46e43d": {
+      "sourceSha256": "e8dd7515b1b67173b5dd29d280b1dd86a806bf36c2d264fe3b334852a862f1a9",
+      "text": "Jaanein Lo Shu grid parampara mein kaise sajaya jata hai, lokpriya ank jyotish mein janm tareekh ke ank kaise rakhe jaate hain aur vyakhya sanketik kyun hoti hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.2058367d65d839c9cef0b1d8c69f5763",
+        "originalSourceRef": "lib/blog-content.ts:296",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "691247af6972f0e09056e788d90cda85191590fd00a8950869b41759180f43d5"
+      }
+    },
+    "authored.2a35883c81129cc4b74a2e70610fad02": {
+      "sourceSha256": "9a99c450e1cf4a23641698606fe4f947f85e94539e3c17adbd0269e9efc0c5a8",
+      "text": "Kya ek score se shaadi ka faisla ho sakta hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.2a35883c81129cc4b74a2e70610fad02",
+        "originalSourceRef": "lib/blog-content.ts:86",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "ac3e825a7dfadcec6b16a5561fa2f38dd34c3e171fc82e3170227d3730dd4ea6"
+      }
+    },
+    "authored.2a824b725852b221075fe215f2cf8b97": {
+      "sourceSha256": "435d5684876bcd4c357f1b070f42b3dd879715fb2f57ba10769d89339d6a8929",
+      "text": "Tarot reading aapki chinta samajhne aur vikalpon par sochne mein madad kar sakti hai. Yeh tathyon, sahmati ya professional salah ki jagah nahi leti.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.2a824b725852b221075fe215f2cf8b97",
+        "originalSourceRef": "lib/blog-content.ts:132",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "4e05deee9c03d8a7bc4faf07490c18588050eef64f56fd3b0877cede8fabcd33"
+      }
+    },
+    "authored.2c4f5c9304911c54bdd4e26c36f5a956": {
+      "sourceSha256": "cbc0ea47c7352da6b662005a9ef76a63ab2deb5bf0cdfe02d99525605957349b",
+      "text": "Delivery ki shartein padhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.32e045e47a90c53aef5d3d0ddce7bc8d",
+        "originalSourceRef": "lib/blog-content.ts:543",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "f0cf9abe74ec950c7483f8ba4aa4e641206c23db644eb32a0460e128da63664b"
+      }
+    },
+    "authored.2d8eae38da9bce2ede6015be5a34505e": {
+      "sourceSha256": "195f75c212004e57c00cbc10a4d2a501bd11837f188bef9bfd0fa3bbeff3d567",
+      "text": "Lo Shu Grid ki buniyad: nau khanon ka chart kya dikhata hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.1b43c6c4673a3b5b8467ac9c8d3548cd",
+        "originalSourceRef": "lib/blog-content.ts:295",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "0cd9e4d88c5c2f8f29816bef0fd6fc00152e568f1d3111d5466101cbcaeebd19"
+      }
+    },
+    "authored.3282cce6ed3ef5fe2f252387e161166d": {
+      "sourceSha256": "c19d28498a8329dfe6b7ce02a09e32160289682773c1e33b9547f12eebe2c2dd",
+      "text": "Iska faydemand istemal",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.4837e4e1f8c66b082338408dcf979667",
+        "originalSourceRef": "lib/blog-content.ts:327",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "0ca85a058ad4cebbcd88f9f1a309fc80d3acfdfd6896bcd6a8c6c066d83a1cc8"
+      }
+    },
+    "authored.32e854b45818d5b741961681def376ce": {
+      "sourceSha256": "35ff05f2131bd4937e0cd4980fa13c7e0b4460f895dff23488fd7b601bf9cbb5",
+      "text": "Aur guides padhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.32e854b45818d5b741961681def376ce",
+        "originalSourceRef": "lib/blog-content.ts:174",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "0307d720ea7d58bb711556d48b933a7cf98974512a36a1f5c4e932f82da58171"
+      }
+    },
+    "authored.3375a3ccea514a59faeefec0ee6a10ab": {
+      "sourceSha256": "ec9e402e06cabc7b1efa0c7c2af37ccb6e49a3154125c8aab20d95a29d277d7a",
+      "text": "Shri Yantra ki listing dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.913803f201f442027b27a2b24d708e3c",
+        "originalSourceRef": "lib/blog-content.ts:531",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "9fe3fb8b317745e55ef72084a8323cfa8b674343368e697a6dbe0e3edae701d0"
+      }
+    },
+    "authored.39067179cf93ab82883588b641370a39": {
+      "sourceSha256": "b644aee2a6b6477abd98396e1c97f4c448de6d6cdf7be4b514c86e6bcbb47788",
+      "text": "Dekhbhal aur samman se istemal",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.10897cf886472eaeafc23c2c23076d4d",
+        "originalSourceRef": "lib/blog-content.ts:513",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "36be704b9f4c513371974eaebd53261650b8e4d0f72c90d51d0108a1b6e37706"
+      }
+    },
+    "authored.39283c84558ae10148a913d8e6dc782d": {
+      "sourceSha256": "fcfb89d875fc3102d0237806f41d79132b52183879e710636fac2e7fe35db068",
+      "text": "Apne vicharon par gaur karne ke teen aasaan kadam",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.39283c84558ae10148a913d8e6dc782d",
+        "originalSourceRef": "lib/blog-content.ts:142",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "02d77864c9ee3fc02300bf0a55e2186209b730681310085ea689809c5864fbba"
+      }
+    },
+    "authored.3cdbe5d5dfb5f80749532cf3caf2ad26": {
+      "sourceSha256": "cd94a73083cac6b39e2d4b7b5ef41187510942c566ec8d5aea68264fdfa95be6",
+      "text": "Janm kundli ki rachna samjhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.eb08f78cb41748241d1d3a05e4c2fa95",
+        "originalSourceRef": "lib/blog-content.ts:401",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "1e8367c156449bc891555ebc4b71b451457032bdf6f1eff1f974a761d4c9d759"
+      }
+    },
+    "authored.3d62e9b95c4fbdc4126bf16355943231": {
+      "sourceSha256": "8a7b7e6d04f063fd9aa1d1e7ca1745c9d9259e21182e4bc9102e199b0cda9b21",
+      "text": "Samanya roz ke rashifal aur kisi vyakti ki janm kundli ki reading mein farq samjhein, aur jaanein ki dono kya bata sakte hain aur kya nahi.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.3d62e9b95c4fbdc4126bf16355943231",
+        "originalSourceRef": "lib/blog-content.ts:13",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "a2b8e1bbbaecc909d34d02fb3853d5c488ddc7041bb5901f7d687872b325d5dd"
+      }
+    },
+    "authored.3ec356c7a3b9f7eeab43f458ca65a50b": {
+      "sourceSha256": "1518ede2edff05485ca22d1bca0c0dc776c73deb91989d23a360f9c74b852f8e",
+      "text": "Puja kis baare mein hai, dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.ddbf8d76970670aad3c9ee65f5bc62ba",
+        "originalSourceRef": "lib/blog-content.ts:456",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "d15ce0f82b85d911da8fe85a974057b43c7bf8b525077f8156d5fdcef1d020f5"
+      }
+    },
+    "authored.4484ed4ae72b6092f6a3368e3229f6e2": {
+      "sourceSha256": "c4397d14ea7e2514040c511bfeb260c5b6053047129c1fffdc8a1411457fa104",
+      "text": "Report banana aur kisi vyakti ka use janchna alag kadam hain",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.12471dcc9caa6a539233cf2222540f33",
+        "originalSourceRef": "lib/blog-content.ts:578",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "da8043453acc2933c105efd50bf98a700f220d9ce68a08d4aca6e62ee1230902"
+      }
+    },
+    "authored.47b0177b82a61c45a363fa89f5da88fa": {
+      "sourceSha256": "32e7b851fe5051240cb16db3c3a67ca20a56b97eebfa06105a9dfe044904eb73",
+      "text": "Agar kuch badal jaaye",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.a62875c5316dea5907c80bafd36ed0af",
+        "originalSourceRef": "lib/blog-content.ts:446",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "1342328738f3d34049bf409f718ae81bb5d42f505533d21cd1859a8f6924ae66"
+      }
+    },
+    "authored.4957dd186530eb449249e342b97d343f": {
+      "sourceSha256": "0d654e0eaaf2d3eac6bb8d106f9e787c4601915642d15a4b45a1104d12c8facf",
+      "text": "Puja calendar padhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.10c827e2b5aa03a5a2d101eac4007f2c",
+        "originalSourceRef": "lib/blog-content.ts:460",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "070946a3900c43ff0e0d7217f649d35cabfa922fcbb23aa2b0b9d7c59d57572b"
+      }
+    },
+    "authored.4a2621356c805f1f53c1e71c5289ff2d": {
+      "sourceSha256": "2bd62327bc3849d5f9e0ddb1c9384d170ceb385e822701db4a62b1789269bdd6",
+      "text": "Website chalane wali team ka samanvay aur baahar ke Pandit ki bhumika",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.2c1cb52d57732c35efe8e2808d009ad9",
+        "originalSourceRef": "lib/blog-content.ts:432",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "156856e0575d58c0c47d97bbe35a7152c104dbff501c9c8a4aff169fd5d61060"
+      }
+    },
+    "authored.4bb8ff56d176e1b1b5c092eef23c840b": {
+      "sourceSha256": "506ae3133dc247a3edca767179e0fc20f30d215a3077d368f65b7fc8d27725de",
+      "text": "Roz ki reading ka zimmedari se istemal kaise karein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.4bb8ff56d176e1b1b5c092eef23c840b",
+        "originalSourceRef": "lib/blog-content.ts:37",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "06ebf6eb5bda24b5fe561209e67ebff28b460c84f902b55f0591fe08687399f8"
+      }
+    },
+    "authored.4ed16b9626948c060b8b498b193fde1c": {
+      "sourceSha256": "417205d50c1388fc744df3d28f6bb2ce498d4c3391ff3b6bfe49d0a1d039d4a1",
+      "text": "Rashi ka kya matlab hota hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.c27fceb30ac884442fec66347f0aa435",
+        "originalSourceRef": "lib/blog-content.ts:199",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "19d13d525102283ec2760491ba9eff12f8ac072fabce20839613dd9c33023c0e"
+      }
+    },
+    "authored.509e04de940eefa524d5e8a950f8786e": {
+      "sourceSha256": "125595698d48935b1088fd69f78e7cbd8691ca8841d3917c07756af343f081ea",
+      "text": "Kundli milan dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.509e04de940eefa524d5e8a950f8786e",
+        "originalSourceRef": "lib/blog-content.ts:110",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "cb19f1c984a7975b0c53fc9ccde14490bc3012a8c0abebc1266cc2953ada3454"
+      }
+    },
+    "authored.52cf7e541936ee9c986369212aa7ad8e": {
+      "sourceSha256": "d717a1e7d48c4578226a5ec62fc066444554bf2f3246c274f89e0dd05be70e26",
+      "text": "Tarot par gaur: behtar faislon mein madad karne wale sawaal",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.52cf7e541936ee9c986369212aa7ad8e",
+        "originalSourceRef": "lib/blog-content.ts:124",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "b8621d4ad5e4d26009e41eb5d97b6b599bedee8e5697accf7bad72ce50939a95"
+      }
+    },
+    "authored.54059c96be95d0b682cdd28ec5cfa602": {
+      "sourceSha256": "2d1782e919f58a0a307643e2e3c7ecb8059868a3cb52419607340595cf5c3b93",
+      "text": "Rudraksha ya koi adhyatmik accessory chunne se pehle item ki theek pehchan, seller ki photos, material, shipping, dekhbhal aur return ki shartein dekhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.733169aa8eb57bf5307a2cf43b42792e",
+        "originalSourceRef": "lib/blog-content.ts:475",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "f5ce3fbe3abc7d89f85434b70df7983ba078547351a3e5029bbb4afdfeee2bee"
+      }
+    },
+    "authored.54363464b99057552bd29261485c5f44": {
+      "sourceSha256": "9f360ce04aadb45ac78ff0b162ba728bd850b2a3ddb9a4acbba60fce299e7ee9",
+      "text": "Muft learning guides padhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.c00039e5bf85c134cba8093f4d60ccf1",
+        "originalSourceRef": "lib/blog-content.ts:345",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "08ca52abda9fdc75b17c0b28be77ac566a2580ec9ecc038f1d03da57da118484"
+      }
+    },
+    "authored.54e73791560b2d3ede6d1a9d9177abde": {
+      "sourceSha256": "7fbc0be455cc3bfd37bbba8467268c08e1ca59723f618800355ee3afd532cddf",
+      "text": "Panchang ko samjhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.c537a9a40f549a8bfcf7c82eacf64d04",
+        "originalSourceRef": "lib/blog-content.ts:468",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "3a4b2a57a84e8078a1e7b77e4f02b771fbcd1fd69141d9d9cca4293cd5961ab9"
+      }
+    },
+    "authored.614fbe2935f5ba5271e4f63a0da50818": {
+      "sourceSha256": "788e8e23b1125b7a142e875386c957f166d9bc9dcc98157f7bbaa301a871c645",
+      "text": "Pasand ki tareekh ek request hai, appointment ki pushti nahi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.a148aa3deccc0b98f6bd3e374ada4d4d",
+        "originalSourceRef": "lib/blog-content.ts:425",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "0e0bf1cf1dec11eb394ac5cf1a22547a0e83e5865079003ecfc6f81c9005efb4"
+      }
+    },
+    "authored.664d990f9c2b55709bb04a06b1151dfc": {
+      "sourceSha256": "f9d26d8157d7d2cecffa4ecc62d16b80ecd456640a3376a0e2493887a9ba0d9a",
+      "text": "Reading ko kaam ka banaein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.664d990f9c2b55709bb04a06b1151dfc",
+        "originalSourceRef": "lib/blog-content.ts:156",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "04e51b6434c7cfe26a15d102e7f531daa8841893c18c454c7d15131b83b6f0aa"
+      }
+    },
+    "authored.6a25e56c27909402fba4550223ca2031": {
+      "sourceSha256": "f9a11c1413e10bef0d549d30f3dc11d21f0d24584375ac0436d71d7fa4afc24d",
+      "text": "Muft Kundli banaein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.6a25e56c27909402fba4550223ca2031",
+        "originalSourceRef": "lib/blog-content.ts:62",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "760d9606e714a6d63942c3a6b0888a6e1d076a235965b086ad6e552ea84267f8"
+      }
+    },
+    "authored.6ce181976961413608f8864b951fa54a": {
+      "sourceSha256": "672c583393bf7d7743ccd8e0291db2d6d855c04367117917e79014d8699d9744",
+      "text": "Vyakhya karte waqt aam galtiyon se bachein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.6ce181976961413608f8864b951fa54a",
+        "originalSourceRef": "lib/blog-content.ts:149",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "205af4a47fce6362d82d8ead7c1d9029fb1d9836494bc256a4abf79cacf795c6"
+      }
+    },
+    "authored.6f9aba39ce313978cb8ded5096dcdef9": {
+      "sourceSha256": "48591a20ffc9908ee5349dae706dd747547015662451b82a5cb83155bd6bc755",
+      "text": "Roz ka rashifal ek samanya vishay batata hai. Vyaktigat kundli aapki di hui janm jaankari se shuru hoti hai. Dono mein se koi bhi bhavishya ki guarantee nahi deta.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.6f9aba39ce313978cb8ded5096dcdef9",
+        "originalSourceRef": "lib/blog-content.ts:20",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "9732c73a9aa0b2ad63e97911fc811df3f22fca67d661d9d6990952539bec8a17"
+      }
+    },
+    "authored.7785751479a6b36b1a878578330fc688": {
+      "sourceSha256": "b3c33806b49145cef60065eb764809362b3ec61b74a13b799b6ab94f745b3558",
+      "text": "Naksharix ki Kundli report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "pdf.kundliServer.title",
+        "originalSourceRef": "lib/pdf/kundli-renderer.ts#labels.title",
+        "translationFile": "report-pdf.tsv",
+        "translationFileSha256": "3c496d5ca12a8ad9048bff963e5304de2c7d9824b7a6b63c065de6fb50920516",
+        "originalTextSha256": "eaabb267bdfae378f69e317d568ab1f2bd46d3f2ceae203a76c43c2d0bfa82af"
+      }
+    },
+    "authored.78405c82365f9c2bb0479b78f60493cb": {
+      "sourceSha256": "d0ba67911cfa24d0201a9c47c6e0dbea43897371b54c4a0e09d367275f9fad34",
+      "text": "Tithi aur Vaar ki jaankari",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.ad0edb115fc9b495e0e113847484895b",
+        "originalSourceRef": "lib/blog-content.ts:257",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "d20a5de116ceab934142ca18cbf9a7c695b04cbaa84ecd5664a6c50a1e2f46cc"
+      }
+    },
+    "authored.7900820296d492a1b50792a0489b6170": {
+      "sourceSha256": "5ff2db31a518678e9cee8761ada1ce456861848c87f8b856659d531145a5f434",
+      "text": "Khate ke liye sahayata lein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.15cf0379eea1a613e4639a61f0550a1c",
+        "originalSourceRef": "lib/blog-content.ts:614",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "969acb4899679effad821fd9d490aa06018407298e1f1d632e5459ff398eeb8d"
+      }
+    },
+    "authored.7b6c65db6902fec5b33784d911358685": {
+      "sourceSha256": "b1c43f06a377d1267fa1109bf36234857c81b9d095cc7784563951842bab9978",
+      "text": "Panchang ke Nakshatra, Yoga aur Karana",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.60e69bbb549948dc5ca2521343b5ad47",
+        "originalSourceRef": "lib/blog-content.ts:264",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "b2b1d602a4ea69dc5df41270467022fe24f5dea6f00f66285e2ac4a2599d5a8c"
+      }
+    },
+    "authored.7eda408756e9a7d47862f2cb8741c318": {
+      "sourceSha256": "b7567d265296bcee062eae7a8e343740cdcd95e5d5f3359f10d9cfd4242ffdb6",
+      "text": "Paramparik sajawat kya hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.b3db8f54c95c01a88a4cfdddee9cd3fc",
+        "originalSourceRef": "lib/blog-content.ts:306",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "2bd8e90b1c16ed70d8747ca66ff778bc2192a7da8e3d7398f9339c1be6623e5d"
+      }
+    },
+    "authored.811d81c266145f908f8d7f3cc7166e4d": {
+      "sourceSha256": "85d1e9b0ffd7fceaf942972406787e51a56b9bac751cc7549a138492eafec7fc",
+      "text": "Vyakhya ko zimmedari se padhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.3b4fdd4b09c9d8df50659073a7e430c1",
+        "originalSourceRef": "lib/blog-content.ts:592",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "f8e078a05c468ae4982a4ec6645176ca7b1f4e814361b640ff0f31d5cb233f6d"
+      }
+    },
+    "authored.81990c32289680092d588cab273f4e44": {
+      "sourceSha256": "6d8e2d8db2abc30211adb8707587b1df0c533983a96efd759992b0be8cbe73d7",
+      "text": "Janm kundli, milan, Gun Milan, dosh, dasha aur Vedic jyotish samjhane wale guides.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.28cd7d9ba3edbeea1ce66b8e9c96d6c1",
+        "originalSourceRef": "lib/blog-content.ts:629",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "899b681bd145d9ee0c9131da67f1c9933c10361f82a6debf258c8ec9f39b0635"
+      }
+    },
+    "authored.85250e6ee48ca36e5476c8a29ae27969": {
+      "sourceSha256": "316ec050f45cb09e5c2e2dfa6db9ccae1ed2ad24e03fd2b0eb4a464ac9534c43",
+      "text": "5 Mukhi Rudraksha ka daam aur item ki jaankari dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.f8312647461faf6ad4819ea633cc7b93",
+        "originalSourceRef": "lib/blog-content.ts:523",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "b7d6630e67eb351da69c107939abebae0f9767a094474967a7d3e0b686400c0f"
+      }
+    },
+    "authored.85b9550fa2a4b32c7e58bd5a04918bbd": {
+      "sourceSha256": "80efd657f36234bbcb6fc09ce04355bcaabcd8adce21be2e8a90194b0eec68f5",
+      "text": "Return aur nuksan ki prakriya samjhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.a63fed738cc18126f2f59b9689d79f0b",
+        "originalSourceRef": "lib/blog-content.ts:506",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "1147c1ab9ea07b81d69e9d43cc362f4911035beeb35adef41734f3c2a5840379"
+      }
+    },
+    "authored.868a903017f34a7df382956e95f6b3d2": {
+      "sourceSha256": "929dc707b38c6522eb917a741700b319cf0fab364ae46e966b39b6424b0a16a8",
+      "text": "Download aur delivery alag kadam hain",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.a54c07653a687a1e1f390b1224615a47",
+        "originalSourceRef": "lib/blog-content.ts:585",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "fe2e14eeeeece62341a533551bdcba13168847c6ae61436bf6308b6c557b1afc"
+      }
+    },
+    "authored.870acfdf097d1662d9de5e3a536c7832": {
+      "sourceSha256": "af988c0c8c813cf1dba38953fe86434dd5fdbc59f4f8aac9b1200489059020d2",
+      "text": "Vyaktigat jyotish reports: report chunne ke baad kya hota hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.b644903c8ab099af9d28431de12404f2",
+        "originalSourceRef": "lib/blog-content.ts:553",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "9b2283fcbcd19542432296a81a1c9ef59753ded714416ce1722346f1ab11e9d0"
+      }
+    },
+    "authored.87695c0ca7dda0b1bf46d9f2e4160d5e": {
+      "sourceSha256": "d1e7f6cae814a5221644ef77155e4b55b3a413d8d723693c839c08e634549fb7",
+      "text": "Muft paath dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.87695c0ca7dda0b1bf46d9f2e4160d5e",
+        "originalSourceRef": "lib/blog-content.ts:170",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "bb81c20f581c10eb58ffc83fcb96575096e6f00bed67c941ee5313c07ecaee53"
+      }
+    },
+    "authored.8dc083ed1d0ed5836072f5e4b56e7876": {
+      "sourceSha256": "7d4569051e70f839bf93ba733b66751b2a0916659a4909754b1d91ab99dfbaa8",
+      "text": "Life path, bhagya, andar ki ichchha, naam, mobile number aur roz ke ank jyotish ki jaankari.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.4a2c033533b6044a519d080ebb289492",
+        "originalSourceRef": "lib/blog-content.ts:639",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "9180ebfa76dd959b7479ef0259df01ff612266ca05ac54e5ca1a63f9565d5d3c"
+      }
+    },
+    "authored.8e2fa6e93ea61fcca896ac98224d72ad": {
+      "sourceSha256": "704dbef72efc80b98a0a28921bb9252ec83d7c54cdcf485f89a6a8c61efc02a5",
+      "text": "Vimshottari Dasha nirdharit samay ki grah avadhiyon ki paramparik paddhati hai. Iski samay-sarani janm ki details aur ganana ki paddhati par nirbhar karti hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.78e37646e41e74aa83b2732f1d77d43a",
+        "originalSourceRef": "lib/blog-content.ts:359",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "fc4d4717118eeeede96676189c9c815df903f596edb2353c0f8d713f7e107c06"
+      }
+    },
+    "authored.979a6d8d4e770c667ece5858baef19dc": {
+      "sourceSha256": "f8201ec300fea818660f83e5c97515b3f1ff8111aabfd2cae7150045bbe65a31",
+      "text": "Roz, hafte, mahine aur saal ka rashifal, saath mein pyaar, career, paison aur sehat ki guidance.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.b7d4afb16be4a8d255cd31265897d6ac",
+        "originalSourceRef": "lib/blog-content.ts:624",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "1299d275059e7afc74ad6a96fb86fae63a60d8790d3cff05029324249465f20c"
+      }
+    },
+    "authored.99df6e860b54026ff9b5024c426f0509": {
+      "sourceSha256": "29cdb58fd6dca80ebf44f88d4f6c842fc0cf35f8779594cdd33ddd6c177d13e1",
+      "text": "Dasha ki jaankari ka istemal kaise karein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.365c4866051f0ef83bc5eaf51d194dfc",
+        "originalSourceRef": "lib/blog-content.ts:383",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "a2e830aed17d2a43063d0952d961cbb28b166e8bdb67b9d4f95e11429576b696"
+      }
+    },
+    "authored.9d40cbc18bd9a99dae6a46aa33f61eab": {
+      "sourceSha256": "15b5b0e9d007904a71c2fd34d2425363483876c2d2022b1c0e54460e5126009d",
+      "text": "Nakshatra calculator aazmaein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.81617dec0d1276c6853e76fb1c4c2e69",
+        "originalSourceRef": "lib/blog-content.ts:289",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "791c3168a32d465dc9147a9a689390c9fa8cf23852cbb3dff0a8f7a9c1bcac1a"
+      }
+    },
+    "authored.9e2cafb5d371dc725b684fdd5124a746": {
+      "sourceSha256": "c014f8a092125a6e976fd56116973c15abe45bfb183da696c7eda991a5624fdb",
+      "text": "Janm ki details dhyan se dein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.08d67b62ccbab9a2faea368c74ec0548",
+        "originalSourceRef": "lib/blog-content.ts:571",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "a67327e2bd642566d316d85e9e9fa8c6d29d1c6f0a64e1940f33cfe54f0a1ba4"
+      }
+    },
+    "authored.9e40c161de102da4e91efbf7893bce33": {
+      "sourceSha256": "1f1abb1897a9f4786ebb22cd8af1404852fe73034bf4dde66e667e4dcc305f9a",
+      "text": "Dohraye gaye aur ghaayab ankon ka kya matlab hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.1a68325ff2bf2954c9bcd4d95b709f3e",
+        "originalSourceRef": "lib/blog-content.ts:313",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "7b3fcaa9033253cb95477a19e7024dad3da95b8d65113e1239d168d90ce62630"
+      }
+    },
+    "authored.9e6d3fb144a6d247308d33cd92a39838": {
+      "sourceSha256": "fd86d3f070bf81f7e1ff9b5a5fd1c8d02dab82e34b5912998cf339f4afdcbd52",
+      "text": "Lagna nikalne ka calculator",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.cc0f7cf977c979d2a69930a2363cff8a",
+        "originalSourceRef": "lib/blog-content.ts:223",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "6857df7473a4587e36b78bab7b788c11c984c16658349d2b3572357512aaae41"
+      }
+    },
+    "authored.a0f4860cc818d33af5f9d64c390025fb": {
+      "sourceSha256": "155e5b0a64822376a9f60629daf4694684171b6567be7427cf8e90da0aff7b15",
+      "text": "Paramparik jyotish ki buniyad seekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.2a209ab29e3de216b7314680d019985c",
+        "originalSourceRef": "lib/blog-content.ts:397",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "d34e89e82cdb1fe322519d15b0c7fee4edb1947e0bfa69e44760853a796c0b40"
+      }
+    },
+    "authored.aa74f1566d4420e93c20cbb461b1753d": {
+      "sourceSha256": "da67387d9e240f691ccafc664a38e93202b254d875fa14a27b5e39c512948754",
+      "text": "Chandra rashi ka calculator",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.a6e14a2fd933e5da7b9d7e15fa490782",
+        "originalSourceRef": "lib/blog-content.ts:227",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "67532e175713d8876d5cd8c14e03730fe05bf35fb8ee066e2d169aa9fdedd50f"
+      }
+    },
+    "authored.aaaa7b6b6cd461798c6fdb95709a2820": {
+      "sourceSha256": "3fce77db8a587ee527a703fc42f696d07e000f801058027ad518c8b5fa28d0b8",
+      "text": "Online Puja request Pandit ko zimmedari milne ya Puja poori hone ka saboot nahi hai. Dikhayi gayi fees dekhein, pasand ki sahi jaankari bhejein aur pushti wale seva status par nazar rakhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.c39ab45b3921f2734f59cc18bf25eb6b",
+        "originalSourceRef": "lib/blog-content.ts:415",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "044f0be1e62eed44423ac124d77659d8e7bb05718586020e37c7c253f1fe3d91"
+      }
+    },
+    "authored.ab5a0e48c19875635960a3b10c478d8e": {
+      "sourceSha256": "45a8956eca1424ee393577d80860777a1c4ae2719ecfa0df0302e5a6654cadb3",
+      "text": "Rudraksha Mala ki listing dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.10151dbaaf5e1abfccff5c9eac01a83d",
+        "originalSourceRef": "lib/blog-content.ts:527",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "9271ad9f46b730f4e6ea104db38ce284ed1374ada01c702afe7c891cf6b0e87c"
+      }
+    },
+    "authored.adb161abad5c2d97658b5fe6d86412e9": {
+      "sourceSha256": "9f171af158ad167a050b35fd1a723461f62e0699905439d6ab8fbd251acdae65",
+      "text": "Naam ka ank jyotish dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.7437e33a7b54ec799e8bda1a16f223c0",
+        "originalSourceRef": "lib/blog-content.ts:341",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "20e9b96a401270b9725235cfbf14894c93913623163571b85e4791ca135309b7"
+      }
+    },
+    "authored.afa6014e4eefc87acea674de161992f0": {
+      "sourceSha256": "1d419ef6390b365ca6412ba1fbaa6f77856538d5e4d4ee02376b1560d0091bf7",
+      "text": "Reports ka vivaran aur fees dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.2ac9941fb7fb2ecbc0f40882dbc444a3",
+        "originalSourceRef": "lib/blog-content.ts:602",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "88ea41ed24b423acf2912bead53deb2b66291555d2604874cfb485705aac27f2"
+      }
+    },
+    "authored.afe6834f9bbe7b686f5dc81d2fbd82bc": {
+      "sourceSha256": "d8ea6918277e983df592d9d53cbecb7157858667d07b5823016481bf2bd28365",
+      "text": "Lo Shu grid ka calculator istemal karein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.fe8f2eafa470e001bd92f74d31076396",
+        "originalSourceRef": "lib/blog-content.ts:337",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "9d24f16ea6eb00e5dbfd61fe7ffecf6e2fc1bc29946182e9edf3bce9be2b3ebb"
+      }
+    },
+    "authored.b01e6ad65c939fdc19121991fb184730": {
+      "sourceSha256": "664c52e8191a91b35fc1e00a988b9e2e7e1bbd092c428eadd0a07a33c12dc266",
+      "text": "Jagah badalne se roz ka nateeja kyun badalta hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.45fd415578f1f7be8bd2128853747848",
+        "originalSourceRef": "lib/blog-content.ts:271",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "abf62cdf5d03cb66ea0fdcf087bb29d10e93bd54ed2bf874ee9eadd0d48acb53"
+      }
+    },
+    "authored.b0828cd72c473c84790c8a8a39883f13": {
+      "sourceSha256": "7805bbc70a6fddf39e7476a85b30478260e7dd0de753b1c52f75825b22d2550f",
+      "text": "Kundli ka poora parichay",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.c9563adad25cf0ec9d4b62367e239b7f",
+        "originalSourceRef": "lib/blog-content.ts:231",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "aedb968a9830be284294ecfdc2722ea934ad4efff6ef1a695be776f0475c9ec9"
+      }
+    },
+    "authored.b84946060dd5625cfc6e363c2b41d966": {
+      "sourceSha256": "a46ea272007ed176f6b30e906762eab90023e4d8de6eb3b8ed37ced03229812a",
+      "text": "Apni grid kaise check karein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.5bb8d99f1e2884bf97b9e3e99e65e50d",
+        "originalSourceRef": "lib/blog-content.ts:320",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "2bb03674102570a80a4921deebab712da6a4bf86f9d012d55f4d0b68ed4357f5"
+      }
+    },
+    "authored.be4fb828a7990adb29cee15c29c0fc26": {
+      "sourceSha256": "78b4f2e597ee29f0365cf2728c04de3b76130ed58c4d6e8e1088f71c13d04c55",
+      "text": "Online Puja request kaise hoti hai: tareekh, samanvay aur kya confirm karein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.f9169304fbbb8970568065ad32dd817c",
+        "originalSourceRef": "lib/blog-content.ts:407",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "0cd47f32ed99551ee2edf7be0fa174331baa88dee161bfcef9cadd6b4bd64f2d"
+      }
+    },
+    "authored.be50dd2e317047d5fe116e157d348473": {
+      "sourceSha256": "bfb00d2fb98fb17f3dd899f91f92d482aca3b22b6bb3ca075ae18b63110fb89b",
+      "text": "Compatibility par kaam ki baatcheet",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.be50dd2e317047d5fe116e157d348473",
+        "originalSourceRef": "lib/blog-content.ts:100",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "81c581124831713c8d5c44c8f15decb9c738d55a60c2c01be78391631888e953"
+      }
+    },
+    "authored.c270690340365726e4300db969ae8bb4": {
+      "sourceSha256": "00586041fb9a96c3305bc75339c3172fe08777b035b8177c23facfe9baebc73a",
+      "text": "Lagna aur Rashi: janm kundli ke do aam shabd samjhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.c270690340365726e4300db969ae8bb4",
+        "originalSourceRef": "lib/blog-content.ts:180",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "4763f1a7f4393a2bf9e6228008c45b2bca2bc1fa515b96604c44c22927455bba"
+      }
+    },
+    "authored.c2bedee5c97e123227bdc056c4d09cb6": {
+      "sourceSha256": "f06cb67e6b0d10460aeb83c7bae549dd1343046674fac5549a924fe98e46312d",
+      "text": "Panchang ke paanch ang: Tithi, Vara, Nakshatra, Yoga, Karana",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.f2d12bc16a551e43a7e8151c820fa421",
+        "originalSourceRef": "lib/blog-content.ts:237",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "ca0c78884a652bb3d7045318fb3a6aedfc21a3b81f480cee93ec195ab23f2589"
+      }
+    },
+    "authored.c353063bdb762182bd6238017541e974": {
+      "sourceSha256": "5e05d7eae5cbb8a9f11d9ae09d1dfc69b2828d72e8f569c6a0881a617dd856b8",
+      "text": "Tarot reading ke sawaal, card spreads, AI ki vyakhya aur soch-samajhkar faisla lene ki guides.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.d6c61d118f9091239ceab4ed4d77e2a2",
+        "originalSourceRef": "lib/blog-content.ts:634",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "b8aa04ef29ebc6d1b2e305cae7b29ed30c74bd444e89e6c4ddd836968f5125ca"
+      }
+    },
+    "authored.c48031155fb3fd7d1aec60d1d031378d": {
+      "sourceSha256": "42c467e27ec6ebe0113c7d4aa0bb706b9a171210731ecb12e241dd2d6ed213bc",
+      "text": "Dasha calculator kholein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.15157334d3b93a5c2c36a91b623552be",
+        "originalSourceRef": "lib/blog-content.ts:393",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "ef5b3056f54aeeecfac9c86fa10cf2d7a94ac4404d5c0f5a42cb19cae009247a"
+      }
+    },
+    "authored.c6bda12661a525072aafd72dd582df06": {
+      "sourceSha256": "f60176c6b5ab49b1cdc262dbcd05c824f7bf83f01a0f6e42f1930ada6e30d3a9",
+      "text": "Nateeja kaise padhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.0628f29b94bc60d5afa912c9d7bfe6b7",
+        "originalSourceRef": "lib/blog-content.ts:213",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "72461e1ee79950b52fb55908dbca2206a72b7bb6c886c153a53c8ae9049fd39c"
+      }
+    },
+    "authored.cb9dfb501977e6c7ad888e134b0b8f48": {
+      "sourceSha256": "2d36d151b5567796c383d9f358da553c6d7d9768813a6186eadf175a725cc187",
+      "text": "Nadi, Bhakoot aur Manglik ka kya?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.cb9dfb501977e6c7ad888e134b0b8f48",
+        "originalSourceRef": "lib/blog-content.ts:93",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "567acdc636487d1098efd890c18c8b6210adfec6dd3640da013849e72dd9c354"
+      }
+    },
+    "authored.cd7dbb89c8a819084a20e1d4f38d1518": {
+      "sourceSha256": "ad840192ae0d1599dc9b139502d0d79416c7fdfd48a5df6bdd0005c6451d7cba",
+      "text": "Ise Vimshottari kyun kehte hain?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.1b746ed7cc7bca34c57def5af1323090",
+        "originalSourceRef": "lib/blog-content.ts:362",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "b97061dedf2071f376c2e0aa79204a7e9b35cb846eee884e0d914a546c47bc22"
+      }
+    },
+    "authored.ce1c52d80ce6220a91406d8f19ff9d46": {
+      "sourceSha256": "ec76cdcf755382436af10d8cb5b5d9e11d998f888b54c5e455443b5f2aa3e4a4",
+      "text": "Order dene se pehle daam aur delivery ki jaankari dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.790b71ea8e1f70e4c1f7ed2a5c68463e",
+        "originalSourceRef": "lib/blog-content.ts:499",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "eca380d52605f0809f2f7152727b17b84db799c2b22ae9f8d7db77a23d37f2c0"
+      }
+    },
+    "authored.ce84688e7bd6aed73ed69327c20f3223": {
+      "sourceSha256": "31d3a6d9ec9a04342abf2f525e1200ef094cdd4c17430ab134f10fb3fccdb0f5",
+      "text": "Vyaktigat janm kundli kaise alag hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.ce84688e7bd6aed73ed69327c20f3223",
+        "originalSourceRef": "lib/blog-content.ts:30",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "862adc4d0796b5e30a93ad1610e76ce0e2eeedf41990c1b5988fea7f90a98aa3"
+      }
+    },
+    "authored.d1f25f233579f6eaa18697c8a58d60ff": {
+      "sourceSha256": "e27862159ad66106f4fa2651fb225c61b7253f4de2ff9a606414bb91db026126",
+      "text": "Vimshottari Dasha: paramparik samay avadhiyon ki shuruaati guide",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.283f71c31cc40cef83a94b2f08a2cf50",
+        "originalSourceRef": "lib/blog-content.ts:351",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "ec2e17208989a5da86ae71dd430e44789380116e74b2fa0eaf53834f15127bd8"
+      }
+    },
+    "authored.d372c4bb1aeb7a51220ce36a844ff109": {
+      "sourceSha256": "0593822ea609e19d88e83f79943544f52b0c3cf0da6a9c43c26ef5af710d6614",
+      "text": "Vyaktigat data ki privacy samjhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.7ca436216aad835908f1bd4e0f99b275",
+        "originalSourceRef": "lib/blog-content.ts:610",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "51e2887184e31f93617bc72d4cd3b5fc0a90ca5d79285dd14a4311e6b36b6d10"
+      }
+    },
+    "authored.d76ebf9cb6268b2eec65c47fa7ca3dd6": {
+      "sourceSha256": "fb0eb628a33d9684f225db151b84332d38d08994eea17b30dac467ee46660115",
+      "text": "Janm kundli ko samjhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.d76ebf9cb6268b2eec65c47fa7ca3dd6",
+        "originalSourceRef": "lib/blog-content.ts:58",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "ebbe0db2e120aff1d22f5c29e9d671923fc0d643813a4be5d0be36acb04c378a"
+      }
+    },
+    "authored.d99a7a725a491dcf186e1724e5ee3b00": {
+      "sourceSha256": "bb75373a55e70a4811d03283e526eab06d64108098e149e1377183d1d9f332b6",
+      "text": "Refund aur return ke niyam samjhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.3096555cfa8707b94f6f07a0dc6f4ede",
+        "originalSourceRef": "lib/blog-content.ts:547",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "11f7eaa8bafe448b7acae37e53b1e04c581f3a97e4a653c1c14cdbf4584744f8"
+      }
+    },
+    "authored.d9ae7565143eb3c1d0ba87535dd0cde0": {
+      "sourceSha256": "7fe2c856882c6f8c854eb499f4f6a123e781cf0c6665343847ff27888a17a4c6",
+      "text": "Tyoharon ka calendar dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.01366047c92b315b631c62d1e238001c",
+        "originalSourceRef": "lib/blog-content.ts:285",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "fa15ba7b99e697d3a040a6bb9789739f969fa0b59407377b62e36d19125903f2"
+      }
+    },
+    "authored.db09277cf7ce7b8b27a754e6a1a17aa0": {
+      "sourceSha256": "7f82199aa7b50dd83d83143493eb026d20cf57459c4e9dcbd939f781817171e8",
+      "text": "Online Rudraksha aur adhyatmik accessories kharidne ki checklist",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.f1714830788901d49531f48217f705de",
+        "originalSourceRef": "lib/blog-content.ts:474",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "37cc1bc1e001656e12396750cb808fee7a3f09fe5ab2c6b20d6222c60e0eb494"
+      }
+    },
+    "authored.db546a041f1c5ec761e216eb4c4d2ef8": {
+      "sourceSha256": "8ecc334cf0f30e5f917a13f7d52f022aa4c65a17e33750ac6e5a76ada2d5d255",
+      "text": "Samayrekhayein alag kyun ho sakti hain",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.e55cb3e014a097ea1096b264bfa1e93a",
+        "originalSourceRef": "lib/blog-content.ts:376",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "2120ea04baf16c47eba83deb056f8c9ac6be0719d6d1f3943ac2645579487685"
+      }
+    },
+    "authored.e09cd11b9bb73483fd97795b202a8704": {
+      "sourceSha256": "ee8a28b20701a87a5352f22c27e1ab87c66cec32fa51669b04fbf097d446b1f2",
+      "text": "Roz ka rashifal dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.e09cd11b9bb73483fd97795b202a8704",
+        "originalSourceRef": "lib/blog-content.ts:54",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "89055812413651f50cec2bbc52570cb27c0f47417a01e5246c7076cfff870176"
+      }
+    },
+    "authored.e357beb05de0ab2fe16af1e9d3e9b493": {
+      "sourceSha256": "3aa42e15cc16fc4ea3b8cf1f878c54381f18ef0bf0eca33648fc97dc75513f18",
+      "text": "Shop se diye gaye order ko track karein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.1b7f9a2bc76207cdd7f8efe1437ac919",
+        "originalSourceRef": "lib/blog-content.ts:539",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "6ef6a200a1cb464c7081426d755a0e8233deb260feabfb37c7ae8a81302b3868"
+      }
+    },
+    "authored.e4615ffe735b69f3b9c35c920daa3c6c": {
+      "sourceSha256": "7196dd592d9c6395cb9ff10c89914cdd061c661e709951cc857b995c810dbda6",
+      "text": "Puja request, dikhayi gayi fees, pasand ki aur tay ki gayi tareekh, team ya Pandit ka samanvay aur Puja poori hone ka asli saboot samjhane wali guide.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.2c1f588e491a3983df78c4276b2bc9a4",
+        "originalSourceRef": "lib/blog-content.ts:408",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "6a61688a3c9ec74eac106d10cf37195445a176cc4adb9b557237110ed74a6d84"
+      }
+    },
+    "authored.e57e93b629733c42eab48c1f1f8d593c": {
+      "sourceSha256": "cf6141c404c8212283b168c35448d0d8814dc89c9e22209151cf9fd94964d061",
+      "text": "Aise sawaal se shuru karein jiske nateeje par aapka kuch asar ho",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.e57e93b629733c42eab48c1f1f8d593c",
+        "originalSourceRef": "lib/blog-content.ts:135",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "0ca894b722428119b1e5ed3001f68a4bd68ae21925bb73469b452a850d37f266"
+      }
+    },
+    "authored.e6f80300bc4cdb1ffde5b68f73d916b2": {
+      "sourceSha256": "b00cc932f6caab1ccdc75bfe07578f573925ab226cab8153e1b2ab976e13ab7a",
+      "text": "Booking ka status aur uska saboot dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.3ee86d5e19aadff8fa7fd34a3d12a91b",
+        "originalSourceRef": "lib/blog-content.ts:439",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "a9627b86c27100dd460487ca4119df551ae028a82f3485ef1369b7be5790d4ee"
+      }
+    },
+    "authored.e9f8119e5b8fa3e32737f39b3bf1cf4d": {
+      "sourceSha256": "ae67db1ef5c1b599432ebb1354c62e7449175d4044f2197c3f692147b0b54640",
+      "text": "Panchang ka kya matlab hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.20ddf230ade70fe7292c0e64c81a3e9c",
+        "originalSourceRef": "lib/blog-content.ts:250",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "65b13f214d2f87c616d570580837d5da91d4da1a136f2e76973426ce76d246ec"
+      }
+    },
+    "authored.ec9905d064aa0033c7faa04564ebcb46": {
+      "sourceSha256": "b906208dbb3768754bd9c544d1a79327525256fe1a191b83422bc31d0ccd3524",
+      "text": "Vimshottari Dasha kya hai, iska kram janm ke samay Chandra ke Nakshatra se kaise juda hai aur iski ganana se kya sabit nahi hota, yeh samjhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.70afe1490216a1327659fee39b28c571",
+        "originalSourceRef": "lib/blog-content.ts:352",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "0290709179881580b24616c45142fadf18f99f5813642da0fc07a7f7db491c24"
+      }
+    },
+    "authored.ed94d1c9a57284677d1303f3ec3bac8e": {
+      "sourceSha256": "38066da9522a6ba0a0e04f1ace6409dd59d64b395366dfa51b40fba1d2c55739",
+      "text": "Paramparik Ashtakoota score aath tulnaon ko jodkar kul 36 points tak pahunchta hai. Yeh score dono ki sahmati, baatcheet ya asal zindagi mein taal-mel ki jagah nahi le sakta.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.ed94d1c9a57284677d1303f3ec3bac8e",
+        "originalSourceRef": "lib/blog-content.ts:76",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "306466d92bf3bbe70837bb38d0fa8ed4631d5096a8b0bc570155c13c128102ce"
+      }
+    },
+    "authored.ef68bf476238853bd956437a0ad80502": {
+      "sourceSha256": "9cb7f4a4d0c5179a7abd8a9dcbad212fb8f5922adf334e44a5f025fd2bb39f49",
+      "text": "Panchang calendar ke paanch paramparik ang jodta hai. Dusre shehar se bina jaanch koi samay uthane se apni jagah ki ganana zyada kaam ki hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.ed01b7a00da3eb016b647a7ec4609b46",
+        "originalSourceRef": "lib/blog-content.ts:247",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "f6fdba5e2e837c91b0a6365f8ec9571a30df12ae83dad2b7fc9b1923a3016c2a"
+      }
+    },
+    "authored.f2977fabab525fdf3c5fe2e859f857df": {
+      "sourceSha256": "9ba17d07c28097036115421c1f2673cb57704596a2430c4e6505ad83c1903009",
+      "text": "Lo Shu grid nau khanon mein ankon ki paramparik sajawat hai. Aaj ke ank jyotish mein janm tareekh ke ank ismein rakhkar sanketik vyakhya ki jaati hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.651d1f467dfb18445bcc4b8e1cfb4c90",
+        "originalSourceRef": "lib/blog-content.ts:303",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "0ca6fb23832831f393d38f82bdd42640cd25f4bbb678b6531b02ab05212edc66"
+      }
+    },
+    "authored.f3ae67eb76aec7ef5841f5fdf2103310": {
+      "sourceSha256": "eb3823a9fd4ca8c4a4f71666b2156412334e8bec13c4866bbe661e4e367b00be",
+      "text": "36 ka kya matlab hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.f3ae67eb76aec7ef5841f5fdf2103310",
+        "originalSourceRef": "lib/blog-content.ts:79",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "150c6abc45e0dbd8348dfee80fcd7c4891cb6574356e083f02bb5002b0a60958"
+      }
+    },
+    "authored.f52c98c96c0da3ec708670b1009c7a9b": {
+      "sourceSha256": "6a0059cc5a11e896e406a68b2f717e36946641c51ba82ccf95d1e8f98d14733b",
+      "text": "Puja ki taiyari, sthaniya calendar ke niyam aur rasm ke samanvay ki saaf jaankari.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.99eee4d0389e2c1d4cddd6133d4cc959",
+        "originalSourceRef": "lib/blog-content.ts:649",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "5c8382a63e1655a25f3a846d1cae681c277c18e128b75af25f6b54af99c30be9"
+      }
+    },
+    "authored.f81c6fa5d715bfc79dc9f03f6ac06dfe": {
+      "sourceSha256": "ea0cee30d7d8e4cd9f7a82ebae11992359eb64cca55fa06d8381926646f05574",
+      "text": "Daanon ki sankhya aur experts ke daave samjhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.8950f0fca267d1623af713787dec563c",
+        "originalSourceRef": "lib/blog-content.ts:492",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "9a3111be0040db785aa03dd597d83c16921d64730ad8ab66bf2ee251be1c35a8"
+      }
+    },
+    "authored.f93c6d465dfe08a9bfcb01059fab7631": {
+      "sourceSha256": "235c97942e968b50b17ce587d6edd21442a5d48ce6139fe420c56e2d523d7ace",
+      "text": "Roz ka surya rashi ya rashi ke hisaab ka rashifal kya batata hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.f93c6d465dfe08a9bfcb01059fab7631",
+        "originalSourceRef": "lib/blog-content.ts:23",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "82e9af0dbf91405d61cdac5d1ae74cfa5029a71563794a6b25ae82b99cc78ddd"
+      }
+    },
+    "authored.f95bef1652b04c007b98d9de79aaab77": {
+      "sourceSha256": "67aca475ccecb08335eb4e0744b7aa80314c7da262777259e764309a52ea38c1",
+      "text": "Calculators ke nateeje kabhi alag kyun hote hain?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.bcdce71e9d2a9429a8ecab7522fc78e6",
+        "originalSourceRef": "lib/blog-content.ts:206",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "637d6d11da50e4a7522385356916966a593629c163230af17f8b63337faa61ef"
+      }
+    },
+    "authored.fab2f704da6d5a9447619f9c09225ee2": {
+      "sourceSha256": "ecf29772e612798defc17ff5873a36e69d7a946d9d483500d7aac508e50afca3",
+      "text": "Tarot ke cards dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.fab2f704da6d5a9447619f9c09225ee2",
+        "originalSourceRef": "lib/blog-content.ts:166",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "5ab85411bcb2e8c03d7ac9520419014cdfb7e5da638fe4aa26ba53e85b21565f"
+      }
+    },
+    "authored.fd7343032736b7bb4f0e684604d7aea3": {
+      "sourceSha256": "bda996cf342ee7b77d10e6edb57c11e67d63750b3621085ce7fdd7fdac9668ef",
+      "text": "Adhyatmik catalogue dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.16f917044a2f15067e43f3d46fbbc987",
+        "originalSourceRef": "lib/blog-content.ts:535",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "ba2a3b591efdc3d62da7e0b75ad30d04d208de06ed9146aa52bfd3e69472aee3"
+      }
+    },
+    "authored.ff0f795157b5bacd3057235484d13657": {
+      "sourceSha256": "44405bec9390823aed431d7614142792cd8ab08a49478dde3112ace5196a3725",
+      "text": "My Puja Requests kholein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.929f3e3c1b3a4d4b9ffcf74200171c93",
+        "originalSourceRef": "lib/blog-content.ts:464",
+        "translationFile": "editorial-guides.tsv",
+        "translationFileSha256": "8422caf0314b86864dca310ff0a04b378035a60386c094bef13b6f56068e2270",
+        "originalTextSha256": "57fe6b691d2ae32cc1fc5c4dcb4043347f068efe1e16e7591045685b5fd148ed"
+      }
+    },
+    "dictionary.homeAiInsights": {
+      "sourceSha256": "02f1594c8e455bc43349adf499dd3644e1aa3c4a832aba032c76b36a027bc3c0",
+      "text": "Margdarshan ka saar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "dictionary.aiSummary",
+        "originalSourceRef": "lib/i18n.ts#aiSummary",
+        "translationFile": "dictionary.tsv",
+        "translationFileSha256": "029cfcdd00190cdf1578400b8bece6a72dd8c2e7f0f10371b79ee9feb9636a5a",
+        "originalTextSha256": "a2ac183340a69ddfa7a68f0f72e985b77654ae9d43da596fdbdf5e6468634ff8"
+      }
+    },
+    "dictionary.homeDetailedKundliAnalysis": {
+      "sourceSha256": "e020794a26cdc859129d04803cda7a1b72fa08576eca4e84f1fd9b00c28932d8",
+      "text": "Kundli ki vistaar se vyakhya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "pdf.kundliServer.detailedAnalysis",
+        "originalSourceRef": "lib/pdf/kundli-renderer.ts#labels.detailedAnalysis",
+        "translationFile": "report-pdf.tsv",
+        "translationFileSha256": "3c496d5ca12a8ad9048bff963e5304de2c7d9824b7a6b63c065de6fb50920516",
+        "originalTextSha256": "191ba8bed87783b429908542d160e12185fbebe3e81bbcea00a87e16931f6aff"
+      }
+    },
+    "dictionary.homeFeatureKundliGenerator": {
+      "sourceSha256": "212fbefc120c06800be2555aa992aaba6490ba1dab54f1b0a68a6549abebd7bb",
+      "text": "Kundli banane ka tool",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "dictionary.kundliGenerator",
+        "originalSourceRef": "lib/i18n.ts#kundliGenerator",
+        "translationFile": "dictionary.tsv",
+        "translationFileSha256": "029cfcdd00190cdf1578400b8bece6a72dd8c2e7f0f10371b79ee9feb9636a5a",
+        "originalTextSha256": "7fc671640cd5e31d8c6c5ae1d5be8347c2a057ba29e6d9ed3315949b275b33d4"
+      }
+    },
+    "dictionary.navMore": {
+      "sourceSha256": "d47d7cb0e4f8fd2be5ee07826694c18917d83ca77d0a01698582d05f432db996",
+      "text": "Aur",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "dictionary.moreShort",
+        "originalSourceRef": "lib/i18n.ts#moreShort",
+        "translationFile": "dictionary.tsv",
+        "translationFileSha256": "029cfcdd00190cdf1578400b8bece6a72dd8c2e7f0f10371b79ee9feb9636a5a",
+        "originalTextSha256": "924ecd88b9bc787b75c9c2bcd34923eed432ad36a84f5499d601a998a2d92369"
+      }
+    },
+    "dictionary.vaarDay": {
+      "sourceSha256": "dd6a361d3cc8525f2283ce76d8618cdad76383a04ce1e379145f3f9d7b74d8bc",
+      "text": "Vaar ya din",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "pdf.kundliServer.vaar",
+        "originalSourceRef": "lib/pdf/kundli-renderer.ts#labels.vaar",
+        "translationFile": "report-pdf.tsv",
+        "translationFileSha256": "3c496d5ca12a8ad9048bff963e5304de2c7d9824b7a6b63c065de6fb50920516",
+        "originalTextSha256": "dfee77aaf10312435139bd81e1ce8cd9af09063b3a8896e27feeb805433f662d"
+      }
+    },
+    "public.0c42e1abf2bc7e86b55ece2c5b966bdc": {
+      "sourceSha256": "0c42e1abf2bc7e86b55ece2c5b966bdcbfa1a7caa4fb4d2a754102331020b26b",
+      "text": "Muft Kundli banane ka tool",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "authored.bf056b5b694d11e52dc1ead8f0718df7",
+        "originalSourceRef": "app/kundli/page.tsx:21",
+        "translationFile": "navigation.tsv",
+        "translationFileSha256": "b5d55ff44c7cbb1cd3407fa3129857fcfc92bc0ae4777ed8a707407e9c8d03a1",
+        "originalTextSha256": "c82b91d76518d1f6ce1217fba24e90821c7985753bf68ec551b24da7a6870f39"
+      }
+    },
+    "public.99fe45cacd9830de0495ed0682c08173": {
+      "sourceSha256": "99fe45cacd9830de0495ed0682c08173ce676593fed634a15063dfeb76428ad8",
+      "text": "Premium vyaktigat Kundli report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "evidence": {
+        "originalId": "pdf.kundliClient.premiumReport",
+        "originalSourceRef": "components/pdf/kundli-report-pdf.tsx#labels.premiumReport",
+        "translationFile": "report-pdf.tsv",
+        "translationFileSha256": "3c496d5ca12a8ad9048bff963e5304de2c7d9824b7a6b63c065de6fb50920516",
+        "originalTextSha256": "40a40a03ff096a74fd99e0227eecad03bad653eb158ff3ddc44b5839beaed5dc"
+      }
+    }
+  }
+}

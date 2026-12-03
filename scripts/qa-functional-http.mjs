@@ -203,10 +203,21 @@ await verify("weekly, monthly and yearly horoscope APIs produce nonempty sign re
   }
 });
 
-await verify("tarot draw creates a real spread", async () => {
-  const d = await expectData(await post("/api/tarot", { spread: "three-card", question: "How can I reflect on goals?", locale: "en" }), "tarot");
-  assert.ok(Array.isArray(d.reading?.cards) && d.reading.cards.length === 3, "three-card spread incorrect");
-  assert.ok(d.reading?.interpretation, "missing tarot interpretation");
+await verify("tarot returns distinct cards in the positions advertised for each spread", async () => {
+  const expectedPositions = {
+    "three-card": ["Past", "Present", "Future"],
+    love: ["Heart", "Block", "Guidance"],
+    career: ["Current", "Challenge", "Next Step"],
+    daily: ["Present"],
+    "celtic-cross": ["Present", "Challenge", "Guidance", "Foundation", "Outcome", "Card 6", "Card 7", "Card 8", "Card 9", "Card 10"],
+  };
+  for (const [spread, positions] of Object.entries(expectedPositions)) {
+    const { reading } = await expectData(await post("/api/tarot", { spread, question: "How can I reflect on goals?", locale: "en" }), spread);
+    assert.deepEqual(reading.cards.map((card) => card.position), positions, `${spread} positions`);
+    assert.equal(new Set(reading.cards.map((card) => card.name)).size, positions.length, `${spread} contains duplicate cards`);
+    assert.ok(reading.cards.every((card) => typeof card.reversed === "boolean"), `${spread} card orientations`);
+    assert.ok(reading.interpretation, `${spread} interpretation`);
+  }
 });
 await verify("anonymous user cannot access administrative surfaces", async () => {
   for (const pathname of ["/api/admin/readiness", "/api/admin/report-requests", "/api/admin/bookings", "/api/admin/revenue"]) {
@@ -244,7 +255,10 @@ await verify("A22 2027 web and mobile APIs match independent monthly references 
  for(const locale of ["en","hi","hinglish"])for(const [i,sign] of signs.entries()){
   const zodiac=sign.toLowerCase();
   const web=(await expectData(await post("/api/horoscope",{zodiac,period:"yearly",category:"general",locale,year:2027}),"annual web")).horoscope;
-  const mobile=await expectData(await request("/api/mobile/horoscope?"+new URLSearchParams({zodiac,period:"yearly",locale,year:"2027"})),"annual mobile");
+  const response=await request("/api/mobile/horoscope?"+new URLSearchParams({zodiac,period:"yearly",locale,year:"2027"}));
+  assert.equal(response.headers.get("content-language"),locale==="hinglish"?"hi-Latn":locale);
+  const mobile=await expectData(response,"annual mobile");
+  assert.equal(mobile.contentLocale,locale);
   const g=web.annualGuide;assert.deepEqual(g,mobile.annualGuide);assert.equal(g.year,2027);assert.equal(g.referenceSign,sign);assert.equal(g.personalPrediction,false);assert.equal(g.rows.length,12);
   assert.equal(web.luckyNumber,null);
   for(const [j,r] of g.rows.entries()){
@@ -256,6 +270,21 @@ await verify("A22 2027 web and mobile APIs match independent monthly references 
   guides++;
  }
  assert.equal(guides,36);
+ for (const period of ["daily", "weekly", "monthly"]) {
+  const overviews = new Set();
+  for (const [locale, language] of [["en", "en"], ["hi", "hi"], ["hinglish", "hi-Latn"]]) {
+   const query = new URLSearchParams({ zodiac: "aries", period, locale });
+   const response = await request("/api/mobile/horoscope?" + query);
+   assert.equal(response.headers.get("content-language"), language);
+   const content = await expectData(response, `${period} mobile guidance in ${locale}`);
+   assert.equal(content.contentLocale, locale);
+   assert.ok(content.title.trim() && content.overview.trim());
+   assert.ok(content.sections.length && content.sections.every(section => section.body.trim()));
+   assert.equal(/\p{Script=Devanagari}/u.test(content.overview), locale === "hi");
+   overviews.add(content.overview);
+  }
+  assert.equal(overviews.size, 3, `${period} guidance has distinct localized content`);
+ }
  assert.equal((await post("/api/horoscope",{zodiac:"aries",period:"daily",category:"general",year:2027})).status,422);
  assert.equal((await request("/api/mobile/horoscope?zodiac=aries&period=daily&year=2027")).status,422);
  console.log("A22_ANNUAL_HTTP_PASS "+JSON.stringify({webGuides:guides,mobileGuides:guides,scope:"local API runtime; no physical device or prediction certification"}));

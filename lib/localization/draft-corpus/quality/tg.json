@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "tg",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.review": {
+      "sourceSha256": "32c66b9a33dbbf324ee9c263720fb5d3fcfd5421205dd917d80f7cd0a727c583",
+      "text": "Маълумот санҷида шуд. Тафсилоти пардохтро санҷед.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.pagePrivacy": {
+      "sourceSha256": "49daf05d8da8e5cdbfa43a4eef96cc377d1b1847daafe246852cdfb4fb2adf1a",
+      "text": "Вақте ки шумо пардохтро оғоз мекунед, маълумоти баррасикардаи шумо ба таври махфӣ то ҳафт рӯз нигоҳ дошта мешавад, то фармоиши қатъшударо барқарор кардан мумкин бошад. Пас аз эҷоди дархости гузориш ин маълумот аз нусхаи муваққатӣ нест карда мешавад.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

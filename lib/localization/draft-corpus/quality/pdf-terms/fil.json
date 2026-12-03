@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "locale": "fil",
+  "sourceCommit": "29d3b111aea7016e7ed1927f22980b0255189d0c",
+  "corpusSha256": "9437e185037f2c642a890cd45d4fdcd2b80b1d7bbe689a47f924b804b28667ca",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "method": "Exact concept or attested regional usage for private PDF labels; technical review only.",
+  "entries": {
+    "pdf.kundliServer.timezone": {
+      "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+      "text": "time zone",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.unicode.org/Public/cldr/48/core.zip#common/main/fil.xml .//field[@type='zone']/displayName"
+      ]
+    }
+  }
+}

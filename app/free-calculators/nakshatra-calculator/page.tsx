@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FocusedCalculatorContent } from "@/components/focused-calculator-content";
+import { shatabhishaPath } from "@/lib/nakshatra/shatabhisha-guide";
 import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = seo({
@@ -57,6 +58,7 @@ export default function NakshatraCalculatorPage() {
           <li>Do not treat a Nakshatra label as a medical, career or relationship guarantee.</li>
         </ul>
         <nav aria-label="Related moon and Nakshatra resources" className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
+          <Link href={shatabhishaPath} className="rounded-xl border border-[#dca956]/35 px-4 py-2 text-[#8c571a] underline">Worked example: Shatabhisha’s four padas</Link>
           <Link href="/free-calculators/moon-sign-calculator" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#8c571a] underline">Calculate your Moon Sign</Link>
           <Link href="/free-calculators/dasha-calculator" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#8c571a] underline">Understand Dasha timing</Link>
           <Link href="/learn/kundli-explained" className="rounded-lg border border-[#dca956]/35 px-4 py-2 text-[#8c571a] underline">Read the Kundli guide</Link>

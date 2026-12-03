@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "et",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.delivery.reconciliation": {
+      "sourceSha256": "896ddffcf5384b83bd1afe55d47a762b31a70e64e40e9a19d3a490e72da28c75",
+      "text": "Makseandmed vajavad võrdlemist. Ärge makske uuesti; võtke ühendust klienditoega ja esitage oma olemasoleva taotluse viide.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.delivery.sent": {
+      "sourceSha256": "9498db7a64a83aa3f9ca8d8f12a81278d9042f85124370b39607c4e43a1e9e56",
+      "text": "Teie aruanne on valmis ja e-kiri on kohaletoimetamise teenusepakkuja poolt heaks kiidetud. Kui seda pole teie postkastis, kasutage allpool olevat turvalist allalaadimist.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

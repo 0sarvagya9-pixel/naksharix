@@ -1,0 +1,1071 @@
+{
+  "schemaVersion": 1,
+  "locale": "hi",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored Hindi translation drafts for missing, uncontested exact source strings in guides, metadata, learning materials, reports and purchase guidance. Glossary, negation and source tokens checked.",
+  "independentNativeReviews": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "admin.overview.pdfs": {
+      "sourceSha256": "fb61ee21a626bdb701cf41a8062ad8cb33e664c123e728b102911916f20e53cb",
+      "text": "तैयार की गई पीडीएफ फ़ाइलें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.04ebc455582d567aa57f0fb331aaa601": {
+      "sourceSha256": "6a0059cc5a11e896e406a68b2f717e36946641c51ba82ccf95d1e8f98d14733b",
+      "text": "पूजा की तैयारी, स्थानीय पंचांग के नियम और अनुष्ठान के समन्वय की स्पष्ट जानकारी।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.05610d92f9aef81ed1ba72c7e9557aeb": {
+      "sourceSha256": "c35febb554908df15b87d2ae66fa09804bfa451feb8915002f50d1668f7c5bcd",
+      "text": "जानें कि Naksharix दोहरे या विफल भुगतान, डिजिटल रिपोर्ट की डिलीवरी में दिक्कतों, परामर्श रद्द करने, समय बदलने और पात्र रिफ़ंड की जाँच कैसे करता है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.065eafec72a4b483a9ca2ef591fbcf7f": {
+      "sourceSha256": "94512ad5ec7108317983a1efa98431b4114d45a93e03fde7271d1228b03031b7",
+      "text": "मेरी पूजाएँ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.0b1a7a35521c178d44cede18d1b6e112": {
+      "sourceSha256": "e1d3367f3f132d2eaf5bcf07c6bf6bbe4ea5896672fc23abc2f0afab7edcb962",
+      "text": "ये स्वाध्याय के लिए निःशुल्क मार्गदर्शिकाएँ हैं। ये मान्यता प्राप्त प्रशिक्षण, लाइव पाठ्यक्रम, परीक्षा या प्रमाणपत्र नहीं हैं। पारंपरिक ज्योतिष को चिकित्सकीय, कानूनी, वित्तीय या अन्य पेशेवर सलाह की जगह न लें। इस पृष्ठ पर किसी विशेषज्ञ मार्गदर्शक या कक्षा के कार्यक्रम का दावा नहीं किया गया है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.0e083647ff4c219d829ab0607e26e31b": {
+      "sourceSha256": "34e10a30f3c6e4afdadf01518cc1c99e727604cd928185cefaecfd42b0aca290",
+      "text": "Naksharix क्या है? वैदिक ज्योतिष का एक मंच",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.0f8b8f69b9647fd38467f792d8576a84": {
+      "sourceSha256": "c1fce33c237aca225e93abf21f21fbb63bcc9de8f7e272905b0da5ea21849dc6",
+      "text": "गुण मिलान में 36 में से मिले अंकों को कैसे समझें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.0fee4e2dbf55d67afe72f84ff65aa343": {
+      "sourceSha256": "313dfdd60bfea83d91e3cf43cbee8c0ac8102073383606f1beb13d39822e2a2f",
+      "text": "मुंबई, भारत",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.1266c9763907afe486afc0286b10dc28": {
+      "sourceSha256": "0683758ddad053bc71ce31d628ecce55792f7d5a177021ebe49098f873994760",
+      "text": "पहले रिपोर्ट का विवरण पढ़ें और देखें कि कौन-सी जानकारी चाहिए। जन्म कुंडली की रिपोर्ट में आपकी बताई जन्म तारीख, समय और स्थान का उपयोग होता है। आपके खाते के रिपोर्ट इतिहास में अनुरोध की स्थिति दिखती है। PDF तैयार होने पर निजी डाउनलोड वहीं मिलता है। चुनी हुई सेवा में देखें कि किसी व्यक्ति द्वारा समीक्षा शामिल है या नहीं।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.14bb544a97b5dbbfcd3fcf754d66b73e": {
+      "sourceSha256": "8f028a72b28c50cc33036a7bd616dda1e350944348783c554155dc77d5d36710",
+      "text": "सहेजी हुई रिपोर्ट",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.1614ab4db389640ce4dbc9e8e2175688": {
+      "sourceSha256": "77b458ea2abad0eaff639a1c38610b623f51e613d89243b822dc3a1161e334a2",
+      "text": "पंचांग के पाँच पारंपरिक अंगों को जानें। समझें कि स्थानीय तारीख और समय क्यों ज़रूरी हैं और किसी दिन का पंचांग कैसे पढ़ें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.183a47ebb0b47ca2e624ff517fc82f0c": {
+      "sourceSha256": "3bdb8fdb55f491ff036270d4f3ca0fd5efaaa8f93ada8599e7cac3ec947c283a",
+      "text": "स्थानीय पंचांग देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.1d3b73218487c84908442630fa062679": {
+      "sourceSha256": "7ac22ee7e82287556ecba09ffffdbd07e9dd6fcf9ea3659fdaa2ebdcc48c0fa6",
+      "text": "आध्यात्मिक सामान के पृष्ठ पर खरीदार को वस्तु की सही पहचान और डिलीवरी की शर्तें मिलनी चाहिए। प्रतीकात्मक महत्व के दावे उस वस्तु की सामग्री की प्रामाणिकता या किसी परिणाम की गारंटी का प्रमाण नहीं हैं।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.1e6d737fdc39f2e67e13da10eb73cddd": {
+      "sourceSha256": "2b402eaab645bf50b7e95d858f581c019ce0e452b8fb9888dc616dd6b4a83120",
+      "text": "तारीख चुनने से पहले अनुष्ठान का विवरण देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.1ef7046bff353526a7e8d26ab1379b26": {
+      "sourceSha256": "e815261bb1cbc51778a10a09804c5c1b7a6c3415fd01ab6c0f1da308dbd0629b",
+      "text": "पाठ्यक्रम पैकेज की समीक्षा करें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.1fc0a336e7ae675f2207e6b9cf2a2991": {
+      "sourceSha256": "b29460df18ded124b84f4d41f7b8c75ceac3561a406c885f93a4632a8b3287d3",
+      "text": "लंदन, यूनाइटेड किंगडम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.1fdefb27e669fe74602520d0dbad52c0": {
+      "sourceSha256": "c26af06e4a6896d3b4b8d9e133aaa9dced519a607ee2fda2774a75e5432cc37a",
+      "text": "दैनिक राशिफल और जन्म कुंडली पढ़ने में क्या अंतर है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.223ee58581db6b7f9e3dbd2dc20e68e3": {
+      "sourceSha256": "466af0413315227864246b45fda8a794bd6d75c2c5e6dff9520036c5ac0815da",
+      "text": "न्यूयॉर्क, संयुक्त राज्य अमेरिका",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.24b85fb061fa4231ee8b56b9841c8eae": {
+      "sourceSha256": "484a880aa2f04ceda9e92af3af297365cf5490e8005be758bdbadfcd9c61f171",
+      "text": "लग्न और राशि में क्या अंतर है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.25479040299b39552377fc33ba841d5c": {
+      "sourceSha256": "29624e642d45e79a87596bc2d044f9fbf9c6b0a9492770b7da341974c3e462dd",
+      "text": "रुद्राक्ष की पहचान और डिलीवरी की शर्तों की जाँच-सूची",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.2a35883c81129cc4b74a2e70610fad02": {
+      "sourceSha256": "9a99c450e1cf4a23641698606fe4f947f85e94539e3c17adbd0269e9efc0c5a8",
+      "text": "क्या केवल एक अंक से विवाह का फैसला किया जा सकता है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.2a824b725852b221075fe215f2cf8b97": {
+      "sourceSha256": "435d5684876bcd4c357f1b070f42b3dd879715fb2f57ba10769d89339d6a8929",
+      "text": "टैरो किसी चिंता को समझने और विकल्पों पर विचार करने में मदद कर सकता है। यह प्रमाण, सहमति या पेशेवर सलाह की जगह नहीं लेता।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.2bb2f44188aa8ae1190007febed0a726": {
+      "sourceSha256": "81f09655e9d91604237cf083c9675bc52484906de53a1283ae3e5614b2f1f461",
+      "text": "पंचांग के पाँच अंग",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.2c4f5c9304911c54bdd4e26c36f5a956": {
+      "sourceSha256": "cbc0ea47c7352da6b662005a9ef76a63ab2deb5bf0cdfe02d99525605957349b",
+      "text": "डिलीवरी की शर्तें पढ़ें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.2d8eae38da9bce2ede6015be5a34505e": {
+      "sourceSha256": "195f75c212004e57c00cbc10a4d2a501bd11837f188bef9bfd0fa3bbeff3d567",
+      "text": "लो शू ग्रिड का परिचय — नौ खाने किसका संकेत देते हैं",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.2ed36cd02b1ba9a396513b6f935491b1": {
+      "sourceSha256": "54ab207a6717270d2ec1b01f50ae26db9eaa4691d14bf29f313ddadbbcf2bd53",
+      "text": "लो शू ग्रिड को समझना",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.3282cce6ed3ef5fe2f252387e161166d": {
+      "sourceSha256": "c19d28498a8329dfe6b7ce02a09e32160289682773c1e33b9547f12eebe2c2dd",
+      "text": "इसका उपयोग कैसे करें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.32e854b45818d5b741961681def376ce": {
+      "sourceSha256": "35ff05f2131bd4937e0cd4980fa13c7e0b4460f895dff23488fd7b601bf9cbb5",
+      "text": "अन्य मार्गदर्शिकाएँ पढ़ें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.3319bcedd6d16b871fba53802503c930": {
+      "sourceSha256": "5e05d7eae5cbb8a9f11d9ae09d1dfc69b2828d72e8f569c6a0881a617dd856b8",
+      "text": "टैरो पढ़ने के प्रश्न, कार्ड बिछाने के तरीके, एआई से व्याख्या और विचारपूर्वक निर्णय लेने की मार्गदर्शिकाएँ।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.3375a3ccea514a59faeefec0ee6a10ab": {
+      "sourceSha256": "ec9e402e06cabc7b1efa0c7c2af37ccb6e49a3154125c8aab20d95a29d277d7a",
+      "text": "श्री यंत्र की सूची देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.39283c84558ae10148a913d8e6dc782d": {
+      "sourceSha256": "fcfb89d875fc3102d0237806f41d79132b52183879e710636fac2e7fe35db068",
+      "text": "तीन चरणों में विचार करें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.3a345469b4165e12905433ba80e29579": {
+      "sourceSha256": "1821e750e0c58e1145b786f68c251d7032eec790af943eadeb139b82d72a034c",
+      "text": "एआई मार्गदर्शन",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.3cdbe5d5dfb5f80749532cf3caf2ad26": {
+      "sourceSha256": "cd94a73083cac6b39e2d4b7b5ef41187510942c566ec8d5aea68264fdfa95be6",
+      "text": "जन्मपत्री को समझें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.3d5eb7e1fbfcfa8cd0a3bc88b45ed4e9": {
+      "sourceSha256": "5bb54dd87af61e74787ec74cec89e067bf00f13a1b48b907d80ab1376b1bd45b",
+      "text": "जन्म कुंडली का चंद्रमा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.3d62e9b95c4fbdc4126bf16355943231": {
+      "sourceSha256": "8a7b7e6d04f063fd9aa1d1e7ca1745c9d9259e21182e4bc9102e199b0cda9b21",
+      "text": "सामान्य दैनिक राशिफल और व्यक्तिगत जन्म कुंडली पढ़ने का अंतर जानें। समझें कि इनमें से प्रत्येक से क्या जानकारी मिल सकती है और उसकी सीमाएँ क्या हैं।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.3ec356c7a3b9f7eeab43f458ca65a50b": {
+      "sourceSha256": "1518ede2edff05485ca22d1bca0c0dc776c73deb91989d23a360f9c74b852f8e",
+      "text": "पूजाओं का विवरण देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.41ddadf0ac6912ecff51fd6286567711": {
+      "sourceSha256": "ffed74eef93a36e92a358b921ce58d4dbb55df13751281a9fff6604a3aca16f6",
+      "text": "नहीं। यह पंचांग चुने हुए दिन की जानकारी दिखाता है। जन्म नक्षत्र व्यक्ति के जन्म के ठीक समय और स्थान से निकाला जाता है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.437fd401e30c20040c4e934d398b84d2": {
+      "sourceSha256": "bb8e0a836122b3ce1905f7d1c70de32a2be516d7f2942d11ee1d7d7685c080d8",
+      "text": "अध्ययन संग्रह",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.44021308ef65351900801383a202dbd8": {
+      "sourceSha256": "ea3b8b1ed776fdd7f2b3d62d3ddc106eb1219032f1383e83109295f7843b1e6a",
+      "text": "जन्म के समय पूर्वी क्षितिज पर उदित राशि लग्न होती है। उस समय चंद्रमा जिस राशि में हो, उसे जन्म राशि कहते हैं। कुंडली में दोनों की राशि एक हो सकती है, लेकिन इन्हें अलग-अलग स्थितियों से निर्धारित किया जाता है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.46eaa838e3e8ea000deaa5b502970915": {
+      "sourceSha256": "f69afd58808e988f5cca441d409c4c74ed0f9946ee63a1d72c9be05a9dcc1f71",
+      "text": "Naksharix पर खातों, ज्योतिषीय साधनों, डिजिटल रिपोर्ट, सत्यापित Razorpay भुगतानों, परामर्श बुकिंग और ज़िम्मेदार उपयोग की शर्तें पढ़ें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.47b0177b82a61c45a363fa89f5da88fa": {
+      "sourceSha256": "32e7b851fe5051240cb16db3c3a67ca20a56b97eebfa06105a9dfe044904eb73",
+      "text": "अगर कुछ बदल जाए",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.493401dc6888664aac705b8c93b1c8ff": {
+      "sourceSha256": "294972aa1649f7e99d563817096946dc926d7eb18205e2bcaa54eacc73a7e772",
+      "text": "एआई ज्योतिष सहायक से पूछें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.495093f080b5e443415dfae8e9cb1db4": {
+      "sourceSha256": "01ae7801d29347ba52132ab4ed69d9007f3d259e50783763dc1ad218779f4d90",
+      "text": "प्रीमियम ज्योतिषीय रिपोर्ट | कुंडली, विवाह मिलान, अंक ज्योतिष और करियर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.49c75d0d3ce75801ef94f06a0d9142c7": {
+      "sourceSha256": "4048e89ef9be2cb6ebeb0ab75734c9b084ecdb5945df18a99e69466dbabaa454",
+      "text": "जानें कि Naksharix खाते का डेटा, जन्म विवरण, सहेजी हुई रिपोर्ट, परामर्श अभिलेख, Razorpay भुगतान संदर्भ, कुकी और डेटा मिटाने के अनुरोध कैसे संभालता है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.4a2621356c805f1f53c1e71c5289ff2d": {
+      "sourceSha256": "2bd62327bc3849d5f9e0ddb1c9384d170ceb385e822701db4a62b1789269bdd6",
+      "text": "संचालक द्वारा समन्वय और बाहरी पंडित की भूमिका",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.4bb8ff56d176e1b1b5c092eef23c840b": {
+      "sourceSha256": "506ae3133dc247a3edca767179e0fc20f30d215a3077d368f65b7fc8d27725de",
+      "text": "दैनिक राशिफल का सावधानी से उपयोग कैसे करें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.4c45d844abce30bb299f4f11c06ccb76": {
+      "sourceSha256": "9690feb59226214eb4675d1aac3596bb94429bc025e062926173777adabd9de5",
+      "text": "दिल्ली, भारत",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.4c8193792bae44c6f9b8b9d310af8225": {
+      "sourceSha256": "3754ac6cc3012d0123cbd60677d19e1ac93c567c094c24b35753561e8cef833d",
+      "text": "राशिफल",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.4d3e6d792785b146422b3663bb4ad352": {
+      "sourceSha256": "37ddd631c51503c30b35a2f6d5c2ed291e2879eec75f8e08d91462d053fd4847",
+      "text": "क्या यह जन्म नक्षत्र के समान है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.4ed16b9626948c060b8b498b193fde1c": {
+      "sourceSha256": "417205d50c1388fc744df3d28f6bb2ce498d4c3391ff3b6bfe49d0a1d039d4a1",
+      "text": "राशि का क्या अर्थ है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.4fac826d9e4815a5788106266d83150c": {
+      "sourceSha256": "ad7e38035c08a8000b7337765e9f6d62b97b8c6a45f3372e40cfaed0353d6025",
+      "text": "गुण मिलान के अंक क्या दर्शाते हैं?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.509e04de940eefa524d5e8a950f8786e": {
+      "sourceSha256": "125595698d48935b1088fd69f78e7cbd8691ca8841d3917c07756af343f081ea",
+      "text": "कुंडली मिलान देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.52cf7e541936ee9c986369212aa7ad8e": {
+      "sourceSha256": "d717a1e7d48c4578226a5ec62fc066444554bf2f3246c274f89e0dd05be70e26",
+      "text": "टैरो और आत्मचिंतन — बेहतर फैसले लेने में सहायक प्रश्न",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.54059c96be95d0b682cdd28ec5cfa602": {
+      "sourceSha256": "2d1782e919f58a0a307643e2e3c7ecb8059868a3cb52419607340595cf5c3b93",
+      "text": "रुद्राक्ष या आध्यात्मिक सामान चुनने से पहले वस्तु की सही पहचान, विक्रेता की तस्वीरें, सामग्री, भेजने की शर्तें, देखभाल और वापसी की नीति जाँचें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.54363464b99057552bd29261485c5f44": {
+      "sourceSha256": "9f360ce04aadb45ac78ff0b162ba728bd850b2a3ddb9a4acbba60fce299e7ee9",
+      "text": "निःशुल्क अध्ययन सामग्री पढ़ें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.54e73791560b2d3ede6d1a9d9177abde": {
+      "sourceSha256": "7fbc0be455cc3bfd37bbba8467268c08e1ca59723f618800355ee3afd532cddf",
+      "text": "पंचांग समझें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.561becbe4a2f37ff1dcc711b71561f6f": {
+      "sourceSha256": "20a82b8bc907de1c268ca537c92cab582930cdfb003061420f5608c7c01c1563",
+      "text": "आज का पंचांग शहर के अनुसार क्यों बदलता है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.5dbc299feea8afccbad9a74d7088818c": {
+      "sourceSha256": "fdfac50d98f57fec20d74d4c16f0d05aad034a24f88f7967199c67b2f2bb2bec",
+      "text": "संबंधित वैदिक ज्योतिष साधन",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.5f6e03b7ecae5c23dbaaaa2a10889055": {
+      "sourceSha256": "45a80c7291c5f085a8794c440aa1604ece2e2d2d122d8306e32ef35fc392bd83",
+      "text": "कुंडली का परिचय — वैदिक जन्मपत्री को समझें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.614fbe2935f5ba5271e4f63a0da50818": {
+      "sourceSha256": "788e8e23b1125b7a142e875386c957f166d9bc9dcc98157f7bbaa301a871c645",
+      "text": "पसंद की तारीख का अनुरोध किया जा सकता है। बुकिंग की पुष्टि अलग से होती है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.61f7be287d9f0d478cf19d1dbc59f8ce": {
+      "sourceSha256": "81f09655e9d91604237cf083c9675bc52484906de53a1283ae3e5614b2f1f461",
+      "text": "पंचांग के पाँच अंग",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.636c398ca576ece186d47f5b9d57e67f": {
+      "sourceSha256": "cded0166c47cf048d648055c5de82af4c3b45539ecb2c66a5f7cc42044c36f94",
+      "text": "अनुवाद के मसौदे की झलक:",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.655e47d2518fdac60175c01fd762669e": {
+      "sourceSha256": "e9e722c3e7fa949460af2764a8c4b9eaab82f3b82e6969860c7e70f9a65f54e8",
+      "text": "सिडनी, ऑस्ट्रेलिया",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.664d990f9c2b55709bb04a06b1151dfc": {
+      "sourceSha256": "f9d26d8157d7d2cecffa4ecc62d16b80ecd456640a3376a0e2493887a9ba0d9a",
+      "text": "पढ़ी हुई बातों का व्यावहारिक उपयोग करें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.6725c22b7b20e2646ffa7b9f8e5a76bb": {
+      "sourceSha256": "54821b3c9c0c7dd9ee800ec61c9aceb3576c030f8fbd01e7ed37ee749951965e",
+      "text": "Naksharix एआई ज्योतिषी",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.6783b39fb77ce7bd75a24b64829e82c7": {
+      "sourceSha256": "85eb3216ad93b5a17dc1142b565e55c51ed84f04934736326ef54127677e12ea",
+      "text": "स्थानीय सूर्योदय, चुनी हुई तारीख और समय क्षेत्र से प्रदर्शित दिन और शुभ समय की अवधियाँ बदल सकती हैं। जिस जगह का विवरण देखना है, शहर के विकल्प में उसे चुनें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.6a25e56c27909402fba4550223ca2031": {
+      "sourceSha256": "f9a11c1413e10bef0d549d30f3dc11d21f0d24584375ac0436d71d7fa4afc24d",
+      "text": "निःशुल्क कुंडली बनाएँ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.6ce181976961413608f8864b951fa54a": {
+      "sourceSha256": "672c583393bf7d7743ccd8e0291db2d6d855c04367117917e79014d8699d9744",
+      "text": "अर्थ समझने में होने वाली आम भूलों से बचें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.6f2f23f0480355f1de682a772d7f5860": {
+      "sourceSha256": "0c5217b26b95ce00a0ef6276c2799ecdbdc8dc63c77ced8b140f1fc20066793c",
+      "text": "पाठ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.6f7f3414e80a1117433550463242a495": {
+      "sourceSha256": "6e2407cb45051e411bff34529b5f5e569bb0bacde850c8e96f96302ae1f5ecfc",
+      "text": "कुंडली की शब्दावली निःशुल्क सीखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.6f9aba39ce313978cb8ded5096dcdef9": {
+      "sourceSha256": "48591a20ffc9908ee5349dae706dd747547015662451b82a5cb83155bd6bc755",
+      "text": "दैनिक राशिफल में राशि के आधार पर कुछ सामान्य बातें कही जाती हैं। व्यक्तिगत कुंडली आपके जन्म विवरण पर आधारित होती है। इनमें से कोई भी भविष्य की निश्चित जानकारी नहीं देता।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.7237d09ed83f38cde619511bf5002e5e": {
+      "sourceSha256": "2f89283ea50c3a9a7e25a9e6f0fb42f8a6d3d1d97b4f75ecc15a293f619abddc",
+      "text": "आपका एआई ज्योतिष मार्गदर्शक",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.76c0451946d4b4c75374b49e0187fa6c": {
+      "sourceSha256": "f9d66345acb6faa71d881e435e4ee3b0dd2905705596d7726cbb3f6768260d8a",
+      "text": "लग्न और राशि में अंतर जानें। जन्म कुंडली में उदित राशि और चंद्र राशि की तुलना करें और देखें कि जन्म का समय बदलने पर परिणाम कैसे बदलता है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.78405c82365f9c2bb0479b78f60493cb": {
+      "sourceSha256": "d0ba67911cfa24d0201a9c47c6e0dbea43897371b54c4a0e09d367275f9fad34",
+      "text": "तिथि और वार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.7842fcb20f5d715254c63ff443c0057c": {
+      "sourceSha256": "b32cd06d0b8938afc58caa8e68ff712e1f017ec25b3c6426ec9e20b43f183ea4",
+      "text": "एआई मार्गदर्शन",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.7b6c65db6902fec5b33784d911358685": {
+      "sourceSha256": "b1c43f06a377d1267fa1109bf36234857c81b9d095cc7784563951842bab9978",
+      "text": "नक्षत्र, योग और करण",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.7eda408756e9a7d47862f2cb8741c318": {
+      "sourceSha256": "b7567d265296bcee062eae7a8e343740cdcd95e5d5f3359f10d9cfd4242ffdb6",
+      "text": "पारंपरिक विन्यास कैसा होता है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.7edcf75df56a18960518f6822b8f14c6": {
+      "sourceSha256": "0829b46463cbc21762551d7b63f81499a9e470ee432c1376c681b855a01e8e36",
+      "text": "Naksharix की प्रीमियम रिपोर्ट, Razorpay से भुगतान, परामर्श बुकिंग, सहेजी गई रिपोर्ट, गोपनीयता, रिफ़ंड, एआई की स्थिति और दुकान की स्थिति से जुड़े सवालों के जवाब पाएँ।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.8020725faa276d726078b77921a7416a": {
+      "sourceSha256": "2c56881ff683a2e21e54600dc918b1907464905ff4ae51c5580666a842a9c6e4",
+      "text": "जन्म कुंडली का शनि",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.80e296b9592195d5a45ec81616ff3992": {
+      "sourceSha256": "8cf9478ce97f5a387022aa2ad35698714d7d8c05d28947674201c6d985a3156c",
+      "text": "करियर, विवाह, धन, प्रेम, समय, दोष या उपायों से जुड़े प्रश्न पूछें। व्यक्तिगत जवाब के लिए जन्म की तारीख, सही समय और स्थान बताएँ।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.83e1c5e2f49be926bca5f11bc25cc78c": {
+      "sourceSha256": "85d1e9b0ffd7fceaf942972406787e51a56b9bac751cc7549a138492eafec7fc",
+      "text": "व्याख्याओं को उनकी सीमाएँ समझकर पढ़ें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.845c65904556ec050a02419537245654": {
+      "sourceSha256": "05322b64b74a8f37b5e8efe26ca0152d46aa1d486d0dbf33284110f6b164f60d",
+      "text": "वैदिक जन्म कुंडली, लग्न, बारह भाव, राशि, नक्षत्र और दशाओं को समझें और जानें कि जन्म का समय क्यों महत्वपूर्ण है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.85250e6ee48ca36e5476c8a29ae27969": {
+      "sourceSha256": "316ec050f45cb09e5c2e2dfa6db9ccae1ed2ad24e03fd2b0eb4a464ac9534c43",
+      "text": "5 मुखी रुद्राक्ष की कीमत और वस्तु का विवरण देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.853ebe3e212ee57161671c8c83756f38": {
+      "sourceSha256": "6c4f66d8121dc0435be071ec325778169b9f1977322554d0efb149e1de3cba43",
+      "text": "समय की ये अवधियाँ कैसे तय होती हैं",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.85b9550fa2a4b32c7e58bd5a04918bbd": {
+      "sourceSha256": "80efd657f36234bbcb6fc09ce04355bcaabcd8adce21be2e8a90194b0eec68f5",
+      "text": "सामान लौटाने और क्षतिग्रस्त सामान की शिकायत की प्रक्रिया जानें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.870acfdf097d1662d9de5e3a536c7832": {
+      "sourceSha256": "af988c0c8c813cf1dba38953fe86434dd5fdbc59f4f8aac9b1200489059020d2",
+      "text": "व्यक्तिगत ज्योतिषीय रिपोर्ट — रिपोर्ट चुनने के बाद क्या होता है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.87695c0ca7dda0b1bf46d9f2e4160d5e": {
+      "sourceSha256": "d1e7f6cae814a5221644ef77155e4b55b3a413d8d723693c839c08e634549fb7",
+      "text": "निःशुल्क पाठ देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.8c32ebb1799197bb69228d2decb61c44": {
+      "sourceSha256": "9d7a78e6619cc4aa96a8cfd6a1aa63853915ccbc3e281e0294a6c3a22f9ed7c9",
+      "text": "दैनिक, साप्ताहिक और वार्षिक राशिफल देखें। Naksharix के साथ आकाशीय संकेतों और जीवन से उनके संबंध पर विचार करें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.8d9ef494dd4146cf6682c80727d9a293": {
+      "sourceSha256": "8c39b4406083383338b07fa28bf8fc61b70520aed2cf33c9984dd87128b04367",
+      "text": "Naksharix की निःशुल्क अध्ययन सामग्री से कुंडली, पंचांग, नक्षत्र, दशा और ज्योतिषीय व्याख्या की सीमाओं का शुरुआती परिचय पाएँ।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.8e2fa6e93ea61fcca896ac98224d72ad": {
+      "sourceSha256": "704dbef72efc80b98a0a28921bb9252ec83d7c54cdcf485f89a6a8c61efc02a5",
+      "text": "विंशोत्तरी दशा ग्रहों की समयबद्ध दशाओं की एक पारंपरिक प्रणाली है। इसका कालक्रम जन्म विवरण और गणना की पद्धति पर निर्भर करता है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.93c1ac49fd0a1f40865d9cffc021c0ef": {
+      "sourceSha256": "6350beea4f8ec48ff48bc7815452affe273a70958bd9abd4760828ce70c81b73",
+      "text": "विंशोत्तरी दशा का अर्थ और पहली दशा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9405963c27f9545914303af83dfa8b5f": {
+      "sourceSha256": "6969255cbef6ec5b767fb3eb745de7da112f5af34fb7d679de9d5e900014ac18",
+      "text": "निःशुल्क ऑनलाइन कुंडली | जन्म कुंडली और वैदिक जन्मपत्री",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.95daa311cb73e59d2196cef8193d444b": {
+      "sourceSha256": "1464a38bc860fdd3d276929d1e4c78f598d5dfcfe999d6f45eec8d3ae761e974",
+      "text": "कुंडली क्या है? जन्मपत्री, लग्न, राशि और दशा की मार्गदर्शिका",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9892456ea97e3d973c5103bf8f4da8d6": {
+      "sourceSha256": "60c0b1c3caa76e61f834fe7134943f2e426e2b737afb57fd78634491d2a523bb",
+      "text": "ऊपर दिखाए गए पंचांग की गणना इस स्थान के लिए की गई है",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.997c9c6b21ae40814cddec05ee16c904": {
+      "sourceSha256": "c5bef81e422b1fec8653a0840a545ceb8dd1ba6db9d698547ed5ef22d2811b48",
+      "text": "पर्व और व्रत पंचांग",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.99df6e860b54026ff9b5024c426f0509": {
+      "sourceSha256": "29cdb58fd6dca80ebf44f88d4f6c842fc0cf35f8779594cdd33ddd6c177d13e1",
+      "text": "दशा की जानकारी का उपयोग कैसे करें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9a1efe80611abe153736e1b8ba7936f3": {
+      "sourceSha256": "f8201ec300fea818660f83e5c97515b3f1ff8111aabfd2cae7150045bbe65a31",
+      "text": "दैनिक, साप्ताहिक, मासिक और वार्षिक राशिफल के साथ प्रेम, करियर, धन और स्वास्थ्य से जुड़ा राशिफल देखें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9b154c7f80443106d3fdac3fc683cd09": {
+      "sourceSha256": "472d50db424d3b46f747ed210ac031cd8234839c8493ab0efbbcbe2c048ed930",
+      "text": "तिथि, नक्षत्र, राहुकाल, चौघड़िया, पर्व, मुहूर्त और हिंदू पंचांग की जानकारी।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9b3fd82e75f2570a7fe99f3b1cdd5b48": {
+      "sourceSha256": "2049b5b3e03373cd5a5d45e218ab480b9c208ee851598e29fdb53fe7cc56a1df",
+      "text": "ज्योतिषी से पूछें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9b51ff246d862f2f064d607740aa11d3": {
+      "sourceSha256": "89503c1d21c07a2b82a98f2d73c60e6df92c6743df0d7c04240e75eca93f73a6",
+      "text": "निःशुल्क पूर्वावलोकन में जवाब की भाषा:",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9c202d03be532cd94a8dcb1e68551256": {
+      "sourceSha256": "45e97625aac1ccc789ca45098bd22b0f642be91cdbbf32b1807aa18a97a6d904",
+      "text": "नक्षत्र कैलकुलेटर देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9d40cbc18bd9a99dae6a46aa33f61eab": {
+      "sourceSha256": "15b5b0e9d007904a71c2fd34d2425363483876c2d2022b1c0e54460e5126009d",
+      "text": "नक्षत्र कैलकुलेटर आज़माएँ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9d469143bde3ee625ff261ea58bb4a70": {
+      "sourceSha256": "f23b58fe76097ca2008f53bed7304da2fe59f14fc98410912281fef932015b01",
+      "text": "कुंडली या वैदिक जन्मपत्री क्या है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9d68d0863dba736aa8764e56809872c9": {
+      "sourceSha256": "46b7d8bd664738b575236481682f8cc987bf644b114c5445bc6e4c922fa98fc0",
+      "text": "Naksharix पर रुद्राक्ष के मनके, मालाएँ, यंत्र और आध्यात्मिक कंगन देखें। सुरक्षित ऑनलाइन भुगतान से पहले सूचीबद्ध कीमतों, वस्तु के विवरण और डिलीवरी की शर्तों की तुलना करें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9e09d46b61043810d0945cc27acb5b82": {
+      "sourceSha256": "b931336c1e0d873d3f27ef506daf294c08f26da3780c20f216c4e0ab0ff0a428",
+      "text": "साप्ताहिक प्रेम राशिफल",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9e6d3fb144a6d247308d33cd92a39838": {
+      "sourceSha256": "fd86d3f070bf81f7e1ff9b5a5fd1c8d02dab82e34b5912998cf339f4afdcbd52",
+      "text": "लग्न कैलकुलेटर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9eceb9ddfdbedd34139a54b541abb653": {
+      "sourceSha256": "4597507beb23664b54398bd1a08f936693fad237e67c7da1e33de48d790cf418",
+      "text": "गोपनीयता नीति — Naksharix",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9f27b3a7cf4a7b2192025482f02db58e": {
+      "sourceSha256": "6201111b83a0cb5b0922cb37cc442b9a40e24e3b1ce100a4bb204f4c63fd2ac0",
+      "text": "और",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.a0f4860cc818d33af5f9d64c390025fb": {
+      "sourceSha256": "155e5b0a64822376a9f60629daf4694684171b6567be7427cf8e90da0aff7b15",
+      "text": "पारंपरिक ज्योतिष की मूल बातें सीखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.a15d9063f6698a3253cdf4660244fb88": {
+      "sourceSha256": "5ed50a67e68f1ad5ee28bdfccd5935673ebb0c05c553b0aeafbc5289ee081d05",
+      "text": "रिफ़ंड और रद्द करने की नीति — Naksharix",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.a3696d2ca2483193be072332a56adf68": {
+      "sourceSha256": "8b08d0d7fb19c682d72cbde3162143d1ac0d5fe892decdc213cf24dfb6217086",
+      "text": "दशा कैलकुलेटर देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.a9a3ea02054c9cb7afda144fbaf57fdc": {
+      "sourceSha256": "33594327cef052237c867ac32f2bb155c53a359375857cbeeb6142ccf2f02480",
+      "text": "वैदिक राशिफल — दैनिक, साप्ताहिक और वार्षिक",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.aa74f1566d4420e93c20cbb461b1753d": {
+      "sourceSha256": "da67387d9e240f691ccafc664a38e93202b254d875fa14a27b5e39c512948754",
+      "text": "चंद्र राशि कैलकुलेटर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.aaaa7b6b6cd461798c6fdb95709a2820": {
+      "sourceSha256": "3fce77db8a587ee527a703fc42f696d07e000f801058027ad518c8b5fa28d0b8",
+      "text": "ऑनलाइन पूजा अनुरोध का अर्थ यह नहीं है कि पंडित नियुक्त हो चुके हैं या पूजा संपन्न हो गई है। दिखाया गया शुल्क जाँचें, अपनी प्राथमिकताएँ सही भरें और सेवा की पुष्ट स्थिति देखें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ad1e3cff79ac243628d8a74f7cda9171": {
+      "sourceSha256": "f4ac40cac995d77af1a27dfe47cf4f92f8bc765e6db0619a4ea6add2bf448ce3",
+      "text": "सूर्य राशि",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.adb161abad5c2d97658b5fe6d86412e9": {
+      "sourceSha256": "9f171af158ad167a050b35fd1a723461f62e0699905439d6ab8fbd251acdae65",
+      "text": "नाम का अंक ज्योतिष जानें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.aed3b73ee87c02075998be7dc6ae4b99": {
+      "sourceSha256": "e1bfe7eccc45465f536688db2ec9f2cc8a09819fe80bdd9f4dc098363eb9f0b4",
+      "text": "मुख्य मेन्यू",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.afe6834f9bbe7b686f5dc81d2fbd82bc": {
+      "sourceSha256": "d8ea6918277e983df592d9d53cbecb7157858667d07b5823016481bf2bd28365",
+      "text": "लो शू ग्रिड कैलकुलेटर का उपयोग करें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.b01e6ad65c939fdc19121991fb184730": {
+      "sourceSha256": "664c52e8191a91b35fc1e00a988b9e2e7e1bbd092c428eadd0a07a33c12dc266",
+      "text": "स्थान बदलने से दैनिक परिणाम क्यों बदलता है",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.b0828cd72c473c84790c8a8a39883f13": {
+      "sourceSha256": "7805bbc70a6fddf39e7476a85b30478260e7dd0de753b1c52f75825b22d2550f",
+      "text": "संपूर्ण कुंडली का परिचय",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.b1d4d6586d7afebaa9c264549be01890": {
+      "sourceSha256": "6d8e2d8db2abc30211adb8707587b1df0c533983a96efd759992b0be8cbe73d7",
+      "text": "जन्म कुंडली, विवाह मिलान, गुण मिलान, दोष, दशा और वैदिक ज्योतिष से जुड़ी सरल व्याख्याएँ।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.b2387bfe9056c777d090d8725f6c64eb": {
+      "sourceSha256": "95e208817d3871245ba601b07949b60d567002ae05228b900873fe4993f003e2",
+      "text": "क्या मैं दूसरी तारीख का विवरण देख सकता हूँ?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.b53ea9cde8a5bc88df8aaa8adb8ca728": {
+      "sourceSha256": "1d419ef6390b365ca6412ba1fbaa6f77856538d5e4d4ee02376b1560d0091bf7",
+      "text": "रिपोर्ट का विवरण और शुल्क देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.b84946060dd5625cfc6e363c2b41d966": {
+      "sourceSha256": "a46ea272007ed176f6b30e906762eab90023e4d8de6eb3b8ed37ced03229812a",
+      "text": "अपना ग्रिड कैसे जाँचें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.b874cc468ce2120c88cb8b2d697199a6": {
+      "sourceSha256": "29089ab9870c67607b777d98255a0881f763e793517ca7a77d5ecd540bdd85f6",
+      "text": "कुंडली क्या है? वैदिक जन्मपत्री, लग्न और दशा की मार्गदर्शिका",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ba70eab742be5027d1cdf46a061b72c3": {
+      "sourceSha256": "a05fc262fe9a991c02bcd51c35fd5fbb600e41f624892e85d3c52cde02ee78bc",
+      "text": "आत्मचिंतन के लिए टैरो से जुड़े प्रश्न",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.be4fb828a7990adb29cee15c29c0fc26": {
+      "sourceSha256": "78b4f2e597ee29f0365cf2728c04de3b76130ed58c4d6e8e1088f71c13d04c55",
+      "text": "ऑनलाइन पूजा अनुरोध कैसे काम करता है — तारीखें, समन्वय और पुष्टि",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.be50dd2e317047d5fe116e157d348473": {
+      "sourceSha256": "bfb00d2fb98fb17f3dd899f91f92d482aca3b22b6bb3ca075ae18b63110fb89b",
+      "text": "तालमेल पर खुलकर कैसे बात करें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.bf34ecc9f6fbf7b0914006e523658523": {
+      "sourceSha256": "cdf9c39be74303f230879b586e4f9979020760b9bb782c3052c7e76d7a99d931",
+      "text": "वस्तु की पहचान, तस्वीरों के स्रोत, डिलीवरी की शर्तें और सोच-समझकर खरीदारी करने की जानकारी।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c270690340365726e4300db969ae8bb4": {
+      "sourceSha256": "00586041fb9a96c3305bc75339c3172fe08777b035b8177c23facfe9baebc73a",
+      "text": "लग्न और राशि — जन्म कुंडली के दो प्रचलित शब्द",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c2bedee5c97e123227bdc056c4d09cb6": {
+      "sourceSha256": "f06cb67e6b0d10460aeb83c7bae549dd1343046674fac5549a924fe98e46312d",
+      "text": "पंचांग के पाँच अंग — तिथि, वार, नक्षत्र, योग और करण",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c3d52e2d8788e5e6e40a79029a7d1e5a": {
+      "sourceSha256": "0593822ea609e19d88e83f79943544f52b0c3cf0da6a9c43c26ef5af710d6614",
+      "text": "व्यक्तिगत डेटा की गोपनीयता की जानकारी देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c40cad0f5e1977c0390219c925b553d4": {
+      "sourceSha256": "38b8aa80e1e43c03420db868ce7ad5a550206ee20d54d7a0801009ceb227725c",
+      "text": "जन्म नक्षत्र कैलकुलेटर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c456893e037746bec2c265ff37251a09": {
+      "sourceSha256": "93e79220cc31411357f2454102da9212709327b3c01a5a062b19c2a9e0f4a9b1",
+      "text": "रुद्राक्ष, कंगन, यंत्र और मालाएँ खरीदें। अपनी पसंद का सामान टोकरी में डालें और सुरक्षित चेकआउट से ऑर्डर करें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c4da1ef9a155d33e68848b1223f6e8b1": {
+      "sourceSha256": "607ded191bb52c4d2ac8bcfdc2f6e6e88e05caec4b08e3c071ba55208d978f05",
+      "text": "पंचांग से जुड़े प्रश्न",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c64162562c425b282d81a30140275752": {
+      "sourceSha256": "2e0a45b07e82b4c2ef5c7b11dbd1ea91dfbfbefe128a2a64faa5b1f02814398a",
+      "text": "व्यक्तिगत ज्योतिषीय रिपोर्ट कैसे तैयार होती हैं",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c704897888a6e938894e78e8e096308d": {
+      "sourceSha256": "89503c1d21c07a2b82a98f2d73c60e6df92c6743df0d7c04240e75eca93f73a6",
+      "text": "निःशुल्क पूर्वावलोकन में जवाब की भाषा:",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c7b8b1fe50b704c8a5c7b9f3872c12ca": {
+      "sourceSha256": "2e0a45b07e82b4c2ef5c7b11dbd1ea91dfbfbefe128a2a64faa5b1f02814398a",
+      "text": "व्यक्तिगत ज्योतिषीय रिपोर्ट कैसे तैयार होती हैं",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c8612f95a78c8bd7ca0ddd8feb422b0d": {
+      "sourceSha256": "eec7d3fe8a867620e38e78144f58c0c2a4e4d732b317cada801a15eabc0d7858",
+      "text": "कुंडली का परिचय पढ़ें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c8718124c7c37298732096ce93ed9208": {
+      "sourceSha256": "30685848318dbd941738e412ccd9104d0dcbb2e304384b88dd1a62015e37efa5",
+      "text": "उपयोग की शर्तें — Naksharix",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c925a9e3817e234a7aac4718f0df14a0": {
+      "sourceSha256": "ab33874b2d1c7979404b1a42f71a8fdb2efb92a89e1c51000f34b6d61c38edcb",
+      "text": "समझें कि वैदिक कुंडली कैसे बनती है, जन्म की तारीख, समय और स्थान से क्या बदलता है और लग्न, राशि, नक्षत्र, भाव तथा दशा को समझते समय किन बातों का ध्यान रखें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c9da2e03c04646335a1dc18342372ea5": {
+      "sourceSha256": "b0be7d8bbd6066be4c3a919200af718799e857348352fcb3f4a3c7cbd9c79a1e",
+      "text": "। मॉडल की भाषा की गुणवत्ता की स्वतंत्र जाँच नहीं हुई है। सशुल्क जवाब पहले से समर्थित भाषा में ही मिलते हैं।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.cb9dfb501977e6c7ad888e134b0b8f48": {
+      "sourceSha256": "2d36d151b5567796c383d9f358da553c6d7d9768813a6186eadf175a725cc187",
+      "text": "नाड़ी, भकूट और मांगलिक दोष का क्या महत्व है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ce1c52d80ce6220a91406d8f19ff9d46": {
+      "sourceSha256": "ec76cdcf755382436af10d8cb5b5d9e11d998f888b54c5e455443b5f2aa3e4a4",
+      "text": "ऑर्डर देने से पहले कीमत और डिलीवरी की जानकारी देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ce84688e7bd6aed73ed69327c20f3223": {
+      "sourceSha256": "31d3a6d9ec9a04342abf2f525e1200ef094cdd4c17430ab134f10fb3fccdb0f5",
+      "text": "व्यक्तिगत जन्म कुंडली कैसे अलग है",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.cfb61b0ef2d75be47ac8031af86dd1d3": {
+      "sourceSha256": "a433a3cc1b9b854693df504e28d848ea5a2a5375decbda3b08aa847df31fdd92",
+      "text": "राहुकाल, यमगण्ड, गुलिक काल और अभिजित मुहूर्त परंपरा के अनुसार स्थानीय दिन के आधार पर निकाले जाते हैं। अलग-अलग परंपराओं में इनके अर्थ भिन्न हो सकते हैं। किसी महत्वपूर्ण अनुष्ठान की योजना बनाने से पहले स्थानीय स्तर पर विश्वसनीय पंचांग से समय की पुष्टि करें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d02fe4d155d9cd71292d593a7a0abd1a": {
+      "sourceSha256": "e82ac40d4ca1e235b6a922fd451562b46c7f63cbd952db5f1f1529cc93148a17",
+      "text": "राशियाँ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d25653554b87a4fe94161bde3793821c": {
+      "sourceSha256": "324f9c3a4acfee9b1fab5cebbc0295c57d832ef3132c3934b3ce33c5bb3e3714",
+      "text": "जानें कि कुंडली क्या है और बारह भाव, लग्न, राशि, नक्षत्र तथा दशा कैसे काम करते हैं। समझें कि जन्म का समय और स्थान क्यों महत्वपूर्ण हैं।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d33b42731889f8176efa765f47e7663b": {
+      "sourceSha256": "c507efb4c2cf6b9f0692e7e825a8b6a792c8cabcc005ba8772fa2d21465e51d1",
+      "text": "वेबसाइट पर खोजें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d464301402c0112775d01655883b7906": {
+      "sourceSha256": "f568275147f698704bc345237c70adbc2f23fd5f746f99de13f2a1104e441b8c",
+      "text": "वैदिक ज्योतिष की बुनियादी बातें सीखें | निःशुल्क पाठ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d4fc6d7bf5a5a73eae07f7775ee387bb": {
+      "sourceSha256": "7d4569051e70f839bf93ba733b66751b2a0916659a4909754b1d91ab99dfbaa8",
+      "text": "जीवन पथ, भाग्यांक, अंतरात्मा की इच्छा, नाम, मोबाइल नंबर और दैनिक अंक ज्योतिष से जुड़ी सामग्री।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d5386c1d055d1bfc658574a10c4a529d": {
+      "sourceSha256": "b358b842df99bd4419711d2c64016e9623244c6e65b6c7f5a4ba61d6cae8d606",
+      "text": "रुद्राक्ष, कंगन, यंत्र, मालाएँ और प्रतीकात्मक उपायों से जुड़ी वस्तुएँ देखें। अपनी पसंद का सामान टोकरी में डालें और सुरक्षित चेकआउट से ऑर्डर करें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d5df443b9385e8275ff35f1c328c8966": {
+      "sourceSha256": "484a880aa2f04ceda9e92af3af297365cf5490e8005be758bdbadfcd9c61f171",
+      "text": "लग्न और राशि में क्या अंतर है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d76ebf9cb6268b2eec65c47fa7ca3dd6": {
+      "sourceSha256": "fb0eb628a33d9684f225db151b84332d38d08994eea17b30dac467ee46660115",
+      "text": "जन्म कुंडली समझें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d89248f56a4edf6d0ca5038b67678bba": {
+      "sourceSha256": "a0bd665f6eb5ab0f249a1b4f8b404d95569dea9919ef30a403ac6737e60c5e8a",
+      "text": "एक प्रश्न से शुरुआत करें, पारंपरिक विधि समझें और उससे जुड़ा कैलकुलेटर आज़माएँ। इन मार्गदर्शिकाओं को पढ़ने के लिए खाता बनाना या कुछ खरीदना ज़रूरी नहीं है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d89b037ad03598bac5e8e0642e0833f4": {
+      "sourceSha256": "783135b40dca375e868409d845872d0e61fb8764047ba88e02f8df21aa9b3059",
+      "text": "दो वर्षों का पूजा पंचांग",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d99a7a725a491dcf186e1724e5ee3b00": {
+      "sourceSha256": "bb75373a55e70a4811d03283e526eab06d64108098e149e1377183d1d9f332b6",
+      "text": "रिफ़ंड और सामान वापसी की प्रक्रिया समझें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.daac027305b634f15d54f5c3addd8ff9": {
+      "sourceSha256": "b5a6ca589f7660c6af63b5c5c470a1b0cfa4264b3e01c5e2f6f0b07128c65306",
+      "text": "करियर, विवाह, धन, प्रेम, समय, दोष या उपायों पर सोच-विचार करने में सहायक प्रश्न पूछें। अधिक व्यक्तिगत मार्गदर्शन के लिए जन्म की तारीख, सही समय और स्थान बताएँ।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.db09277cf7ce7b8b27a754e6a1a17aa0": {
+      "sourceSha256": "7f82199aa7b50dd83d83143493eb026d20cf57459c4e9dcbd939f781817171e8",
+      "text": "रुद्राक्ष और आध्यात्मिक सामान ऑनलाइन खरीदने से पहले क्या जाँचें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.db1942c1272fe55f23b9cc51fd0e6bac": {
+      "sourceSha256": "dbbe995b34459d9cfc6e40decd7a052cbbc432e8daae9dac4b0d35f86e6877d3",
+      "text": "रिपोर्ट की भाषा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.db546a041f1c5ec761e216eb4c4d2ef8": {
+      "sourceSha256": "8ecc334cf0f30e5f917a13f7d52f022aa4c65a17e33750ac6e5a76ada2d5d255",
+      "text": "समयरेखाओं में अंतर क्यों हो सकता है",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.db5dba756d6062c8e13da7b6bf2c1792": {
+      "sourceSha256": "6d2d59aed44f1efab446c09e60a3da7794ed1e652cd88d0a67914e72d1f9eae8",
+      "text": "खरीदारी की टोकरी",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.df636de20572ece2f17dfc4343e27d8b": {
+      "sourceSha256": "cfc7adc2cb408cb704274685e6f3cefa4317f6f8bebf732a5daff30999dd6e24",
+      "text": "। मॉडल की भाषा की गुणवत्ता की स्वतंत्र जाँच नहीं हुई है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.dff5eba981a6f3cdb5e4e1fba07b7c49": {
+      "sourceSha256": "e2c924102c3720e11f3696c6043323def603b63b864f6432fdce312a6decf6bc",
+      "text": "व्यक्तिगत ज्योतिषीय रिपोर्ट की पूरी प्रक्रिया जानें। रिपोर्ट चुनने और जन्म विवरण भरने से लेकर उसकी स्थिति देखने और अपने खाते से PDF डाउनलोड करने तक हर चरण समझें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.e09cd11b9bb73483fd97795b202a8704": {
+      "sourceSha256": "ee8a28b20701a87a5352f22c27e1ab87c66cec32fa51669b04fbf097d446b1f2",
+      "text": "दैनिक राशिफल देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.e16fe6d300db1d92881e1e1a9293aa3e": {
+      "sourceSha256": "929dc707b38c6522eb917a741700b319cf0fab364ae46e966b39b6424b0a16a8",
+      "text": "डिलीवरी और डाउनलोड दो अलग-अलग चरण हैं",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.e346c4266084f3787972878086255da2": {
+      "sourceSha256": "1c97dffa6643ad23e984bb9b71a93ca3f738870152359cac99e565535eb32ca6",
+      "text": "कुंडली या वैदिक जन्मपत्री क्या है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.e44266b1566b7872bc119c6f5d9ff28b": {
+      "sourceSha256": "3104718530148a67340ef34ceeb03405dc36a20cbb31031d37b261514834c2ef",
+      "text": "दशाओं का समयक्रम कैसे बनता है",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.e4615ffe735b69f3b9c35c920daa3c6c": {
+      "sourceSha256": "7196dd592d9c6395cb9ff10c89914cdd061c661e709951cc857b995c810dbda6",
+      "text": "पूजा का अनुरोध करने, प्रकाशित शुल्क देखने, पसंद की तारीख और पक्की तारीख में अंतर समझने, संचालक या पंडित से समन्वय करने और पूजा संपन्न होने का प्रमाण देखने की जानकारी।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.e57e93b629733c42eab48c1f1f8d593c": {
+      "sourceSha256": "cf6141c404c8212283b168c35448d0d8814dc89c9e22209151cf9fd94964d061",
+      "text": "ऐसे प्रश्न से शुरू करें जिसका उत्तर आपके अपने फैसलों से जुड़ा हो",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.e6abca1f646d6de283a74979a7fd8fac": {
+      "sourceSha256": "ef373a9f3656aedacc224159b6b974f7f0e1d0874f2bf688e04ec8c255f827f2",
+      "text": "नेविगेशन मेन्यू खोलें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.e6f80300bc4cdb1ffde5b68f73d916b2": {
+      "sourceSha256": "b00cc932f6caab1ccdc75bfe07578f573925ab226cab8153e1b2ab976e13ab7a",
+      "text": "अपनी बुकिंग की स्थिति और उससे जुड़े प्रमाण जाँचें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.e74b071b4294c6dee0f11f8d4f104404": {
+      "sourceSha256": "d635b9a9da5697182f1afc24ac4543dc70332e2b158016e06429d7a3ee29e8a9",
+      "text": "ऑनलाइन रुद्राक्ष खरीदने से पहले क्या जाँचें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ea6ef63ad682b4123d979c2d0474801f": {
+      "sourceSha256": "0574ff0fe0b83c5625df1fc42b3c8b3bca619ae6cecbaf7639f532ccf89ad1d0",
+      "text": "विस्तृत निःशुल्क मार्गदर्शिकाएँ पढ़ें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.eb3c291fc503d547dcc5037fd303923f": {
+      "sourceSha256": "fd084650b90efec1def398ea28f2556452a2604611b9b77a3c5a9f68e6ae26ae",
+      "text": "आध्यात्मिक सामान की ऑनलाइन दुकान | रुद्राक्ष, यंत्र, मालाएँ और कंगन",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ec9905d064aa0033c7faa04564ebcb46": {
+      "sourceSha256": "b906208dbb3768754bd9c544d1a79327525256fe1a191b83422bc31d0ccd3524",
+      "text": "समझें कि विंशोत्तरी दशा क्या है, उसका क्रम जन्म के समय चंद्रमा के नक्षत्र से कैसे जुड़ता है और गणना से मिली समयरेखा क्या सिद्ध नहीं करती।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ed94d1c9a57284677d1303f3ec3bac8e": {
+      "sourceSha256": "38066da9522a6ba0a0e04f1ace6409dd59d64b395366dfa51b40fba1d2c55739",
+      "text": "पारंपरिक अष्टकूट मिलान में आठ पहलुओं की तुलना से 36 में से कुल अंक निकाले जाते हैं। ये अंक आपसी सहमति, बातचीत या व्यावहारिक तालमेल की जगह नहीं ले सकते।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.eea7b4bc9033866e994b64ae010c1d2f": {
+      "sourceSha256": "382f7b4ed29f9102c37577101cb5f3d7f155f695089d20d79270dff26d220d38",
+      "text": "अक्सर पूछे जाने वाले प्रश्न — Naksharix",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.eed8bd0965e7665afbef3fdb49f349e9": {
+      "sourceSha256": "2402ac1d0c13570b29209407841838157a540e06a4a33eb4443cd21840be03b3",
+      "text": "वैदिक ज्योतिष समझें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ef4a54b2013238adfae289465d97b58f": {
+      "sourceSha256": "4172555f3b864182acb1fdd46a1c9aa18e7cd064c7d7d2c27ca301789fc66de2",
+      "text": "Naksharix आध्यात्मिक उत्पाद सूची",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ef68bf476238853bd956437a0ad80502": {
+      "sourceSha256": "9cb7f4a4d0c5179a7abd8a9dcbad212fb8f5922adf334e44a5f025fd2bb39f49",
+      "text": "पंचांग में पारंपरिक कालगणना के पाँच अंग होते हैं। दूसरे शहर का समय बिना संदर्भ लिए अपनाने की अपेक्षा स्थानीय गणना अधिक उपयोगी होती है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.f28c74878818a2710495443b5ac5d042": {
+      "sourceSha256": "aac01011fc9a422a16364b4c93d7b135585ee1a773e4513174f047e6245331f2",
+      "text": "एआई मार्गदर्शन",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.f2977fabab525fdf3c5fe2e859f857df": {
+      "sourceSha256": "9ba17d07c28097036115421c1f2673cb57704596a2430c4e6505ad83c1903009",
+      "text": "लो शू ग्रिड नौ खानों में संख्याएँ रखने की एक पारंपरिक पद्धति है। आधुनिक अंक ज्योतिष में प्रतीकात्मक अर्थ निकालने के लिए जन्म तारीख के अंक इसमें रखे जाते हैं।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.f2be6da5136649026147a0b8c3d6e18d": {
+      "sourceSha256": "f51aea93537dfec00863be26fe30b21fafb089ba6de41ff38dd4393072a7b7b3",
+      "text": "Naksharix पर निःशुल्क जन्म कुंडली बनाएँ, अपनी वैदिक जन्मपत्री समझें और दैनिक राशिफल, पंचांग, गुण मिलान तथा पारंपरिक ज्योतिषीय साधन देखें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.f30c038eebc2d4e9ed02f91f8631f832": {
+      "sourceSha256": "1c5fba8dbf211e3e3fa09efb4eb1b1726160b2807cf7d1fa6a71278e0582c888",
+      "text": "निःशुल्क ज्योतिष कैलकुलेटर — कुंडली और अंक ज्योतिष",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.f3ae67eb76aec7ef5841f5fdf2103310": {
+      "sourceSha256": "eb3823a9fd4ca8c4a4f71666b2156412334e8bec13c4866bbe661e4e367b00be",
+      "text": "36 अंक किस बात को दर्शाते हैं?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.f5c0946df81e12a0c3011c46989198aa": {
+      "sourceSha256": "c4bb1ac97cd32100d3220814909349b26409227c308a232a3568900bab8e129d",
+      "text": "साइट के अन्य अनुभाग",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.f81c6fa5d715bfc79dc9f03f6ac06dfe": {
+      "sourceSha256": "ea0cee30d7d8e4cd9f7a82ebae11992359eb64cca55fa06d8381926646f05574",
+      "text": "मनकों की संख्या और विशेषज्ञों के दावों को समझें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.f93c6d465dfe08a9bfcb01059fab7631": {
+      "sourceSha256": "235c97942e968b50b17ce587d6edd21442a5d48ce6139fe420c56e2d523d7ace",
+      "text": "सूर्य राशि या जन्म राशि पर आधारित दैनिक राशिफल किस बात का संकेत देता है",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.f95bef1652b04c007b98d9de79aaab77": {
+      "sourceSha256": "67aca475ccecb08335eb4e0744b7aa80314c7da262777259e764309a52ea38c1",
+      "text": "अलग-अलग कैलकुलेटर कभी अलग परिणाम क्यों देते हैं?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.fab2f704da6d5a9447619f9c09225ee2": {
+      "sourceSha256": "ecf29772e612798defc17ff5873a36e69d7a946d9d483500d7aac508e50afca3",
+      "text": "टैरो कार्ड देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.fbaa2297fd49018d9c1a25924f2e2137": {
+      "sourceSha256": "ce429ae0510be696e33bd9cbb17df85734428ba3734ed13ead2d7d4dcf77a51a",
+      "text": "खरीदारी की टोकरी | Naksharix",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.fed7e008443f03f3f87d6af8cf6b0868": {
+      "sourceSha256": "5f55079b2077aa12765ed0306267b2f2134e4478a4a058952d827f9a5baaa8e0",
+      "text": "चार मौलिक परिचयात्मक पाठों में ज्योतिषीय साधनों की शब्दावली, उनकी गणनाएँ और सीमाएँ समझें। सिद्धांत पढ़ें और उनसे जुड़े कैलकुलेटर आज़माएँ।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ff0f795157b5bacd3057235484d13657": {
+      "sourceSha256": "44405bec9390823aed431d7614142792cd8ab08a49478dde3112ace5196a3725",
+      "text": "मेरे पूजा अनुरोध देखें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.shop": {
+      "sourceSha256": "e337d4063c3260508320523583137d4edf811450c59ac885f317e8d543772df0",
+      "text": "Naksharix की दुकान",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeCareerFinanceOutlook": {
+      "sourceSha256": "03f05489fea91b8525efa415cc9f3a5fc9daa031eb8266fa7d6e55498a181869",
+      "text": "करियर और वित्त संबंधी मार्गदर्शन",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeCareerShiftPrediction": {
+      "sourceSha256": "ffb5e55abc902b3f0d90e9c27e9b899c35ffe021b21a763c522cff258c76fe5a",
+      "text": "कुंडली और समय के संकेतों का उपयोग विचार करने के लिए करें। किसी नतीजे की गारंटी नहीं है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeHealthWellbeing": {
+      "sourceSha256": "0f9bd2a692922a413393eab47e1ec5164a0b2c8f1641327d77ebe88b2c5e422d",
+      "text": "अपने कुशलक्षेम पर विचार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.tarotAiInterpretation": {
+      "sourceSha256": "fed5a9b077831036b6e4a8c15acbea6394a83b5766480ce61e358445cd57eef5",
+      "text": "टैरो की व्याख्या",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.tarotPageSubtitle": {
+      "sourceSha256": "6bb999d95f4eef3f40118f36a0277c1422a4b04adf2f4fccf166fe6015d0fde6",
+      "text": "कार्ड फेंटें, एक कार्ड चुनें और पलटें। इस विशेष टैरो अनुभव में उसके अर्थ पर विचार करें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.traditionPlusTechnologyCopy": {
+      "sourceSha256": "d17903cb3aeb91cb4328430e9d800c96dbceb7baefccc18e5de7b910788b9c5c",
+      "text": "Naksharix पारंपरिक वैदिक ज्योतिष की अवधारणाओं को आधुनिक डिजिटल सेवाओं से जोड़ता है और उनकी सीमाएँ स्पष्ट रखता है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.upToInr40": {
+      "sourceSha256": "f3dd68709a1e5e5dc084185e7d589de88f2ee1250562f1d32ae15bc4377a0c4c",
+      "text": "अधिकतम INR 40 प्रति मिनट",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.upToInr50": {
+      "sourceSha256": "f5898b856cd49662a026d40c6fbca72a351e8106410fa02f0fef690a77dfc108",
+      "text": "अधिकतम INR 50 प्रति मिनट",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.upToInr60": {
+      "sourceSha256": "22a8bbca31eb599c6c69a46ef731abd6ce65eb032da0d14647d6d111304ce0eb",
+      "text": "अधिकतम INR 60 प्रति मिनट",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.consultation.confirmedSubject": {
+      "sourceSha256": "4fd254a63ac125ffea0b5924b612d511648673849912456e34817fa4bd097abe",
+      "text": "Naksharix पर आपके परामर्श की पुष्टि हो गई है",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.consultation.dashboard": {
+      "sourceSha256": "36b2ca4b7d121304b1d80d3f7c2fecde27de290d9a676d336f5115d3d8669d9b",
+      "text": "बुकिंग की नवीनतम स्थिति अपने Naksharix खाते के डैशबोर्ड में देखें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.fulfilment.pujaSubject": {
+      "sourceSha256": "88927715b65cb297f37f0dc17167c3568d639c51f3bccb03da65ae22b0d83ca0",
+      "text": "Naksharix पर आपकी पूजा बुकिंग की स्थिति बदली है",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.fulfilment.shopSubject": {
+      "sourceSha256": "44d0ca861d5db53be7ad5dd062d0c681c646873a5406882574db3e027139a572",
+      "text": "Naksharix पर आपके ऑर्डर की स्थिति बदली है",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "glossary.gochara": {
+      "sourceSha256": "723c13bca3a28b9c02999844b03312fcc9917bf2e68a7ef7f13bce1f9f4145c0",
+      "text": "गोचर — बताए गए संदर्भ समय पर किसी ज्योतिषीय पिंड या बिंदु की स्थिति।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "glossary.ketu": {
+      "sourceSha256": "a823cb09eb55e14afd78bbc40730ed48247fa4acbd72493a440add22b6b55502",
+      "text": "चंद्रमा का दक्षिणी पात। गणना में प्रयुक्त माध्य या वास्तविक पात की पद्धति बनाए रखें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "glossary.navamsha": {
+      "sourceSha256": "04f1372e6d592ce496c4832d54546318060ae428b37d65d956a2821b224c66d4",
+      "text": "नौवाँ वर्ग चार्ट। इसकी गणना और चार्ट की पहचान सुरक्षित रखें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliServer.generatedBy": {
+      "sourceSha256": "1f47f2a6c79a736d2776108e7bc754a64ca7739e0bdfeed90134e17994009789",
+      "text": "Naksharix द्वारा तैयार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

@@ -21,7 +21,7 @@ export default function DashaCalculatorPage() {
     <>
       <FocusedCalculatorContent kind="dasha" />
       <section aria-labelledby="dasha-method" className="mx-auto mb-12 max-w-6xl rounded-3xl border border-[rgba(216,154,43,0.22)] bg-white/85 p-6 text-[#17181d] md:p-9">
-        <h2 id="dasha-method" className="font-cinzel text-2xl font-bold">Understand the Vimshottari Dasha timeline</h2>
+        <h2 id="dasha-method" className="font-cinzel text-2xl font-bold">How to read the Mahadasha and Antardasha calculator</h2>
         <p className="mt-4 leading-8 text-[#525866]">
           Vimshottari Dasha is a traditional Vedic astrology timing system built around a
           repeating sequence of nine planetary periods, whose standard lengths add up to

@@ -215,6 +215,11 @@ export function validateAshtakootFactors(factors: Array<Pick<MatchingAshtakootFa
   return { ok: issues.length === 0, totalMax, issues };
 }
 
+export function nakshatraSearchNames(name: string) {
+  const ref = resolveNakshatra(name);
+  return ref ? { hindi: ref.hindi, aliases: ref.aliases ?? [] } : undefined;
+}
+
 export function normalizeNakshatraForMatching(value: string | undefined) {
   const ref = resolveNakshatra(value);
   return ref ? { index: ref.index, name: ref.name, hindi: ref.hindi, lord: ref.lord, gana: ref.gana, nadi: ref.nadi, yoni: ref.yoni } : null;

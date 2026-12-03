@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "th",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.membership.creditError": {
+      "sourceSha256": "c1345778dce4ee8181b13295263be9a34fb0621e070f1cf7c424b49efb85ee0a",
+      "text": "ไม่สามารถดูยอดเครดิตได้ในขณะนี้ อย่าเริ่มชำระเงินอีกครั้ง ให้รีเฟรชสถานะก่อน",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

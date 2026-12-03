@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "locale": "kok",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored replacements for source-bound private drafts that lost the exact support address.",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "entries": {
+    "report.delivery.verifyEmail": {
+      "sourceSha256": "2567263b7074eaf79b94dc36d4349133aca18c047aba330c55a33d3d634133f4",
+      "text": "अहवालाची लिंक मेळोवपाक तुमच्या खात्याचो नोंद केल्लो ईमेल पत्तो सत्यापीत करात. अहवाल मेळपाक उशीर जाल्यार तुमच्या विनंतीचो संदर्भ दिवन care@naksharix.com ह्या पत्त्यार संपर्क करात. आनीक पैसे भरपाची गरज ना.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

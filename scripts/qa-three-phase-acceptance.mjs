@@ -11,6 +11,7 @@ for(const k of ["locale-review","migrations","redis","monitoring","analytics","b
 assert.ok(gate.includes("external_evidence_required") && gate.includes("allPhasesVerified: phases.every(p => p.ready)"),"Fake all-green allowed");
 assert.ok(gate.includes("indexableKundliGuideLanguages") && gate.includes("seoLocaleExpansion"),"Draft locales falsely advertised as complete");
 assert.ok(gate.includes("commercial.readyForAutomaticPayments"),"Business proof bypassed");
+assert.ok(gate.includes("googleAnalyticsEnabled()") && !gate.includes("NEXT_PUBLIC_GA_ID"),"Analytics readiness must follow the current server transport");
 assert.ok(gate.includes("adsenseServingReady() && configuredSlots"),"AdSense evidence missing");
 assert.ok(ui.includes("await requireAdminRole()") && ui.includes("getThreePhaseAcceptance(commercial)") && ui.includes("EXTERNAL PROOF REQUIRED"),"Admin readiness not visible/access-controlled");
 assert.ok(api.includes("getCurrentUser()") && api.includes('["ADMIN", "SUPER_ADMIN"]') && api.includes("unified,"),"API leaks admin phase readiness or omits checks");

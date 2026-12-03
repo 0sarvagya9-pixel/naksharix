@@ -11,6 +11,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLanguage } from "@/components/language-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { publishedDestinationForLocale } from "@/lib/seo-localization";
 import { cn } from "@/lib/utils";
 import styles from "@/components/navigation-accessibility.module.css";
 
@@ -84,22 +85,40 @@ const dropdownStyle = {
   boxShadow: "0 18px 45px rgba(12,23,38,.26)"
 };
 
+function hindiNavigationHref(path: string) {
+  switch (path) {
+    case "/kundli":
+      return publishedDestinationForLocale("/free-kundli", "hi") ?? path;
+    case "/daily-horoscope":
+    case "/horoscope":
+      // The Hindi horoscope guide has its own canonical, separate from the English forecast.
+      return "/hi/aaj-ka-rashifal";
+    default:
+      return publishedDestinationForLocale(path, "hi") ?? path;
+  }
+}
+
+const primaryNavigationKeys: Record<string, string> = {
+  Home: "navHome", Reports: "navReports", Consultation: "consult",
+  Shop: "navShop", Kundli: "navKundli", Horoscope: "horoscope",
+  Panchang: "navPanchang", More: "navMore"
+};
+
 export function MainNav() {
   const pathname = usePathname();
-  const { locale, tr } = useLanguage();
-  const navText = (label: string) => (label === "Kundli" && locale === "en") ? "Free Kundli" : (label === "Consultation" && locale === "en") ? "Consultations" : label === "Puja"
-    ? locale === "hi" ? "पूजा" : "Puja"
-    : ({
-        Home: "navHome", Reports: "navReports", Consultation: "consult",
-        Shop: "navShop", Kundli: "navKundli", Horoscope: "horoscope",
-        Panchang: "navPanchang", More: "navMore"
-      } as Record<string, string>)[label]
-      ? tr(({
-        Home: "navHome", Reports: "navReports", Consultation: "consult",
-        Shop: "navShop", Kundli: "navKundli", Horoscope: "horoscope",
-        Panchang: "navPanchang", More: "navMore"
-      } as Record<string, string>)[label])
-      : label;
+  const { locale, tr, preview } = useLanguage();
+  const navHref = locale === "hi" ? hindiNavigationHref : (path: string) => path;
+  const previewNav: Record<string, keyof NonNullable<typeof preview>["copy"]>={Home:"home",Kundli:"kundli",Horoscope:"horoscope",Panchang:"panchang",Puja:"puja",Reports:"reports",Shop:"shop",Consultation:"consultation"};
+  const navText = (label: string) => {
+    if (preview && Object.hasOwn(previewNav, label)) return preview.copy[previewNav[label]];
+    if (locale === "en" && label === "Kundli") return "Free Kundli";
+    if (locale === "en" && label === "Consultation") return "Consultations";
+    if (locale === "hi" && label === "Puja") return "पूजा";
+    if (locale === "hi" && label === "About Us") return tr("navAboutUs");
+    if (locale === "hi" && label === "Daily Horoscope") return tr("dailyHoroscope");
+    return Object.hasOwn(primaryNavigationKeys, label) ? tr(primaryNavigationKeys[label]) : label;
+  };
+  const homeLabel = locale === "hi" ? `Naksharix ${tr("navHome")}` : undefined;
   const [open, setOpen] = useState(false);
   const [mobileUser, setMobileUser] = useState<{ effectiveRole?: string | null; role?: string | null } | null>(null);
   const [mobileAuthReady, setMobileAuthReady] = useState(false);
@@ -203,10 +222,6 @@ export function MainNav() {
 
   return (
     <div className="sticky top-0 z-50 w-full">
-      <div className="nx-reference-promo">
-        <span>{locale === "hi" ? "NAKSHARIX • वैदिक ज्योतिष, पारंपरिक ज्ञान और व्यक्तिगत मार्गदर्शन" : "NAKSHARIX  |  Vedic heritage, thoughtfully designed for today"}</span>
-        <Link href="/learn">{locale === "hi" ? "वैदिक ज्योतिष सीखें" : "Explore free learning"} <span aria-hidden="true">→</span></Link>
-      </div>
       <header
         className={cn("w-full transition-all duration-300", styles.header)}
         data-header-compact={compactNavigation || undefined}
@@ -218,25 +233,30 @@ export function MainNav() {
           boxShadow: "0 7px 22px rgba(76,32,27,0.07)"
         }}
       >
+        <p className="nx-reference-promo">
+          <span>{locale === "hi" ? "NAKSHARIX • वैदिक ज्योतिष, पारंपरिक ज्ञान और व्यक्तिगत मार्गदर्शन" : "NAKSHARIX  |  Vedic heritage, thoughtfully designed for today"}</span>
+          <Link href={locale === "hi" ? navHref("/learn/kundli-explained") : "/learn"}>{locale === "hi" ? "वैदिक ज्योतिष सीखें" : "Explore free learning"} <span aria-hidden="true">→</span></Link>
+        </p>
+        {preview?<p role="status" lang="en" className="px-4 py-2 text-xs text-center bg-[#fff4df] text-[#633b28] border-b border-[#d9b99f]">Draft translation preview: {preview.nativeName}. Only selected navigation and public labels are translated; other content, reports, account and payments retain their existing language. <span className="block">Traditional astrology is for personal reflection, not guaranteed prediction or professional advice.</span></p>:null}
         <div ref={headerRowRef} data-compact-navigation={compactNavigation || undefined} className={cn("nx-main-header-row mx-auto flex h-14 w-full min-w-0 items-center gap-2 px-3 sm:gap-4 sm:px-5 lg:px-8", styles.headerRow)}>
           <div ref={brandRef} data-header-brand className="nx-main-brand flex min-w-0 flex-1 items-center xl:min-w-[10rem] xl:flex-none">
-            <BrandLogo className="max-w-full" />
+            <BrandLogo className="max-w-full" href={navHref("/")} homeLabel={homeLabel} />
           </div>
 
-          <nav ref={primaryNavRef} className="nx-main-primary-nav hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex" aria-label="Primary navigation" aria-hidden={compactNavigation || undefined}>
-            {navLinks.map((item) => item.label === "Horoscope" ? (
-              <HoroscopeMenu key={item.href} pathname={pathname} label={navText("Horoscope")} />
-            ) : (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive(pathname, item.href, item.active) ? "page" : undefined}
-                className={navLinkClass(isActive(pathname, item.href, item.active))}
-              >
-                {navText(item.label)}
-              </Link>
-            ))}
-            <MoreMenu label={navText("More")} pathname={pathname} />
+          <nav ref={primaryNavRef} className="nx-main-primary-nav hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex" aria-label="Primary navigation" lang={preview?.code} dir={preview?.direction} aria-hidden={compactNavigation || undefined}>
+            {navLinks.map((item) => {
+              if (item.label === "Horoscope") {
+                return <HoroscopeMenu key={item.href} pathname={pathname} label={navText("Horoscope")} navHref={navHref} navText={navText} />;
+              }
+              const href = navHref(item.href);
+              const active = isActive(pathname, href, item.active);
+              return (
+                <Link key={item.href} href={href} aria-current={active ? "page" : undefined} className={navLinkClass(active)}>
+                  {navText(item.label)}
+                </Link>
+              );
+            })}
+            <MoreMenu label={navText("More")} pathname={pathname} navHref={navHref} navText={navText} />
           </nav>
 
           <div className="nx-main-actions ml-auto flex flex-shrink-0 items-center gap-1 border-l border-[rgba(126,39,37,0.15)] pl-2 sm:gap-2 sm:pl-3">
@@ -252,7 +272,7 @@ export function MainNav() {
             <Link href="/puja-bookings" className="nx-header-utility hidden rounded-lg px-2 py-2 text-xs font-bold text-[#702536] hover:bg-[#fff1e7]">{locale === "hi" ? "मेरी पूजाएँ" : "My Pujas"}</Link>
             <div className="hidden xl:block nx-gallery-account"><AuthProfileMenu showGalleryLabel /></div>
             <Link
-              href="/kundli"
+              href={navHref("/kundli")}
               className="hidden items-center justify-center px-4 text-xs font-bold transition-all duration-200 hover:-translate-y-0.5"
               style={{
                 background: "linear-gradient(135deg, #f7d17a, #c98924)",
@@ -307,14 +327,13 @@ export function MainNav() {
           >
             <aside id="naksharix-mobile-sidebar" className="ml-auto h-full w-[min(88vw,23.75rem)] overflow-y-auto overscroll-contain border-l border-[rgba(20,20,20,0.08)] bg-[rgba(255,255,255,0.98)] p-5 shadow-2xl">
               <div className={cn("flex flex-wrap items-center justify-between gap-3", styles.drawerHeading)}>
-                <BrandLogo className="max-w-full" />
+                <BrandLogo className="max-w-full" href={navHref("/")} homeLabel={homeLabel} />
                 <Button ref={closeButtonRef} variant="outline" size="icon" className="ml-auto shrink-0 border-[rgba(20,20,20,0.08)] bg-white text-[#3a3a3c]" aria-label="Close navigation menu" onClick={() => setOpen(false)}>
                   <X className="h-5 w-5" />
                 </Button>
               </div>
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e5c5a5] bg-[#fff6e9] p-3">
-                <p className="text-xs font-semibold text-[#794051]">{locale === "hi" ? "भाषा चुनें" : "Choose language"}</p>
-                <LanguageSwitcher className="!block w-20" />
+              <div className="mt-6 rounded-xl border border-[#e5c5a5] bg-[#fff6e9] p-3">
+                <LanguageSwitcher drawerLabel={preview?.copy.chooseLanguage ?? (locale === "hi" ? "भाषा चुनें" : "Choose language")} />
               </div>
               <div className="mt-4 grid gap-2" aria-label="Mobile account navigation">
                 {!mobileAuthReady ? (
@@ -341,7 +360,7 @@ export function MainNav() {
               </div>
               <div className="mt-3 flex flex-wrap gap-3 rounded-lg bg-[#fff5e8] p-3">
                 <ThemeToggle />
-                <Link href="/search" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-[#792b3d]"><Search size={17}/> {locale === "hi" ? "खोजें" : "Search"}</Link>
+                <Link href="/search" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-[#792b3d]"><Search size={17}/> {preview?.copy.search ?? (locale === "hi" ? "खोजें" : "Search")}</Link>
                 <Link href="/cart" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-[#792b3d]"><ShoppingCart size={17}/> Cart</Link>
                 <Link href="/orders" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-[#792b3d]">My Orders</Link>
                 <Link href="/puja-bookings" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-[#792b3d]">My Pujas</Link>
@@ -349,8 +368,8 @@ export function MainNav() {
               <div className="mt-3 grid gap-2">
                 {[...navLinks, ...moreLinks].map((item) => (
                   <Link
-                    key={`${item.href}-mobile`}
-                    href={item.href}
+                    key={`${item.href}:${item.label}`}
+                    href={navHref(item.href)}
                     onClick={() => setOpen(false)}
                     className="rounded-xl border border-[rgba(148,67,56,0.16)] bg-[#fffcf8] px-4 py-3 text-sm font-semibold text-[#4e3038] hover:bg-[#fff0e4]"
                   >
@@ -494,15 +513,18 @@ function useDesktopDisclosure(routeKey: string) {
   }};
 }
 
-function HoroscopeMenu({ pathname, label }: { pathname: string; label: string }) {
-  const active = pathname.includes("horoscope") || pathname.includes("zodiac");
+type LocalizedMenu = { navHref: (href: string) => string; navText: (label: string) => string };
+
+function HoroscopeMenu({ pathname, label, navHref, navText }: { pathname: string; label: string } & LocalizedMenu) {
+  const href = navHref("/daily-horoscope");
+  const active = pathname === href || pathname.includes("horoscope") || pathname.includes("zodiac");
   const menu=useDesktopDisclosure(pathname);
   return (
     <div ref={menu.root} {...menu.props} className="group relative" data-nav-parent="horoscope">
-      <Link ref={node=>{menu.trigger.current=node;}} href="/daily-horoscope" aria-expanded={menu.open} aria-controls="nx-horoscope-dropdown" className={navLinkClass(active)}>{label}</Link>
+      <Link ref={node=>{menu.trigger.current=node;}} href={href} aria-current={pathname === href ? "page" : undefined} aria-expanded={menu.open} aria-controls="nx-horoscope-dropdown" className={navLinkClass(active)}>{label}</Link>
       <div className="nx-nav-dropdown invisible pointer-events-auto absolute left-1/2 top-full z-[1000] w-[480px] max-w-[calc(100vw-24px)] -translate-x-1/2 rounded-xl p-4 opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100" id="nx-horoscope-dropdown" role="region" aria-label="Horoscope options" style={dropdownStyle}>
         <div className="grid grid-cols-[160px_1fr] gap-4 text-left">
-          <MenuColumn title="Horoscopes" links={horoscopeOptions} />
+          <MenuColumn title="Horoscopes" links={horoscopeOptions} navHref={navHref} navText={navText} />
           <div>
             <p className="nx-nav-dropdown-heading px-2 pb-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#f8d394]">Zodiac Signs</p>
             <div className="grid grid-cols-3 gap-1">
@@ -515,28 +537,28 @@ function HoroscopeMenu({ pathname, label }: { pathname: string; label: string })
   );
 }
 
-function MoreMenu({ label, pathname }: { label: string; pathname: string }) {
+function MoreMenu({ label, pathname, navHref, navText }: { label: string; pathname: string } & LocalizedMenu) {
   const menu=useDesktopDisclosure(pathname);
   return (
     <div ref={menu.root} {...menu.props} className="nx-gallery-more group relative" data-nav-parent="more">
       <button ref={node=>{menu.trigger.current=node;}} type="button" aria-expanded={menu.open} aria-controls="nx-more-dropdown" onClick={menu.toggle} className="rounded-lg px-3 py-1.5 text-sm font-semibold text-[#492b32] transition hover:text-[#9b2d36]">{label}</button>
       <div className="nx-nav-dropdown invisible pointer-events-auto absolute right-0 top-full z-[1000] w-[460px] max-w-[calc(100vw-24px)] rounded-xl p-4 opacity-0 transition-[opacity,visibility] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100" style={dropdownStyle} id="nx-more-dropdown" role="region" aria-label="More site sections">
         <div className="grid grid-cols-3 gap-4 text-left">
-          <MenuColumn title="Explore" links={exploreLinks} />
-          <MenuColumn title="Tools" links={toolsLinks} />
-          <MenuColumn title="Services" links={serviceLinks} />
+          <MenuColumn title="Explore" links={exploreLinks} navHref={navHref} navText={navText} />
+          <MenuColumn title="Tools" links={toolsLinks} navHref={navHref} navText={navText} />
+          <MenuColumn title="Services" links={serviceLinks} navHref={navHref} navText={navText} />
         </div>
       </div>
     </div>
   );
 }
 
-function MenuColumn({ title, links }: { title: string; links: readonly { label: string; href: string }[] }) {
+function MenuColumn({ title, links, navHref, navText }: { title: string; links: readonly { label: string; href: string }[] } & LocalizedMenu) {
   return (
     <div>
       <p className="nx-nav-dropdown-heading px-2 pb-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#f8d394]">{title}</p>
       <div className="grid gap-0.5">
-        {links.map((item) => <DropdownLink key={item.href} item={item} />)}
+        {links.map((item) => <DropdownLink key={item.href} item={{ href: navHref(item.href), label: navText(item.label) }} />)}
       </div>
     </div>
   );
@@ -558,6 +580,6 @@ function navLinkClass(active: boolean) {
 }
 
 function isActive(pathname: string, href: string, activePaths: readonly string[]) {
-  if (href === "/") return pathname === "/";
-  return activePaths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+  if (href === "/" || href === "/hi") return pathname === href;
+  return pathname === href || activePaths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
 }

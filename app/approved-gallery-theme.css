@@ -51,13 +51,13 @@ body.naksh-page-bg [data-layout="editorial"] header nav[aria-label="Primary navi
   color: var(--approved-maroon) !important;
   text-decoration-color: var(--approved-maroon);
 }
-body.naksh-page-bg [data-layout="editorial"] header a[aria-label="Naksharix home"] span span:first-child {
+body.naksh-page-bg [data-layout="editorial"] header a[data-brand-logo] span span:first-child {
   font-family: Georgia,serif;
   font-size: clamp(21px, 2.1vw, 29px);
   font-weight: 800;
   letter-spacing: -.052em;
 }
-body.naksh-page-bg [data-layout="editorial"] header a[aria-label="Naksharix home"] .naksh-brand-subtitle {
+body.naksh-page-bg [data-layout="editorial"] header a[data-brand-logo] .naksh-brand-subtitle {
   font-size: 8px;
   letter-spacing: .14em;
   color: #a45d2d;
@@ -130,6 +130,10 @@ body.naksh-page-bg [data-layout="editorial"] header a[aria-label="Naksharix home
   background-image:
     linear-gradient(90deg,rgba(250,245,235,.94) 0%,rgba(247,234,217,.08) 24%,rgba(16,21,33,.04)),
     url('/approved-gallery/hero-astrolabe.jpg');
+  background-image:
+    linear-gradient(90deg,rgba(250,245,235,.94) 0%,rgba(247,234,217,.08) 24%,rgba(16,21,33,.04)),
+    image-set(url('/approved-gallery/hero-astrolabe.webp') type('image/webp'),
+      url('/approved-gallery/hero-astrolabe.jpg') type('image/jpeg'));
   background-position:center;
   background-size:cover;
 }
@@ -330,7 +334,7 @@ body.naksh-page-bg [data-layout="editorial"] header .nx-main-brand > a > span:fi
   width:48px;
   flex:0 0 48px;
 }
-body.naksh-page-bg [data-layout="editorial"] header .nx-main-brand a[aria-label="Naksharix home"] span span:first-child {
+body.naksh-page-bg [data-layout="editorial"] header .nx-main-brand a[data-brand-logo] span span:first-child {
   font-size:24px !important;
   line-height:1.06;
   font-family:Georgia,serif;
@@ -473,7 +477,7 @@ body.naksh-page-bg [data-layout="editorial"] .nx-reference-promo > a {
   }
 }
 @media(max-width:420px) {
-  body.naksh-page-bg [data-layout="editorial"] header .nx-main-brand a[aria-label="Naksharix home"] span span:first-child {
+  body.naksh-page-bg [data-layout="editorial"] header .nx-main-brand a[data-brand-logo] span span:first-child {
     font-size:20px !important;
     letter-spacing:-.055em;
   }

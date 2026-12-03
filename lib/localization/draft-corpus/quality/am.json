@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "locale": "am",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "zodiac.aries": {
+      "sourceSha256": "611aa421f617bdf032ec56eaf2fa7d083aa9feff90e52d592b6a1bf8271bcac7",
+      "text": "ኤሪስ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♈; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/am.xml",
+        "xmlSha256": "7374f91c9823e68e98cc791fef1ee29ba4f74214e54e51278da884652712e8b6",
+        "wikidata": []
+      }
+    },
+    "zodiac.taurus": {
+      "sourceSha256": "9ccc525b843a15c12c13e771e11193a9f24a36aa10400f3c9dcf4d3a4e7f6cf4",
+      "text": "ታውረስ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♉; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/am.xml",
+        "xmlSha256": "7374f91c9823e68e98cc791fef1ee29ba4f74214e54e51278da884652712e8b6",
+        "wikidata": []
+      }
+    },
+    "zodiac.gemini": {
+      "sourceSha256": "f6ece80b88d6dfbd2f65dad5ccde8e5ec2a0d4dbfadc2fe87bdf58642f17e446",
+      "text": "ጄሚኒ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♊; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/am.xml",
+        "xmlSha256": "7374f91c9823e68e98cc791fef1ee29ba4f74214e54e51278da884652712e8b6",
+        "wikidata": []
+      }
+    },
+    "zodiac.cancer": {
+      "sourceSha256": "f2c28b5295d9ad14e2e24f8467e0dab646338858d7f11d5267b094e875e36edb",
+      "text": "ካንሰር",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♋; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/am.xml",
+        "xmlSha256": "7374f91c9823e68e98cc791fef1ee29ba4f74214e54e51278da884652712e8b6",
+        "wikidata": []
+      }
+    },
+    "zodiac.leo": {
+      "sourceSha256": "5bc426e8d81e2f4136a562fac893c2229e3faa99d97df09ab604a2f8a0c0a60c",
+      "text": "ሊዮ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♌; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/am.xml",
+        "xmlSha256": "7374f91c9823e68e98cc791fef1ee29ba4f74214e54e51278da884652712e8b6",
+        "wikidata": []
+      }
+    },
+    "zodiac.virgo": {
+      "sourceSha256": "a17905941e7921762bedfe68b4d4af57a8c2a51750f7bd3c15f8c63861edf0eb",
+      "text": "ቪርጎ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♍; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/am.xml",
+        "xmlSha256": "7374f91c9823e68e98cc791fef1ee29ba4f74214e54e51278da884652712e8b6",
+        "wikidata": []
+      }
+    },
+    "zodiac.libra": {
+      "sourceSha256": "28fb1f3f9675e8f3311ad6cd7f9f62c86bff8c42239cad3060285e076ef98f2c",
+      "text": "ሊብራ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♎; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/am.xml",
+        "xmlSha256": "7374f91c9823e68e98cc791fef1ee29ba4f74214e54e51278da884652712e8b6",
+        "wikidata": []
+      }
+    },
+    "zodiac.scorpio": {
+      "sourceSha256": "1dc262fefd7b6f85b2a6bced38821e7ac406dc082a0e0d5d45dc3f7548674e6c",
+      "text": "ስኮርፒዮ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♏; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/am.xml",
+        "xmlSha256": "7374f91c9823e68e98cc791fef1ee29ba4f74214e54e51278da884652712e8b6",
+        "wikidata": []
+      }
+    },
+    "zodiac.sagittarius": {
+      "sourceSha256": "96c3ee48c543220faa5b967432e5d4bc77bb102378fe797160e9a8842d73bd96",
+      "text": "ሳጂታሪየስ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♐; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/am.xml",
+        "xmlSha256": "7374f91c9823e68e98cc791fef1ee29ba4f74214e54e51278da884652712e8b6",
+        "wikidata": []
+      }
+    },
+    "zodiac.capricorn": {
+      "sourceSha256": "d15a3290f5f106ca68ed8fabf39448526ba64801ad6d84e56d20cc0969a34b09",
+      "text": "ካፕሪኮርን",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♑; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/am.xml",
+        "xmlSha256": "7374f91c9823e68e98cc791fef1ee29ba4f74214e54e51278da884652712e8b6",
+        "wikidata": []
+      }
+    },
+    "zodiac.aquarius": {
+      "sourceSha256": "192d78959bbea6e88d3dfc8ff4283b2689725895532200f2c78fcb267ce7bc28",
+      "text": "አኳይረስ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♒; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/am.xml",
+        "xmlSha256": "7374f91c9823e68e98cc791fef1ee29ba4f74214e54e51278da884652712e8b6",
+        "wikidata": []
+      }
+    },
+    "zodiac.pisces": {
+      "sourceSha256": "30961ce222dbd2ef50c2b1df95464603d41511d58444a30c71f480af1b46df40",
+      "text": "ፓይሲስ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♓; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/am.xml",
+        "xmlSha256": "7374f91c9823e68e98cc791fef1ee29ba4f74214e54e51278da884652712e8b6",
+        "wikidata": []
+      }
+    },
+    "ai.chatStatus.unavailable": {
+      "sourceSha256": "174dfb476e5aa04a0a1e3870727f2c30d88eed97e90782e6acd73e5656a8bfed",
+      "text": "የAI ምክር ለጊዜው አይገኝም። ጥያቄዎ በመልዕክት መጻፊያው ውስጥ ተቀምጧል። ቆይተው እንደገና ይሞክሩ ወይም የኩንድሊ እና የምክክር አገናኞችን ይጠቀሙ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://dictionary.abyssinica.com/secret",
+        "https://lojs.org/wp-content/uploads/2019/11/Concise-Amharic-Dictionary-Amharic-to-English-English-to-Amharic.pdf#page=469"
+      ]
+    },
+    "ai.chatStatus.paidReview": {
+      "sourceSha256": "3d75b903cc5a4d3a66949da79c138e14f231ebab31ea5a4df33a5d7f7de654d5",
+      "text": "ሌላ የሚከፈልበት መልስ ከመምረጥዎ በፊት የታደሰውን የክሬዲት ቀሪ ሂሳብዎን እና የክፍያ ታሪክዎን ይመልከቱ። የተቋረጠው ጥያቄ አንድ ክሬዲት ተጠቅሞ እንደሆነ ይህ ማያ ገጽ ማረጋገጥ አይችልም።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://dictionary.abyssinica.com/choose"
+      ]
+    }
+  }
+}

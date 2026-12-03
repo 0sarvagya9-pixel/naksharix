@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "locale": "lo",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.widget.invalidFile": {
+      "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+      "text": "ເລືອກໄຟລ໌ຂໍ້ຄວາມທຳມະດາ (.txt) ທີ່ມີຂະໜາດບໍ່ເກີນ 1500 ໄບຕ໌.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "zodiac.aries": {
+      "sourceSha256": "611aa421f617bdf032ec56eaf2fa7d083aa9feff90e52d592b6a1bf8271bcac7",
+      "text": "ລາສີເມກ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♈; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/lo.xml",
+        "xmlSha256": "08a60e756efbb49c4534cab779b8be0f90286049713e497342248f81e21de326",
+        "wikidata": []
+      }
+    },
+    "zodiac.taurus": {
+      "sourceSha256": "9ccc525b843a15c12c13e771e11193a9f24a36aa10400f3c9dcf4d3a4e7f6cf4",
+      "text": "ລາສີງົວ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♉; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/lo.xml",
+        "xmlSha256": "08a60e756efbb49c4534cab779b8be0f90286049713e497342248f81e21de326",
+        "wikidata": []
+      }
+    },
+    "zodiac.gemini": {
+      "sourceSha256": "f6ece80b88d6dfbd2f65dad5ccde8e5ec2a0d4dbfadc2fe87bdf58642f17e446",
+      "text": "ລາສີເມຖຸນ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♊; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/lo.xml",
+        "xmlSha256": "08a60e756efbb49c4534cab779b8be0f90286049713e497342248f81e21de326",
+        "wikidata": []
+      }
+    },
+    "zodiac.cancer": {
+      "sourceSha256": "f2c28b5295d9ad14e2e24f8467e0dab646338858d7f11d5267b094e875e36edb",
+      "text": "ລາສີກົດ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♋; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/lo.xml",
+        "xmlSha256": "08a60e756efbb49c4534cab779b8be0f90286049713e497342248f81e21de326",
+        "wikidata": []
+      }
+    },
+    "zodiac.leo": {
+      "sourceSha256": "5bc426e8d81e2f4136a562fac893c2229e3faa99d97df09ab604a2f8a0c0a60c",
+      "text": "ລາສີສິງ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♌; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/lo.xml",
+        "xmlSha256": "08a60e756efbb49c4534cab779b8be0f90286049713e497342248f81e21de326",
+        "wikidata": []
+      }
+    },
+    "zodiac.virgo": {
+      "sourceSha256": "a17905941e7921762bedfe68b4d4af57a8c2a51750f7bd3c15f8c63861edf0eb",
+      "text": "ລາສີກັນ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♍; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/lo.xml",
+        "xmlSha256": "08a60e756efbb49c4534cab779b8be0f90286049713e497342248f81e21de326",
+        "wikidata": []
+      }
+    },
+    "zodiac.libra": {
+      "sourceSha256": "28fb1f3f9675e8f3311ad6cd7f9f62c86bff8c42239cad3060285e076ef98f2c",
+      "text": "ລາສີຕຸລາ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♎; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/lo.xml",
+        "xmlSha256": "08a60e756efbb49c4534cab779b8be0f90286049713e497342248f81e21de326",
+        "wikidata": []
+      }
+    },
+    "zodiac.scorpio": {
+      "sourceSha256": "1dc262fefd7b6f85b2a6bced38821e7ac406dc082a0e0d5d45dc3f7548674e6c",
+      "text": "ລາສີພະຈິກ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♏; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/lo.xml",
+        "xmlSha256": "08a60e756efbb49c4534cab779b8be0f90286049713e497342248f81e21de326",
+        "wikidata": []
+      }
+    },
+    "zodiac.sagittarius": {
+      "sourceSha256": "96c3ee48c543220faa5b967432e5d4bc77bb102378fe797160e9a8842d73bd96",
+      "text": "ລາສີທະນູ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♐; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/lo.xml",
+        "xmlSha256": "08a60e756efbb49c4534cab779b8be0f90286049713e497342248f81e21de326",
+        "wikidata": []
+      }
+    },
+    "zodiac.capricorn": {
+      "sourceSha256": "d15a3290f5f106ca68ed8fabf39448526ba64801ad6d84e56d20cc0969a34b09",
+      "text": "ລາສີມັງກອນ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♑; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/lo.xml",
+        "xmlSha256": "08a60e756efbb49c4534cab779b8be0f90286049713e497342248f81e21de326",
+        "wikidata": []
+      }
+    },
+    "zodiac.aquarius": {
+      "sourceSha256": "192d78959bbea6e88d3dfc8ff4283b2689725895532200f2c78fcb267ce7bc28",
+      "text": "ລາສີກຸມ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♒; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/lo.xml",
+        "xmlSha256": "08a60e756efbb49c4534cab779b8be0f90286049713e497342248f81e21de326",
+        "wikidata": []
+      }
+    },
+    "zodiac.pisces": {
+      "sourceSha256": "30961ce222dbd2ef50c2b1df95464603d41511d58444a30c71f480af1b46df40",
+      "text": "ລາສີມິນ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "meaning": "Zodiac sign represented by ♓; Vedic register requires native review",
+        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+        "xmlMember": "common/annotations/lo.xml",
+        "xmlSha256": "08a60e756efbb49c4534cab779b8be0f90286049713e497342248f81e21de326",
+        "wikidata": []
+      }
+    },
+    "ai.membership.refreshed": {
+      "sourceSha256": "b016f6df3917509eaa36b37f642d04b93a063067a562d9a40b47a2fd5b8cd475",
+      "text": "ອັບເດດສະຖານະຂອງຜູ້ໃຫ້ບໍລິການແລ້ວ. ຈະໄດ້ຮັບເຄຣດິດເມື່ອຢືນຢັນແລ້ວວ່າໄດ້ເກັບເງິນສຳລັບຮອບບິນນັ້ນ.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.createUnconfirmed": {
+      "sourceSha256": "6695bf4dc9cb94d28d860f9c10dc21a267e36fb884d7c8aa92fbc163615e25bc",
+      "text": "ຍັງຢືນຢັນການສ້າງຄຳອະນຸຍາດຫັກເງິນບໍ່ໄດ້. ກ່ອນລອງໃໝ່ ໃຫ້ໂຫຼດຂໍ້ມູນລ່າສຸດ. ຄຳຮ້ອງເດີມຍັງຖືກເກັບໄວ້.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.chatStatus.paidReview": {
+      "sourceSha256": "3d75b903cc5a4d3a66949da79c138e14f231ebab31ea5a4df33a5d7f7de654d5",
+      "text": "ກ່ອນເລືອກຄຳຕອບແບບເສຍຄ່າອີກຄັ້ງ, ໃຫ້ກວດເບິ່ງຍອດເຄຣດິດທີ່ອັບເດດແລ້ວ ແລະ ປະຫວັດການຊຳລະເງິນ. ໜ້າຈໍນີ້ບໍ່ສາມາດຢືນຢັນໄດ້ວ່າຄຳຂໍທີ່ຂາດຕອນໄດ້ໃຊ້ເຄຣດິດໜຶ່ງໜ່ວຍຫຼືບໍ່.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://files.eric.ed.gov/fulltext/ED193927.pdf#page=110",
+        "https://irp.cdn-website.com/355068d0/files/uploaded/LAO-ENG%20L3%20Core%20Terminology%20OCT%202021.pdf#page=4"
+      ]
+    }
+  }
+}

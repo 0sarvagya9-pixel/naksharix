@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "locale": "el",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.membership.authorizeEnd": {
+      "sourceSha256": "c5fcd64eab3f97952c46d5634a47ec1f16a4460efd48b3ae4a1ffc2812fe5fe2",
+      "text": "και κατανοώ ότι για την πρόσβαση πρέπει να έχει εισπραχθεί η πληρωμή.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.delivery.retryNotEligible": {
+      "sourceSha256": "2eb9494dab834225dacd98d7a0d1eb702f0cb06245c8f39a91397f61f95bef8f",
+      "text": "Αυτή η αναφορά δεν είναι κατάλληλη για αυτόματη επανάληψη. Ελέγξτε την τρέχουσα κατάστασή της ή επικοινωνήστε με την υποστήριξη.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.paymentLater": {
+      "sourceSha256": "f6b2ae2cf0e34fe8943bd941bd29af89e956795cb996fc5577ba170c11d6cf16",
+      "text": "Η παραγγελία σας θα αποθηκευτεί χωρίς πληρωμή. Ακολουθήστε τα επόμενα βήματα στην ενότητα «Οι παραγγελίες μου».",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

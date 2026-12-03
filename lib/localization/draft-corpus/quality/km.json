@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "locale": "km",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Exact Khmer solar zodiac terms attested by local paired sign labels and independently cross-checked for sense; dictionary spellings can differ. Vedic register remains for native review. No descriptive site text reproduced.",
+  "sources": [
+    {
+      "url": "https://horakhmer.com/",
+      "sha256": "3a9551d0252b687dac31e114c7674b77fd8b4d657a59c141a5764d65812fda00",
+      "specificity": "Each of 12 Khmer short names appears directly beside English sign identity in the solar zodiac section."
+    },
+    {
+      "url": "https://km.wiktionary.org/w/index.php?title=រាសី&oldid=94105",
+      "sha256": "c3d022c64c478e55e50a5ab0961f93fc6c9ebe8b796ea8ed32f3957948fc47cf",
+      "specificity": "រាសី entry independently lists the twelve solar divisions in order, often with differing compound spellings."
+    },
+    {
+      "url": "https://cdn.angkordatabase.asia/libs/docs/Angkorian_Khmer-Jenner-2009.pdf",
+      "specificity": "Philip N. Jenner, A Dictionary of Angkorian Khmer, entry rāśi, identifies Indic and European sign equivalences. Historical transliterations establish the sign sense rather than current Khmer spelling."
+    }
+  ],
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "zodiac.aries": {
+      "sourceSha256": "611aa421f617bdf032ec56eaf2fa7d083aa9feff90e52d592b6a1bf8271bcac7",
+      "text": "មេសៈរាសី",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "sense": "Aries as one of the 12 solar zodiac signs",
+        "displayTextSha256": "ef1ae7ff7ee7f6f5966e9e2fa3af6773d23bf5c2b6ddf250c4cd022fc84227e3"
+      }
+    },
+    "zodiac.taurus": {
+      "sourceSha256": "9ccc525b843a15c12c13e771e11193a9f24a36aa10400f3c9dcf4d3a4e7f6cf4",
+      "text": "ឧសភរាសី",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "sense": "Taurus as one of the 12 solar zodiac signs",
+        "displayTextSha256": "44481be7e0bd9e5f23546c3ccc8dde90707a64660d3f252fec1a30623320fafe"
+      }
+    },
+    "zodiac.gemini": {
+      "sourceSha256": "f6ece80b88d6dfbd2f65dad5ccde8e5ec2a0d4dbfadc2fe87bdf58642f17e446",
+      "text": "មិថុនារាសី",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "sense": "Gemini as one of the 12 solar zodiac signs",
+        "displayTextSha256": "ff1d58ffae5a8b5a0002669f572d3b766bbfb6f71ec0b0cacdefad549719b23c"
+      }
+    },
+    "zodiac.cancer": {
+      "sourceSha256": "f2c28b5295d9ad14e2e24f8467e0dab646338858d7f11d5267b094e875e36edb",
+      "text": "កក្កដារាសី",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "sense": "Cancer as one of the 12 solar zodiac signs",
+        "displayTextSha256": "818d1b6010bb6206ca053c5cc7c3203feb6a19b53f9c394bfcc994d490dd930c"
+      }
+    },
+    "zodiac.leo": {
+      "sourceSha256": "5bc426e8d81e2f4136a562fac893c2229e3faa99d97df09ab604a2f8a0c0a60c",
+      "text": "សីហារាសី",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "sense": "Leo as one of the 12 solar zodiac signs",
+        "displayTextSha256": "880d3d461d1c75a77d6d4452d993b93d6869e98729ce43f97a23cb0c1d884482"
+      }
+    },
+    "zodiac.virgo": {
+      "sourceSha256": "a17905941e7921762bedfe68b4d4af57a8c2a51750f7bd3c15f8c63861edf0eb",
+      "text": "កញ្ញារាសី",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "sense": "Virgo as one of the 12 solar zodiac signs",
+        "displayTextSha256": "72a96067f943066c55b84784dad8bdbe265d52d71da9c0275ef7202be8b5a8a0"
+      }
+    },
+    "zodiac.libra": {
+      "sourceSha256": "28fb1f3f9675e8f3311ad6cd7f9f62c86bff8c42239cad3060285e076ef98f2c",
+      "text": "តុលារាសី",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "sense": "Libra as one of the 12 solar zodiac signs",
+        "displayTextSha256": "656cec066dfc4e4d43c7d353b40c46c86d44e52b07524ebcdec3a08d8348da90"
+      }
+    },
+    "zodiac.scorpio": {
+      "sourceSha256": "1dc262fefd7b6f85b2a6bced38821e7ac406dc082a0e0d5d45dc3f7548674e6c",
+      "text": "វិច្ឆិការាសី",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "sense": "Scorpio as one of the 12 solar zodiac signs",
+        "displayTextSha256": "fc0f120e1f438fd143f0d13920f124afce31457c5c4b7259f21a1f928df19074"
+      }
+    },
+    "zodiac.sagittarius": {
+      "sourceSha256": "96c3ee48c543220faa5b967432e5d4bc77bb102378fe797160e9a8842d73bd96",
+      "text": "ធ្នូរាសី",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "sense": "Sagittarius as one of the 12 solar zodiac signs",
+        "displayTextSha256": "258ab7a918c755f13a4bbe0be27c3bff0a16047738ee0586c193cfaf27c57b4b"
+      }
+    },
+    "zodiac.capricorn": {
+      "sourceSha256": "d15a3290f5f106ca68ed8fabf39448526ba64801ad6d84e56d20cc0969a34b09",
+      "text": "មករារាសី",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "sense": "Capricorn as one of the 12 solar zodiac signs",
+        "displayTextSha256": "53fe53b07f780c092c862cc0ab7887c78eba07f3eecf105d97802a3bb668577f"
+      }
+    },
+    "zodiac.aquarius": {
+      "sourceSha256": "192d78959bbea6e88d3dfc8ff4283b2689725895532200f2c78fcb267ce7bc28",
+      "text": "កុម្ភៈរាសី",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "sense": "Aquarius as one of the 12 solar zodiac signs",
+        "displayTextSha256": "78a5e1ae9d6e9b37f1d3c29f904e526a4a9d51bda678dbaee72496828898cfe1"
+      }
+    },
+    "zodiac.pisces": {
+      "sourceSha256": "30961ce222dbd2ef50c2b1df95464603d41511d58444a30c71f480af1b46df40",
+      "text": "មីនារាសី",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "termEvidence": {
+        "sense": "Pisces as one of the 12 solar zodiac signs",
+        "displayTextSha256": "d1ea81b92dcbe2b5cf64b8650e1614cc6c9b83f905e60f5d3479c717fe0e07c4"
+      }
+    },
+    "ai.widget.safety": {
+      "sourceSha256": "b7fc644fde63048ea9b842abf1e246a419574cbc121851fdde7ff1b36bfe09f2",
+      "text": "ការណែនាំពី AI នេះគឺសម្រាប់ការពិចារណាផ្ទាល់ខ្លួន។ វាមិនធានាលទ្ធផលនៃការព្យាករណ៍ទេ ហើយក៏មិនមែនជាដំបូន្មានពីអ្នកជំនាញដែរ។ កុំចែករំលែកព័ត៌មានរសើប។",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://admin.opentran.net/pdf/upload/en-km.pdf#page=107",
+        "https://www2.census.gov/programs-surveys/decennial/2020/resources/language-materials/glossaries/Khmer-Glossary.pdf#page=5"
+      ]
+    }
+  }
+}

@@ -25,8 +25,13 @@ assert.ok(layout.includes("alternates: {}"), "Accidental inherited homepage cano
 assert.ok(layout.includes('requestHeaders.get("x-naksharix-route-locale")') &&
   middleware.includes('requestHeaders.set("x-naksharix-route-locale", languageMatch[1])') &&
   middleware.includes('"/hi/:path*"'), "Hindi route lang not guaranteed at SSR");
-assert.ok(provider.includes("routeLocale ?? normalizeLocale(") &&
-  switcher.includes("publishedDestinationForLocale("), "Wrong client locale navigation");
+// Keep the original invariant, but exercise the new resolver instead of requiring
+// the obsolete normalizeLocale expression to appear literally in the provider.
+const { resolveRegionalLanguage } = await import("../lib/global-languages.mjs");
+assert.equal(resolveRegionalLanguage({route:"hi",saved:"en",acceptLanguage:"en",country:"US"}).active,"hi","Explicit native page must win");
+assert.equal(resolveRegionalLanguage({saved:"hi",acceptLanguage:"en",country:"US"}).active,"hi","Manual language must win");
+assert.ok(provider.includes("routeLocale ?? (dedicatedPage ? initialLocale : manualLocale ?? initialLocale)") &&
+  switcher.includes("publishedDestinationForLocale(") && switcher.includes("router.push(destination+window.location.search+window.location.hash)"), "Wrong client locale navigation");
 
 const growth = read("lib/growth-pages.ts");
 const growthView = read("components/seo-growth-page.tsx");
@@ -36,12 +41,14 @@ assert.ok(!growthView.includes('"AI follow-up questions"'), "No global misleadin
 assert.ok(sitemap.includes("const uniqueRoutes = new Map<string, SitemapEntry>()"), "Duplicate sitemap URLs not deduplicated");
 
 const guide = read("lib/kundli-education.ts");
+const guideRoutes = read("lib/kundli-guide-routes.ts");
 const guidePage = read("app/[language]/learn/kundli-explained/page.tsx");
 const guideContent = read("components/seo/kundli-education-page.tsx");
 const hreflang = read("lib/seo-localization.ts");
+assert.ok(hreflang.includes('from "@/lib/kundli-guide-routes"') && !hreflang.includes('from "@/lib/kundli-education"'), "Public navigation must load only the guide route manifest");
 for (const locale of ["en", "hi", "mr", "bn", "es", "fr"]) {
   assert.ok(guide.includes('"' + locale + '": {'), "Missing native education content: " + locale);
-  assert.ok(guide.includes('locale === "en" ? "/learn/kundli-explained"'), "Guide URLs do not have stable English fallback");
+  assert.ok(guideRoutes.includes('locale === "en" ? "/learn/kundli-explained"'), "Guide URLs do not have stable English fallback");
 }
 assert.ok(guidePage.includes("generateStaticParams") && guidePage.includes("notFound()"), "Localized routes must reject unknown languages");
 assert.ok(guideContent.includes("hrefLang={code}") && guideContent.includes('lang={locale}'), "Native guide needs user-accessible language links and language markup");
@@ -58,7 +65,7 @@ assert.ok(homepage.includes('title: "Free Kundli, Horoscope & Vedic Astrology To
 assert.ok(mainKundli.includes('title: "Free Kundli Online | Janam Kundali & Vedic Birth Chart"') && !mainKundli.includes("Generate a premium Naksharix Kundli"), "Free Kundli SEO must match free product");
 assert.ok(hindiHome.includes("फ्री कुंडली, राशिफल और वैदिक ज्योतिष") && hindiHome.includes('href="/hi/free-kundli"'), "Hindi home must use native core search intent and direct useful route");
 
-const editor = read("lib/kundli-education.ts");
+const editor = guideRoutes;
 const localizedRoute = read("app/[language]/learn/kundli-explained/page.tsx");
 assert.ok(editor.includes('indexableKundliGuideLanguages = ["en", "hi"]'), "Only existing baseline languages are indexable until reviewed");
 assert.ok(localizedRoute.includes("robots: { index: false, follow: true }"), "Language drafts must be noindex");

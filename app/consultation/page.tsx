@@ -45,7 +45,7 @@ export default async function ConsultationPage() {
 
   return <><EditorialServiceBanner eyebrow="HOME / EXPERT GUIDANCE"
     headline="Astrologer Consultations"
-    caption="Explore ways to connect with an astrologer and find guidance for your questions."
+    caption="For a horoscope consultation, check each astrologer’s languages, session formats and availability before requesting a time."
     image="https://upload.wikimedia.org/wikipedia/commons/0/04/Astrologer.jpg" imageAlt="Representative astrology consultation exhibition photograph, by Ravikiran, CC BY-SA 4.0"
     link="/ask-astrologer" linkLabel="Ask a written question" />
     <ConsultationGallery hasAvailableExperts={profiles.length > 0} />

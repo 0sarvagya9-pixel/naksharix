@@ -7,7 +7,7 @@ const require=createRequire(import.meta.url),ts=require('typescript'),{chromium}
 const baseline=process.env.SUPPORT_UI_BASELINE;
 if(baseline&&!/^[a-f0-9]{7,40}$/.test(baseline))throw Error('Use an immutable local Git baseline');
 const changed=['components/support-tickets-content.tsx','components/admin-support-content.tsx','components/support-conversation.tsx'];
-const files=[...changed,'components/ui/input.tsx','components/language-provider.tsx','lib/i18n.ts','lib/i18n-safe-overrides.ts','lib/support/ui-copy.ts','lib/support/client-response.ts'];
+const files=[...changed,'components/ui/input.tsx','components/language-provider.tsx','lib/global-languages.mjs','lib/i18n.ts','lib/i18n-safe-overrides.ts','lib/support/ui-copy.ts','lib/support/client-response.ts'];
 const modules=files.map(file=>{
  const source=baseline&&changed.includes(file)?execFileSync('git',['show',baseline+':'+file],{encoding:'utf8'}):readFileSync(file,'utf8');
  const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;

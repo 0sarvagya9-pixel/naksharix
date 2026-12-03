@@ -1,0 +1,287 @@
+{
+  "inputRevision": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "humanApprovals": 0,
+  "releaseAuthorized": false,
+  "pairs": {
+    "tr": {
+      "fields": {
+        "pdf.kundliServer.dob": {
+          "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+          "preferred": "Doğum Tarihi",
+          "observedForms": [
+            "Doğum Tarihi",
+            "Doğum tarihi"
+          ]
+        },
+        "pdf.kundliServer.tob": {
+          "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+          "preferred": "Doğum saati",
+          "observedForms": [
+            "Doğum Tarihi",
+            "Doğum saati"
+          ]
+        }
+      },
+      "comparison": "The health ministry pairs date and clock fields. Date variants differ in capitalization. The date word on the clock field is a different concept.",
+      "references": [
+        "https://hsgm.saglik.gov.tr/depo/birimler/cocuk-ergen-sagligi-db/Dokumanlar/Diger/Saglik_personeli_yardimi_ile_dogumlarda_ISM_ce_duzenlenecek_dogum_raporu.pdf",
+        "https://hsgm.saglik.gov.tr/depo/birimler/cocuk-ergen-sagligi-db/Dokumanlar/Kitaplar/TYDB_kitap.pdf"
+      ]
+    },
+    "fi": {
+      "fields": {
+        "pdf.kundliServer.dob": {
+          "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+          "preferred": "Syntymäaika",
+          "observedForms": [
+            "Syntymäaika",
+            "Syntymäpäivämäärä"
+          ]
+        },
+        "pdf.kundliServer.tob": {
+          "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+          "preferred": "Syntymäkellonaika",
+          "observedForms": [
+            "Syntymäaika",
+            "Syntymäkellonaika"
+          ]
+        }
+      },
+      "comparison": "The civil register uses the first term for a birth date and explicitly excludes clock time. The domain reference attests the clock-specific second term.",
+      "references": [
+        "https://todistukset.dvv.fi/",
+        "https://www.astro.fi/default/birthtime_help",
+        "https://www.kirjastot.fi/kysy/mihin-kellonaikaan-olen-syntynyt-1?language_content_entity=fi"
+      ]
+    },
+    "et": {
+      "fields": {
+        "pdf.kundliServer.dob": {
+          "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+          "preferred": "Sünnikuupäev",
+          "observedForms": [
+            "Sünniaeg",
+            "Sünnikuupäev"
+          ]
+        },
+        "pdf.kundliServer.tob": {
+          "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+          "preferred": "Sünni kellaaeg",
+          "observedForms": [
+            "Sünni kellaaeg",
+            "Sünniaeg"
+          ]
+        }
+      },
+      "comparison": "The state publication uses the specific compound for the calendar date. The EKI dictionary gives the broader alternative a year/date sense. Explicit clock wording distinguishes the hour of birth.",
+      "references": [
+        "https://www.riigiteataja.ee/akt/108042025002.pdf",
+        "https://arhiiv.eki.ee/dict/ekss/index.cgi?Q=s%C3%BCnniaeg",
+        "https://www.riigiteataja.ee/akt/121112025005"
+      ]
+    },
+    "ko": {
+      "fields": {
+        "pdf.kundliServer.dob": {
+          "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+          "preferred": "출생일",
+          "observedForms": [
+            "생년월일",
+            "출생일"
+          ]
+        },
+        "pdf.kundliServer.tob": {
+          "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+          "preferred": "출생 시각",
+          "observedForms": [
+            "출생 시각",
+            "출생일"
+          ]
+        }
+      },
+      "comparison": "The Korean academic data table explicitly assigns the date term to year/month/day. The official birth-registration form distinguishes hour and minute of the clock in the place of birth.",
+      "references": [
+        "https://koreascience.or.kr/article/JAKO201506960268064.pdf",
+        "https://www.jindo.go.kr/data/home/pdf/youth_statistics_2025.pdf"
+      ]
+    },
+    "mn": {
+      "fields": {
+        "pdf.kundliServer.dob": {
+          "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+          "preferred": "Төрсөн он сар өдөр",
+          "observedForms": [
+            "Төрсөн огноо",
+            "Төрсөн он сар өдөр"
+          ]
+        },
+        "pdf.kundliServer.tob": {
+          "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+          "preferred": "Төрсөн цаг",
+          "observedForms": [
+            "Төрсөн он сар өдөр",
+            "Төрсөн цаг"
+          ]
+        }
+      },
+      "comparison": "The Ministry of Health birth certificate distinguishes the year, month, day and hour. A Mongolian birth chart uses the separate calendar date and birth hour fields.",
+      "references": [
+        "https://moh.gov.mn/uploads/files/b250d6a57ee15734be0b7d57480105ede55c6021.pdf",
+        "https://www.destinyhub.mn/chart"
+      ]
+    },
+    "my": {
+      "fields": {
+        "pdf.kundliServer.dob": {
+          "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+          "preferred": "မွေးသက္ကရာဇ်",
+          "observedForms": [
+            "မွေးနေ့",
+            "မွေးသက္ကရာဇ်"
+          ]
+        },
+        "pdf.kundliServer.tob": {
+          "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+          "preferred": "မွေးဖွားချိန်",
+          "observedForms": [
+            "မွေးနေ့",
+            "မွေးဖွားချိန်"
+          ]
+        }
+      },
+      "comparison": "The Myanmar consular newborn form explicitly pairs the approved date wording with day/month/year. A Burmese-language medical publication and a bilingual lexical entry attest the clock-time concept.",
+      "references": [
+        "https://myanmarcgla.org/images/pdf/passport/new-born-passport-application-form.pdf",
+        "https://learn.stillbirthcre.org.au/wp-content/uploads/2023/10/SB-Booklet-Burmese-web.pdf",
+        "https://thaiflip.com/my/word/%E0%B9%80%E0%B8%A7%E0%B8%A5%E0%B8%B2%E0%B9%80%E0%B8%81%E0%B8%B4%E0%B8%94"
+      ]
+    },
+    "am": {
+      "fields": {
+        "pdf.kundliServer.dob": {
+          "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+          "preferred": "የትውልድ ቀን",
+          "observedForms": [
+            "የልደት ቀን",
+            "የትውልድ ቀን"
+          ]
+        },
+        "pdf.kundliServer.tob": {
+          "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+          "preferred": "የትውልድ ሰዓት",
+          "observedForms": [
+            "የልደት ቀን",
+            "የትውልድ ሰዓት"
+          ]
+        }
+      },
+      "comparison": "An Amharic/English community form attests the birth date term. The clock-specific label substitutes the hour noun, independently attested in CLDR and the Peace Corps Amharic manual.",
+      "references": [
+        "https://dskmariamdc.org/wake-memorial-service/",
+        "https://www.unicode.org/cldr/cldr-aux/charts/23/summary/am.html",
+        "https://www.livelingua.com/peace-corps/Amharic/Amharic%20Peace%20Corps%20Language%20Manual-2015.pdf"
+      ]
+    },
+    "dz": {
+      "fields": {
+        "pdf.kundliServer.dob": {
+          "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+          "preferred": "སྐྱེས་ཚེས་",
+          "observedForms": [
+            "སྐྱེས་དུས་ཚོད་།",
+            "སྐྱེས་ཚེས་"
+          ]
+        },
+        "pdf.kundliServer.tob": {
+          "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+          "preferred": "སྐྱེས་བའི་དུས་ཚོད་",
+          "observedForms": [
+            "སྐྱེས་དུས་ཚོད་།",
+            "སྐྱེས་བའི་དུས་ཚོད་"
+          ]
+        }
+      },
+      "comparison": "Government form BCRS-BR-01 (2024) shows adjacent calendar and clock fields. The earlier identical wording for both fields collapsed this distinction. The printed page and its matching English edition were checked.",
+      "references": [
+        "https://dcrc.moha.gov.bt/wp-content/uploads/2024/08/Birth-Registration-Form-Dzongkha.pdf",
+        "https://dcrc.moha.gov.bt/wp-content/uploads/2024/08/Birth-Registration-Form-English.pdf"
+      ]
+    },
+    "dv": {
+      "fields": {
+        "pdf.kundliServer.dob": {
+          "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+          "preferred": "އުފަންވީ ތާރީޚު",
+          "observedForms": [
+            "އުފަންވީ ތާރީޚު",
+            "އުފަންވުމުގެ ތާރީޚު"
+          ]
+        },
+        "pdf.kundliServer.tob": {
+          "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+          "preferred": "އުފަންވީ ގަޑި",
+          "observedForms": [
+            "އުފަންވީ ގަޑި",
+            "އުފަންވުމުގެ ތާރީޚު"
+          ]
+        }
+      },
+      "comparison": "The Maldives vital registration manual, printed page 38, describes calendar and clock entries separately as items one and two. The older date wording cannot also designate clock time.",
+      "references": [
+        "https://platform.who.int/docs/default-source/mca-documents/policy-documents/operational-guidance/mdv-cc-55-01-operationalguidance-2006-div-vrs-manual.pdf#page=45"
+      ]
+    },
+    "fj": {
+      "fields": {
+        "pdf.kundliServer.dob": {
+          "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+          "preferred": "Tikinisiga ni sucu",
+          "observedForms": [
+            "Tikinisiga ni sucu",
+            "Vakabauta ni Vakabauta"
+          ]
+        },
+        "pdf.kundliServer.tob": {
+          "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+          "preferred": "Gauna ni sucu",
+          "observedForms": [
+            "Gauna ni sucu",
+            "Vakabauta ni Vakabauta"
+          ]
+        }
+      },
+      "comparison": "Two government forms in Fijian identify the birth-date label. The clock label is a project-authored compound using the dictionary time term. The prior repeated faith/belief word is unrelated to either field.",
+      "references": [
+        "https://www.immigration.govt.nz/assets/inz/documents/other-resources/pac-registration-guide-for-fiji-fijian.pdf",
+        "https://www.palmscheme.gov.au/sites/default/files/2025-04/Understanding%20your%20offer%20of%20employment%20-%20Fijian.pdf",
+        "https://device.report/m/a80ff6f410b5cb38209fcf5d82e53b895363709a2ba7b49a98b60c9f963961a5"
+      ]
+    },
+    "gn": {
+      "fields": {
+        "pdf.kundliServer.dob": {
+          "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+          "preferred": "Ára reñói",
+          "observedForms": [
+            "Nacimiento ára",
+            "Ára reñói"
+          ]
+        },
+        "pdf.kundliServer.tob": {
+          "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+          "preferred": "Aravo reñói",
+          "observedForms": [
+            "Aravo reñói",
+            "Nacimiento ára"
+          ]
+        }
+      },
+      "comparison": "The Paraguayan electoral authority pairs the approved birth-date field with Spanish. The clock field is a project-authored parallel construction using the Guaraní hour term. The previous Spanish-Guaraní hybrid was used for both fields.",
+      "references": [
+        "https://www.tsje.gov.py/pdf/formulario-AIP-TSJE.pdf",
+        "https://aravo.intn.gov.py/",
+        "https://mec.gob.ar/descargas/Documentos/Educacion%20Intercultural%20Bilingue/GUARANI/avane-Diccionario-Guarani-Esp-Esp-Guarani.pdf"
+      ]
+    }
+  }
+}

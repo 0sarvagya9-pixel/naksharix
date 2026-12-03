@@ -58,7 +58,7 @@ assert.ok(ui.includes("safeProductVisual(product)") && ui.includes("Images are f
 const cart=read("components/shop/cart-page-client.tsx");
 assert.ok(cart.includes('import { ResilientShopPhoto }') && cart.includes("p.galleryImages?.[0]?.url"),"CART_PRODUCT_PHOTOS_MISSING");
 const cartControls=read("components/shop/quote-cart-controls.tsx");
-for(const invariant of ["list[index].quantity>=10","list.length>=20","writeCart(list)","setResult(\"unavailable\")","copy=checkoutCopy[apiLocale]","copy.limitMessage","copy.fullMessage","copy.cartStorage"]){
+for(const invariant of ["list[index].quantity>=10","list.length>=20","writeCart(list)","setResult(\"unavailable\")","copy=checkoutDisplayCopy(apiLocale,preview?.code,preview?.reviewedCheckoutCopy)","copy.limitMessage","copy.fullMessage","copy.cartStorage"]){
   assert.ok(cartControls.includes(invariant),"CART_CONTROL_DUPLICATE_OR_STORAGE_GUARD_MISSING="+invariant);
 }
 for(const invariant of ['setOrderId(order.id);', 'readCheckoutOrder(payload,', 'if(await clearConfirmedCart(fingerprint,checkoutIntent)){setLines([]);}', 'setIssue("cartClear")', 'setIssue("cartChanged")', 'setIssue("cartStorage")', 'setUncertain(true)', 'inFlight.current||locked']){

@@ -1,0 +1,7 @@
+# Multilingual draft recovery: source-bound corrections
+
+- 12 additional curated public packs of 40 exact authored UI labels each (480 entries). They remain draft-only, not independently approved and not enabled in production.
+- Account-default restoration now stops after explicit local selection, including a separately chosen draft language. Draft copy is rejected at the display boundary when preview is disabled.
+- The observed final-four artifact (run 46633275719, artifact 15479762215) produced 16 Tulu and 10 Kokborok structural candidates, including incorrect scripts and unrelated UI strings. Garo and Kodava model tags were unavailable. Those outputs must not be described as valid complete packs. New validation rejects these specific failures and wrong-script output for the four languages.
+- Research references: https://huggingface.co/datasets/google/smol (CC BY 4.0, contains Tulu/Garo/Kokborok resources; documented Tulu quality limitations), https://www.kodavatakk.org/dictionary, https://bharatavani.in/kodava/dictionaries, https://adivaani.tribal.gov.in/languages/gar and https://adivaani.tribal.gov.in/languages. No non-commercial corpus was imported; no claim of native review. External lexical resources are review leads only.
+- Release remains blocked until the original mandatory CI and language qualification gates are satisfied. No production allowlist, payment contract, report language or customer data changed.

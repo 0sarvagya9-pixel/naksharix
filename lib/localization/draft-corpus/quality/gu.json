@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "locale": "gu",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.review": {
+      "sourceSha256": "32c66b9a33dbbf324ee9c263720fb5d3fcfd5421205dd917d80f7cd0a727c583",
+      "text": "વિગતો ચકાસાઈ ગઈ છે. ચુકવણીની વિગતો તપાસો.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.manualNoCharge": {
+      "sourceSha256": "8b01640f5518e831b385adfa66ceaea9e89cce62a070012c22d55780d26d532e",
+      "text": "આ માનવીય સમીક્ષા માટેની વિનંતી છે. આ તબક્કે કોઈ ચુકવણી લેવામાં આવતી નથી.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "checkout.cartStorage": {
+      "sourceSha256": "785e85aec37ce4844c6035555d1893b45fee6f326ddcc6eb463cf6acb8711172",
+      "text": "આ બ્રાઉઝરમાં ખરીદીનું કાર્ટ સાચવી શકાયું નથી. સ્ટોરેજ ચાલુ કરો અને ફરી પ્રયાસ કરો.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

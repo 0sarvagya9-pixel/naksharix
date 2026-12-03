@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "ms",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.widget.unavailable": {
+      "sourceSha256": "a7fa184f0dfe1f7a851fa54d045b94cfa1640c672c9f5135cbcba4fecbabc6ad",
+      "text": "Panduan AI tidak tersedia buat sementara waktu. Draf anda telah disimpan.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

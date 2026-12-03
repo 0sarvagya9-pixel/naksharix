@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "hne",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.chatStatus.empty": {
+      "sourceSha256": "9d790bcecc02f48f25ead9a766846b7aae0d00b00d2b3151a1bdd89f4e3112d4",
+      "text": "काम म लाय लइक कोनो पइसा देके खरीदे जवाब क्रेडिट नइ हे। पइसा वाला जवाब चुने के पहिली अपन बचे क्रेडिट अउ भुगतान के इतिहास देखव।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.widget.safety": {
+      "sourceSha256": "b7fc644fde63048ea9b842abf1e246a419574cbc121851fdde7ff1b36bfe09f2",
+      "text": "एआई के ए सलाह सोच-विचार बर हवय। ये पक्का भविष्यवाणी या पेशेवर सलाह नो हे। अपन संवेदनशील जानकारी साझा झन करव।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

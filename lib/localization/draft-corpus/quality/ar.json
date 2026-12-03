@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "locale": "ar",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.delivery.paidReview": {
+      "sourceSha256": "18f8860741497606bdc0d3c411ec6db031d52d46e4f563a942602d3218346bcf",
+      "text": "تم التحقّق من الدفع وربطه بهذا الطلب. أُدرج الطلب في قائمة انتظار مراجعة الطلبات المدفوعة.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.review": {
+      "sourceSha256": "32c66b9a33dbbf324ee9c263720fb5d3fcfd5421205dd917d80f7cd0a727c583",
+      "text": "تم التحقّق من التفاصيل. راجع الدفعة.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.chatStatus.empty": {
+      "sourceSha256": "9d790bcecc02f48f25ead9a766846b7aae0d00b00d2b3151a1bdd89f4e3112d4",
+      "text": "لا تتوفر أرصدة مدفوعة قابلة للاستخدام. راجع رصيدك وسجل المدفوعات قبل اختيار إجابة مدفوعة.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

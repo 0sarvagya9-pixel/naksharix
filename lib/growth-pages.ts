@@ -17,9 +17,9 @@ export const growthPages: Record<string, GrowthPage> = {
     slug: "free-kundli",
     path: "/free-kundli",
     title: "Free Kundli Online: Vedic Birth Chart & Lagna",
-    description: "Start a free Janam Kundli with your birth date, time and place. Learn what lagna, rashi, nakshatra and dasha mean before reading a birth chart.",
+    description: "Make a free Vedic Kundali using your birth date, time and place. Learn how to read Lagna, Rashi, Nakshatra and Dasha in the chart.",
     h1: "Free Kundli Online — Janam Kundli & Birth Chart",
-    h2: "What a Vedic birth chart can tell you",
+    h2: "What your free Kundli birth chart shows",
     intro: "A Kundli (Janam Kundali or birth chart) is a traditional Vedic astrology map based on birth date, local time and place. Start with the free chart, then explore the meaning of its houses, planetary placements, lagna, rashi and dasha cycles.",
     ctas: [{ label: "Generate Free Kundli", href: "/kundli" }, { label: "Read the Kundli Guide", href: "/learn/kundli-explained" }],
     highlights: ["Birth date, time and place", "Lagna, rashi and houses explained", "Interpretation is traditional guidance, not a guaranteed prediction"],
@@ -45,7 +45,7 @@ export const growthPages: Record<string, GrowthPage> = {
     h1: "Kundli Matching Online — Guna Milan Explained",
     h2: "How the traditional Guna Milan system is read",
     intro: "Kundli matching (Kundali Milan) compares two traditional birth charts. Ashtakoota matching adds eight factors to a conventional total of 36 points. The result is one cultural reference point, never a guarantee of marriage success or a substitute for shared values, consent and conversation.",
-    ctas: [{ label: "Generate Match", href: "/matchmaking" }, { label: "What is a Kundli?", href: "/learn/kundli-explained" }],
+    ctas: [{ label: "Open the Guna Milan calculator", href: "/matchmaking" }, { label: "What is a Kundli?", href: "/learn/kundli-explained" }],
     highlights: ["Ashtakoota compares eight traditional factors", "The classical total is 36 Guna points", "A score alone cannot decide a relationship"],
     sections: [
       { heading: "What does a score out of 36 mean?", body: "The eight conventional kootas are Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi. Their point totals are conventionally weighted to sum to 36. Different schools may interpret thresholds differently, and a single total hides the individual factor breakdown." },
@@ -70,8 +70,8 @@ export const growthPages: Record<string, GrowthPage> = {
     intro: "Choose your zodiac sign, category, period, and language to get a clean daily horoscope without raw JSON or technical output.",
     ctas: [{ label: "Open Horoscope", href: "/horoscope" }, { label: "All Signs Today", href: "/horoscope/all-signs/today" }],
     faqs: [
-      { question: "Can I read horoscope in Hindi?", answer: "Yes. Hindi output uses Devanagari text, not Roman Hindi." },
-      { question: "Can I choose love or career?", answer: "Yes. Categories include general, love, career, finance, health, education, family, and travel." }
+      { question: "Can I read horoscope in Hindi?", answer: "The Hindi daily horoscope has its own page in Devanagari. On this page, the language selector changes the controls." },
+      { question: "Can I choose love or career?", answer: "Choose your sign and read its relationship and work sections. The weekly love horoscope gives a longer relationship reading." }
     ]
   },
   "weekly-horoscope": {
@@ -84,8 +84,8 @@ export const growthPages: Record<string, GrowthPage> = {
     intro: "Weekly horoscope helps you understand themes, timing, and practical choices across love, work, family, travel, and finance.",
     ctas: [{ label: "Explore Horoscopes", href: "/horoscope" }, { label: "Explore AI Astrologer", href: "/ai-astrologer" }],
     faqs: [
-      { question: "Is weekly horoscope personalized?", answer: "It can use zodiac and birth context when available." },
-      { question: "Can I upgrade after reading?", answer: "Yes. Premium yearly and career reports are available." }
+      { question: "Is weekly horoscope personalized?", answer: "This weekly reading changes with the sign you select. It uses no birth time or individual chart." },
+      { question: "Can I upgrade after reading?", answer: "The reading is free. The related report link shows what a separate personal report covers and its price before you request it." }
     ]
   },
   "monthly-horoscope": {
@@ -98,8 +98,8 @@ export const growthPages: Record<string, GrowthPage> = {
     intro: "Monthly horoscope gives a wider planning view with practical signals for routines, decisions, and relationships.",
     ctas: [{ label: "Explore Horoscopes", href: "/horoscope" }, { label: "View Yearly Report", href: "/reports/yearly-horoscope-report" }],
     faqs: [
-      { question: "Does it include remedies?", answer: "Yes. The generated guidance includes a gentle practical remedy." },
-      { question: "Does it show lucky details?", answer: "Yes. Horoscope results include lucky number, color, and gemstone." }
+      { question: "Does it include remedies?", answer: "The monthly reading offers practical actions in its do and avoid lists. Use them as prompts for reflection." },
+      { question: "Does it show lucky details?", answer: "For your selected sign, the monthly reading displays a symbolic colour, number and time window." }
     ]
   },
   "yearly-horoscope-2026": {

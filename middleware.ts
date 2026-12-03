@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { kundliGuideLanguages, isIndexableKundliGuideLanguage } from "@/lib/kundli-guide-routes";
+import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
 
 const protectedPrefixes = ["/ai-membership","/expert-services","/learn/paid-course","/digital-packages","/business-workspace","/dashboard", "/admin", "/astrologer", "/profile", "/my-readings", "/saved-reports"];
 const authJsCookieNames = [
@@ -63,6 +65,24 @@ function hasValidCsrf(request: NextRequest) {
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // These Hindi editorial article routes currently exist only in the regional preview.
+  if (/^\/hi\/blog\/[^/]+\/?$/.test(pathname) && !languagePreviewEnabled()) {
+    return new NextResponse(
+      '<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>लेख उपलब्ध नहीं है | Naksharix</title><main><h1>लेख उपलब्ध नहीं है</h1><p><a href="/hi">हिंदी मुख्य पृष्ठ</a></p><p lang="en"><a href="/blog">Read the English articles</a></p></main></html>',
+      { status: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } }
+    );
+  }
+
+  // A streamed App Router 404 may otherwise send the homepage shell with HTTP 200.
+  const guideLocale = /^\/([^/]+)\/learn\/kundli-explained\/?$/.exec(pathname)?.[1];
+  if (guideLocale && (guideLocale === "en" || !kundliGuideLanguages.some(code => code === guideLocale) ||
+      (!isIndexableKundliGuideLanguage(guideLocale) && !languagePreviewEnabled()))) {
+    return new NextResponse(
+      '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Naksharix</title><main><h1>Page not found</h1><p><a href="/learn/kundli-explained">Read the English Kundli guide</a></p><p lang="hi"><a href="/hi/learn/kundli-explained">कुंडली को समझें</a></p></main></html>',
+      { status: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } }
+    );
+  }
+
   // A legacy public application URL must never render the private portal layout.
   // All professional account creation uses the existing verified signup flow.
   if (pathname === "/astrologer/onboarding" || pathname === "/astrologer/onboarding/") {
@@ -111,6 +131,7 @@ export const config = {
     "/profile/:path*",
     "/my-readings/:path*",
     "/saved-reports/:path*",
+    "/:language/learn/kundli-explained",
     "/hi/:path*",
     "/mr/:path*",
     "/bn/:path*",

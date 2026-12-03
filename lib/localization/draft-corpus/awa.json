@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "locale": "awa",
+  "corpusSha256": "3b7e21b4d5580c13446fbaf4635497363799042ec38cc232aadc1b0fb4b19940",
+  "sourceCommit": "3ab663ffbfb67614ce284da013f8250a1def7d9d",
+  "method": "Project-authored draft correcting a known entitlement/refund ambiguity",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "entries": {
+    "pdf.downloadError.entitlementRequired": {
+      "sourceSha256": "1100a0e264c27e03d92d33aed6b7cd4205596ca6334a769bee7936d4f4af4ab8",
+      "text": "ई सहेजी रपट खातिर अइसन प्रीमियम हक साबित नाहीं भवा जेकर पइसा वापस न भवा होइ। फेर पइसा देइ से पहिले अपने पुरान भुगतान देखौ।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

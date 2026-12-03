@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "locale": "af",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "ai.widget.invalidFile": {
+      "sourceSha256": "63a71e8547ebd8946aa3ed8acd96d64380ae0267b5526d23bdcb297b176e1638",
+      "text": "Kies 'n eenvoudige teks (.txt) lêer tot 1500 grepe.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.cycleQuantity": {
+      "sourceSha256": "6b1ba915785154aaa9d5d7db21504f58ded08cba23480b5e1a581a2f4f3070b7",
+      "text": "antwoordkrediete per faktuursiklus waarvoor betaling ontvang is; maksimum",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.expiry": {
+      "sourceSha256": "e7ddfdf3f7345da2db77e3df0d1f6ba40b37b85264f171eea4c7109da9548ae0",
+      "text": "Die verifikasie is 20 minute geldig. As dit verstryk het, herlaai hierdie bladsy en verifieer weer. As geld afgetrek is, gaan eers jou betalingsgeskiedenis na.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.membershipTerms": {
+      "sourceSha256": "0a7c42e0e7872edbe9ba7e127b03be449068f221d1c449291caf4dfc46db303f",
+      "text": "Ongebruikte lidmaatskapkrediete verval aan die einde van elke betaalde faktuurtydperk. Bestaande eenmalige krediete bly apart. Krediete word slegs gebruik wanneer jy die betaalde antwoordmodus kies. Die daaglikse limiet op pogings geld. Die verskaffer vorder toekomstige maandelikse bedrae volgens jou gemagtigde mandaat in. Kanselleer hier of kontak ondersteuning. Die verskaffer moet die kansellasie bevestig. Kansellasie stop toekomstige heffings en lei nie outomaties tot ’n terugbetaling van geld wat reeds ingevorder is nie.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://puzzlefoundry.com/media/Afrikaans_English.pdf#page=170"
+      ]
+    }
+  }
+}

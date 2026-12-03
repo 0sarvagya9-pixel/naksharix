@@ -109,7 +109,7 @@ export default async function LearnPage() {
             </p>
             <ul className="mt-4 grid gap-3 md:grid-cols-2">
               {[
-                { href: "/blog/lagna-vs-rashi", label: "Lagna vs Rashi: what is different?" },
+                { href: "/blog/lagna-vs-rashi", label: "What is the difference between Lagna and Rashi?" },
                 { href: "/blog/kundli-matching-score", label: "What does a Guna Milan score mean?" },
                 { href: "/blog/panchang-five-elements", label: "The five elements of Panchang" },
                 { href: "/blog/vimshottari-dasha-timeline", label: "How a Dasha timeline works" },
@@ -117,7 +117,7 @@ export default async function LearnPage() {
                 { href: "/blog/tarot-reflection", label: "Tarot questions for reflection" },
                 { href: "/blog/how-to-book-puja-online", label: "Puja requests: preferred dates versus confirmed ceremonies" },
                 { href: "/blog/rudraksha-product-buying-checklist", label: "Practical Rudraksha product and delivery checklist" },
-                { href: "/blog/personalized-astrology-report-delivery-guide", label: "Personalized reports: privacy, review and secure PDF delivery" }
+                { href: "/blog/personalized-astrology-report-delivery-guide", label: "How personalized astrology reports work" }
               ].map((guide) => (
                 <li key={guide.href}>
                   <Link href={guide.href} className="block rounded-xl border border-[#d7ab73] p-4 text-sm font-semibold nx-accent-copy underline underline-offset-4 hover:bg-[#ffefd8]">{guide.label}</Link>

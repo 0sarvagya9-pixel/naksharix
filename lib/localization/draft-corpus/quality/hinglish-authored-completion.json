@@ -1,0 +1,2951 @@
+{
+  "schemaVersion": 1,
+  "locale": "hinglish",
+  "sourceCommit": "971cc3a8657ec7a62641b0fc3e4ed045e764117e",
+  "corpusSha256": "3fe0571b76365e372ac65cd78a7a82eb93e46b69c086fecd7bc034bdf32ba19c",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "method": "Separately authored Roman Hindi and English for remaining dated source IDs. Public guide, transactional, role and report wording remains under private review.",
+  "entries": {
+    "account.workspace.email": {
+      "sourceSha256": "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621",
+      "text": "Email ka pata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.email": {
+      "sourceSha256": "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621",
+      "text": "Email ka pata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.overview.email": {
+      "sourceSha256": "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621",
+      "text": "Email ka pata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.email": {
+      "sourceSha256": "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621",
+      "text": "Email ka pata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "auth.recovery.email": {
+      "sourceSha256": "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621",
+      "text": "Email ka pata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "auth.verify.email": {
+      "sourceSha256": "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621",
+      "text": "Email ka pata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.PENDING": {
+      "sourceSha256": "331551b0de4157c9abc7b72b61b96a2a928fd6db3cdf029c1fc44b08ad633aa6",
+      "text": "Abhi pending hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.PENDING": {
+      "sourceSha256": "331551b0de4157c9abc7b72b61b96a2a928fd6db3cdf029c1fc44b08ad633aa6",
+      "text": "Abhi pending hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "expert.operations.pending": {
+      "sourceSha256": "331551b0de4157c9abc7b72b61b96a2a928fd6db3cdf029c1fc44b08ad633aa6",
+      "text": "Abhi pending hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.state.PENDING": {
+      "sourceSha256": "331551b0de4157c9abc7b72b61b96a2a928fd6db3cdf029c1fc44b08ad633aa6",
+      "text": "Abhi pending hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.cb23fb2649f21dd7b4f8132fe04feb22": {
+      "sourceSha256": "9a1e3de85b95178210fb3e71179f1134f773a83e210fc6cdc1173a2bf5e19e12",
+      "text": "Janm Kundli",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ec109bc2e4c993dea246d0ff70501e2a": {
+      "sourceSha256": "9a1e3de85b95178210fb3e71179f1134f773a83e210fc6cdc1173a2bf5e19e12",
+      "text": "Janm Kundli",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.accountExplore.9a1e3de85b95178210fb3e71179f1134f773a83e210fc6cdc1173a2bf5e19e12": {
+      "sourceSha256": "9a1e3de85b95178210fb3e71179f1134f773a83e210fc6cdc1173a2bf5e19e12",
+      "text": "Janm Kundli",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.9a1e3de85b95178210fb3e71179f1134": {
+      "sourceSha256": "9a1e3de85b95178210fb3e71179f1134f773a83e210fc6cdc1173a2bf5e19e12",
+      "text": "Janm Kundli",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.reportState.PAYMENT_PENDING": {
+      "sourceSha256": "fb2f66ab60296a02ad0f746147a74d5c278f9d78c986035736e0628fe246b60d",
+      "text": "Payment baaki hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.PAYMENT_PENDING": {
+      "sourceSha256": "fb2f66ab60296a02ad0f746147a74d5c278f9d78c986035736e0628fe246b60d",
+      "text": "Payment baaki hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.PAYMENT_PENDING": {
+      "sourceSha256": "fb2f66ab60296a02ad0f746147a74d5c278f9d78c986035736e0628fe246b60d",
+      "text": "Payment baaki hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.role.USER": {
+      "sourceSha256": "b512d97e7cbf97c273e4db073bbb547aa65a84589227f8f3d9e4a72b9372a24d",
+      "text": "Upyogkarta",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.overview.user": {
+      "sourceSha256": "b512d97e7cbf97c273e4db073bbb547aa65a84589227f8f3d9e4a72b9372a24d",
+      "text": "Upyogkarta",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.user": {
+      "sourceSha256": "b512d97e7cbf97c273e4db073bbb547aa65a84589227f8f3d9e4a72b9372a24d",
+      "text": "Upyogkarta",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.REJECTED": {
+      "sourceSha256": "aea4a04a80426ed865ec2058b16854b9146166d22c1f3282a18f285941c42eba",
+      "text": "Manzoori nahi mili",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.rejected": {
+      "sourceSha256": "aea4a04a80426ed865ec2058b16854b9146166d22c1f3282a18f285941c42eba",
+      "text": "Manzoori nahi mili",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.REJECTED": {
+      "sourceSha256": "aea4a04a80426ed865ec2058b16854b9146166d22c1f3282a18f285941c42eba",
+      "text": "Manzoori nahi mili",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.category": {
+      "sourceSha256": "292c06f0045a45d044be282b132b7055ae224e18e02b523a451d8ea96fadfd24",
+      "text": "Shreni",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.category": {
+      "sourceSha256": "292c06f0045a45d044be282b132b7055ae224e18e02b523a451d8ea96fadfd24",
+      "text": "Shreni",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.292c06f0045a45d044be282b132b7055": {
+      "sourceSha256": "292c06f0045a45d044be282b132b7055ae224e18e02b523a451d8ea96fadfd24",
+      "text": "Shreni",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.REFUNDED": {
+      "sourceSha256": "117f6a7cf0372277233d0477c1eb99523af847c2b8bdd41fc3cc53fab78bb80c",
+      "text": "Paise wapas kar diye gaye",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.REFUNDED": {
+      "sourceSha256": "117f6a7cf0372277233d0477c1eb99523af847c2b8bdd41fc3cc53fab78bb80c",
+      "text": "Paise wapas kar diye gaye",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.status.REFUNDED": {
+      "sourceSha256": "117f6a7cf0372277233d0477c1eb99523af847c2b8bdd41fc3cc53fab78bb80c",
+      "text": "Paise wapas kar diye gaye",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.payment": {
+      "sourceSha256": "7048f38b33f135df36b3d9d382f167d45cfdda857b616899c9d8c9acd2751f64",
+      "text": "Bhugtan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.overview.payment": {
+      "sourceSha256": "7048f38b33f135df36b3d9d382f167d45cfdda857b616899c9d8c9acd2751f64",
+      "text": "Bhugtan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "consultation.booking.payment": {
+      "sourceSha256": "7048f38b33f135df36b3d9d382f167d45cfdda857b616899c9d8c9acd2751f64",
+      "text": "Bhugtan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.gender": {
+      "sourceSha256": "a04630ef8bc3da8c864af0161fde9d42cc9c801a27228b3cf7c07237dec5a612",
+      "text": "Ling",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.gender": {
+      "sourceSha256": "a04630ef8bc3da8c864af0161fde9d42cc9c801a27228b3cf7c07237dec5a612",
+      "text": "Ling",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.a04630ef8bc3da8c864af0161fde9d42": {
+      "sourceSha256": "a04630ef8bc3da8c864af0161fde9d42cc9c801a27228b3cf7c07237dec5a612",
+      "text": "Ling",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.accountExplore.ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06": {
+      "sourceSha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+      "text": "Angrezi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.customer.english": {
+      "sourceSha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+      "text": "Angrezi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.cc37cfc0a0a2f2f97da84c01329dfe43": {
+      "sourceSha256": "1b5b5cb117355a37d169ce0525ea8111126028d9806c2926f45b52f717fca4b4",
+      "text": "Niji reports",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.cebc8a7bd25740b00127ad6f7d99af60": {
+      "sourceSha256": "1b5b5cb117355a37d169ce0525ea8111126028d9806c2926f45b52f717fca4b4",
+      "text": "Niji reports",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.1b5b5cb117355a37d169ce0525ea8111": {
+      "sourceSha256": "1b5b5cb117355a37d169ce0525ea8111126028d9806c2926f45b52f717fca4b4",
+      "text": "Niji reports",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.hindi": {
+      "sourceSha256": "63c2dc51d089559ce10804e8184e2a80b717548fd33930b780214b2997c034cf",
+      "text": "Hindi bhasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.accountExplore.63c2dc51d089559ce10804e8184e2a80b717548fd33930b780214b2997c034cf": {
+      "sourceSha256": "63c2dc51d089559ce10804e8184e2a80b717548fd33930b780214b2997c034cf",
+      "text": "Hindi bhasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.customer.hindi": {
+      "sourceSha256": "63c2dc51d089559ce10804e8184e2a80b717548fd33930b780214b2997c034cf",
+      "text": "Hindi bhasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.fulfilment.greeting": {
+      "sourceSha256": "e203b8137479f101ce7eb5ae0f9e1a012ca8ea8d69b757f9867b415f461e4c40",
+      "text": "Namaskar,",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.pujaTransaction.greeting": {
+      "sourceSha256": "e203b8137479f101ce7eb5ae0f9e1a012ca8ea8d69b757f9867b415f461e4c40",
+      "text": "Namaskar,",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.supportReply.greeting": {
+      "sourceSha256": "e203b8137479f101ce7eb5ae0f9e1a012ca8ea8d69b757f9867b415f461e4c40",
+      "text": "Namaskar,",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.reportState.CANCELLED": {
+      "sourceSha256": "d353a99eb4556847ceeb3c306ac886cf6b4fa13043eb1864b9aeb0607fd5f2cc",
+      "text": "Radd ho gaya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.CANCELLED": {
+      "sourceSha256": "d353a99eb4556847ceeb3c306ac886cf6b4fa13043eb1864b9aeb0607fd5f2cc",
+      "text": "Radd ho gaya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.reportState.DELIVERED": {
+      "sourceSha256": "63ab41c73244f8b88fa5f0629869cf92d4dab4cf14c7ed027b58922537e6452f",
+      "text": "Delivery darj ho gayi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.DELIVERED": {
+      "sourceSha256": "63ab41c73244f8b88fa5f0629869cf92d4dab4cf14c7ed027b58922537e6452f",
+      "text": "Delivery darj ho gayi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.availability": {
+      "sourceSha256": "12f67f8539c46701e62d1c50254cf025c22a992b06fea6d4c0e19705f21f4cac",
+      "text": "Uplabdhata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.availability": {
+      "sourceSha256": "12f67f8539c46701e62d1c50254cf025c22a992b06fea6d4c0e19705f21f4cac",
+      "text": "Uplabdhata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.chat": {
+      "sourceSha256": "460b3a7da007b7af9d35bca54181dc91382263b2bf133ca214871ca1fed1fc1c",
+      "text": "Likhkar baatcheet",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.CHAT": {
+      "sourceSha256": "460b3a7da007b7af9d35bca54181dc91382263b2bf133ca214871ca1fed1fc1c",
+      "text": "Likhkar baatcheet",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.draft": {
+      "sourceSha256": "ebf12ef47cf575b3ba9a3cc019c5310146fdac88f6d1be6618d6e91158c2f174",
+      "text": "Masauda",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.overview.draft": {
+      "sourceSha256": "ebf12ef47cf575b3ba9a3cc019c5310146fdac88f6d1be6618d6e91158c2f174",
+      "text": "Masauda",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.video": {
+      "sourceSha256": "d534be829e32196b4d1e53b67103cf1e376b1d60071857572598c196abfefbc6",
+      "text": "Video ke zariye",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.VIDEO": {
+      "sourceSha256": "d534be829e32196b4d1e53b67103cf1e376b1d60071857572598c196abfefbc6",
+      "text": "Video ke zariye",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.CANCELED": {
+      "sourceSha256": "13ca2ee2499310d97a5515fb5fd80b75da66f4cf2775273658eb2b3fdcd3bd3d",
+      "text": "Radd ho gaya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.status.CANCELED": {
+      "sourceSha256": "13ca2ee2499310d97a5515fb5fd80b75da66f4cf2775273658eb2b3fdcd3bd3d",
+      "text": "Radd ho gaya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.PAID": {
+      "sourceSha256": "fb81b961af456e5e748db7e1b1bff9a5e621b62718234c1937738d1adc317a17",
+      "text": "Payment ho gaya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.PAID": {
+      "sourceSha256": "fb81b961af456e5e748db7e1b1bff9a5e621b62718234c1937738d1adc317a17",
+      "text": "Payment ho gaya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.UNPAID": {
+      "sourceSha256": "4b80e74f3fa47867af0e94c98f56fa563ab134e0da465b18dcf63a5221881c0e",
+      "text": "Payment nahi hua",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.UNPAID": {
+      "sourceSha256": "4b80e74f3fa47867af0e94c98f56fa563ab134e0da465b18dcf63a5221881c0e",
+      "text": "Payment nahi hua",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.overview.phone": {
+      "sourceSha256": "63dceb8800b2dd4af9567a1f54f03b7c3dbdc27fac4799091ebfcc4928899ee5",
+      "text": "Phone number",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.phone": {
+      "sourceSha256": "63dceb8800b2dd4af9567a1f54f03b7c3dbdc27fac4799091ebfcc4928899ee5",
+      "text": "Phone number",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.overview.plan": {
+      "sourceSha256": "fa8ed0bdabdd6bcb1c0746f1d3e15212f7f3439d74339fbaaf16c60c0a80fb8e",
+      "text": "Yojana",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.plan": {
+      "sourceSha256": "fa8ed0bdabdd6bcb1c0746f1d3e15212f7f3439d74339fbaaf16c60c0a80fb8e",
+      "text": "Yojana",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.08377d5b5d167ef1d3c005a8b8c4add2": {
+      "sourceSha256": "b123527e1ac3d5d19218528a7cceb71b78176d8bd1edcd8e2a55de6d2a99bc73",
+      "text": "Bikri ki keemat · surakshit checkout",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.b123527e1ac3d5d19218528a7cceb71b": {
+      "sourceSha256": "b123527e1ac3d5d19218528a7cceb71b78176d8bd1edcd8e2a55de6d2a99bc73",
+      "text": "Bikri ki keemat · surakshit checkout",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.0fb895617ed7429fb5a07f04c1b0acd1": {
+      "sourceSha256": "0a3e7815238ec2f77edef0f41c40ef8fe91c54f6ad6cc0a2c0adcb345dd9be7c",
+      "text": "Chuninda Puja ke vishay",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.0a3e7815238ec2f77edef0f41c40ef8f": {
+      "sourceSha256": "0a3e7815238ec2f77edef0f41c40ef8fe91c54f6ad6cc0a2c0adcb345dd9be7c",
+      "text": "Chuninda Puja ke vishay",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.1d8cf9011cca864a9da7873e490119bd": {
+      "sourceSha256": "99c40ab405926cb5ad1def9cff4d7ce624f8f8abfff4e85f655347fcb949d08e",
+      "text": "Tareekh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.99c40ab405926cb5ad1def9cff4d7ce6": {
+      "sourceSha256": "99c40ab405926cb5ad1def9cff4d7ce624f8f8abfff4e85f655347fcb949d08e",
+      "text": "Tareekh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.24b85fb061fa4231ee8b56b9841c8eae": {
+      "sourceSha256": "484a880aa2f04ceda9e92af3af297365cf5490e8005be758bdbadfcd9c61f171",
+      "text": "Lagna aur Rashi mein kya fark hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d5df443b9385e8275ff35f1c328c8966": {
+      "sourceSha256": "484a880aa2f04ceda9e92af3af297365cf5490e8005be758bdbadfcd9c61f171",
+      "text": "Lagna aur Rashi mein kya fark hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.2bb2f44188aa8ae1190007febed0a726": {
+      "sourceSha256": "81f09655e9d91604237cf083c9675bc52484906de53a1283ae3e5614b2f1f461",
+      "text": "Panchang ke paanch ang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.61f7be287d9f0d478cf19d1dbc59f8ce": {
+      "sourceSha256": "81f09655e9d91604237cf083c9675bc52484906de53a1283ae3e5614b2f1f461",
+      "text": "Panchang ke paanch ang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.32ff6c352b611e5737e9ce2f09c6bb91": {
+      "sourceSha256": "171f1b381aace7937399fd68e1d9b660de0ed9b872aae7790df905525a140764",
+      "text": "Aapki Kundli",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.171f1b381aace7937399fd68e1d9b660": {
+      "sourceSha256": "171f1b381aace7937399fd68e1d9b660de0ed9b872aae7790df905525a140764",
+      "text": "Aapki Kundli",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.4879e78d33839ddaac9bf3e2f61c7a66": {
+      "sourceSha256": "8a7187d9e7d4fcc4f76252617245bc9737ae3adffbc37f03e918d993d788b80e",
+      "text": "MUFT PADHAI",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.8a7187d9e7d4fcc4f76252617245bc97": {
+      "sourceSha256": "8a7187d9e7d4fcc4f76252617245bc9737ae3adffbc37f03e918d993d788b80e",
+      "text": "MUFT PADHAI",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.5d398bae053424ddd3d98d0d977cc4b8": {
+      "sourceSha256": "2e0a45b07e82b4c2ef5c7b11dbd1ea91dfbfbefe128a2a64faa5b1f02814398a",
+      "text": "Personalized jyotish reports kaise banti hain",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c64162562c425b282d81a30140275752": {
+      "sourceSha256": "2e0a45b07e82b4c2ef5c7b11dbd1ea91dfbfbefe128a2a64faa5b1f02814398a",
+      "text": "Personalized jyotish reports kaise banti hain",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.7818fed82593d4801f1256d9c6e69c8b": {
+      "sourceSha256": "5c3887a6236215a1a477c50393b6fd4d75cdf7a2ecae4f49dc0fd82bc9ae30f6",
+      "text": "Consultation ke liye manzoor profiles",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.5c3887a6236215a1a477c50393b6fd4d": {
+      "sourceSha256": "5c3887a6236215a1a477c50393b6fd4d75cdf7a2ecae4f49dc0fd82bc9ae30f6",
+      "text": "Consultation ke liye manzoor profiles",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d88fafd5fe5d756656228ea2a07c3d05": {
+      "sourceSha256": "a270dc7d6f13741e48aee85de851d2932783f8cdd80576d37806ef1d22d57cea",
+      "text": "Muft calculators",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.a270dc7d6f13741e48aee85de851d293": {
+      "sourceSha256": "a270dc7d6f13741e48aee85de851d2932783f8cdd80576d37806ef1d22d57cea",
+      "text": "Muft calculators",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeFeatureTarotReading": {
+      "sourceSha256": "b3069ef2da5bd2b2d502312d7a2d165247f32a3f8835fc9b64a16fcdd7b428d3",
+      "text": "Tarot se reading",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.tarotPageTitle": {
+      "sourceSha256": "b3069ef2da5bd2b2d502312d7a2d165247f32a3f8835fc9b64a16fcdd7b428d3",
+      "text": "Tarot se reading",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeLifePathNumber": {
+      "sourceSha256": "7092dee6c4d91141e79fde962a0c144e8978963c1aede1a48a8bc0ea36fb8f08",
+      "text": "Jeevan path ank",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.numerologyLifePath": {
+      "sourceSha256": "7092dee6c4d91141e79fde962a0c144e8978963c1aede1a48a8bc0ea36fb8f08",
+      "text": "Jeevan path ank",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.timezone": {
+      "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+      "text": "Samay kshetra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.4ceca1d52cede44de32f74ad326272e3": {
+      "sourceSha256": "4ceca1d52cede44de32f74ad326272e339cece20244a6ff39f131d3331fb5c67",
+      "text": "Samay kshetra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.consultation.greeting": {
+      "sourceSha256": "f33c966127b785028bf270af4c43dab2c3ccceaf35d803a8127175ed93140455",
+      "text": "Namaskar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.reportDelivery.greeting": {
+      "sourceSha256": "f33c966127b785028bf270af4c43dab2c3ccceaf35d803a8127175ed93140455",
+      "text": "Namaskar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.supportReply.reference": {
+      "sourceSha256": "71bf90935fc231d20126e2087eeb583c6aa419fc3dd1b6847bfe376b9200eaa0",
+      "text": "Sandarbh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.customer.reference": {
+      "sourceSha256": "71bf90935fc231d20126e2087eeb583c6aa419fc3dd1b6847bfe376b9200eaa0",
+      "text": "Sandarbh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.purpose.CONSULTATION": {
+      "sourceSha256": "537a956d9fb91801ade8811294b9fa2ce943043c25882093bedddbaebd4493c8",
+      "text": "Paramarsh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.537a956d9fb91801ade8811294b9fa2c": {
+      "sourceSha256": "537a956d9fb91801ade8811294b9fa2ce943043c25882093bedddbaebd4493c8",
+      "text": "Paramarsh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.reportState.RECEIVED": {
+      "sourceSha256": "49f19beeecf442ef476211c290c76edaf260b56f7dea5589963947207202c238",
+      "text": "Mil gaya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.reportState.SENT": {
+      "sourceSha256": "247c6f568cc3b5a33881a7c409048cd28b2d89c31e95a6e10f39f835cfadca62",
+      "text": "Bhejne ka record darj hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.role.ADMIN": {
+      "sourceSha256": "c1c224b03cd9bc7b6a86d77f5dace40191766c485cd55dc48caf9ac873335d6f",
+      "text": "Prashasak",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.role.CONSULTANT": {
+      "sourceSha256": "ea540ffea2e0d7a53de55e5daeeeabd01c8b012c1c7a7972b1229f31ea9d8e6a",
+      "text": "Paramarshdata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.role.MODERATOR": {
+      "sourceSha256": "6748ec8b76683b7388719d17dbd1f682f0853b1442d4b31ed12c3f41eed513db",
+      "text": "Moderator ki bhoomika",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.role.SUPER_ADMIN": {
+      "sourceSha256": "2ed0efb6d1a5202b81128b520a9477536f096a59e829a0113f4593fcbd5b9db8",
+      "text": "Mukhya admin",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.accountNavigation": {
+      "sourceSha256": "32f27adf71be7642b401fc5314d2191f434ec01516080c1eabc311912345ced5",
+      "text": "Account ke sections",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.active": {
+      "sourceSha256": "92340695899bd2d86223e4a007620e0d6502fc0e08809773634c7e0743764a9c",
+      "text": "Chalu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.adminMode": {
+      "sourceSha256": "dfd0cb010142bb086d8dc18c9b463349fa4e9d158688ff5da3b662de525852df",
+      "text": "Admin wala mode",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.businessWorkspace": {
+      "sourceSha256": "0030ffed5df07cb8f4c222950d85c60b6179bd4772adb1bc79b27cd86d45890f",
+      "text": "Business integrations ka workspace",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.consultationMarketplace": {
+      "sourceSha256": "548753cb008a1bbbf24ec395c0a0f4634398f7e353e191c793d0fd22cbff4a67",
+      "text": "Consultation ka marketplace",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.dashboard": {
+      "sourceSha256": "67b696468610b879ed7f224dbf6b0861f27e39d20454cb9d7af1ec52d3e5eeaa",
+      "text": "Kaam ka dashboard",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.delivery": {
+      "sourceSha256": "52bfe584a5fc450539e2aa651b990fa2415060492a243816ab2994292089c6fd",
+      "text": "Delivery ka vivaran",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.earnings": {
+      "sourceSha256": "81920761dd55a077b4b95ba6bd8fb64fdc63e7d79c74a7d6c2023d7925a1a38d",
+      "text": "Kamai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.earningsOverview": {
+      "sourceSha256": "dd9205d4f9ee4d0082f1c55385780b3ae182cab911a1a73c061bf436f37053f4",
+      "text": "Kamai ka saar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.overview": {
+      "sourceSha256": "d4b1ea5708dd532930a85188b45aff6f0a3ed458500c7577e0127a538eb0d100",
+      "text": "Ek nazar mein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.packageOrders": {
+      "sourceSha256": "fce089e55a8ca82df4825f896199ee3768d6c9ece7bbc97246bbfe38574343ce",
+      "text": "Digital packages ke orders",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.payoutRequests": {
+      "sourceSha256": "4006a68e610dbf5ec28132f65f815bccf77dc7843577963dd717dbeb5a61358a",
+      "text": "Payout ke anurodh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.pendingRequests": {
+      "sourceSha256": "9979b415083238f7074ec3036cce9f5f362d1e125f265cf90fbe93f2240bfc6b",
+      "text": "Lambit anurodh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.portalSubtitle": {
+      "sourceSha256": "5d6143642e3060a03e029246f4fcac783c13d21e1bf85e92fc892a429ce07847",
+      "text": "Professionals ke liye Naksharix portal",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.report": {
+      "sourceSha256": "b6ce788d9786917c9d19adaa0d904213365607c7f683d7277f508dcf142b4cc2",
+      "text": "Report ka vivaran",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.reportDrafts": {
+      "sourceSha256": "2398c307a292cf43930adadfc83d3656f1ae9ae57707d6e524096e9234587b6d",
+      "text": "Report ke drafts",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.reviews": {
+      "sourceSha256": "84cb7871b741c32eb14f0a65e5e7e4db53ffae1a952ea8e2f1c2c48b1d134a9b",
+      "text": "Sameekshaen",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.role": {
+      "sourceSha256": "14736a2eb9f4159f4b6b86f192c3c222243fd9659aadf2ecc0139e3d72bed85c",
+      "text": "Bhoomika",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.sectionsLabel": {
+      "sourceSha256": "46d46ea490a1e7a2923cf4e0e4471938168c58505ecf16dce5be11a7054f30e7",
+      "text": "Jyotishi ke workspace ke sections",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.sidebarLabel": {
+      "sourceSha256": "138c9c135a16d74f0ec6eded73f364a42d41ec860d4c23f31238e36887d5f101",
+      "text": "Jyotishi portal ka side menu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.transitPredictions": {
+      "sourceSha256": "4c9e022c939690c2925676bb0fc54b8b3933196bb6fd9e043feb56f44769f718",
+      "text": "Gochar ke anuman",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.unknownDate": {
+      "sourceSha256": "f41419fb08be468fcff6d01f207044d89d7552eb2b4ff119ec3dc5250f794b65",
+      "text": "Tareekh uplabdh nahi hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.unknownRole": {
+      "sourceSha256": "4f94c65e57dcb442fda388553ca624e41c7b9a59c0006e1479323934b027e3e1",
+      "text": "Account ki bhoomika ki pushti baaki hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.unknownStatus": {
+      "sourceSha256": "d3f08b590cd1716a12f5bd97e1b11934012ebf14558b00e885cfddb035dc5433",
+      "text": "Status ki pushti baaki hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "account.workspace.workspace": {
+      "sourceSha256": "87bb59ba2f92f2a5a9f13e021fd58dd14ae5c065b1046146875e6e68d5ebc8b7",
+      "text": "Kaam karne ki jagah",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.SUSPENDED": {
+      "sourceSha256": "e392a3891c070abe312d9c08bb6a4a9f5342424dd15c80f1d5cf67d14b79650a",
+      "text": "Filhaal nilambit",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.VERIFIED": {
+      "sourceSha256": "4f7838402f37674e8ebedb6cf048c0aea66bacdb25607aa3eee4b53093d83f5c",
+      "text": "Satyapit",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.approvedPrice": {
+      "sourceSha256": "a09f39ac2b44e2578dd8b714ac1b880f25a53324adcd89b3abf5575c22fda9b1",
+      "text": "Manzoor keemat (INR)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.delivery": {
+      "sourceSha256": "c81d51acb7fba38bc045fdb81c5df98715663a0ec8bfd58673fd7ab78e2c1957",
+      "text": "Delivery ke anumaanit din",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.evidence": {
+      "sourceSha256": "33cbcd08efe2b6e99dc6dcced065b0bcc2e3c1cd9350e235654d90440b57a060",
+      "text": "Public HTTPS verification ka saboot",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.fee": {
+      "sourceSha256": "88585ba634a4a1bb340e29e03ddd776cf886ed538beb3526d8192e5582e60d91",
+      "text": "Manzoor fees (INR)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.manualTitle": {
+      "sourceSha256": "8947659fed74a00f313c5e082ea2aa55cd544f29edaafc23db95fe9f338e8e1e",
+      "text": "Manual reports ki keematein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.minutes": {
+      "sourceSha256": "ab7c7bafd51419607b1cb841e0fd026c8f1380fdbd1913a28ebfcafb741bc8c7",
+      "text": "Anumaanit minute (vaikalpik)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.note": {
+      "sourceSha256": "12ccc5076743374c31237090dda0ba440ade17e645dac8c891c264fff03e62b1",
+      "text": "Sabko dikhne wala note",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.partnerTitle": {
+      "sourceSha256": "06ca3ef4c5fb3291e9acb67a244e0adb7a01e00879406d3c25a44677ff8bc4c5",
+      "text": "Puja partner ki sameeksha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.published": {
+      "sourceSha256": "2ef42ec21d9300dd21ae3c7ca3711806cce3003fa4edafd22ee744fe86599799",
+      "text": "Prakashit",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.queue": {
+      "sourceSha256": "a56d186c425615279a3021b7841a33161e069c6813a5f595fc484485b20120de",
+      "text": "Manual review ki kataar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.region": {
+      "sourceSha256": "3de610a7e7e5a8711c2faa30208246a7223b00984b80f1a69f6f447ff9e1d92c",
+      "text": "Seva ka kshetra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.representative": {
+      "sourceSha256": "8dc70d7ca66f52c99cf97fbcac11797ed3acb8e8858cfe44f3cbcb2620ecc275",
+      "text": "Iske liye misaal ki tasveer",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.reviewNote": {
+      "sourceSha256": "146ad79520fbbd1e4755c39f625ffcf8a8ed1df59809e0a5a1bda15aa1ab6d6d",
+      "text": "Private review ka vivaran",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.searchExample": {
+      "sourceSha256": "984183e677ed64f2a0eb7e46fc701bff7f526dbe31ff3f825d2107680130f5eb",
+      "text": "Shiv, Lakshmi, Havan…",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.serviceNote": {
+      "sourceSha256": "c450245090c547601a13c66ab83f171edb36a766b80c150010bf426d22a3efdc",
+      "text": "Seva ke baare mein public note",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.source": {
+      "sourceSha256": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+      "text": "srot",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.traditions": {
+      "sourceSha256": "37933e6da35e7a1e49c36e748abea323fbf060cfbbabd8faa073f35f1804c4b4",
+      "text": "Samarthit Puja vishayon ke exact IDs, comma se alag karein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.unpriced": {
+      "sourceSha256": "c265f8b27e8f384a0792eae15eb20cce4480cb6d7dac253eaffc8e315373f4dd",
+      "text": "Keemat tay nahi / prakashit nahi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.catalogue.unpublished": {
+      "sourceSha256": "c652001687f159239efc391b65f949221c5032c8f648e7326c3992fe2f73e976",
+      "text": "Prakashit nahi hua",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.approvals": {
+      "sourceSha256": "1f4a125b17dbe0af7f66c3f8cd7e4acb3694bfa7d1d5d3855b6382e774b24b8a",
+      "text": "Jyotishiyon ki manzoori",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.blog": {
+      "sourceSha256": "8b78d6691156036c1e5fa2a99d24391af5638a00c3e9b78f7a4f81d4a309bec1",
+      "text": "Lekh ka register",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.call": {
+      "sourceSha256": "d6e645b7d2b2da646d44130464143171935ffa47558b4e36c05df175de7197ba",
+      "text": "Phone par baat",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.content": {
+      "sourceSha256": "3d7a011e8acce311ad86341b14b8e720b79867eacdc34e42019c4b6fda95e21c",
+      "text": "Lekh ka content",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.credentials": {
+      "sourceSha256": "da28ff269ecfbf5fbc11744ef3758810010db52ab2b3d22bc5a3b34adbbb4bec",
+      "text": "Dastavez ki jaanch",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.decision": {
+      "sourceSha256": "beaf31ea8ef3e061428813eda63470d4fb6a2e3b2eb8d82c2a9f4fc38385011e",
+      "text": "Review ka faisla",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.document": {
+      "sourceSha256": "73374af6cc3a92ddcb3e27919f65c716a44ccfc2d10bece2e873230eab925769",
+      "text": "Jama kiya hua dastavez",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.excerpt": {
+      "sourceSha256": "e1098352b26a647a46ebf0df7dd4919c33111e6690a6c0fe2d16b9f231f917b9",
+      "text": "Chhota ansh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.issuer": {
+      "sourceSha256": "39e02c46a08382b7b352b4f1a9d38698b8fe7c8eb74ead609c804b25eeb1db52",
+      "text": "Jaari karne wala",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.note": {
+      "sourceSha256": "44de32bc922e2b2b8d42d60302bb6244d9f9a389eeed14ea7fa003bfa66cb31e",
+      "text": "Private saboot ki jaanch ka note",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.perMinute": {
+      "sourceSha256": "46fe3d2f0b45144c0f6e3ebf2779cc98440518edaef47dbcd3065173fcc06970",
+      "text": "har minute",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.perSession": {
+      "sourceSha256": "f92898c93eecc725fd9d4a95275fedc6ef4bda4eb9387c29a7e3a210070876ca",
+      "text": "har session",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.published": {
+      "sourceSha256": "a73d7615288e1a5721bb7ebea93ca34d2af78b2bbfb3cd9c921177d4b9d97b65",
+      "text": "Prakashit record",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.recordId": {
+      "sourceSha256": "a36aceadc2e64ca13c88590a3ee434ea54a2724ce4484ff845d4dee9a28ca5ee",
+      "text": "Record ki ID",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.records": {
+      "sourceSha256": "98f3230c49ad636f97560466ca028688572c98259e4050b5c9459aed3a84fa3d",
+      "text": "Haal mein save kiye gaye records",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.reviewed": {
+      "sourceSha256": "1b69af711d7b16d97acd7f00e6cae6cc292e39fb9ad3a394cb4d770a44293434",
+      "text": "Dastavezon ki jaanch ho gayi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.savedAt": {
+      "sourceSha256": "b3d783d09dea5e2bffe78ad220719fe9ca588f2aa048e5de838d730f03acd23c",
+      "text": "Save kiya gaya (Bharatiya maanak samay)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.slug": {
+      "sourceSha256": "47b021c12b3883ddb03cb5cdb061e534ae4e73aff4348aba37ab8649aa9d1c77",
+      "text": "Save ki gayi pehchaan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.status": {
+      "sourceSha256": "1dfeb3da38da3661ed4da9a3e7856f61eb1ccc283abef8c6aaf7845eaee4db3b",
+      "text": "Save kiya hua status",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.studio": {
+      "sourceSha256": "e3f3ac7871b04a6beaf4c2f23ebe6e14a9414f994aa6e92ab5325cb31b5eca06",
+      "text": "Content banane ka studio",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.submitted": {
+      "sourceSha256": "98833365fa3082bdc3ca420f0be5d095bea1fad4c8f8c38d0374d7df77f26a9f",
+      "text": "Jama kiya gaya (Bharatiya maanak samay)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.editorial.title": {
+      "sourceSha256": "7e8cd2056da73a7fefb6cd91f4e5d199d08d9058c517b9a2476b1b520324d674",
+      "text": "Sheershak",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.finance.invoices": {
+      "sourceSha256": "b80355750958f901b4ddf92d95e005a4d0ac812f369de3a9a1602ce4c57c6524",
+      "text": "Bhugtan ke bills",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.finance.subscriptions": {
+      "sourceSha256": "df0a5aac1933a9f868858dcd13b6921439ef4022d4c3a14ae3331481609487b7",
+      "text": "Chalu subscriptions",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.ACCEPTED": {
+      "sourceSha256": "a00fb0c50741f81bb51d35b4475a4357f8039aabd896a21036bc516839401595",
+      "text": "Sweekar kiya gaya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.AUDIO": {
+      "sourceSha256": "bc1b88907d3b748af99cb9d4ffc07a0118dad5dab21a9dbdcc5a17a09641364a",
+      "text": "Awaaz",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.CONFIRMED": {
+      "sourceSha256": "fe00b67b6dd1143f383553116b83dadce3502fb0282c3ec4ddaa99f756119626",
+      "text": "Pushti ho gayi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.PACKING": {
+      "sourceSha256": "e14fc9d661dc86a81bd25c21de327941b7c568daa5ef0ad623c15784c3e5d188",
+      "text": "Packing chal rahi hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.SCHEDULED": {
+      "sourceSha256": "4724f344c1c0e4a1c5e4085610cc31bf67d0959dfda9793d4605b7b329399775",
+      "text": "Samay tay hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.adminNote": {
+      "sourceSha256": "dc43e3797ed6f6b76ff813006f0bf91b94a6f896f7561c0dd97f375778cd4de2",
+      "text": "Admin ka private note",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.assigned": {
+      "sourceSha256": "8affda35070caf94da025589f17cfddb345f65b549a2ec0d42f133dd32441f24",
+      "text": "Satyapit pandit niyukt hain",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.birth": {
+      "sourceSha256": "f2dc08b468fc756e240dedf0d4d3384d40161fac5ca7b74b5581033fd9575000",
+      "text": "Janm ka vivaran",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.carrier": {
+      "sourceSha256": "1d97c9257afdab417008609ab04db4da4fe72f012ddf3d48aa7067fd4a6fc99b",
+      "text": "Delivery company / seva",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.confirmedTime": {
+      "sourceSha256": "a67d86a3da0a1722ee7f5430b908c08d99c45e4cba3188ee6c1fd84b3180b971",
+      "text": "Pakka kiya gaya samay",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.coordinator": {
+      "sourceSha256": "f00e33d162be50144a2903bfec536095c8cd3fac6da861b4620362f0c9fe46ae",
+      "text": "Samanvayak",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.coordinatorNote": {
+      "sourceSha256": "2c374b39e42973ad881db8e796d15abf18621ab44367277bcb95f149e8e44ff0",
+      "text": "Kaam poora hone ya coordinator ka private note",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.currentCarrier": {
+      "sourceSha256": "2cccaac470e3c25235e6483ce9af1d1723706dfa38af1fcf32075053de88ab23",
+      "text": "Maujooda delivery company",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.devotee": {
+      "sourceSha256": "79de463ef13520d45661fc551c29aec6b6b8d005ad389de5726281346dcd3cf4",
+      "text": "Bhakt",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.duties": {
+      "sourceSha256": "812f02bb3ce2b271d0445e2c6af3f20d75eac3f0ac6f44dec09e24433547696c",
+      "text": "Manzil par lagne wale import charges",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.fee": {
+      "sourceSha256": "f842c3e1858df8c85794efacd06871f806afab04e0458c44488d2ffb3f071075",
+      "text": "Shulk",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.meeting": {
+      "sourceSha256": "daa3a9fa703099803519fd8b3f1c51e061bd79264ab4cd2b164290c67da2da11",
+      "text": "Meeting ka link (Zoom / Google Meet)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.mode": {
+      "sourceSha256": "5e23ec6a300dc60a79641769017e16e9bf042cbd8fd0a54586a048ab9da972ff",
+      "text": "Tareeka",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.ownerNotes": {
+      "sourceSha256": "9cc8a22b9f2ed397bce7af8ebc8c4de713a007eafbd17812eeb5c71ca6c944f0",
+      "text": "Order poora karne par owner ke notes",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.quote": {
+      "sourceSha256": "78c09e0457cb5b0ce27ba6ec2a80c4f901746689de865764012f4462c66a96ad",
+      "text": "Satyapit international quote / naveenikaran",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.requestedDate": {
+      "sourceSha256": "21e499727273eab4f4ade7844442a3da87c8e81837c8e3ef5f65eb7da59ceffa",
+      "text": "Maangi gayi tareekh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.sankalp": {
+      "sourceSha256": "6b34ac066545fe2c110886405c71e4797b51552c92699cdd9da794bf5f1a1441",
+      "text": "Sankalp ka private vivaran",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.shipping": {
+      "sourceSha256": "dd56d3335d90c093afa8f93ee0b07a6e958d410974b8dcd1ea6cf8306709411f",
+      "text": "Shipping ka shulk INR mein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.subtotal": {
+      "sourceSha256": "1d4382b0cec8af72de25bc68fe07119e5de88d2790732adc1406cb3a40364bcb",
+      "text": "Samaanon ka upjod",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.supplierEvidence": {
+      "sourceSha256": "e9e002694c16e774782f6de7dee419d7741012a1515efcdd2aed7e9ba9583d17",
+      "text": "Supplier / dispatch ka saboot (vaikalpik HTTPS URL)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.tax": {
+      "sourceSha256": "71ab5c81659a898a5ee0979fc4487d5a1c09bd26719393ac4aa47b949901c657",
+      "text": "Tax ki rakam INR mein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.total": {
+      "sourceSha256": "c9b3c38247f744e17dd26fda097d6a9ba9332586b6bdaa038bf8f313a863f2b8",
+      "text": "Kul",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.fulfilment.tracking": {
+      "sourceSha256": "9cfc406af7bcfef73e80221ffc686b43cca2caae6765d8260acbb77bb5860012",
+      "text": "Tracking ka reference",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.operations.emailTitle": {
+      "sourceSha256": "862831d6e44ed2ab2fda254534dd3a23a1645ae9a25e15855fb789f389830e82",
+      "text": "Email sweekriti ka test",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.operations.last": {
+      "sourceSha256": "783e3ddeaeeb10eff9a42c3cce54d0273ed8290480814e78b4d27caca074c5c6",
+      "text": "Aakhri safal aur satyapit restore (UTC)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.operations.recoveryTitle": {
+      "sourceSha256": "b162159032c2bb294ef435c1d4e8df4470eab975142c3f69679ee6bef25a86ff",
+      "text": "Sirf owner ke liye encrypted backup ki jaanch",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.overview.pdfs": {
+      "sourceSha256": "fb61ee21a626bdb701cf41a8062ad8cb33e664c123e728b102911916f20e53cb",
+      "text": "Banaye gaye PDFs",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.DECLINED": {
+      "sourceSha256": "dce083a2c47ffdc44982315487afb6e121e96cef2df6dc1ec11bac7ab5052142",
+      "text": "Anurodh sweekar nahi hua",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.automatic": {
+      "sourceSha256": "b9fb12092d385a4f74f4a474dbd724f170c171240ae5aaf440083970ece1c18b",
+      "text": "Apne aap banne wali paid report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.by": {
+      "sourceSha256": "a7e2d26e8d15814dd9c6a1bdc90585c8d0a3170dfffeb21fc42986683113041b",
+      "text": "ke dwara",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.bytes": {
+      "sourceSha256": "277089d91c0bdf4f2e6862ba7e4a07605119431f5d13f726dd352b06f1b206a9",
+      "text": "byte mein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.correction": {
+      "sourceSha256": "ca2f55c8e8509ec0145927194c31ca35f746ecd234050099cbcb8cca3e5c1c63",
+      "text": "Sudhaar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.deliveryEmail": {
+      "sourceSha256": "1efeceaedae041e8e15881f0d517dfe8c60d12e3923f09ae3b10352b49745ba1",
+      "text": "Report bhejne ka email",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.deliveryStatus": {
+      "sourceSha256": "045b87610cc6ae914a135dfd5bf8cff4c94a4042afa2dea2dd359c599ef960be",
+      "text": "Delivery ki sthiti",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.file": {
+      "sourceSha256": "3b7d2edcbee6402b4cb66a2ec349f9dd8680485161d0e50bafa5b423f2f39bc7",
+      "text": "PDF ki file",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.history": {
+      "sourceSha256": "5e75e48f1fd5e7a96de62a63b5e4d6772b883f482d07ed72ae56d22e94d36e38",
+      "text": "Status ka itihaas",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.language": {
+      "sourceSha256": "a4fe65264ef7dbb38d104b1e81eb3350f3142f3d16f32bdec39b1d9b42c1b8d1",
+      "text": "Bhasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.loginEmail": {
+      "sourceSha256": "9934aa3adf5c151164f0a98f40fca7b2ec66b7440f976e2a89a3f6135c635a64",
+      "text": "Login ka email",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.manual": {
+      "sourceSha256": "73159f6e4745729906f78f9fc70211ca5f658bd27f1e4d59118b2b108e8f7a9c",
+      "text": "Haath se jaanch",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.mode": {
+      "sourceSha256": "25aaa653a57aace302cd37fea5af5dce4141d439448507fbdf24a589ab7ae723",
+      "text": "Processing ka tareeka",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.orderId": {
+      "sourceSha256": "b164dbece17d846a23066ad1aa008038320e0f150a594cac5ed9b0e15530ef20",
+      "text": "Razorpay order ki ID",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.paymentId": {
+      "sourceSha256": "d9c9afd836811e5a7f9b747acc8b566564bfca646046a68d8bed3129c0940eb7",
+      "text": "Payment ki ID",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.pdfActions": {
+      "sourceSha256": "126e010bd8a1526b9980eeba8d81c71196065e5d713f5c63a28756a54a16166e",
+      "text": "PDF ke vikalp",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.providerId": {
+      "sourceSha256": "4fb3059a0eb0884f15b6e15d7d420cb04ebbf0a5b51be1361e1c8488cca67cb0",
+      "text": "Razorpay payment ki ID",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.reportStatus": {
+      "sourceSha256": "22a134925983fdb9953304e19c667ff9f4a60fd8a059208623e103cafbb18f42",
+      "text": "Report ka status",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.secure_download_ready": {
+      "sourceSha256": "6afb2ddf96c61c395962da07be38b45c4f0be3f2e675901c7e763a694239518e",
+      "text": "Surakshit download tayyar hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.size": {
+      "sourceSha256": "d269dc24780fb58c457e58233d02d6848d24f2771abac093943163e41c5447d1",
+      "text": "PDF ka size",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.slug": {
+      "sourceSha256": "e5b05c728d3e05288510729f99ed216603ff36dca96b87e70de4a4d41e85872b",
+      "text": "Report ki pehchaan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.storage": {
+      "sourceSha256": "f0d3153c940a7881cda7c7f9085742f055ed269237d44e1bf893469c369f0c33",
+      "text": "PDF ka storage",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.support": {
+      "sourceSha256": "86700824f25ee58cd8811ada959f8df2da8900ec2032468203578af78da68417",
+      "text": "Sahayata ka email",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "admin.reportOperations.workflow": {
+      "sourceSha256": "a46b7c3f27737f3f2f48a084668202a92c86962ad3ccafb3d5f6dfb9f72c1ecc",
+      "text": "Kaam ki pragati",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.membership.credits": {
+      "sourceSha256": "be379a30f1aa05d130468f4818fc077ccd2a8b9c972cf5dc901eed1be8587ab8",
+      "text": "jawaab ke credits",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "ai.widget.greeting": {
+      "sourceSha256": "904079bbb1f9820414efde4e0d8ca39877367c4fc92aa8e730eadd9d40b672c4",
+      "text": "Namaskar!",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "auth.form.successTitle": {
+      "sourceSha256": "4734e11cd00559f400288969d946e7536cfce2f4ceb6a8d9fd9b83238ab0a358",
+      "text": "Account ki nayi jaankari",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "auth.page.professional": {
+      "sourceSha256": "588a3ee3d9f7d4ea64be8be6c0fa3304f0e2a49877558ded26589b2afacf3cde",
+      "text": "Jyotishi / paramarshdata login",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "auth.page.userLogin": {
+      "sourceSha256": "ee55b591585201299c1b9bfe967c8b76de69fe52f577015ab3e221def84aa51c",
+      "text": "User ke liye login",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "auth.verify.code": {
+      "sourceSha256": "3ee75029c70e284c46b5af29eb87592f923e747f460353b02059a645f332b990",
+      "text": "Pushti ka code",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.0488e6db6b8e2a67cb4532de386f18f2": {
+      "sourceSha256": "1814879a422de6bb03b6b671ec5574c159ac4da6fdd34d9a5769da8c28439813",
+      "text": "Aaj ka Panchang – aaj ki Tithi aur Nakshatra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.05610d92f9aef81ed1ba72c7e9557aeb": {
+      "sourceSha256": "c35febb554908df15b87d2ae66fa09804bfa451feb8915002f50d1668f7c5bcd",
+      "text": "Jaanein ki Naksharix duplicate ya failed payments, digital report ki delivery mein dikkat, consultation cancel karne, samay badalne aur eligible refund requests ki jaanch kaise karta hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.0ac8c6034b019967f0d8295b609297ed": {
+      "sourceSha256": "57275ebb45a7be1abd5e234ee107074c7410e784e58f94dc7ac99d50111324ec",
+      "text": "· Sirf ek baar ki kharid",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.0b1a7a35521c178d44cede18d1b6e112": {
+      "sourceSha256": "e1d3367f3f132d2eaf5bcf07c6bf6bbe4ea5896672fc23abc2f0afab7edcb962",
+      "text": "Ye khud padhne ke liye muft guides hain. Ye accredited training, live course, exam ya certificate nahi hain. Paramparik jyotish ko medical, kanooni, vittiya ya doosri professional salah ki jagah istemal na karein. Is page par kisi expert mentor ya class schedule ka daava nahi hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.0e083647ff4c219d829ab0607e26e31b": {
+      "sourceSha256": "34e10a30f3c6e4afdadf01518cc1c99e727604cd928185cefaecfd42b0aca290",
+      "text": "Naksharix kya hai? Vedic jyotish ka platform",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.0f86437290b048eaed87fcbd215116d6": {
+      "sourceSha256": "fff46b79e41e996dace081ae82c1a54b68079dda085b9645b7aeec8cc9be4af0",
+      "text": "Muft padhai ki library",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.0fee4e2dbf55d67afe72f84ff65aa343": {
+      "sourceSha256": "313dfdd60bfea83d91e3cf43cbee8c0ac8102073383606f1beb13d39822e2a2f",
+      "text": "Mumbai, Bharat",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.11afd439149876f418376bbd7794d210": {
+      "sourceSha256": "71b5fc7cc7f004725ad8723ecbc4669e541c60faaf363a059ff4e63d43e87aa6",
+      "text": "Naksharix ek online Vedic jyotish platform hai. Yahan muft Kundli, Panchang, rashifal aur ank jyotish milte hain. Aap chahein to apne liye personalized digital report bhi chun sakte hain.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.1ef7046bff353526a7e8d26ab1379b26": {
+      "sourceSha256": "e815261bb1cbc51778a10a09804c5c1b7a6c3415fd01ab6c0f1da308dbd0629b",
+      "text": "Course package ki jaankari dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.1fc0a336e7ae675f2207e6b9cf2a2991": {
+      "sourceSha256": "b29460df18ded124b84f4d41f7b8c75ceac3561a406c885f93a4632a8b3287d3",
+      "text": "London, United Kingdom",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.223ee58581db6b7f9e3dbd2dc20e68e3": {
+      "sourceSha256": "466af0413315227864246b45fda8a794bd6d75c2c5e6dff9520036c5ac0815da",
+      "text": "New York, America",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.25479040299b39552377fc33ba841d5c": {
+      "sourceSha256": "29624e642d45e79a87596bc2d044f9fbf9c6b0a9492770b7da341974c3e462dd",
+      "text": "Rudraksha ke product aur delivery ki checklist",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.2646116a4a0fd271c35bb8b19201f9c7": {
+      "sourceSha256": "515846c638db2c07358042d47299aa5ac4c5fd733ce8f776ca32366eb6936d39",
+      "text": "Aaj ka Panchang nikalein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.27e6e46d9ccc669d5ecc5533cbcb0873": {
+      "sourceSha256": "929dc707b38c6522eb917a741700b319cf0fab364ae46e966b39b6424b0a16a8",
+      "text": "Download aur delivery alag-alag padaav hain",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.2ed36cd02b1ba9a396513b6f935491b1": {
+      "sourceSha256": "54ab207a6717270d2ec1b01f50ae26db9eaa4691d14bf29f313ddadbbcf2bd53",
+      "text": "Lo Shu grid ko samjhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.33ed7eb533be7b9a935c2a24d89ff8b2": {
+      "sourceSha256": "0593822ea609e19d88e83f79943544f52b0c3cf0da6a9c43c26ef5af710d6614",
+      "text": "Apne personal data ki privacy ke baare mein padhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.354a86a0922bee19bd0db69a0b5feb20": {
+      "sourceSha256": "f8201ec300fea818660f83e5c97515b3f1ff8111aabfd2cae7150045bbe65a31",
+      "text": "Rozana, hafte, mahine aur saal ke rashifal ke saath pyaar, career, paison aur sehat par margdarshan.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.40d2e85313088571a7130907c8e8ca0e": {
+      "sourceSha256": "7d4569051e70f839bf93ba733b66751b2a0916659a4909754b1d91ab99dfbaa8",
+      "text": "Life path, bhagyank, soul urge, naam, mobile number aur rozana ank jyotish ki jaankari.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.42e66dda2b695da8bcb1239169e8e4e6": {
+      "sourceSha256": "fc4e0fd7efcb49d20a4652ba8fc4fef09020d9b5525cd01f617cb1a2069486ca",
+      "text": "Apni Janm Kundli muft banayein. Agar aap alag se koi report chunein, to order karne se pehle dekhein ki usmein kya milega aur kya keemat dikhayi gayi hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.44021308ef65351900801383a202dbd8": {
+      "sourceSha256": "ea3b8b1ed776fdd7f2b3d62d3ddc106eb1219032f1383e83109295f7843b1e6a",
+      "text": "Lagna woh rashi hai jo janm ke samay poorab ke kshitij par uthi thi. Janm Rashi woh rashi hai jismein us waqt Chandra tha. Dono ki rashi ek ho sakti hai, lekin in dono ko alag-alag sthitiyon se nikaala jaata hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.46eaa838e3e8ea000deaa5b502970915": {
+      "sourceSha256": "f69afd58808e988f5cca441d409c4c74ed0f9946ee63a1d72c9be05a9dcc1f71",
+      "text": "Accounts, jyotish tools, digital reports, satyapit Razorpay payments, consultation booking aur zimmedaar istemal par Naksharix ki shartein padhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.493401dc6888664aac705b8c93b1c8ff": {
+      "sourceSha256": "294972aa1649f7e99d563817096946dc926d7eb18205e2bcaa54eacc73a7e772",
+      "text": "AI jyotishi se poochhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.49c75d0d3ce75801ef94f06a0d9142c7": {
+      "sourceSha256": "4048e89ef9be2cb6ebeb0ab75734c9b084ecdb5945df18a99e69466dbabaa454",
+      "text": "Padhein ki Naksharix account data, janm vivaran, saved reports, consultations, Razorpay payment references, cookies aur data mitaane ki requests ko kaise sambhaalta hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.4c45d844abce30bb299f4f11c06ccb76": {
+      "sourceSha256": "9690feb59226214eb4675d1aac3596bb94429bc025e062926173777adabd9de5",
+      "text": "Delhi, Bharat",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.4d3e6d792785b146422b3663bb4ad352": {
+      "sourceSha256": "37ddd631c51503c30b35a2f6d5c2ed291e2879eec75f8e08d91462d053fd4847",
+      "text": "Kya yahi janm Nakshatra hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.4fac826d9e4815a5788106266d83150c": {
+      "sourceSha256": "ad7e38035c08a8000b7337765e9f6d62b97b8c6a45f3372e40cfaed0353d6025",
+      "text": "Guna Milan score ka kya matlab hai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.59f4ad83208d7be97b9a0d20fa9d37e9": {
+      "sourceSha256": "d635b9a9da5697182f1afc24ac4543dc70332e2b158016e06429d7a3ee29e8a9",
+      "text": "Online Rudraksha kharidne se pehle ki checklist",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.5b0b9f85447b07c31687039a12931ce9": {
+      "sourceSha256": "cdf9c39be74303f230879b586e4f9979020760b9bb782c3052c7e76d7a99d931",
+      "text": "Product ki pehchaan, tasveer ka srot, delivery ki shartein aur soch-samajhkar kharidne ki jaankari.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.5dbc299feea8afccbad9a74d7088818c": {
+      "sourceSha256": "fdfac50d98f57fec20d74d4c16f0d05aad034a24f88f7967199c67b2f2bb2bec",
+      "text": "Isse jude Vedic tools",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.5f7ff7066ed6523fddc726c3ea43614e": {
+      "sourceSha256": "6c3f98a9134d33fd5db4fb9285b76880a4c0ab5cf0cc7b49d39bc0276bf9fb31",
+      "text": "Muft Kundli, rashifal aur Vedic jyotish tools",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.6306dc24995d99250aa71922b61d24dd": {
+      "sourceSha256": "5ff2db31a518678e9cee8761ada1ce456861848c87f8b856659d531145a5f434",
+      "text": "Account ke liye madad lein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.630a5275d2a5b2cbb54dd176cb82ae4a": {
+      "sourceSha256": "1d419ef6390b365ca6412ba1fbaa6f77856538d5e4d4ee02376b1560d0091bf7",
+      "text": "Reports ka vivaran aur fees dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.6783b39fb77ce7bd75a24b64829e82c7": {
+      "sourceSha256": "85eb3216ad93b5a17dc1142b565e55c51ed84f04934736326ef54127677e12ea",
+      "text": "Sthaaniya suryoday, chuni hui tareekh aur time zone se dikhaya gaya din aur shubh samay badal sakte hain. Jis jagah ki jaankari chahiye, use city selector mein chunein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.685f4fa2c8f4dceef9de2a54acc10c5a": {
+      "sourceSha256": "6350beea4f8ec48ff48bc7815452affe273a70958bd9abd4760828ce70c81b73",
+      "text": "Vimshottari Dasha ka arth aur pehli Dasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.6f2f23f0480355f1de682a772d7f5860": {
+      "sourceSha256": "0c5217b26b95ce00a0ef6276c2799ecdbdc8dc63c77ced8b140f1fc20066793c",
+      "text": "Paath",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.707b088a1ce1a803a507e554b6045d68": {
+      "sourceSha256": "5478c92a27d4c89d3dace403a914c2449facdc6a0b2d9b9a44343709ec6a4482",
+      "text": "Kundli, Kundli Milan, ank jyotish aur Lo Shu grid ke muft calculators mein se chunein. Har tool bataata hai ki kya bharna hai aur nateeje ko kaise samajhna hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.756f4071ed849ea997852fe42405b95c": {
+      "sourceSha256": "5e05d7eae5cbb8a9f11d9ae09d1dfc69b2828d72e8f569c6a0881a617dd856b8",
+      "text": "Tarot reading ke sawaal, card spreads, AI ki vyakhya aur faislon par vichaar karne ki guides.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.76c0451946d4b4c75374b49e0187fa6c": {
+      "sourceSha256": "f9d66345acb6faa71d881e435e4ee3b0dd2905705596d7726cbb3f6768260d8a",
+      "text": "Lagna aur Rashi ka fark samjhein. Janm Kundli mein uday rashi aur Chandra rashi ki tulna karein aur dekhein ki janm samay badalne se nateeja kaise badalta hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.7b93e34373ba4d0a9826c7cfb8ad4c09": {
+      "sourceSha256": "adfcc2529b65e8028a5334ef83bf6fa44f3d568214e90ab661f878942296fc35",
+      "text": "Puja requests: pasandeeda tareekh aur pusht samaroh mein fark",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.7e367d1b2f2ce43eeaafcb31568349d6": {
+      "sourceSha256": "0683758ddad053bc71ce31d628ecce55792f7d5a177021ebe49098f873994760",
+      "text": "Pehle report ka vivaran padhein aur dekhein ki uske liye kya jaankari chahiye. Janm Kundli ki report aapki di hui tareekh, samay aur janm sthaan par banti hai. Report history mein request ki sthiti dikhti hai. PDF tayyar hone par wahin private download milta hai. Chune hue vikalp mein dekhein ki kisi vyakti ki sameeksha shaamil hai ya nahi.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.7e505dcaaf4c32633512a90088dc15d5": {
+      "sourceSha256": "8ff05324f12911a009c4231806ec6714374eb870c0b614eae142abcfc6f69b04",
+      "text": "Apni Janm Kundli muft banayein. Tareekh ke saath janm ka sthaaniya samay aur jagah bhi bharein, phir Lagna, grahon ki sthiti aur Dasha dekhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.7edcf75df56a18960518f6822b8f14c6": {
+      "sourceSha256": "0829b46463cbc21762551d7b63f81499a9e470ee432c1376c681b855a01e8e36",
+      "text": "Naksharix ki premium reports, Razorpay payments, consultation booking, saved reports, privacy, refunds, AI aur shop ki sthiti se jude sawaalon ke jawaab paayein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.853ebe3e212ee57161671c8c83756f38": {
+      "sourceSha256": "6c4f66d8121dc0435be071ec325778169b9f1977322554d0efb149e1de3cba43",
+      "text": "Samay ke ye hisse kaise nikalte hain",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.8c32ebb1799197bb69228d2decb61c44": {
+      "sourceSha256": "9d7a78e6619cc4aa96a8cfd6a1aa63853915ccbc3e281e0294a6c3a22f9ed7c9",
+      "text": "Rozana, hafte aur saal ka rashifal dekhein. Naksharix par grahon ke taal-mel aur unke gehre jyotishiya arth ko samjhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.8d9ef494dd4146cf6682c80727d9a293": {
+      "sourceSha256": "8c39b4406083383338b07fa28bf8fc61b70520aed2cf33c9984dd87128b04367",
+      "text": "Naksharix ki muft guides se shuruaati Kundli, Panchang, Nakshatra, Dasha aur zimmedaar jyotishiya vyakhya padhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.979385557aad5b00bb26996b6e80a848": {
+      "sourceSha256": "c4397d14ea7e2514040c511bfeb260c5b6053047129c1fffdc8a1411457fa104",
+      "text": "Report banana aur kisi vyakti se uski jaanch karaana alag kaam hain",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.997c9c6b21ae40814cddec05ee16c904": {
+      "sourceSha256": "c5bef81e422b1fec8653a0840a545ceb8dd1ba6db9d698547ed5ef22d2811b48",
+      "text": "Tyohar aur vrat ka calendar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9c202d03be532cd94a8dcb1e68551256": {
+      "sourceSha256": "45e97625aac1ccc789ca45098bd22b0f642be91cdbbf32b1807aa18a97a6d904",
+      "text": "Nakshatra calculator dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9d68d0863dba736aa8764e56809872c9": {
+      "sourceSha256": "46b7d8bd664738b575236481682f8cc987bf644b114c5445bc6e4c922fa98fc0",
+      "text": "Naksharix par Rudraksha ke daane, mala, yantra aur aadhyaatmik bracelets dekhein. Surakshit online checkout se pehle dikhayi gayi keemat, product ka vivaran aur delivery ki shartein mila lein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.9eceb9ddfdbedd34139a54b541abb653": {
+      "sourceSha256": "4597507beb23664b54398bd1a08f936693fad237e67c7da1e33de48d790cf418",
+      "text": "Naksharix ki privacy policy",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.a15d9063f6698a3253cdf4660244fb88": {
+      "sourceSha256": "5ed50a67e68f1ad5ee28bdfccd5935673ebb0c05c553b0aeafbc5289ee081d05",
+      "text": "Naksharix ki refund aur cancellation policy",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.a1c0f29b1662f59d0d4e3d10b5146e84": {
+      "sourceSha256": "e2c924102c3720e11f3696c6043323def603b63b864f6432fdce312a6decf6bc",
+      "text": "Samjhein ki personalized jyotish reports kaise milti hain: report chunein, janm vivaran bharein, uska status dekhein aur apne account se PDF download karein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.a3696d2ca2483193be072332a56adf68": {
+      "sourceSha256": "8b08d0d7fb19c682d72cbde3162143d1ac0d5fe892decdc213cf24dfb6217086",
+      "text": "Dasha calculator dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.a7d7938162227359981ae8173f700498": {
+      "sourceSha256": "176cbe4c823d2e400890fd356453164fbf70607f6aa85d63e71c52c927444807",
+      "text": "Apne shehar aur tareekh ka sthaaniya Panchang dekhein. Us jagah ka suryoday, Tithi, Nakshatra, Yoga, Karana, Rahu Kaal aur Muhurat ka samay paayein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.a9a3ea02054c9cb7afda144fbaf57fdc": {
+      "sourceSha256": "33594327cef052237c867ac32f2bb155c53a359375857cbeeb6142ccf2f02480",
+      "text": "Vedic rashifal: rozana, saaptaahik aur saalaana",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ac5e3cfe9bc992b7621312ec710adf7d": {
+      "sourceSha256": "c1a001c6c18a958ad70c0e80ee801f4814381c595a8891ea72b1925aae47419a",
+      "text": "Kundli, Kundli Milan, ank jyotish, Lo Shu aur grah gochar ki premium reports ki tulna karein. Order se pehle dekhein ki har report mein kya shaamil hai aur woh uplabdh hai ya nahi.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ad41db0cfe7e3273add0551c951cb9e6": {
+      "sourceSha256": "6d8e2d8db2abc30211adb8707587b1df0c533983a96efd759992b0be8cbe73d7",
+      "text": "Janm Kundli, vivaah milan, Gun Milan, dosh, Dasha aur Vedic jyotish ko samjhaane waale lekh.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.b2387bfe9056c777d090d8725f6c64eb": {
+      "sourceSha256": "95e208817d3871245ba601b07949b60d567002ae05228b900873fe4993f003e2",
+      "text": "Kya main koi aur tareekh dekh sakta ya sakti hoon?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ba70eab742be5027d1cdf46a061b72c3": {
+      "sourceSha256": "a05fc262fe9a991c02bcd51c35fd5fbb600e41f624892e85d3c52cde02ee78bc",
+      "text": "Vichaar karne ke liye Tarot ke sawaal",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.bbcb7ec1a84c34f817d593bbaebfdc24": {
+      "sourceSha256": "c014f8a092125a6e976fd56116973c15abe45bfb183da696c7eda991a5624fdb",
+      "text": "Janm vivaran dhyaan se bharein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c2ddbba53fe1ef53b0480c5a9e71f45f": {
+      "sourceSha256": "6a0059cc5a11e896e406a68b2f717e36946641c51ba82ccf95d1e8f98d14733b",
+      "text": "Puja ki taiyaari, sthaaniya calendar ke niyam aur samaroh ke spasht samanvay ki jaankari.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c40cad0f5e1977c0390219c925b553d4": {
+      "sourceSha256": "38b8aa80e1e43c03420db868ce7ad5a550206ee20d54d7a0801009ceb227725c",
+      "text": "Janm Nakshatra nikaalne ka calculator",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c4da1ef9a155d33e68848b1223f6e8b1": {
+      "sourceSha256": "607ded191bb52c4d2ac8bcfdc2f6e6e88e05caec4b08e3c071ba55208d978f05",
+      "text": "Panchang se jude sawaal",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c8612f95a78c8bd7ca0ddd8feb422b0d": {
+      "sourceSha256": "eec7d3fe8a867620e38e78144f58c0c2a4e4d732b317cada801a15eabc0d7858",
+      "text": "Kundli ki vyakhya padhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.c8718124c7c37298732096ce93ed9208": {
+      "sourceSha256": "30685848318dbd941738e412ccd9104d0dcbb2e304384b88dd1a62015e37efa5",
+      "text": "Naksharix ke niyam aur shartein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.cfb61b0ef2d75be47ac8031af86dd1d3": {
+      "sourceSha256": "a433a3cc1b9b854693df504e28d848ea5a2a5375decbda3b08aa847df31fdd92",
+      "text": "Rahu Kaal, Yamaganda, Gulika Kaal aur Abhijit Muhurat paramparik samay khand hain jo sthaaniya din se nikaale jaate hain. Inki vyakhya parampara ke hisaab se badalti hai. Kisi mahatvapoorna samaroh ki yojana banaane se pehle bharosemand sthaaniya Panchang se milaan karein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d464301402c0112775d01655883b7906": {
+      "sourceSha256": "f568275147f698704bc345237c70adbc2f23fd5f746f99de13f2a1104e441b8c",
+      "text": "Vedic jyotish ki buniyaad seekhein | Muft paath",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d89248f56a4edf6d0ca5038b67678bba": {
+      "sourceSha256": "a0bd665f6eb5ab0f249a1b4f8b404d95569dea9919ef30a403ac6737e60c5e8a",
+      "text": "Ek sawaal se shuru karein, paramparik tareeka samjhein aur phir usse juda calculator aazmaayein. In guides ko padhne ke liye account ya kharid zaroori nahi hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.d95cad421091ec4df21fb97d25c12c82": {
+      "sourceSha256": "6e2407cb45051e411bff34529b5f5e569bb0bacde850c8e96f96302ae1f5ecfc",
+      "text": "Kundli ke shabd muft seekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.e44266b1566b7872bc119c6f5d9ff28b": {
+      "sourceSha256": "3104718530148a67340ef34ceeb03405dc36a20cbb31031d37b261514834c2ef",
+      "text": "Dasha ki samayrekha kaise kaam karti hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ea6ef63ad682b4123d979c2d0474801f": {
+      "sourceSha256": "0574ff0fe0b83c5625df1fc42b3c8b3bca619ae6cecbaf7639f532ccf89ad1d0",
+      "text": "Muft guides vistaar se padhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.eb3c291fc503d547dcc5037fd303923f": {
+      "sourceSha256": "fd084650b90efec1def398ea28f2556452a2604611b9b77a3c5a9f68e6ae26ae",
+      "text": "Online aadhyaatmik shop | Rudraksha, yantra, mala aur bracelets",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.ed036e09e1a1227efeb2129cc0047a3c": {
+      "sourceSha256": "0b0564dbd7764f7120fce3f4fc8af6b650f73409c1f4a238fa3efae4c2e28446",
+      "text": "Haan. Calendar ki tareekh aur jagah chunein, phir Panchang nikaalne ka vikalp chunein. Upar ke nateeje usi chunaav ke liye badalte hain; ye poore desh ke liye ek jaise nahi hote.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.eea4f19c538ed627aee7dca896f958d9": {
+      "sourceSha256": "85d1e9b0ffd7fceaf942972406787e51a56b9bac751cc7549a138492eafec7fc",
+      "text": "Vyakhya zimmedaari se padhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.eea7b4bc9033866e994b64ae010c1d2f": {
+      "sourceSha256": "382f7b4ed29f9102c37577101cb5f3d7f155f695089d20d79270dff26d220d38",
+      "text": "Naksharix ke aksar poochhe jaane wale sawaal",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.eed8bd0965e7665afbef3fdb49f349e9": {
+      "sourceSha256": "2402ac1d0c13570b29209407841838157a540e06a4a33eb4443cd21840be03b3",
+      "text": "Vedic jyotish samjhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.f2be6da5136649026147a0b8c3d6e18d": {
+      "sourceSha256": "f51aea93537dfec00863be26fe30b21fafb089ba6de41ff38dd4393072a7b7b3",
+      "text": "Naksharix par muft Janm Kundli banayein, apna Vedic janm chart samjhein, aur rozana rashifal, Panchang, Guna Milan aur paramparik jyotish tools dekhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.f30c038eebc2d4e9ed02f91f8631f832": {
+      "sourceSha256": "1c5fba8dbf211e3e3fa09efb4eb1b1726160b2807cf7d1fa6a71278e0582c888",
+      "text": "Muft jyotish calculators: Kundli aur ank jyotish",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.f79c61e509d1d7d1d25fd5e466e1febb": {
+      "sourceSha256": "472d50db424d3b46f747ed210ac031cd8234839c8493ab0efbbcbe2c048ed930",
+      "text": "Tithi, Nakshatra, Rahu Kaal, Choghadiya, tyohar, Muhurat aur Hindu calendar ki jaankari.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "authored.fed7e008443f03f3f87d6af8cf6b0868": {
+      "sourceSha256": "5f55079b2077aa12765ed0306267b2f2134e4478a4a058952d827f9a5baaa8e0",
+      "text": "Chaar maulik shuruaati paath, jo aam jyotish tools ki shabdavali, ganana aur seemaen samjhaate hain. Concepts padhein aur unse jude calculators aazmaayein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "consultation.booking.audio": {
+      "sourceSha256": "8a53afc76c413779d30b9db5289d0d9fae1377b320d875eab0ff59db68f5db94",
+      "text": "Awaaz par session",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "consultation.booking.booking": {
+      "sourceSha256": "948e03e7054b919e26cb431e942f90aeeaa3c9e3237745729574d28767e1f5b8",
+      "text": "Booking ka vivaran",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "consultation.booking.bypass": {
+      "sourceSha256": "65ab499f9721845299eed4dd116728e3586d708f7a30b10d3e36ebf32cda9e41",
+      "text": "Admin test ke liye bypass",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "consultation.booking.chat": {
+      "sourceSha256": "6163e9d9e628dc622c8fdaf4b03cb8f59e20162d9fd58d78a2c3158fbaac3337",
+      "text": "Chat par session",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "consultation.booking.video": {
+      "sourceSha256": "99632ff571300c1bc7ef3062a82ec42c0a4a7db60a999da72865b230efde8e7f",
+      "text": "Video par session",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.about": {
+      "sourceSha256": "4efca0d10c5feb8e9b35eb1d994f2905bb71714e6a271f511d713b539ea5faa1",
+      "text": "Hamaare baare mein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.adminAccess": {
+      "sourceSha256": "aa6578c24cd0dfab727a1506d9ceca211c05e69ce673031be69462e838f0ffa7",
+      "text": "Admin ke liye access",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.adminBypass": {
+      "sourceSha256": "6b0611d796379ea9bd276ed71fd41d964c85c8e3e1c5b5cb9a467983247b9b22",
+      "text": "Admin ke liye bypass",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.advancedRemedies": {
+      "sourceSha256": "c5f1eb5f618df72011d4b9a66d08c35556ae1195a1f6886be1c4b21601df9b1b",
+      "text": "Unnat upaay",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.aiLayer": {
+      "sourceSha256": "600e66df51fea5fe5546f277553644a3e6b5e0a4cdd94180bcd5c208d9f6b447",
+      "text": "Aage ke liye AI ki suvidha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.all": {
+      "sourceSha256": "a52ace420f2175d08b1577a1bea5445e36801229c074ef9ed6c55a73401fd9c2",
+      "text": "Sabhi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.ashtakootBreakdown": {
+      "sourceSha256": "63d35cc3c63e49a9135fe2401feb742b92eeff2b09635b1cf3e498094cc47bdb",
+      "text": "Ashtakoot ka vivaran",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.astrologersIntro": {
+      "sourceSha256": "45a6dd3cbfcdff095e2ffbd5c033993913ae94395e0431e03be900d9dc36d47d",
+      "text": "Kundli vishleshan, mel-milaap, Tarot, ank jyotish, Panchang, Muhurat aur vyavahaarik upaayon ke specialists se milein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.avakhada": {
+      "sourceSha256": "f3a5400c6e318634e89689227c3157c3229a48aa1b02436176ec4bfb31470b3f",
+      "text": "Avakhada chakra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.ayanamsa": {
+      "sourceSha256": "e638874357bec92083060b0d5dfc69d70fbcfd678fadc062cfb20c8a25c06662",
+      "text": "Ayanansh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.ayanamsha": {
+      "sourceSha256": "21a2a9510f478fc48de6c5f0b17cfbd37a1fa681e1667a21e3192c58f9ef89ed",
+      "text": "Ayanansh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.balanced": {
+      "sourceSha256": "5386ea5db81c8579a363438895a447d9580cbca1bdecdad43f2839af6d6fbf5c",
+      "text": "Santulit",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.basicNumerology": {
+      "sourceSha256": "ae2994d424dda58b992b10c8f9acd508ca3e1c32826dfc1e60b6bcf5b417590b",
+      "text": "Ank jyotish ki buniyaad",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.block": {
+      "sourceSha256": "211d0bb8cf4f5b5202c2a9b7996e483898644aa24714b1e10edd80a54ba4b560",
+      "text": "Rokein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.blog": {
+      "sourceSha256": "8c6bc099534a0251b576f6b88bd2db124ae9497c64bd9242e92a6aec23e6a73a",
+      "text": "Lekh aur blog",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.blogTitle": {
+      "sourceSha256": "5096a6bcf571e3a21fd11dab3ab59b056b1eaf3e6abe7ea6e84dacd824f97c01",
+      "text": "Naksharix ka jyotish blog",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.brideAstroBasis": {
+      "sourceSha256": "416a37ba54ed450bfee45aa0c3eab8948ee6220191a895e495a635c8ac31c9a5",
+      "text": "Dulhan ke jyotishiya aadhar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.brideDetails": {
+      "sourceSha256": "62beaed8a9942d94db3918c6292a7267293c3a5511dc0e62716d10cef08e24f2",
+      "text": "Dulhan ka vivaran",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.calculatorEmpty": {
+      "sourceSha256": "d23be51b3c7995e6233f496d4f18ff4c3fdbaa1fed3f39f4680af1cf5755e8ca",
+      "text": "Chandra rashi, Surya rashi, Lagna, Nakshatra, Ayanansh, prem, dosti aur ank jyotish ke nateeje yahan dikhenge.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.calculatorResults": {
+      "sourceSha256": "a7ebdb45fb500499666482e41886353ebf297417f3fcf18f5c38553f6c67feb2",
+      "text": "Jyotish calculator ke nateeje",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.calculatorTitle": {
+      "sourceSha256": "650a0c8c09f4b436ec2edc70ac1d0ff30c67ea3b1601c093de80995171b811eb",
+      "text": "Janm calculator ke liye jaankari",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.calculators": {
+      "sourceSha256": "cda5dd678582e70612ee332e94db7d31d43f620928e58916d54ca02748800415",
+      "text": "Ganana ke tools",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.callAstrologers": {
+      "sourceSha256": "7c41c270b7978509fba8c84e31def45e936f0e0ba048a19a454642713d30f6e2",
+      "text": "Jyotishiyon se phone par baat karein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.careerFinanceCompatibility": {
+      "sourceSha256": "02df5883bfb0043a7b405176a51884640c051a21491acba8e0740870fde89f5f",
+      "text": "Career aur paison mein mel",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.careerPath": {
+      "sourceSha256": "d7ab1f19e4f9054e7ecff3bd7eb762e73382487470b7dbe7240795f5c08ad93f",
+      "text": "Career ki raah",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.chalitChart": {
+      "sourceSha256": "0110f6e060fff351fdd93a50c40cbd3e70d9bae3f1fc15406969b3e90d947fc4",
+      "text": "Chalit ki Kundli",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.challenge": {
+      "sourceSha256": "27cf1792f7bb4da955117bb4a15cb33f4e4705984cacfac9055a2884b061e4e1",
+      "text": "Chunauti",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.commerceCopy": {
+      "sourceSha256": "e9bcb642b383b3477b8a1a24148470faad10ac8d7e729cb912c7ab9200927989",
+      "text": "Premium report aur consultation ke liye Razorpay se payment chalu hai. Shop ki online bikri filhaal roki hui hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.concerns": {
+      "sourceSha256": "66ce2ac82b7c4a16460ed5b880ea695826d3bd3c6965233c0b165283ee49314d",
+      "text": "Chinta ke vishay",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.credits100": {
+      "sourceSha256": "de229c48e7d37830a8e7649ff8989dc9ce9c486206ebf0cd4eccd36ef507152d",
+      "text": "100 jawaab credits",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.current": {
+      "sourceSha256": "e0d1b68224bf0b31ef16b206c65b5f8f6b89d18161f4a7cdcb8d0ac8d952549a",
+      "text": "Vartamaan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.currentAntardasha": {
+      "sourceSha256": "79ea93c2b302f0d0e707336f6165eb3fccf9da0c5615367a5d628fe576efea11",
+      "text": "Chal rahi Antardasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.currentMahadasha": {
+      "sourceSha256": "7bf2e2cc44e23b5bce1806deba188ac740dcd6e3e4ab83b68c35f3ad7ec9ec63",
+      "text": "Chal rahi Mahadasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.customerCareLead": {
+      "sourceSha256": "38e538e285862a9e5f08ef063539316155a0d44bcf6dd822b6c23d0f5882cd36",
+      "text": "Customer care ka pramukh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.dashaTimeline": {
+      "sourceSha256": "1c48bb036653faac0caffc3afe8201e72e36099ee2af10151ab5f2866e20d478",
+      "text": "Dasha ki samayrekha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.degree": {
+      "sourceSha256": "b308a7f43bba8e7a366b727432ab89f76b3608937163b6b4e517ac9d3a5f0b3e",
+      "text": "ansh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.detectedYogas": {
+      "sourceSha256": "9ad256f6b86b040d9ba32e9a62fce4ad08be4c4fefee683da2a1f64afcd89d71",
+      "text": "Pehchaane gaye yog",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.doshaAnalysis": {
+      "sourceSha256": "62638cebe5253242af3c9844e5516224c4f8bc63f049d6aa351d1c4c5e16b080",
+      "text": "Dosh ka vishleshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.doshaManglikNotes": {
+      "sourceSha256": "f6916f61ab0335215e70b2021f0966ecb3f2250b2ce23bdea2799cd0c5557766",
+      "text": "Dosh aur Manglik sthiti par notes",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.doshaNotes": {
+      "sourceSha256": "d4d519dca9670afc2219780194bf23e139e85a99f927d573862e73f612eafdcf",
+      "text": "Dosh par notes",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.education": {
+      "sourceSha256": "512ab3c6b9869577bd4474c56b88f9e3f1c40c54d18e8e5a2329821254d362d2",
+      "text": "Shiksha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.emotionalCompatibility": {
+      "sourceSha256": "bfbaf0a4ce311b29c31f7dd01ea714953fc4e5771091aaee567741b92015399e",
+      "text": "Bhaavnaon ka mel",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.familyMarriageStability": {
+      "sourceSha256": "43acf7eb71e400c3aead4afcafb55a641cd2ff1a45e54ed33aad5ca6eed77b1c",
+      "text": "Parivaar aur vivaah ki sthirta",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.finalRecommendation": {
+      "sourceSha256": "98291e0d7b2659c6f94b29b81abe79c52f7a4813a84f165bfbcfae85470179be",
+      "text": "Antim sujhaav",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.finance": {
+      "sourceSha256": "b696d75511dc16f2b52563e3113a498311a79866f4672862197aa9a8c5c0da12",
+      "text": "Paison se judi baatein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.foundation": {
+      "sourceSha256": "df42a4d5d3537666f9ed0012c3a44999878842f8d92f2ac056e6df0ca4ac44d1",
+      "text": "Buniyaad",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.foundationCopy": {
+      "sourceSha256": "512f3371560c3d1f592fd546db4d854315801b4bfc70d00772a415336bd0acdb",
+      "text": "Jyotish ki buniyaadi suvidhaen banayi gayin: rashifal, Kundli, Tarot, ank jyotish, Panchang aur SEO pages.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.friendshipScore": {
+      "sourceSha256": "a7231f621b15ef3f0f497ec66565e3a845188bc29b0120fa39276c117cd6bc0b",
+      "text": "Dosti ka score",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.future": {
+      "sourceSha256": "61636cdef547228389f0260d1dbb952beb8fe5632d7069d5da9a383ad3582361",
+      "text": "Bhavishya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.gemstone": {
+      "sourceSha256": "bc0525f024a449dac0d8e42dd4d79b47b3f70e3841c52ac460654285b76fb95d",
+      "text": "Ratna",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.general": {
+      "sourceSha256": "c910d474dcd724bff83ddedeb06bf1eceaf9fb3af7c76bb282be057f36e6dffa",
+      "text": "Saamaanya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.good": {
+      "sourceSha256": "c939327ca16dcf97ca32521d8b834bf1de16573d21deda3bb2a337cf403787a6",
+      "text": "Achha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.groomAstroBasis": {
+      "sourceSha256": "ede5ed9a9449a04c3b253989f852c5388363ba51a030023460000c020097f4c1",
+      "text": "Dulhe ke jyotishiya aadhar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.groomDetails": {
+      "sourceSha256": "f115495c14638212655ae5e0f192590d9dc60386febd1c5368f469eb2602c5f6",
+      "text": "Dulhe ka vivaran",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.guidance": {
+      "sourceSha256": "10af9928ba801e7d223b816e783edf7c6d77d3bf5390ae16616eb6a5a1a195a8",
+      "text": "Margdarshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.gunaMilan": {
+      "sourceSha256": "42f984bc3f3918cf34f9d65803f1b3daaad5d019a5debd37dbf93683d72bf75f",
+      "text": "Gun Milan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.health": {
+      "sourceSha256": "55898449eb74fb2e348d13e5a5d84ab019bb87ea92687b50b3d3302eb409b784",
+      "text": "Sehat",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.heart": {
+      "sourceSha256": "770af9d180375fa9c3d29a50c124a04f538b277e1ed94ec20be8e244820d6534",
+      "text": "Dil",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeActiveTools": {
+      "sourceSha256": "3ee2cc895e43c994cc4fd359738f6db9f922f34965bd8b06bf99a4d41a6cdb60",
+      "text": "Chalu tools",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeAiInsightsCopy": {
+      "sourceSha256": "6a4272de80244c01999a8788576e9af6ddc3281ae0277239d9f0843ac3ff6da5",
+      "text": "Vyavasthit margdarshan, nateeje ki guarantee nahi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeAiPredictionForYou": {
+      "sourceSha256": "eece2ef7ed5fd5a05cebea72aaf68a67e77f08df335fb1e98f5fb14e7c1640a6",
+      "text": "Margdarshan ki jhalak",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeAstrologerSubtitle": {
+      "sourceSha256": "e4a7b56c404fb9ea4f4ea2a47f32fcbb69a4224da4b5b168a1f431bc920fd416",
+      "text": "Manzoor profiles dekhein aur uplabdh consultation book karein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeAstrologerTitle": {
+      "sourceSha256": "2de5eca49a5d39629a13f42248622b9cf1ec88bfb880c867047dcce04164878d",
+      "text": "Manzoor jyotishiyon se judein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeCareerFinanceOutlook": {
+      "sourceSha256": "03f05489fea91b8525efa415cc9f3a5fc9daa031eb8266fa7d6e55498a181869",
+      "text": "Career aur paison par margdarshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeCareerShiftPrediction": {
+      "sourceSha256": "ffb5e55abc902b3f0d90e9c27e9b899c35ffe021b21a763c522cff258c76fe5a",
+      "text": "Chart aur samay ke sanketon par vichaar karein. Kisi nateeje ki guarantee nahi hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeCosmicIntelligencePlatform": {
+      "sourceSha256": "e875d77532c2a338f79388d0331d99f3ad98dcc4f2a97f11158e77dbe7dbf28b",
+      "text": "Jyotish tools ka platform",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeCosmicIntelligenceSubtitle": {
+      "sourceSha256": "f8c5ac5d8d98a3d1166ca22d838432c2fd8ceda04e396c78b4a7ac969a3b342f",
+      "text": "Paramparik ganana ke tools, saaf aur aasaan digital roop mein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeDashboardSubtitle": {
+      "sourceSha256": "e83302445b4e39ffad323141b40b7640c8f2696ade81c48bd15df26e70d64af5",
+      "text": "Uplabdh jyotish tools aur save kiye gaye margdarshan ki jhalak",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeExploreInsights": {
+      "sourceSha256": "d70619e2ae8daa773a69ec320e9ae6cfe362eaad27e0db0fca133202ddd0940e",
+      "text": "Uplabdh jyotish tools dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeFavorable": {
+      "sourceSha256": "29b7aa6dde157fe43b5de551645aad749563aaf2460cad5ba50241c2d35a17ab",
+      "text": "Vichaar karne ke liye",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeFeatureNumerologyLoShu": {
+      "sourceSha256": "f48cc453089fe9e2f3b90cb6f8d434ff8a3c740d7898258a1f754b83bf040184",
+      "text": "Ank jyotish aur Lo Shu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeHealthWellbeing": {
+      "sourceSha256": "0f9bd2a692922a413393eab47e1ec5164a0b2c8f1641327d77ebe88b2c5e422d",
+      "text": "Apni khushhaali par vichaar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeHelloArjun": {
+      "sourceSha256": "f8e7681431ee2f2b928d62b0fc7348b1bc2114890299e0edd8037b481358c311",
+      "text": "Aapka dashboard",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeJupiterStrong": {
+      "sourceSha256": "3911e355de154a4264141f4832a98209d6c8a39d778b4697bde623a994a405e8",
+      "text": "Guru grah ek nazar mein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeMarsGood": {
+      "sourceSha256": "555ffee7e29bcd1d2aa494151ee55eb48952303a9565993054866cfb022ad132",
+      "text": "Mangal ek nazar mein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeMoonFavorable": {
+      "sourceSha256": "bf322912fa3180904d9a6b8effc6fbe682a18daa50bc38abdb0dfcba7b855abf",
+      "text": "Chandra ek nazar mein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeSeeker": {
+      "sourceSha256": "c465c70b79b24e4f7c1b69387a508a0fa9114f0cc252c8282f535f789cd48db1",
+      "text": "Jigyaasu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeSunStrong": {
+      "sourceSha256": "e10a8be2af618fc01b459a85f342d3d1bc50181e7bbafba3d424e505bad3696a",
+      "text": "Surya ek nazar mein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeTrustSecurePrivate": {
+      "sourceSha256": "64715b9aa328b84e13779afe2a0a97072efa4ae00a5694120040f28208febd7b",
+      "text": "Account aur payments ko surakshit sambhaalna",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeTrustVedic": {
+      "sourceSha256": "5069774a02244ebb3d227c2e65275f245deea68861a6097921a069c4fcb79ea0",
+      "text": "Vedic jyotish ka margdarshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeVedicAstrologyCopy": {
+      "sourceSha256": "0215bd2e8f913c22e607b60a5f35740677064cd78afbf75b44911cfde8ea260f",
+      "text": "Janm Kundli ki ganana aur margdarshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeWealthGrowthCopy": {
+      "sourceSha256": "90e3d4f914d3871390f3f7c690e6f0cd50fc7dd29f8659ca6c52c66ebb86cc56",
+      "text": "Samay aur chintan ke saamaanya sanket",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.homeWealthGrowthMeter": {
+      "sourceSha256": "664ca90afcc5d1936a561228b9c05155c4d3a768968b4359c7860b094e280027",
+      "text": "Yojana aur manan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.interactiveTarot": {
+      "sourceSha256": "b527f08ff9982cbdb28dd52562ad2249584a98981928de5f2025864b85427d3d",
+      "text": "Interactive Tarot ki reading",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.knowledgeBlog": {
+      "sourceSha256": "24a4c09d1ea4208d208f97c30ddb8452696cbd5e67c36331dac596a7cac6643a",
+      "text": "Jaankari ke lekh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.lagnaAnalysis": {
+      "sourceSha256": "c729316725c11f05166d8ed8f65314112d15175bf43b7bc6cd3f194558d8cf60",
+      "text": "Lagna ka vishleshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.lagnaChart": {
+      "sourceSha256": "f9472c9060fab56b71a0f5db77eb74d6ced9dff027378b83f0239f540149bb57",
+      "text": "Lagna ki Kundli",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.lifePath": {
+      "sourceSha256": "492cc99bb6a397e096417550f5786c897650a15a57ced4aa8545bfd43953b3a7",
+      "text": "Jeevan path",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.love": {
+      "sourceSha256": "9f4024faec10ef6d29aa32d7935d94b1a816fd4fe0359fbf12d49d44b5ff33b8",
+      "text": "Prem",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.loveClarity": {
+      "sourceSha256": "652f94d8361e986ff1c8c7b92e881b3c0e545be4ab8950ba148d9433896e34ff",
+      "text": "Pyaar mein spashtata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.loveScore": {
+      "sourceSha256": "8484f74086f65457584a26bfebb0d8ed3e347ee37d833d5ae21aca5e9e901eb2",
+      "text": "Prem ka score",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.luckyColor": {
+      "sourceSha256": "724d48f3d98ed5cd327ef9c7f0124080a2607613bbcaeb5a58f4b9da6e24b5f3",
+      "text": "Shubh rang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.luckyDay": {
+      "sourceSha256": "fde261702cde814432cde8869260f1cff7194dc66e424215a5a9f712347e5665",
+      "text": "Shubh din",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.luckyGemstone": {
+      "sourceSha256": "ca465b355b9bbfb0a162431a2d26f1e33ebd0baf69b686945ab5dd2a73c821a4",
+      "text": "Shubh ratna",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.luckyNumber": {
+      "sourceSha256": "6c5f8fe7acc8a82f6bbd98ecab2c472d454139b43e4dfccf4b662d8f9698e04e",
+      "text": "Shubh ank",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.manglikAnalysis": {
+      "sourceSha256": "36403e88118cfef71f1c04a19076b39b57b05b44f74436ee1ebba4046a525bed",
+      "text": "Manglik sthiti ka vishleshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.manglikDosh": {
+      "sourceSha256": "905947212b434408a8f110646726d1a80855334e4d53091c1de1532e863e9c30",
+      "text": "Mangal dosh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.manglikStatus": {
+      "sourceSha256": "3c8ae45cd3f157b89b8d843f959dedc37c2517c03ab330a59ad5e1a000ef3a3f",
+      "text": "Manglik hone ki sthiti",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.marriageAnalysis": {
+      "sourceSha256": "70a99fcd26d0fe2f9f7a9e54846ac9e9d6f40042d1aefcebbc56080c741afd4d",
+      "text": "Vivaah ka vishleshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.marriageRecommendation": {
+      "sourceSha256": "c7129d273bcedb9a03cb20e0c5ed975d194b74262cd49bdb98d37b03f5d30ade",
+      "text": "Rishton par margdarshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.matchPercent": {
+      "sourceSha256": "db79fb44cffc03eefe9d64834aa04c5bbf86fff661bb531b905900d40e2d283c",
+      "text": "Gun Milan ka pratishat",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.mentalCompatibility": {
+      "sourceSha256": "3634863d97e18ad0008e0907b29c78cfa01765090dd69bee2604b9a1b6422ff6",
+      "text": "Soch ka mel",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.monthlyPrice1499": {
+      "sourceSha256": "7c7277cde2d3686cbeea1608a3113fdc4253daa79f52f94a09af57ffda746a71",
+      "text": "INR 1499 har mahine",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.monthlyPrice499": {
+      "sourceSha256": "6d8a76fe38061f9a9fd5a04d74c53038cb05e846256caff9e8aadce6c08a7a42",
+      "text": "INR 499 har mahine",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.moon": {
+      "sourceSha256": "5fc165254f4f817ba6f8b6f80c08b3174c0fea225398b5b84c17c0af975feacf",
+      "text": "Chandra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.moonSign": {
+      "sourceSha256": "84bdea84a8589322859cd1956e2af1663f70570766b0cad4267af2279586f21d",
+      "text": "Chandra rashi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.moonSignCompatibility": {
+      "sourceSha256": "c77373cebe44cf219a46d3516dd823397a79aa5b106464e6bad249adf01c4968",
+      "text": "Chandra rashi ka mel",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.moonSignRashi": {
+      "sourceSha256": "647698801ad11ef990449f1437d00641312ddce172f60e9a75e51534058609d7",
+      "text": "Chandra ki rashi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.mysticCard": {
+      "sourceSha256": "3be27459749f0c3def2e10ee1f41c2c95945b14ce4cb470e7e6fc6989637b47c",
+      "text": "Rahasya card",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.nakshatraAnalysis": {
+      "sourceSha256": "7946a25bd7fea40da7e22ec1a298e20da06e359b439d2537fe077371c005b914",
+      "text": "Nakshatra ka vishleshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.nakshatraCompatibility": {
+      "sourceSha256": "217a3e04f2768caed8019a9c557f242da5647a85de0233eda7773fd03300d6c8",
+      "text": "Nakshatra ka mel",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.nakshatraPada": {
+      "sourceSha256": "beeb423cbbc28c8b93aab52b8a77451db0eda112cd4d76effc51c0ff14c381fc",
+      "text": "Nakshatra ka charan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.navCalculator": {
+      "sourceSha256": "668b80455fdbae2f6816c7d0d542c0238d627b3da0454e14388bd429713590e1",
+      "text": "Ganana ka tool",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.navamsaChart": {
+      "sourceSha256": "28625910fd997409b4db67afdcd3f32abf93ac148936d8bf6eac207c38be9b7b",
+      "text": "Navamsha Kundli",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.numerologyCoreNumbers": {
+      "sourceSha256": "268bc9f3ca8682812d04fce69ec87317b9efdb822947b230e5858edc07be99ac",
+      "text": "Mukhya ank",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.numerologyDescription": {
+      "sourceSha256": "f74c2817803764e59e56fbf9676b243cd142900d5208a4c16f89ab059aa274c1",
+      "text": "Jeevan path, bhagya, mann ki ichha, vyaktitva, naam, mobile aur gaadi ke ank, aur rozana ank jyotish par manan.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.numerologyLoShu": {
+      "sourceSha256": "d25f099c0bedeef238a534c2ff0c07b78ec42445d1408302bf8679930adfd3dc",
+      "text": "Lo Shu ka grid",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.numerologyMissingNumbers": {
+      "sourceSha256": "57fb64b8bbe4ee300bfc2bbafa9ce6ce615d408280f2a62484229603851e448f",
+      "text": "Gaayab ank",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.numerologyMobileAnalysis": {
+      "sourceSha256": "7bb3a969bbd75e995d3522d175a5e3343240436456765cbd63c1521ddacd7228",
+      "text": "Mobile number ka vishleshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.numerologyNameVibration": {
+      "sourceSha256": "dacae42d067b3fffc78dc079ec52d4dd7c690542c8dab732efb1607e92489a98",
+      "text": "Naam ki ank-tarang",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.numerologyPracticalRemedies": {
+      "sourceSha256": "c192b5a4de71a513037a6ed8cf439f7c82b9a618077984ea75478b3d2212c965",
+      "text": "Vyavahaarik upaay",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.numerologyRepeatedNumbers": {
+      "sourceSha256": "679e112f3313abb07a1c3d692770c97d6d0797ad84ba057379b8ba94d5aa00c2",
+      "text": "Baar-baar aane waale ank",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.numerologyVehicleAnalysis": {
+      "sourceSha256": "e1457c4cb4fb8e0416d0063794de08ee354b5e3f73125cd0b4221617a044eb2f",
+      "text": "Gaadi ke number ka vishleshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.or": {
+      "sourceSha256": "7175517a370b5cd2e664e3fd29c4ea9db5ce17058eb9772fe090a5485e49dad6",
+      "text": "ya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.overallGuidance": {
+      "sourceSha256": "f237698dcb738fb67b28d9c76ca3d1a2a3664baf340ccc8845c5873450ffd09d",
+      "text": "Samagra margdarshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.past": {
+      "sourceSha256": "ca1530e8d7017547dc0651ac6c41931eb00475cf10fe902dd6d725b9b757a904",
+      "text": "Beeta samay",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.pastPresentFuture": {
+      "sourceSha256": "e8c00e585733bcd79fd04040bd5776aa30f50e8fda60293d413e778010434bb0",
+      "text": "Ateet / vartamaan / bhavishya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.period": {
+      "sourceSha256": "6e795d4d3cc21c5ca8349ab5e917482197aa612d1a218f9e9411467db73242bb",
+      "text": "Avadhi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.personalBirthChart": {
+      "sourceSha256": "bc8a1c01b7a0db112ae1729a3b70412f4115e3773974a6ae17d2ba4c61b9453f",
+      "text": "Vyaktigat Janm Kundli",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.personalityAnalysis": {
+      "sourceSha256": "9e8c85ecbaa8703c9ac529be7400210ea867a6cf81d3b428508de72e97f03b15",
+      "text": "Vyaktitva ka vishleshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.physicalCompatibility": {
+      "sourceSha256": "4df1b9a40c3ca8e7618493d8d70987f53bd1a54babd0722af4365984c7b9e51a",
+      "text": "Shaareerik mel",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.place": {
+      "sourceSha256": "e9463dccf0541a9778589691543fd69249759d5de6a97cd57d6420c3e5d92baa",
+      "text": "Jagah",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.planetaryCalculators": {
+      "sourceSha256": "462c8edadd8fc3c2115f35044010326e89ee567c504852114f1fa276dbcfe64b",
+      "text": "Grahon ki ganana ke tools",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.practicalGuidance": {
+      "sourceSha256": "b3ae713af6c2aa927c5a092d84bd578991b20d0677aec6cb81712bf727864118",
+      "text": "Kaam aane wala margdarshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.premium": {
+      "sourceSha256": "de88c121a82a06352bf1aaceba20578356408a334ba046a1084d4e50da923c5e",
+      "text": "Premium vikalp",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.present": {
+      "sourceSha256": "43f9b89c0b9d22d8110ead813ea3949f20592a8bfc3c777d2d49e64da3b0cc9b",
+      "text": "Vartamaan samay",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.rating": {
+      "sourceSha256": "112895d7af6c125315cd807a911473c05eb9779bf7cd459c5e29db919ccbf408",
+      "text": "di gayi rating",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.readArticle": {
+      "sourceSha256": "5cba5417a8cb35898d2892ce03f27bea13ba970fa9dcff02535b584572cad248",
+      "text": "Lekh padhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.reveal": {
+      "sourceSha256": "36b830bdb447f8c758a9b58f190eed468c4bd53e9c7662ee19bca9c53d3a3e3d",
+      "text": "Khol kar dekhein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.reversed": {
+      "sourceSha256": "2154c60d4481bd553e81cc45eb4e8d2ecb229f543a7fdaa0f04637e8ca4f649c",
+      "text": "Ulta",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.royalGold": {
+      "sourceSha256": "6c33bd0a2b11f78b3fc174e0ea22572cadfd023f2f5c7c1d7241f5c8619d120e",
+      "text": "Shaahi sunahra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.sadeSati": {
+      "sourceSha256": "c2e9847c4708b48afffbaba7658dc4de314a2a825819105f52424b48ad940962",
+      "text": "Saadhe Saati",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.shuffle": {
+      "sourceSha256": "317cb3a7efadd989cf93430f492995c8a33f10a31ea74699f2c0152bb6c3b9fb",
+      "text": "Patte milaayein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.startShort": {
+      "sourceSha256": "e4bb9f1ece9af9264a3b9e3913bbdb2cf497457167b14ced5f85688bfde74644",
+      "text": "Shuruaat",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.strengths": {
+      "sourceSha256": "b11d27f88ceb483a6ffca9f1de781819306a965b9f9cc50d5a5855833e62902c",
+      "text": "Mazboot pehlu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.strong": {
+      "sourceSha256": "30a04fdcb6bb10b03f55db14e88d7c1f5bcc9129d511e9b6b7dadd49bcb1a755",
+      "text": "Mazboot",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.sunSign": {
+      "sourceSha256": "87b328a682711380c44ea5cd79f117bea10f9d02f5fdac5ba8eda0636234b7e7",
+      "text": "Surya rashi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.tarotAiInterpretation": {
+      "sourceSha256": "fed5a9b077831036b6e4a8c15acbea6394a83b5766480ce61e358445cd57eef5",
+      "text": "Tarot ki vyakhya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.tarotIntro": {
+      "sourceSha256": "4900285b4dbe4dd772cb99c913739ff9f37934c99da0a8f3935ac7c835dae082",
+      "text": "Cards ka spread chunein, ek saaf sawaal poochhein aur patte nikaalein. Phir vichaar karne ke liye unki vyakhya dekhein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.tarotPageSubtitle": {
+      "sourceSha256": "6bb999d95f4eef3f40118f36a0277c1422a4b04adf2f4fccf166fe6015d0fde6",
+      "text": "Premium Tarot anubhav mein patte milaayein, nikaalein aur khol kar vichaar ke liye unki vyakhya paayein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.tarotReadings": {
+      "sourceSha256": "1a440f5e3aab5e384bd910c3cc6e00dc2b3ee51bf7631ff80893165e5ef03052",
+      "text": "Tarot ki readings",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.totalGuna": {
+      "sourceSha256": "41dd3d20d760dc5e7e943ba54619e965224ba1260ffc85c187f3c2f53be9c467",
+      "text": "Gun Milan ka score",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.traditionPlusTechnology": {
+      "sourceSha256": "7b64f425eb47f2c12a9c22f6e11dcbc21422c67e96d71535ea8e91711cbda56e",
+      "text": "Parampara aur takneek",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.travel": {
+      "sourceSha256": "d2b98fb53714f23cc0aa7b0ad6dbf910dd537237d7debe818a142590a322b992",
+      "text": "Yaatra",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.upToInr40": {
+      "sourceSha256": "f3dd68709a1e5e5dc084185e7d589de88f2ee1250562f1d32ae15bc4377a0c4c",
+      "text": "Har minute INR 40 tak",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.upToInr50": {
+      "sourceSha256": "f5898b856cd49662a026d40c6fbca72a351e8106410fa02f0fef690a77dfc108",
+      "text": "Har minute INR 50 tak",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.upToInr60": {
+      "sourceSha256": "22a8bbca31eb599c6c69a46ef731abd6ce65eb032da0d14647d6d111304ce0eb",
+      "text": "Har minute INR 60 tak",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.upright": {
+      "sourceSha256": "501808a8c753e03f15d8acd2b16dc1c21a23e186a9df636abe458c8b67068ed8",
+      "text": "Seedha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.usefulDailyGuidance": {
+      "sourceSha256": "60fc3e94b1e2a9dbcba82d8452dc0aa4dacb3e078f796830746cfcdd8912975d",
+      "text": "Rozmarra ke liye upyogi margdarshan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.usefulDailyGuidanceCopy": {
+      "sourceSha256": "9ea905132a3e7f3d86d8685a1239dc746db11e2798636585b501d077a9afe699",
+      "text": "Hamaara lakshya jyotish ko aasaan, interactive aur rozmarra ke margdarshan ke liye upyogi banaana hai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.vedic": {
+      "sourceSha256": "f767441b894bbdc2cdf65f142c87943a1ff0ddf42362fa7cd5bdc20141b9225b",
+      "text": "Vaidik",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.vedicAdvisor": {
+      "sourceSha256": "bea4005caf2371e25af21a4af6944a5cc7c9ad6c3e8baa8fa4494863af86b341",
+      "text": "Vedic jyotish salaahkaar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.verifiedGuides": {
+      "sourceSha256": "5f2b0f175d7bb538092cf998af4b5868cb4dcb575b5ac63c76de9eb7c88e6aa5",
+      "text": "Manzoor maargdarshak",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.vipUnlocked": {
+      "sourceSha256": "fc97d65ebd5d3629df33ff063427aa7aafcdb112c1c586dd363c0c12a259071a",
+      "text": "VIP access khul gaya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.voice": {
+      "sourceSha256": "87bf2bc08589f0bd4a078db145c34ad5e14b8fda53c3ae65b78601294913df95",
+      "text": "Awaaz se",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.weekly": {
+      "sourceSha256": "2975132481a7a6957cfa95055d04e706f21f1a613f448d0a17463f2eacca4636",
+      "text": "Har hafte",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.yellowSapphire": {
+      "sourceSha256": "659ba3378930884d442d14fe7aded18a4d61ecd0d62a193002cd583e18433cab",
+      "text": "Peela pukhraj",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.yogaAnalysis": {
+      "sourceSha256": "afb1ead48cffe26df958d36eb036f5d7d0817e4c1f7a5d35ce4d452f3daf6630",
+      "text": "Yog ki vyakhya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "dictionary.yogasDoshas": {
+      "sourceSha256": "14ca9c109eff0bcdc3a451d5e3524d278b4caf686d1f922b3716fb1186567355",
+      "text": "Yog aur dosh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.consultation.reference": {
+      "sourceSha256": "d0ace695147434c7ec21cb35c45c164594c41ad559b818d84c8dd8fa709e5e7c",
+      "text": "Booking ka reference",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "email.supportReply.privacy": {
+      "sourceSha256": "7b6880f0e4e3a89437fa14e57849a867e5ac0c3480309cc4eea7f93e41b161a9",
+      "text": "Is notification mein private ticket ke messages, janm vivaran, OTPs ya passwords shaamil nahi hote.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "expert.operations.assigned": {
+      "sourceSha256": "118529a520f2d1ee680a277d33bd2f8b76ef325cb4400c749c57807608cca42b",
+      "text": "Niyukt visheshagya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "expert.operations.due": {
+      "sourceSha256": "2e21938987467415046945be0333548f46d5b59e6e9209d51ca8c3f3daa0d842",
+      "text": "Aakhri samay (Bharatiya maanak samay)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "expert.operations.expertPaise": {
+      "sourceSha256": "d5752e4abf9cc01b4960a2e636d3bf3d125550c5effbc9eb871e68cbddca9fed",
+      "text": "Visheshagya ki tay fees (paise mein)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "expert.operations.language": {
+      "sourceSha256": "99cdda6b204f1a781943ac40f376b17bcdc0d9ca5ab190b8260aa823e1664e3b",
+      "text": "Jawaab ki bhasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "expert.operations.payable": {
+      "sourceSha256": "cd4c829345405747c429ae63a25bc3b3f5e497d0361b7a0783a052d6fac57426",
+      "text": "Dey rakam",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "expert.operations.practitioner": {
+      "sourceSha256": "4a874252450bad9709276ba6cc128f2ff55c325eb97b715b6c5cdd439b563940",
+      "text": "Manzoor jyotishi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "expert.operations.quote": {
+      "sourceSha256": "86d610ef8c53f2e37f6f190911f8fcd186e7de3ff0fb5eb9e6a789c80e1f830f",
+      "text": "Customer ke liye quote",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "expert.operations.reference": {
+      "sourceSha256": "32437d8c39630e79548e464133c822d860e701f520e475ee0cd88b8f79df19df",
+      "text": "Satyapit settlement ka reference",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "expert.operations.settled": {
+      "sourceSha256": "cc9bec8d2f506b8ec6b679c33495f0848e57bcdda08c7ecca3ae950b5b5f724a",
+      "text": "Niptaara ho gaya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "expert.operations.settlement": {
+      "sourceSha256": "711b5c6af51719b7fdbb63dcdaac05e3c50b79221ab1cf228d7eb79f3c3ab1cb",
+      "text": "Niptaara",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "learning.customer.modules": {
+      "sourceSha256": "b5fff5637d0a1a8f3ba49cd9540341003e6b0e04b01b31ffbbb1551ac26677ba",
+      "text": "Course ke modules",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.accountExplore.1c1ee047623af3e8177e3f7a97e20d935c357782cc8c6db9bdbdb530118ebc7e": {
+      "sourceSha256": "1c1ee047623af3e8177e3f7a97e20d935c357782cc8c6db9bdbdb530118ebc7e",
+      "text": "Grah",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.accountExplore.632e1c5839411a1009ef268e992c4b183cb1d5381b198eac0f8323213a61ed82": {
+      "sourceSha256": "632e1c5839411a1009ef268e992c4b183cb1d5381b198eac0f8323213a61ed82",
+      "text": "Bhugtan ka vivaran",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.accountExplore.732863fa5c6125a201487a2f52e400a2f29a8c9548512fc84c35da1aef3d710d": {
+      "sourceSha256": "732863fa5c6125a201487a2f52e400a2f29a8c9548512fc84c35da1aef3d710d",
+      "text": "Kaam aur career",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.accountExplore.7c4a7d6e5a59a986955bfbc2b3bcce79a39398766506dcd02d146049f0c262df": {
+      "sourceSha256": "7c4a7d6e5a59a986955bfbc2b3bcce79a39398766506dcd02d146049f0c262df",
+      "text": "Save kiya hua record",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.accountExplore.d1eae6bed5c4471d385a194f7bb7d1c13a9ff801a68a5f2526eec7bddb095c60": {
+      "sourceSha256": "d1eae6bed5c4471d385a194f7bb7d1c13a9ff801a68a5f2526eec7bddb095c60",
+      "text": "Tracking ka vivaran:",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.accountExplore.d5d0a30b517e3beab07609d7e54c378db5e15066f22280af453f587f7eec7474": {
+      "sourceSha256": "d5d0a30b517e3beab07609d7e54c378db5e15066f22280af453f587f7eec7474",
+      "text": "Calendar ki jaankari",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.accountExplore.f2e46531202ad1f237947834b4d654e657c5cf60c70ae03cba1df026422a5825": {
+      "sourceSha256": "f2e46531202ad1f237947834b4d654e657c5cf60c70ae03cba1df026422a5825",
+      "text": "Mulaakaatein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.brand": {
+      "sourceSha256": "f9f4e6d606a4df349bedbbcf2727fd56e9db8f3bd6ccbe9d158d6a55088216fa",
+      "text": "NAKSHARIX  •  AAPKA JYOTISH SAATHI",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.footer": {
+      "sourceSha256": "64bdb612d3f93b9697a83980a781a51bbfdc2ea57658f0bf1ab75eca04ca9f8f",
+      "text": "NAKSHARIX  ·  BHAROSE KE SAATH DEKHEIN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.home": {
+      "sourceSha256": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+      "text": "Mukhya panna",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.pujaCal": {
+      "sourceSha256": "c46429f14829b184e35cefa72db98600c03de8c03880db843a6b8d6a15966141",
+      "text": "Puja ka calendar",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.rashifal": {
+      "sourceSha256": "e728c063613bfd49edaebb2e29ae14d4ef8d32bbf60598826c503e0f910d95f8",
+      "text": "Rashi ka phal",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "notice.customer.connectionTitle": {
+      "sourceSha256": "acabd66a5a2171f52eb13579b22234cecca2ac1760ff7a586a4cc64a71f7e1de",
+      "text": "Connection mein dikkat",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "notice.customer.paymentPending": {
+      "sourceSha256": "064a61975b4db7c9e65f3c5293f15e4d50403ecd57ef2508e2141a8597a7589f",
+      "text": "Payment ki pushti baaki hai",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.customer.available": {
+      "sourceSha256": "7aad0ecd2049a2c021ac248c472076e1bb262b838e5aebdb3a498516e78b2d4f",
+      "text": "Uplabdh packages",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.customer.history": {
+      "sourceSha256": "095c685e1eff49ad8bb101387fdd922f60ff871c7691563c27b5168850684757",
+      "text": "Pichhle payments ka record",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.customer.question": {
+      "sourceSha256": "d808029347a69f33dd241e44e7aa717942502b60c0d125f9fd7af1c1cb8bc59f",
+      "text": "Vichaar ke liye vaikalpik sawaal",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.customer.refund": {
+      "sourceSha256": "d4c69dd8b37d3b4401f7b4170a5a3ab6cf0a3e2869b156ad7b5dba8a19acb31c",
+      "text": "Paise wapas karne ki policy",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.item.business-name": {
+      "sourceSha256": "dfbfae89cdeb357bd9f58a4897ea3163d439182f8a6e93af26fa7257ddec00ff",
+      "text": "Business ke naamon ki tulna",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.item.career-report": {
+      "sourceSha256": "f98ac82c6364ee4275cb32fa4e3ebbf78980a37019df521de1c4451ba9d610f6",
+      "text": "Career ki report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.item.couple-kundli": {
+      "sourceSha256": "0161b3739abc85704b61971c9c08056673eac6f788c6fed033a305f91a21d39d",
+      "text": "Jodi ka mel",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.item.marriage-workbook": {
+      "sourceSha256": "7c90aadebd0dd52a19f1aaab4b158883429bb3a2b1e6fdfa0d51c5f48a40987d",
+      "text": "Vivaah ki yojana banaane ki workbook (Angrezi)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.item.premium-kundli": {
+      "sourceSha256": "593322f999eec4276f7e6754ab54a761396502794a749e72b0305642e9924a3e",
+      "text": "Premium Janm Kundli",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.item.reference-calendar-2027": {
+      "sourceSha256": "07767b8fffb02cc30f264425cea1a64ac4d2a06063c3e0925be145c01afb3c7e",
+      "text": "2027 ka reference calendar (Angrezi)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.item.study-workbook": {
+      "sourceSha256": "a3a0b2a8e2f4dfa1fbecf54cbe508de8ecb0dcd6e8125e29678b227229139b86",
+      "text": "Padhai ki workbook (Angrezi)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.item.wealth-report": {
+      "sourceSha256": "f6c468ad242c683594ab3805647b2f353e05ae9ec81f8669d6f59f8094ae6a5c",
+      "text": "Dhan-sampatti ki report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.item.yearly-horoscope-report": {
+      "sourceSha256": "755bdf4a5cc3715407e19d8e0e2b1554457685662c27363c2a79514dd13e6609",
+      "text": "Baarah mahine ki report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "package.status.PAID": {
+      "sourceSha256": "ca33e4411cdba20a27effd0b0661e313ccafeeac067e80ca12b69bed85d66639",
+      "text": "Satyapit kharid",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.customer.adminTitle": {
+      "sourceSha256": "84034d7352d0fea6df95113eae599fd38a175ea09b160dc46c67ee2bff05c503",
+      "text": "Admin ke liye testing mode",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.customer.feeAmount": {
+      "sourceSha256": "407508abcd34c965381cff61289ca0b4891a9ae158926d03e9ca87d8906a6d30",
+      "text": "Platform par samanvay ka shulk ₹1,100",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.customer.history": {
+      "sourceSha256": "d4c7bc94c3af4d4f11f9ce480927a30c0758f1f5f18d38b25f19bc1ac36ed6a0",
+      "text": "Pichhle payments ka record",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.customer.receipt": {
+      "sourceSha256": "f22d234657f4b33edd789fefb481ee769c49fda4ae4b7be6692be6580e229a86",
+      "text": "Payment ki raseed",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.customer.verifiedPayment": {
+      "sourceSha256": "17926b0367ccdb497789f51225af2dde58fc6e9688e620c51fe2316720fcf4a9",
+      "text": "Satyapit payment",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.purpose.AI_CREDITS": {
+      "sourceSha256": "1c1bccd662604a822cd40bc74933595b04af530cadc2d8b45ac6b50b64c4b01f",
+      "text": "AI jawaab ke credits",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.purpose.AI_MEMBERSHIP": {
+      "sourceSha256": "3d3f4dacb7f61129a518dd2b8863b99df463fb46bf7ed9755b6600be837001af",
+      "text": "AI ki membership",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.purpose.DIGITAL_PACKAGE": {
+      "sourceSha256": "1a29215ba0dbc64707f0256cc85e077fba05e3ca5d467e27e2bcd16d2a5ddf00",
+      "text": "Digital seva package",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.purpose.EXPERT_SERVICE": {
+      "sourceSha256": "7a694b73a9306e9e51e3ade370d77b42bdaf50b7affb6deec8cae39e146864e2",
+      "text": "Visheshagya ki seva",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.purpose.KUNDLI_REPORT": {
+      "sourceSha256": "038738abd160f34158fd24f30350a369858c8a10bf2123a6babd9bfd1612a8fb",
+      "text": "Kundli ki report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.purpose.MATCH_REPORT": {
+      "sourceSha256": "a2497bc7063c3b79e9ef50f0be736f54ba9465ce5a2c60e6558538d34612d4e2",
+      "text": "Milan ki report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.purpose.PUJA_BOOKING": {
+      "sourceSha256": "0a0c61e1af5e0f515df8320087bd41973683e259b25aecfeb3f0ca77090a5bc4",
+      "text": "Puja ki booking",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.purpose.SHOP_ORDER": {
+      "sourceSha256": "f7a46b4a70bca80ffc6f994647b61835fa3d278f4556d2b7fe08f39ceb5e766b",
+      "text": "Shop ka order",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.purpose.SUBSCRIPTION": {
+      "sourceSha256": "4999c6c6c7badf456f5b0053b09a2076bdb2391a09ab10c9064a680f8f9a0b30",
+      "text": "Sadasyata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.purpose.WALLET_TOPUP": {
+      "sourceSha256": "ce8125a7fac29a13cc45fa75ee991e6c4ef6d389c4081461fd607a10d52a3569",
+      "text": "Wallet mein rakam jodein",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.purpose.YEARLY_REPORT": {
+      "sourceSha256": "fface22cef37e20101afe654e56ee0e46d8c639dbff4a459579a77cf5a766fa5",
+      "text": "Saalaana report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "payment.state.ADMIN_BYPASS": {
+      "sourceSha256": "7d5ff6d5f0139bf310e1d83392c3ecd76532a5af2b277f6c0e6a28eadd4b1128",
+      "text": "Admin ke liye payment bypass",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.sarvashtakavarga": {
+      "sourceSha256": "1ea11c6b7445e55d233009f1f2d47b8f430aed0ed01b57087fbca303e5bda080",
+      "text": "Sarvaashtakvarg",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "pdf.kundliClient.varshphal": {
+      "sourceSha256": "02705ee29d34706377a28f3cc6cc9fd94baa240666a58536870500b9cd1163f7",
+      "text": "Varshphal ki Kundli",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.0c5f45f1632555e71d00684d2558e332": {
+      "sourceSha256": "0c5f45f1632555e71d00684d2558e332c0750d2b29399a5027109380d185c5e6",
+      "text": "Grih Pravesh ki Puja",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.212fbefc120c06800be2555aa992aaba": {
+      "sourceSha256": "212fbefc120c06800be2555aa992aaba6490ba1dab54f1b0a68a6549abebd7bb",
+      "text": "Kundli banaane ka tool",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.36d81c2379c2322571bc5003681665ae": {
+      "sourceSha256": "36d81c2379c2322571bc5003681665ae185eac59be8415f511b24f61ed6bda64",
+      "text": "Paise wapas karne ki policy",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.394bd3755e5a8337999233d7922f863d": {
+      "sourceSha256": "394bd3755e5a8337999233d7922f863d4d56bc7e14661c73c56b4fda55fc5e25",
+      "text": "Kavach ya combo",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.486f2cd0b2db33816713b8ca66a3e0b7": {
+      "sourceSha256": "486f2cd0b2db33816713b8ca66a3e0b7130478a9cff8489ef1200ade12dff0d0",
+      "text": "Shiksha mein sahyog",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.506ff394621596dd88138642eddfc1e4": {
+      "sourceSha256": "506ff394621596dd88138642eddfc1e41833b3ae92d95e5c77c94327098abd9a",
+      "text": "Nijta ki policy",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.533a6e1f57371315f813d9aba5b8c3fe": {
+      "sourceSha256": "533a6e1f57371315f813d9aba5b8c3fea1db74a73c13c3342751acc1040e6d48",
+      "text": "Navgrah shaanti",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.5367ad5eab868c7ef2719a6f525fede8": {
+      "sourceSha256": "5367ad5eab868c7ef2719a6f525fede8642f70507f352be1dc8b2f51ecec062b",
+      "text": "Manglik aur Kaal Sarp ki report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.53f2db73da7820bd72d5bbece298c740": {
+      "sourceSha256": "53f2db73da7820bd72d5bbece298c740ea65346c06049a28d6f9b9c2966c7854",
+      "text": "Premium report vikalp",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.5cefd025af52001c64d8a8c4c19e8076": {
+      "sourceSha256": "5cefd025af52001c64d8a8c4c19e8076905e7c0eb06c2b03d4e078f27f579772",
+      "text": "Surakshit online payment",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.604dce445e326d952308addc99bd3d0e": {
+      "sourceSha256": "604dce445e326d952308addc99bd3d0e3ffb0ed9a455e4aa0190641fc5facccc",
+      "text": "Sevaen",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.6f462328cd8b52ad5afab61da1f75f05": {
+      "sourceSha256": "6f462328cd8b52ad5afab61da1f75f0597f0ece67da0680d1794fc2c40cd4a0c",
+      "text": "Bachche ke naam ki report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.76363a64dcfacd31159fcae8c7f865fd": {
+      "sourceSha256": "76363a64dcfacd31159fcae8c7f865fd9e5c711dede70472fcb2e58ad35c6a12",
+      "text": "Footer mein navigation",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.783bbc32890fd4e2925a7841635da4d5": {
+      "sourceSha256": "783bbc32890fd4e2925a7841635da4d501b7772996291dbc4f4729fbd4c65f94",
+      "text": "Delivery ki policy",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.a10e445d0641355d072a73835ac73886": {
+      "sourceSha256": "a10e445d0641355d072a73835ac73886df70016170e28d4670434b42c8155b89",
+      "text": "Dhan Yog ka bracelet",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.a9a8bed2fc5b6067cd4966fb9c0131d2": {
+      "sourceSha256": "a9a8bed2fc5b6067cd4966fb9c0131d2ad4618a0f9c6041a55e72ccdeeb1fcd5",
+      "text": "Haath ke bracelets",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.c0c6fdc14f69ff0ff366fdd623ae47bb": {
+      "sourceSha256": "c0c6fdc14f69ff0ff366fdd623ae47bb36b58b2383d82f41229c268dc7645b28",
+      "text": "Tasveeron ke credits",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.dbc468a14b601d5d9240aeb72b9fcd2f": {
+      "sourceSha256": "dbc468a14b601d5d9240aeb72b9fcd2f8aed2f4e30932876edf8d16ec313846b",
+      "text": "Aksar poochhe jaane waale sawaal",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.e4a6f00db362c816cb8c9c0303fce1da": {
+      "sourceSha256": "e4a6f00db362c816cb8c9c0303fce1dac5a80ad8bc60f7882fcf63c0dd89bc82",
+      "text": "Career ki report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.e57fb1366b3a9a95e4f997c1a45af0e0": {
+      "sourceSha256": "e57fb1366b3a9a95e4f997c1a45af0e043ed411414a7c8dfebfe15d09fd5c3c7",
+      "text": "Rahu Ketu ki report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.e85b7b820bb036b88afe7372188766a2": {
+      "sourceSha256": "e85b7b820bb036b88afe7372188766a21b6c98628a821d7df74c2955c5082a9f",
+      "text": "2027 ke grahan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.ea93d6a262ecb87a9fa4d09edbd7654c": {
+      "sourceSha256": "ea93d6a262ecb87a9fa4d09edbd7654c046597936a8e235fc3949eb01775ff99",
+      "text": "Kaam ke tools",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.ed9572a53d30236ee6b330fd2a3dde0f": {
+      "sourceSha256": "ed9572a53d30236ee6b330fd2a3dde0f0586f8f52d4b68336b49fd4d4e17f74e",
+      "text": "Saadhe Saati ki report",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.f2fbfed4cfb20d4be309b5ffe1cfd5ad": {
+      "sourceSha256": "f2fbfed4cfb20d4be309b5ffe1cfd5adbc4c412723cfd5c05da3a605c190d3fb",
+      "text": "Maha Lakshmi ki Puja",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.f9b62a173e0512cea74a0fa9e4279119": {
+      "sourceSha256": "f9b62a173e0512cea74a0fa9e427911930bdb3dffbbfaa106be5db37ec990f22",
+      "text": "2027 ka Kumbh Mela",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "public.fb4ec205f14bb493217332ef068ae182": {
+      "sourceSha256": "fb4ec205f14bb493217332ef068ae182ed0005d221af0ae2d407e68b957caf50",
+      "text": "Rudraksha ki mala",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "support.workspace.CLOSED": {
+      "sourceSha256": "c21ead0614e7e1b70edb3759e1d19ca1e12e6036980d10bfb73052fb1a018efa",
+      "text": "Band",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "support.workspace.HIGH": {
+      "sourceSha256": "c4ebc6d4a5832cd9415f906ad03661110c705a72381c8b8b145761d02e2dd23a",
+      "text": "Zyada",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "support.workspace.NORMAL": {
+      "sourceSha256": "a7248eeb45eb1ce247f81693283e22e8b39e8a50890cecd22d02e75025547d90",
+      "text": "Saamaanya",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "support.workspace.conversation": {
+      "sourceSha256": "ba94aa24cafd08fde9c1a7e7507f7ebde2fe6b6893798527d84292529b749962",
+      "text": "Sahayata ki baatcheet",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "support.workspace.details": {
+      "sourceSha256": "45989de49fb7f66dfe17a8fc26f3a02c7abcd74f7e8e6cf9f39fa0e3775780df",
+      "text": "Vivaran",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "support.workspace.priority": {
+      "sourceSha256": "d60dbba079223254d4c49c230a515bc107a997e69f811365da2387f8557b9cec",
+      "text": "Prathmikta",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "support.workspace.privacy": {
+      "sourceSha256": "8889c28fbf61dbf2df952b71648d6f52f5d7a7f1db9356d8a541a0c1e26ef200",
+      "text": "Support tickets sirf aapke account aur adhikrit staff ko dikhte hain. Passwords, OTPs ya card ka vivaran kabhi shaamil na karein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "support.workspace.replyHint": {
+      "sourceSha256": "0542cb8a029a378165132ec8bcc58b0c959e02d47a22f15a6122dbb1d5997132",
+      "text": "Jawaab mein passwords, OTPs ya card ka vivaran na dein.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "support.workspace.staff": {
+      "sourceSha256": "2204ab7038b3bcc50e8b4c37973e111158dc5b0e69bf5101c9c008406c9c27d1",
+      "text": "Naksharix ki sahayata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "support.workspace.subject": {
+      "sourceSha256": "68971283841aecdf1da48428849b3b33164ec5c41d0f3c4d6cea624db5aff8f2",
+      "text": "Vishay",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

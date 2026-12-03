@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "locale": "uz",
+  "corpusSha256": "ef180878c8c092cf5dd4685c87794b9a3e45e1556d607203fae23b22c690519d",
+  "sourceCommit": "25a9422b7c3d1da045c7655337c3b036f2275ba3",
+  "method": "Project-authored source-bound meaning corrections for private native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.signIn": {
+      "sourceSha256": "41eae53d2575e7972865b16afea358b0c221c1064e5f0eec2bb30c8b09194d60",
+      "text": "Seansingiz muddati tugagan bo‘lishi mumkin. Qayta kiring. To‘lov qilishdan oldin to‘lovlar tarixini tekshiring.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.request.interrupted": {
+      "sourceSha256": "881082560d992145ca6cdb4bc1af30bbb494f84daf28cebff45f6860e55fbf24",
+      "text": "Aloqa uzildi. To‘lovlar tarixini tekshiring. Qayta to‘lamang.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

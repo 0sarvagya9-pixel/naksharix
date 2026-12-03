@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "locale": "fj",
+  "sourceCommit": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "method": "Two government forms in Fijian identify the birth-date label. The clock label is a project-authored compound using the dictionary time term. The prior repeated faith/belief word is unrelated to either field.",
+  "entries": {
+    "pdf.kundliServer.dob": {
+      "sourceSha256": "fdc739f52650c2c8fb5ab996614aeadbeb8f1907d35b43457309b2e74163be37",
+      "text": "Tikinisiga ni sucu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.immigration.govt.nz/assets/inz/documents/other-resources/pac-registration-guide-for-fiji-fijian.pdf",
+        "https://www.palmscheme.gov.au/sites/default/files/2025-04/Understanding%20your%20offer%20of%20employment%20-%20Fijian.pdf",
+        "https://device.report/m/a80ff6f410b5cb38209fcf5d82e53b895363709a2ba7b49a98b60c9f963961a5"
+      ]
+    },
+    "pdf.kundliServer.tob": {
+      "sourceSha256": "bafda9ba386b75336e4ec4bed88af945e9185bd740ab9e18edf99940a9073986",
+      "text": "Gauna ni sucu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "references": [
+        "https://www.immigration.govt.nz/assets/inz/documents/other-resources/pac-registration-guide-for-fiji-fijian.pdf",
+        "https://www.palmscheme.gov.au/sites/default/files/2025-04/Understanding%20your%20offer%20of%20employment%20-%20Fijian.pdf",
+        "https://device.report/m/a80ff6f410b5cb38209fcf5d82e53b895363709a2ba7b49a98b60c9f963961a5"
+      ]
+    }
+  }
+}

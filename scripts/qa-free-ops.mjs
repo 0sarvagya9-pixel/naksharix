@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { checkPublicEndpoints } from "./ops/check-public-endpoints.mjs";
 
 const read = path => readFileSync(path, "utf8");
@@ -21,7 +24,7 @@ const fakeFetch = async url => {
   if (path === "/sitemap.xml") return healthy(sitemap);
   if (path === "/shop") return healthy("<html><body>Spiritual Catalogue Add to cart</body></html>");
   if (path === "/pujas") return healthy(pausedPuja);
-  if (path === "/reports") return healthy("<html><body>Premium Astrology Reports 15 clearly priced personalized reports</body></html>");
+  if (path === "/reports") return healthy("<html><body>Premium Astrology Reports Compare 15 personalized report topics</body></html>");
   return healthy("<html><body>"+("Naksharix authentic educational content ".repeat(35))+"</body></html>");
 };
 const paused = await checkPublicEndpoints(fakeFetch);
@@ -98,9 +101,39 @@ for(const required of ["schedule:","workflow_dispatch:","issues: write","gh issu
   assert.ok(workflow.includes(required), "Monitor missing: "+required);
 // The independent GitHub age export must fail closed without its protected
 // inputs, and must not run on a schedule until those inputs exist.
-for(const required of ["workflow_dispatch:","secrets.BACKUP_DATABASE_URL","vars.BACKUP_AGE_RECIPIENT","postgres:17-alpine","age -r","retention-days: 7","if-no-files-found: error","set -euo pipefail"])
+for(const required of ["workflow_dispatch:","secrets.BACKUP_DATABASE_URL","vars.BACKUP_AGE_RECIPIENT","node scripts/ops/stream-postgres-backup.mjs","age -r","retention-days: 7","if-no-files-found: error","set -euo pipefail"])
   assert.ok(backup.includes(required),"Manual encrypted-backup guard missing: "+required);
 assert.ok(!backup.includes("  schedule:"),"Unconfigured independent encrypted export must not run on a schedule");
+
+const fakeDocker = mkdtempSync(path.join(tmpdir(), "naksharix-dump-"));
+try {
+  writeFileSync(path.join(fakeDocker, "docker"), [
+    "#!/bin/sh",
+    "set -eu",
+    'case "$*" in *fixture-user*|*fixture-secret*|*postgresql://*|*--dbname*) exit 1;; esac',
+    'case "$*" in *"postgres:17-alpine pg_dump --no-password"*) ;; *) exit 2;; esac',
+    'test -z "${BACKUP_DATABASE_URL:-}${BACKUP_AGE_RECIPIENT:-}"',
+    'test "$PGUSER" = fixture-user && test "$PGPASSWORD" = "fixture-secret@2026"',
+    'test "$PGHOST" = fixture.invalid && test "$PGPORT" = 5543 && test "$PGDATABASE" = "test db"',
+    'test "$PGSSLMODE" = verify-full && test "$PGSSLROOTCERT" = system && test "$PGCHANNELBINDING" = require',
+    'test "$PGOPTIONS" = "-c default_transaction_read_only=on"',
+    'printf fixture-dump',
+  ].join("\n"), { mode: 0o700 });
+  const runExport = value => spawnSync(process.execPath, ["scripts/ops/stream-postgres-backup.mjs"], {
+    encoding: "utf8", env: { PATH: fakeDocker, BACKUP_DATABASE_URL: value, BACKUP_AGE_RECIPIENT: "fixture-recipient" },
+  });
+  const result = runExport("postgresql://fixture-user:fixture-secret%402026@fixture.invalid:5543/test%20db?sslmode=disable&channel_binding=require");
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout, "fixture-dump");
+  assert.equal(result.stderr, "");
+  const bad = runExport("fixture-secret-malformed-uri");
+  assert.equal(bad.status, 1);
+  assert.equal(bad.stdout, "");
+  assert.doesNotMatch(bad.stderr, /fixture-secret/);
+} finally {
+  rmSync(fakeDocker, { recursive: true, force: true });
+}
+
 // GitHub's default-branch job now checks an actual encrypted, private
 // clean-room recovery receipt and reuses the existing backup incident.
 const recoveryWatch=read(".github/workflows/encrypted-recovery-watch.yml");

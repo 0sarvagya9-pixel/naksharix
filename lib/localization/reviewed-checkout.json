@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "status": "NO_REVIEW_RECEIPTS",
+  "releaseAuthorized": false,
+  "corpusSha256": null,
+  "sourceHashes": {},
+  "packs": {},
+  "receipts": [],
+  "withheldIncompleteLocales": []
+}

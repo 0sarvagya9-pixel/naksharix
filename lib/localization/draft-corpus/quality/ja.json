@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "locale": "ja",
+  "corpusSha256": "e5dc7c7160ae22c739c0582b7abc05979fe6caf5d80fedcef1f9ba11299ace60",
+  "sourceCommit": "fc703e8eaacfc83048b81d01c9d63d99fa2a092c",
+  "method": "Source-bound AI editor corrections and independently attested sign names for native review",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "entries": {
+    "report.request.verifiedIntro": {
+      "sourceSha256": "c3cfec1d79698fac06759e52ce30601055f3be2ec4c5019626f4d4cb23659657",
+      "text": "お支払いが確認されました。有料レポートを申し込むには、正確な出生情報を入力して送信してください。",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.pujaStatus.REJECTED": {
+      "sourceSha256": "d93d06de8a7558055a54c424c1793e5a83033e4f6308a75b4c053c5152fe51dd",
+      "text": "このプージャのお申し込みは受け付けられませんでした。新たなお支払いは必要ありません。お困りの場合はサポートにお問い合わせください。",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.delivery.verifyEmail": {
+      "sourceSha256": "2567263b7074eaf79b94dc36d4349133aca18c047aba330c55a33d3d634133f4",
+      "text": "レポートのリンクを受け取るには、登録済みアカウントのメールアドレスを認証してください。配信が遅れている場合は、申込番号を添えて care@naksharix.com までご連絡ください。追加のお支払いは必要ありません。",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

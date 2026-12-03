@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "locale": "bho",
+  "corpusSha256": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "sourceCommit": "2671cedd5cf3b3a00c04fac36ef154f9843dc135",
+  "method": "Direct native Gregorian calendar or name fields in CLDR 48. Exact source-bound candidate agrees with ICU 78.3 standalone use, after Unicode normalization and case folding.",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "sourceEvidence": {
+    "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+    "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+    "license": "Unicode-3.0",
+    "member": "common/main/bho.xml",
+    "memberSha256": "697b46674fb9a36cc32c63f6abe10d80d73ea6799e95a401d23777bbfd70d669",
+    "selectorsByEnglish": {
+      "sunday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='sun']",
+      "monday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='mon']",
+      "tuesday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='tue']",
+      "wednesday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='wed']",
+      "friday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='fri']",
+      "saturday": "./dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='sat']",
+      "india": "./localeDisplayNames/territories/territory[@type='IN']"
+    },
+    "matchingWikidataLabelsOrAliases": {
+      "india": {
+        "entity": "Q668",
+        "revision": 2576847320,
+        "matchingFields": [
+          "labels"
+        ]
+      }
+    },
+    "wikidataLicense": "CC0-1.0"
+  },
+  "entries": {
+    "mobile.shell.labelSunday": {
+      "sourceSha256": "873fef760e5d001ba0a843bf1846713fd92538699f323ef00d51f97a2ad2756c",
+      "text": "रबीबार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelMonday": {
+      "sourceSha256": "6a00dfc1dc867e8454c2c8856e1512d9bf02a76710e3411c0972aec886c76c61",
+      "text": "सोमबार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelTuesday": {
+      "sourceSha256": "7d8af1de1262f150187d5938bf649d6c35726970685f916d1ec6392a801b9762",
+      "text": "मंगलबार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelWednesday": {
+      "sourceSha256": "c0a6cc829cd08735294765c75938a7da2b0f222d52e98bff13cb237cd99deaac",
+      "text": "बुधबार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelFriday": {
+      "sourceSha256": "e21f3f372a46d4be7b49f6809fc91baefeadae004af06485518e124a142c0271",
+      "text": "शुक्रबार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelSaturday": {
+      "sourceSha256": "dbe35c7363c2f7ec747b902fb240907fc58ae00b98f107be2d4c7b9cd7f6226e",
+      "text": "सनीचर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "mobile.shell.labelIndia": {
+      "sourceSha256": "abd149214539d9f222d25de6358735b9fa0efd3956f66102b2c119ae2d9f6348",
+      "text": "भारत",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

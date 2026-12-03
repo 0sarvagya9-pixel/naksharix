@@ -1,4 +1,5 @@
 import {Alert,Image,Linking,Pressable,ScrollView,StyleSheet,Text,View} from "react-native";
+import {useAppLanguage} from "../ui/language";
 import {colors,sharedStyles as S} from "../ui/theme";
 import {webUrl} from "../config/env";
 import type {AppTab} from "../navigation/tabs";
@@ -16,52 +17,53 @@ const links=[
   {label:"AI Astrologer",path:"/ai-astrologer"},
   {label:"Puja calendar",path:"/puja-calendar"}
 ];
-function open(path:string){
-  Linking.openURL(webUrl(path)).catch(()=>Alert.alert("Link unavailable","Could not open the official Naksharix website."));
+function open(path:string, text: (value: string) => string){
+  Linking.openURL(webUrl(path)).catch(()=>Alert.alert(text("Link unavailable"),text("Could not open the official Naksharix website.")));
 }
 
 export function HomeScreen({onNavigate}:Props){
+  const { text } = useAppLanguage();
   return <ScrollView contentContainerStyle={S.scroll} showsVerticalScrollIndicator={false}>
     <View style={styles.hero}>
       <View style={styles.heroHeader}>
         <View style={{flex:1}}>
-          <Text style={styles.heroEyebrow}>NAKSHARIX  •  YOUR COSMIC COMPANION</Text>
-          <Text style={styles.heroTitle}>Ancient wisdom.{"\n"}A modern journey.</Text>
+          <Text style={styles.heroEyebrow}>{text("NAKSHARIX  •  YOUR COSMIC COMPANION")}</Text>
+          <Text style={styles.heroTitle}>{text("Ancient wisdom.")}{"\n"}{text("A modern journey.")}</Text>
         </View>
-        <Image source={require("../../assets/icon.png")} style={styles.logo} accessibilityLabel="Naksharix brand mark"/>
+        <Image source={require("../../assets/icon.png")} style={styles.logo} accessibilityLabel={text("Naksharix brand mark")}/>
       </View>
-      <Text style={styles.heroText}>Horoscope, Panchang and traditional tools—beautifully designed for your phone.</Text>
+      <Text style={styles.heroText}>{text("Horoscope, Panchang and traditional tools—beautifully designed for your phone.")}</Text>
       <Pressable style={styles.heroButton} accessibilityRole="button" onPress={()=>onNavigate("horoscope")}>
-        <Text style={styles.heroButtonText}>Explore your zodiac  →</Text>
+        <Text style={styles.heroButtonText}>{text("Explore your zodiac  →")}</Text>
       </Pressable>
-      <Text style={styles.heroBadge}>✧  NO ACCOUNT NEEDED FOR FREE TOOLS</Text>
+      <Text style={styles.heroBadge}>{text("✧  NO ACCOUNT NEEDED FOR FREE TOOLS")}</Text>
     </View>
     <View style={styles.headingRow}>
-      <Text style={S.sectionTitle}>Your daily essentials</Text>
-      <Text style={styles.smallGold}>DISCOVER</Text>
+      <Text style={S.sectionTitle}>{text("Your daily essentials")}</Text>
+      <Text style={styles.smallGold}>{text("DISCOVER")}</Text>
     </View>
     <View style={styles.grid}>
       {tiles.map(tile=><Pressable key={tile.title} style={styles.tile} accessibilityRole="button"
-        accessibilityLabel={tile.title} onPress={()=>onNavigate(tile.target)}>
+        accessibilityLabel={text(tile.title)} onPress={()=>onNavigate(tile.target)}>
         <Text style={styles.tileIcon}>{tile.icon}</Text>
-        <Text style={S.cardTitle}>{tile.title}</Text>
-        <Text style={S.cardText}>{tile.description}</Text>
-        <Text style={styles.arrow}>Explore  →</Text>
+        <Text style={S.cardTitle}>{text(tile.title)}</Text>
+        <Text style={S.cardText}>{text(tile.description)}</Text>
+        <Text style={styles.arrow}>{text("Explore  →")}</Text>
       </Pressable>)}
     </View>
-    <Text style={S.sectionTitle}>More from Naksharix</Text>
-    <Text style={S.subtitle}>Connected experiences open on the official secure website.</Text>
+    <Text style={S.sectionTitle}>{text("More from Naksharix")}</Text>
+    <Text style={S.subtitle}>{text("Connected experiences open on the official secure website.")}</Text>
     <View style={styles.links}>
-      {links.map(item=><Pressable key={item.path} style={styles.linkRow} onPress={()=>open(item.path)}
+      {links.map(item=><Pressable key={item.path} style={styles.linkRow} onPress={()=>open(item.path,text)}
         accessibilityRole="link">
-        <Text style={styles.linkText}>{item.label}</Text><Text style={styles.linkArrow}>↗</Text>
+        <Text style={styles.linkText}>{text(item.label)}</Text><Text style={styles.linkArrow}>↗</Text>
       </Pressable>)}
     </View>
     <View style={S.card}>
-      <Text style={S.cardTitle}>Trust and transparency</Text>
-      <Text style={S.cardText}>Astrological guidance is reflective, not a guaranteed outcome. No payment details or private birth data are stored in this app.</Text>
+      <Text style={S.cardTitle}>{text("Trust and transparency")}</Text>
+      <Text style={S.cardText}>{text("Astrological guidance is reflective, not a guaranteed outcome. No payment details or private birth data are stored in this app.")}</Text>
     </View>
-    <Text style={styles.footnote}>NAKSHARIX  ·  EXPLORE WITH CONFIDENCE</Text>
+    <Text style={styles.footnote}>{text("NAKSHARIX  ·  EXPLORE WITH CONFIDENCE")}</Text>
   </ScrollView>;
 }
 const styles=StyleSheet.create({
