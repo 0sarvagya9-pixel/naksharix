@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "locale": "sat",
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "sourceRun": 47072580242,
+  "sourceArtifactCorpus": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "entries": {
+    "auth.recovery.again": {
+      "sourceSha256": "6ff84c62212ae676da6284e48aefb83b1bdf637c6a0684ebd6e9ef6d6154ac04",
+      "text": "ᱢᱤᱫᱴᱟᱝ ᱱᱟᱶᱟ ᱨᱤᱥᱮᱴ ᱞᱤᱝᱠ ᱞᱟᱹᱜᱤᱫ ᱮᱢ ᱠᱷᱚᱡᱟ ᱾",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "auth.recovery.again",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.dashboardIntro": {
+      "sourceSha256": "030c95315e684ab166428372eaa6d30631a44655fa1c8894ada2dafbdf6a1065",
+      "text": "ᱧᱟᱢᱚᱜ ᱠᱟᱱ Naksharix ᱩᱯᱟᱹᱭ ᱠᱚ ᱵᱮᱣᱦᱟᱨ ᱢᱮ ᱟᱨ ᱟᱢᱟᱜ ᱥᱟᱧᱪᱟᱣ ᱮᱠᱟᱣᱩᱱᱴ ᱠᱟᱹᱢᱤ ᱦᱚᱨᱟ ᱠᱚ ᱵᱤᱰᱟᱹᱣ ᱢᱮ ᱾ ᱡᱟᱦᱟᱸ ᱯᱚᱨᱤᱥᱮᱵᱟ ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱵᱟᱝ ᱧᱟᱢᱚᱜᱼᱟ ᱚᱱᱟᱠᱚ ᱵᱷᱮᱜᱟᱨ ᱞᱮᱠᱟᱛᱮ ᱪᱤᱱᱦᱟᱹ ᱦᱳᱭᱳᱜᱼᱟ ᱾",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.dashboardIntro",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "expert.operations.acceptTerms": {
+      "sourceSha256": "df0dc155d8e598c14d063de7a58e86c8cdd24deca11db45f1b49971c6cb9aa6f",
+      "text": "ᱤᱧ ᱱᱚᱶᱟ ᱥᱚᱨᱟᱥᱚᱨᱤ ᱯᱚᱨᱤᱥᱮᱵᱟ ᱨᱮᱭᱟᱜ ᱯᱚᱨᱤᱢᱟᱱ, ᱯᱟᱹᱨᱥᱤ, ᱠᱟᱹᱢᱤᱭᱟᱹ ᱠᱚᱣᱟᱜ ᱠᱟᱹᱣᱰᱤ ᱟᱨ ᱢᱩᱪᱟᱹᱫ ᱫᱤᱱ ᱥᱟᱞᱟᱜ ᱮ ᱡᱳᱜᱟᱡᱳᱜ ᱮᱫᱟ ᱾ ᱤᱧ ᱤᱧᱟᱹᱜ ᱟᱡᱟᱜ ᱯᱮᱥᱟᱣᱟᱱ ᱠᱟᱛᱷᱟ ᱮᱢᱢᱮ ᱟᱨ ᱵᱮᱼᱵᱩᱴᱟᱹ ᱰᱚᱜᱚᱨ ᱫᱚ ᱱᱩᱛᱚ ᱫᱚᱦᱚᱢᱮ ᱾",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "expert.operations.acceptTerms",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.operations.unverified": {
+      "sourceSha256": "eae92ad6f6dc66f70b707a5a9f7409f503765e3bd98a7d7ea2e164b6812dfb11",
+      "text": "ᱵᱤᱰᱟᱹᱣ ᱵᱟᱝ ᱦᱩᱭ ᱟᱠᱟᱱᱟ: ᱢᱤᱫᱴᱟᱝ ᱱᱟᱶᱟ ᱮᱱᱠᱨᱤᱯᱴ ᱟᱠᱟᱱ ᱟᱨᱤᱠᱩᱭ ᱟᱨ ᱵᱷᱮᱜᱟᱨ ᱨᱮᱥᱴᱳᱨ ᱨᱤᱥᱤᱴ ᱱᱤᱛᱦᱚᱸ ᱞᱟᱹᱠᱛᱤ ᱠᱟᱱᱟ ᱾",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.operations.unverified",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.overview.shopInfo": {
+      "sourceSha256": "433fa730f561a80287cb7a50e110bdfda062ddf225a990ecd779c7ab0f90bd3a",
+      "text": "ᱫᱷᱚᱨᱚᱢ ᱟᱱᱟᱜ ᱡᱤᱱᱤᱥ, ᱪᱤᱛᱟᱹᱨ, ᱮᱠᱴᱤᱵᱷ ᱥᱴᱮᱴᱟᱥ, ᱯᱷᱤᱪᱟᱨ ᱟᱠᱟᱱ ᱟᱭᱴᱮᱢ ᱟᱨ ᱳᱭᱟᱴᱥᱯ ᱨᱮ ᱨᱮᱠᱥᱴ ᱨᱮᱹᱰᱮᱱᱥᱤ ᱪᱟᱪᱟᱞᱟᱣ ᱢᱮ ᱾",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.overview.shopInfo",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.sent": {
+      "sourceSha256": "03d0a4d846c2a0247ed8973a03a9bf80785f4d56f1c5bb17ae6bf61d7e279cd8",
+      "text": "ᱤᱼᱢᱮᱞ ᱮᱢᱚᱜᱤᱡ ᱫᱚ ᱰᱚᱜᱚᱨ ᱨᱮᱭᱟᱜ ᱰᱚᱜᱚᱨ ᱮ ᱦᱟᱛᱟᱣ ᱞᱮᱫᱟ ᱾ ᱧᱟᱢᱤᱡ ᱤᱱᱵᱟᱠᱥ ᱨᱮᱥᱤᱰ ᱫᱚ ᱯᱷᱩᱨᱜᱟᱹᱞ ᱞᱮᱠᱟᱛᱮ ᱥᱟᱹᱵᱩᱫ ᱵᱟᱝ ᱦᱩᱭ ᱟᱠᱟᱱᱟ ᱾",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.sent",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.4.paragraphs.1": {
+      "sourceSha256": "75a96231f2471e531ecb8c6618b967d222e3820e3a43dc53770ecaf3005912b4",
+      "text": "ᱵᱚᱨᱱᱚᱱ ᱠᱚ ᱪᱩᱲᱟᱹ ᱠᱚᱨᱟᱣ ᱚᱠᱛᱚ, ᱚᱱᱩᱢᱟᱹᱱ ᱨᱮᱭᱟᱜ ᱚᱱᱩᱢᱟᱹᱱ, ᱪᱟᱨᱴ ᱞᱮᱠᱷᱟ, ᱵᱚᱨᱱᱚᱱ, ᱵᱮᱣᱦᱟᱨᱟᱱ ᱵᱚᱱᱫᱮᱡ ᱟᱨ ᱥᱟᱧᱪᱟᱣ ᱦᱚᱨᱟ ᱧᱮᱞ ᱢᱮ ᱾ ᱢᱤᱫᱴᱟᱝ ᱡᱮᱞᱮᱧ PDF ᱥᱮ ᱵᱟᱹᱲᱛᱤ ᱜᱚᱱᱚᱝ ᱟᱡᱛᱮ ᱟᱨᱦᱚᱸ ᱥᱚᱨᱟᱥᱚᱨᱤ ᱵᱤᱪᱷᱚᱱᱟ ᱥᱮ ᱥᱚᱨᱮᱥ ᱦᱚᱲ ᱵᱤᱪᱷᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱥᱟᱹᱵᱩᱫ ᱫᱚ ᱵᱟᱝ ᱠᱟᱱᱟ ᱾",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.4.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.cta": {
+      "sourceSha256": "1e66381a1d801f4c08f2c05d977bde00b9bfe2ca75498629880343ed4af5e340",
+      "text": "ᱢᱤᱫᱴᱟᱝ ᱵᱤᱞᱟᱹᱛ ᱠᱩᱱᱰᱞᱤ ᱵᱮᱱᱟᱣ ᱢᱮ ᱾",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.cta",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    }
+  },
+  "sourceArtifactId": 15704883629,
+  "sourceArtifactSha256": "20c5e3a8ff45c9b004a8c6d2f0ccb88c9879330702ccda4325baa6711650bf4f",
+  "sourceCorpusArtifactId": 15702118589,
+  "sourceCorpusArtifactSha256": "fc20fc019949aa1a7e2a5b5e1b6b460cddb9360d85a628d351862857b22d83f5"
+}

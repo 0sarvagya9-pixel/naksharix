@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "locale": "kha",
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "sourceRun": 47072580242,
+  "sourceArtifactCorpus": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "entries": {
+    "dictionary.reportDeliveryEmailNotice": {
+      "sourceSha256": "1efeceaedae041e8e15881f0d517dfe8c60d12e3923f09ae3b10352b49745ba1",
+      "text": "Email",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "dictionary.reportDeliveryEmailNotice",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "dictionary.deliveryEmail": {
+      "sourceSha256": "1efeceaedae041e8e15881f0d517dfe8c60d12e3923f09ae3b10352b49745ba1",
+      "text": "Email",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "dictionary.deliveryEmail",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "dictionary.reportWillBeSentTo": {
+      "sourceSha256": "1efeceaedae041e8e15881f0d517dfe8c60d12e3923f09ae3b10352b49745ba1",
+      "text": "Email",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "dictionary.reportWillBeSentTo",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.deliveryEmail": {
+      "sourceSha256": "1efeceaedae041e8e15881f0d517dfe8c60d12e3923f09ae3b10352b49745ba1",
+      "text": "Email",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.deliveryEmail",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "dictionary.doshaNotes": {
+      "sourceSha256": "d4d519dca9670afc2219780194bf23e139e85a99f927d573862e73f612eafdcf",
+      "text": "Ka Dosha Notes",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "dictionary.doshaNotes",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "mobile.accountExplore.d2667ffcd56de5911ff1cb6f3b5d1cda88e3c926df596a0fa73b52f6e5d62db0": {
+      "sourceSha256": "d2667ffcd56de5911ff1cb6f3b5d1cda88e3c926df596a0fa73b52f6e5d62db0",
+      "text": "Ka Google ka la phah ia ka SMS sha ka Android bad ka la ong ba ka Google ka la phah ia ka SMS sha ka Android.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "mobile.accountExplore.d2667ffcd56de5911ff1cb6f3b5d1cda88e3c926df596a0fa73b52f6e5d62db0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "mobile.shell.yogas12": {
+      "sourceSha256": "8ae482b4b3b608fdf2d0094a32e0d0e2a761a9eae3716706b071be4297e275b7",
+      "text": "Ka Ri",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "mobile.shell.yogas12",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.operations.emailIntro": {
+      "sourceSha256": "45018eb88121e3bf6c3f3291d1c43446612e0d692adc454b2ce9ae746f6a67f9",
+      "text": "Pynbna ia ka jingtohkit administrator ha ka por bad ka por ha ka sngi bad ka 11 ki templates kiba la pynskhem ha ka bohlam khubor ba la pynskhem. Ka adapter ka jingtohkit kaba la pynskhem ka phah ki emails kiba khuid. Kam don ka OTP, ka jingkhia, ka jingbthah, ka jingpyrshah, ne ka report record kaba la rwai. Ka jingmynjur ka provider kam pynskhem ia ka jingtohkit ka bohlam khubor.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.operations.emailIntro",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.intro": {
+      "sourceSha256": "865dafb4f5695aa21226f3a5e1fd709550b14a9c9adadadcd934af314de78ab7",
+      "text": "Ka jingїaleh self-study ka English Private ha ki ar tylli ki modules bad ka book. Ki lad pule, ki jingkylli, ki kdew jingmut bad ka book ki long ha ka English. Kam don ka live instructor ne ka jingïoh jingïoh jingïoh.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.intro",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.008bdfcf1dc2f0f1a36b2b64e0525f5f": {
+      "sourceSha256": "fe917a15959e2ca961d782710617b564a268342afd1f8e65a7d906936686647a",
+      "text": "Kyntait ia ka Ashtakoota Guna Milan Total, namar ba ka jingskhem na ka 36 ka long tang kawei ka bynta jong ka jingskhem, bad ka jingskhem kaba la ia kren bad kiwei.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.008bdfcf1dc2f0f1a36b2b64e0525f5f",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.ed94d1c9a57284677d1303f3ec3bac8e": {
+      "sourceSha256": "38066da9522a6ba0a0e04f1ace6409dd59d64b395366dfa51b40fba1d2c55739",
+      "text": "Ka Ashtakoota ka jingskhem ka long ka jingskhem kaba 36 tylli ki mat bad ka jingskhem ka dei ban long kaba iadei bad ka jingskhem ka jingskhem ka jingskhem ka jingskhem ka jingskhem ka jingskhem ka jingskhem ka jingskhem",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.ed94d1c9a57284677d1303f3ec3bac8e",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.fed7e008443f03f3f87d6af8cf6b0868": {
+      "sourceSha256": "5f55079b2077aa12765ed0306267b2f2134e4478a4a058952d827f9a5baaa8e0",
+      "text": "Ki ar tylli ki skul kiba iadei bad ka jingїaroh ban ïarap ïa phi ban sngewthuh ïa ka ktien, ki jingktah bad ki jingktah ha ka bynta ki tiar astrology kiba iadei bad ka jingktah.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.fed7e008443f03f3f87d6af8cf6b0868",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.daily-horoscope-personalization.sections.2.paragraphs.1": {
+      "sourceSha256": "7c8007ee08792bad5dc2dcbc0f4d2f0bbba368da7ce65eb04c647a3dfd66759a",
+      "text": "Ha ki jingbthah kiba iadei bad ka jingmyntoi ka jingmyntoi, ki mat kiba iadei bad ka jingmyntoi bad ki lad ki lynti, ki jingbthah kiba iadei bad ka jingmyntoi ki dei ban ioh ia ka jingbit jong ki riewstad bad ki jingbit jong ki riewstad.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.daily-horoscope-personalization.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.how-to-book-puja-online.sections.1.paragraphs.1": {
+      "sourceSha256": "0f46b4af2c9e9f00696bc6b93812e6c23d726a3d1c2b8fe5dbeafa0b7a7bb6a8",
+      "text": "U khmih lynti ba un khmih lynti ia ka jingbthah ban pynbha ia ka jingbthah. Nalor ka jingbthah ban khmih lynti ia ka jingbthah, ka jingbthah ka dei ban khmih lynti ia ka jingbthah ban khmih lynti ia ka jingbthah.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.how-to-book-puja-online.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.0.paragraphs.0": {
+      "sourceSha256": "37102c590a0c1227bdfd138111d6fcc8cf2da9f0dca755f167f98f566fbbb386",
+      "text": "Ka jingstad ka long ka jingstad jong ka zodiac sign ha ka por bad ka jaka ba la ioh ban ioh ia ka jingstad bad ka dei ka jingstad kaba nyngkong eh ha ki charts jong ka India.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.vimshottari-dasha-timeline.sections.1.paragraphs.1": {
+      "sourceSha256": "0ad149d7645d09e2d771195519abe5307c7b383934c64f7eb7e37de0b4f1b518",
+      "text": "Ha ka por ba la wan, ka sngi ba la wan, ka sngi ba la wan, ka sngi ba la wan bad ka sngi ba la wan ki dei ki sngi kiba la wan.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.vimshottari-dasha-timeline.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    }
+  },
+  "sourceArtifactId": 15704883629,
+  "sourceArtifactSha256": "20c5e3a8ff45c9b004a8c6d2f0ccb88c9879330702ccda4325baa6711650bf4f",
+  "sourceCorpusArtifactId": 15702118589,
+  "sourceCorpusArtifactSha256": "fc20fc019949aa1a7e2a5b5e1b6b460cddb9360d85a628d351862857b22d83f5"
+}

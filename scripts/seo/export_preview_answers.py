@@ -52,10 +52,31 @@ def extract(database, inventory, topic_pages=False):
     return rows, [examples[locale, key] for locale, key, _ in rows]
 
 
-def render(rows):
-    revision = digest(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+def revision_for(rows):
+    return digest(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+
+
+def render(rows, previous=None):
+    revision = revision_for(rows)
+    carry_forward = ""
+    to_insert = rows
+    if previous is not None:
+        prior = set(previous)
+        if not prior < set(rows):
+            raise ValueError("Incremental migration requires an unchanged subset of prior bindings")
+        previous_revision = revision_for(previous)
+        to_insert = [row for row in rows if row not in prior]
+        carry_forward = f'''DO $$ BEGIN
+  IF (SELECT count(*) FROM "PreviewAnswerAlias" WHERE "revision"='{previous_revision}') <> {len(previous)} THEN
+    RAISE EXCEPTION 'Expected the complete preceding preview alias revision';
+  END IF;
+END $$;
+INSERT INTO "PreviewAnswerAlias" ("revision","locale","key","target")
+SELECT '{revision}',"locale","key","target" FROM "PreviewAnswerAlias" WHERE "revision"='{previous_revision}'
+ON CONFLICT ("revision","locale","key") DO NOTHING;
+'''
     grouped = defaultdict(list)
-    for locale, key, target in rows:
+    for locale, key, target in to_insert:
         grouped[locale, target].append(key)
     payload = [{"locale": locale, "target": target, "keys": keys} for (locale, target), keys in sorted(grouped.items())]
     encoded = json.dumps(payload, separators=(",", ":")).replace("'", "''")
@@ -65,7 +86,7 @@ CREATE TABLE IF NOT EXISTS "PreviewAnswerAlias" (
   "revision" TEXT NOT NULL, "locale" TEXT NOT NULL, "key" TEXT NOT NULL, "target" TEXT NOT NULL,
   PRIMARY KEY ("revision", "locale", "key")
 );
-INSERT INTO "PreviewAnswerAlias" ("revision", "locale", "key", "target")
+{carry_forward}INSERT INTO "PreviewAnswerAlias" ("revision", "locale", "key", "target")
 SELECT '{revision}', p.locale, k.key, p.target
 FROM jsonb_to_recordset('{encoded}'::jsonb) AS p(locale TEXT, target TEXT, keys JSONB)
 CROSS JOIN LATERAL jsonb_array_elements_text(p.keys) AS k(key)
@@ -85,13 +106,24 @@ if __name__ == "__main__":
                         help="Write private input terms for the disposable PostgreSQL and HTTP check.")
     parser.add_argument("--topic-pages", action="store_true",
                         help="Bind exact report and zodiac names to individual public catalogue pages.")
+    parser.add_argument("--previous-db", type=Path,
+                        help="Seed an additional migration for additions relative to a retained source inventory.")
+    parser.add_argument("--previous-inventory", help="Earlier source inventory ID when new passages changed the snapshot.")
     args = parser.parse_args()
     rows, examples = extract(args.db, args.inventory, args.topic_pages)
-    revision, migration = render(rows)
+    if args.previous_inventory and not args.previous_db:
+        parser.error("--previous-inventory requires --previous-db")
+    previous = extract(args.previous_db, args.previous_inventory or args.inventory, args.topic_pages)[0] if args.previous_db else None
+    revision, migration = render(rows, previous)
     args.sql.write_text(migration)
     revision_name = "previewTopicRevision" if args.topic_pages else "previewAnswerRevision"
     args.revision.write_text(f'export const {revision_name} = "{revision}";\n')
     if args.qa_fixtures:
+        if previous:
+            prior = set(previous)
+            for row, example in zip(rows, examples):
+                if row not in prior:
+                    example['verifyHttp'] = True
         args.qa_fixtures.write_text(json.dumps({"revision": revision, "rows": examples}, ensure_ascii=False))
     print(json.dumps({"terms": len(rows), "locales": len(set(r[0] for r in rows)),
                       "passages": len(set(r[2] for r in rows)), "revision": revision}))

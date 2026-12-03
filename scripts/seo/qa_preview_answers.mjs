@@ -17,6 +17,7 @@ try {
   const bindings = new Map(stored.map(r => [r.locale + ":" + r.key, r.target]));
   const samples = new Map();
   const destinations = new Map();
+  const added = [];
   for (const row of fixtures.rows) {
     const term = row.term.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
     const key = row.locale + ":" + sha(term);
@@ -27,9 +28,10 @@ try {
     verified++;
     if (!samples.has(row.locale)) samples.set(row.locale, row);
     if (!row.anchor && !destinations.has(row.path)) destinations.set(row.path, row);
+    if (row.verifyHttp) added.push(row);
   }
   assert.equal(verified, stored.length);
-  for (const row of new Set([...samples.values(), ...destinations.values()])) {
+  for (const row of new Set([...samples.values(), ...destinations.values(), ...added])) {
     const response = await fetch(new URL("/search?q=" + encodeURIComponent(row.term), origin), {
       headers: { "Accept-Language": row.locale, "User-Agent": "Googlebot" }, redirect: "error",
     });
@@ -47,7 +49,7 @@ try {
     assert.ok(htmlParser.parse(await response.text()).querySelector("h1")?.text.trim(), path);
   }
   console.log(JSON.stringify({ persistedLookups: verified, localesWithVerifiedHttpAnswer: samples.size,
-    verifiedTopicLandingPages: destinations.size }));
+    verifiedTopicLandingPages: destinations.size, verifiedAddedSearchQueries: added.length }));
 } finally {
   await db.$disconnect();
 }

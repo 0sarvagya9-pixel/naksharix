@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "locale": "af",
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "sourceRun": 47072580242,
+  "sourceArtifactCorpus": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "entries": {
+    "dictionary.manglikDosh": {
+      "sourceSha256": "905947212b434408a8f110646726d1a80855334e4d53091c1de1532e863e9c30",
+      "text": "Manlik Dosh",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "dictionary.manglikDosh",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "mobile.shell.rashifal": {
+      "sourceSha256": "e728c063613bfd49edaebb2e29ae14d4ef8d32bbf60598826c503e0f910d95f8",
+      "text": "Rasifal",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "mobile.shell.rashifal",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "mobile.shell.termChatushpada": {
+      "sourceSha256": "ac2a86a74ed498796642c87f531968ce53d0731c6bd0638a5cdb14b5658572b3",
+      "text": "Chaturdashi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "mobile.shell.termChatushpada",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "mobile.shell.yogas21": {
+      "sourceSha256": "9a460ae6842e2ea3b5bd9b39d47b30e041e2b6c6cc3cb466d3b1d596bac79272",
+      "text": "AdaCity in India",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "mobile.shell.yogas21",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    }
+  },
+  "sourceArtifactId": 15704883629,
+  "sourceArtifactSha256": "20c5e3a8ff45c9b004a8c6d2f0ccb88c9879330702ccda4325baa6711650bf4f",
+  "sourceCorpusArtifactId": 15702118589,
+  "sourceCorpusArtifactSha256": "fc20fc019949aa1a7e2a5b5e1b6b460cddb9360d85a628d351862857b22d83f5"
+}

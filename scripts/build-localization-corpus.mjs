@@ -111,6 +111,8 @@ const candidateFiles=[];
 const extractionEvidence={editorialCounterparts:[],languageNames:[],localeContainers:[],sentenceContexts:[],unresolvedJsx:[],unusedCustomerFields:[],localeGuardBranches:[],supersededPublicKeys:[]};
 const localeCodes=new Set(languageRegistry.map(entry=>entry.code));
 for(const file of ["scripts/build-localization-corpus.mjs","scripts/localization-authored-context.mjs","scripts/localization-authoritative-tables.mjs"])read(file);
+// Reuse the recorded unit when non-text markup moves its source byte offset.
+const authoredIdBindings=JSON.parse(read("scripts/localization-authored-id-bindings.json"));
 const zodiacNavigationLabels=new Map();
 for(const file of allowedPublicFiles){
  if(!fs.existsSync(file))continue;
@@ -125,8 +127,11 @@ for(const file of allowedPublicFiles){
    // Do not export code-like strings, URLs, identifiers or configuration.
    if(/^(?:https?:\/\/|\/|#|[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$)/.test(text)||/\b(?:process\.env|API_KEY|SECRET_KEY|PASSWORD)\b/.test(text))return;
    const position=tree.getLineAndCharacterOfPosition(node.getStart(tree));
-   const id="authored."+hash(file+"\0"+node.getStart(tree)+"\0"+text).slice(0,32);
-   add(id,text,file+":"+(position.line+1));count++;
+   const sourceRef=file+":"+(position.line+1);
+   const binding=authoredIdBindings[sourceRef];
+   const id=binding?.sourceSha256===hash(text)?binding.id:
+     "authored."+hash(file+"\0"+node.getStart(tree)+"\0"+text).slice(0,32);
+   add(id,text,sourceRef);count++;
    return id;
  }
  function visit(node){

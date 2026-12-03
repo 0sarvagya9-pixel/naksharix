@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "locale": "om",
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "sourceRun": 47072580242,
+  "sourceArtifactCorpus": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "entries": {
+    "report.request.invalidSpellings": {
+      "sourceSha256": "0274253ded1bd9b9c5a3ef396293ac8840c7fcbc1cd1d17bf96fceebf958338e",
+      "text": "Akkasumas, akkasumas, akkasumas",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "report.request.invalidSpellings",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "checkout.changed": {
+      "sourceSha256": "621aa991e16369066c28e3ba449b35884a8e2e4bdb2eb5c9fa55d4b2e17e137e",
+      "text": "Akkasumas, kan itti fayyadamu fi kan itti fayyadamu hin taanee.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "checkout.changed",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "consultation.booking.meetingPrivacy": {
+      "sourceSha256": "aa03deba73e0f8b2c09978acdb42a7f5b7f370d2312c5220929fc3d8f37bc047",
+      "text": "Haaluma kanaan, yeroo fi fuula duraa kan akka duraa fi boodaa akka ta'e kan hin beekne ta'uu isaa ni mirkaneessa.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "consultation.booking.meetingPrivacy",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "payment.customer.confirmationUnchecked": {
+      "sourceSha256": "c7f04234976cd99084c27510578d20e5e1806264d63aa888f0c4ae7104273154",
+      "text": "Akkaataa ittisa'ii hin danda'amne. Akkaataa ittisa'ii eeguun duraan ittisaa'uu; ittisaa'ii lamaan hin kenniin.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "payment.customer.confirmationUnchecked",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.role.ADMIN": {
+      "sourceSha256": "c1c224b03cd9bc7b6a86d77f5dace40191766c485cd55dc48caf9ac873335d6f",
+      "text": "Akkuma",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.role.ADMIN",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.premiumPdfsCopy": {
+      "sourceSha256": "7ef3093e2253c1147b5d40d5987452559fde4b59f3fe99f2c99c6f3d8253119c",
+      "text": "Dhimmii raportii raawwii hojiin daa'ima. Ibsa'ii kan mul'atu yoo fayilii PDF hin daangefne qofa.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.premiumPdfsCopy",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "email.consultation.privacy": {
+      "sourceSha256": "732cead8c347edfdd5467ff6fbd2c3fa4e87c08e42a741a7c6b4adb240c09013",
+      "text": "Akka dimokraasii fi amansiisaa, e-mail kunis akka guyyaa dhalchuu fi deebiin sirritti hin dhiyaatu.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "email.consultation.privacy",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "email.fulfilment.payment": {
+      "sourceSha256": "8ef4594def7da41d2ed3a8eba5ffcea1bcd879068ec2429050c07ceb627aa6ea",
+      "text": "Razorpay fiduu rekordii hin caalu kan itti fufuu; hincaalu yoo barbaadde.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "email.fulfilment.payment",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "mobile.shell.connection": {
+      "sourceSha256": "c3a72eec2b182812429afc3971f275bf2b93c1909e1f3127b3bbb1f60d344cfd",
+      "text": "Sagantaa galmeewwanii",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "mobile.shell.connection",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.mode": {
+      "sourceSha256": "25aaa653a57aace302cd37fea5af5dce4141d439448507fbdf24a589ab7ae723",
+      "text": "Mo'annoo",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.mode",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.notApplicable": {
+      "sourceSha256": "fe91b536da9fe4e57be1fef7e5bbe67ffa986f57707afc45731f39f583cebbe9",
+      "text": "Akkasumas",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.notApplicable",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.notGenerated": {
+      "sourceSha256": "83a66d4d4a1503b4679427149a65413576ea49eb5d01cd61f006b7b8f8c2b254",
+      "text": "Hin ji'amne",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.notGenerated",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "mobile.accountExplore.c3a72eec2b182812429afc3971f275bf2b93c1909e1f3127b3bbb1f60d344cfd": {
+      "sourceSha256": "c3a72eec2b182812429afc3971f275bf2b93c1909e1f3127b3bbb1f60d344cfd",
+      "text": "Sagantaa galmeewwanii",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "mobile.accountExplore.c3a72eec2b182812429afc3971f275bf2b93c1909e1f3127b3bbb1f60d344cfd",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.not_sent": {
+      "sourceSha256": "cd5f943d586317a053254e54e42d9979e79bec16124c3bde2e30c340aca5df87",
+      "text": "Hin ergin",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.not_sent",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.notes": {
+      "sourceSha256": "86dc1be18c363714f7e4959a8a68bbcad4cbe299ed900738eaa4a9c9e75f21cc",
+      "text": "Manaa (minimum 30 characters when approving for generation)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.notes",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.orderId": {
+      "sourceSha256": "b164dbece17d846a23066ad1aa008038320e0f150a594cac5ed9b0e15530ef20",
+      "text": "ID itti gaafatama Razorpay",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.orderId",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.paymentId": {
+      "sourceSha256": "d9c9afd836811e5a7f9b747acc8b566564bfca646046a68d8bed3129c0940eb7",
+      "text": "ID dabalataa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.paymentId",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.pdfActions": {
+      "sourceSha256": "126e010bd8a1526b9980eeba8d81c71196065e5d713f5c63a28756a54a16166e",
+      "text": "Hojii PDF",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.pdfActions",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.providerId": {
+      "sourceSha256": "4fb3059a0eb0884f15b6e15d7d420cb04ebbf0a5b51be1361e1c8488cca67cb0",
+      "text": "ID dabalataa Razorpay",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.providerId",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.refresh": {
+      "sourceSha256": "c12c17b0ff63baba6117edd56fdc0845e32ffecbf2a0d39b3386215e8fd405fa",
+      "text": "Fuula dabalataa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.refresh",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.requested": {
+      "sourceSha256": "9aa3b74abf20826bde948a3d266ea38bccb81791243ebde3cf954e805820a191",
+      "text": "Gatiin/barreeffame",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.requested",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.retryEmail": {
+      "sourceSha256": "991785b6099e08ccbf5bd92a09f8bc9f7912523b24f2178b075892ace7162f3c",
+      "text": "Jijjiiramni fuula duraa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.retryEmail",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.save": {
+      "sourceSha256": "e77921c87cd4fb659c632fbe650f1a13dd2aa4e3923b96e2e2131b3b3c3a2bcc",
+      "text": "Rakkoo",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.save",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.saved": {
+      "sourceSha256": "fd037a1a1a1670dcab23701f8f0e521add694b8ac5ffcdbfaa591427f0a0e309",
+      "text": "Jijjiirama hojii walfakkaatu kun galmeefameera. Akkasumas akka hin galminne fi akka hin eegne kan ragaa'e.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.saved",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.secure_download_ready": {
+      "sourceSha256": "6afb2ddf96c61c395962da07be38b45c4f0be3f2e675901c7e763a694239518e",
+      "text": "Fakkeenyaaf:",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.secure_download_ready",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.send": {
+      "sourceSha256": "33d4110696c611f76bf83f015b5fcf0f3b0670e6d8d17f3ca8d24d190d934fe7",
+      "text": "Ibsa E-Meelii",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.send",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.sent": {
+      "sourceSha256": "03d0a4d846c2a0247ed8973a03a9bf80785f4d56f1c5bb17ae6bf61d7e279cd8",
+      "text": "Fuulaa emayilii akkasitti yaadate. Fuulaa akkasitti yaadate.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.sent",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.skipped": {
+      "sourceSha256": "651aef1a6b2eb33e9ea5951bf7c35dcaa8f9bbebecc6de166fa684d0e9a296a3",
+      "text": "Kanaa messaajii akka hin ergine kan hin jirree. Emayilii duplikaata hin jiru.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.skipped",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.slug": {
+      "sourceSha256": "e5b05c728d3e05288510729f99ed216603ff36dca96b87e70de4a4d41e85872b",
+      "text": "Ibsa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.slug",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.support": {
+      "sourceSha256": "86700824f25ee58cd8811ada959f8df2da8900ec2032468203578af78da68417",
+      "text": "E-mail deeggarsa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.support",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.title": {
+      "sourceSha256": "5724f39f0849894f0bd4a7bdbb9a8b2ed5abf4ca8b5923fc4bb9e4f2f1ce7bfc",
+      "text": "Fuula Rakkoo",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.title",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.unconfirmed": {
+      "sourceSha256": "cd3e151951333873cc0e9299ec60b483eeb687ba5fe2b3bfb28fa4511c69cc11",
+      "text": "Filannoo",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.unconfirmed",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.unknown": {
+      "sourceSha256": "aa48b9c459c9f963e4e5841c1babcda4a5e379440d9e8070c95b5a7a05727476",
+      "text": "Natiiwwanii hin danda'amne. Intarsiiwwanii keessan ni ilaalama. Dhiibda'a akkanumatti ergaa tarreeffame booda ergaa biraa.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.unknown",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.size": {
+      "sourceSha256": "d269dc24780fb58c457e58233d02d6848d24f2771abac093943163e41c5447d1",
+      "text": "PDF sajoo",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.size",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.storage": {
+      "sourceSha256": "f0d3153c940a7881cda7c7f9085742f055ed269237d44e1bf893469c369f0c33",
+      "text": "PDF",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.storage",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.workflow": {
+      "sourceSha256": "a46b7c3f27737f3f2f48a084668202a92c86962ad3ccafb3d5f6dfb9f72c1ecc",
+      "text": "Seenaa Jijjiirama Hojii",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.workflow",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.antardasha": {
+      "sourceSha256": "32301849954ed0e504e03a7434720157b20fcb101863c41f21e9abc1c2708e5d",
+      "text": "Sub-perioodii keessatti perioodii guddaan kan ibsame.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.antardasha",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.gochara": {
+      "sourceSha256": "723c13bca3a28b9c02999844b03312fcc9917bf2e68a7ef7f13bce1f9f4145c0",
+      "text": "Jijjiirama: bakka uumama astrolojii ykn dhibee tokkorra yeroo itti gaafatamaatti.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.gochara",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.graha": {
+      "sourceSha256": "8b8dea4a63711c3c448322ddd64404ff1255d7eaeb54b4329dcfb079c182f2d7",
+      "text": "Akkasumas, Rahu fi Ketu nootota guyyaa ta'an osoo hin ta'in planetii fiizikii ta'an.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.graha",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.karana": {
+      "sourceSha256": "1aa09f210f890941f0a6bff0071a12b2c8126aee31d07398f123b582050d69f7",
+      "text": "Nafaa tithi'ii keessatti kal'ina Panchang'ii saanii.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.karana",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.ketu": {
+      "sourceSha256": "a823cb09eb55e14afd78bbc40730ed48247fa4acbd72493a440add22b6b55502",
+      "text": "Nooduun Lunar South; eegdu kan ji'a tokkoo ykn kan nooduu dhugaa.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.ketu",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.lagna": {
+      "sourceSha256": "5d46274a50e6e57cc5be7d7c3fa4e05306377f809a1df00186d8cd0bce19f452",
+      "text": "Ascendant: Ascending sign kan tarree irraa kan ka'e yeroo fi bakka dhalachuu.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.lagna",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.mahadasha": {
+      "sourceSha256": "7d912529b84bc4f619bb9654b72922fe7a817c035562fc6ef299751e9634ee1f",
+      "text": "Daandiin dashaa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.mahadasha",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.manglik": {
+      "sourceSha256": "fa6d2a18abb159abc9c9e0cbe16b31beefce6779173c83eb143cca80d98d6299",
+      "text": "Akkasumas, akkaataa itti walfakkaatuun kan walfakkaatu yoo ta'e, walfakkaatuun kan walfakkaatu ta'uu qaba.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.manglik",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.nakshatra": {
+      "sourceSha256": "0e2489b0c540363b5cd10377aaf11b06dcda8ef5951ff2e3d5c587359f5adb3e",
+      "text": "Mansion Lunar kan wal'aantummaa; kana waliin hin wal'aansiisu teken Zodiikii ykn fuula konstellaashinii mooraa.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.nakshatra",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.panchang": {
+      "sourceSha256": "59cae60da9070f2e581edd1816d51d3ec81ebebbbad2f35d1161e5410ab0d22d",
+      "text": "Kalendarii saanii keessatti faaydaa dhiyoo: tithi, vara, nakshatra, yoga fi karan.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.panchang",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.rahu": {
+      "sourceSha256": "db0d5c1fdf5ea9b365ea848a6bc49e2ff062ff3ddaa6db3578ac5dbad0c30d16",
+      "text": "Noodu'i Lunar Kibbaa; eeggatee noodu'i sa'aa ykn sa'aa dhugaa.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.rahu",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.rashi": {
+      "sourceSha256": "8e880d69f4d4192f775b26a6f1e30af8f7d1b8b26af0c903ed8f81c7d0d04343",
+      "text": "Aadaa Zodiikii; graha ykn chaartii itti fayyadamaa ta'e kan itti fufe yookaan aadaan sun",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.rashi",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.sade-sati": {
+      "sourceSha256": "a9be1dd9644729eac02baf6af7c7f353aaa0e5f3c2ce4f547557a49d00e68820",
+      "text": "Waggaa Sa'uroon akkanumatti dabree kan walqabatee tarree Luulaa dhalachuu; hin ta'in kan hin amanne.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.sade-sati",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.tithi": {
+      "sourceSha256": "39ae4da42cd4c2dcb1f22d0d115bb3fb622dce9fe2ae55db4025a1d66f3bc47f",
+      "text": "Haadha Luul'aa aanaa, kan ta'e kan kalaqa Naannoo-Luul'aa.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.tithi",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.vara": {
+      "sourceSha256": "f30e658b3f4bf22ac5f7c633a862334639796234b458c38721cb8a1dad982420",
+      "text": "Haadha guyyaa guyyaan akka wal'aantummaa kalendarii naannoo ta'e keessatti.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.vara",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "glossary.yoga": {
+      "sourceSha256": "738f9d98b7fc08d3e1cb2d1aa8d473f379c34e2d4c71cadeda70d3589f6e06b4",
+      "text": "Elemen Panchang kan hundaa'e akka Nageenya fi Luulaa lamaan guututti; wal fakkaata akka walfakkaata chartii.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "glossary.yoga",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.assess": {
+      "sourceSha256": "92cf25af8fc58d1b376f1c6508b1248be6bd54a70deb3b0bbddb71b13ed3fb78",
+      "text": "Jawaaboota eeguun fi cimsiisuuf",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.assess",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.assessing": {
+      "sourceSha256": "ec963ffc911b840134fc738b41a8bb0493489c402a4a761efd36c16dea7d984b",
+      "text": "Akkasumas...",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.assessing",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.checking": {
+      "sourceSha256": "5d961900edaaaec17010913945c58421a18d09a67a729eb726f9c0dc9fc3318e",
+      "text": "Akkasumas",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.checking",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.correct": {
+      "sourceSha256": "f6c1472e9afbf083ea771ea9e015424f580d1cebc7a2d70185559afcf5e9aef1",
+      "text": "Jaba.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.correct",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.example": {
+      "sourceSha256": "4c27274474c3d0f0b1110405b60ee5221666cced48d3199b04b6e176be597d8e",
+      "text": "Akkaataa hojiirra oolchaa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.example",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.exercise": {
+      "sourceSha256": "4ddaece08b737c914407ec9447a626757f73d99e78cf5e5b622e884ba2763499",
+      "text": "Jijjiirraa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.exercise",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.limited": {
+      "sourceSha256": "4df44e4b5bc28718865b83bbb77e85f0929ada42cecb3c8c0adb8d4f19670b96",
+      "text": "Deebi'ama hedduu. Dhugumatti itti fufuu ykn deebisuudhaaf waadaa gale.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.limited",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.modules": {
+      "sourceSha256": "b5fff5637d0a1a8f3ba49cd9540341003e6b0e04b01b31ffbbb1551ac26677ba",
+      "text": "Mo_dulaa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.modules",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.packages": {
+      "sourceSha256": "53dbdb44f164f4321d437a8144393bb19ed41a24d5dcbbc720df4e6f4414a606",
+      "text": "Pakkitoota keessan",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.packages",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.passed": {
+      "sourceSha256": "436fe71bb9561f0596161c4d50c7b23327b4189acaf63dc89f4f9205b67a7528",
+      "text": "Gaggeeffame",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.passed",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.progress": {
+      "sourceSha256": "aa980a3bc06ba7ff262a11d9d34261c3acc5ae88281da19145931e1b297b1c8f",
+      "text": "furmaata",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.progress",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.progressLabel": {
+      "sourceSha256": "839de264eb291b6fa8b252a30aa9be818d3482e8334dea231fa7d440dc4f2313",
+      "text": "Barnoota",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.progressLabel",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.required": {
+      "sourceSha256": "11f677e264ec2bdfb717be3ab29eecfdde55050f6af611d96af5a33772b4ecf5",
+      "text": "Akkasumas akkasumas",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.required",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.retry": {
+      "sourceSha256": "e6a93595f34fc71521be5ab2efd340abba2ea924784b7da024f27629a5c279c0",
+      "text": "Akkuma fooyya'e",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.retry",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.return": {
+      "sourceSha256": "0f22b7c27828a5e743869fb6c23b292aa2093eebb4eb9fe2fcfe4b433fbcab98",
+      "text": "Bu'aa hojii",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.return",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.review": {
+      "sourceSha256": "95f22be3bbf901a047b51c3e9663471798ad12ef339caa3545f120405c88f789",
+      "text": "Akkasumas, yaada kana eeggate fi ergaa dabala.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.review",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.revise": {
+      "sourceSha256": "740acc7e0a4844f406ba365dc4d638c51277f8259c5da13797c4d6ed527861dd",
+      "text": "Reewishinii.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.revise",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.saved": {
+      "sourceSha256": "194630b3a0f50607762cffa290d6e6f5d7e4319865f36a5198062f832c6b107b",
+      "text": "Filannoo moodiiloota ga'e fi guutummaatti dabalu.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.saved",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.select": {
+      "sourceSha256": "d8aa650b5e3c3d38059baa80ad836d80aba88194e8abf946ce79ed1713f1a20c",
+      "text": "Filannoo",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.select",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.title": {
+      "sourceSha256": "2f26edeb8b4dab97d1affff2b49acd5c76797270e304126b9dfb2f2555d6d39f",
+      "text": "Astrolojii Vedic",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.title",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.unavailable": {
+      "sourceSha256": "fa220ffecefe671a44ff94cc4fb3d20ec203d5c914813f1c5da7c6ec1bbdd193",
+      "text": "Daata koorrichaa hin danda'amne. Daangeessii akka galmee kee itti fayyadamu.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.unavailable",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.unconfirmed": {
+      "sourceSha256": "85db17373c896ea1beefa0ef77c87ca326c6c19375a0c0cb13dc8d0dd0f956f1",
+      "text": "Gargaarsa ittisa hin mirkaneessin. Jawaabni keessan kan jiru halkan. Akkaataa ittisaa booda deebi'ee galchi; akkasii moduu'ii akka ga'e hin agarsiisu.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.unconfirmed",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.understanding": {
+      "sourceSha256": "b15e3d03a6ae237decde93a311007904754bddb3d4d173986c164ba66d31875f",
+      "text": "Barruu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.understanding",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.00023d91e1885749a0c792dbff8419aa": {
+      "sourceSha256": "a7e34bb67856e2a4451115ba5bb156af79d33bcfb70e1edd3a822e1ada8c537d",
+      "text": "Tarot akka hojiin yaadaa fi yaadaa ta'e fayyadami, akkasumas gaaffiiwwan hojiirra oolchuu, osoo kaardii galmee hin ta'in akka ibsi tokko yookaanis akka ibsi ga'ee tokko hin ta'in.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.00023d91e1885749a0c792dbff8419aa",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.0008483b58b383386274980cba87dc41": {
+      "sourceSha256": "02f18737b3152586a4564e0a2048b84f3ce6ad5ec1b6c9b2b9d78b3b7116fb9f",
+      "text": "Jijjiiramni",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.0008483b58b383386274980cba87dc41",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.0048ee091a35c198b7211d0ec65e4d3a": {
+      "sourceSha256": "15a70566e2ad4add46dbe63cb6c86f2d38bf16c8a9566220f268d96ef20c51ce",
+      "text": "Tradishon, amanti amanti.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.0048ee091a35c198b7211d0ec65e4d3a",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.782ee15eec5a46827a1eabef1db0f2b6": {
+      "sourceSha256": "7f82199aa7b50dd83d83143493eb026d20cf57459c4e9dcbd939f781817171e8",
+      "text": "Rudraksha fi Aasaawwan Ruumaatti Irratti Qabxii: Liitii Irratti Qabxii",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.0303d2ff8d864b35b64b073ae4a509e4",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.03756101f84bf8b11c0821d37adfd561": {
+      "sourceSha256": "9f360ce04aadb45ac78ff0b162ba728bd850b2a3ddb9a4acbba60fce299e7ee9",
+      "text": "Barruu barachuu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.03756101f84bf8b11c0821d37adfd561",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.7444ca42ba3f23b8019de00e33526726": {
+      "sourceSha256": "1814879a422de6bb03b6b671ec5574c159ac4da6fdd34d9a5769da8c28439813",
+      "text": "Aj Ka Panchang - Tithi & Nakshatra guyyaa har'aa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.0488e6db6b8e2a67cb4532de386f18f2",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.0614f63ee67bae0519f622e7a69591aa": {
+      "sourceSha256": "7805bbc70a6fddf39e7476a85b30478260e7dd0de753b1c52f75825b22d2550f",
+      "text": "Kundli introduksii",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.0614f63ee67bae0519f622e7a69591aa",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.601d238da60560c5cde7b0e174aae6ce": {
+      "sourceSha256": "e407da2ed81a261eda8a11c8b576a137fa232e600fff43a05286e9ced8bbaee6",
+      "text": "{link1Start}Qabsoo gabaasa Kundli Premium{link1End} akka walqabatee tarree dhalachuu isaa kan tokkoon tokkoon isaa waliin walqabatee kan Kundli free calculator.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.065506f3d50da99df5a58b73891cb4c2",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.065eafec72a4b483a9ca2ef591fbcf7f": {
+      "sourceSha256": "94512ad5ec7108317983a1efa98431b4114d45a93e03fde7271d1228b03031b7",
+      "text": "Maqaa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.065eafec72a4b483a9ca2ef591fbcf7f",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.4dbb7c3e469db754a5e91e10eaffb982": {
+      "sourceSha256": "cbc0ea47c7352da6b662005a9ef76a63ab2deb5bf0cdfe02d99525605957349b",
+      "text": "Barnoota haalawwan itti fayyadama",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.0847afccb42fa4fa61c3de1a3b20caa0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.0ac8c6034b019967f0d8295b609297ed": {
+      "sourceSha256": "57275ebb45a7be1abd5e234ee107074c7410e784e58f94dc7ac99d50111324ec",
+      "text": "· Qophaa tokko",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.0ac8c6034b019967f0d8295b609297ed",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.1c8d1347c2f2dc0677dd87ed6d6d037c": {
+      "sourceSha256": "f125a7f19151c70f7aab700686d8504818a49c81949876fb6a12f03e22b1201a",
+      "text": "Sagantaa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.0c63a86ff015d3f3995f73b004cf8ef4",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    }
+  },
+  "sourceArtifactId": 15704883629,
+  "sourceArtifactSha256": "20c5e3a8ff45c9b004a8c6d2f0ccb88c9879330702ccda4325baa6711650bf4f",
+  "sourceCorpusArtifactId": 15702118589,
+  "sourceCorpusArtifactSha256": "fc20fc019949aa1a7e2a5b5e1b6b460cddb9360d85a628d351862857b22d83f5"
+}

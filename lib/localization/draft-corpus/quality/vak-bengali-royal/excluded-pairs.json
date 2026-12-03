@@ -1,0 +1,502 @@
+{
+  "028e04dfc8696e1cc9f4327e0e4e2015181eaf59b210f7574a1c2f2bce83e43e": {
+    "text": "ছয় মাসে ট্রানজিট চেকপয়েন্ট",
+    "reason": "Loses the six distinct monthly checkpoints, treating six months as a duration."
+  },
+  "03be666e3c0aa98880c2c055604667da26823009fd1946c388571af97c7ec061": {
+    "text": "জন্ম চাঁদ থেকে বৃহস্পতির ঘরটি পড়ুন, তারপরে আরোহণ থেকে একই তারিখের সারিটি সন্ধান করুন।",
+    "reason": "Translates the astrological ascendant as আরোহণ (the act of climbing) rather than the reference point in the chart."
+  },
+  "04a2691dfb30be8f56dfce95f1635211dcaa1485322f19263235ee5470910bfa": {
+    "text": "নামের তুলনা করার আগে আপনার পরিবারের সদস্যদের জিজ্ঞেস করুন তারা কোন উচ্চারণ ব্যবহার করে।",
+    "reason": "Omits the entire instruction to say the printed syllable aloud."
+  },
+  "05014f61fc9a5e18ee2f1ee2d8c01e97abff26784d36dd3ad5e2ef9ed29a6cb6": {
+    "text": "পুরো চিহ্ন",
+    "reason": "Uses an ordinary mark or symbol in place of a zodiac sign."
+  },
+  "075061f77390db93ca39af5013bad9141c2aa3015e51a4c2e786dbfa450f3fb4": {
+    "text": "বুদ্ধ আদিত্য যোগ",
+    "reason": "Changes Mercury (Budha) into Buddha in the name of a yoga."
+  },
+  "0b48eae3d6a7b6199495308bd64fe6f1486bc34ec48b5f87444822e6dd79ce5b": {
+    "text": "সাতটি শাস্ত্রীয় গ্রহ রাহু-কেতু অর্ধচক্রের মধ্যে নেই, যার মধ্যে এর সীমান্ত পয়েন্টগুলিও রয়েছে।",
+    "reason": "The source says the planets are not ALL in the same semicircle. The Bengali plural negation drops the all/not-all qualifier, and can imply none are in it."
+  },
+  "0c9618e9849a62c68ff5b0e62361c05f4b70b181db1ef47eed458a17f5f4f3b6": {
+    "text": "সাইন ইন করুন",
+    "reason": "Interprets zodiac sign as an account sign-in instruction."
+  },
+  "0f824abded89310866b0fe4c4aeefdf5f676f473ca8cec8743b3e66d5f0c020b": {
+    "text": "নাম ও জন্ম তারিখ",
+    "reason": "Drops both numerology numbers and presents the fields as a personal name and a birth date."
+  },
+  "110f4ac20f8ae5ca8cc81599ed282fbccbdfabd17bd7d6d777d52305ee5709de": {
+    "text": "উত্তর ভারতীয় হাউস-ফিক্সড D1 এবং D9 ডায়াগ্রাম। হাউস নম্বরগুলি স্থির থাকে; ইনপুট অনুসারে লক্ষণ এবং গ্রহগুলি পরিবর্তিত হয়।",
+    "reason": "The fixed-house diagram legend translates zodiac signs as লক্ষণ (symptoms or indications), obscuring the chart elements that vary."
+  },
+  "1485df4298815f5f0213353325664ca1e94800b514c78049f82a800cdb66d249": {
+    "text": "বড় ধরনের পরিবর্তনের আগে ঝুঁকি, সহায়তা এবং সাময়িক পরিকল্পনা পর্যালোচনা করুন।",
+    "reason": "Changes contingency plans to temporary plans."
+  },
+  "1788ff0ae3e39bc59bae50c0c3ec437f544a50576446396cd889b1cf4fc49499": {
+    "text": "তুলনা টেবিলে এই ক্রম অনুসারে জমা দেওয়া বিকল্পগুলি তালিকাভুক্ত করা হয়। আপনি যে সঠিক বানান তুলনা করতে চান তার জন্য সারিটি ব্যবহার করুন।",
+    "reason": "The alternatives submitted with the purchase order become those submitted এই ক্রম অনুসারে (in this sequence)."
+  },
+  "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d": {
+    "text": "না না",
+    "reason": "Repeats or expands a simple yes/no value."
+  },
+  "20a650c6fbc493f22384e9f6d424923046bf223bd8947d74d64ae9f748606cb7": {
+    "text": "শুক্র থেকে মঙ্গল গ্রহের বাড়ি",
+    "reason": "Describes an ordinary home instead of a planetary house."
+  },
+  "211c712c388c3bcdf955cab6ac9957db0d8f65cb6b53c7a853acb0532c086cdc": {
+    "text": "অক্ষর (A, E, I, O, U):",
+    "reason": "Reduces 'vowels' to letters generally although the calculation excludes consonants."
+  },
+  "215fb37ed347ce40ea23c73023e8858e2abe46c9cd5f1610abc69984ec23b0ea": {
+    "text": "ত্রৈমাসিক 1 (মাস 1 3): অগ্রাধিকার, শিক্ষা, সম্পর্ক এবং অর্থের জন্য একটি বাস্তবসম্মত বেসলাইন সেট করুন।",
+    "reason": "The source range 1–3 is broken into 1 3 in the quarter label, obscuring the included months."
+  },
+  "22d35be609aa903cffcd3d9dd347b4b938e5fbd3c1b89dd5728f689d7b670065": {
+    "text": "{arg0}-এ ন্যাশনাল প্লেসমেন্ট: {arg1}. ঐতিহ্যগত থিমগুলির মধ্যে রয়েছে {arg2}।",
+    "reason": "Replaces natal placements with ন্যাশনাল প্লেসমেন্ট (national placements)."
+  },
+  "2526c620c18174be05e572dd652ae608cd492325cce3db8976fdc03f5fbd539b": {
+    "text": "বাড়িওয়ালা",
+    "reason": "Changes an astrological house into a landlord."
+  },
+  "2658b04d24c1eef646f8c41d6a6245283bcd887aaddd3aa8ad173307edbdcd96": {
+    "text": "আপনার জন্ম তালিকা",
+    "reason": "Changes the birth chart into a birth list."
+  },
+  "274fac667fa08366ce3476c2ee38b4c5d3db2bddfd4469ef08777573cc3d155a": {
+    "text": "থেকে (UTC তারিখ)",
+    "reason": "Reverses a date-range endpoint: থেকে denotes the starting point."
+  },
+  "279a4568104f6cfd85e744f09551a21d6af709b7d843ff38152ae4fdeb7a3d49": {
+    "text": "আপনি কোথায় নতুনত্ব খুঁজছেন এবং কোথায় সরলতা পছন্দ করেন তা পর্যালোচনা করুন।",
+    "reason": "Omits the instruction to journal and use grounded decisions instead of fear-based predictions."
+  },
+  "295b7b610607dad6f2ede7cb89570c67268e14e8165adc3ccf93b77168ccf83d": {
+    "text": "গৃহ দ্বারা বার্ষিক পরিকল্পনা থিম",
+    "reason": "Treats a chart house as a dwelling rather than a planning lens tied to a natal house."
+  },
+  "2996c00934b8a4d19fd9d4cf9cc97af5a38e6d230542f4a540f4e1dedc1edcbc": {
+    "text": "লঘু-সম্পর্কিত রেফারেন্স:",
+    "reason": "Changes the ascendant into the unrelated word for lightness."
+  },
+  "2a9e5822c97134384b0592a1bec98d20566007757ff81eab1b753b0e6d9ac041": {
+    "text": "প্রার্থীর নামের তুলনা",
+    "reason": "Interprets candidate names as the names of applicants."
+  },
+  "2ab5ac037d3351c5edd1722e6ba52e0cef1db22cd7b039cf09c3224fc208a669": {
+    "text": "মধ্য / জন্ম চাঁদ চিহ্ন",
+    "reason": "Uses an ordinary symbol instead of the natal lunar zodiac sign in a Sade Sati phase."
+  },
+  "2b89a9bfe787ba8e62460f90ba593ba209f8f11d54e3a00db9a38984d143aba3": {
+    "text": "কর্মজীবন, দক্ষতা ও কর্মক্ষেত্র",
+    "reason": "Omits the astrological houses and replaces them with the workplace."
+  },
+  "2c32abefbc60fcdd397ad42ea6840038ab09f807bf8d61588d52e3a99a3b7e86": {
+    "text": "লঘুসংক্রান্ত বাড়ি:",
+    "reason": "Replaces the ascendant with words about lightness or violation."
+  },
+  "2e409c93ee020f0050d7fff5dbbf0a3756aa54c787af5561d8fb8fb6554db457": {
+    "text": "সেটিং / পরবর্তী চিহ্ন",
+    "reason": "Uses an ordinary mark or symbol in place of a zodiac sign."
+  },
+  "2ea9c224bbceba05d5096b945b6179ccddb4979f80c7294001e609bc0def15ea": {
+    "text": "মঙ্গল ও চন্দ্রের অবস্থান",
+    "reason": "Drops lunar nodes and substitutes the Moon itself."
+  },
+  "2efdcd0f53f486a362cbcacf117ff6be05cdbdf6987d3b96b6640287b4cd3729": {
+    "text": "প্রতিটি 30° জন্ম চিহ্নকে 3° 20 এর নয়টি সমান অংশে ভাগ করুন। একটি চলনশীল চিহ্নের জন্য জন্ম চিহ্ন দিয়ে শুরু করুন, একটি স্থির চিহ্নের জন্য নবম দিয়ে শুরু করুন এবং একটি দ্বৈত চিহ্নের জন্য পঞ্চম দিয়ে শুরু করুন। শুরু চিহ্নটি সন্ধানের সময় জন্ম চিহ্নটিকে এক হিসাবে গণনা করুন।",
+    "reason": "Drops the arcminute mark after 20 in the 3°20′ Navamsa partition size; the printed numerical specification loses its unit."
+  },
+  "2f028e25653fae592613d445d3ca17beec0d2c817cc760e8bfe11b38c6585069": {
+    "text": "জন্মের সংখ্যা",
+    "reason": "Changes birth-number(s) to a count of births."
+  },
+  "30734a0759231d73a4b9384e133472a16e17b405cdd32268775a414f2fef6214": {
+    "text": "আপনার জন্ম তারিখ {arg0} জন্ম সংখ্যা {arg1} দেয়; আপনার পূর্ণ তারিখ {arg2} জীবন পথ {arg3} দেয়। উভয় ফলাফল পরীক্ষা করতে জন্ম-সংখ্যা টেবিলটি ব্যবহার করুন।",
+    "reason": "Replaces birth day (the day component alone) with জন্ম তারিখ (birth date), blurring the distinction between the two inputs used in this calculation."
+  },
+  "30b8783df7f4349ac835d1ab086aa6c8ef17a9223b7ba7be807dc4c6f8d4c663": {
+    "text": "সূর্য, চাঁদ এবং শুক্র থেকে গণনা করা মঙ্গল গ্রহের তালিকাভুক্ত ঘরগুলির তুলনা করুন।",
+    "reason": "Replaces the ascendant with সূর্য (the Sun), changing the basis of the Mars calculation."
+  },
+  "324c43b918bca76d29e0313eb8c86769e3037b04335ad5e3445f06e5d54f5c91": {
+    "text": "বারোটি ঘর, বারোটি লেন্স",
+    "reason": "Uses physical rooms and optical lenses for the chart houses and interpretive perspectives."
+  },
+  "32920b8d974a5fe9a7f270576b38b7a7146e4462fa825c0962d6a0219bc7adba": {
+    "text": "এই ক্ষেত্রে সাম্প্রতিক একটি সিদ্ধান্ত বর্ণনা করুন।",
+    "reason": "Omits the entire second question asking what helped the reader decide."
+  },
+  "343ca6b456850c7f08406c7bf13c74b75bfab81f060b8551c9ffe1d6883a1ef0": {
+    "text": "বিস্তারিত পড়ুন",
+    "reason": "Turns the title of a detailed interpretation into a read-more command."
+  },
+  "35c10997ff0b3c3782e203a00888368d8f9aa7de719ea65e5b540b0a7796f8a5": {
+    "text": "লঘু লঙ্ঘন",
+    "reason": "Replaces the ascendant with words about lightness or violation."
+  },
+  "36e8ad54f7abee7566a7cb3ace2a3ac4404f133642f66ec6979cd765fca1fc3b": {
+    "text": "জন্ম চাঁদ এবং শনির প্রথম তারিখের প্রবেশের অবস্থান নির্ধারণ করুন।",
+    "reason": "Omits the purpose of the comparison, to trace the stated phase."
+  },
+  "3de2ca0aae6b94f2ec1f31b5dcac9e0d6a59993c85c7b01cc5376493826878e2": {
+    "text": "জন্মদিন কমানো:",
+    "reason": "Describes reducing a birthday instead of a numeric digit-reduction calculation."
+  },
+  "3efce6b8a412e22f5595ce1fc18e464f7a1e82fd64b8ab12e470ffd20af564fa": {
+    "text": "পাকা পাকা",
+    "reason": "Replaces a lunar fortnight with the repeated word for ripe."
+  },
+  "3f35e1bbbb771551a7b1345aa5af839eb43c38dca4fc940e43d574b6d20c6b00": {
+    "text": "যোগব্যায়াম, দোশা ও পঞ্চাঙ্গ",
+    "reason": "Turns chart yogas into physical yoga exercises."
+  },
+  "43d34d22a834c6782bbf3888c07f61eed71daec23b3ac37e743b472f0e940048": {
+    "text": "গ্রহ / চিহ্ন",
+    "reason": "Uses an ordinary mark or symbol in place of a zodiac sign."
+  },
+  "4452473f20a5b7d968b402f11fc5438076207673b49feec30c45748a65d4dd34": {
+    "text": "{arg0}-এ গণনা করা মহাদশা হল {arg1}, অন্টারদাশা হল {arg2} এবং প্রতীয়ন্তর হল {arg3}। মডেলকৃত প্রতীয়ন্তর {arg4}-এ শেষ হয়। এই UTC সীমানাটি তৃতীয় স্তরের সময়সীমার সাথে তুলনা করুন। এর সময়কাল এই প্রতিবেদনে ব্যবহৃত জন্ম চাঁদের উপর নির্ভর করে।",
+    "reason": "Turns the third-level period table into a time limit and describes the modeled boundary timing as its duration (সময়কাল)."
+  },
+  "4455fc44438c7bb51846ff9ba74efe528076536c739bd64a271673f3a60e3145": {
+    "text": "(অনুসরণ)",
+    "reason": "Reads a continuation marker as following or imitation."
+  },
+  "4623f2bc591d32a7ccb6b6d840cde9e8e887168a593f3cba151f65bff898a153": {
+    "text": "সংযুক্ত হাউস-শাসক সংযোগসমূহ",
+    "reason": "Uses generic rulers of houses rather than the ruling planets of chart houses."
+  },
+  "48d364b89f8a1ea626d1eb2f6b3fd0c85df6545096c0ed6c7ff0d516ae301883": {
+    "text": "এই মাসের পর্যালোচনাটি ব্যবহার করে প্রকৃত আয়, বাধ্যবাধকতা এবং উপলব্ধ সঞ্চয়গুলি লিখুন। চক্রটি আয়, সাশ্রয়ী মূল্যের বা লাভের সম্ভাবনা অনুমান করতে পারে না।",
+    "reason": "In the financial limitation, return is translated as আয় (income) and affordability as সাশ্রয়ী মূল্যের (low-priced), changing the quantities the cycle cannot estimate."
+  },
+  "4fb2157430021327b1da7f08dac2f8c18f45fae294ac1fd0a944738a75ae3937": {
+    "text": "ভাকুত দোসা",
+    "reason": "Uses the food name dosa instead of the traditional Dosha term."
+  },
+  "538a135501caf9c23ef956a45b300e29ce5980e0702cc10b82d3f454245eda7f": {
+    "text": "লাঘু থেকে",
+    "reason": "Replaces the ascendant with words about lightness or violation."
+  },
+  "57cfeceadc16b201436efeff140c87f40adc793aafd10c9a3ae6c0471e7926b8": {
+    "text": "ঐতিহ্যবাহী সাইন শাসক:",
+    "reason": "Uses generic sign and political ruler instead of a zodiac sign and its ruling planet."
+  },
+  "57d56c5abb7793cb7356326450bc0dd5bf0ce65d29db4b6b62589819d7c1cbe7": {
+    "text": "এই আটটি জ্যামিতিক রেখা লো শু লেআউটের। গণনাগুলি কেবলমাত্র রেকর্ডকৃত জন্ম তারিখের সংখ্যাগুলি দেখায়, ব্যক্তিত্বের ত্রুটি বা পরিমাপযোগ্য ক্ষমতা নয়।",
+    "reason": "Changes measured abilities to পরিমাপযোগ্য ক্ষমতা (measurable abilities), which changes the claim about what the count measures."
+  },
+  "5841004b9d601ca1016207f5519c1a2bcbcb3c3c52d8ffbff3b1a0f846d9e422": {
+    "text": "চিহ্ন, এর ঐতিহ্যবাহী শাসক এবং এর প্রকৃত জন্মস্থান পৃথক পাঠক লেন্স প্রদান করে, কারণগত ভবিষ্যদ্বাণী নয়।",
+    "reason": "Actual natal placement becomes জন্মস্থান (birthplace), a different kind of location."
+  },
+  "5c5b6fa21080a9aa87ff8eaa32f3e765937b70d069e6b3bca553b16553b2f672": {
+    "text": "কর্ণকেন্দ্র",
+    "reason": "Replaces the Panchang karana with an unrelated term."
+  },
+  "5fc165254f4f817ba6f8b6f80c08b3174c0fea225398b5b84c17c0af975feacf": {
+    "text": "চাঁদকে চাঁদ",
+    "reason": "Repeats the Moon and adds an object-case ending."
+  },
+  "5fe68e6956ca2bc46763402d348340def8ffeb54a9135a613b778a46f5b8aa7c": {
+    "text": "আপনার ক্যালেন্ডারটি পর্যালোচনা করুন এবং সেই পরিবর্তনের কার্যকর কারণ লিখুন।",
+    "reason": "Drops the rescheduled commitment itself; the text refers to a change without identifying what changed."
+  },
+  "6118e039f0c208a4dee353519759d7dd962f9c9c220ad545fcf6dc9e505c6dfb": {
+    "text": "পৃথক শাসক গন্তব্যস্থল",
+    "reason": "Uses destinations of rulers instead of planets ruling houses at their calculated placements."
+  },
+  "62ca726c8c9917d21a931179b45edd32c6e81472b99a163e2b886828989deefc": {
+    "text": "একটি প্রকৃত সমাপ্ত ব্যায়ামের সাথে একটি শেখার লক্ষ্য তুলনা করুন।",
+    "reason": "Changes a completed learning exercise into physical exercise."
+  },
+  "62e923a28235d5a06dba972156aa9516217dd7aedac22dbc7f18e9d5bbabf3f5": {
+    "text": "পরবর্তী 12 মাসের অন্তরালের অন্তরাল",
+    "reason": "Drops the Antardasha subdivision and the overlap relation; repeats the word for interval instead."
+  },
+  "6322cef35cf2a25d967419d574c3b776863060e693746f1ab0123501948c08fa": {
+    "text": "পদ্মা পদ্মা",
+    "reason": "Duplicates the proper name Padma instead of indicating a nakshatra quarter."
+  },
+  "66da95f0cff8748c5a518f2743a9fa25ec6dd94f46bac33cf8d89971e408a02c": {
+    "text": "স্টেশনের কাছে",
+    "reason": "Uses a station as a place rather than an apparent planetary standstill."
+  },
+  "6a7367ef7970d165bf9a60a16ef4365b2b7670f5064a35438e2ea0049dbdb1dd": {
+    "text": "বুধবার",
+    "reason": "Names Wednesday instead of the planet Mercury."
+  },
+  "6c9f0e3dbaae07e06728af51a7e660b3b832f8ccd233a8ad0ac0de1a6cdcdbed": {
+    "text": "বর্ধমান গণনা",
+    "reason": "Uses upward motion or increasing size in place of the ascendant."
+  },
+  "6fd2f1646bd6f72bcaecf4d73ab40b4c4222d96845ca0927db183b8412a94cdd": {
+    "text": "এই ক্রমটিতে আলাদাভাবে নিশ্চিত রোমান-অক্ষর বানান নেই। এখানে সংখ্যাসূচক পাঠ্য শুধুমাত্র আপনার জন্ম তারিখ ব্যবহার করে।",
+    "reason": "The purchase order becomes এই ক্রমটিতে (in this sequence), obscuring which stored Roman-letter spelling was checked."
+  },
+  "719738a85289bde89782cdc9f92288606868fbb05dddad5a18b8b4c8fb7a3937": {
+    "text": "ডিগ্রি ডিগ্রি",
+    "reason": "Repeats the degree unit."
+  },
+  "719e98df04684212808e282ef37b5a2bac9d6bfd34e846e43c2ac0e610a6b234": {
+    "text": "ডিগ্রী চার দশমিক স্থানে গোলাকার।",
+    "reason": "Translates mathematical rounding as a round shape."
+  },
+  "71cbf96e1928b3aaf02508a09191c41cce521c9f6437c723e9d83bd60b03e7f8": {
+    "text": "কুতুয়া",
+    "reason": "Does not identify the Ashtakoota comparison factor (Koot)."
+  },
+  "72971533356046bd65a94dbc660d6804f1d2b5297bc06d5a2056e7d574f9a3eb": {
+    "text": "নাগরিক জন্ম তারিখ",
+    "reason": "Uses citizenship terminology for a civil-calendar date."
+  },
+  "74b1c27dde4c8c6f041eb64dabe3769b7b2a9e5f7ca0175b8d2701584bdadc2e": {
+    "text": "বিশ্রামের সময় সংরক্ষণ করুন এবং প্রকৃত রেকর্ড ব্যবহার করে এড়ানো ব্যয় পর্যালোচনা করুন।",
+    "reason": "Avoidable expenses become এড়ানো ব্যয় (expenses already avoided)."
+  },
+  "768eec1dead041bd729d346b902733b0b90460944a26e56db3dc8f2d171f1ace": {
+    "text": "UTC তারিখগুলি এই মডেলটি অনুসরণ করে। গণনা করা জন্ম চাঁদের পরিবর্তনগুলি তাদের কয়েক দিনের দ্বারা স্থানান্তর করতে পারে। প্রতিবিম্বের জন্য প্রম্পট হিসাবে জন্ম স্থানগুলি ব্যবহার করুন।",
+    "reason": "Translates natal placements as জন্ম স্থানগুলি (birth locations), changing what to use for reflection."
+  },
+  "7754ca49cfae10268bff502bbae7da661bca2faa19844ddab343d7dc378a581d": {
+    "text": "উচ্চতর দ্রাঘিমাংশ",
+    "reason": "Uses upward motion or increasing size in place of the ascendant."
+  },
+  "779da7a3f8c867b8ad65a4fd009e8799af39bb1c76c29c65fcd0a415a73b3c6c": {
+    "text": "ঊর্ধ্বমুখী",
+    "reason": "Uses upward motion or increasing size in place of the ascendant."
+  },
+  "79ae9d5f18b7c8d9c7f09431a6d6bc1fd5d378bf8939a4feed8c83c8a0325e31": {
+    "text": "একটি তালিকাভুক্ত অন্তরাল 12-মাসের উইন্ডোর আগে অথবা পরে শুরু বা শেষ হতে পারে।",
+    "reason": "Allows either start or end on either side, losing the paired before/after boundaries."
+  },
+  "7beb9f3dcdb48e6e899492a60e63875fd2cfed1b200ddeea54485ffa002339b3": {
+    "text": "চাঁদ থেকে মঙ্গল গ্রহের বাড়ি",
+    "reason": "Describes an ordinary home instead of a planetary house."
+  },
+  "7ef0e77def4fc9f1bfd5f8bab5a94b5542e52822663ae4c5aa83afe21242ef71": {
+    "text": "আপনার D9 আরোহী পুনরুত্পাদন করুন",
+    "reason": "Changes the divisional ascendant into someone climbing."
+  },
+  "810e09373fd8762e8669d8c57ac1324a0b900b3d2705d4d2103a1d948d4851db": {
+    "text": "প্রতিটি এন্ট্রি তার নিজস্ব ক্যালেন্ডার বছর এবং মাস ব্যবহার করে।",
+    "reason": "Omits the entire sentence saying that the accompanying prompt is for reflection."
+  },
+  "8331011dfd8a1b44d97e381fec073dba7dc2dfb89c2e899649ca3e19c317d261": {
+    "text": "নাটাল উপ-কালকালীন প্রভু:",
+    "reason": "Uses a doubled or malformed period term rather than the natal sub-period ruler."
+  },
+  "8331445785246fc3c984b147b9eabd224d56402a7700498e27e7ef41b131f2fd": {
+    "text": "সাম্প্রতিক এক সিদ্ধান্তের বর্ণনা দাও যেটা এই থিমের সাথে মিলে যায় এবং যেটা মিলে না। কোন পরিস্থিতিতে পার্থক্য ব্যাখ্যা করা যায়?",
+    "reason": "Requests one recent decision that both fits and does not fit instead of two contrasting choices."
+  },
+  "83f7942f50820ae7c65ba4a85ce8726facb856d1046b652a6e68fdbde09edd6b": {
+    "text": "কোন সূচকটি একক নিয়ম থেকে অনুসরণ করে এবং কোন ব্যতিক্রমের জন্য একটি পৃথক পাঠ্য প্রয়োজন তা রেকর্ড করুন।",
+    "reason": "A distinct reading of the exception becomes পৃথক পাঠ্য (a separate text), changing the requested interpretation task."
+  },
+  "84736c54f42f4f4fb15c3fee2d84f1befa082733e0c710aa60285e5dfab7d49a": {
+    "text": "একের পর এক প্রতিশ্রুতি লিখুন যে আপনি কাজ চালিয়ে যাবেন এবং আরেকটি প্রতিশ্রুতি ছেড়ে দেবেন।",
+    "reason": "Omits the entire instruction to give a practical reason for each commitment."
+  },
+  "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e": {
+    "text": "হ্যাঁ, হ্যাঁ।",
+    "reason": "Repeats or expands a simple yes/no value."
+  },
+  "863244be62b2ffb29cb534f4c80bdcfc15ffd8e32a6ec489e608a0a3a08675cb": {
+    "text": "একই চিহ্ন সহ দুটি পর্যবেক্ষণ চিহ্নিত করুন এবং তাদের ডিগ্রী তুলনা করুন।",
+    "reason": "Translates a zodiac sign as a mark."
+  },
+  "88a485e11ffcecd9df1eaf8bf43444fb5b5a26ce8fabeabdf27929318d7d33fd": {
+    "text": "নামকরণ",
+    "reason": "Changes the name number into the act of naming."
+  },
+  "937fcf96d6f95964d3a3c539615cdab7517e0d6aef528b2a92c7c9b3f512a370": {
+    "text": "অনুবাদ এবং নামকরণের ঐতিহ্য ভিন্ন ভিন্ন, আপনার পরিবারের সাথে বা যোগ্যতাসম্পন্ন পুরোহিতের সাথে উচ্চারণ নিশ্চিত করুন।",
+    "reason": "Replaces transliteration with অনুবাদ (translation), changing the naming/pronunciation caveat."
+  },
+  "95b944dc3c0fd185e663d47080fd76118c9d34708ecab4022e875b9c4780ba9e": {
+    "text": "উত্থান / প্রথম চিহ্ন",
+    "reason": "Uses an ordinary mark or symbol in place of a zodiac sign."
+  },
+  "96dfbc421860baab95b086e21a04471711d46c5bf2e7f32352a213f6428e0f46": {
+    "text": "অপরিহার্য ব্যয়গুলি ট্র্যাক করুন এবং আপনার জরুরী রিজার্ভটি বিবেচ্য ব্যয় করার আগে পর্যালোচনা করুন।",
+    "reason": "Discretionary spending becomes বিবেচ্য ব্যয় (spending to be considered); the optional-versus-essential distinction is lost."
+  },
+  "990486bf8338922e56c05fe952c83aac6a25225607cbad5bcee3db75b00dad34": {
+    "text": "সম্পূর্ণ মডেলযুক্ত অ্যান্টারডাশা কালানুক্রমিক",
+    "reason": "Distorts the technical Antardasha term and leaves an incomplete chronology label."
+  },
+  "992a93455c71fedd36ac9bbc439952c041cf61445958472af479269b8d873513": {
+    "text": "স্থির করা হয়েছে",
+    "reason": "Uses a completed-fixing verb for a fixed-sign classification."
+  },
+  "9f2a07b0a975ca258f8762f4d1d3a572892fbc4fa52cc465435837cee4d19e33": {
+    "text": "আস্তাকুট / মেশিং",
+    "reason": "Changes comparison/matching into meshing and distorts the method name."
+  },
+  "a57e5e28ca46c11897e3d4210f3012a09f9388f4b902c97fb9d8818d2e66ffa8": {
+    "text": "প্রতীকী জন্ম তারিখ এবং নামের সংখ্যা। এগুলি পরিমাপযোগ্য ব্যক্তিগত বৈশিষ্ট্য নয়।",
+    "reason": "Changes “not measured personal traits” to “not measurable personal traits”, a different claim about measurability."
+  },
+  "a5aa0fc413abe755ead557d95cf9a11e0baf15afce0a8e844c734b45e621875f": {
+    "text": "আপনার প্রশ্নের মধ্যে একটি অনুমানের নাম দিন। আপনার অভিজ্ঞতা থেকে একটি উদাহরণ খুঁজুন যা এটি সমর্থন করে এবং যা সিদ্ধান্ত নেওয়ার আগে এটিকে চ্যালেঞ্জ করে।",
+    "reason": "Requests a single example that both supports and challenges the assumption, losing the source’s instruction to find two different examples."
+  },
+  "a99a14c9ba1c4dd0015ee37acfd4fb5db790c0c5de07943053b37bb7d40f0a9e": {
+    "text": "নাদির নদী",
+    "reason": "Introduces a river instead of the Nadi matching factor."
+  },
+  "ad52c15d6e83e4bd6037f5a79954e76bf2f4bafef3dcb0fdb9131ff3e8036ffa": {
+    "text": "মঙ্গল গ্রহ থেকে মঙ্গল গ্রহের বাড়ি",
+    "reason": "Changes the reference point from Lagna to Mars."
+  },
+  "ad5757860dfe92adabf0c4629c7293d46f2a8aa9ed1698b086d378e36491ee72": {
+    "text": "প্রত্যেকটি চার্টের নিজস্ব অভিষেককারী এবং গৃহশাসক রয়েছে। এই তুলনা একটি আলোচনার সহায়ক, অতিরিক্ত সামঞ্জস্যের স্কোর বা উভয় ব্যক্তির বিচার নয়।",
+    "reason": "The astrological ascendant becomes অভিষেককারী (someone who anoints or inaugurates)."
+  },
+  "b5ceb961369b964a90f10dca9fc94b6d3253f8642d0618d0f303566f2c86d301": {
+    "text": "নাদি দোসা",
+    "reason": "Uses the food name dosa instead of the traditional Dosha term."
+  },
+  "b68ca0811f132f73edc68e9d3bebb288ef036c1fef8aabe6d2c63a2b6bfa859c": {
+    "text": "বছরের পর বছর",
+    "reason": "Translates a duration unit as the expression 'for years on end'."
+  },
+  "c45dfa14480a81ecbe08a0a0d046efde3150c3ccf0a759da517612cf32e2d1e7": {
+    "text": "নিয়মের তুলনা: পৃথক হাউস-রুল ম্যাচগুলি উপরে দেখানো হয়েছে। এই গণনাগুলি একা সম্পর্কের সামঞ্জস্য বা একটি traditionalতিহ্যবাহী নিয়ম বাতিল করে না।",
+    "reason": "The malformed mixed-script token traditionalতিহ্যবাহী corrupts the text. The negated phrase also reads as cancelling compatibility instead of failing to establish it."
+  },
+  "c4adb890251e28facdd3ce53ec3885e5fe6b136a669a8d96c2edefb4fa65df17": {
+    "text": "লঘু চাঁদ চাঁদ শুক্র",
+    "reason": "Loses Lagna, duplicates Moon and drops the pipe-delimited field structure."
+  },
+  "c4ebc6d4a5832cd9415f906ad03661110c705a72381c8b8b145761d02e2dd23a": {
+    "text": "উচ্চতা",
+    "reason": "Uses physical height rather than the high level on the report scale."
+  },
+  "c5ffc8a1c065f7028d03e3693ec84d878bec34363f8761dcb5e4aeb28ff6d8e4": {
+    "text": "হাউস শাসক এবং সংযুক্ত জীবন ক্ষেত্র",
+    "reason": "Uses generic house rulers instead of planets ruling the natal houses."
+  },
+  "c907d70b0441ed7dd0084e0a42481dd420acaa0df9b21c9b302acecfcf80952d": {
+    "text": "নমুনা চিহ্ন অবস্থান, সঠিক প্রবেশ বা প্রস্থান সময় নয়; কোন পূর্বাভাস ক্ষতি বা দুর্ভাগ্য।",
+    "reason": "The Bengali fragment কোন পূর্বাভাস ক্ষতি বা দুর্ভাগ্য lacks a negating verb or particle. It does not unambiguously convey that no loss or misfortune is predicted."
+  },
+  "cb4af832e7623ae6eb59a8aab89e45a97510a9e8ba6d13fdc56890760fa5060a": {
+    "text": "নির্বাচিত ঘর থেকে শাসক লিঙ্কঃ",
+    "reason": "Uses links from generic rulers and rooms instead of connections between house lords."
+  },
+  "cf99bb05229be3644c3a7fd15708015af610bf8359ca0c47205af9588724d030": {
+    "text": "অপরিহার্য ব্যয়ের থেকে অপরিহার্য ক্রয়গুলি আলাদা করুন; পরিবারের প্রত্যাশাগুলি নিয়ে আলোচনা করুন।",
+    "reason": "Translates optional purchases as অপরিহার্য ক্রয় (essential purchases), reversing the distinction."
+  },
+  "d03179d050bc56f60d3f9106a0ddd7b148a6a864fe370b50a96d3c948ff036ab": {
+    "text": "বর্তমান গ্রহের স্থিতি",
+    "reason": "Drops the sidereal reference frame."
+  },
+  "d0e4ec3742c9b2dc87f5b0293b3a6cbdca29cb75f2b7ac6abd15b5c5397b1a3f": {
+    "text": "এই প্রতীকী পদ্ধতি ভাগ্য, ক্ষমতা বা সন্তানের ভবিষ্যত নির্ধারণ করতে পারে না।",
+    "reason": "Omits both calculation rules, that only A–Z count and that an empty group has no number."
+  },
+  "d233f618e2e3bf771fab8decab290c85272b4178e97fafdb89566deb6bd972e1": {
+    "text": "একই তারিখের সারিতে উভয় নোড খুঁজুন; অক্ষ জুড়ে দুটি চিহ্ন তুলনা করুন।",
+    "reason": "Translates zodiac signs as marks."
+  },
+  "d5ca444c8bc28a79fdf5aef944cfc65fded8b854ce2ecfaddf95562a163635b7": {
+    "text": "দ্বিতীয় ব্যক্তির জন্ম তালিকা",
+    "reason": "Changes a calculated birth chart into a birth list."
+  },
+  "d82a4e17d21add64385c41d63651666cfc1347c5045e51b74e3ad8ef3795732d": {
+    "text": "পর্যবেক্ষণ করা মাসিক অবস্থান: দুটি নেটাস লেন্স",
+    "reason": "Corrupts the natal reference term."
+  },
+  "d9a7629b615e1a2d334310fd56963d1b419e200ae7739c5f515d824612bcaaea": {
+    "text": "রাহুলের",
+    "reason": "Changes Rahu into the possessive form of Rahul."
+  },
+  "db18f17fe532007616d0d0fcc303281c35aafc940b13e6af55e63f8fed304718": {
+    "text": "সূর্যের আলো",
+    "reason": "Changes the Sun into sunlight."
+  },
+  "dc524a0c3d643f4dfa13f694826c0c2dc5bb51cc4c0ebf9a3dd36938962275f1": {
+    "text": "বিশ্রামের জন্য সময় সংরক্ষণ করুন এবং এড়ানো ব্যয় এবং বাধ্যবাধকতা পর্যালোচনা করুন।",
+    "reason": "Avoidable expenses become এড়ানো ব্যয় (expenses already avoided)."
+  },
+  "dff44166935dede37dc7536e2c96a648d5bf1d28d5da58b4fa883ff91d64d8b8": {
+    "text": "এইগুলি জন্মের সাথে শুরু হওয়া গাণিতিক সময়কাল, একটি আয়ু অনুমান নয়। প্রথম পেরিয়ে যাওয়া পিতা বা মাতা পুনরায় শুরু হয় না।",
+    "reason": "The parent Dasha interval becomes পিতা বা মাতা (father or mother) in a duration rule."
+  },
+  "e25bd2694949ee3be57695ea320ffbfbb62578cf7c35f68d8259daf79f91b658": {
+    "text": "নডাল টেবিল ব্যবহার করে আর্ক এবং এর বিরুদ্ধে পরীক্ষিত একটি গ্রহের শেষ পয়েন্টগুলি চিহ্নিত করুন।",
+    "reason": "Grammatically assigns endpoints to both the arc and the tested planet; the source asks for the arc endpoints and the identity of a planet."
+  },
+  "e4c5b56f7574943769899976b8e07e036b779e66d12a2371ab826161928d863e": {
+    "text": "শনি / জন্মদিনের চাঁদ",
+    "reason": "Uses a birthday Moon instead of the natal Moon."
+  },
+  "e8e0fe1522d2c51b1f229c8ab317304860618451505593d80677cdd8437d05f8": {
+    "text": "চন্দ্রের মধ্যবর্তী নোড ব্যবহার করা হয়।",
+    "reason": "Changes the mean lunar nodes into intermediate nodes."
+  },
+  "ea841bad8f3ad52c74e8da14c482b33f4391d9158bdf2c1af9447a98274b62ab": {
+    "text": "AZ নামের একটি সম্পূর্ণ বানান প্রদান করা হয়নি; নামের সংখ্যা গণনা করা হয়নি।",
+    "reason": "The A–Z alphabet range is collapsed to AZ in the checklist for valid name spellings."
+  },
+  "ebb682762b8abae78df8d4aa0c7344ffad6cda6b3d7ef504b155ab3c183697de": {
+    "text": "বাইরের তিন-চিহ্নযুক্ত সাদে সতী",
+    "reason": "Treats the three zodiac signs in a Sade Sati transit as ordinary marks."
+  },
+  "ec0f518a07582178fdf9ef4a0b7b0af2dccaf327a9b40c63a0971d922fe9d3a4": {
+    "text": "পরবর্তী 12 মাসগুলিতে ওভারল্যাপিং প্রাত্যহিক সময়কাল",
+    "reason": "Converts Pratyantar, a named Dasha subdivision, into প্রাত্যহিক (daily)."
+  },
+  "ed2f76e6862c1a1db7579952f6271c2f765930016b8c40d01e94621bad6b20de": {
+    "text": "নাটাল মেজর-পিরিয়ড লর্ড:",
+    "reason": "Omits the technical mahadasha term and leaves an opaque literal major-period lord."
+  },
+  "eda80173164fec1835f034f8ba61208ad57888922ee6f753f51a7d245844a19e": {
+    "text": "শেষ চাঁদ-সম্পর্কিত বাড়ি:",
+    "reason": "The leading source term “checkpoints” is omitted before the Moon-relative house label."
+  },
+  "f125a7f19151c70f7aab700686d8504818a49c81949876fb6a12f03e22b1201a": {
+    "text": "চাঁদের চিহ্ন",
+    "reason": "Uses an ordinary mark or symbol in place of a zodiac sign."
+  },
+  "f2b61f3aabfda7b08a07b52e1ddd009d5b62ebb943951c5da02513000fc265e6": {
+    "text": "বারোটি ঘর ও নভমসা",
+    "reason": "Uses household rooms and corrupts the Navamsa chart name."
+  },
+  "f42daecb22628c04b75830212ddad80be5d322851ae2cdaccb2d8bda3a5ef0b2": {
+    "text": "পাইথাগোরিয়ান AZ; স্বরবর্ণ A E I O U; মাস্টার নম্বর 11, 22 এবং 33 সংরক্ষিত।",
+    "reason": "The alphabet range A–Z is collapsed to AZ (two letters) in a calculation-method label."
+  },
+  "f4ac40cac995d77af1a27dfe47cf4f92f8bc765e6db0619a4ea6add2bf448ce3": {
+    "text": "সূর্যের চিহ্ন",
+    "reason": "Uses an ordinary mark or symbol in place of a zodiac sign."
+  },
+  "f4b06ef6d3c81436f60a318c81c42f8f7e2d774d45a22f3b9b5f3b6980d28146": {
+    "text": "থেকে",
+    "reason": "Reverses a date-range endpoint: থেকে denotes the starting point."
+  },
+  "f5435299faf3f479abe4a08592c07bdcb57ba9ffe49b0d54ccfc42cb8b47dce0": {
+    "text": "পর্যবেক্ষণ করা চিহ্নের ক্রম",
+    "reason": "Uses marks instead of signs in the sequence of sampled planetary transits."
+  },
+  "f89b9d4a218122539fda88a9958238f76222e9090db93ffc8c8ecba0a31e5893": {
+    "text": "আপনি যে একটি পুনরাবৃত্তিমূলক দায়িত্ব পালন করতে পারেন তা বেছে নিন এবং দেখুন যে এটি কম সময় নিয়েছে কিনা।",
+    "reason": "Replaces simplify the responsibility with পালন করতে পারেন (can perform the responsibility)."
+  },
+  "fc312055359063367740412ca6dbce03db741fc1dbb177eb9e957c299fb98180": {
+    "text": "আপনার নিজের নম্বর থেকে এটি অনুমান না করে অন্য ব্যক্তির সম্পর্কে জিজ্ঞাসা করুন।",
+    "reason": "Omits the first preference-prompt sentence and drops the other person’s preference, leaving only a vague question about them."
+  }
+}

@@ -210,14 +210,20 @@ def load_current_editorial(path=CURRENT_EDITORIAL_DATA):
             raise ValueError('Invalid current editorial row '+str(row.get('id')))
     return payload
 
-def apply_current_editorial(code, units, entries, conflicts, mt, payload, corpus_sha):
+def apply_current_editorial(code, units, entries, conflicts, mt, payload, corpus_sha, prior=None):
     counts=collections.Counter()
-    if corpus_sha!=payload['corpusSha256']:
+    if corpus_sha!=payload['corpusSha256'] and prior is None:
         counts['staleCorpusHeld']+=1
         return counts
     for row in payload['records']:
         if code!=row['locale']:continue
         uid=row['id'];unit=units.get(uid);text=row['text']
+        if corpus_sha != payload['corpusSha256']:
+            selected = prior.get(uid, {})
+            if (selected.get('sourceSha256') != row['sourceSha256'] or selected.get('text') != text
+                    or selected.get('editorialEvidence') != 'artifact-15600388533/source-15596175925'):
+                counts['staleCorpusHeld'] += 1
+                continue
         if not unit or unit['sourceSha256']!=row['sourceSha256'] or unit['source']!=row['source']:
             counts['staleOrMissingSource']+=1;continue
         if not mt.protected_tokens_match(unit,text) or mt.quality_exclusion(unit,text,code):
@@ -251,6 +257,10 @@ def self_test_current_editorial(mt,payload):
     assert e[unit['id']]['text']==row['text']
     assert apply_current_editorial('hi',units,e,c,mt,p,CURRENT_EDITORIAL_CORPUS)['missingFilled']==0
     assert apply_current_editorial('hi',units,{},{},mt,p,'wrong')['staleCorpusHeld']==1
+    prior={unit['id']:{'text':row['text'],'sourceSha256':unit['sourceSha256'],'editorialEvidence':'artifact-15600388533/source-15596175925'}}
+    assert apply_current_editorial('hi',units,{},{},mt,p,'new-corpus',prior)['missingFilled']==1
+    prior[unit['id']]['text']='a different selection'
+    assert apply_current_editorial('hi',units,{},{},mt,p,'new-corpus',prior)['staleCorpusHeld']==1
     e={};c={unit['id']:{'sourceSha256':unit['sourceSha256'],'candidates':['Unexamined']}}
     assert apply_current_editorial('hi',units,e,c,mt,p,CURRENT_EDITORIAL_CORPUS)['unexaminedVariantsHeld']==1 and not e and c
     print('CURRENT_EDITORIAL_RECOVERY_PASS: exact corpus binding, source and variant guards, replay')

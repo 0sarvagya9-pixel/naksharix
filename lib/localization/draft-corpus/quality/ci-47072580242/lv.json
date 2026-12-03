@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "locale": "lv",
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "sourceRun": 47072580242,
+  "sourceArtifactCorpus": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "entries": {
+    "mobile.shell.star3": {
+      "sourceSha256": "e797523c820d89152b169e8fa3cae9139c329adaa1bfb873f5dd2000abfe2146",
+      "text": "& Nepārtraukts",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "mobile.shell.star3",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "mobile.shell.tithis10": {
+      "sourceSha256": "cec1dd4f3a1418f20d2920afc932dc3f69b178af0cbe853dd176cca866f81bff",
+      "text": "Ekadaši",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "mobile.shell.tithis10",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "mobile.shell.tithis5": {
+      "sourceSha256": "43e46caae8086bdf3d32d381bfc3e45e4881ab23c6e072966c46300187760647",
+      "text": "Shashti",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "mobile.shell.tithis5",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "mobile.shell.yogas7": {
+      "sourceSha256": "3912a5c466e3dff5639a89616f4eb9f2e4de20f50dde1842e0393aa1df64ffda",
+      "text": "Dhīriti",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "mobile.shell.yogas7",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    }
+  },
+  "sourceArtifactId": 15704883629,
+  "sourceArtifactSha256": "20c5e3a8ff45c9b004a8c6d2f0ccb88c9879330702ccda4325baa6711650bf4f",
+  "sourceCorpusArtifactId": 15702118589,
+  "sourceCorpusArtifactSha256": "fc20fc019949aa1a7e2a5b5e1b6b460cddb9360d85a628d351862857b22d83f5"
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "locale": "dz",
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "sourceRun": 47072580242,
+  "sourceArtifactCorpus": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "entries": {
+    "guide.kundli.sections.1.1": {
+      "sourceSha256": "1f87697a2c694053d3293c11e72c48bd27a33fc068de9bb21a632a08650818de",
+      "text": "རཱ་ཤི་ཟེར་མི་འདི་ སྤྱིར་བཏང་ལུ་ ཝི་ཌིསི་གི་ནང་ལུ་ ཟླཝ་གི་རྟགས་ལུ་གོ་དོ་ཡོདཔ་ད་ ནག་ཤ་ཏྲ་ར་ཟེར་མི་འདི་ ཟླཝ་གི་ས་སྒོ་ 27 ལུ་ དབྱེ་ཁག་ཕྱེ་དོ་ཡོདཔ་དང་ ཝིམ་ཤོ་ཊ་རི་ཌཱ་ཤ་ཟེར་མི་འདི་ རྒྱུ་སྐར་གྱི་དུས་སྐབས་ཀྱི་ སྔར་ལུགས་ཀྱི་གོ་རིམ་ཨིནམ་ད་ འ་ནི་ཚུ་ བསམ་གཞི་སོ་སོ་ཅིག་ཨིནམ་དང་ ཕན་ཐོགས་ཅན་དང་ གནོད་སྐྱོན་ཅན་གྱི་ རྟགས་འདི་ དུས་སྟོན་གྱི་སྔོན་དཔག་ཅིག་སྦེ་ རྩིས་རྐྱབ་ནི་མི་འོང་། རྩིས་རྐྱབ་ནི་གི་ གནས་ཚད་མ་འདྲཝ་ཚུ་ ཝིཊ་ཊར་གི་ནང་ལུ་ ཁྱད་པར་ཐོན་ནི་གི་ཉེན་ཁ་ཡོདཔ་ཨིན།",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.sections.1.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    }
+  },
+  "sourceArtifactId": 15704883629,
+  "sourceArtifactSha256": "20c5e3a8ff45c9b004a8c6d2f0ccb88c9879330702ccda4325baa6711650bf4f",
+  "sourceCorpusArtifactId": 15702118589,
+  "sourceCorpusArtifactSha256": "fc20fc019949aa1a7e2a5b5e1b6b460cddb9360d85a628d351862857b22d83f5"
+}

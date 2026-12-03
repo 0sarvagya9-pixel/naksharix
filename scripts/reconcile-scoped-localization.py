@@ -578,7 +578,7 @@ def merge(corpus,registry,seed_dir,folders,out,prior_selected_dir=None):
         quarantine_birth_field_collision(byid,entries,conflicts)
         immutable_count, editorial_applied, editorial_resolved = apply_editorial_recovery(code, byid, entries, conflicts)
         bulk_counts = bulk.apply_hinglish_editorial(code, byid, entries, conflicts, mt, BULK_EDITORIAL)
-        current_editorial_counts = bulk.apply_current_editorial(code, byid, entries, conflicts, mt, CURRENT_EDITORIAL, corpus['corpusSha256'])
+        current_editorial_counts = bulk.apply_current_editorial(code, byid, entries, conflicts, mt, CURRENT_EDITORIAL, corpus['corpusSha256'], prior_selected.get(code))
         retained_display = retain_reanchored_display_terms(code, byid, entries, conflicts, prior_selected.get(code, {}))
         priority_filled, priority_corrected, priority_resolved = priority_editorial.apply(code, byid, entries, conflicts, mt)
         exact_memory_count = bulk.recover_exact_memory(code, byid, entries, conflicts, mt)

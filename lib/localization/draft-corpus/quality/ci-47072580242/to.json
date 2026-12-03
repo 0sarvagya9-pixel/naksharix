@@ -1,0 +1,764 @@
+{
+  "schemaVersion": 1,
+  "locale": "to",
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "sourceRun": 47072580242,
+  "sourceArtifactCorpus": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "entries": {
+    "authored.0508a59c84ff09059557917c1c1d8e0b": {
+      "sourceSha256": "85d1e9b0ffd7fceaf942972406787e51a56b9bac751cc7549a138492eafec7fc",
+      "text": "Ngaahi fakahinohino faka'ofo'ofa",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.eea4f19c538ed627aee7dca896f958d9",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.eed8bd0965e7665afbef3fdb49f349e9": {
+      "sourceSha256": "2402ac1d0c13570b29209407841838157a540e06a4a33eb4443cd21840be03b3",
+      "text": "Faka'aonga'i 'a e Vedic Astrology",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.eed8bd0965e7665afbef3fdb49f349e9",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.efc0aceaf1f772703c6173114254247d": {
+      "sourceSha256": "ae67db1ef5c1b599432ebb1354c62e7449175d4044f2197c3f692147b0b54640",
+      "text": "Ko e hā ko e Panchang?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.efc0aceaf1f772703c6173114254247d",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.f3ae67eb76aec7ef5841f5fdf2103310": {
+      "sourceSha256": "eb3823a9fd4ca8c4a4f71666b2156412334e8bec13c4866bbe661e4e367b00be",
+      "text": "Ko e hā e 36?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.f3ae67eb76aec7ef5841f5fdf2103310",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.f5c0946df81e12a0c3011c46989198aa": {
+      "sourceSha256": "c4bb1ac97cd32100d3220814909349b26409227c308a232a3568900bab8e129d",
+      "text": "He ngaahi feituʻu lahi ange",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.f5c0946df81e12a0c3011c46989198aa",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.777ca9e924899d17ec99d0989f3da837": {
+      "sourceSha256": "29cdb58fd6dca80ebf44f88d4f6c842fc0cf35f8779594cdd33ddd6c177d13e1",
+      "text": "Ko e hā ke ke faka'aonga'i ai e Dasha 'o e fakamatala",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.f6ce02e734dcf60e3b57c87cf2743c95",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.f7d19ca6487d6d79edba01fd1787537b": {
+      "sourceSha256": "472d50db424d3b46f747ed210ac031cd8234839c8493ab0efbbcbe2c048ed930",
+      "text": "Tithi, nakshatra, rahu kaal, choghadiya, ngaahi feʻauaki, muhurat, mo e ngaahi fakamatala fakakaume'a Hindu.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.f79c61e509d1d7d1d25fd5e466e1febb",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.f2be6da5136649026147a0b8c3d6e18d": {
+      "sourceSha256": "f51aea93537dfec00863be26fe30b21fafb089ba6de41ff38dd4393072a7b7b3",
+      "text": "Faka'aonga'i 'a e Janam Kundli, faka'aonga'i 'a e 'aho faka'aho, Panchang, Guna Milan mo e ngaahi me'a faka'aho 'o e Naksharix.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.f2be6da5136649026147a0b8c3d6e18d",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.f93c6d465dfe08a9bfcb01059fab7631": {
+      "sourceSha256": "235c97942e968b50b17ce587d6edd21442a5d48ce6139fe420c56e2d523d7ace",
+      "text": "Ko e hā ha ngaahi me'a 'oku faka'aonga'i ai ha ngaahi me'a faka'ofo'ofa?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.f93c6d465dfe08a9bfcb01059fab7631",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.fcb322ef74c2529c305af4f847cdb4e7": {
+      "sourceSha256": "b7567d265296bcee062eae7a8e343740cdcd95e5d5f3359f10d9cfd4242ffdb6",
+      "text": "Ko e hā ko e ngaahi tu'utu'uni?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.fcb322ef74c2529c305af4f847cdb4e7",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.fed7e008443f03f3f87d6af8cf6b0868": {
+      "sourceSha256": "5f55079b2077aa12765ed0306267b2f2134e4478a4a058952d827f9a5baaa8e0",
+      "text": "Ko e toko e ngaahi ako faka-tu'i, faka-fakatautau ke tokoni ki ho'o mātau ki he kupu, ngaahi ta'u mo e ngaahi fakangatangata 'i he ngaahi me'a faka-astrology.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.fed7e008443f03f3f87d6af8cf6b0868",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.daily-horoscope-personalization.sections.0.paragraphs.0": {
+      "sourceSha256": "44273312f0160827da9676bc9d1c0d22a708661db7a1caa82eb4701d0217d120",
+      "text": "Ko e tokomaha'a o e horoscopes kuo pau ke faka'aonga'i 'a e ngaahi me'a 'oku nau tuku mai ki he'enau kau tangata 'oku nau tuku mai 'a e ngaahi me'a 'oku nau tuku mai ki he'enau kau tangata.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.daily-horoscope-personalization.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.daily-horoscope-personalization.sections.0.paragraphs.1": {
+      "sourceSha256": "808d1189e24b0ae678e09daf950e1cb8e0a57d64f44ac4fc83a149606aa54fa8",
+      "text": "Ko e ngaahi fakangatangata ko ia 'oku 'ikai ke faka'aonga'i 'i he ngaahi 'aho 'e taha. 'Oku 'ikai ke faka'aonga'i 'a e ngaahi fakangatangata ko ia 'i he ngaahi 'aho 'e taha. Ko e ngaahi fakangatangata ko ia 'oku 'ikai ke faka'aonga'i 'i he ngaahi 'aho 'e taha.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.daily-horoscope-personalization.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.daily-horoscope-personalization.sections.1.paragraphs.0": {
+      "sourceSha256": "ff8119d8a634d3cdc8b9a5a73728209efce50d10860fb656c5c9c84c3c0f5bf9",
+      "text": "Ko e tapanga fanau ko e whakaatu ki he langi ki he ta'u, taimi mo e tau ki he taimi, ka ko e faka'aonga'i 'o e ngaahi tu'utu'uni ki he tau'ataina mo e zodiac.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.daily-horoscope-personalization.sections.1.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.daily-horoscope-personalization.sections.2.paragraphs.0": {
+      "sourceSha256": "8d2ad51a3cbd5bb78df79099c13a371ead5e2c4a8dce047844a08cb9262f2a32",
+      "text": "Ko e fakangatangata ko ha fakangatangata fakalotolahi, ʻoku ʻikai ko ha matapae fakahinohino. Ka ‘oku lava ke fakahinohino atu ki a koe ke ke toe vakai ki ha talanoa mahu’inga pe ha ngaahi tu’utu’uni, ka ‘oku ‘ikai ke ke lava ke fokotu’u ko ha ngaahi me’a ngāue, mate, pe ko e huafa faka’ekonomika te tupu.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.daily-horoscope-personalization.sections.2.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.daily-horoscope-personalization.sections.2.paragraphs.1": {
+      "sourceSha256": "7c8007ee08792bad5dc2dcbc0f4d2f0bbba368da7ce65eb04c647a3dfd66759a",
+      "text": "Ko e ngaahi fokotu'utu'u 'oku 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.daily-horoscope-personalization.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.daily-horoscope-personalization.sections.3.paragraphs.0": {
+      "sourceSha256": "2980af2227eab7a3de1fab254528534ac7071d11a5a835f5cb4193a753429ba2",
+      "text": "Ke fakaʻaongaʻi e horoscope kuo pau ke ke maʻu ha fakaʻilonga fakaʻosi ki ho'o meʻa. Ko e meʻa ia ke ke maʻu ai ha fakaʻilonga fakaʻosi ki ho'o meʻa. Ko e meʻa ia ke ke maʻu ai ha fakaʻilonga fakaʻosi ki ho'o meʻa.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.daily-horoscope-personalization.sections.3.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.daily-horoscope-personalization.sections.3.paragraphs.1": {
+      "sourceSha256": "422a068530e7ee4eb128aecd7195915bf5ec7c6a728d1281614d11a0eaa705fe",
+      "text": "Fakangatangata e ngaahi founga ngaue 'a e ngaahi me'angaue: ki he ngaahi me'angaue 'oku faka'aonga'i 'e he ngaahi me'angaue kehe: ki he ngaahi me'angaue 'oku faka'aonga'i 'e he ngaahi me'angaue kehe: ki he ngaahi me'angaue 'oku faka'aonga'i 'e he ngaahi me'angaue kehe: ki he ngaahi me'angaue 'oku faka'aonga'i 'e he ngaahi me'angaue kehe: ki he ngaahi me'angaue 'oku faka'aonga'i 'e he ngaahi me'angaue kehe: ki he ngaahi me'angaue 'oku faka'aonga'i 'e he ngaahi me'angaue kehe: ki he ngaahi me'angaue 'oku faka'aonga'i 'e he ngaahi me'angaue kehe: ki he ngaahi me'angaue 'oku faka'aonga'i 'e he ngaahi me'angaue kehe: ki he ngaahi me'angaue 'oku faka'aonga'i 'e he ngaahi me'angaue kehe:",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.daily-horoscope-personalization.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.how-to-book-puja-online.sections.0.paragraphs.0": {
+      "sourceSha256": "6b592d3c43a3b681a0f6c7eaa343a507ad335e1c5ffff9f7002a07334744547f",
+      "text": "Ko e ngaahi hingoa pē ia ʻoku tau fakaʻaongaʻi ki he ngaahi meʻa faka-Tonga, ngaahi feilaulau, ngaahi tuʻunga mo e ngaahi fokotuʻutuʻu faka-loka; ʻoku ʻikai ko ha lisi ko ha meʻa kotoa pē ki he ngaahi meʻa pe ki he ngaahi ngāue ʻi he ngaahi fale lotu.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.how-to-book-puja-online.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.how-to-book-puja-online.sections.0.paragraphs.1": {
+      "sourceSha256": "0dc389de45ec1adf8455310ee9c572c1e593ddf494146fb65b29909348be7665",
+      "text": "Ko e pule'anga Puja pule'anga Puja 'oku 'i ai e ngaahi ta'u faka'ata. Ko ia 'oku tokoni ki ho'o fokotu'u e ngaahi fesili, ka ko e ta'u 'o e faiva 'oku 'ikai ko ha slot 'o e ngaahi tu'utu'uni.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.how-to-book-puja-online.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.how-to-book-puja-online.sections.1.paragraphs.0": {
+      "sourceSha256": "804648905e845d18ed73e1ac56c626485ab5acb51defceb493e800f73b2358f4",
+      "text": "ʻI he fokotuʻu ʻo e ngaahi fakamatala, ʻoku fekauʻaki mo e ngaahi meʻa ko ia, ʻoku ʻikai ke ke tuku ha ngaahi fakamatala faka-Sankalp, ʻoku ʻikai ke ke tuku ha ngaahi hingoa pe ha ngaahi fakamatala faka-famili ki he ngaahi paʻanga ʻoku fakaʻaongaʻi.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.how-to-book-puja-online.sections.1.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.how-to-book-puja-online.sections.2.paragraphs.1": {
+      "sourceSha256": "cf6ee6ce2b54254be99abfbd2f9ac5e6498ca849075b278f3402ac233032a6f6",
+      "text": "ʻI mua ʻo e ngaahi ngāue, vakai ki he tangata ʻoku ne fai, ko e kaunanga mo e feituʻu pe ko e ngaahi meʻa ʻoku ʻi he feituʻu, ko e ngaahi meʻa kuo fokotuʻu, ko e ngaahi ngāue fakamaterialá, ko e taʻu mo e ngaahi meʻa fakaʻaongaʻi.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.how-to-book-puja-online.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.how-to-book-puja-online.sections.3.paragraphs.0": {
+      "sourceSha256": "af5af07eeae699871ece51bdc83a11c239809efb7e6f4e9e61c3aec803847ae5",
+      "text": "ʻI he taimi naʻe fai ai e fokotuʻu, ʻoku fakaʻaongaʻi ʻe My Puja Requests ʻa e ngaahi meʻa kotoa pē ʻoku ʻi ai ʻa e ngaahi meʻa kotoa pē ʻoku ʻi ai ʻa e ngaahi meʻa kotoa pē.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.how-to-book-puja-online.sections.3.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.how-to-book-puja-online.sections.3.paragraphs.1": {
+      "sourceSha256": "e09a64527e22f8bf0dd2945776de0aa7c52b761902144e899be570075def7580",
+      "text": "Ko e fokotu'u 'o e ngaahi me'a 'oku 'ikai ke 'i ai ha'o ngaahi me'a faka'ofo'ofa, 'oku 'ikai ke 'i ai ha'o ngaahi me'a faka'ofo'ofa, pea 'oku 'ikai ke 'i ai ha'o ngaahi me'a faka'ofo'ofa, pea 'oku 'ikai ke 'i ai ha'o ngaahi me'a faka'ofo'ofa, pea 'oku 'ikai ke 'i ai ha'o ngaahi me'a faka'ofo'ofa, pea 'oku 'ikai ke 'i ai ha'o ngaahi me'a faka'ofo'ofa, pea 'oku 'ikai ke 'i ai ha'o ngaahi me'a faka'ofo'ofa, pea 'oku 'ikai ke 'i ai ha'o ngaahi me'a faka'ofo'ofa, pea 'oku 'i ai ha'o ngaahi me'a faka'ofo'ofa, pea 'oku 'i ai ha'o ngaahi me'a faka'ofo'ofa, pea 'oku 'i ai ha'o ngaahi me'a faka'ofo'ofa, pea 'oku 'i ai ha'o ngaahi me'a faka'ofo'ofa.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.how-to-book-puja-online.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.how-to-book-puja-online.sections.4.paragraphs.0": {
+      "sourceSha256": "2f4143092aaace0308bb99e55d432ad3b57a6d97c2f65bd927ce57f67d3642b8",
+      "text": "Ka ko e 'ikai ke lava ke faka'aonga'i 'a e 'aho 'oku 'ikai ke lava ke fai, fekau'aki mo e tokoni 'i he taimi 'oku 'i ai e kau ngaue ke faka'aonga'i.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.how-to-book-puja-online.sections.4.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.how-to-book-puja-online.sections.4.paragraphs.1": {
+      "sourceSha256": "effdda540993dfca3399da3f434d48eab5a65b3d8a33a5570bbc7c7de57fa3dc",
+      "text": "Ko e ngaahi me'a lelei taha ia 'oku ke lava ke ma'u mei he kau ngaue 'o e kau ngaue. Ko e ngaahi me'a lelei taha 'oku ke lava ke ma'u mei he kau ngaue 'o e kau ngaue ko e me'a 'oku ke lava ke ma'u mei he kau ngaue.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.how-to-book-puja-online.sections.4.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.kundli-matching-score.sections.0.paragraphs.0": {
+      "sourceSha256": "891f0dc71ac8c4aeb10a4537dd46fea4cab2a10c3d8e3ba7c6ca230b00dcbf5f",
+      "text": "Ko e Ashtakoota matching ko ha founga tau'ataina e tau'ataina 'oku faka'aonga'i ai e nakshatra mo e sign 'o e Moon. Ko e ngaahi 'uhinga 'e ua kuo faka'aonga'i ki he ngaahi 'uhinga 'e 36.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.kundli-matching-score.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.kundli-matching-score.sections.0.paragraphs.1": {
+      "sourceSha256": "ee60de80a8f3e44c184db19bedbf1b9d91d59cf17c9d72ebc356c43af72b6646",
+      "text": "Ko e ngaahi momo'i 'uhinga 'oku lahi 'a e ngaahi momo'i, ko ia 'oku 'ikai ke 'i ai e ngaahi me'a 'e taha mo e katoa 'oku 'i ai 'a e ngaahi me'a kehekehe. Kainga ki he ngaahi pūkete me'angaue mo e ngaahi tu'utu'uni 'o e founga 'o hangē ko e faka'aonga'i 'o e katoa ko ha 'ao 'o ha tangata.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.kundli-matching-score.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.kundli-matching-score.sections.1.paragraphs.1": {
+      "sourceSha256": "a5959be143d29ff88ef11112056b117b09efc479cd98ffa7aaa5eccc01cd1474",
+      "text": "Ko e ngaahi founga faka'aonga'i 'o e ngaahi me'a faka'aonga'i 'oku 'ikai ke 'i ai ha ngaahi me'a 'oku 'ikai ke 'i ai ha ngaahi me'a 'oku 'ikai ke 'i ai ha ngaahi me'a 'oku 'ikai ke 'i ai ha ngaahi me'a 'oku 'ikai ke 'i ai ha ngaahi me'a 'oku 'ikai ke 'i ai ha ngaahi me'a 'oku 'ikai ke 'i ai ha ngaahi me'a 'oku 'ikai ke 'i ai ha ngaahi me'a 'oku 'ikai ke 'i ai ha ngaahi me'a 'oku 'ikai ke 'i ai ha ngaahi me'a 'oku 'ikai ke 'i ai ha ngaahi me'a 'oku 'ikai ke 'i ai ha ngaahi me'a 'oku 'ikai ke 'i ai ha ngaahi me'a 'oku 'ikai ke 'i ai ha ngaahi me'a 'oku 'ikai ke 'i ai ha ngaahi me'a.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.kundli-matching-score.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.kundli-matching-score.sections.2.paragraphs.0": {
+      "sourceSha256": "5b8b96c18edb4e6e47700d42243f87b4af6cb53712a39ec0ed3c469e5ea800d3",
+      "text": "Ko e Nadi mo e Bhakoot ko e taha ia o e ngaahi me'a faka'aonga'i 'i he taimi 'o e 'aho 'o e 'aho 'o e 'aho.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.kundli-matching-score.sections.2.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.kundli-matching-score.sections.2.paragraphs.1": {
+      "sourceSha256": "5f21fbb651a185e4d987b3ef2c4e7283248f4a89e10db0c9287fd3f13b4fa48a",
+      "text": "Ko e ngaahi momo'i 'uhinga ko ia 'oku 'ikai ke tau faka'aonga'i ko ha diagnosis, ko ha matapa'i 'o e ngaahi me'a faka'osi, pe ko ha 'uhinga ke tau faka'aonga'i ki he tangata.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.kundli-matching-score.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.kundli-matching-score.sections.3.paragraphs.0": {
+      "sourceSha256": "1893a6528086a373723154032f9fa617fa1e13c2c3485e9dcc261300baba4d8d",
+      "text": "Ngaahi talanoa ki he pule'anga 'o e ngaahi me'a, ngaahi fokotu'utu'u mo e ngaahi tu'unga faka'aonga'i, ngaahi tu'unga faka'aonga'i, ngaahi tu'unga faka'aonga'i, ngaahi tu'unga faka'aonga'i, ngaahi tu'unga faka'aonga'i, ngaahi tu'unga faka'aonga'i, mo e ngaahi tu'unga faka'aonga'i.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.kundli-matching-score.sections.3.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.kundli-matching-score.sections.3.paragraphs.1": {
+      "sourceSha256": "36c8ede07477834bf0a4de4865e1c8ae17f98db626e75434dbd1f62282f4f8b5",
+      "text": "'Oku 'ikai ke ke lava 'o faka'aonga'i ha ngaahi fakamatala faka'aonga'i 'oku 'ikai ke ke lava 'o faka'aonga'i 'a e ngaahi fakamatala faka'aonga'i 'oku 'ikai ke ke lava 'o faka'aonga'i.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.kundli-matching-score.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.0.paragraphs.0": {
+      "sourceSha256": "37102c590a0c1227bdfd138111d6fcc8cf2da9f0dca755f167f98f566fbbb386",
+      "text": "Ko e hā ko Lagna i he ngaahi lea 'o e English? Ko e ascendant, ko e taha 'o e ngaahi me'a 'oku 'ikai ke 'i ai ha'ane 'ilo'i, ko e 'uhinga ia 'o e 'aho mo e potu 'o e fanau'i, pea ko e 'aho mo e potu 'o e fanau'i.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.0.paragraphs.1": {
+      "sourceSha256": "0971cf48982e120ba94d59a196e7c0840d0e7b17204c84f23c4e99d69dc625c9",
+      "text": "Ko e taimi mo e feitu'u 'o e fanau'i 'o e tangata mo e fefine. Ko e ngaahi me'a 'oku 'ikai ke ke lava ke ma'u 'i he 'aho fanau'i, ka ko e ngaahi me'a 'oku ke lava ke ma'u 'i he 'aho fanau'i, pea ko e ngaahi me'a 'oku ke lava ke ma'u 'i he 'aho fanau'i.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.1.paragraphs.0": {
+      "sourceSha256": "7ab160ec6f89df46d07bf631217ecf86e4a18b557e1df47610f76a874b7fb89a",
+      "text": "Ko e Rashi ko e me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.1.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.1.paragraphs.1": {
+      "sourceSha256": "4ff3bc52c4558fc72352491e529f03485da2c03d18591dd48ec19e92ccae7533",
+      "text": "Ko e Rashi 'oku 'ikai ko e Western Sun sign. Ka 'oku lava ke 'i ai ha tangata 'a e ascendant lahi, Moon mo Sun signs 'i he'ene 'ikai ha faka'auha, he ko ia 'oku faka'aonga'i ha ngaahi fakamatala lahi ange ki he ngaahi me'a.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.2.paragraphs.0": {
+      "sourceSha256": "746202f700643c04a7c9de8e7ed84e4aa801b41170fd1c1df5126c3578ce464d",
+      "text": "Ko e ngaahi ta'u 'oku faka'aonga'i ai e ngaahi me'a faka'osi, e ngaahi tu'utu'uni ayanamsa, e faka'uhinga 'o e taimi fanau'i pe ko e ngaahi tu'unga faka'osi. Ko e taha 'o e ngaahi me'a 'oku faka'aonga'i ai e ngaahi ta'u 'oku faka'aonga'i ai e ngaahi ta'u 'oku faka'aonga'i ai e ngaahi ta'u.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.2.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.2.paragraphs.1": {
+      "sourceSha256": "ae0ef9ba2c914eb3e075206c788f31106810d6d8e33e606a1f6e870fd28b375f",
+      "text": "Kainga ko e fokotu'u 'o ha calculator ko ha me'a 'oku 'ikai lelei, faka'ata e 'aho 'oku tonu, e taimi pa'anga, e ngaahi tu'unga 'o e fanau'anga, e ngaahi tu'unga 'o e taimi mo e zodiac. Kainga ko e ngaahi tu'utu'uni 'oku pehē ai e 'uhinga 'o e 'uhinga; ko e ngaahi tau'ataina 'oku 'ikai ke faka'ataina 'a e ngaahi tu'utu'uni.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.3.paragraphs.0": {
+      "sourceSha256": "5000a5b65acf822e2a511b1fb00cba33975585d0527cc68be12a82b79bb9da3c",
+      "text": "Faka'aonga'i e ascendant mo e Moon sign ko e ngaahi konga e taha 'o ha'o tataki, 'oku 'ikai ko e me'a faka'aonga'i 'o ha tangata 'oku 'ikai ke 'i ai ha'o faka'aonga'i.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.3.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.3.paragraphs.1": {
+      "sourceSha256": "b206893e33ccdcad6a6bdeccbaf6f1c393591fd114e718e6604c334171ffe08d",
+      "text": "Ko e taimi ko e tataki 'o e fanau'i 'oku 'ikai ke ma'u, 'oku 'ikai ke ke 'ilo'i ha ascendant 'oku tonu. Ke ako ki he kupu'anga ki te'uhi'ahi, ka 'i he taimi ko ia ke ke faka'aonga'i e ngaahi me'a faka'ofo'ofa ke ke vakai ki he ngaahi tu'utu'uni 'oku kei totonu, 'o hangē ko e faka'aonga'i 'o e matapae 'oku 'ikai ke ma'u.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lo-shu-grid-beginners.sections.0.paragraphs.0": {
+      "sourceSha256": "3190e440075558a27aad5dcab9d245447ff457b4a9455d29e971e1fa1733f8b5",
+      "text": "Ko te tapawhā māhi Lo Shu e mōhiotia lelei ana, ko e tapawhā e tāpuaki ai e mati ta'u kotahi ki te ono ki he tauira e toru-e-tua-taha ko ia ko ia hingo, ko e kōwae mo e ta'u matua e toko fitu. Ko ia ko ha taonga pāngarau o te whakaritenga.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lo-shu-grid-beginners.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lo-shu-grid-beginners.sections.0.paragraphs.1": {
+      "sourceSha256": "a0ed70f235c513da305d61f91b517db0b98b721d9e581a97a39c15fded23b9f8",
+      "text": "Ko te tāpuaki fanautanga-tāpuaki fanautanga houa ko e taimi e whakamahi ai e grid lahi: ko e tatau ko e mati teiti mai i he tāpuaki fanautanga pea tuku e tohu ōrite ki a ia ngā pūtau tau.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lo-shu-grid-beginners.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lo-shu-grid-beginners.sections.1.paragraphs.1": {
+      "sourceSha256": "77a9d567ff23b76f7f94d8ea0207efd11e4be3d567e000814518cbcf076f33ee",
+      "text": "Ko e ngaahi tu'unga kehe e tuku atu ai ki he ngaahi me'a tangata ki he ngaahi ta'u mo e ngaahi me'a vakapuna, ka ko e ngaahi me'a ko ia ko e ngaahi tohu mo e ngaahi me'a 'oku 'ikai ke tau'ataina 'a e ngaahi me'a 'o e tu'unga, mo e olakino hinehina, pe ko e tu'unga.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lo-shu-grid-beginners.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lo-shu-grid-beginners.sections.2.paragraphs.0": {
+      "sourceSha256": "47daae578103bff92b87cd87fd2f443230c3522e75ba963d4c62d3a66737676b",
+      "text": "Fakahinohino ki he ta'u fanau, e ngaahi tu'unga 'o e 'aho-ʻaho-tausaga mo e ngaahi tu'unga 'o e 'uhinga 'o e 'uhinga. Faka'ata e ngaahi ta'u 'oku tupu mei ai mo e ngaahi 'uhinga 'oku ke tuku mai 'i mua 'o e ako 'o ha faka'uhinga.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lo-shu-grid-beginners.sections.2.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lo-shu-grid-beginners.sections.3.paragraphs.1": {
+      "sourceSha256": "204221da61c03126605e0aaf77838b9f54d7e80248f11f02a1f6dbbbef63cbda",
+      "text": "Ka hoko ha mea ko e faka'aonga'i 'o e ngaahi fakamatala 'oku 'ikai ke ma'u'anga, 'oku 'ikai ke ke lava ke faka'aonga'i ha fakamatala 'oku 'ikai ke ma'u'anga.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lo-shu-grid-beginners.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.panchang-five-elements.sections.0.paragraphs.0": {
+      "sourceSha256": "3ed067fcba2a6a92cb001b618aa06e0c2043d4687131b0622bd43c478c8abcaa",
+      "text": "Ko e Panchang ko e fakamatala ki he ngaahi konga matolu 'o e ngaahi kaunga'api takitaha: Tithi, Vara, Nakshatra, Yoga mo Karana. Ko e ngaahi konga 'o e kaunga'api 'o e 'aho mo e 'aho ko e ngaahi fakangatangata lahi ange ia.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.panchang-five-elements.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.panchang-five-elements.sections.0.paragraphs.1": {
+      "sourceSha256": "676eebb2b914f182cbef1c896f91abf0f26157510f2241754c2e2735bda6efc4",
+      "text": "Ko e ngaahi pou Panchang lahi kuo hoko mai ko e ngaahi ta'u 'o e 'aho, 'a e 'aho, Rahu Kaal mo e ngaahi fe'avea'aki. Ko e ngaahi me'a ko ia 'oku nau ma'u'anga, ka 'oku 'ikai ke faka'aonga'i mo e faka'uhinga 'o e ngaahi me'a ni.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.panchang-five-elements.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.panchang-five-elements.sections.1.paragraphs.0": {
+      "sourceSha256": "42269e1f2cdacf45507ccbd691d3a6775cf51ba80bd72e1f36f29fedaf37d622",
+      "text": "Ko e tithi ko e faka'aonga'i 'o e ngaahi tu'unga 'o e Moon mo e Sun; ko e tu'unga 'o e tithi 'oku 'ikai ke tupu 'i he pō. Ko e 'aho takitaha 'oku lava ke lahi ange ia 'i he tithi taha 'i he taimi kuo 'osi 'oatu.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.panchang-five-elements.sections.1.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.panchang-five-elements.sections.1.paragraphs.1": {
+      "sourceSha256": "042ae0f4c80491fbd36e02d5f7bfecb530ac30e3998fae4e33786e54bcc43a4e",
+      "text": "Ko e 'aho 'o e wiki ko e 'aho 'o e pule'anga 'o e 'aho. Ko e ngaahi 'aho 'o e pule'anga, ko e 'aho 'o e pule'anga 'o e 'aho 'o e pule'anga 'o e 'aho 'o e pule'anga.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.panchang-five-elements.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.panchang-five-elements.sections.2.paragraphs.0": {
+      "sourceSha256": "c9ba3ddb011e309958eeedbd86815b57e35eb51aa84ad99f8dcec7f91e5d80bc",
+      "text": "Nakshatra faka'aonga'i e Moon 'i he ngaahi tu'unga 'o e Sun mo e Moon 'i he ngaahi tu'unga 'o e lotu, 'o fakatatau ki he ngaahi tu'unga 'o e lotu, 'o fakatatau ki he ngaahi tu'unga 'o e lotu.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.panchang-five-elements.sections.2.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.panchang-five-elements.sections.2.paragraphs.1": {
+      "sourceSha256": "0428d6baf95dc48ce59b63cdd1701e189e727711bd003cc57748b5f802ebf63d",
+      "text": "Ko e ngaahi hingoa mo e ngaahi tu'unga ko e ngaahi tu'unga faka'aonga'i. 'I he 'ikai ke 'ilo'i e ngaahi ngāue lahi taha ki he tu'unga, vakai ki he ngaahi tu'unga ta'e'ilo, tu'unga mo e taimi 'oku tau fai ai e ta'e'ilo.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.panchang-five-elements.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.panchang-five-elements.sections.3.paragraphs.0": {
+      "sourceSha256": "46f6861054932b39d9bdf312cc696f8ea4746f348b695ebbec3578df16cec98b",
+      "text": "Ko e 'aho mo e 'aho 'oku faka'aonga'i ai e 'aho mo e 'aho 'oku faka'aonga'i ai e 'aho mo e 'aho 'oku faka'aonga'i ai e 'aho mo e 'aho 'oku faka'aonga'i ai e 'aho mo e 'aho.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.panchang-five-elements.sections.3.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.panchang-five-elements.sections.3.paragraphs.1": {
+      "sourceSha256": "b9cd93b4ba02acf90985b18ed2c64b668a53f7c816181bd0c293bfa00ce859f3",
+      "text": "Faka'aonga'i ho'o fonua mo e ta'u 'oku 'i ai 'oku ke 'ilo'i ai ha ngaahi me'angaue 'oku 'ikai ke faka'aonga'i. 'Oku 'ikai ke ke faka'aonga'i ha ngaahi fokotu'utu'u 'o e ngaahi 'aho 'o e ngaahi 'aho 'o e ngaahi 'aho 'o e ngaahi 'aho.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.panchang-five-elements.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.0.paragraphs.0": {
+      "sourceSha256": "b98532a1843dd7dd944d07138638211f1bdcc09d327595e08ff3c9a86190686a",
+      "text": "Kainga ko e fokotu'u 'o ha fakamatala astrology faka'aonga'i, vakai ko e fesili ia 'oku 'i ai. Ko ha fakamatala Kundli 'oku faka'aonga'i ai ha ngaahi fakamatala faka'aonga'i, he ko e fakamatala faka'aonga'i 'oku faka'ata ai e ngaahi fakamatala faka'ata.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.0.paragraphs.1": {
+      "sourceSha256": "1b6379c7952d2be07c28ed3c58616583c9de46e4a84d3a167a21cb47b58ce684",
+      "text": "Ko e taha 'o e ngaahi me'a 'oku 'ikai ke ke lava ke ma'u 'i he ngaahi 'aho 'e taha, ko e 'ikai ke ke lava ke a'u ki he ngaahi me'a 'oku ke lava ke a'u ki ai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.1.paragraphs.0": {
+      "sourceSha256": "89d4a7721d9365f08d9f1d7bc5c3963e01886c78edd8f2b8af45ce630c1bb50d",
+      "text": "Ko e ngaahi me'a 'oku 'ikai ke ke lava ke fai ki he ta'u fanau'i, 'a e taimi pa'anga, 'a e feitu'u fanau'i mo e ngaahi tu'unga 'o e fale 'oku 'ikai ke ke ma'u 'a e taimi 'oku 'ikai ke ma'u 'a e taimi 'o e takitaha, 'a ia ko e taha 'o e ngaahi me'a 'oku 'ikai ke ke lava ke fai ki ai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.1.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.1.paragraphs.1": {
+      "sourceSha256": "f198e9c88c3903f3b92cb7c1256e1e47d5d15339d55b9b8920270637a549c5a1",
+      "text": "Ko e fakamatala ki he fanau'i mo e ngaahi tono 'o e fakamatala ko e tangata'i. Kainga ke ke faka'aonga'i e ngaahi fakamatala faka'aonga'i faka'aonga'i, 'oku 'ikai ko ha fakamatala faka'aonga'i 'a e tangata'i pe ko ha fakamatala 'o e ngaahi me'a'ofa. Kainga ke ke faka'aonga'i e ngaahi fakamatala faka'aonga'i faka'aonga'i ki he ngaahi fakamatala faka'aonga'i mo e ngaahi fakamatala faka'aonga'i, pea ke ke 'ikai ke ke 'ave ha taha ki he ngaahi fakamatala faka'aonga'i 'o ha taha 'oku 'ikai ke nau lava.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.2.paragraphs.0": {
+      "sourceSha256": "cff9500059e4b8231c0b7f7912d88359d845f868c2b39e020c68f8f78d73018b",
+      "text": "Ko ha PDF faila 'oku lava ke ngaohi 'aki ha founga 'o e ngaahi ako'anga mo e ngaahi feitu'u faka'aonga'i, 'o ka 'ikai ke lava ke faka'aonga'i 'a e faka'aonga'i 'o e ngaahi me'a faka'aonga'i 'o e ngaahi me'a faka'aonga'i 'o e ngaahi me'a faka'aonga'i 'o e ngaahi me'a faka'aonga'i 'o e ngaahi me'a faka'aonga'i.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.2.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.2.paragraphs.1": {
+      "sourceSha256": "3957ab99816587f2c6368314daacb492695c331e9b07503871250d3d618b0815",
+      "text": "Ko e me'a 'oku 'ikai ke 'i ai ha fakamatala fakangatangata, ko e ngaahi me'a faka'aonga'i 'oku 'ikai ke 'i ai ha fakamatala fakangatangata.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.3.paragraphs.1": {
+      "sourceSha256": "c2252918d43396518648630753d28b95e71cedcdf4f728ca30d865662120c014",
+      "text": "Ke tau faka'aonga'i 'a e ngaahi fakamatala faka'aonga'i 'o ho'o ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue ki he ngaahi fakamatala faka'aonga'i 'o e kau ngaue",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.4.paragraphs.0": {
+      "sourceSha256": "6cabdf2a43425e617b6eb5364713b19ab8df2d6bbb35b143e340e2efbaf3e6a4",
+      "text": "Ko e anga faka-astrological ko ha faka'uhinga 'i he'etau mo'ui, 'oku 'ikai ko ha ngaahi me'a 'oku lava ke 'oua na'a 'oatu ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a 'oku 'ikai ke 'i ai ha me'a.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.4.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.4.paragraphs.1": {
+      "sourceSha256": "75a96231f2471e531ecb8c6618b967d222e3820e3a43dc53770ecaf3005912b4",
+      "text": "ʻI he talitali ki he ngaahi fakamatala, vakai ki he ngaahi tuʻutuʻuni tāpuaki, ngaahi taʻu, ngaahi fakamatala, tuʻunga maʻolunga mo e ngaahi founga fakaʻaongaʻi. Ko ha PDF lahi ange pe ko ha tauʻanga lahi ʻoku ʻikai ko ha meʻa faka'aonga'i ia ki he ngaahi matapae lahi ange pe ko ha tāpuaki lelei ange ki he tangata.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.4.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.0.paragraphs.0": {
+      "sourceSha256": "51495e6923af2a270c420ce3dff972196494698a47d0b654a4c9af7c7cc52c5b",
+      "text": "Ko e ngaahi me'a 'oku lahi ai 'a e ngaahi me'a 'oku 'i ai 'a e ngaahi me'a 'oku 'i ai 'a e ngaahi me'a 'oku 'i ai 'a e ngaahi me'a 'oku 'i ai 'a e ngaahi me'a 'oku 'i ai, 'oku 'ikai ko ha ngaahi me'a 'oku 'i ai ha ngaahi me'a 'oku 'i ai ha ngaahi me'a 'oku 'i ai ha ngaahi me'a 'oku 'i ai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.rudraksha-product-buying-checklist.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.0.paragraphs.1": {
+      "sourceSha256": "2c1b49d368c9df50d14616c32c64bbaa567154c7b897e797261d4384e858defc",
+      "text": "Ko e ngaahi pou e faka'aonga'i ai e ngaahi fakamatala faka'ata 'a e ngaahi tohi tohi ke vakai'i 'a e momo'i me'a 'oku hoko. Ko ha ki'i fakamatala faka'ata 'oku faka'ata 'oku lava ke 'i ai ha'o faka'ata 'a e ngaahi me'a ako, ka 'oku 'ikai ko ha me'a 'oku 'i ai e kau fai pisinisi 'a e SKU 'oku faka'ata. Kaveinga ki he ngaahi fakamatala faka'ata 'oku faka'aonga'i ai e ngaahi fakamatala faka'ata 'oku faka'ata 'e he kau fai pisinisi.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.rudraksha-product-buying-checklist.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.1.paragraphs.0": {
+      "sourceSha256": "02ced4934bc1609ea3a27c71c350cf6d45ed47702e412f981e8eee68de6b44d0",
+      "text": "Ko e ngaahi me'a 'oku 'ikai ke 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'ikai ke 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'ikai ke 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'ikai ke 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'ikai ke 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku 'i ai ha'ane 'ilo'i 'a e ngaahi me'a 'oku",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.rudraksha-product-buying-checklist.sections.1.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.1.paragraphs.1": {
+      "sourceSha256": "f3f74dcba5672acff550483ff340fca18edc0b64cb95f0dca7609583a7f260e1",
+      "text": "Ko e me'a 'oku faka'aonga'i ai e ngaahi me'a 'oku faka'aonga'i ki he'enau ngaahi me'a faka'ofo'ofa, ko e me'a 'oku faka'aonga'i ki he'enau ngaahi me'a faka'ofo'ofa, ko e me'a 'oku faka'aonga'i ki he'enau ngaahi me'a faka'ofo'ofa, ko e me'a 'oku faka'aonga'i ki he'enau ngaahi me'a faka'ofo'ofa, ko e me'a 'oku faka'aonga'i ki he'enau ngaahi me'a faka'ofo'ofa, ko e me'a 'oku faka'aonga'i ki he'enau ngaahi me'a faka'ofo'ofa, mo e me'a 'oku faka'aonga'i ki he'enau ngaahi me'a faka'ofo'ofa.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.rudraksha-product-buying-checklist.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.2.paragraphs.0": {
+      "sourceSha256": "b149c3436007f489d30ee16d6f0b3c6b943ddcf02652c61f27d58176b6f49c2a",
+      "text": "Ko e totongi lelei ko e totongi kuo fakaata ki he me'a na'e fokotu'u mo e ngaahi me'a, mo ha ngaahi fakamatala fekau'aki mo e ngaahi me'a, mo e totongi hono mo'ua. 'I he'ikai ke tau'ataina 'a e totongi 'o e totongi pe e ngaahi me'a 'oku 'ikai ke tau'ataina, 'oku 'ikai ke tau 'ilo'i ko e subtotal 'oku tau'ataina ko e ngaahi me'a kuo pau ke tau'ataina.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.rudraksha-product-buying-checklist.sections.2.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.2.paragraphs.1": {
+      "sourceSha256": "6b464fac6271d9e472486cc782d2ac441c17c1508517a7fd8d23e224fce2920b",
+      "text": "Kainga ke ke vakai ki he ngaahi tu'utu'uni 'o e kau fai pisinisi 'o e totongi 'o e ngaahi me'a faka'osi, taimi 'o e kau faiongoongo, ngaahi me'a faka'osi pea mo e ngaahi 'ao 'oku 'ikai ke lava ke tuku.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.rudraksha-product-buying-checklist.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.3.paragraphs.0": {
+      "sourceSha256": "a39dac901b4b65d16195bcae60aa1e328cfa2dbbd1276ce7e880fded75333fe9",
+      "text": "Ko e mafai ke tuku mai ha ngaahi me'a lahi pe ha me'a faka'ofo'ofa 'oku faka'aonga'i 'e lava ke faka'aonga'i 'i he'etau ngaahi me'a faka'ofo'ofa 'oku faka'aonga'i 'i he'etau ngaahi me'a faka'ofo'ofa.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.rudraksha-product-buying-checklist.sections.3.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.3.paragraphs.1": {
+      "sourceSha256": "03404f91587376f714c8153c8782af136d63bfb520f91f1182f2201ee465ce71",
+      "text": "Ka ko e ngaahi me'a 'oku 'ikai ke ke lava ke fai, 'oku ke lava ke tuku ki he kau fai pisinisi 'a e ngaahi fakamatala faka'aonga'i 'o e ngaahi me'a kuo ke 'osi hoko. 'Oku 'ikai ke ke tuku OTPs, ngaahi kupu faka'aonga'i, pe ngaahi fakamatala ki he kātiá ko e ngaahi me'a faka'aonga'i.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.rudraksha-product-buying-checklist.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.4.paragraphs.0": {
+      "sourceSha256": "c0563d308361b47506a600f0f7ca208e54835bcd9e547028cd9bc980f65289b3",
+      "text": "Fakaʻaongaʻi e ngaahi meʻa fakaʻaongaʻi 'o e ngaahi meʻa fakaʻaongaʻi 'o e ngaahi meʻa fakaʻaongaʻi 'o e ngaahi meʻa fakaʻaongaʻi 'o e ngaahi meʻa fakaʻaongaʻi 'o e ngaahi meʻa faka'aongaʻi 'o e ngaahi meʻa faka'aonga'i 'o e ngaahi meʻa faka'aonga'i 'o e ngaahi meʻa faka'aonga'i 'o e ngaahi me'a faka'aonga'i 'o e ngaahi me'a faka'aonga'i 'o e ngaahi me'a faka'aonga'i.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.rudraksha-product-buying-checklist.sections.4.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.4.paragraphs.1": {
+      "sourceSha256": "a18cf1e2040097e8937517048da649b7246f764bb4a3401640cf699dbf1b92e0",
+      "text": "Fakahinohino e ngaahi me'a 'oku ke 'ilo'i, faka'aonga'i e ngaahi me'a faka'aonga'i 'oku ke 'ilo'i, faka'aonga'i e ngaahi me'a faka'aonga'i 'oku ke 'ilo'i, faka'aonga'i e ngaahi me'a faka'aonga'i 'oku ke 'ilo'i, mo e ngaahi me'a faka'aonga'i 'oku ke 'ilo'i.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.rudraksha-product-buying-checklist.sections.4.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.tarot-reflection.sections.0.paragraphs.0": {
+      "sourceSha256": "ee59096c85c1cd7895156176035bcbffa1078e2e8398526f57c8a78a527d3307",
+      "text": "Ko e ngaahi me'a 'oku 'ikai ke ke lava 'o fai 'i he taimi 'oku ke 'ilo ai 'oku 'ikai ke ke lava 'o fai 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he taimi 'oku ke 'ilo ai 'oku ke 'ilo 'i he",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.tarot-reflection.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.tarot-reflection.sections.0.paragraphs.1": {
+      "sourceSha256": "eb53fe6805c624986eecb2efc6908af7c14af76d6360375b6969fbae37ee825e",
+      "text": "'Oku lahi ange e ngaahi me'a ke fai 'i he 'aho ni 'i he 'ikai ke ke lava 'o 'ilo'i 'a e ngaahi me'a 'oku ke 'ilo'i 'i he 'aho ni.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.tarot-reflection.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.tarot-reflection.sections.1.paragraphs.0": {
+      "sourceSha256": "ef44fd0b295e90b11b034cb1dac0c943442c42724e4db639f465c0473b37c6fb",
+      "text": "Ka ke lava ke whakamahi e toko taha ngā kāti, pe ko e toko taha noa iho ngā uiuī tuhituhi: ko e tūnga, ko ha māfuaʻanga pea mo ha taha e taha e taha e taha e taha. Ka tuku atu koe ki ho'o faka'uhinga'i, ka hoko atu ki he mea e lava ai ke faka'aonga'i ke faka'aonga'i ki ho'o tirohanga.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.tarot-reflection.sections.1.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.tarot-reflection.sections.1.paragraphs.1": {
+      "sourceSha256": "9d0f9c12ba9ad3540dc06893862584767658b8e133fdd296534d83cd95a931b9",
+      "text": "Ko e ngaahi ako'anga kehe e faka'aonga'i 'a e ngaahi faka'ilonga 'oku 'ikai ko ha ture faka'aonga'i 'oku faka'aonga'i ai e ngaahi faka'ilonga 'oku 'ikai ke faka'aonga'i. 'Oku 'ikai ha ture faka'aonga'i 'oku faka'aonga'i ai e ngaahi faka'ilonga 'oku 'ikai ke faka'aonga'i.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.tarot-reflection.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.tarot-reflection.sections.2.paragraphs.1": {
+      "sourceSha256": "cb4ff60d4d7c2c0b69f3743a8edc41135fa6655ea48a576c492fbcb81e7084bf",
+      "text": "Neongo ke ke fai ha ngaahi fokotu'utu'u fekau'aki mo e ngaahi me'a faka'aonga'i, ngaahi totongi, ngaahi tu'utu'uni faka'a'ahi, pe ko e malumalu tangata mei he'etau ako'i.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.tarot-reflection.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.tarot-reflection.sections.3.paragraphs.0": {
+      "sourceSha256": "bee2a0187d3b5fdaf5a394e37119d367a726ab773f649ee144fc8512d84af2c8",
+      "text": "Tu'u ha'o ngāue'aki ha'o ngaahi me'a faka'ofo'ofa ke ke faka'aonga'i. Ko ha tauira ko e tuku mai 'o e fakamatala, e fokotu'u 'o ha tepu, e tono ki he 'amanaki'anga pe ko e talanoa'i.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.tarot-reflection.sections.3.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.tarot-reflection.sections.3.paragraphs.1": {
+      "sourceSha256": "f92692be6a213d8c2bf9f112bc945d0b8dff7b0ead8e7615d838647d6f95fcfc",
+      "text": "Ko e ngaahi me'a 'oku 'ikai ke ke lava ke fai, ko e me'a 'oku 'ikai ke ke lava ke fai, ko e me'a 'oku 'ikai ke ke lava ke fai, ko e me'a 'oku 'ikai ke ke lava ke fai, ko e me'a 'oku 'ikai ke ke lava ke fai, ko e me'a 'oku 'ikai ke ke lava ke fai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.tarot-reflection.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.vimshottari-dasha-timeline.sections.0.paragraphs.0": {
+      "sourceSha256": "36dc9ce8a89e1e453f53292a059250d0018aacb28c0cd585aae4997b468fc4f3",
+      "text": "Ko e tuunga o e tataki Vimshottari tukuaki'i 'a e 120-tauhi tau e vaeua ai ki he ta'u lahi taha 'e toko taha. Ko e tu'unga o e tataki ko ha taha ia o nga ture o te punaha; 'oku 'ikai ko e tu'unga o te mo'ui 'o te tangata.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.vimshottari-dasha-timeline.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.vimshottari-dasha-timeline.sections.0.paragraphs.1": {
+      "sourceSha256": "fa7802934558dddb4d42690fbe62caca5b091e0ed20e042e013b1ee555fb404d",
+      "text": "Ke ako ha Vimshottari Dasha timeline, vakai ki he ta'u te ke lava ke vakai. Kainga e taimi lahi (Mahadasha) 'oku 'i ai e ta'u, pea ko hono subperiod nested (Antardasha). Ko e ta'u 'oku kau ai e taimi 'i he founga 'o e tu'unga.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.vimshottari-dasha-timeline.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.vimshottari-dasha-timeline.sections.1.paragraphs.1": {
+      "sourceSha256": "0ad149d7645d09e2d771195519abe5307c7b383934c64f7eb7e37de0b4f1b518",
+      "text": "Ko ia ko e taimi tupu, te ta'u, te tūnga faka-taimi mo e kauanga tau'anga tau'anga 'oku tau'ataina.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.vimshottari-dasha-timeline.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.cta": {
+      "sourceSha256": "1e66381a1d801f4c08f2c05d977bde00b9bfe2ca75498629880343ed4af5e340",
+      "text": "Fakatupu ha Kundli 'oku 'ikai ha totongi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.cta",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.description": {
+      "sourceSha256": "ab33874b2d1c7979404b1a42f71a8fdb2efb92a89e1c51000f34b6d61c38edcb",
+      "text": "Faka'aonga'i 'a e ngaahi founga ke ako ai 'a e ngaahi me'a 'oku faka'aonga'i ai 'a e Vedic Kundli, ko e hā e ta'u 'o e fanau'i, 'a e taimi mo e ngaahi me'a 'oku 'ikai ke ke lava 'o ako, pea mo e founga ke lau ai 'a e Lagna, Rashi, Nakshatra, ngaahi fale mo e Dasha.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.description",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.faq.0.0": {
+      "sourceSha256": "16a9a589ce1bf6109e462c5ecd288b411f9c24dba0a4d2aa794217c348915f05",
+      "text": "Neongo te u lava ke faka'aonga'i ha ngaahi fakangatangata ke faka'aonga'i ha Kundli?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.faq.0.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.faq.0.1": {
+      "sourceSha256": "9b74d72c6c285cd2fb839070c27d1390575e9da80c21a2ddf364e92d3d9ba6b1",
+      "text": "Ki Naksharix, ke ke tāpuekina ho'o fonua fanau'i pea te tau'ataina ke faka'aonga'i e ngaahi fakangatangata; 'oku 'ikai ke ke tatau ki he pa'anga mo e lōtoa koe'uhi ko e taha.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.faq.0.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.faq.1.0": {
+      "sourceSha256": "263a5dfc41001a472b0d88b78a61475efb793b5e2b25f9b18f4735f8cae66e80",
+      "text": "Ko e hā e ngaahi me'a 'oku 'ikai ke 'i ai ha'aku ngaahi me'a 'oku 'ikai ke 'i ai?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.faq.1.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.faq.1.1": {
+      "sourceSha256": "d91003a95fe04a259bfe45175ffdf5d0b6e7f103414616c9a2782ea79ef67160",
+      "text": "Ko e astrology Vedic ko ha tu'unga faka'uhinga'anga 'a e 'ahó, 'oku 'ikai ko ha taha 'oku tau'ataina'i 'i he'etau matapae'i 'a e ngaahi 'uhinga takitaha.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.faq.1.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.faq.2.0": {
+      "sourceSha256": "12101b46c85608ccde3acbefe619c1e78cc7665826ed961807a1aa5895d8aa23",
+      "text": "Ko e hā na'e 'ikai ke 'ilo 'e he ngaahi website Kundli?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.faq.2.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.faq.2.1": {
+      "sourceSha256": "d95f8f1f3943770ecb742ddc255dbb1fbf6b2355f59852469a30f75a7bc90881",
+      "text": "ʻOku nau lava ke fakaʻaongaʻi ha ayanamsha, ʻo e fale, ʻo e ngaahi tuʻunga taimi pe Rahu / Ketu.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.faq.2.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.heading": {
+      "sourceSha256": "1464a38bc860fdd3d276929d1e4c78f598d5dfcfe999d6f45eec8d3ae761e974",
+      "text": "Ko e hā ko e Kundli? Tauhi Faka'osi, Lagna, Rashi mo e Dasha Guide",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.heading",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.intro": {
+      "sourceSha256": "f783de26f8fc082648cafce7dbbad84f0cb550fd607bcd4e1718d0405cc4d367",
+      "text": "Ko e Kundli, ko e Janam Kundali, Janmapatri pe ko ha tataki fanau 'o e Vedic, ko ha matapā tu'uaki 'o e ngaahi tu'unga planetary mo e taimi fanau'i 'a e tangata 'oku fekau'aki mo e tau'anga fanau'i. Ko e Kundli mo e horoscope 'oku lava ke tuku atu ki he tataki tangata. Ko e horoscope sino 'o e 'aho kotoa pe ko e laulahi ange pea ke faka'aonga'i ki he kakai 'oku faka'aonga'i ha sino. Ko e fiema'u 'o e Kundli ki he astrology Vedic ko e faka'aonga'i 'o ha taimi fanau'i ke faka'aonga'i e ngaahi fale, ngaahi tu'unga planetary mo e ngaahi taimi. Ko e ako ko ha tu'unga 'o e 'ao.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.intro",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.sections.0.0": {
+      "sourceSha256": "10332a0a0e1cb515c57b7cc6783441175963b1671004085de8c77f43b67f5e27",
+      "text": "Ko e toko fā fale mo Lagna",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.sections.0.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.title": {
+      "sourceSha256": "1464a38bc860fdd3d276929d1e4c78f598d5dfcfe999d6f45eec8d3ae761e974",
+      "text": "Ko e hā ko e Kundli? Tauhi Faka'osi, Lagna, Rashi mo e Dasha Guide",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.title",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.sections.0.1": {
+      "sourceSha256": "78295e7fe240f6b7802ac792ed3873bc83c668465aa60abe20ef7eda29abd78a",
+      "text": "Ko Lagna ko e ascendant, ko e matapae zodiac e tupu ai ki he tafa'aki ki te rāwhiti mo e taimi mo e feitu'u kuo hilifaki. Ko ha tataki tu'uaki e toko ua e fale e tohu ai e ngaahi feitu'u lahi o te mo'ui. Ko te tikanga o he aorangi ko e ako ki he tataki, fale, mo e ngaahi me'a kehe o te tataki, 'oku 'ikai ko e takitaha. Ko e tataki taha te 'ikai ke faka'aonga'i ki he tu'unga ki te Rāwhiti pe ki te Tonga 'o India ke faka'aonga'i ai e ngaahi tu'unga.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.sections.0.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.sections.1.0": {
+      "sourceSha256": "545a6cbe3dae2b17f6fc35283c28dd7a52aae53e0113d972c413983ce91b5553",
+      "text": "Rashi, Nakshatra mo Dasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.sections.1.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.sections.1.1": {
+      "sourceSha256": "1f87697a2c694053d3293c11e72c48bd27a33fc068de9bb21a632a08650818de",
+      "text": "Ko Rashi ko e fakamatala ki he Moon sign i he Vedic, he ko Nakshatra e vaeua ai e zodiac ki he 27 luna mansion ngaahi konga. Vimshottari Dasha ko ha taha o e ngaahi tu'unga faka'osi 'o e ngaahi taimi planetary. Ko ia ko e ngaahi fakakaukau kehe; ko ha taha lelei pe 'ikai lelei e fakamatala 'oku 'ikai ke tau'i ko ha matapae tupu. He ngaahi tu'unga tau'i 'oku 'ikai ke lava ke hoko ki he ngaahi momo'i 'i he ngaahi 'ao.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.sections.1.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.sections.2.0": {
+      "sourceSha256": "78287a75188aeed0bc540a0d3deea34ef685a904f2cf02e3b1de92974c552754",
+      "text": "Faka'aonga'i 'a e ngaahi me'a faka'aonga'i",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.sections.2.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "kundli.calculation.birthMahadasha": {
+      "sourceSha256": "0fd4e890a9240a19929f4556669210b6b11551e3805b28cc23511a36aae0e77c",
+      "text": "Faka'osi 'a e Mahadasha",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "kundli.calculation.birthMahadasha",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "kundli.calculation.chalitMissing": {
+      "sourceSha256": "5f3fe5c6ef489737bc92c4ed0a46da3fec292a031ace1ba1c4c55e3789ef3bc7",
+      "text": "Ko e ngaahi me'a 'oku fiema'u ke fai ki he ngaahi me'a 'o e Chalit ko e ngaahi 'atakai ki he ngaahi 'atakai.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "kundli.calculation.chalitMissing",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "kundli.calculation.changed": {
+      "sourceSha256": "131c2bbacda8a7b8b6128ed4278af4e74c3a67f6006ed58e9516796afda77c71",
+      "text": "Fale faka'aonga'i",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "kundli.calculation.changed",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "kundli.calculation.dashaMissing": {
+      "sourceSha256": "905af1c83be4add9aa0c1d7bce4d175f46e9e966f63673bb863d389dcc70b21e",
+      "text": "Dasha ngaahi fiema'u 'a e ngaahi fakamatala 'o e ngaahi 'uhinga 'o e Moon nakshatra.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "kundli.calculation.dashaMissing",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "kundli.calculation.noChanged": {
+      "sourceSha256": "5e18929f0c5bb11d173f1495346dc33c3e9372e84a28a82cf53d70d98d748ec7",
+      "text": "Ha'u ki he ngaahi faka'aonga'i",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "kundli.calculation.noChanged",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "kundli.calculation.years": {
+      "sourceSha256": "1a87c727b69c23779fdcecaaff3ec2087c86e83df5fa7b2fcce2c2ef8d5a1d28",
+      "text": "e taʻu",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "kundli.calculation.years",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.overview.metricSource": {
+      "sourceSha256": "af083576b1aebfbfbbfaa3505bde36bd296e8dd089cba10c796e52e462c3c665",
+      "text": "Ko ia ko e ngaahi fakamatala fakangatangata fakangatangata, 'oku 'ikai ko e ngaahi fakamatala fakangatangata, ko e me'a faka'aonga'i, ko e ngaahi liliu 'oku totongi pe ko e fakamatala faka'aonga'i 'oku 'ikai ke nau fakangatangata.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.overview.metricSource",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.4a3ffb4ae064885bef53d9996c85f8d2": {
+      "sourceSha256": "e2c924102c3720e11f3696c6043323def603b63b864f6432fdce312a6decf6bc",
+      "text": "Faka'aonga'i 'a e ngaahi fakamatala faka'ata 'o e ngaahi fakamatala faka'ata, mei he'etau filifili mai ha fakamatala mo e 'ave 'a e ngaahi fakamatala faka'ata ki he'etau vakai'i 'a e ngaahi me'a 'oku 'i ai pea mo e download 'a e PDF mei ho'o ngaahi fakamatala.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.a1c0f29b1662f59d0d4e3d10b5146e84",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    }
+  },
+  "sourceArtifactId": 15704883629,
+  "sourceArtifactSha256": "20c5e3a8ff45c9b004a8c6d2f0ccb88c9879330702ccda4325baa6711650bf4f",
+  "sourceCorpusArtifactId": 15702118589,
+  "sourceCorpusArtifactSha256": "fc20fc019949aa1a7e2a5b5e1b6b460cddb9360d85a628d351862857b22d83f5"
+}

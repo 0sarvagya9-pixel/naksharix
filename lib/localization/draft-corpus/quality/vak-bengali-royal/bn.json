@@ -1,0 +1,2925 @@
+{
+  "schemaVersion": 1,
+  "locale": "bn",
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "royalFingerprint": "8fb3e4acc32f192d2a240b81f6307a8c6b8c36e70c6db457763180f5a6f9267a",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "model": {
+    "id": "shunyalabs/vak-translate-1.3b-ct2",
+    "revision": "ca40bc46f5ecd1f8b71566f0474bd8c745c892de",
+    "url": "https://huggingface.co/shunyalabs/vak-translate-1.3b-ct2/tree/ca40bc46f5ecd1f8b71566f0474bd8c745c892de",
+    "attribution": "Shunya Labs, Vak Translate 1.3B. English to Bengali inference by NAKSHARIX, with protected literal restoration and automated filtering.",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fileSha256": {
+      "shared_vocabulary.json": "7ce586078a3e5606114dc8f56929eff8513901b7bf503e05ed85aa0c7acbc11b",
+      "config.json": "8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af",
+      "model.bin": "52fcd4dc144d57fa8b0f6968b735a0f2533ecc6a5085f33c5d7c013e8cd26bc2",
+      "tokenizer.json": "b22bd289f05b40cadc8bf62e8fdd418cd5ee9ccb20bab1fc1133f7638c965aa6"
+    }
+  },
+  "target": "ben_Beng",
+  "sourceLanguage": "eng_Latn",
+  "decoding": {
+    "beamSize": 2,
+    "maxDecodingLength": 168,
+    "computeType": "int8"
+  },
+  "candidateLicense": "CC-BY-SA-4.0",
+  "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED",
+  "entries": {
+    "report.calculation.0058bf1d25bd1081397279924011ff1cd4d7d072b2d4c28ee0867bc019a5b0d4": {
+      "sourceSha256": "0058bf1d25bd1081397279924011ff1cd4d7d072b2d4c28ee0867bc019a5b0d4",
+      "text": "মঙ্গলিক নিয়ম মূল্যায়ন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.08572117daa464b460a721a9b4702c69a09350fea4ea24bc11c576b0008bc1e8": {
+      "sourceSha256": "08572117daa464b460a721a9b4702c69a09350fea4ea24bc11c576b0008bc1e8",
+      "text": "বর্তমান দশার প্রেক্ষাপট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.0b3a709d7e142d87da9352961f892487cf25e4fd0399f7cabd0a325365f24fa9": {
+      "sourceSha256": "0b3a709d7e142d87da9352961f892487cf25e4fd0399f7cabd0a325365f24fa9",
+      "text": "অর্থ সম্পর্কিত ঐতিহ্যবাহী সূচকসমূহ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.12c5a9cc4bc808a07e8913210ec0ba4ec87c8ccda85cc3f2fa8927fd4027e009": {
+      "sourceSha256": "12c5a9cc4bc808a07e8913210ec0ba4ec87c8ccda85cc3f2fa8927fd4027e009",
+      "text": "উচ্চাকাঙ্ক্ষা এবং অপরিচিত অভিজ্ঞতা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.1820d3f38b2089c3c70ad96cea63815319082db029b0814cdf4e7c15410474bc": {
+      "sourceSha256": "1820d3f38b2089c3c70ad96cea63815319082db029b0814cdf4e7c15410474bc",
+      "text": "সম্মতি, সুরক্ষা, আচরণ এবং পারস্পরিক সম্মানের দ্বারা সামঞ্জস্যতা বিচার করুন; এই এক ব্যক্তির প্রতিবেদন অন্য ব্যক্তির অনুভূতি মূল্যায়ন করতে পারে না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.21578d70c8431fbdd825527bc66e6af0589c67831f3e3bd4264e9d88d85019f3": {
+      "sourceSha256": "21578d70c8431fbdd825527bc66e6af0589c67831f3e3bd4264e9d88d85019f3",
+      "text": "আর্থিক প্রতিফলন চেকলিস্ট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.2961d4fff20b13be76ddcbb4651fa537ee16b47fa45cb9f8a877572935ad9b91": {
+      "sourceSha256": "2961d4fff20b13be76ddcbb4651fa537ee16b47fa45cb9f8a877572935ad9b91",
+      "text": "গুরুত্বপূর্ণ নোট এবং সমর্থন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.2eb148809d56f6abd61487e79fa8912db87a8e10d03e5c2a81dd3fe66d79b5c9": {
+      "sourceSha256": "2eb148809d56f6abd61487e79fa8912db87a8e10d03e5c2a81dd3fe66d79b5c9",
+      "text": "নাটাল রাহু-কেতু অক্ষ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.2f94a6b4ef45ff8bf7c08bd190a98968b7e54a1f3c0d08319236f08c2519f521": {
+      "sourceSha256": "2f94a6b4ef45ff8bf7c08bd190a98968b7e54a1f3c0d08319236f08c2519f521",
+      "text": "বর্তমান দশা এবং জীবন-পথের প্রসঙ্গ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.2fa6a7318bc6c16f25a1908327f0ac49b672ae2e0e924d09da2f18f585616893": {
+      "sourceSha256": "2fa6a7318bc6c16f25a1908327f0ac49b672ae2e0e924d09da2f18f585616893",
+      "text": "বর্তমান কাজের সময়সীমা কাঠামো",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.307a22d51eb6a52450a8fd446604671acb21b2a74b495084c5ccccb4a1eed2b4": {
+      "sourceSha256": "307a22d51eb6a52450a8fd446604671acb21b2a74b495084c5ccccb4a1eed2b4",
+      "text": "আপনার জন্ম তারিখ গ্রিড",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.3344775f4f792d37c932f716ae601deeffa33c50769244da4d577f342030b360": {
+      "sourceSha256": "3344775f4f792d37c932f716ae601deeffa33c50769244da4d577f342030b360",
+      "text": "বর্তমান এবং মাসিক নোড প্লেসমেন্ট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.33bb227ef0d1b1b7b730ceada4f2bbdbfe3f7fa2ef2815b2d707a33906614264": {
+      "sourceSha256": "33bb227ef0d1b1b7b730ceada4f2bbdbfe3f7fa2ef2815b2d707a33906614264",
+      "text": "প্রতিফলনের জন্য দশার প্রেক্ষাপট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.35fd1deb8852061ee5cf83545282e15e8994054a68ac8140222f9d6219306621": {
+      "sourceSha256": "35fd1deb8852061ee5cf83545282e15e8994054a68ac8140222f9d6219306621",
+      "text": "শেখার এবং বৃদ্ধির প্রতিফলন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.3afa7b6e805d4074844bca3d592ef6394cb308140d9c378a26d34663794abafd": {
+      "sourceSha256": "3afa7b6e805d4074844bca3d592ef6394cb308140d9c378a26d34663794abafd",
+      "text": "উদ্যোগ এবং দ্বন্দ্ব ব্যবস্থাপনা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.3cace6bd81e7727b78e480b6440619ca323323bd105f1c82c2f058084661391f": {
+      "sourceSha256": "3cace6bd81e7727b78e480b6440619ca323323bd105f1c82c2f058084661391f",
+      "text": "এখানে দুটি গণনা মিলিত হয়। এমন একটি অনুষ্ঠানের সন্ধান করুন যখন ভাগ করা থিমটি সাহায্য করেছিল এবং অন্যটি যখন পরিস্থিতি এটিকে অতিক্রম করেছিল।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.46590250a15aade2277a8f4e9ed0b34f4e96235ae5e0889c79059f8418f1075a": {
+      "sourceSha256": "46590250a15aade2277a8f4e9ed0b34f4e96235ae5e0889c79059f8418f1075a",
+      "text": "নক্ষত্র নামকরণের ঐতিহ্য",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.493a897a0cddc43d2e417cc39e9211286b57b38e48c0c31d3357bde30ecd0cd7": {
+      "sourceSha256": "493a897a0cddc43d2e417cc39e9211286b57b38e48c0c31d3357bde30ecd0cd7",
+      "text": "কর্মের মাধ্যমে সুযোগ তৈরি করুন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.49435a0b81bb8cd525e191cfa99f5f9987c2be4523d1a367a5217e377ed168d1": {
+      "sourceSha256": "49435a0b81bb8cd525e191cfa99f5f9987c2be4523d1a367a5217e377ed168d1",
+      "text": "কেবলমাত্র একটি দোশ লেবেলের ভিত্তিতে বিবাহ বা স্বাস্থ্য সংক্রান্ত সিদ্ধান্ত গ্রহণ করবেন না। প্রমাণ এবং প্রকৃত পরিস্থিতি নিয়ে আলোচনা করুন; ঐচ্ছিক প্রার্থনা একটি ব্যক্তিগত পছন্দ।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.4a8458b553ae2b412a9d225a25fc997dfab8d9e065d46d8a9bba9e9549d52ca8": {
+      "sourceSha256": "4a8458b553ae2b412a9d225a25fc997dfab8d9e065d46d8a9bba9e9549d52ca8",
+      "text": "নেতৃত্ব ও দায়িত্ব",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.4f3bd34a2f137feecf4739a9babf3676bd421639a42a4c6ac312bc9d24ec31dc": {
+      "sourceSha256": "4f3bd34a2f137feecf4739a9babf3676bd421639a42a4c6ac312bc9d24ec31dc",
+      "text": "সম্পর্ক আলোচনা গাইড",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.522d05a46b8638bdfcdce9854ba148bffa95c8184cade5806005d1d7625af969": {
+      "sourceSha256": "522d05a46b8638bdfcdce9854ba148bffa95c8184cade5806005d1d7625af969",
+      "text": "ব্যক্তিগত ব্যাখ্যা এবং প্রতিফলন পরিকল্পনা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.54c39a4c0035aa559eb3bc2329dd1fa189137f51bc75e01769221c5c2d5fbc4d": {
+      "sourceSha256": "54c39a4c0035aa559eb3bc2329dd1fa189137f51bc75e01769221c5c2d5fbc4d",
+      "text": "দুটি গণনা বিভিন্ন থিমের উপর জোর দেয়। একটি বাস্তব সুযোগ বেছে নিন এবং পরবর্তী পদক্ষেপ বেছে নেওয়ার আগে প্রতিটি দৃষ্টিকোণ থেকে একটি পৃথক প্রশ্ন লিখুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.603d85c6e29ef9470d7450f7cf6dfe25d34aaaeb914cc42dd370604c69ba4d62": {
+      "sourceSha256": "603d85c6e29ef9470d7450f7cf6dfe25d34aaaeb914cc42dd370604c69ba4d62",
+      "text": "ঐতিহ্যগত শুরুর শব্দ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.63d7a8602c743c2fd99fe5c821f8689aa34f5ac762ff6690681d373ff875573e": {
+      "sourceSha256": "63d7a8602c743c2fd99fe5c821f8689aa34f5ac762ff6690681d373ff875573e",
+      "text": "আয়, সম্পদ ও ব্যয় হাউস",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.646de6a231b58688b36cd97d5cb3a452c43da9947e47e99c3980245f3af57c0a": {
+      "sourceSha256": "646de6a231b58688b36cd97d5cb3a452c43da9947e47e99c3980245f3af57c0a",
+      "text": "সম্পর্ক এবং সৃজনশীল প্রকাশ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.69013d0ea547ef927507f13f1a86cd317d6e7bbe5d1b5464720f84f93a03d87a": {
+      "sourceSha256": "69013d0ea547ef927507f13f1a86cd317d6e7bbe5d1b5464720f84f93a03d87a",
+      "text": "জন্ম পঞ্চাঙ্গ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.722279bd40623edb6d1f8669df53e75b5737e62cf871e730c1c14668e135f885": {
+      "sourceSha256": "722279bd40623edb6d1f8669df53e75b5737e62cf871e730c1c14668e135f885",
+      "text": "আপনার জমা দেওয়া প্রশ্ন এবং প্রতিফলন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.75317312bb0994b3f1a2bf2d874b887dc14a53498ec347effd06421bcd168afd": {
+      "sourceSha256": "75317312bb0994b3f1a2bf2d874b887dc14a53498ec347effd06421bcd168afd",
+      "text": "গণনা-নির্দেশিত বিস্তারিত পাঠ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.7780a97bde7a85a04a1026ef099462bff1e552fbef6b526034d3c3affb798865": {
+      "sourceSha256": "7780a97bde7a85a04a1026ef099462bff1e552fbef6b526034d3c3affb798865",
+      "text": "প্রত্যাশা, সীমাবদ্ধতা এবং প্রতিটি ব্যক্তি কীভাবে সমর্থন পেতে চান তা নিয়ে আলোচনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.780a1305f3500f8a8f9a5f0d1b2e549fa0f5ab56d00867c50389eaa0ca2b5ce9": {
+      "sourceSha256": "780a1305f3500f8a8f9a5f0d1b2e549fa0f5ab56d00867c50389eaa0ca2b5ce9",
+      "text": "পরবর্তী 12 মাসের জন্য দাশা ফ্রেমওয়ার্ক",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.7bac727805ba91da5647f353bc151acbe9c9eb692780a221a9c3c3118688437b": {
+      "sourceSha256": "7bac727805ba91da5647f353bc151acbe9c9eb692780a221a9c3c3118688437b",
+      "text": "যোগাযোগ এবং ভাগ করা মূল্যবোধ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.7c6a7a1e7d772f0f7b7d53ddb4ba2b8cd6c786ea798c7a733885009ac3421619": {
+      "sourceSha256": "7c6a7a1e7d772f0f7b7d53ddb4ba2b8cd6c786ea798c7a733885009ac3421619",
+      "text": "শনি এবং জন্ম চাঁদ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.7cf864c74f4da46be690dbe0e37e376c07361df01b4afb53d808527c9b3e5476": {
+      "sourceSha256": "7cf864c74f4da46be690dbe0e37e376c07361df01b4afb53d808527c9b3e5476",
+      "text": "ত্রৈমাসিক প্রতিফলন পরিকল্পনা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.7f6e11007fe65c2cccd0956aef9ed42d0b20aa3e522142f0bea7db2c6974cb7e": {
+      "sourceSha256": "7f6e11007fe65c2cccd0956aef9ed42d0b20aa3e522142f0bea7db2c6974cb7e",
+      "text": "ব্যবহারিক এবং সম্মানজনক নির্দেশনা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.8073c7ae4c008f99f9b5939f238a844b07c3b38b5bc0aecd30a182740ac5d85f": {
+      "sourceSha256": "8073c7ae4c008f99f9b5939f238a844b07c3b38b5bc0aecd30a182740ac5d85f",
+      "text": "জন্ম নম্বর এবং লো শু",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.83a74e539a7332b69f1e7c87d9e3613045e511514aee5d4fdee41d637773c63f": {
+      "sourceSha256": "83a74e539a7332b69f1e7c87d9e3613045e511514aee5d4fdee41d637773c63f",
+      "text": "বিশ্রাম, শৃঙ্খলা, দায়িত্ব এবং ধৈর্যশীল অগ্রগতির পরিকল্পনা করার জন্য শনি থিমটি ব্যবহার করুন; কোনও ব্যয়বহুল রীতিনীতির প্রয়োজন নেই।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.8ad78e3a8bdd43458cc216484baafa91b3251d4f790a083329f9017f64e5ab4d": {
+      "sourceSha256": "8ad78e3a8bdd43458cc216484baafa91b3251d4f790a083329f9017f64e5ab4d",
+      "text": "একটি শেখার লক্ষ্য, পরামর্শদাতা বা পরিষেবা কার্যকলাপ নির্বাচন করুন। তাদের সম্প্রসারণ করার আগে আপনার সম্পদ এবং প্রতিশ্রুতিগুলি পরীক্ষা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.8d98b6758f499ab84c6e1ad2bbb36d6108c51685ded1e409bdd6a74f37e503dc": {
+      "sourceSha256": "8d98b6758f499ab84c6e1ad2bbb36d6108c51685ded1e409bdd6a74f37e503dc",
+      "text": "আপনার বর্তমান সাদে সতী পর্যায়",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.920ec4caccdb1a2c24a14e53e8887836856a883eef0d472e8bbf25d6b50c104c": {
+      "sourceSha256": "920ec4caccdb1a2c24a14e53e8887836856a883eef0d472e8bbf25d6b50c104c",
+      "text": "আপনার গুনা মিলান স্কোর",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.9ad6a79284775cd36f5d599bc36ceaf0a31e9218db55f989899a2143af2dd783": {
+      "sourceSha256": "9ad6a79284775cd36f5d599bc36ceaf0a31e9218db55f989899a2143af2dd783",
+      "text": "জন্ম-সংখ্যা প্রসঙ্গ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.9bcb53e39371d3a80c7cffe6e75fe502c6475c6003bdbad60c729f960d4f3539": {
+      "sourceSha256": "9bcb53e39371d3a80c7cffe6e75fe502c6475c6003bdbad60c729f960d4f3539",
+      "text": "সূর্য, বৃহস্পতি, শনি ও চাঁদ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.9f8e269777fa5c106132e1f2f43e88d7d8f210b028128c0d0ca9c27f97dbf747": {
+      "sourceSha256": "9f8e269777fa5c106132e1f2f43e88d7d8f210b028128c0d0ca9c27f97dbf747",
+      "text": "শিক্ষা, পরামর্শদাতা এবং মূল্যবোধ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.a0af32211313ef1d75194bb98c27edfd22548047e8013c450cc41282d6e57c4b": {
+      "sourceSha256": "a0af32211313ef1d75194bb98c27edfd22548047e8013c450cc41282d6e57c4b",
+      "text": "ঐতিহ্যবাহী সৌভাগ্য ও সুযোগের ঘর",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.ac23c0a3811e6ea5ff5e55fc53009cc4055e60f82849149ba90ac4f854f8949d": {
+      "sourceSha256": "ac23c0a3811e6ea5ff5e55fc53009cc4055e60f82849149ba90ac4f854f8949d",
+      "text": "গ্রহের অবস্থান",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.ad5e9bc18195c87d169411c98147dacbe275e88b283904b71b6aab5fedb490c4": {
+      "sourceSha256": "ad5e9bc18195c87d169411c98147dacbe275e88b283904b71b6aab5fedb490c4",
+      "text": "মঙ্গলিক, নাদি ও ভাকুত প্রসঙ্গ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.ae1536e930519d39843e7e509179e3568f1fedb5845f7b87a7510babc89baee9": {
+      "sourceSha256": "ae1536e930519d39843e7e509179e3568f1fedb5845f7b87a7510babc89baee9",
+      "text": "ঐতিহ্যবাহী যোগ এবং দোশার সূচক",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.b4f568e794a0700e166f1559b4f3d4eaec26cc48f2acd0e81c7fe62f15ab4cf8": {
+      "sourceSha256": "b4f568e794a0700e166f1559b4f3d4eaec26cc48f2acd0e81c7fe62f15ab4cf8",
+      "text": "বিচ্ছিন্নতা এবং প্রতিফলন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.ba4727825d24733321aa2cc2a7dae83c583dfa37103f8d249aa91f6f3de90fa7": {
+      "sourceSha256": "ba4727825d24733321aa2cc2a7dae83c583dfa37103f8d249aa91f6f3de90fa7",
+      "text": "আবেগ এবং সুরক্ষা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.cc21809345ec49c730fa785b0db03bd22e0e9a745b77ad3c66cc6bafc6e42ee2": {
+      "sourceSha256": "cc21809345ec49c730fa785b0db03bd22e0e9a745b77ad3c66cc6bafc6e42ee2",
+      "text": "শৃঙ্খলা এবং ধারাবাহিক প্রচেষ্টা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.cd6a6fbe41a28e307d3f00975c4a303d7c2c4b67a2b2cf8e4175b46f81a14ac1": {
+      "sourceSha256": "cd6a6fbe41a28e307d3f00975c4a303d7c2c4b67a2b2cf8e4175b46f81a14ac1",
+      "text": "চাঁদ, শুক্র ও মঙ্গল",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.cf489a5852ac30e6e86a976184601e58c93714d6f04f5d831d4886fd17553303": {
+      "sourceSha256": "cf489a5852ac30e6e86a976184601e58c93714d6f04f5d831d4886fd17553303",
+      "text": "বিমশোতরী দশা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.cfe14b6b0421c8b58e6134e708431225f75536bcde4586735d312c1f5eb63b7f": {
+      "sourceSha256": "cfe14b6b0421c8b58e6134e708431225f75536bcde4586735d312c1f5eb63b7f",
+      "text": "এই চার্ট থেকে বিনিয়োগ, ঋণ বা ট্রেডিং সিদ্ধান্ত গ্রহণ করবেন না; যোগ্য পরামর্শ এবং প্রকৃত আর্থিক তথ্য ব্যবহার করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.d2893b43656374c192a98572833f9db6e2f0a3fc72592efad7b321547066394d": {
+      "sourceSha256": "d2893b43656374c192a98572833f9db6e2f0a3fc72592efad7b321547066394d",
+      "text": "নাটাল জুপিটার",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.d6282c07446ac0a21ae3edff4435779011206f5d750e429d626431775b0afb1b": {
+      "sourceSha256": "d6282c07446ac0a21ae3edff4435779011206f5d750e429d626431775b0afb1b",
+      "text": "অষ্টাকুট / 36-পয়েন্ট গুনা মিলান",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.e3f1275d428eb62a16f2af03ebcd4543221f6acce352dd12bb935d5e53f56286": {
+      "sourceSha256": "e3f1275d428eb62a16f2af03ebcd4543221f6acce352dd12bb935d5e53f56286",
+      "text": "কাল সরপ নিয়ম মূল্যায়ন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.e83c3df3701b8a5607ad074f042d92ec9e7caf0c5b045db966cadb173bd47d31": {
+      "sourceSha256": "e83c3df3701b8a5607ad074f042d92ec9e7caf0c5b045db966cadb173bd47d31",
+      "text": "পেশাগত সূচক",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.eba4d543f8952e8946194c877bd9b3f45f9aabb07a33aa8157d1195220b323a0": {
+      "sourceSha256": "eba4d543f8952e8946194c877bd9b3f45f9aabb07a33aa8157d1195220b323a0",
+      "text": "নিয়মিত রুটিন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.ec5a9d326a22a12f955aefad548e5d6c3d98cc2b925e6a771ff2c9f9a2aed5af": {
+      "sourceSha256": "ec5a9d326a22a12f955aefad548e5d6c3d98cc2b925e6a771ff2c9f9a2aed5af",
+      "text": "সম্পর্ক এবং আবেগগত প্রেক্ষাপট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.f03e93392cc95a7b1b141dc50a7e589fa2a6dd3643656465272c6605ea75481a": {
+      "sourceSha256": "f03e93392cc95a7b1b141dc50a7e589fa2a6dd3643656465272c6605ea75481a",
+      "text": "90-দিনের ক্যারিয়ার পরিকল্পনা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.f0c5de3c08728d47ad003e621a20e6ba60cfda581d5076a1f62c3a080e398eed": {
+      "sourceSha256": "f0c5de3c08728d47ad003e621a20e6ba60cfda581d5076a1f62c3a080e398eed",
+      "text": "বর্তমান এবং 12 মাসিক জুপিটার প্লেসমেন্ট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.f277990528f9bb74271b3baba98724055079d2ae125160283b7bc80f627f3fd6": {
+      "sourceSha256": "f277990528f9bb74271b3baba98724055079d2ae125160283b7bc80f627f3fd6",
+      "text": "বর্তমান ধাপ এবং 12-মাসের স্ন্যাপশট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.f46f57a92e43f906c74beeaec12b6bb64fa6a977d44485ef75a6ba21b18ff19f": {
+      "sourceSha256": "f46f57a92e43f906c74beeaec12b6bb64fa6a977d44485ef75a6ba21b18ff19f",
+      "text": "উচ্চাকাঙ্ক্ষা এবং বিচ্ছিন্নতার ভারসাম্য বজায় রাখুন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.f914be2792baa8ac1c97672fee58172608cd5f5e2aafa64d6f2c54e5c54eb8cb": {
+      "sourceSha256": "f914be2792baa8ac1c97672fee58172608cd5f5e2aafa64d6f2c54e5c54eb8cb",
+      "text": "বারোটি মাসিক গ্রহের স্ন্যাপশট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.fb25ead5cd36ab060b93d02e04e04eade998f0ba81b580e46e40f363687bfb8c": {
+      "sourceSha256": "fb25ead5cd36ab060b93d02e04e04eade998f0ba81b580e46e40f363687bfb8c",
+      "text": "আপনার বর্তমান ভিমশোটারি সময়কাল",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.fd0c9702585c54201673c1a49934f1e8468833aeac25226b55a833ebc330738c": {
+      "sourceSha256": "fd0c9702585c54201673c1a49934f1e8468833aeac25226b55a833ebc330738c",
+      "text": "নাটাল হাউস কনটেক্সট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.fdbb4ce6300a2de81a94307c7acecbf6d72693e8849e44a3060740fdf31ee24a": {
+      "sourceSha256": "fdbb4ce6300a2de81a94307c7acecbf6d72693e8849e44a3060740fdf31ee24a",
+      "text": "আপনার জন্মের বিবরণ এবং গণনার ভিত্তি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.ff3a6731a764e5cd876aada4135ce3c721bda4ccad735f611c2d248f0d8194cc": {
+      "sourceSha256": "ff3a6731a764e5cd876aada4135ce3c721bda4ccad735f611c2d248f0d8194cc",
+      "text": "শিক্ষা ও যোগাযোগ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.002e17d0dc72027be4a6b80ddaaf2c9f35223ebe1f86c9262a8d8304c59fd843": {
+      "sourceSha256": "002e17d0dc72027be4a6b80ddaaf2c9f35223ebe1f86c9262a8d8304c59fd843",
+      "text": "তোমার প্রতিফলন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.068d2344d5160787316eddf8a3d3414122ecaafd6996d3c045e7623e19cbd102": {
+      "sourceSha256": "068d2344d5160787316eddf8a3d3414122ecaafd6996d3c045e7623e19cbd102",
+      "text": "স্বাস্থ্য নিয়ে প্রশ্ন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.0cad464c6d7c6dd9924bab2e6ad79f094ac9d444f5c1acab9570d9aa8f0ed47f": {
+      "sourceSha256": "0cad464c6d7c6dd9924bab2e6ad79f094ac9d444f5c1acab9570d9aa8f0ed47f",
+      "text": "জমা দেওয়া বানানগুলির তুলনা করুন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.1329a92c884939fae8cc550bf4143d7e02e530acf31e57b1e853351ecb3318b2": {
+      "sourceSha256": "1329a92c884939fae8cc550bf4143d7e02e530acf31e57b1e853351ecb3318b2",
+      "text": "দুটি ভিন্ন ইনপুট তুলনা করুন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.22ae3f97a92d0e66c036bd07a2044dd6947a20d87dff0c808f9d8b996684e4ed": {
+      "sourceSha256": "22ae3f97a92d0e66c036bd07a2044dd6947a20d87dff0c808f9d8b996684e4ed",
+      "text": "আপনার প্রশ্ন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.3274f56423878d3512e2344b5d6cfb0908c0664e3f234ba1afaaf3a228b28233": {
+      "sourceSha256": "3274f56423878d3512e2344b5d6cfb0908c0664e3f234ba1afaaf3a228b28233",
+      "text": "বানান",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.3d9a02705f87f1c5066c62b05c726208238e5274e4fdbb8905e9f219bbca5699": {
+      "sourceSha256": "3d9a02705f87f1c5066c62b05c726208238e5274e4fdbb8905e9f219bbca5699",
+      "text": "প্রতিটি মোট একই পাইথাগরিয়ান অক্ষর টেবিল ব্যবহার করে। আপনি কোনটি ব্যবহার করতে চান তা সিদ্ধান্ত নেওয়ার আগে উচ্চস্বরে বানানগুলি বলার চেষ্টা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.45088b84dd984bc1977a0683fb7822e72c55e6ceb4129699c983c6091e082b34": {
+      "sourceSha256": "45088b84dd984bc1977a0683fb7822e72c55e6ceb4129699c983c6091e082b34",
+      "text": "আপনার গণনার রেকর্ড",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.57eaf61ad1d1468eddd7fb770a0b65341e6892378033e59a5480a01197426273": {
+      "sourceSha256": "57eaf61ad1d1468eddd7fb770a0b65341e6892378033e59a5480a01197426273",
+      "text": "আপনার পড়াশোনা ট্র্যাকিং",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.57fcf49bea6d90ac0bc044af6790c3ef6c83f1535137132664829779bd599be5": {
+      "sourceSha256": "57fcf49bea6d90ac0bc044af6790c3ef6c83f1535137132664829779bd599be5",
+      "text": "এই থিমটি সাম্প্রতিক দুটি কাজের সাথে পরীক্ষা করুন। এটি কখন সাহায্য করেছিল এবং কখন অন্য পদ্ধতির প্রয়োজন ছিল তার একটি উদাহরণ সহকর্মীর কাছে জিজ্ঞাসা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.58a01f2f6db680ed934af951dd85f87003f42e377ff37d117d6d16063d84033b": {
+      "sourceSha256": "58a01f2f6db680ed934af951dd85f87003f42e377ff37d117d6d16063d84033b",
+      "text": "বর্তমান নাম ও জন্ম নম্বর",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.5cead281e6b8117cfa387591fa8c01f2b51837fe5f03c59a7a1e3e0242b44552": {
+      "sourceSha256": "5cead281e6b8117cfa387591fa8c01f2b51837fe5f03c59a7a1e3e0242b44552",
+      "text": "একটি খালি স্বরবর্ণ বা কনসোন্যান্ট গ্রুপের কোন সংশ্লিষ্ট সংখ্যা নেই; Y এই পদ্ধতিতে একটি কনসোন্যান্ট হিসাবে গণনা করা হয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.5f1539e400ec833b42755feb7551e12ffdacaabdce06e32817e4c455f18b3eef": {
+      "sourceSha256": "5f1539e400ec833b42755feb7551e12ffdacaabdce06e32817e4c455f18b3eef",
+      "text": "আপনার জন্ম তারিখ গ্রিড পুনর্নির্মাণ করুন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.657d6c5f279c3c931bf918f678bb4f55fab3f612748006853f2496bd752f6422": {
+      "sourceSha256": "657d6c5f279c3c931bf918f678bb4f55fab3f612748006853f2496bd752f6422",
+      "text": "কর্ম ও পেশা নির্বাচন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.65aa774c280a611638944c3409e41b11c1ad66485f44ea261d44a31808e9a0d6": {
+      "sourceSha256": "65aa774c280a611638944c3409e41b11c1ad66485f44ea261d44a31808e9a0d6",
+      "text": "প্রতিফলন এবং দৈনন্দিন অভ্যাস",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.6b638dc059927f15afef38d89d1be167c3dd6e8aec3f89f0ca97108738f4350b": {
+      "sourceSha256": "6b638dc059927f15afef38d89d1be167c3dd6e8aec3f89f0ca97108738f4350b",
+      "text": "প্রতিটি বানানের জন্য দুটি পদ্ধতি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.70b341de9e73443f5e4af979c18ede97c72f0690051411df262ff91a01693fa9": {
+      "sourceSha256": "70b341de9e73443f5e4af979c18ede97c72f0690051411df262ff91a01693fa9",
+      "text": "সম্পর্ক ও যোগাযোগ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.73e89b08871954d829add284fe7d2b44717cae964693bb626cbf808cf5a062b7": {
+      "sourceSha256": "73e89b08871954d829add284fe7d2b44717cae964693bb626cbf808cf5a062b7",
+      "text": "ব্যক্তিগত প্রতিফলন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.7ee696516c4a778aa594c65257682381b921b068dc971c34466e9d4ce8be188a": {
+      "sourceSha256": "7ee696516c4a778aa594c65257682381b921b068dc971c34466e9d4ce8be188a",
+      "text": "ফাঁকা কোষগুলি পড়ুন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.7fba54da55e3840f43ecbd9f1ed63d3099e45ad67dd7794f211921b9baf48653": {
+      "sourceSha256": "7fba54da55e3840f43ecbd9f1ed63d3099e45ad67dd7794f211921b9baf48653",
+      "text": "আপনার প্রশ্নের জন্য এই পাঠ প্রয়োগ করা হচ্ছে",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.8c24fa3116a10d6eaf770b62b338721b93a9d13d81b95d13e92db25d9d4478e4": {
+      "sourceSha256": "8c24fa3116a10d6eaf770b62b338721b93a9d13d81b95d13e92db25d9d4478e4",
+      "text": "তারিখ এবং অক্ষরের মোটগুলি লক্ষণগুলি মূল্যায়ন করতে বা চিকিত্সা বেছে নিতে পারে না। একটি যোগ্য স্বাস্থ্য পেশাদারের কাছে উদ্বেগ বর্ণনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.8c3c5005dfddd989bbab855fc0f71b7cfc37768df6a3f3ef36c95400a6e211ad": {
+      "sourceSha256": "8c3c5005dfddd989bbab855fc0f71b7cfc37768df6a3f3ef36c95400a6e211ad",
+      "text": "যদি সংশ্লিষ্ট অক্ষর গোষ্ঠীটি খালি থাকে তবে শুধুমাত্র স্বরবর্ণ এবং শুধুমাত্র ব্যঞ্জনবর্ণ সংখ্যাগুলি উপলভ্য নয়। এই নামকরণ পদ্ধতিতে Y একটি ব্যঞ্জনবর্ণ হিসাবে গণ্য করা হয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.aac30f1aa9e59c2d14ce6bcc56b2e419108a80bfac8800cc09349eda1e1e5b74": {
+      "sourceSha256": "aac30f1aa9e59c2d14ce6bcc56b2e419108a80bfac8800cc09349eda1e1e5b74",
+      "text": "তারিখ এবং নাম ব্যবহার করা হয়েছে",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.b0fa952088b005629903693fafffeada901bcf25698ff7744ea4f691a50d792a": {
+      "sourceSha256": "b0fa952088b005629903693fafffeada901bcf25698ff7744ea4f691a50d792a",
+      "text": "কলদীয় একক-অঙ্কের মূল",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.b2d3e21c500c8605e0698cf8211cccf1b601cf467d54a98d0c098658f5cb1a46": {
+      "sourceSha256": "b2d3e21c500c8605e0698cf8211cccf1b601cf467d54a98d0c098658f5cb1a46",
+      "text": "প্রস্তাবিত বানানের তুলনা করুন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.b773f1b9d302a7ba5fe6ecd38110c6d0bc4f111d7e9689ee2c1c7489974b0806": {
+      "sourceSha256": "b773f1b9d302a7ba5fe6ecd38110c6d0bc4f111d7e9689ee2c1c7489974b0806",
+      "text": "আপনার বানানের তুলনা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.bc04f244e87705df89063653a3045495fce9afbbd3e3e146938a636e925908a5": {
+      "sourceSha256": "bc04f244e87705df89063653a3045495fce9afbbd3e3e146938a636e925908a5",
+      "text": "উচ্চারণ, ব্যক্তিগত পরিচয় এবং বানানের ধারাবাহিকতা বিবেচনা করুন। প্রতীকী প্রতিবিম্বের জন্য কোনও আইনী নাম পরিবর্তন করার প্রয়োজন নেই।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.c33af2effed008513e83e7c01f23822209405f3284a2da9d7d0a6f5888374673": {
+      "sourceSha256": "c33af2effed008513e83e7c01f23822209405f3284a2da9d7d0a6f5888374673",
+      "text": "একটি শেখার লক্ষ্য পর্যালোচনা করার জন্য একটি অনুস্মারক হিসাবে ক্যালেন্ডার মাস ব্যবহার করুন। এক সপ্তাহের ব্যবধানে দুটি তুলনামূলক অনুশীলন কাজ চেষ্টা করুন এবং আপনি যে ধরণের ভুল করেছেন তা রেকর্ড করুন। তারিখ এবং নাম সংখ্যাগুলি শেখার ক্ষমতা পরিমাপ করতে বা পরীক্ষার ফলাফল পূর্বাভাস দিতে পারে না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.c4abeb1769b96b313ae19808378708a7557f9c58cafe5f0eb2693473e23b91df": {
+      "sourceSha256": "c4abeb1769b96b313ae19808378708a7557f9c58cafe5f0eb2693473e23b91df",
+      "text": "কলদীয় অক্ষরের মান",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.d3857b12b4cea2bc5d8ea0b8c2ce9cc3d5dc426e0bf3ea06394ddb906e6d60a0": {
+      "sourceSha256": "d3857b12b4cea2bc5d8ea0b8c2ce9cc3d5dc426e0bf3ea06394ddb906e6d60a0",
+      "text": "অনুশীলন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.d4fbdb7c5684ee652d8f6c4574321d58081666f444bbe17f2eecf88c41a75276": {
+      "sourceSha256": "d4fbdb7c5684ee652d8f6c4574321d58081666f444bbe17f2eecf88c41a75276",
+      "text": "লো শু গ্রিড এবং অনুপস্থিত/পুনরাবৃত্ত সংখ্যা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.d8d212036489ab7f108892d8515a470059b74ab39371d48c269f1a89a203d057": {
+      "sourceSha256": "d8d212036489ab7f108892d8515a470059b74ab39371d48c269f1a89a203d057",
+      "text": "আপনার জার্নালের জন্য একটি প্রশ্ন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.e09c1b7daa83ce2d0733d55a32a1bfef413905671e0713741dca35b59837a38a": {
+      "sourceSha256": "e09c1b7daa83ce2d0733d55a32a1bfef413905671e0713741dca35b59837a38a",
+      "text": "সম্পদ ও পরিকল্পনা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.e49fb56724f13ab6a511ca833a3b5eb980da0adfcf0e42b88d0bd862f0971154": {
+      "sourceSha256": "e49fb56724f13ab6a511ca833a3b5eb980da0adfcf0e42b88d0bd862f0971154",
+      "text": "গণনার সীমা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.e4dbe58be80e84965443b6097d7a82978c9929bcaa4e554f9a2c815ffaa72698": {
+      "sourceSha256": "e4dbe58be80e84965443b6097d7a82978c9929bcaa4e554f9a2c815ffaa72698",
+      "text": "ব্যক্তিগত সংখ্যাবিজ্ঞান প্রোফাইল",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.e87a53d2c8402344dad7e99163acb5579604fc4bf1a47314c9358f35b6873b7f": {
+      "sourceSha256": "e87a53d2c8402344dad7e99163acb5579604fc4bf1a47314c9358f35b6873b7f",
+      "text": "পাইথাগোরিয়ান যৌগ এবং মূল",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.f35e116e0afc71415a8d8dbc12dc71b321d861ef33818cb8ed42824bf6c300c8": {
+      "sourceSha256": "f35e116e0afc71415a8d8dbc12dc71b321d861ef33818cb8ed42824bf6c300c8",
+      "text": "ব্যক্তিগত মাস",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.ffdb5b5049025b4309bbc97a339e91b3e8747fc36d33751f48d8b789415d0a11": {
+      "sourceSha256": "ffdb5b5049025b4309bbc97a339e91b3e8747fc36d33751f48d8b789415d0a11",
+      "text": "নাম নির্বাচন চেকলিস্ট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.automatic-report-content.copy.07008a51d346b40c58.7eeb2e4be41ba026": {
+      "sourceSha256": "1e7bdd064d9266976bee6095ff44fcfb68dbfc235aefb1a32238173b3dc8f9d8",
+      "text": "ব্যক্তি 1 থেকে ব্যক্তি 2 পর্যন্ত তারার গণনা {arg0}। রিটার্ন গণনা {arg1}।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.automatic-report-content.copy.3054bd17988a261e4f.73be1a5eaadbe56d": {
+      "sourceSha256": "229533c60852d1261c7a2e2efd46909908832d495df759c54c66553b4bb9c721",
+      "text": "আপনার প্রস্তাবিত বানানগুলির মধ্যে কোনটিই {arg0} দিয়ে শুরু হয় না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.automatic-report-content.copy.51e9c4688d6cb80e42.0a6179e25bca4586": {
+      "sourceSha256": "75db2dcd6e49d815dafdcec867fed6beb49a9a3ff53499f18a00d34b4682d31f",
+      "text": "এই দুটি জন্ম চার্টের আটটি ফ্যাক্টর যোগ করে {arg0} হয়। অষ্টাকুট টেবিলে, মোট পুনরুত্পাদন করতে স্কোর কলামে অর্জিত পয়েন্টগুলি যোগ করুন। ফলাফলটি একটি ঐতিহ্যগত তুলনা। সম্পর্ক সিদ্ধান্ত নেওয়ার আগে আপনার প্রত্যেকের জন্য কী গুরুত্বপূর্ণ তা নিয়ে আলোচনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.automatic-report-content.copy.57cb33025c44a13c1d.8fbdced21af69162": {
+      "sourceSha256": "11631f999755ff07600fd602c22bc9da6c0368f911809f45b86a279d8b950fe2",
+      "text": "ড্রিক পঞ্চাঙ্গের স্বর সিদ্ধান্ত এই চতুর্থাংশের জন্য {arg0} দেয়। রোমান বানানগুলি আনুমানিক। আপনার পরিবারের সাথে জোরে জোরে নামটি বলুন এবং আপনার নামকরণের ঐতিহ্য অনুসরণ করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.automatic-report-content.copy.a62f9487e794801c73.7970a5146c5b1636": {
+      "sourceSha256": "dbc61a370a9b13c77d7695d2c2995fc9f94f192de23d08f4a228c398dd96a9e7",
+      "text": "আপনার প্রস্তাবিত বানানগুলি {arg0} দিয়ে শুরু হচ্ছে: {arg1}।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.automatic-report-content.copy.dff7b0024203ba76bd.8c212fffd703c434": {
+      "sourceSha256": "cc5a6952c949c56bb97a6add18465a0cfa3f6f07c982a3fe755f98e804a6bc41",
+      "text": "কোন প্রার্থী বানান প্রদান করা হয়নি। আপনার সংক্ষিপ্ত তালিকার প্রথম অক্ষরগুলি {arg0} এর সাথে তুলনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.date-name-report.copy.242854b925444804c9.2f1392d4e5cd7fbb": {
+      "sourceSha256": "d58a8650e02c390e43193742c4b357309a25c066628331faed4bc74a160e39e6",
+      "text": "জন্ম তারিখের সংখ্যাগুলি জীবন পথ {arg0} দেয়। নিশ্চিত বানান {arg1} নামের সংখ্যা {arg2} দেয়। বানান পরিবর্তন হলে যে ইনপুটগুলি পরিবর্তন হবে তা চিহ্নিত করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.date-name-report.copy.30bc22105ed3b22c9e.74e29001daeae7f5": {
+      "sourceSha256": "658963d2d8ea8053b20dd36026e455f90c5ec34ba1bc4e2ae4bb4fdb681b7da9",
+      "text": "{arg0}কে অঙ্কের আকারে লিখুন। শূন্যগুলো আলাদা করে রাখুন এবং বাকি অঙ্কের সংখ্যা গণনা করুন। আপনার দখলকৃত কোষগুলো হল {arg1}।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.date-name-report.copy.32430f45202fd41997.c514091e3f27e3f0": {
+      "sourceSha256": "9e77c320da3b2a6b14f8b9520f497657440534df8c010c5708e405384ea4a66f",
+      "text": "এই তারিখ থেকে অনুপস্থিত সংখ্যা: {arg0}. আপনি যে তারিখটি লিখেছেন তার সাথে প্রত্যেকটি পরীক্ষা করুন। একটি ফাঁকা কোষ শূন্যের গণনা রেকর্ড করে এবং ব্যক্তির ক্ষমতা সম্পর্কে কিছুই বলে না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.date-name-report.copy.a3900381bf8c92733a.590616ee7aa620c0": {
+      "sourceSha256": "d45a0ff5de873b853335fc595ca49086523db4392ddd91ec7729be40d61e9b4c",
+      "text": "এই অক্ষরগুলি ফিরে পড়ুন: {arg0}. তাদের পাইথাগোরিয়ান যোগফল হল {arg1} এবং রিপোর্ট করা সংখ্যাটি হল {arg2}। এটি কীভাবে লিখতে হবে তা বেছে নেওয়ার আগে উচ্চস্বরে বানানটি চেষ্টা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.01d198b346f5e69e39": {
+      "sourceSha256": "a2f33e8450888d1fc22eb4ed6651db84ecb2275d9765311afba4444c2269ac14",
+      "text": "এটি আসল জন্মগত শাসন মানচিত্রের একটি গ্রুপিং, একটি নতুন যোগ বা শক্তি শংসাপত্র নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.0404c6fee2f29c6be8": {
+      "sourceSha256": "7263af1c53d1df9456a87d498956a55fab9a6b584373e4230816d685df5e91ca",
+      "text": "রেকর্ড করা ঐতিহ্যগত ফলাফল:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.0c109913d0562d4bf4": {
+      "sourceSha256": "4b24eb92d086cedddf101c31bfe0be146af7eef0f704e0e0ad1de3c98f5e283f",
+      "text": "পুনরাবৃত্তিমূলক প্রতিশ্রুতি এবং কাজের চাপ পর্যালোচনা করুন; স্বাস্থ্য সংক্রান্ত উদ্বেগের জন্য যোগ্য পরামর্শ নিন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.0c5899511be80ac793": {
+      "sourceSha256": "5d1aa322dceed123c54a64980b4db78995caf290e54b3149b162b7ff8530ccc2",
+      "text": "বারোটি মাসিক নাটাল রেফারেন্স রিভিউ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.0dfa65f3778261e4fc": {
+      "sourceSha256": "f854663d2b47800244c0052672dbee1542b5aa4826ba7c5a5a6efb1f661fa246",
+      "text": "এই বিষয়গুলিকে আলাদাভাবে বিবেচনা করুন; ওভারল্যাপের অনুপস্থিতি একটি নেতিবাচক ফলাফল নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.0f8bce4652b8d6389c": {
+      "sourceSha256": "38952103684254df0e0928332808d11f9174280bd009b823eac98d63627283b4",
+      "text": "মতপার্থক্যের সময় যোগাযোগের বিষয়ে আলোচনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.15d5dc75927831f117": {
+      "sourceSha256": "9c1967476241db06987f4a5923fc0c5a4ce79cce732197bf863befc2ea2c4363",
+      "text": "কেতু থেকে সামনের দূরত্ব:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.1873b28b1276b9edd1": {
+      "sourceSha256": "e20a95cfbbcd56855a3c4f737e6eaa726b25d5c89b22e72eeb2b7b3e218c6267",
+      "text": "গাণিতিক এবং বানান স্পষ্টভাবে দেখানো হয়; প্রতীকী ব্যাখ্যা পৃথক থাকে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.19e5baa8416ae144ca": {
+      "sourceSha256": "6efa128d0f1676a5ee6fe08b30721308899abfee205fde9b8e8d672c38a1ea1a",
+      "text": "সীমানা, পর্যবেক্ষণ করা আচরণ এবং পারস্পরিক প্রতিশ্রুতি নিয়ে আলোচনা করুন; সুরক্ষা এবং সম্মতিকে অগ্রাধিকার দিন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.1a09d028d279653329": {
+      "sourceSha256": "8c43a7f09128bbd34b611c123639fcb9f9f155c6bb81942cc58b0ab2990afa23",
+      "text": "এই শাসকরা একই গন্তব্য ঘর দখল করে। ওভারল্যাপ একটি ঐতিহ্যবাহী পাঠ সংযোগ, একটি পরিমাপ শক্তি বা ফলাফল নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.1bcdf4e3f0b28d5767": {
+      "sourceSha256": "d60f320f3ad00fc573624d8ac611f58397987bd5f6280937fcbcf223c8e26c72",
+      "text": "মঙ্গলিক নিয়ম: তিনটি রেফারেন্স পয়েন্ট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.1cd08e6729c30efe3c": {
+      "sourceSha256": "f29aea371b6808d1a26c175ebc82ab543eb1eaa4b004f08321fe236955c63436",
+      "text": "পরিচয় ও অভ্যাস",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.1dee1c73174fe9e7b5": {
+      "sourceSha256": "0ec3dcf864a1852c0c7bb3596b6425a1249666bfcd6e4d9cba2aeced15b23bdb",
+      "text": "দক্ষতা ও যোগাযোগ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.20133a0c852744b270": {
+      "sourceSha256": "f2bb6260a36a27ab93e1db06342b5b7bc2a6629dd1d1da7ecb7f179abe597134",
+      "text": "মানুষকে শ্রেণীবদ্ধ না করে ভূমিকা নিয়ে আলোচনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.22d425883cc05fb564": {
+      "sourceSha256": "2aefa5ead0eab728bffda64183482069f7a6453e21aad05121c11be9ad3510bd",
+      "text": "ডিজিটের ফ্রিকোয়েন্সি:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.2589e5af53f006b779": {
+      "sourceSha256": "8cb47dcf65c9cf530efc23c637c1c1b2cbd52ac65cbd15c85cce584190b9620a",
+      "text": "প্রতিটি তারিখযুক্ত কার্ড প্রকৃত মাসিক নমুনা ব্যবহার করে। গ্রহের অবস্থান গণনা করা হয়; প্রম্পটগুলি ঐচ্ছিক প্রতিফলন, পূর্বাভাস নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.267dcecdd362b6610b": {
+      "sourceSha256": "ddf8f2608ec062cd56c473e62c6992637b87007936207525e12004d24031faad",
+      "text": "প্রকাশিত প্রতিবেদন নমুনার মধ্যে শুধুমাত্র প্রকৃত পরিবর্তনগুলি তালিকাভুক্ত করা হয়; কোন অসমর্থিত সঠিক ইভেন্ট টাইমিং নেই।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.2c5ec50f6ab3a32480": {
+      "sourceSha256": "4664e90e8387afccdb37285391fde2efd2a3be3e2ecf84785707bb6160b20d10",
+      "text": "পারিবারিক ও আর্থিক পরিকল্পনা নিয়ে আলোচনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.387bf854075b5f5570": {
+      "sourceSha256": "f6d2f6140fe37b97e8cab0daf10f1dc71f25f2bfa508a2721cd83d553965526d",
+      "text": "একটি বাস্তবসম্মত সহযোগিতামূলক লক্ষ্য বেছে নিন এবং প্রকৃত অবদানগুলি রেকর্ড করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.3afe61f3dbfa17128d": {
+      "sourceSha256": "a6f2b38e35bc9958878d1e55a142b493f88d22fb39d8a0685547040f58647d7c",
+      "text": "গণনা করা রেফারেন্স হাউস সেই সেটের অন্তর্গত।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.3d33e56f7074064393": {
+      "sourceSha256": "ea354c78df5787ea15ae58b93dc89e66268f6214fcb4516a609e5b41688f2808",
+      "text": "নির্বাচিত ঘরগুলিতে কোন ভাগ করা গন্তব্য নেই",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.3db1f72aaa1f7f7096": {
+      "sourceSha256": "79a77ba2f5f0f06e9a0538f3a4a0c6740f8d7612ff64e5e816fe632f7b3216cb",
+      "text": "একসাথে আলোচনা করুন:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.3dd971da5d19630652": {
+      "sourceSha256": "efe977794d2024ecf40d453d62685a4215553bbd7d638f847c06ca0d7ebeb28f",
+      "text": "রিপোর্ট করা লক্ষণ এবং আপেক্ষিক ঘরগুলি নমুনাযুক্ত শেষ পয়েন্টগুলিতে অপরিবর্তিত ছিল। শেষ পয়েন্টগুলির মধ্যে পরিবর্তনগুলি বাদ দেওয়া হয় না। কোনও প্রবেশের সময় অনুমান করা হয় না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.3e68050711f27bb960": {
+      "sourceSha256": "580c18aa0347fdf1ac4e140ac96c37060343c72754ff71b6dd9626df9e2744ff",
+      "text": "জন্ম তারিখ গ্রিড লাইন অডিট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.41ab8850957799f749": {
+      "sourceSha256": "5792207197b2342ab6a67dc15ff6b983f9104fc9c3dfd01f9db064601dd28347",
+      "text": "নোডাল অফসেট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.47016fba7325ba626c": {
+      "sourceSha256": "8f024f67cfa73f7e8973da6ea60a54c6975575d7d9723e4e81279c78304a838d",
+      "text": "ঐতিহ্যবাহী শাসক এই বিষয়ের সাথে যুক্ত",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.4783fa4fb2f7d4a2a2": {
+      "sourceSha256": "7835478c3cd72835350384d6933b5d26b8ea1b5c0741938c97f235e7aea38653",
+      "text": "আসন্ন সময়কালের প্রভু এবং জন্মগত প্রসঙ্গ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.4f03c68654d9112612": {
+      "sourceSha256": "08aa10ec9f98f2a8a7d6a31db6b493e6d779f2db06275dcddb7fa36378ffbfc3",
+      "text": "ভাগ করা সম্পদ এবং পরিবর্তন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.512d3cb8a0936f9e1b": {
+      "sourceSha256": "91242d55914448e9c56884d7012e4dea88c244714a42c75a206dc0b5f22f8552",
+      "text": "বিদ্যমান ছয়টি ঘর স্থাপনের নিয়মটি স্পষ্টভাবে দেখানো হয়েছে। একটি হিট একটি বিবাহের ফলাফল, তীব্রতার পরিমাপ বা ক্ষতির প্রমাণ নয়। কোনও বাতিল বা ব্যতিক্রম অনুমান করা হয় না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.536cd15bcf710be9ab": {
+      "sourceSha256": "fce50ccadd9bb3fa7737a235b4baabc20e9e93fd9a3ce7d9aa3ba1376ac6b978",
+      "text": "শূন্যের অর্থ হল যে প্রবেশ করা নাগরিক তারিখে একটি অঙ্ক উপস্থিত হয় না। এটি একটি ত্রুটি বা পূর্বাভাস নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.54ac0c6bc807752461": {
+      "sourceSha256": "68c9576c0b5d1f4500f2c1bfb82f26ffa8b04bc5356cd3b47e770a16a88bb181",
+      "text": "পার্থক্যগুলি কীভাবে পরিচালনা করা হয় তা পর্যবেক্ষণ করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.54b90064acf6becf94": {
+      "sourceSha256": "44db9dc87f68642b5225ecdc76b15d6d169b30c2352bb408d785c01b791527d0",
+      "text": "পৃথকভাবে দখলকৃত সেল:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.56e1e939dc5d101fc9": {
+      "sourceSha256": "c58cb340bd2bcfdeb1d956bd5f61b0556aa18ca8d874c8438bce84aaaaacbca3",
+      "text": "ঐচ্ছিক মাসিক পর্যালোচনা:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.572d6ef42b5b8fa199": {
+      "sourceSha256": "1878d5f449de0f413e173f761dff331608b22e33ca54d7206c64d925a04ddcef",
+      "text": "জন্মসূত্রে চাঁদ থেকে:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.5801ffc9599b408135": {
+      "sourceSha256": "7b848c6fde1fa5956bc1e8a4691fb149b7c64080a4a47528ba7653b419669c38",
+      "text": "চেকপয়েন্টগুলির মধ্যে পর্যবেক্ষণ করা পরিবর্তনসমূহ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.5d97b4188082f847a2": {
+      "sourceSha256": "2ddd0d9609076c1ae14cccb34472b1fc536ee78dd9fb89e3cd13af7369a80f57",
+      "text": "নাদি থেকে স্বাস্থ্য বা জেনেটিক ঝুঁকি অনুমান করবেন না; যোগ্যতাসম্পন্ন চিকিৎসকের পরামর্শ নিন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.613ecdc32e7167dc30": {
+      "sourceSha256": "f42cd87483089eb8df81238504731ed466857249f7d4dfe1f9e66a697dcecfbf",
+      "text": "ব্যক্তি 2:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.615ca8fd7b0ae82482": {
+      "sourceSha256": "ae1a90cd931e8475e3b334f91f6c39d3ee88ae1217dd0126291f0515de612be2",
+      "text": "নমুনা অন্তরাল",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.6404df5281f02a5d82": {
+      "sourceSha256": "27f542abef532f7a57e84038af2acdbb17850e40e5147bdfe3c9fcc5f09895e0",
+      "text": "একটি ছোট প্রকল্প সম্পূর্ণ করুন এবং এর যোগাযোগ সম্পর্কে নির্দিষ্ট প্রতিক্রিয়া জিজ্ঞাসা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.661b414009c7cff1a4": {
+      "sourceSha256": "ce49b32ba2da7fc1c2922590d1788ddd77b97f5c3b40ce48a24e1ea57a225239",
+      "text": "লেটার ভ্যালু",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.67688e8aedba9f054b": {
+      "sourceSha256": "5405ae83852721f6c1c438c48e1781fcb87c6c11d5aa3eb7bdab7462d36528a8",
+      "text": "প্রমাণ, সময় এবং খরচ ব্যবহার করে পরামর্শদাতা বা কোর্সের তুলনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.681ca798857ab169e4": {
+      "sourceSha256": "e2bb44976a9a237c12124c1a594793f1f6265d2374fe66c16f7b472b1b706a46",
+      "text": "সিদ্ধান্ত দ্বারা প্রভাবিত প্রত্যেকের সাথে বাড়ির দায়িত্বগুলি নিয়ে একমত হন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.6b25f2203710d21dd1": {
+      "sourceSha256": "49296e48dfd914d4da039e39afb8874a666692b4a1ea94daba7f98e1e4cf5c19",
+      "text": "কনভেনশনটি 11, 22 এবং 33 সংরক্ষণ করে। তারিখের সংখ্যাগুলি নাগরিক তারিখ থেকে নেওয়া হয়, অন্য সময় অঞ্চলে রূপান্তরিত হয় না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.6c3ae0e58d7b2adabb": {
+      "sourceSha256": "6d3f455115f882030bfc32cd8169571a9dab8d1122ad3c1b16300d23fd816fd2",
+      "text": "বিশ্রাম ও ব্যয়",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.6f5819c31640b13f79": {
+      "sourceSha256": "8ccf2f9e9cc41e7ad5bfd121bd355453c7b19d4f5b9c3df99d11fa90f6d05af3",
+      "text": "দ্বৈততা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.74c6141976e3cea37d": {
+      "sourceSha256": "c8faf5f0e5a837334e5a43c5e33c10c30d27fe17544240d91eed31dd7e1a119c",
+      "text": "এটি পর্যবেক্ষণের মধ্যে একটি পরিবর্তনকে বন্ধনী করে, একটি সঠিক ইভেন্টের তারিখ নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.76579d2e4cd63e4434": {
+      "sourceSha256": "b06029392cc26d85e048200a3714ae7655f78c6320f22fbec241c09ddbfc428c",
+      "text": "প্রতিটি তালিকাভুক্ত উৎস ঘর একটি ভিন্ন শাসক গন্তব্য আছে:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.7660f25bb02bba9715": {
+      "sourceSha256": "63c447888a0aab73d4c79c156c37fcb9032f2f1a05f9f3ae18e742934a588c9f",
+      "text": "ভাগ করা বাধ্যবাধকতা তালিকাভুক্ত করুন এবং একটি ব্যবহারিক জরুরী পরিকল্পনা প্রস্তুত করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.7d47a3dffb128fb606": {
+      "sourceSha256": "2b8589fcfcd770884a9bf6cee2495e3a3f6a93c6f366a703454ac750cb0cc79c",
+      "text": "চলনযোগ্য",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.7da85fabf18a829cd7": {
+      "sourceSha256": "26a0169404089b27a273dd695273aeeab59c91cadc5cc4a9d85424c3fd688edd",
+      "text": "কনসোনান্ট (Y সহ):",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.7e6f5fbd6c70b72569": {
+      "sourceSha256": "6fe51044db2449619f7784a18ab7f90b632ff2854f0b7945c495f697476ade48",
+      "text": "কর্মজীবন ও দায়বদ্ধতা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.7e784a0531f701c439": {
+      "sourceSha256": "fed6591c51fb6b13b8fdff58293947468b6fb3bc19ec04c43493c8c1683575c2",
+      "text": "গোপনীয়তা, আরাম এবং সম্মতি নিয়ে আলোচনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.7efb5a700d6efb1eeb": {
+      "sourceSha256": "c4d86db6d75de43b9c7cecb04d2982c55bbe21e6455b2fe9c55fccfbe6ec4e51",
+      "text": "ছয়টি হাউস সেট: 1, 2, 4, 7, 8, 12।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.7f9c0c77a0f447d5fe": {
+      "sourceSha256": "97b27e006e981fdd5f64f990027da6ee0373f953c879073caea90db2354177dd",
+      "text": "বাড়ি ও সুরক্ষা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.88b353baa48c302c8f": {
+      "sourceSha256": "cc9611a32d7a96e0bd9ca71342f54c638d8db6ca01fd64a92eed1a3bac0bf6bd",
+      "text": "সর্বশেষ নমুনায় চাঁদের তুলনামূলক রেফারেন্স:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.8a1736f1c90daf0fd7": {
+      "sourceSha256": "1eb3c4a788d9d66909cc764d7ff4ac57e9de9a6ebc7b813adfbd68acf85f67c6",
+      "text": "স্কোর একটি ঐতিহ্যগত নিয়ম বর্ণনা করে। এটি সম্পর্কের সাফল্য, স্বাস্থ্য বা একজন ব্যক্তির মূল্য নির্ধারণ করে না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.8bb69d513bc9ce70ff": {
+      "sourceSha256": "744bba449301a9ff07232f4d38f3f6c48d849a987c13c5defe1659ccdb39f824",
+      "text": "সংযুক্ত বিষয়",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.8e0f28657a23446be6": {
+      "sourceSha256": "dac6afc17f1f7316689b790f4e7f0c7a71475b00f22a0d68a8454ee83e359897",
+      "text": "প্র্যাকটিক্যাল রিফ্লেক্সন:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.908dfa99ec63f7a4e5": {
+      "sourceSha256": "d7852cd0d2453e8c9b71b61cad6423697997b1e518b5de2493111524e294fa6c",
+      "text": "রেখা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.910eebd2874dbe844b": {
+      "sourceSha256": "107e69510c15de1b8d94d504d6eb0667ceb6c9eb278c849de34de6af70319191",
+      "text": "টেবিলগুলি প্রথম এবং শেষ নমুনার মধ্যে অবস্থানগুলি দেখায়। সঠিক প্রবেশ এবং স্টেশন সময়গুলি পৃথক গণনার প্রয়োজন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.99a94751ee40ee1c27": {
+      "sourceSha256": "e798a76b0f5181fd068de4c74d25090b6cf5433adad94357937fd43523aede95",
+      "text": "প্র্যাকটিক্যাল চেক:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.a31e84283a5aa8c77c": {
+      "sourceSha256": "1b25798c4cb63d8fb7317f94b8b17310532415a53d9a4e245f521eee1e88c29b",
+      "text": "অধ্যয়ন ও সৃজনশীলতা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.a4de02e5fe1092e67a": {
+      "sourceSha256": "0264717d02a35e743b906d8321e083e4d949e8200809ff5f6ec55bc5cfc1d842",
+      "text": "নাটাল অধিবাসীদের:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.a98d20dccd866c1c2d": {
+      "sourceSha256": "62437a5c7a78cedd8c60f9ea0b6d06ccb4c88561f70e00a032e001322ed28733",
+      "text": "দুই ব্যক্তির জন্মসূত্রের রেফারেন্স মানচিত্র",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.aa89ad9990db05cc69": {
+      "sourceSha256": "9e675d48f5e3f3b4d156dc947a3173ecc5c70ffa8fddec1df8f95ba5e17aee8e",
+      "text": "বিদ্যমান মূল্যায়ন দ্বারা ব্যবহৃত একই বন্ধ-আর্ক জ্যামিতি ডিগ্রীতে দেখানো হয়। সঠিক সীমান্ত যোগাযোগ কনভেনশন নির্ভর। এটি দুর্ভাগ্যের পূর্বাভাস নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.ad368ce4f993f03e3e": {
+      "sourceSha256": "35eb81c53839d53cc511fd76b24a149ea818984aa74701e71db42390cde4c4f9",
+      "text": "গণনা করা রেফারেন্স হাউস সেটটির অন্তর্গত নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.ae83b7e817b711cc60": {
+      "sourceSha256": "366f4eafcf20397f760806773dee5ebf4eda8a82c3789cc4d072d12b56f16a3f",
+      "text": "নোডাল অর্ধবৃত্তের জ্যামিতি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.af8945527716792aac": {
+      "sourceSha256": "955ef579e6d0de0e42429ed741235badbc9e47d65c393fde83dbec535c720c80",
+      "text": "একটি পরিমাপযোগ্য ডেলিভারি সেট করুন এবং ক্যারিয়ার সিদ্ধান্ত নেওয়ার আগে প্রতিক্রিয়া জিজ্ঞাসা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.b250040c26dc7d6bdf": {
+      "sourceSha256": "1f3ebdb5f21354ba4a28c3971043b5d640e9c6ae5724f13cdbde48ca8ca37427",
+      "text": "সম্পদ ও পারিবারিক মূল্যবোধ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.bc31e43b35c2376172": {
+      "sourceSha256": "3ed47957606ac8b8e043f1f67297ad6d2c943958fde1fe10429ea96987a45d1d",
+      "text": "প্রকৃত রুটিন এবং সহায়তা প্রয়োজনের তুলনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.c66a2dd84d1fb62ba1": {
+      "sourceSha256": "f01becf8bd60d2b3872ce97b567063578d2b96b876b365a12401ac7e208adbd4",
+      "text": "ব্যক্তি 1:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.c7b64aaff945a6dc1e": {
+      "sourceSha256": "69bfd034216a152b0a00f4cb364f8a090b0e2746c3bd1e9b8cb4c4cc8895ec25",
+      "text": "এগুলি কোণীয় স্থানাঙ্ক, শক্তি বা বিপদের স্কোর নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.cade37d0b61855049d": {
+      "sourceSha256": "cf74ada58430af3a3cbbe7f042ed9d48e8451241e112e6545fded900f9689234",
+      "text": "স্বায়ত্তশাসন এবং ভাগ করা সিদ্ধান্ত নিয়ে আলোচনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.cb33a68c19e7b6445b": {
+      "sourceSha256": "612e9f3e5fb3f15f3a3217a1e541686427b102140515b867341685f1cb9475c8",
+      "text": "সকল অক্ষর:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.cdec4d9cb32f87233c": {
+      "sourceSha256": "cc7768e95327ed6c32908e7ca367e4f58cfe81d3336b8c3cf6dea4fdaecdfa94",
+      "text": "মোট ঘটনার সংখ্যা:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.d3a884fa6b98676fdb": {
+      "sourceSha256": "a38897c3361780a7a42e084a080c6d3891e6996ddfa62d03bfc13185e727bb2f",
+      "text": "স্থান নির্ধারণকে সম্পর্কের সিদ্ধান্ত হিসাবে ব্যাখ্যা করবেন না; প্রকৃত আচরণ, সম্মতি এবং মূল্যবোধ নিয়ে আলোচনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.d3b11328acb88a35f1": {
+      "sourceSha256": "f115b986a0d74f2f00f69c741b5caa5a0af4c6e81f6f1d834bbc98f172865a2f",
+      "text": "অংশীদারিত্ব এবং সম্মতি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.da8dd5641b2b942f4e": {
+      "sourceSha256": "08375d6d116351eb7f9474bf7e4d9106880d514774571ec5be044b7d40e31edc",
+      "text": "কাজের রুটিন এবং বাধ্যবাধকতা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.dd69b86794afca2f08": {
+      "sourceSha256": "cad4169edcdda409b23dc3c9ba24635d874239ed4a09608af63bc71e5617a2c2",
+      "text": "D1 এবং D9 আলাদাভাবে পড়ুন। এটি একটি সম্পূর্ণ গ্রহের শক্তি মূল্যায়ন নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.e0dc8cc3283cd3a23f": {
+      "sourceSha256": "a0be2134a60d185b6495a9d6f444956bece9cf9508cb47773f9f4f49ee70ebd4",
+      "text": "মূল্যবোধ এবং পরামর্শদাতা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.ebacb21b983da6a26e": {
+      "sourceSha256": "c2109690e446f91e0ca261bb23b3fa917c64449dc0ad6ff1f6c9f68058825c9d",
+      "text": "একটি অভ্যাস নির্ধারণ করুন এবং সাপ্তাহিকভাবে অগ্রগতি পরিমাপ করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.f05e7e0284fc9300f7": {
+      "sourceSha256": "ab1a05714a7a7239729dbe28b8b4c30ab7106871e6e9fc43773c0567b3791efb",
+      "text": "গণনা করা অবস্থান:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.f1451fd5556e1f8e84": {
+      "sourceSha256": "85d2b8643c9c2a98472f1edf28610f4f535976a9e22ee16c430a71dd8f68c339",
+      "text": "রাহু থেকে সামনের দূরত্ব:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.f59decd77e7a64aac3": {
+      "sourceSha256": "448dea400b6cca097cb84e40e24de491dd45ab58648d991c327549bee530acee",
+      "text": "সহযোগিতা ও লক্ষ্য",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.f68fb0b505cec110a9": {
+      "sourceSha256": "e4cb81b75041a295a808f1e3ba6af1e21a4fa8b170b468f4ee7f156d3c493e0c",
+      "text": "পৃথক গ্রহ গণনা এবং প্রসঙ্গ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.f7d5393d6270e95360": {
+      "sourceSha256": "1edae1e52ad6c5f6c4a72eeee42a19f5e0e4e64afa0fe8b6c08be43f5dd53002",
+      "text": "আপনার সংখ্যাগত ফলাফল পুনরুত্পাদন করুন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.fad0accfe7be699cf8": {
+      "sourceSha256": "57ae1067a3a08131e2dde3b2a123bbda14943250008b9a1416b15b46872a4c21",
+      "text": "আটটি বিষয়: শ্রদ্ধাশীল আলোচনা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.fe46fbed34e366b868": {
+      "sourceSha256": "dc937b59892604f5a86ac96936cd7ff09e25f18ae6b758e8014a24c7fa039e91",
+      "text": "কোনটিই নয়",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-display.label.067f1cae5254d7ce6c": {
+      "sourceSha256": "c93b71511ab64d513759b92df73710e68b453a8dccb513d22c5480b73591810c",
+      "text": "সাতটি শাস্ত্রীয় গ্রহ রাহু-কেতু অর্ধচক্রের মধ্যে রয়েছে, যার মধ্যে এর সীমান্ত পয়েন্টগুলিও রয়েছে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-display.label.18b3706aa83ed69843": {
+      "sourceSha256": "771e6d1c9d7ddc431acdf94603b193d024720b4b5ded7e1aec1fa2c8b82239ef",
+      "text": "এই জ্যামিতি ক্ষতির পূর্বাভাস দেয় না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-display.label.1e5772f4e6d49f411f": {
+      "sourceSha256": "dba7acad3c67bf9e7e197bc82d008a3a2a29bf8846cd8c8d404f8ecaa3c653c6",
+      "text": "ছয়টি ঘর নিয়ম: 1, 2, 4, 7, 8, 12। ম্যাচঃ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-display.label.27c5fc8d05b0cee951.3e551b08a7ec1b60": {
+      "sourceSha256": "596701ed557b9fe413efc19c196e1c73a3cec0a9bd5cecc2ab44e42c61dc28d4",
+      "text": "থেকে {arg0}",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-display.label.2995477790279760c4": {
+      "sourceSha256": "74e530bf6a4de218d01ff90b64e03cbd34c76454fe355195cb23b068af1ed45c",
+      "text": "এই নিয়মের মূল্যায়নের জন্য তিনটি বৈধ রেফারেন্স হাউস প্রয়োজন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-display.label.895810d639bf25015f": {
+      "sourceSha256": "80147434a48b0f780148b60910bc442c21004dbbb208fa4ac77755834fab9132",
+      "text": "নিয়মের মিল:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-display.label.937b5ac0bc491831fd": {
+      "sourceSha256": "1502842bd77837e5c46c7fcaedb9a9ff186b5031e10f52ed667b6db6e4ba30f3",
+      "text": "মঙ্গল গ্রহের ঘর:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-display.label.99e10cd31163669c86": {
+      "sourceSha256": "dc937b59892604f5a86ac96936cd7ff09e25f18ae6b758e8014a24c7fa039e91",
+      "text": "কোনটিই নয়",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-display.label.d26bb01ffa93de453a": {
+      "sourceSha256": "5c788484c339934bfb37bf29243d8d831d5402737d2082105147e725163c2bdb",
+      "text": "নিয়ম মিলানো হয়েছে",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-display.label.d87dd17ff2b1e7a100": {
+      "sourceSha256": "aecec9f2560c267ac277a27cb81506fc60ad7ca7bdfa726ef46bebd9628be608",
+      "text": "নিয়ম ফলাফল এবং রেফারেন্স হাউস একমত নয়; গণনার পুনর্বিবেচনার প্রয়োজন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-display.label.f0608a821621258baa": {
+      "sourceSha256": "b008b5ec6a9a17c98d572dc98933e8d8a898658aa7d4a4226a50591b9ee67866",
+      "text": "নিয়ম মেলেনি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-display.label.fc5c6aaca682c51be7": {
+      "sourceSha256": "9ca68800099c05b354cad3cfea63f0406d18f198e648996be08ce7432ebebe0a",
+      "text": "এই গণনা গুরুতরতা পরিমাপ করে না বা বিবাহের ফলাফল পূর্বাভাস দেয় না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.02abce0b397fa386cd.0440b062e131a512": {
+      "sourceSha256": "6ab32fb6b247bc5230e4fc79c44659ccab2e768854dc6402d7fbfe14d7c5376a",
+      "text": "এই ঘরে কোনও জন্ম গ্রহ নেই। এর ঐতিহ্যবাহী শাসক, {arg0}, ঘরটি {arg1} দখল করে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.0a2b7265a0488366b5": {
+      "sourceSha256": "b5c9a8ca3e51809d639c542a4a6cbc1b4fa68afb8d187cded9f4aaadde25063b",
+      "text": "বাড়ি ও ভিত্তি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.0d170bf6fa6f2fa289": {
+      "sourceSha256": "ab4955ba182a79ecc39c1bf45722ec845fdd448adca43d7b08b543ee7b024856",
+      "text": "02 / ভারসাম্য থিম",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.0dbc3de43a3e0a4d99": {
+      "sourceSha256": "0e30f07af06804515511b6099e9f929825df9275db0803b7808e14a7f1adc69b",
+      "text": "একটি ক্র্যাফটকে ধারাবাহিকভাবে অনুশীলন করুন এবং যোগাযোগ সম্পর্কে প্রতিক্রিয়া জিজ্ঞাসা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.17ad3f2e09f9980a31": {
+      "sourceSha256": "a0be2134a60d185b6495a9d6f444956bece9cf9508cb47773f9f4f49ee70ebd4",
+      "text": "মূল্যবোধ এবং পরামর্শদাতা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.17c6007f6d40612629": {
+      "sourceSha256": "b2a765cedddb32cb2921141f3d506ffc3f005438a22ede21780e403d509245f3",
+      "text": "পারস্পরিক, গঠনমূলক সম্পর্ক এবং পরিমাপযোগ্য লক্ষ্যে সময় বিনিয়োগ করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.198bb35cde3ae5468a": {
+      "sourceSha256": "9da7fc582e8990aa16724917c3bc3308f4a1f65db291dd3cdae7bacdaecd42e8",
+      "text": "চার্ট এই বিশেষ প্রশ্নের একটি একক নির্ভরযোগ্য উত্তর সনাক্ত করতে পারে না। এই পণ্য থেকে একটি সম্পর্কিত প্রতিফলন অনুসরণ করে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.27f43b9830c04f7513": {
+      "sourceSha256": "9ae44b1f3fa5065421c3bf09a79cbcc75dcc3083a013fb673d95c122d000b459",
+      "text": "প্রত্যাশা, সম্মতি এবং পারস্পরিক দায়িত্ব নিয়ে আলোচনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.2b4b122261627b655e.53c3234ee3493afc": {
+      "sourceSha256": "f95fdf0fa2d78ea0c4a6abc55676c1190967af0415fac17cd64de53ac929861b",
+      "text": "আপনার প্রশ্নটি এই প্রতিবেদনে ঘর {arg0} এর সাথে সংযুক্ত।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.2c8e8f2190647eba7b.5b6809ee0ff89c20": {
+      "sourceSha256": "2da3c1c4f002e611244a82600f5d340bfa97ea1544aeafd66d7782ac272d0c19",
+      "text": "এই পঠনটি ঘর {arg0}, {arg1} দিয়ে শুরু হয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.31fb30a65925e2364a": {
+      "sourceSha256": "82c0e8c1d1d5775c98d807a8e3422c2e3b09d431e8f4508845b632a4f2181dff",
+      "text": "অংশীদারিত্ব",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.42178fdacdb738bd57": {
+      "sourceSha256": "80e475953bfe9a1fc8b1a491aa260571490a24dfb7493edcc1c0ea0e7d8399eb",
+      "text": "পরিবর্তন এবং স্থিতিস্থাপকতা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.4290829528d308039a.200e0756c38e4431": {
+      "sourceSha256": "a6f22b92c808a794203abfa23ea5492c48c232b6a24d5e2c1f7fce45e35e140d",
+      "text": "হাউস {arg0}, {arg1}: {arg2}।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.42aef40306f7a13fec.1bfdb39dc02ca5c4": {
+      "sourceSha256": "b5af7934b2cbcaccbbe6ddeb9174bff07da9e8546d87403af6aedc050e383a8e",
+      "text": "ঘর {arg0}, {arg1}: এর শাসক {arg2} ঘর {arg3} দখল করে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.475ca5e12f7ab00c28": {
+      "sourceSha256": "36d75fc1316e0925b11de0815b7fea7cfd5abade0bb548657b4164d650de170b",
+      "text": "কাজ এবং রুটিন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.491e0f36130a14116c": {
+      "sourceSha256": "48d38c24554ae75d725dcec32a29403401fe99fd40dd2004e22155ebf96ad03a",
+      "text": "কেন্দ্রীয় থিম",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.507df6d2978ce0f99e": {
+      "sourceSha256": "a9ed5b31a5c302658e2649d2fb43f2009a391e26f7249368d6bde893d14056c2",
+      "text": "স্বয়ং এবং শিক্ষা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.53e275c8ce6540cb36": {
+      "sourceSha256": "7b4a6664f40413cff7427d31775cc2f9b62a1aff65ee4092fd03d78e812cdb5d",
+      "text": "পরামর্শ ও নীতিমালা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.658341df41ab803be9": {
+      "sourceSha256": "0d22fe2dcc5f514d84e9d9ccff183281018ca4852ca91eba3597437a9645ae14",
+      "text": "বিশ্রাম এবং প্রতিফলন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.6ac03d34416f71235b.68ae8f1cbd681f34": {
+      "sourceSha256": "f802100dba0ea0349e70e97406a4cb649fadfdb356ba25e46134b5e36fdd5978",
+      "text": "{arg0} এর ঐতিহ্যবাহী শাসক, {arg1}, হাউসে রয়েছে {arg2} ({arg3}) ।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.6f3ba18db7c8859866": {
+      "sourceSha256": "5aa5744f1a0525d3e2bf16d275876b995afdb461062ffde7f65a7c80ef87cfb5",
+      "text": "একটি শেখার লক্ষ্য এবং এটিকে সমর্থন করে এমন রুটিনগুলি পর্যালোচনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.70973ea6e4f3b2d81b": {
+      "sourceSha256": "5603e713dbf9f6f9c5ae6b6379eef1fc2fc5b03c1702b514e3330d01942fdd36",
+      "text": "এই ঐতিহ্যগত থিমটি কি ফিট করে তা পরীক্ষা করার জন্য আপনার নিজের অভিজ্ঞতা থেকে একটি পর্যবেক্ষণযোগ্য উদাহরণ ব্যবহার করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.74c0b3d4ab3b6e7bd4": {
+      "sourceSha256": "a010b1e5140df0ac96016513a090f6f689ce8f9400c8e75d826e939637bd14c7",
+      "text": "নতুন প্রতিশ্রুতিগুলিকে স্থিতিশীল ঘরের রুটিনের সাথে ভারসাম্য বজায় রাখুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.7973cad42a0559d593": {
+      "sourceSha256": "17c293e48251b24216c5fecc3a03bad85c7adb70fda685ab5cf37c8fdbddf3b0",
+      "text": "অনুশাসন এবং ধৈর্যশীল অনুশীলন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.897c5a1bc0c06d395f": {
+      "sourceSha256": "f07e7f4d501de0f94361070839ac03b8e0dc63d9c9701c8372cec09c2b8732d3",
+      "text": "সরলতা এবং প্রতিফলন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.8a2eee70d87ce18e4a.6bc5fc211f06b0f7": {
+      "sourceSha256": "f5acf86043da9d695f5c18c54b67c3775c11d40bfd7d6504d700279dbafad702",
+      "text": "জন্ম {arg0} {arg1}, ঘর {arg2} হয়। ঐতিহ্যগতভাবে এটি {arg3}কে {arg4} এর থিমের মধ্যে নিয়ে আসে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.8dfd913392b27add96": {
+      "sourceSha256": "ebbf29df92110b93882535356b099d2e4de1e9d2d0de58dc6f0f5025305b84cf",
+      "text": "01 / প্রাথমিক ফোকাস",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.8ed6edf3ceeced4da9": {
+      "sourceSha256": "612f258032740b8de28fd8ebe7fcf098f9df85cf2d1ee212d5eec310b117d1bb",
+      "text": "একটি পরিমাপযোগ্য পেশাদার ডেলিভারি মাধ্যমে অগ্রগতি দৃশ্যমান করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.92fdf130866cbca603": {
+      "sourceSha256": "3afa7b6e805d4074844bca3d592ef6394cb308140d9c378a26d34663794abafd",
+      "text": "উদ্যোগ এবং দ্বন্দ্ব ব্যবস্থাপনা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.95a46cb20b06aa71c2": {
+      "sourceSha256": "5bf3e53b54c8bd84cbef00f92511a59b7427c6c666fe772ecfdffc4d1daf228c",
+      "text": "উচ্চাকাঙ্ক্ষা এবং নতুন অভিজ্ঞতা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.9785a2cfa3dccdad52.bc981c3808b673d6": {
+      "sourceSha256": "8d73b3d5ad7db7a95f12d5287eb53a264c881ac7620773da297a2d6fd947bd01",
+      "text": "আপনার প্রশ্নটি {arg0} সম্পর্কিত। এই প্রতিবেদনটি {arg1} এর উপর ফোকাস করে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.9a74c0cc6c10caaa11": {
+      "sourceSha256": "1b25798c4cb63d8fb7317f94b8b17310532415a53d9a4e245f521eee1e88c29b",
+      "text": "অধ্যয়ন ও সৃজনশীলতা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.9fd922777f17333f6b": {
+      "sourceSha256": "ff3a6731a764e5cd876aada4135ce3c721bda4ccad735f611c2d248f0d8194cc",
+      "text": "শিক্ষা ও যোগাযোগ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.a115817d3f7dbfe1e8": {
+      "sourceSha256": "7868000115c12ef97bf300a8a954ffed3a23f61b714a4b4cf327ba4b66b310a3",
+      "text": "মানসিক চাহিদা এবং অগ্রাধিকার পরিবর্তন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.b5524a35f111ac0216.2b7703003c3995ac": {
+      "sourceSha256": "a54f51bb9117013017ca0fb3df5bc59c986185fedaef89ab75279611f1757e9f",
+      "text": "কোন প্রশ্ন জমা দেওয়া হয়নি। আপনি {arg0}-এর প্রতিফলন দিয়ে শুরু করতে পারেন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.c6a05a9a87a564e434": {
+      "sourceSha256": "34913837c05e59f19c5cda87e0eb8e1a53d6d092b3f51211b98472f1457e0ed5",
+      "text": "নেতৃত্ব ও দায়বদ্ধতা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.d24fa97f84454e4cac": {
+      "sourceSha256": "b986556d3f56b1609f1bd7c522c5ab69c4ca0f9da1d8b045fd3d935d39a20f88",
+      "text": "এমন একজন পরামর্শদাতা বা কোর্স বেছে নিন যা আপনার মূল্যবোধকে প্রতিফলিত করে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.d38d07c4c9a1f682f3": {
+      "sourceSha256": "0595dcd219602b826d86207bce34cd29b203337faabad43a629de2dc083a3266",
+      "text": "বক্তৃতা ও সম্পদ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.d57c09d410047d73cf": {
+      "sourceSha256": "f499ec670c8d721a1be4229367ab5c4b3709d1fe16cf4cb6de5ff1bbb8d7ecd7",
+      "text": "অন্য একটি যোগ করার আগে একটি শেখার বা সৃজনশীল প্রকল্প সম্পূর্ণ করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.d85f60c554de14a9d0": {
+      "sourceSha256": "d3ce185553dc2ee2cdb5c2a4b1f7c6783e16b64be053afd2dfcc01f5e9e7d679",
+      "text": "দক্ষতা এবং প্রকাশ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.e0730c30ac56823243": {
+      "sourceSha256": "e1a861fbfcf8e226eb2e5b7ad5a3a2a826aa4376e2e14a1b39802459a2a61cee",
+      "text": "নেটওয়ার্ক এবং লক্ষ্য",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.e4f4638abfdae63f32": {
+      "sourceSha256": "837e90b10131e69b56cd648cb37953c2a80a17e5544f17cc26e1ebabd7637c01",
+      "text": "কর্মজীবন ও উদ্দেশ্য",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.f185066625b4612916": {
+      "sourceSha256": "b0e4ea7785407ebcab45590eda44a784b73ad5ff303ef6cc726cd442d33baa70",
+      "text": "আপনার বক্তৃতা, ব্যয় এবং আপনার দক্ষতার ব্যবহার পর্যালোচনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.f5f891d387aa856071": {
+      "sourceSha256": "b3e7edc13342165ee79b7dc562dfa0ebfaa46f1c718fe289eba00bb58226ae73",
+      "text": "চেকলিস্ট, পরিচালনাযোগ্য ওয়ার্কলোড এবং নিয়মিত বিরতি ব্যবহার করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.f62c6cc13fe1f88d39": {
+      "sourceSha256": "d38e7e4e52e7114f0933a9846c29ff2bdc18a4d1cc7d64e40bd4f887b6cfaf1e",
+      "text": "কোন জন্ম গ্রহ রেকর্ড করা হয় নি; ঘর প্রাসঙ্গিক রয়ে যায়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.f7216ade287b741326": {
+      "sourceSha256": "43b7468dcef86126d346e2cb2c559af09d517c42e9460369258a4829bd152514",
+      "text": "আপনার প্রশ্ন / প্রতিফলন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.fbbbd379a30a2661f4.fbe9bdb408f0e6d5": {
+      "sourceSha256": "31495d1cfbe4d9ca3b939b553dd24637af8554d1aa7e6d862653e01e8f0f6297",
+      "text": "হাউস {arg0}: {arg1}।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.ff6524a591c4955e40": {
+      "sourceSha256": "646de6a231b58688b36cd97d5cb3a452c43da9947e47e99c3980245f3af57c0a",
+      "text": "সম্পর্ক এবং সৃজনশীল প্রকাশ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.00592608c3a1c90c1b": {
+      "sourceSha256": "ffa8c158b88b3c8938751cefa21c1bca513f106f75457f663c0d11cd16f798f5",
+      "text": "ব্যক্তিগত জন্মের বিবরণ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.02490c84f61d4910c0": {
+      "sourceSha256": "0fb79f05cfe5232c918e592f623be81dfad26c5cfc86c4dbbd81a7b17b154d6b",
+      "text": "রেফারেন্স রেকর্ড সঠিক জন্ম মুহূর্ত এবং নির্বাচিত গণনার কনভেনশনগুলি ব্যাখ্যা থেকে পৃথক রাখে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.02729b911bdfc20325": {
+      "sourceSha256": "9f35b45c7972ae8ac2a4d78f71ef793ad8c0ffdf4e9de9e28695b9ab1c7bf231",
+      "text": "নিয়ম-ভিত্তিক সূচক এবং জন্ম পঞ্চাঙ্গ; দুর্ভাগ্যের কোন পূর্বাভাস নেই।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.04a05b623a2d9843df": {
+      "sourceSha256": "5a2a1432c60455a2525437971ecbee3bcbbf0ecd7f6bdd755b709f08d9e227a4",
+      "text": "ক্যালেন্ডার চক্র",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.0984c407d72533beb1": {
+      "sourceSha256": "c5c746ad6c302f5df6ef7fba756dc6c3740af75dad1f63e5357f679ba0a9171f",
+      "text": "প্রকৃত ইনপুট বা গণনা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.17889ecb744e8caead": {
+      "sourceSha256": "e4b69824e514b8e0a95953ed6a1deacf6fbb8a5f00ae9d14de775f9f0939b7b8",
+      "text": "চাঁদ থেকে",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.1bbd8cc1a0216bd9da": {
+      "sourceSha256": "d55c731e5a6fd2b4cc0b87d8ba07914ff7c89c5cef4d731bfff1de5e5089f2c3",
+      "text": "ঐতিহ্যগত ব্যাখ্যা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.1dd530d7448d284fd5": {
+      "sourceSha256": "e49bbf91d42609bf5567df10c5752788c085ee54697d8a3670bc2b5c92309302",
+      "text": "আপনার স্থানগুলি প্রতিফলনের জন্য কী পরামর্শ দেয়",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.1fddf32a28ba8786cb": {
+      "sourceSha256": "2dcd4e8c8fc963be393e01644262526245daaf9b8adf9766bdce79a3bae612ca",
+      "text": "এক নজরে আপনার চার্ট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.2014fe9435f909b733": {
+      "sourceSha256": "88ac46da843e864c7c791e43eb1c5bb7d5fcf9d8952c2c6ac89b931ad3eacdce",
+      "text": "তুলনা পদ্ধতি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.21d6cf5d58c73e8e37": {
+      "sourceSha256": "fb13760dd3d458d7e092df56ef1ab9be426109b3e4b80531248e2faa83176199",
+      "text": "সময়কে প্রতিফলন কাঠামো হিসেবে ব্যবহার করুন। প্রকৃত সিদ্ধান্ত প্রমাণ এবং পরিস্থিতির উপর নির্ভর করে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.24d8cab6183fc339b9": {
+      "sourceSha256": "38d68385122815a01def3ea5d4dac4675b57185210cdfe554b33c88369b68784",
+      "text": "অর্থ এবং প্রতিফলন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.256e457bc9125ad040": {
+      "sourceSha256": "9d74a40464f9dd20a19fe99b898be923b61d98c14f12177c455d9de051ced8c4",
+      "text": "আপনার জমা দেওয়া প্রশ্ন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.29662e0dde7459fa1b": {
+      "sourceSha256": "00f01cf40b9fa4bc358a07124fda4cd8035919a889de8011debfd8e55355e54b",
+      "text": "জন্মের তথ্য এবং গণনার পদ্ধতি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.2c020da6991730985c": {
+      "sourceSha256": "d83e4ac13509027ee5959dd3e3e6830082c23a2eaa5ab7fd5c4199f0e39fb04e",
+      "text": "ব্যক্তিগত রিপোর্ট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.2e930eb0f1730ea90c": {
+      "sourceSha256": "db95264e3524a9b73057a5617e161cc098a3c3b4741683c1507c299fc9e2997b",
+      "text": "বর্তমান সংখ্যাসমূহ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.30e3d9cdd49ba43825": {
+      "sourceSha256": "2054b6bc5a485f1f6c609d6005d52729abf08fb7e3cbcfaf2b4b4763d646d7aa",
+      "text": "প্রতিফলন থিম",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.35c3edd201f670a6aa": {
+      "sourceSha256": "bd3f4c532b1bd84d5aa17bc45c016de774062c4beb8b92ac8a2502b45ca4fb62",
+      "text": "আপনার প্রোফাইল",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.3afe2da9163e2d5266": {
+      "sourceSha256": "0904f64c2859a58fc6a7d8f6398216333e61f04fbf1d023b90d24cd64c712497",
+      "text": "জ্যোতিষশাস্ত্র · সংখ্যাশাস্ত্র · ব্যক্তিগত অধ্যয়ন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.3b1723741065f79a5f": {
+      "sourceSha256": "46f2d21acc3705fe4ff9bbd23ad82957e6b273a0154c4edbdd7ce5ccac1942a0",
+      "text": "নিশ্চিত ইনপুট বা পদ্ধতি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.3b4103409544dd4e9a": {
+      "sourceSha256": "64d29ea26b0ecbf5797560ad9138191129bc826bdab0374045499f8b493b458d",
+      "text": "অন্তর্দৃষ্টিকে কর্মে পরিণত করুন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.3e5f1152c319757b58": {
+      "sourceSha256": "7106a6f901f18189b83a92fa15cc8f30c5c26dd9855497e18db013cbf9bcbe0d",
+      "text": "ডায়াগ্রামগুলি অভ্যন্তরীণ লাহিরি, পুরো-সাইন ইঞ্জিন থেকে গণনা করা হয়। কোন স্বাধীন ইফেমারিস সার্টিফিকেশন দাবি করা হয় না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.3ea4182d1732078dd0": {
+      "sourceSha256": "5164b245126a227b9aa5fc756eea3ae925029ace15f12c106d15d105cb26ede9",
+      "text": "জন্ম তারিখ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.4031ea435533952435": {
+      "sourceSha256": "a9abbc1c0d5fffb3625d5eb2409d28510d25e23dddb28362c3a1bb67f8154fdf",
+      "text": "চন্দ্র পদ্ধতি v2 ভারতীয় জ্যোতির্বিজ্ঞান ইফেমেরিস থেকে গড় লাহিরি উৎপত্তি ব্যবহার করে এবং ন্যূটেশনের জন্য চাঁদের দৃশ্যমান দ্রাঘিমাংশ সংশোধন করে। চন্দ্র গণনার জন্য গড় আয়ানামশাঃ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.4548430fe27476fd87": {
+      "sourceSha256": "5d0e8072a40384e7c6987c88377a6c474e8b883d6d97a73d9d4ecee9daeda0b9",
+      "text": "এর জন্য প্রস্তুতি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.4738408424b46bd01b": {
+      "sourceSha256": "5ea009c38615295b04aacd11d57bd3bbee04e291b80e0603c3daa2478261e6cd",
+      "text": "ব্যক্তি 2 / মঙ্গলিক",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.48cba10e5f8a289774": {
+      "sourceSha256": "72ab454c31ea4c92f2bb0c1284e84078124e66bfc7472a38734bdf0c365b476d",
+      "text": "প্রতিফলন পরিকল্পনা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.496df83cb418fc4e4b": {
+      "sourceSha256": "17bb016a403581a5815a92e0952f1c512c5668bf291fa399fa48512c3a0a8372",
+      "text": "নাম ও তারিখ গণনার পদ্ধতি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.5154eea204fac0af5e": {
+      "sourceSha256": "516ce979ebb02493e2d3ee0f8f655c28502ffd4c1ed56382b1feae71c1a75e7a",
+      "text": "আপনার নাম এবং জন্ম তারিখ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.5186d55e4f70e53a66": {
+      "sourceSha256": "fa9ab472e9a39336d590ea0200570286c753b986b1e1cd807ba84d45b19e8109",
+      "text": "কোন সক্রিয় সময়সীমা পাওয়া যায় না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.51cb12aa4b929629dc": {
+      "sourceSha256": "3768b5b12d4d3c542fc13cf3a452f293fd3d4ecc965cd59faeac7f74b89501e6",
+      "text": "অনুপস্থিত সংখ্যাগুলি ত্রুটি নয়। এটি একটি প্রতীকী ঐতিহ্য, দক্ষতার পরিমাপ নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.53aa7898807c6ff40b": {
+      "sourceSha256": "7bf2e2cc44e23b5bce1806deba188ac740dcd6e3e4ab83b68c35f3ad7ec9ec63",
+      "text": "বর্তমান মহাদশা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.57314f50d257b9ddf8": {
+      "sourceSha256": "cf7a521ce4f5f467853adae7be6506343a2283030f937c912d706f382681d204",
+      "text": "নিশ্চিত রোমান বানান",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.5944ec0d3240c9fd46": {
+      "sourceSha256": "a2561d08c8ebd69f973e5095b4e0b0bedb3b2ca36e1c677869e9308cabc7fd93",
+      "text": "মডেল স্টার্ট (UTC)",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.59c8f16ff3a360ea63": {
+      "sourceSha256": "15b9fa0d18c7f354a3b6ebc743693ce418fda3fc593c018925b1078d68e5904d",
+      "text": "ঐতিহ্যগত সামঞ্জস্যের স্কোর বিবাহ, সম্মতি বা ব্যক্তিগত মূল্য সম্পর্কে একটি সিদ্ধান্ত নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.5a57c181d36f9ae771": {
+      "sourceSha256": "218197693424e0154cefc0af31aed96c084b987e08136e91d5528ddbb5461e24",
+      "text": "থেকে শুরু করে",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.5dfcd9604c7f227898": {
+      "sourceSha256": "dd066ec1bf1d4485d3597f93a32c2f64b88ccdb6c555428ac4af3d17bf691cc2",
+      "text": "প্যারামিটার",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.637db35e024494ef31": {
+      "sourceSha256": "c0b8967590ed12b61336fc714f3232af13804dc448a690f9e02ebc559d52da9d",
+      "text": "আনুমানিক জন্মের সময়গুলি ঘর এবং বিভাগীয় চার্টের ফলাফলগুলি পরিবর্তন করতে পারে। সরবরাহিত জন্ম অফসেট জন্মের মুহুর্তের জন্য ব্যবহৃত হয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.650fca7984ec2dc260": {
+      "sourceSha256": "69013d0ea547ef927507f13f1a86cd317d6e7bbe5d1b5464720f84f93a03d87a",
+      "text": "জন্ম পঞ্চাঙ্গ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.67dc775766698804b7": {
+      "sourceSha256": "e74258a56cb0e73107b29dcd182f4dc9271efd473ef5b57c93ac3c7d531066c7",
+      "text": "UTC জন্মের মুহূর্ত",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.70a6e7457e42ed3fe0": {
+      "sourceSha256": "e950b0a5a66f46447a478183da5cf012d0059b4be6e034bf339fd89a500bec7a",
+      "text": "বর্তমান নিয়ম অনুযায়ী কোন মূল্যায়িত যোগ চিহ্নিত করা হয় না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.728dcaf8fc5b55534c": {
+      "sourceSha256": "3124473d638cd5751105d6f16626218eb6a1fa2160db63baa276e143262e9ec9",
+      "text": "রয়্যাল সংস্করণ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.75654c18e60fffb695": {
+      "sourceSha256": "2c2ee8dbc8084abc60381e810a7a7b20c33f2b1fd5da4a25dfbc4128f9dc310a",
+      "text": "বিমশোতরী সময়কালগুলি গণনা করা সময়সীমা, ঘটনাগুলির প্রতিশ্রুতি নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.7eb58516595df75c60": {
+      "sourceSha256": "910b7f118d976514d0791fc9906d45f1c2023a921608624641ed21c68256b5a6",
+      "text": "মডেল শেষ (UTC)",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.7eea3de352641612c6": {
+      "sourceSha256": "87dcb37e20877a6194fd52ee22deb25e6671ddee86334f890684bd4085e2cfa7",
+      "text": "শেয়ার করা ব্যাখ্যা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.8c6feaea7f848de994": {
+      "sourceSha256": "c768b5c19a93d9a0a503a891cf2977012603488bebab4765ab6ab60c8669394c",
+      "text": "কাল্পনিক পূর্বরূপ - গ্রাহক রিপোর্ট নয়",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.8d78bb10ec21daad5f": {
+      "sourceSha256": "631329d161d75573f3834e07ca15cf913ce767485199d64d81bc2b8e6cb9f0b2",
+      "text": "খালি ঘরগুলি অর্থপূর্ণ থাকে; ঐতিহ্যবাহী চিহ্ন শাসন প্রসঙ্গ প্রদান করে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.8e27ec7eb518a1912a": {
+      "sourceSha256": "245feaf53bff22b78117addfe59bc23315d206fbb2f006bbebe1b34f7bf0aca7",
+      "text": "এই দশার তারিখগুলি গণনা করা জন্ম চাঁদ এবং একটি 365.2425-দিনের বছর ব্যবহার করে। একটি ভিন্ন চন্দ্রীয় ইফেমেরিস বা রেকর্ড করা জন্মের সময়ে পরিবর্তন একটি সময়ের সীমানা দিন দ্বারা সরানো যেতে পারে। UTC টাইমস্ট্যাম্পগুলি এই মডেলটি কীভাবে পুনরুত্পাদন করতে হয় তা দেখায়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.95bf1c89bc6610e443": {
+      "sourceSha256": "fe06674f9dbe5a3622a76f8479d172f4107c4c24e8940c8a2181fa0d9b771416",
+      "text": "নয়টি গ্রহ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.9eb5f4c415c2b06327": {
+      "sourceSha256": "dffbde88e123be5442b6dcd95ee6a45a5a76073f80566a3680f3a39e0ea64aaa",
+      "text": "প্রতীকগুলোকে কাজে লাগান",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.9f7737738a86901ae9": {
+      "sourceSha256": "8b304eb552bc787faea007e4010432c3a9ec8d1c3c0a934e154df43b0765aefb",
+      "text": "ব্যক্তি 1 / মঙ্গলিক",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.a2775b78257060a105": {
+      "sourceSha256": "616eee893a50b94967e8fba3e2fdf984feace72a05968639d2e5433b109c23e3",
+      "text": "বিকল্প ঐতিহ্যবাহী শব্দ:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.a2a9082ecfa0775c4f": {
+      "sourceSha256": "3372d1ec5334d2776ea4225e9caea4e5fade87ac9a0ac559cde930a39b8f5067",
+      "text": "উপস্থিত নেই",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.a4845c6f97deb72a95": {
+      "sourceSha256": "8ca344247c18317ebe13c11e1943cc39d955ce937100f53a8129768c9334819d",
+      "text": "মোশনের কথা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.a51f5aa5e3e03a13d3": {
+      "sourceSha256": "21a2a9510f478fc48de6c5f0b17cfbd37a1fa681e1667a21e3192c58f9ef89ed",
+      "text": "আয়ানামশা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.a597704c2da32a80a2": {
+      "sourceSha256": "5cc84bcb7eb0d3451ec427c26a0494453ea40a6be1bc839beff1f0544e863819",
+      "text": "উপ-অবধি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.ab911f367aff032150": {
+      "sourceSha256": "f8085a2db88d4bc712b6b44c7d08943c23453de2023cc9d184bf8014df8f575f",
+      "text": "সনাক্ত করা যোগ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.acc870b0e1fed3b546": {
+      "sourceSha256": "e7f244825f5acb7e4db5dbf0e32d2de2ae236b2d1e08562cebfefbd872002be3",
+      "text": "পূর্ণ মহাদশা ক্রম",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.aeeeeda29f8664ccb2": {
+      "sourceSha256": "c4e45ef441db830cc4661c8118cec376a41c748fefec2d9a3b3711e1e5d77a8c",
+      "text": "জন্মের সময় অবশিষ্ট মেজর-পিরিয়ড বছর:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.aeefde887bb733b29e": {
+      "sourceSha256": "6293604b8e17d084991e4f6ebb54b18ef6b96951bc14837fb82adb13253e5a06",
+      "text": "জন্ম UTC অফসেট (ঘন্টা)",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.b064bd3b59995e6476": {
+      "sourceSha256": "437aea62a5bd6ad4762e494c81b88532809a231477c82bdecf6fd6636908b7ab",
+      "text": "বিষয়বস্তু",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.b7b11c430622736549": {
+      "sourceSha256": "ef591363f87734ef5b5c7f1f89cdcac46fa39f3b23ffe742d6e285bb8a93ef18",
+      "text": "প্রতিফলন ক্ষেত্র:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.b921c8f18ee2042b2f": {
+      "sourceSha256": "842c008e97d5d13e54e0311cd98b4a5b3ae4453c86d9c13daec28a8347ef81f5",
+      "text": "আপনার সংখ্যাসূচক প্রোফাইল",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.bcb2618c6f34a102dc": {
+      "sourceSha256": "c57b244e990f754b502152a04071884e42fe9bc6a378a210b8dfe6eac593da9b",
+      "text": "ধাপ / গতি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.c1df8344e71b5ed9e1": {
+      "sourceSha256": "0a8de9c330f8b97853494cb5d4c43b7a0b69cfe2e32388b1910bd1d066230a58",
+      "text": "প্রোফাইল বিভাগে গ্রাহকের সম্পূর্ণ বিবরণ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.c87ca5882b37891bbe": {
+      "sourceSha256": "904b154d06119ff06e8fc15472dce6562c669474ca97a40e6a9cba6817101689",
+      "text": "মহাদশা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.c9bbd84fcd5bd632dc": {
+      "sourceSha256": "9692500b02a0779457a0d6daea146b2d633b5470622c2c4ce41a22da00131607",
+      "text": "জন্ম তারিখের সংখ্যা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.cb566a96dac202477d": {
+      "sourceSha256": "b26a4108241198c77e8141b00121b4a25c81ca73f8991aa53013c8701e89e33c",
+      "text": "কাল্পনিক পূর্বরূপ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.cc150778bd439dd1df": {
+      "sourceSha256": "3ccebb60ad9ed02ce407b39862f26f7df625668999078e2029b5004d867a468e",
+      "text": "নিয়ম ভিত্তি ও ব্যাখ্যা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.cd4b0f9ed7b27b35cf": {
+      "sourceSha256": "9ed501497c75f490beb2150dbe3ca109c2e8b666916f1774dab2f6b72fb47ccb",
+      "text": "H = জন্ম চাঁদ থেকে ঘর; R = বিপরীতমুখী; S = কাছাকাছি স্টেশন; ? = অনুপলব্ধ। গতি স্ন্যাপশটে অনুমান করা হয়, সঠিক স্টেশন পূর্বাভাস নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.ce7b8c5e3387e48d5a": {
+      "sourceSha256": "3516bce22a2e305de536009842dedc5bfadae28d884a76001fc72bc70545ae3e",
+      "text": "দোশার মূল্যায়ন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.d2f341561f676b6147": {
+      "sourceSha256": "15c7c7fa5789f78f192fcd88c40830d4746017a858d41fa3b6c71042acd21112",
+      "text": "জানুয়ারি-ডিসেম্বর, একক অঙ্কে হ্রাস।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.d813357ee0a3a756d8": {
+      "sourceSha256": "c45f5b9ee0259fccee14f28d843400bdb77ef507ef305d8d631bfef925b1a962",
+      "text": "শক্তির বিষয়:",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.d97c07277a0ab6f88c": {
+      "sourceSha256": "e30fea4b78a4d88817b90b28335848cc11d447a3be6ead79ddaf7ddcb548b4d2",
+      "text": "অক্ষাংশ / দ্রাঘিমাংশ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.dd1919c935764d82b6": {
+      "sourceSha256": "f353375a7f991db7711c145c85aeb60d3a851eb21c8a08b2fafdf14cc2f14a3f",
+      "text": "মেজর / সাব / তৃতীয়",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.dd987773f73e69a146": {
+      "sourceSha256": "346016e0bad931aefad345bd70f7c994037e36518610ce23f0321f122a1ca286",
+      "text": "মেজর / সাব",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.de986ce79e6df8a8f4": {
+      "sourceSha256": "08d7722f5a7336cb23b8bc6be168b2ed6b2b22a26c7b155c507295d6e46f4475",
+      "text": "তৃতীয় স্তরের সময়কাল একই স্থির-বছরের মডেল ব্যবহার করে। একটি সময়কাল এখানে আচ্ছাদিত তারিখগুলির বাইরেও প্রসারিত হতে পারে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.e5822be8c50b7a4f6f": {
+      "sourceSha256": "805a4bcdf698173d16e7e5c9e46d986d623ca7279ca02d1dafdf9d42010feed4",
+      "text": "প্রাইভেট রিপোর্ট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.e7ee978acb75f0d832": {
+      "sourceSha256": "21cd9a51fe46a455e6cf69a33f917ca6f30728ff782703ae7028fc1bd49a4476",
+      "text": "মহাদশা / উপ-অবধি সময়রেখা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.eb09d4e445e2c59b4e": {
+      "sourceSha256": "000b6e30b481f1eba8de0e94f3367317a0ce7745ac3f9787608d7dfbff891273",
+      "text": "আপনার পাঠের নির্দেশিকা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.edb6db34b68f8fd70a": {
+      "sourceSha256": "8ca8bebadc165001cc37c9bf700b23f2fd240b653bfc1f9a9e83a12e4af6756a",
+      "text": "ক্যালকুলেশন রেকর্ড",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.f0402bbb357b95071a": {
+      "sourceSha256": "99b01c3d86c02a844789eb1f469ef6e9af73ddc71a699842def26cea0d8a9d08",
+      "text": "থেকে (UTC তারিখ)",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.f211da32e0aec7fa60": {
+      "sourceSha256": "721fa5bba59f690ef6441f0ae6a3c84dc91944cf9da11bcbf409358d21b0dacc",
+      "text": "নাম পদ্ধতি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.f3e5c9975f4c373249": {
+      "sourceSha256": "4ab502edb71a1b8e28680e656ee3fbe2fbdf79d060445ebba1569ee9e3fd65e6",
+      "text": "আপনার বর্তমান দশার চক্র",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.f4e5c7cb8af9937000": {
+      "sourceSha256": "460a4618918394988515c1a7487c458f4f4a5ddee82e42b6d8a6f6fe7b88a628",
+      "text": "হাউস এবং নোড সিস্টেম",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.f8d03c247b651d88dc": {
+      "sourceSha256": "5f92c119a2afdd9ec846564706b0276cb52fda626b8f12d796b56ceb847cfca0",
+      "text": "ব্যক্তিগত রয়্যাল সংস্করণ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.fb67f16ac3d715cee4": {
+      "sourceSha256": "f1c46f1b4f874061814bdf354da511bfad88cfbd13d8875d6c6b59bc1e3d244f",
+      "text": "এই প্রতিবেদনটি একটি কাঠামোগত প্রতিফলন ব্যায়াম হিসাবে ব্যবহার করুন, বড় সিদ্ধান্তের জন্য একটি নির্দেশিকা নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.fc1dd1a7257111fc88": {
+      "sourceSha256": "7f23facd63e9e1910d5cc8a91793fce045e049c27965f6dda8aeee7bcd265d41",
+      "text": "বিস্তারিত টেবিলের আগে গণনা করা জন্ম চার্টের একটি স্পষ্ট পাঠ।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.04e22d4ee78221fdf1": {
+      "sourceSha256": "ff8297b281b6ff02c40a8874a74b591d6e76f4be0b859a02edbb3de7dccbebc5",
+      "text": "একজন সহকর্মী মূল্যায়ন করতে পারে এমন একটি কাজ বেছে নিন। শুরু করার আগে একটি পর্যবেক্ষণযোগ্য মানের সাথে একমত হন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.061ca07c782f66d2e9": {
+      "sourceSha256": "6f794cdb071c78a66b652d57f4f9a3f0a958635a108f3463e498981dfc8e315f",
+      "text": "পুনরাবৃত্তিমূলক কাজ করার জন্য দুটি উপায় চেষ্টা করুন। প্রত্যেকটির জন্য সময় এবং ত্রুটিগুলি রেকর্ড করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.0d53ce05ff611bbe4e": {
+      "sourceSha256": "a65a25986d2ae734d4734e46aa275c035e4505925ef1542ca88af3e94c00f77f",
+      "text": "শব্দ টেবিলের পাশে প্রতিটি প্রস্তাবিত বানান পড়ুন। উচ্চারণ এবং অক্ষর-সংখ্যা ফলাফল আলাদা রাখুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.0d6f4a9e7a0053fab1": {
+      "sourceSha256": "72be59f59d9523daae5e8b4857f1b935359ac180bece7a1c0259b610906cef8a",
+      "text": "D1 চার্টে এই ঘরটি সন্ধান করুন এবং এতে কী রয়েছে তা লিখুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.1dd91014894ee05613": {
+      "sourceSha256": "83b8d2b012e52048d9646b037d7f55913d23e52d3b2c0974f3dc78ee7311f50e",
+      "text": "একটি বিভাগে প্রত্যাশিত এবং প্রকৃত খরচ তুলনা করুন। আপনার রেকর্ড ব্যবহার করে সবচেয়ে বড় পার্থক্য ব্যাখ্যা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.2304ffb3f738085f84": {
+      "sourceSha256": "d776ce635454f692af4e0920926f36dccefa9a2c2005aba96f616feaffff7720",
+      "text": "একটি শেখার সুযোগ বেছে নিন এবং এর আসল সময়সূচী, পূর্বশর্ত এবং উপলব্ধ সময় পরীক্ষা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.2deb149bae1f6871df": {
+      "sourceSha256": "0eadd8161ec39d1471903882cc4da0a407b63a076a1ac260e78b0da29dece21d",
+      "text": "এক মাসের প্রকৃত ব্যয়কে স্থির, নমনীয় এবং নৈমিত্তিক খরচে ভাগ করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.47c506b28ee786783d": {
+      "sourceSha256": "251038d8d568050cae52cc120a00ee619e1c289fe304c3d75b4c091a800d7d2a",
+      "text": "তারিখ টেবিলের একটি গ্রহ বেছে নিন এবং পরবর্তী দুটি পর্যবেক্ষণ জুড়ে তার চিহ্ন অনুসরণ করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.537e4194d6a2996d5e": {
+      "sourceSha256": "befe37517daf348bba6420734a30c8d126586baaee82836ff2c19ce2245a019f",
+      "text": "প্রথম এবং শেষ বৃহস্পতি সারিগুলির তুলনা করুন এবং আপনি যে রেফারেন্স পয়েন্টটি ব্যবহার করেছেন তার নাম দিন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.61007809cfc5d2174e": {
+      "sourceSha256": "dbc514dc953af884b822b84cd50e78a4c680c07b363ea1cebe58d5dc4054cd3d",
+      "text": "একটি আসন্ন বাধ্যবাধকতা তার লিখিত মেয়াদ শেষ হওয়ার তারিখ এবং পরিমাণের সাথে পরীক্ষা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.6fb1c0c8199653c194": {
+      "sourceSha256": "30f815ac9b36397ecc40a43fac06e9d4077daf104de3c2430581e650d79920bf",
+      "text": "আপনি প্রকৃতপক্ষে যে সুযোগটি অনুসরণ করতে পারেন তা বেছে নিন। প্রথম কর্ম এবং এর জন্য প্রয়োজনীয় সম্পদ লিখুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.6fde46fef85a4bd420": {
+      "sourceSha256": "9e0fc59745ed75aa6cb4c811b7c25da914d8a93ec413cff09b20ad6cbe37b624",
+      "text": "পরপর দুইটি মাসিক এন্ট্রি তুলনা করুন। আপনি আসলে একটি লক্ষ্য পর্যালোচনা করতে পারেন তারিখ চিহ্নিত করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.81598aeb6247fde0c7": {
+      "sourceSha256": "79b28090697d7a9988082a641e359cf04202a7e562214ec570b204b586eb29d8",
+      "text": "অন্য ব্যক্তির অনুভূতি সম্পর্কে অনুমান না করে আপনি নিজের ভাষায় প্রকাশ করতে পারেন এমন একটি পছন্দ লিখুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.8763a0555fee9cb88a": {
+      "sourceSha256": "2728ccbb732b41b4459e664866a811cdf5ab8ebdd63d3f35e06418fc054b95fc",
+      "text": "মাসিক টেবিলের পাশে আপনার ক্যালেন্ডারে একটি তারিখযুক্ত প্রতিশ্রুতি চিহ্নিত করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.9d1f0d378bf5352856": {
+      "sourceSha256": "ff6770216e50c6818281bc643fc052ff6f5b545a27521d553adbf52a98449575",
+      "text": "আপনি যে লক্ষ্য নির্ধারণ করেছেন তার সাথে ফলাফলের তুলনা করুন। কোন অংশ প্রস্তুতি থেকে এসেছে, এবং কোনটি পরিস্থিতি থেকে এসেছে?",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.b2caa020bb215ecf62": {
+      "sourceSha256": "00bccc18f86d24ad89166a6d46edda27b93589aaa90813e00a79484d89f47f9e",
+      "text": "প্রথম এবং শেষ নোডাল পজিশনগুলি একই রেফারেন্স পয়েন্ট ব্যবহার করে পড়ুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.b3cdfe5450a6eb369a": {
+      "sourceSha256": "726fbae951da4fa7e6d33349690ebc00fb787bf1f3d4f86498dc93083780d156",
+      "text": "আপনার নিয়ন্ত্রণের মধ্যে একটি পরিবর্তন চেষ্টা করুন, তারপরে ফলাফলটি আপনার মূল প্রত্যাশার সাথে তুলনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.bf5580f90142d8fb4f": {
+      "sourceSha256": "a64b258ad94a35ff8ad9e6f101cfb8e9b6f5c1a3e18bfc66165d64890549afbb",
+      "text": "আপনি যে বিষয়ে একমত নন তা বেছে নিন। সমাধান প্রস্তাব দেওয়ার আগে প্রত্যেক ব্যক্তিকে অন্যের দৃষ্টিভঙ্গি ব্যাখ্যা করতে দিন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.c4c5dbbed89960b6dc": {
+      "sourceSha256": "7ac1dafadde929205b1fcca1e8d238f7988838306196f3113a4a1664fb359d9c",
+      "text": "একটি খোলা প্রশ্ন জিজ্ঞাসা করুন এবং অন্য ব্যক্তির প্রত্যাখ্যান বা পরে উত্তর দেওয়ার জন্য স্থান দিন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.c62e2c6d2a1bde2b8e": {
+      "sourceSha256": "bd1fb475e087388e1f26a511dc43599ced6f4d0e7e35d1bdc4ed1c6221d481d8",
+      "text": "একটি চিহ্ন পরিবর্তনের জন্য, উভয় পর্যবেক্ষণের তারিখগুলিকে একটি পরিসীমা হিসাবে রেকর্ড করুন। টেবিলটি সেই তারিখগুলিকে নমুনা করে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.e493cda33d9e2f1762": {
+      "sourceSha256": "991e1d6f4c444112d06eb5621aa09f7970510024696f83b941455337b3d25b8b",
+      "text": "উভয় তালিকা তুলনা করার আগে প্রত্যেক ব্যক্তি একসাথে সময় সম্পর্কে একটি প্রত্যাশা তালিকাভুক্ত করতে পারেন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.ecb858579094716035": {
+      "sourceSha256": "000f2a2b766b7436634d3047d6408e40c297c6194caf2dd56ae650bb638d50fd",
+      "text": "প্রত্যেক ব্যক্তি কোন কোন চুক্তিকে স্বতঃস্ফূর্তভাবে গ্রহণ করে এবং কোন কোন প্রশ্ন এখনও খোলা আছে তা লক্ষ্য করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.ed6b4a181c284929da": {
+      "sourceSha256": "257d22e9453b3c90f995a9bf1ec8b23ee5048418b18f0629d3e655a3f3f0769a",
+      "text": "আপনি যে সময়, খরচ এবং সমর্থন নিশ্চিত করেছেন তা ব্যবহার করে সেই সুযোগটি অনুসরণ করার দুটি উপায় তুলনা করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.fa8771855900aabc45": {
+      "sourceSha256": "09191d51e4a5f375c9e19b542c238869fe36b684f65dfec5521b6c14d0cb4048",
+      "text": "প্রতিক্রিয়া কথোপকথনে একটি কাজের নমুনা এবং একটি নির্দিষ্ট প্রশ্ন আনুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.numerology-calendar-depth.copy.0413b7d9d7f6827776": {
+      "sourceSha256": "89f9bc90544194606b53f6cb3e48e838287b410aec920f1f37581537dbfee901",
+      "text": "একটি প্রকৃত লক্ষ্য পর্যালোচনা করার জন্য চেকপয়েন্ট হিসাবে মাসটি ব্যবহার করুন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.numerology-calendar-depth.copy.0947f024cdd16814ce": {
+      "sourceSha256": "b9b5fdde29d3a5c6ab4f051038a02aca07fe908a473cfe853ff2aabca64a20d6",
+      "text": "এই ক্যালেন্ডার কনভেনশন প্রতিটি যোগফলকে একক অঙ্কে হ্রাস করে। জানুয়ারী পরবর্তী বার্ষিক চক্র শুরু করে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.numerology-calendar-depth.copy.337cc89411d45c5892": {
+      "sourceSha256": "8619eed805c5bbafd5031b853ffb292e0ce47c268ac843555bab27c8501fdec5",
+      "text": "আপনার পরবর্তী বারোটি ক্যালেন্ডার মাস",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.numerology-calendar-depth.copy.504db770421e766766": {
+      "sourceSha256": "704bd9ed073e018934faee15a503698f5b737dc3c12377a3f7366c46c85f42b5",
+      "text": "চারটি চ্যালেঞ্জ নম্বর",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.numerology-calendar-depth.copy.660d6fbb8e0036d632": {
+      "sourceSha256": "70579c2e875fadacb1379bff003eb56dca06fec03e0c03e1e32a4f61bb17b50b",
+      "text": "ধনাত্মক পার্থক্য বা শূন্য গ্রহণ করুন। শূন্য একটি বৈধ ফলাফল।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.numerology-calendar-depth.copy.7e044082fb5c5e9cee": {
+      "sourceSha256": "f35e116e0afc71415a8d8dbc12dc71b321d861ef33818cb8ed42824bf6c300c8",
+      "text": "ব্যক্তিগত মাস",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.numerology-calendar-depth.copy.97b59decf5ea91aa4e": {
+      "sourceSha256": "e8c1051f90b6a4558d04ab9efa10e52a0b986465985164e356d3b9703b7fa404",
+      "text": "ক্যালেন্ডার চক্র এবং ঐতিহ্যগত চ্যালেঞ্জ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.numerology-calendar-depth.copy.a4a7571e5f49ae2454": {
+      "sourceSha256": "1bf2e33531510b9ba817ffb1da0b3773cadd0a030a2165b48d7fda687bc7e619",
+      "text": "ক্যালেন্ডার মাস",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.numerology-calendar-depth.copy.a53b3732d0da835cdc": {
+      "sourceSha256": "98da4999d1cec1f6c985b8783e10db2ba960c550648c418c36808827baa545c7",
+      "text": "ব্যক্তিগত বছর",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.numerology-calendar-depth.copy.e44ef0cc5ff8d18dc4": {
+      "sourceSha256": "4d59133a957d60aa725c29ea421b1f6b54573e80f890d7f9923fef840cd13912",
+      "text": "জন্ম মাস, দিন এবং বছরের মূল",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.002c7c68468b4f550fba": {
+      "sourceSha256": "002c7c68468b4f550fbaa7fb8588155c58f8b5760fde69b3fe1773ae2a197ba2",
+      "text": "সরাসরি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.06ca14890706a0e4a63e": {
+      "sourceSha256": "06ca14890706a0e4a63e789adafaf8af5ec994765fe504d0a4cf9df0ff94b61d",
+      "text": "নাম তুলনা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.0fdc12f623305f0345a5": {
+      "sourceSha256": "0fdc12f623305f0345a590c3a90b31e3e8770d677f58753f0b06bc445054a3d2",
+      "text": "কেতু (Ketu)",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.11607c3b3c59a5eeb2a6": {
+      "sourceSha256": "11607c3b3c59a5eeb2a67e8b954e01151c3433d5ac514c80842d42d8de7d09f2",
+      "text": "তারা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.1c1ee047623af3e8177e": {
+      "sourceSha256": "1c1ee047623af3e8177e3f7a97e20d935c357782cc8c6db9bdbdb530118ebc7e",
+      "text": "গ্রাহা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.20d5017a0f69628f5ae5": {
+      "sourceSha256": "20d5017a0f69628f5ae59f86db609cabcfd687f240eac95b9dff169192fec83b",
+      "text": "জন্ম তারিখ নম্বর",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.218197693424e0154cef": {
+      "sourceSha256": "218197693424e0154cefc0af31aed96c084b987e08136e91d5528ddbb5461e24",
+      "text": "থেকে শুরু করে",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.247ecb255390b119af29": {
+      "sourceSha256": "247ecb255390b119af29c5c72214a9af8f6d5692940ac7073b813aad9b1ff46e",
+      "text": "চূড়ান্ত সিদ্ধান্তের আগে সম্পূর্ণ চার্ট, শক্তি, দিক এবং দশা পর্যালোচনা প্রয়োজন।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.27ce2df06855179bad66": {
+      "sourceSha256": "27ce2df06855179bad66a316f0d9b933febc11d734f81ee89121885a7aa0c1b7",
+      "text": "বৃহস্পতি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.2b394bab18ec3fcf6924": {
+      "sourceSha256": "2b394bab18ec3fcf6924b11d9b6b070ae5241b1a2755a44a84df42f6687ef2c2",
+      "text": "প্রতিকার",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.2ba628ca608c6ed94ee6": {
+      "sourceSha256": "2ba628ca608c6ed94ee65677a589fcc1cbfbf43a0e3cc96c8c890c631dba9fa8",
+      "text": "গানা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.2c56881ff683a2e21e54": {
+      "sourceSha256": "2c56881ff683a2e21e54600dc918b1907464905ff4ae51c5580666a842a9c6e4",
+      "text": "নাটাল শনি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.2e20bbb572167b916630": {
+      "sourceSha256": "2e20bbb572167b916630ea1c1ed04b9f614e118fd0cb46b198be0c311a3cf7eb",
+      "text": "স্ন্যাপশটগুলি সঠিক প্রবেশের তারিখগুলি প্রতিষ্ঠা করে না বা অনুকূল ফলাফলের গ্যারান্টি দেয় না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.30b15dbadde425960cc0": {
+      "sourceSha256": "30b15dbadde425960cc0f31bd96d2eecd243b0fa0cda172d5d0688d7e6b0142f",
+      "text": "রুচিকা যোগ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.329d81722740efdd0d33": {
+      "sourceSha256": "329d81722740efdd0d33a5f122e491d8627614d5dc3a2b5838dffe697d964cb9",
+      "text": "মৃদু",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.3372d1ec5334d2776ea4": {
+      "sourceSha256": "3372d1ec5334d2776ea4225e9caea4e5fade87ac9a0ac559cde930a39b8f5067",
+      "text": "উপস্থিত নেই",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.351280f672325eb4a4c1": {
+      "sourceSha256": "351280f672325eb4a4c1bae56372615823f24848673eba75d9c121165a0321a0",
+      "text": "ভাকুত দোশ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.37bac4952becf21ac583": {
+      "sourceSha256": "37bac4952becf21ac5838d3c9ba82811bc421c857571e89634dcbe346681d54c",
+      "text": "গণনা করুন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.38b4cb13d5b97e4386a6": {
+      "sourceSha256": "38b4cb13d5b97e4386a6b9b2fa737b15dc184db452f9b779757883fc13bec92e",
+      "text": "নাদি দোশ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.38e5a46cbc5ad32842ac": {
+      "sourceSha256": "38e5a46cbc5ad32842ac60a4f1425ac9b31c06bac685f446a06ab72b87de31ed",
+      "text": "স্কোর",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.3a689a6a4c0394c7982a": {
+      "sourceSha256": "3a689a6a4c0394c7982a000276010493165538bc8881b647dd74406322326f4f",
+      "text": "প্র্যাকটিক্যাল গাইডেন্স",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.3d9854ec4b50f1376b5c": {
+      "sourceSha256": "3d9854ec4b50f1376b5c634c904a58356c608735891c10962841f7f4aea52617",
+      "text": "ঐতিহ্য ব্যতিক্রম এবং বাতিলকরণে ভিন্ন; কোন জীবন ফলাফল গ্যারান্টিযুক্ত নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.3de32e8aa58c67a1310d": {
+      "sourceSha256": "3de32e8aa58c67a1310d7fe23044599c55624b6bbb262c891fb3efe7b16554fd",
+      "text": "বৈদিক জ্যোতিষশাস্ত্র",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.3eca8f8fe7b1a3219041": {
+      "sourceSha256": "3eca8f8fe7b1a3219041c7897fb39bf50da3a5edd9db41035ae245135e09e57c",
+      "text": "রেফারেন্স স্ন্যাপশট; সঠিক স্টেশন এবং প্রবেশের সময় নিশ্চিত করা হয়নি।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.3eec094cd7563c26456d": {
+      "sourceSha256": "3eec094cd7563c26456d4a37dbb14d5fb6446b1b00b6620f995c0cd87ffeb93e",
+      "text": "ঐতিহ্যগত সামঞ্জস্যপূর্ণতা স্কোরিং বিবাহের সাফল্যের পূর্বাভাস নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.40801f9227cde279a8a9": {
+      "sourceSha256": "40801f9227cde279a8a9cb227b6a5f0daab7b5eac6cef563baa2692da3ac61b1",
+      "text": "চোগাদিয়া",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.42f984bc3f3918cf34f9": {
+      "sourceSha256": "42f984bc3f3918cf34f9d65803f1b3daaad5d019a5debd37dbf93683d72bf75f",
+      "text": "গুনা মিলান",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.4da2b82277314dca14ec": {
+      "sourceSha256": "4da2b82277314dca14ec61d9e8ad1c456f80adc7ed7b3fbfbd041d9d69ba4579",
+      "text": "ব্যক্তিগত সংস্করণ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.4f1c63f9aba8ccb6b18c": {
+      "sourceSha256": "4f1c63f9aba8ccb6b18ce01b92c72406a4724364dc8495c0ab48e2d52dbd1ac1",
+      "text": "শুক্র",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.4f70fc7f5d48658ed417": {
+      "sourceSha256": "4f70fc7f5d48658ed4172f7194f47478e96e7ecc8fdd8b1797eb59ccd92d5a09",
+      "text": "স্পষ্টভাবে সনাক্ত করা যায়নি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.559153f2dcaf628e05a3": {
+      "sourceSha256": "559153f2dcaf628e05a3aea05edcb54a0afaa7a43b6294f8d8b93ee2cdd6b290",
+      "text": "প্রতিফলন বিষয়",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.595328fb9c6485cf7285": {
+      "sourceSha256": "595328fb9c6485cf7285662a80f505ca74cf2ef46402105d9d785cbcb758eb22",
+      "text": "সম্পর্ক প্রতিফলন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.5bb54dd87af61e74787e": {
+      "sourceSha256": "5bb54dd87af61e74787ec74cec89e067bf00f13a1b48b907d80ab1376b1bd45b",
+      "text": "নাটাল চাঁদ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.5c42afc7a23018d32dcf": {
+      "sourceSha256": "5c42afc7a23018d32dcff346792b575bcdf63be118b98a61084b1afac32b93e9",
+      "text": "মডারেট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.5f1a2542e4e4ca5ed784": {
+      "sourceSha256": "5f1a2542e4e4ca5ed784e15fb756dbfc32f4b68ae08bc1d44f957761566c8c41",
+      "text": "আসন্ন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.60b2462581d0218df2cd": {
+      "sourceSha256": "60b2462581d0218df2cd39dbc18a1c90a54a7932b205d8661ebcad093d21dd24",
+      "text": "04 / লাইফ এরিয়া",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.649d322755524dfa7b26": {
+      "sourceSha256": "649d322755524dfa7b269938a0ad1957e5158f7af72974477bf616e009648521",
+      "text": "টাইমিং ফ্রেমওয়ার্ক",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.657d2a7f1610ad6fde20": {
+      "sourceSha256": "657d2a7f1610ad6fde201a6b54cfa3b326ab7a4d08f8b284d6d6f20560080586",
+      "text": "ভাকুট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.67a926f7008e2b0e7f2b": {
+      "sourceSha256": "67a926f7008e2b0e7f2b3f7a4b37597834830110be1d51138f425d6f3449bc09",
+      "text": "পাওয়া যায় না",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.69b1b67de5ef98bea519": {
+      "sourceSha256": "69b1b67de5ef98bea519f7c33bf6a1acc7b8d3693331dfd93488dffd794b6844",
+      "text": "সীমাবদ্ধতা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.6f309bb1e0c6701f9249": {
+      "sourceSha256": "6f309bb1e0c6701f924952375a47339ae972944e8021636ece3a5fe25584f3e6",
+      "text": "বিপরীতমুখী",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.70ef6e92b10224dd4304": {
+      "sourceSha256": "70ef6e92b10224dd43040772396130a5db43d7470aed771189bd58ea5f7809f5",
+      "text": "02 / কম্প্যাটিবিলিটি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.7415eef5b5d1d7ffbab6": {
+      "sourceSha256": "7415eef5b5d1d7ffbab607bf1fe921d9bf5cb35f10cfd2e2dda41b146cbf2a0b",
+      "text": "ভাগ্যাঙ্ক",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.7bf2e2cc44e23b5bce18": {
+      "sourceSha256": "7bf2e2cc44e23b5bce1806deba188ac740dcd6e3e4ab83b68c35f3ad7ec9ec63",
+      "text": "বর্তমান মহাদশা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.87711b3de1c77b0d1aab": {
+      "sourceSha256": "87711b3de1c77b0d1aab41b22f67947f1b992ab4acb0b488ed7fb3d03a1e547f",
+      "text": "ভ্যাশিয়া",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.8c69caf1f90c12ba9396": {
+      "sourceSha256": "8c69caf1f90c12ba9396e31656e8ef5d0d41d6f49261778f56950f43dd007d23",
+      "text": "নাম নম্বর",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.8e2afd910eedebc60a7e": {
+      "sourceSha256": "8e2afd910eedebc60a7e0d3ad152fa014e0bb54803f8e3f8c5b4822a8bbe82d8",
+      "text": "ব্যক্তিগত সংস্করণ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.904b154d06119ff06e8f": {
+      "sourceSha256": "904b154d06119ff06e8fc15472dce6562c669474ca97a40e6a9cba6817101689",
+      "text": "মহাদশা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.92677d253c1e882def7e": {
+      "sourceSha256": "92677d253c1e882def7e29a591f140e9a1ff13a104bb1f680d03311b074eceeb",
+      "text": "গ্রহের স্থান",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.9524e2cd9c40b1a9977c": {
+      "sourceSha256": "9524e2cd9c40b1a9977c0899fe3f895b94fd8bb42b7b2cd086ae389abd35cde2",
+      "text": "ঐতিহ্যবাহী নিয়ম",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.95315b5f100d651b20c9": {
+      "sourceSha256": "95315b5f100d651b20c929d3c7b630931a8eb8484377d0c1a33ea6389456bd12",
+      "text": "কাল সরপ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.97bfc0d9913d2b682d4c": {
+      "sourceSha256": "97bfc0d9913d2b682d4caa1c254298baec1acf51bc0d03a0e02da0cb97297afa",
+      "text": "এখনই",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.98abff28a940537c2cff": {
+      "sourceSha256": "98abff28a940537c2cffbaa0625b3d647c1d0bc1a261fa6d098d267fe4f1a163",
+      "text": "ম্যাচসমূহ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.9c241b370f68198d691a": {
+      "sourceSha256": "9c241b370f68198d691acedbb59acccbac1f0685edb0794e5f3306e3c2dc2e6c",
+      "text": "যোনি",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.9ea11ebcd8e7b8fc60cc": {
+      "sourceSha256": "9ea11ebcd8e7b8fc60cca8f2fa0a66bcaafeba854753499278432e1bac447085",
+      "text": "সংখ্যা প্রতীক / প্রতিফলন",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.9f8682ad770f7476ba79": {
+      "sourceSha256": "9f8682ad770f7476ba790fa34619fcb10cb72e0534fb0611346e7cca6d0b999e",
+      "text": "ট্রানজিট চেকপয়েন্ট",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.a0a6ca091c70a95296d9": {
+      "sourceSha256": "a0a6ca091c70a95296d9c1bd308ae70eb64bc2ac8a35b2713045510db3d8eddb",
+      "text": "মঙ্গল গ্রহ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.a2040f87f05e58026523": {
+      "sourceSha256": "a2040f87f05e58026523bc220593c23870b5f8c5e0ee507840f3351b595e0628",
+      "text": "বার্না",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.a31097f94e23fe4aa2de": {
+      "sourceSha256": "a31097f94e23fe4aa2de7b10898b729a1d545bd5a2453498579be17da5057c8c",
+      "text": "নিয়ম-ভিত্তিক সূচক, গ্যারান্টি বা নির্ণয় নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.a4190f180402d815664b": {
+      "sourceSha256": "a4190f180402d815664b5a65145fe0c8ac53517ef0968c441a69d37801b2d91a",
+      "text": "ঐতিহ্যবাহী শব্দ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.a569639a27bb608fdc7e": {
+      "sourceSha256": "a569639a27bb608fdc7e6f0caea8b514d21be2fe83b0e18f27ed8916c7d6f635",
+      "text": "মালভ্য যোগ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.aa93f64a309c41c2b54a": {
+      "sourceSha256": "aa93f64a309c41c2b54a00b049039607cc3020c9395321037752daa190c6d278",
+      "text": "গুরুতর",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.ac87d6de056a33fdde42": {
+      "sourceSha256": "ac87d6de056a33fdde42d3bb29628d4557ebe92d7127a33a3dc75f268375c8ac",
+      "text": "হামসা যোগ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.ad77c298a6f7b8720fee": {
+      "sourceSha256": "ad77c298a6f7b8720fee60549362b38bcec35756707fa48718697519ae5a4e4b",
+      "text": "মুহরত",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.ae8d0a354d7640048706": {
+      "sourceSha256": "ae8d0a354d76400487060f6d342845bff9d30b4e6c6ca11b512d52608113b9f4",
+      "text": "সংখ্যাবিজ্ঞান",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.b3ae713af6c2aa927c5a": {
+      "sourceSha256": "b3ae713af6c2aa927c5a092d84bd578991b20d0677aec6cb81712bf727864118",
+      "text": "প্র্যাকটিক্যাল গাইডেন্স",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.b3f461192dddbe5734e8": {
+      "sourceSha256": "b3f461192dddbe5734e81c255f61e0576c5a26cf938e5faa3b2d8f7c09e559f8",
+      "text": "পুনরাবৃত্ত সংখ্যা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.b4dfdb239ee09c96d626": {
+      "sourceSha256": "b4dfdb239ee09c96d6264ed1477df75fe179b4885e6780de56250afb50cca715",
+      "text": "শশা যোগ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.b59b72be37f30c7aa30c": {
+      "sourceSha256": "b59b72be37f30c7aa30ce458ed9284d6af6a7a180de2b0081d384d944017387b",
+      "text": "বিকল্প",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.b6ea9001ad1b5cf31f31": {
+      "sourceSha256": "b6ea9001ad1b5cf31f3107bcdb31ab95965ec58a5267a092aec317c487a5018d",
+      "text": "নামকরণ ঐতিহ্য",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.b8250edd5e2d04b8b9e2": {
+      "sourceSha256": "b8250edd5e2d04b8b9e2cfb1c17a27b4eee2e8fa790ba496480de84aae8a865a",
+      "text": "মুলাঙ্ক",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.b8f233fbafa8a5f95887": {
+      "sourceSha256": "b8f233fbafa8a5f958872b7ba2eafcc54a98e6f50be975bffdc0b5b84dcee0f3",
+      "text": "জীবনের পথচলা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.bb3293a1245c01df9bfc": {
+      "sourceSha256": "bb3293a1245c01df9bfcfb1861bbf0431c021e622bfea6f53c3ff6555e0483a3",
+      "text": "গাজা কেশরি যোগ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.bb553648e50f90ebcc15": {
+      "sourceSha256": "bb553648e50f90ebcc15a83282aaef006b53d98cb2130e946e163fdbc7d7c6dc",
+      "text": "05 / টাইমিং ফ্রেমওয়ার্ক",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.bd82cf16699be29ec05c": {
+      "sourceSha256": "bd82cf16699be29ec05cbb763199c12f0dced428dde8381dbdd31c1d5dd0e8d4",
+      "text": "নম্বরের সংখ্যা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.c11910c09e993dfcf583": {
+      "sourceSha256": "c11910c09e993dfcf583b37cdc5f696dad2b31513812e2afca14f12eb6d0eac4",
+      "text": "মঙ্গলিক",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.c1dbbceacab4a43f99aa": {
+      "sourceSha256": "c1dbbceacab4a43f99aa79390cc86e62fb818d2f3ed384a91e833fc008d9e98e",
+      "text": "চন্দ্র মঙ্গল যোগ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.c2cd1fb2bc308062c83e": {
+      "sourceSha256": "c2cd1fb2bc308062c83e3749b4e5dbf221dd09442a27be25ebbb2cd1826b5e52",
+      "text": "আত্মা / ব্যক্তিত্ব",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.c8e6c61b65d4efa9fced": {
+      "sourceSha256": "c8e6c61b65d4efa9fceda1703161fe1833531192db3eeed537292449a6966c9c",
+      "text": "বর্ণনামূলক বানান, যাচাইকৃত অর্থ বা গ্যারান্টি নয়; কোন নামই সন্তানের ভবিষ্যৎ নির্ধারণ করে না।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.ca1530e8d7017547dc06": {
+      "sourceSha256": "ca1530e8d7017547dc0651ac6c41931eb00475cf10fe902dd6d725b9b757a904",
+      "text": "অতীত",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.cd1c52faf966ce637717": {
+      "sourceSha256": "cd1c52faf966ce63771763d1660dac04354528ae451fa1760473b345f8f1ed96",
+      "text": "অর্থ / নির্দেশিকা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.cd5ae57465abd0ae1044": {
+      "sourceSha256": "cd5ae57465abd0ae1044bca6b5e2b80a015a5db28f1b5542b79722cab0567fe3",
+      "text": "গ্রাহা মৈত্রী",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.d5af10926efec1c31169": {
+      "sourceSha256": "d5af10926efec1c31169d1c5d554d272650d6819521436171f87d56123415a03",
+      "text": "ঐতিহ্যবাহী নিয়ম",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.d73685519e7b3b83f626": {
+      "sourceSha256": "d73685519e7b3b83f626b70a9fe3455c68b1f7f0c92269f2bc6401c23d78e81f",
+      "text": "ব্যক্তি 2 / D1",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.dc22fc9d6004eecc12c8": {
+      "sourceSha256": "dc22fc9d6004eecc12c83c83dd5038933889b3473fea612eda3bd2f08ae06339",
+      "text": "03 / প্ল্যানেটারি প্লেসমেন্টস",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.ddf91e1294f05293ed08": {
+      "sourceSha256": "ddf91e1294f05293ed085fbbb72c6bad826a2dc322a61bee783a2afc3a76e725",
+      "text": "ব্যক্তিগত ব্যাখ্যা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.df68a3d7f89b6c081e59": {
+      "sourceSha256": "df68a3d7f89b6c081e59afdc7ca7fc6fb92a2e7bbb08465e07c36a0bd5c9a50a",
+      "text": "ব্যক্তি 1 / D1",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.e0d1b68224bf0b31ef16": {
+      "sourceSha256": "e0d1b68224bf0b31ef16b206c65b5f8f6b89d18161f4a7cdcb8d0ac8d952549a",
+      "text": "বর্তমান অবস্থা",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.e5f119fcfd2ecc9925d8": {
+      "sourceSha256": "e5f119fcfd2ecc9925d82974a538aeb9155844cf9ab4651a9874c7d1f15fc789",
+      "text": "প্রথম দিনের স্ন্যাপশট, কোন নির্দিষ্ট তারিখের পূর্বাভাস নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.e6e970bbe8ff3a4c4ea8": {
+      "sourceSha256": "e6e970bbe8ff3a4c4ea8585321f000c1c096e2aaf4d58d1d9b6ce8af86b94e68",
+      "text": "শনি গ্রহ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.eaa4f6644d526570f874": {
+      "sourceSha256": "eaa4f6644d526570f874eacf1c7d3957b28862724c3558b1cdd01840ae7a7a88",
+      "text": "ভাদ্র যোগ",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.f268ae331a75e635f0a0": {
+      "sourceSha256": "f268ae331a75e635f0a02e2492cc0f83f5e087c4c70d54f2ad8f2b4958b4926a",
+      "text": "লাইফ এরিয়া",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.f793de205ead5ac302c4": {
+      "sourceSha256": "f793de205ead5ac302c4a1627829dea41f176b1068b993a32373fc869918374b",
+      "text": "নিচু স্তরে",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.ff0fe062b8b87e8657fa": {
+      "sourceSha256": "ff0fe062b8b87e8657fa9fe3ac3af3b6c5eb2a86cf848e2a7dd45914b04b1868",
+      "text": "সংখ্যাবিজ্ঞান একটি প্রতীকী তুলনা, একটি বানান ভাগ্য পরিবর্তন প্রমাণ নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.transit-clock-note.copy.1779fdf77b36d261e5.f38dc6690093bea5": {
+      "sourceSha256": "f6f902aed1954a86cba1305cc2ed3b0eedf96ada4be8950c51fb952aa79181ca",
+      "text": "প্রতিটি ট্রানজিট স্ন্যাপশট 12:00 রেকর্ড স্থির জন্ম অফসেট {arg0} এ ব্যবহার করে। মৌসুমী ঘড়ি পরিবর্তন এই অনুরোধের জন্য উপলব্ধ নয়।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.transit-clock-note.copy.ea132d3f85acfd9d35.4a59fe982d1e8471": {
+      "sourceSha256": "bcbfc1ff36c055dcdc229b3cb279beab45331162d218fef4b4453bc5bf271324",
+      "text": "প্রতিটি ট্রানজিট স্ন্যাপশট 12:00 স্থানীয় সময় {arg0} ব্যবহার করে। অফসেট স্ন্যাপশট তারিখের নিয়ম অনুসরণ করে।",
+      "origin": "VAK_CT2_BENGALI_MACHINE_DRAFT",
+      "reviewStatus": "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

@@ -34,14 +34,14 @@ for (const row of rows) {
   const target = pages.get(row.path).getElementById(row.anchor);
   assert.ok(target, row.path + "#" + row.anchor);
   const container = /^H[1-6]$/.test(target.tagName) ? target.parentNode : target;
-  assert.equal(container.querySelector("h2,h3")?.text.trim(), row.text);
-  assert.equal(sha(container.querySelector("p")?.text.trim()), row.answerSha256, row.text);
+  assert.equal(container.querySelector("h2,h3,dt")?.text.trim(), row.text);
+  assert.equal(sha(container.querySelector("p,dd")?.text.trim()), row.answerSha256, row.text);
   const search = await html("/search?q=" + encodeURIComponent(row.text));
   const matches = search.querySelectorAll("[data-search-results] a").filter(link =>
     decodeURIComponent(link.getAttribute("href")) === row.path + "#" + row.anchor);
   assert.equal(matches.length, 1, row.text);
   assert.equal(matches[0].getAttribute("lang"), row.locale);
-  assert.ok(matches[0].text.includes(container.querySelector("p").text.trim()), row.text);
+  assert.ok(matches[0].text.includes(container.querySelector("p,dd").text.trim()), row.text);
   verified++;
 }
 console.log(JSON.stringify({ localCanonicalPages: pages.size, exactDestinationHashes: verified, siteSearchAnswers: verified }));

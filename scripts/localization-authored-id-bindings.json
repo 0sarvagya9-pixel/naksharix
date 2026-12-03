@@ -1,0 +1,38 @@
+{
+  "app/panchang/page.tsx:219": {
+    "sourceSha256": "95e208817d3871245ba601b07949b60d567002ae05228b900873fe4993f003e2",
+    "id": "authored.ff6daa3f42051750e666ce2213a92a5a"
+  },
+  "app/panchang/page.tsx:220": {
+    "sourceSha256": "0b0564dbd7764f7120fce3f4fc8af6b650f73409c1f4a238fa3efae4c2e28446",
+    "id": "authored.a1b904ebcfa0ad5a70ec33eacc518f75"
+  },
+  "app/panchang/page.tsx:223": {
+    "sourceSha256": "37ddd631c51503c30b35a2f6d5c2ed291e2879eec75f8e08d91462d053fd4847",
+    "id": "authored.ceefda0a8ab0dfaa6a333aad6ce0a1fc"
+  },
+  "app/panchang/page.tsx:224": {
+    "sourceSha256": "5468fe2b9af2dd039ee2038859e1e7ed69ea0eba45c74b4920a744a3af19a65b",
+    "id": "authored.0c5f252036a6bf369888bba2a09b189d"
+  },
+  "app/panchang/page.tsx:227": {
+    "sourceSha256": "fdfac50d98f57fec20d74d4c16f0d05aad034a24f88f7967199c67b2f2bb2bec",
+    "id": "authored.934e35e18ce0a5cbf2de9db5ea8ed890"
+  },
+  "app/panchang/page.tsx:228": {
+    "sourceSha256": "38b8aa80e1e43c03420db868ce7ad5a550206ee20d54d7a0801009ceb227725c",
+    "id": "authored.cf09ca5449bf4cce79dcc5671ee3dcd3"
+  },
+  "app/panchang/page.tsx:229": {
+    "sourceSha256": "d9053b149cf5a8d2e2e2b6028120644bb924cd869b1014b59aa0fbaa81132b4b",
+    "id": "authored.e6dc899cb2be04a7f7a25f53708804c7"
+  },
+  "app/panchang/page.tsx:230": {
+    "sourceSha256": "c5bef81e422b1fec8653a0840a545ceb8dd1ba6db9d698547ed5ef22d2811b48",
+    "id": "authored.97ce2ebd2056d3d15fc08acd15e68d4d"
+  },
+  "app/panchang/page.tsx:258": {
+    "sourceSha256": "ca184496974204a0bd3fd4925e0540bc4b0df6fcc232994d29754272b7183812",
+    "id": "authored.4d6b822e89e95eba28e665ec25a8cba8"
+  }
+}

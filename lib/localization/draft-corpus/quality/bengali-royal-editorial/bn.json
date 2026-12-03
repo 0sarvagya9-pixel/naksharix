@@ -1,0 +1,1426 @@
+{
+  "schemaVersion": 1,
+  "locale": "bn",
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "royalFingerprint": "8fb3e4acc32f192d2a240b81f6307a8c6b8c36e70c6db457763180f5a6f9267a",
+  "nativeReviewPassed": 0,
+  "releaseAuthorized": false,
+  "provenance": [
+    {
+      "packet": "lexical-editorial-packet.json",
+      "method": "assistant_authored_contextual_bengali_editorial_corrections",
+      "provenance": "Replacements authored against actual English Royal report labels and consuming calculation methods, targeting exact observed Vak Bengali errors. Identical source text is included only for Royal candidate IDs with the observed rejected target. No human or native approval."
+    },
+    {
+      "packet": "lexical-fragment-pair.json",
+      "method": "assistant_authored_contextual_bengali_editorial_corrections",
+      "provenance": "Author-reviewed complete concatenation in lib/reports/editorial-depth.ts (observed sign sequence + checkpoint count + final house relative to Moon + calculated house). Accept the two entries together."
+    },
+    {
+      "packet": "lexical-prose-editorial-packet.json",
+      "method": "assistant_authored_contextual_bengali_editorial_corrections",
+      "provenance": "Assistant-authored Bengali editorial repairs to exact middle/prose Vak targets and English source IDs. Source labels were checked in real report context for the two natal references, numerology method, lunar nodes and Dasha periods. No native approval."
+    },
+    {
+      "packet": "royal-tail-editorial.json",
+      "method": "Bengali AI-authored translations from the exact English source after missing machine translations or structural, semantic, terminology or protected-literal checks. Runtime slot names and mathematical literals checked against source."
+    },
+    {
+      "packet": "post-110-prose-editorial.json",
+      "method": "Bengali AI-authored editorial replacements for exact-source report prose flagged during machine review. Source IDs, SHA-256, numbered placeholders, and literal calculation labels checked. Native validation pending.",
+      "sha256": "fb1bc27ae62ad9c2406c073762d2627466db279c15b13a85a391a266ef47f5e0"
+    },
+    {
+      "packet": "royal-lunar-mansions-editorial.json",
+      "method": "assistant_authored_source_corroborated_bengali_lunar_mansion_names",
+      "references": {
+        "ray-1915-p248": {
+          "title": "জগদানন্দ রায়, গ্রহ-নক্ষত্র (1915), printed page 248, scan leaf 304",
+          "url": "https://bn.wikisource.org/w/index.php?title=পাতা:গ্রহ-নক্ষত্র.pdf/৩০৪&oldid=1403597",
+          "location": "Opening paragraph on the twenty-seven lunar mansions in their calendrical order."
+        },
+        "viddhanidhi-1924-leaf38": {
+          "title": "নীলকমল বিদ্যানিধি, জ্যোতিষতত্ত্ববারিধি, second edition (1924), scan leaf 38",
+          "url": "https://upload.wikimedia.org/wikisource/bn/b/b2/4990010214550_-_Jotishtattwa_Baridhi_Ed._2%2C_Biddhanidhi%2C_Nilkamal%2C_464p%2C_NATURAL_SCIENCES%2C_bengali_%281924%29.pdf#page=38",
+          "location": "Sequence of named lunar mansions and their deities. Bengali genitive endings identify the underlying name."
+        },
+        "bharati-magha-1333-leaf98": {
+          "title": "ভারতী, মাঘ ১৩৩৩, “খগোলের সময়”, scan leaf 98",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Bharati_%28IA_dli.ministry.00859%29.pdf#page=98",
+          "location": "Table relating lunar mansions to month names, including the Phalguni and Bhadrapada pairs."
+        }
+      },
+      "provenance": "Direct Royal display names independently matched by English source and position to two published Bengali-language lists, with a third calendrical source for spelling variants. Only individual traditional proper names are transcribed. Rationale is original editorial text. Selection did not use the candidate donor strings. AI-authored draft for native review.",
+      "sha256": "a7fa53ef769c06c007e0023354e11ed163d0da6e9840123d1aacd1314ef03ff6"
+    }
+  ],
+  "entries": {
+    "report.calculation.028e04dfc8696e1cc9f4327e0e4e2015181eaf59b210f7574a1c2f2bce83e43e": {
+      "sourceSha256": "028e04dfc8696e1cc9f4327e0e4e2015181eaf59b210f7574a1c2f2bce83e43e",
+      "text": "ছয়টি মাসিক গোচর পর্যবেক্ষণ",
+      "replaces": "ছয় মাসে ট্রানজিট চেকপয়েন্ট",
+      "reason": "Loses the six distinct monthly checkpoints, treating six months as a duration.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.0f824abded89310866b0fe4c4aeefdf5f676f473ca8cec8743b3e66d5f0c020b": {
+      "sourceSha256": "0f824abded89310866b0fe4c4aeefdf5f676f473ca8cec8743b3e66d5f0c020b",
+      "text": "নামাঙ্ক ও জন্মাঙ্ক",
+      "replaces": "নাম ও জন্ম তারিখ",
+      "reason": "Drops both numerology numbers and presents the fields as a personal name and a birth date.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.295b7b610607dad6f2ede7cb89570c67268e14e8165adc3ccf93b77168ccf83d": {
+      "sourceSha256": "295b7b610607dad6f2ede7cb89570c67268e14e8165adc3ccf93b77168ccf83d",
+      "text": "ভাব অনুযায়ী বার্ষিক পরিকল্পনার বিষয়",
+      "replaces": "গৃহ দ্বারা বার্ষিক পরিকল্পনা থিম",
+      "reason": "Treats a chart house as a dwelling rather than a planning lens tied to a natal house.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.2a9e5822c97134384b0592a1bec98d20566007757ff81eab1b753b0e6d9ac041": {
+      "sourceSha256": "2a9e5822c97134384b0592a1bec98d20566007757ff81eab1b753b0e6d9ac041",
+      "text": "প্রস্তাবিত নামগুলির তুলনা",
+      "replaces": "প্রার্থীর নামের তুলনা",
+      "reason": "Interprets candidate names as the names of applicants.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.2b89a9bfe787ba8e62460f90ba593ba209f8f11d54e3a00db9a38984d143aba3": {
+      "sourceSha256": "2b89a9bfe787ba8e62460f90ba593ba209f8f11d54e3a00db9a38984d143aba3",
+      "text": "কর্মজীবন, দক্ষতা ও কাজের সঙ্গে যুক্ত ভাব",
+      "replaces": "কর্মজীবন, দক্ষতা ও কর্মক্ষেত্র",
+      "reason": "Omits the astrological houses and replaces them with the workplace.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.2ea9c224bbceba05d5096b945b6179ccddb4979f80c7294001e609bc0def15ea": {
+      "sourceSha256": "2ea9c224bbceba05d5096b945b6179ccddb4979f80c7294001e609bc0def15ea",
+      "text": "মঙ্গল ও চন্দ্রের পাটবিন্দুগুলির অবস্থান",
+      "replaces": "মঙ্গল ও চন্দ্রের অবস্থান",
+      "reason": "Drops lunar nodes and substitutes the Moon itself.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.2f028e25653fae592613d445d3ca17beec0d2c817cc760e8bfe11b38c6585069": {
+      "sourceSha256": "2f028e25653fae592613d445d3ca17beec0d2c817cc760e8bfe11b38c6585069",
+      "text": "জন্মাঙ্কসমূহ",
+      "replaces": "জন্মের সংখ্যা",
+      "reason": "Changes birth-number(s) to a count of births.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.d03179d050bc56f60d3f9106a0ddd7b148a6a864fe370b50a96d3c948ff036ab": {
+      "sourceSha256": "d03179d050bc56f60d3f9106a0ddd7b148a6a864fe370b50a96d3c948ff036ab",
+      "text": "নিরয়ণ পদ্ধতিতে গ্রহের বর্তমান অবস্থান",
+      "replaces": "বর্তমান গ্রহের স্থিতি",
+      "reason": "Drops the sidereal reference frame.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.d5ca444c8bc28a79fdf5aef944cfc65fded8b854ce2ecfaddf95562a163635b7": {
+      "sourceSha256": "d5ca444c8bc28a79fdf5aef944cfc65fded8b854ce2ecfaddf95562a163635b7",
+      "text": "দ্বিতীয় ব্যক্তির জন্মকুণ্ডলী",
+      "replaces": "দ্বিতীয় ব্যক্তির জন্ম তালিকা",
+      "reason": "Changes a calculated birth chart into a birth list.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.f2b61f3aabfda7b08a07b52e1ddd009d5b62ebb943951c5da02513000fc265e6": {
+      "sourceSha256": "f2b61f3aabfda7b08a07b52e1ddd009d5b62ebb943951c5da02513000fc265e6",
+      "text": "বারোটি ভাব ও নবাংশ",
+      "replaces": "বারোটি ঘর ও নভমসা",
+      "reason": "Uses household rooms and corrupts the Navamsa chart name.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.023a8836c43a063daa": {
+      "sourceSha256": "57cfeceadc16b201436efeff140c87f40adc793aafd10c9a3ae6c0471e7926b8",
+      "text": "রাশির প্রচলিত অধিপতি:",
+      "replaces": "ঐতিহ্যবাহী সাইন শাসক:",
+      "reason": "Uses generic sign and political ruler instead of a zodiac sign and its ruling planet.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.247cada63bffaed7b0": {
+      "sourceSha256": "7ef0e77def4fc9f1bfd5f8bab5a94b5542e52822663ae4c5aa83afe21242ef71",
+      "text": "আপনার D9 লগ্নের গণনা মিলিয়ে দেখুন",
+      "replaces": "আপনার D9 আরোহী পুনরুত্পাদন করুন",
+      "reason": "Changes the divisional ascendant into someone climbing.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.2ba11081b98e7c8196": {
+      "sourceSha256": "2c32abefbc60fcdd397ad42ea6840038ab09f807bf8d61588d52e3a99a3b7e86",
+      "text": "লগ্ন থেকে গণিত ভাব:",
+      "replaces": "লঘুসংক্রান্ত বাড়ি:",
+      "reason": "Replaces the ascendant with words about lightness or violation.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.30b96558be220c57f1": {
+      "sourceSha256": "ed2f76e6862c1a1db7579952f6271c2f765930016b8c40d01e94621bad6b20de",
+      "text": "জন্মকালীন মহাদশার অধিপতি:",
+      "replaces": "নাটাল মেজর-পিরিয়ড লর্ড:",
+      "reason": "Omits the technical mahadasha term and leaves an opaque literal major-period lord.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.468e936d5d72824fab": {
+      "sourceSha256": "3de2ca0aae6b94f2ec1f31b5dcac9e0d6a59993c85c7b01cc5376493826878e2",
+      "text": "জন্মদিনের সংখ্যা সংকোচনের হিসাব:",
+      "replaces": "জন্মদিন কমানো:",
+      "reason": "Describes reducing a birthday instead of a numeric digit-reduction calculation.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.4a5e107c62512eaf01": {
+      "sourceSha256": "c5ffc8a1c065f7028d03e3693ec84d878bec34363f8761dcb5e4aeb28ff6d8e4",
+      "text": "ভাবাধিপতি ও সংশ্লিষ্ট জীবনের ক্ষেত্র",
+      "replaces": "হাউস শাসক এবং সংযুক্ত জীবন ক্ষেত্র",
+      "reason": "Uses generic house rulers instead of planets ruling the natal houses.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.7c37b46f6079e53e8a": {
+      "sourceSha256": "2526c620c18174be05e572dd652ae608cd492325cce3db8976fdc03f5fbd539b",
+      "text": "ভাব",
+      "replaces": "বাড়িওয়ালা",
+      "reason": "Changes an astrological house into a landlord.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.8759aac0e7e271a0ca": {
+      "sourceSha256": "4623f2bc591d32a7ccb6b6d840cde9e8e887168a593f3cba151f65bff898a153",
+      "text": "ভাবাধিপতিদের পারস্পরিক সংযোগ",
+      "replaces": "সংযুক্ত হাউস-শাসক সংযোগসমূহ",
+      "reason": "Uses generic rulers of houses rather than the ruling planets of chart houses.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.ac5153c6754239869e": {
+      "sourceSha256": "6118e039f0c208a4dee353519759d7dd962f9c9c220ad545fcf6dc9e505c6dfb",
+      "text": "ভাবাধিপতিদের পৃথক অবস্থান",
+      "replaces": "পৃথক শাসক গন্তব্যস্থল",
+      "reason": "Uses destinations of rulers instead of planets ruling houses at their calculated placements.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.accc48ccc2a46bec48": {
+      "sourceSha256": "6c9f0e3dbaae07e06728af51a7e660b3b832f8ccd233a8ad0ac0de1a6cdcdbed",
+      "text": "লগ্নের গণনা",
+      "replaces": "বর্ধমান গণনা",
+      "reason": "Uses upward motion or increasing size in place of the ascendant.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.b43f9e17f787524350": {
+      "sourceSha256": "8331011dfd8a1b44d97e381fec073dba7dc2dfb89c2e899649ca3e19c317d261",
+      "text": "জন্মকালীন অন্তর্দশার অধিপতি:",
+      "replaces": "নাটাল উপ-কালকালীন প্রভু:",
+      "reason": "Uses a doubled or malformed period term rather than the natal sub-period ruler.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.b4c12c676c46ddc8a9": {
+      "sourceSha256": "211c712c388c3bcdf955cab6ac9957db0d8f65cb6b53c7a853acb0532c086cdc",
+      "text": "স্বরবর্ণ (A,E,I,O,U):",
+      "replaces": "অক্ষর (A, E, I, O, U):",
+      "reason": "Reduces 'vowels' to letters generally although the calculation excludes consonants.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.d806c26242229ad1ed": {
+      "sourceSha256": "72971533356046bd65a94dbc660d6804f1d2b5297bc06d5a2056e7d574f9a3eb",
+      "text": "স্থানীয় জন্মতারিখ",
+      "replaces": "নাগরিক জন্ম তারিখ",
+      "reason": "Uses citizenship terminology for a civil-calendar date.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.e34ce8195d10624b67": {
+      "sourceSha256": "2996c00934b8a4d19fd9d4cf9cc97af5a38e6d230542f4a540f4e1dedc1edcbc",
+      "text": "লগ্ন থেকে গণনার ভিত্তি:",
+      "replaces": "লঘু-সম্পর্কিত রেফারেন্স:",
+      "reason": "Changes the ascendant into the unrelated word for lightness.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.e5c81188bd332beefd": {
+      "sourceSha256": "cb4af832e7623ae6eb59a8aab89e45a97510a9e8ba6d13fdc56890760fa5060a",
+      "text": "নির্বাচিত ভাবগুলির অধিপতিদের সংযোগ:",
+      "replaces": "নির্বাচিত ঘর থেকে শাসক লিঙ্কঃ",
+      "reason": "Uses links from generic rulers and rooms instead of connections between house lords.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.ff8a5b072bf4dc7ec9": {
+      "sourceSha256": "992a93455c71fedd36ac9bbc439952c041cf61445958472af479269b8d873513",
+      "text": "স্থির",
+      "replaces": "স্থির করা হয়েছে",
+      "reason": "Uses a completed-fixing verb for a fixed-sign classification.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-display.label.035a247fc0d7fd237b": {
+      "sourceSha256": "c4adb890251e28facdd3ce53ec3885e5fe6b136a669a8d96c2edefb4fa65df17",
+      "text": "লগ্ন|চন্দ্র|শুক্র",
+      "replaces": "লঘু চাঁদ চাঁদ শুক্র",
+      "reason": "Loses Lagna, duplicates Moon and drops the pipe-delimited field structure.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.1b71d774997eb20f84": {
+      "sourceSha256": "3f35e1bbbb771551a7b1345aa5af839eb43c38dca4fc940e43d574b6d20c6b00",
+      "text": "যোগ, দোষ ও পঞ্চাঙ্গ",
+      "replaces": "যোগব্যায়াম, দোশা ও পঞ্চাঙ্গ",
+      "reason": "Turns chart yogas into physical yoga exercises.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.36311e03a928409f09": {
+      "sourceSha256": "2658b04d24c1eef646f8c41d6a6245283bcd887aaddd3aa8ad173307edbdcd96",
+      "text": "আপনার জন্মকুণ্ডলীসমূহ",
+      "replaces": "আপনার জন্ম তালিকা",
+      "reason": "Changes the birth chart into a birth list.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.47bf1ebb3f9850b5e0": {
+      "sourceSha256": "719738a85289bde89782cdc9f92288606868fbb05dddad5a18b8b4c8fb7a3937",
+      "text": "ডিগ্রি",
+      "replaces": "ডিগ্রি ডিগ্রি",
+      "reason": "Repeats the degree unit.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.64cbfdde28871c681b": {
+      "sourceSha256": "4455fc44438c7bb51846ff9ba74efe528076536c739bd64a271673f3a60e3145",
+      "text": "(ক্রমশ)",
+      "replaces": "(অনুসরণ)",
+      "reason": "Reads a continuation marker as following or imitation.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.6580699a0a4b1c4232": {
+      "sourceSha256": "f4b06ef6d3c81436f60a318c81c42f8f7e2d774d45a22f3b9b5f3b6980d28146",
+      "text": "পর্যন্ত",
+      "replaces": "থেকে",
+      "reason": "Reverses a date-range endpoint: থেকে denotes the starting point.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.65d2c9bb66d7bc0ac1": {
+      "sourceSha256": "2526c620c18174be05e572dd652ae608cd492325cce3db8976fdc03f5fbd539b",
+      "text": "ভাব",
+      "replaces": "বাড়িওয়ালা",
+      "reason": "Changes an astrological house into a landlord.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.80aae37e0c00035f56": {
+      "sourceSha256": "324c43b918bca76d29e0313eb8c86769e3037b04335ad5e3445f06e5d54f5c91",
+      "text": "বারোটি ভাব, বারোটি দৃষ্টিভঙ্গি",
+      "replaces": "বারোটি ঘর, বারোটি লেন্স",
+      "reason": "Uses physical rooms and optical lenses for the chart houses and interpretive perspectives.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.9266be187bfdbe2e8d": {
+      "sourceSha256": "0c9618e9849a62c68ff5b0e62361c05f4b70b181db1ef47eed458a17f5f4f3b6",
+      "text": "রাশি",
+      "replaces": "সাইন ইন করুন",
+      "reason": "Interprets zodiac sign as an account sign-in instruction.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.9e06d12d2b3b72f21b": {
+      "sourceSha256": "274fac667fa08366ce3476c2ee38b4c5d3db2bddfd4469ef08777573cc3d155a",
+      "text": "পর্যন্ত (UTC তারিখ)",
+      "replaces": "থেকে (UTC তারিখ)",
+      "reason": "Reverses a date-range endpoint: থেকে denotes the starting point.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.9e6d73fc7082159fbf": {
+      "sourceSha256": "b68ca0811f132f73edc68e9d3bebb288ef036c1fef8aabe6d2c63a2b6bfa859c",
+      "text": "বছর",
+      "replaces": "বছরের পর বছর",
+      "reason": "Translates a duration unit as the expression 'for years on end'.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.a9cecedb5ef82f1d48": {
+      "sourceSha256": "7754ca49cfae10268bff502bbae7da661bca2faa19844ddab343d7dc378a581d",
+      "text": "লগ্নের দ্রাঘিমা",
+      "replaces": "উচ্চতর দ্রাঘিমাংশ",
+      "reason": "Uses upward motion or increasing size in place of the ascendant.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.bb438b3c463f50fece": {
+      "sourceSha256": "343ca6b456850c7f08406c7bf13c74b75bfab81f060b8551c9ffe1d6883a1ef0",
+      "text": "বিস্তারিত ব্যাখ্যা",
+      "replaces": "বিস্তারিত পড়ুন",
+      "reason": "Turns the title of a detailed interpretation into a read-more command.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.f2957849e2cbd4524e": {
+      "sourceSha256": "779da7a3f8c867b8ad65a4fd009e8799af39bb1c76c29c65fcd0a415a73b3c6c",
+      "text": "লগ্ন",
+      "replaces": "ঊর্ধ্বমুখী",
+      "reason": "Uses upward motion or increasing size in place of the ascendant.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.f2d1a62147bf0d910d": {
+      "sourceSha256": "990486bf8338922e56c05fe952c83aac6a25225607cbad5bcee3db75b00dad34",
+      "text": "গণনা অনুযায়ী অন্তর্দশার সম্পূর্ণ কালক্রম",
+      "replaces": "সম্পূর্ণ মডেলযুক্ত অ্যান্টারডাশা কালানুক্রমিক",
+      "reason": "Distorts the technical Antardasha term and leaves an incomplete chronology label.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.f5ffdaa0c9efe9748f": {
+      "sourceSha256": "538a135501caf9c23ef956a45b300e29ce5980e0702cc10b82d3f454245eda7f",
+      "text": "লগ্ন থেকে",
+      "replaces": "লাঘু থেকে",
+      "reason": "Replaces the ascendant with words about lightness or violation.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.05014f61fc9a5e18ee2f": {
+      "sourceSha256": "05014f61fc9a5e18ee2f1ee2d8c01e97abff26784d36dd3ad5e2ef9ed29a6cb6",
+      "text": "পূর্ণরাশি ভাবপদ্ধতি",
+      "replaces": "পুরো চিহ্ন",
+      "reason": "Uses an ordinary mark or symbol in place of a zodiac sign.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.075061f77390db93ca39": {
+      "sourceSha256": "075061f77390db93ca39af5013bad9141c2aa3015e51a4c2e786dbfa450f3fb4",
+      "text": "বুধাদিত্য যোগ",
+      "replaces": "বুদ্ধ আদিত্য যোগ",
+      "reason": "Changes Mercury (Budha) into Buddha in the name of a yoga.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.0c9618e9849a62c68ff5": {
+      "sourceSha256": "0c9618e9849a62c68ff5b0e62361c05f4b70b181db1ef47eed458a17f5f4f3b6",
+      "text": "রাশি",
+      "replaces": "সাইন ইন করুন",
+      "reason": "Interprets zodiac sign as an account sign-in instruction.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.1ea442a134b2a184bd5d": {
+      "sourceSha256": "1ea442a134b2a184bd5d40104401f2a37fbc09ccf3f4bc9da161c6099be3691d",
+      "text": "না",
+      "replaces": "না না",
+      "reason": "Repeats or expands a simple yes/no value.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.20a650c6fbc493f22384": {
+      "sourceSha256": "20a650c6fbc493f22384e9f6d424923046bf223bd8947d74d64ae9f748606cb7",
+      "text": "শুক্র থেকে মঙ্গলের ভাব",
+      "replaces": "শুক্র থেকে মঙ্গল গ্রহের বাড়ি",
+      "reason": "Describes an ordinary home instead of a planetary house.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.2526c620c18174be05e5": {
+      "sourceSha256": "2526c620c18174be05e572dd652ae608cd492325cce3db8976fdc03f5fbd539b",
+      "text": "ভাব",
+      "replaces": "বাড়িওয়ালা",
+      "reason": "Changes an astrological house into a landlord.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.2ab5ac037d3351c5edd1": {
+      "sourceSha256": "2ab5ac037d3351c5edd1722e6ba52e0cef1db22cd7b039cf09c3224fc208a669",
+      "text": "মধ্য পর্যায় / জন্মচন্দ্রের রাশি",
+      "replaces": "মধ্য / জন্ম চাঁদ চিহ্ন",
+      "reason": "Uses an ordinary symbol instead of the natal lunar zodiac sign in a Sade Sati phase.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.2e409c93ee020f0050d7": {
+      "sourceSha256": "2e409c93ee020f0050d7fff5dbbf0a3756aa54c787af5561d8fb8fb6554db457",
+      "text": "শেষ পর্যায় / জন্মচন্দ্রের পরের রাশি",
+      "replaces": "সেটিং / পরবর্তী চিহ্ন",
+      "reason": "Uses an ordinary mark or symbol in place of a zodiac sign.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.35c10997ff0b3c3782e2": {
+      "sourceSha256": "35c10997ff0b3c3782e203a00888368d8f9aa7de719ea65e5b540b0a7796f8a5",
+      "text": "লগ্ন",
+      "replaces": "লঘু লঙ্ঘন",
+      "reason": "Replaces the ascendant with words about lightness or violation.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.3efce6b8a412e22f5595": {
+      "sourceSha256": "3efce6b8a412e22f5595ce1fc18e464f7a1e82fd64b8ab12e470ffd20af564fa",
+      "text": "পক্ষ",
+      "replaces": "পাকা পাকা",
+      "reason": "Replaces a lunar fortnight with the repeated word for ripe.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.43d34d22a834c6782bbf": {
+      "sourceSha256": "43d34d22a834c6782bbf3888c07f61eed71daec23b3ac37e743b472f0e940048",
+      "text": "গ্রহ / রাশি",
+      "replaces": "গ্রহ / চিহ্ন",
+      "reason": "Uses an ordinary mark or symbol in place of a zodiac sign.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.4fb2157430021327b1da": {
+      "sourceSha256": "4fb2157430021327b1da7f08dac2f8c18f45fae294ac1fd0a944738a75ae3937",
+      "text": "ভকূট দোষ",
+      "replaces": "ভাকুত দোসা",
+      "reason": "Uses the food name dosa instead of the traditional Dosha term.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.5c5b6fa21080a9aa87ff": {
+      "sourceSha256": "5c5b6fa21080a9aa87ff8eaa32f3e765937b70d069e6b3bca553b16553b2f672",
+      "text": "করণ",
+      "replaces": "কর্ণকেন্দ্র",
+      "reason": "Replaces the Panchang karana with an unrelated term.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.5fc165254f4f817ba6f8": {
+      "sourceSha256": "5fc165254f4f817ba6f8b6f80c08b3174c0fea225398b5b84c17c0af975feacf",
+      "text": "চন্দ্র",
+      "replaces": "চাঁদকে চাঁদ",
+      "reason": "Repeats the Moon and adds an object-case ending.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.6322cef35cf2a25d9674": {
+      "sourceSha256": "6322cef35cf2a25d967419d574c3b776863060e693746f1ab0123501948c08fa",
+      "text": "পদ",
+      "replaces": "পদ্মা পদ্মা",
+      "reason": "Duplicates the proper name Padma instead of indicating a nakshatra quarter.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.66da95f0cff8748c5a51": {
+      "sourceSha256": "66da95f0cff8748c5a518f2743a9fa25ec6dd94f46bac33cf8d89971e408a02c",
+      "text": "আপাত গতির দিক বদলের কাছাকাছি",
+      "replaces": "স্টেশনের কাছে",
+      "reason": "Uses a station as a place rather than an apparent planetary standstill.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.6a7367ef7970d165bf9a": {
+      "sourceSha256": "6a7367ef7970d165bf9a60a16ef4365b2b7670f5064a35438e2ea0049dbdb1dd",
+      "text": "বুধ",
+      "replaces": "বুধবার",
+      "reason": "Names Wednesday instead of the planet Mercury.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.719738a85289bde89782": {
+      "sourceSha256": "719738a85289bde89782cdc9f92288606868fbb05dddad5a18b8b4c8fb7a3937",
+      "text": "ডিগ্রি",
+      "replaces": "ডিগ্রি ডিগ্রি",
+      "reason": "Repeats the degree unit.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.71cbf96e1928b3aaf025": {
+      "sourceSha256": "71cbf96e1928b3aaf02508a09191c41cce521c9f6437c723e9d83bd60b03e7f8",
+      "text": "কূট",
+      "replaces": "কুতুয়া",
+      "reason": "Does not identify the Ashtakoota comparison factor (Koot).",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.7beb9f3dcdb48e6e8994": {
+      "sourceSha256": "7beb9f3dcdb48e6e899492a60e63875fd2cfed1b200ddeea54485ffa002339b3",
+      "text": "চন্দ্র থেকে মঙ্গলের ভাব",
+      "replaces": "চাঁদ থেকে মঙ্গল গ্রহের বাড়ি",
+      "reason": "Describes an ordinary home instead of a planetary house.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.85a39ab345d672ff8ca9": {
+      "sourceSha256": "85a39ab345d672ff8ca9b9c6876f3adcacf45ee7c1e2dbd2408fd338bd55e07e",
+      "text": "হ্যাঁ",
+      "replaces": "হ্যাঁ, হ্যাঁ।",
+      "reason": "Repeats or expands a simple yes/no value.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.88a485e11ffcecd9df1e": {
+      "sourceSha256": "88a485e11ffcecd9df1eaf8bf43444fb5b5a26ce8fabeabdf27929318d7d33fd",
+      "text": "নামাঙ্ক",
+      "replaces": "নামকরণ",
+      "reason": "Changes the name number into the act of naming.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.95b944dc3c0fd185e663": {
+      "sourceSha256": "95b944dc3c0fd185e663d47080fd76118c9d34708ecab4022e875b9c4780ba9e",
+      "text": "প্রথম পর্যায় / জন্মচন্দ্রের আগের রাশি",
+      "replaces": "উত্থান / প্রথম চিহ্ন",
+      "reason": "Uses an ordinary mark or symbol in place of a zodiac sign.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.9f2a07b0a975ca258f87": {
+      "sourceSha256": "9f2a07b0a975ca258f8762f4d1d3a572892fbc4fa52cc465435837cee4d19e33",
+      "text": "অষ্টকূট / কুণ্ডলী মিলান",
+      "replaces": "আস্তাকুট / মেশিং",
+      "reason": "Changes comparison/matching into meshing and distorts the method name.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.a99a14c9ba1c4dd0015e": {
+      "sourceSha256": "a99a14c9ba1c4dd0015ee37acfd4fb5db790c0c5de07943053b37bb7d40f0a9e",
+      "text": "নাড়ি",
+      "replaces": "নাদির নদী",
+      "reason": "Introduces a river instead of the Nadi matching factor.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.ad52c15d6e83e4bd6037": {
+      "sourceSha256": "ad52c15d6e83e4bd6037f5a79954e76bf2f4bafef3dcb0fdb9131ff3e8036ffa",
+      "text": "লগ্ন থেকে মঙ্গলের ভাব",
+      "replaces": "মঙ্গল গ্রহ থেকে মঙ্গল গ্রহের বাড়ি",
+      "reason": "Changes the reference point from Lagna to Mars.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.b5ceb961369b964a90f1": {
+      "sourceSha256": "b5ceb961369b964a90f10dca9fc94b6d3253f8642d0618d0f303566f2c86d301",
+      "text": "নাড়ি দোষ",
+      "replaces": "নাদি দোসা",
+      "reason": "Uses the food name dosa instead of the traditional Dosha term.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.c4ebc6d4a5832cd9415f": {
+      "sourceSha256": "c4ebc6d4a5832cd9415f906ad03661110c705a72381c8b8b145761d02e2dd23a",
+      "text": "উচ্চ",
+      "replaces": "উচ্চতা",
+      "reason": "Uses physical height rather than the high level on the report scale.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.d9a7629b615e1a2d3343": {
+      "sourceSha256": "d9a7629b615e1a2d334310fd56963d1b419e200ae7739c5f515d824612bcaaea",
+      "text": "রাহু",
+      "replaces": "রাহুলের",
+      "reason": "Changes Rahu into the possessive form of Rahul.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.db18f17fe532007616d0": {
+      "sourceSha256": "db18f17fe532007616d0d0fcc303281c35aafc940b13e6af55e63f8fed304718",
+      "text": "সূর্য",
+      "replaces": "সূর্যের আলো",
+      "reason": "Changes the Sun into sunlight.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.e4c5b56f757494376989": {
+      "sourceSha256": "e4c5b56f7574943769899976b8e07e036b779e66d12a2371ab826161928d863e",
+      "text": "শনি / জন্মকালীন চন্দ্র",
+      "replaces": "শনি / জন্মদিনের চাঁদ",
+      "reason": "Uses a birthday Moon instead of the natal Moon.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.e8e0fe1522d2c51b1f22": {
+      "sourceSha256": "e8e0fe1522d2c51b1f229c8ab317304860618451505593d80677cdd8437d05f8",
+      "text": "চন্দ্রের গড় পাটবিন্দু ব্যবহার করা হয়েছে।",
+      "replaces": "চন্দ্রের মধ্যবর্তী নোড ব্যবহার করা হয়।",
+      "reason": "Changes the mean lunar nodes into intermediate nodes.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.ebb682762b8abae78df8": {
+      "sourceSha256": "ebb682762b8abae78df8d4aa0c7344ffad6cda6b3d7ef504b155ab3c183697de",
+      "text": "সাড়ে সাতির তিন রাশির পরিসরের বাইরে",
+      "replaces": "বাইরের তিন-চিহ্নযুক্ত সাদে সতী",
+      "reason": "Treats the three zodiac signs in a Sade Sati transit as ordinary marks.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.f125a7f19151c70f7aab": {
+      "sourceSha256": "f125a7f19151c70f7aab700686d8504818a49c81949876fb6a12f03e22b1201a",
+      "text": "চন্দ্ররাশি",
+      "replaces": "চাঁদের চিহ্ন",
+      "reason": "Uses an ordinary mark or symbol in place of a zodiac sign.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.f4ac40cac995d77af1a2": {
+      "sourceSha256": "f4ac40cac995d77af1a27dfe47cf4f92f8bc765e6db0619a4ea6add2bf448ce3",
+      "text": "সূর্যরাশি",
+      "replaces": "সূর্যের চিহ্ন",
+      "reason": "Uses an ordinary mark or symbol in place of a zodiac sign.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.f4b06ef6d3c81436f60a": {
+      "sourceSha256": "f4b06ef6d3c81436f60a318c81c42f8f7e2d774d45a22f3b9b5f3b6980d28146",
+      "text": "পর্যন্ত",
+      "replaces": "থেকে",
+      "reason": "Reverses a date-range endpoint: থেকে denotes the starting point.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.852adcd05f4669d2ba": {
+      "sourceSha256": "f5435299faf3f479abe4a08592c07bdcb57ba9ffe49b0d54ccfc42cb8b47dce0",
+      "text": "রাশিগুলির ক্রম পর্যবেক্ষণ করা হয়েছে মোট",
+      "replaces": "পর্যবেক্ষণ করা চিহ্নের ক্রম",
+      "reason": "The English prefix introduces the number of sampled instants; রাশি preserves the zodiac meaning.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.62897e5920a3c5d03b": {
+      "sourceSha256": "eda80173164fec1835f034f8ba61208ad57888922ee6f753f51a7d245844a19e",
+      "text": "পর্যবেক্ষণবিন্দুতে। শেষ পর্যবেক্ষণে চন্দ্র থেকে গ্রহটির ভাব:",
+      "replaces": "শেষ চাঁদ-সম্পর্কিত বাড়ি:",
+      "reason": "Restores the missing sample-count unit and labels the last lunar-relative house as a chart house.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.40dbe59aeee1ae6e6b": {
+      "sourceSha256": "d82a4e17d21add64385c41d63651666cfc1347c5045e51b74e3ad8ef3795732d",
+      "text": "পর্যবেক্ষিত মাসিক গ্রহাবস্থান: জন্মলগ্ন ও জন্মচন্দ্রের সাপেক্ষে",
+      "replaces": "পর্যবেক্ষণ করা মাসিক অবস্থান: দুটি নেটাস লেন্স",
+      "reason": "Corrupts the natal reference term.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.ece235eb4dd7c21e52": {
+      "sourceSha256": "62ca726c8c9917d21a931179b45edd32c6e81472b99a163e2b886828989deefc",
+      "text": "শেখার একটি লক্ষ্য বেছে নিয়ে বাস্তবে শেষ করা একটি অনুশীলনের সঙ্গে সেটি মিলিয়ে দেখুন।",
+      "replaces": "একটি প্রকৃত সমাপ্ত ব্যায়ামের সাথে একটি শেখার লক্ষ্য তুলনা করুন।",
+      "reason": "Changes a completed learning exercise into physical exercise.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.bddca50198960f10e2": {
+      "sourceSha256": "1485df4298815f5f0213353325664ca1e94800b514c78049f82a800cdb66d249",
+      "text": "বড় কোনো পরিবর্তনের আগে ঝুঁকি, কী সহায়তা পাবেন এবং পরিস্থিতি বদলালে কী করবেন, তা পর্যালোচনা করুন।",
+      "replaces": "বড় ধরনের পরিবর্তনের আগে ঝুঁকি, সহায়তা এবং সাময়িক পরিকল্পনা পর্যালোচনা করুন।",
+      "reason": "Changes contingency plans to temporary plans.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.2516eaa129b2983e23": {
+      "sourceSha256": "79ae9d5f18b7c8d9c7f09431a6d6bc1fd5d378bf8939a4feed8c83c8a0325e31",
+      "text": "তালিকায় কোনো সময়কাল এই 12 মাসের সীমা শুরুর আগে শুরু হতে পারে, অথবা সীমা শেষ হওয়ার পরেও চলতে পারে।",
+      "replaces": "একটি তালিকাভুক্ত অন্তরাল 12-মাসের উইন্ডোর আগে অথবা পরে শুরু বা শেষ হতে পারে।",
+      "reason": "Allows either start or end on either side, losing the paired before/after boundaries.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.b286335ac1e489900b": {
+      "sourceSha256": "719e98df04684212808e282ef37b5a2bac9d6bfd34e846e43c2ac0e610a6b234",
+      "text": "ডিগ্রির মান দশমিকের পর চার ঘর পর্যন্ত আসন্ন মানে দেখানো হয়েছে।",
+      "replaces": "ডিগ্রী চার দশমিক স্থানে গোলাকার।",
+      "reason": "Translates mathematical rounding as a round shape.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.076e0d348a8dca2b94": {
+      "sourceSha256": "d233f618e2e3bf771fab8decab290c85272b4178e97fafdb89566deb6bd972e1",
+      "text": "একই তারিখের সারিতে রাহু ও কেতুকে খুঁজুন। অক্ষের দুই প্রান্তে তারা কোন দুই রাশিতে আছে, তা মিলিয়ে দেখুন।",
+      "replaces": "একই তারিখের সারিতে উভয় নোড খুঁজুন; অক্ষ জুড়ে দুটি চিহ্ন তুলনা করুন।",
+      "reason": "Translates zodiac signs as marks.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.3998c5f9c59f51ab44": {
+      "sourceSha256": "863244be62b2ffb29cb534f4c80bdcfc15ffd8e32a6ec489e608a0a3a08675cb",
+      "text": "গ্রহটি যে দুটি পর্যবেক্ষণে একই রাশিতে রয়েছে, সেগুলি বেছে নিয়ে ডিগ্রির মান তুলনা করুন।",
+      "replaces": "একই চিহ্ন সহ দুটি পর্যবেক্ষণ চিহ্নিত করুন এবং তাদের ডিগ্রী তুলনা করুন।",
+      "reason": "Translates a zodiac sign as a mark.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.38979fc371e22f0641": {
+      "sourceSha256": "ec0f518a07582178fdf9ef4a0b7b0af2dccaf327a9b40c63a0971d922fe9d3a4",
+      "text": "আগামী 12 মাসের মধ্যে আংশিক বা সম্পূর্ণভাবে পড়ছে এমন প্রত্যন্তরদশাগুলি",
+      "replaces": "পরবর্তী 12 মাসগুলিতে ওভারল্যাপিং প্রাত্যহিক সময়কাল",
+      "reason": "Converts Pratyantar, a named Dasha subdivision, into প্রাত্যহিক (daily).",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.65d65156789b31c4b2": {
+      "sourceSha256": "62e923a28235d5a06dba972156aa9516217dd7aedac22dbc7f18e9d5bbabf3f5",
+      "text": "আগামী 12 মাসের মধ্যে আংশিক বা সম্পূর্ণভাবে পড়ছে এমন অন্তর্দশাগুলি",
+      "replaces": "পরবর্তী 12 মাসের অন্তরালের অন্তরাল",
+      "reason": "Drops the Antardasha subdivision and the overlap relation; repeats the word for interval instead.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.c43cd7f2ce98ec703e": {
+      "sourceSha256": "32920b8d974a5fe9a7f270576b38b7a7146e4462fa825c0962d6a0219bc7adba",
+      "text": "এই বিষয়টি নিয়ে সম্প্রতি আপনি কী সিদ্ধান্ত নিয়েছেন, তা লিখুন। কী আপনাকে সিদ্ধান্ত নিতে সাহায্য করেছিল?",
+      "replaces": "এই ক্ষেত্রে সাম্প্রতিক একটি সিদ্ধান্ত বর্ণনা করুন।",
+      "reason": "Omits the entire second question asking what helped the reader decide.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.8bf67ec100644dd1df": {
+      "sourceSha256": "dc524a0c3d643f4dfa13f694826c0c2dc5bb51cc4c0ebf9a3dd36938962275f1",
+      "text": "বিশ্রামের জন্য সময় রাখুন। কোন খরচ ও দায়িত্ব এড়ানো সম্ভব, তা ভেবে দেখুন।",
+      "replaces": "বিশ্রামের জন্য সময় সংরক্ষণ করুন এবং এড়ানো ব্যয় এবং বাধ্যবাধকতা পর্যালোচনা করুন।",
+      "reason": "Avoidable expenses become এড়ানো ব্যয় (expenses already avoided).",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.b69f35db360507b7c5": {
+      "sourceSha256": "74b1c27dde4c8c6f041eb64dabe3769b7b2a9e5f7ca0175b8d2701584bdadc2e",
+      "text": "বিশ্রামের জন্য সময় আলাদা করে রাখুন। নিজের হিসাব দেখে কোন খরচ এড়ানো সম্ভব, তা যাচাই করুন।",
+      "replaces": "বিশ্রামের সময় সংরক্ষণ করুন এবং প্রকৃত রেকর্ড ব্যবহার করে এড়ানো ব্যয় পর্যালোচনা করুন।",
+      "reason": "Avoidable expenses become এড়ানো ব্যয় (expenses already avoided).",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.01d10f5488a37a21cf.4fe44e200d145603": {
+      "sourceSha256": "22d35be609aa903cffcd3d9dd347b4b938e5fbd3c1b89dd5728f689d7b670065",
+      "text": "জন্মকালে {arg0} রাশিতে অবস্থান: {arg1}। প্রচলিত ব্যাখ্যায় {arg2} প্রসঙ্গগুলি আসে।",
+      "replaces": "{arg0}-এ ন্যাশনাল প্লেসমেন্ট: {arg1}. ঐতিহ্যগত থিমগুলির মধ্যে রয়েছে {arg2}।",
+      "reason": "Replaces natal placements with ন্যাশনাল প্লেসমেন্ট (national placements).",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.f6742169910fd2e259": {
+      "sourceSha256": "30b8783df7f4349ac835d1ab086aa6c8ef17a9223b7ba7be807dc4c6f8d4c663",
+      "text": "লগ্ন, চন্দ্র ও শুক্র থেকে গুনলে মঙ্গল যে ভাবগুলিতে পড়ে, তালিকায় সেগুলি তুলনা করুন।",
+      "replaces": "সূর্য, চাঁদ এবং শুক্র থেকে গণনা করা মঙ্গল গ্রহের তালিকাভুক্ত ঘরগুলির তুলনা করুন।",
+      "reason": "Replaces the ascendant with সূর্য (the Sun), changing the basis of the Mars calculation.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.23e531ca3abdbba835": {
+      "sourceSha256": "36e8ad54f7abee7566a7cb3ace2a3ac4404f133642f66ec6979cd765fca1fc3b",
+      "text": "উল্লিখিত পর্যায়টি কীভাবে নির্ণয় করা হয়েছে বুঝতে জন্মকালীন চন্দ্রের অবস্থান এবং শনির প্রথম তারিখযুক্ত অবস্থানটি খুঁজে দেখুন।",
+      "replaces": "জন্ম চাঁদ এবং শনির প্রথম তারিখের প্রবেশের অবস্থান নির্ধারণ করুন।",
+      "reason": "Omits the purpose of the comparison, to trace the stated phase.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.9037d5850a4e7b4729": {
+      "sourceSha256": "cf99bb05229be3644c3a7fd15708015af610bf8359ca0c47205af9588724d030",
+      "text": "প্রয়োজনীয় খরচ ও ঐচ্ছিক কেনাকাটা আলাদা করুন। পরিবারের প্রত্যাশা নিয়ে কথা বলুন।",
+      "replaces": "অপরিহার্য ব্যয়ের থেকে অপরিহার্য ক্রয়গুলি আলাদা করুন; পরিবারের প্রত্যাশাগুলি নিয়ে আলোচনা করুন।",
+      "reason": "Translates optional purchases as অপরিহার্য ক্রয় (essential purchases), reversing the distinction.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.c95bada9e830be4243": {
+      "sourceSha256": "f42daecb22628c04b75830212ddad80be5d322851ae2cdaccb2d8bda3a5ef0b2",
+      "text": "পিথাগোরীয় পদ্ধতিতে A–Z অক্ষর নেওয়া হয়। স্বরবর্ণ A E I O U। 11, 22 ও 33 মাস্টার সংখ্যা হিসেবে অপরিবর্তিত রাখা হয়।",
+      "replaces": "পাইথাগোরিয়ান AZ; স্বরবর্ণ A E I O U; মাস্টার নম্বর 11, 22 এবং 33 সংরক্ষিত।",
+      "reason": "The alphabet range A–Z is collapsed to AZ (two letters) in a calculation-method label.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.ea841bad8f3ad52c74e8da14c482b33f4391d9158bdf2c1af9447a98274b62ab": {
+      "sourceSha256": "ea841bad8f3ad52c74e8da14c482b33f4391d9158bdf2c1af9447a98274b62ab",
+      "text": "A–Z অক্ষরে নামের সম্পূর্ণ বানান দেওয়া হয়নি, তাই নামাঙ্ক গণনা করা হয়নি।",
+      "replaces": "AZ নামের একটি সম্পূর্ণ বানান প্রদান করা হয়নি; নামের সংখ্যা গণনা করা হয়নি।",
+      "reason": "The A–Z alphabet range is collapsed to AZ in the checklist for valid name spellings.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.d164dd2430725244da": {
+      "sourceSha256": "a57e5e28ca46c11897e3d4210f3012a09f9388f4b902c97fb9d8818d2e66ffa8",
+      "text": "জন্মতারিখ ও নাম থেকে পাওয়া এই অঙ্কগুলির প্রতীকী অর্থ রয়েছে। এগুলি দিয়ে ব্যক্তিগত বৈশিষ্ট্য পরিমাপ করা হয়নি।",
+      "replaces": "প্রতীকী জন্ম তারিখ এবং নামের সংখ্যা। এগুলি পরিমাপযোগ্য ব্যক্তিগত বৈশিষ্ট্য নয়।",
+      "reason": "Changes “not measured personal traits” to “not measurable personal traits”, a different claim about measurability.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.e9bc9d800f37246eac": {
+      "sourceSha256": "84736c54f42f4f4fb15c3fee2d84f1befa082733e0c710aa60285e5dfab7d49a",
+      "text": "কোন অঙ্গীকারটি বজায় রাখবেন এবং কোনটি ছেড়ে দেবেন, একটি করে লিখুন। প্রতিটি সিদ্ধান্তের একটি বাস্তব কারণ দিন।",
+      "replaces": "একের পর এক প্রতিশ্রুতি লিখুন যে আপনি কাজ চালিয়ে যাবেন এবং আরেকটি প্রতিশ্রুতি ছেড়ে দেবেন।",
+      "reason": "Omits the entire instruction to give a practical reason for each commitment.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.96dfbc421860baab95b086e21a04471711d46c5bf2e7f32352a213f6428e0f46": {
+      "sourceSha256": "96dfbc421860baab95b086e21a04471711d46c5bf2e7f32352a213f6428e0f46",
+      "text": "প্রয়োজনীয় খরচের হিসাব রাখুন। ঐচ্ছিক খরচ করার আগে জরুরি সঞ্চয়ে কত আছে, তা দেখে নিন।",
+      "replaces": "অপরিহার্য ব্যয়গুলি ট্র্যাক করুন এবং আপনার জরুরী রিজার্ভটি বিবেচ্য ব্যয় করার আগে পর্যালোচনা করুন।",
+      "reason": "Discretionary spending becomes বিবেচ্য ব্যয় (spending to be considered); the optional-versus-essential distinction is lost.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.2493b7ae3a100f9c54": {
+      "sourceSha256": "e25bd2694949ee3be57695ea320ffbfbb62578cf7c35f68d8259daf79f91b658",
+      "text": "রাহু-কেতুর সারণি থেকে চাপটির দুই প্রান্ত চিহ্নিত করুন। এই চাপের সাপেক্ষে কোন গ্রহের অবস্থান পরীক্ষা করা হয়েছে, এমন একটি গ্রহও চিহ্নিত করুন।",
+      "replaces": "নডাল টেবিল ব্যবহার করে আর্ক এবং এর বিরুদ্ধে পরীক্ষিত একটি গ্রহের শেষ পয়েন্টগুলি চিহ্নিত করুন।",
+      "reason": "Grammatically assigns endpoints to both the arc and the tested planet; the source asks for the arc endpoints and the identity of a planet.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.f798bd1d57615c8360": {
+      "sourceSha256": "f89b9d4a218122539fda88a9958238f76222e9090db93ffc8c8ecba0a31e5893",
+      "text": "নিয়মিত করতে হয় এমন একটি দায়িত্ব বেছে নিন যা আরও সহজভাবে পালন করা যায়। তারপর আগের চেয়ে কম সময় লাগল কি না যাচাই করুন।",
+      "replaces": "আপনি যে একটি পুনরাবৃত্তিমূলক দায়িত্ব পালন করতে পারেন তা বেছে নিন এবং দেখুন যে এটি কম সময় নিয়েছে কিনা।",
+      "reason": "Replaces simplify the responsibility with পালন করতে পারেন (can perform the responsibility).",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.numerology-calendar-depth.copy.72e7560a56dc5070cf": {
+      "sourceSha256": "810e09373fd8762e8669d8c57ac1324a0b900b3d2705d4d2103a1d948d4851db",
+      "text": "প্রতিটি সারির গণনায় সেই সারির পঞ্জিকা-বছর ও মাস ব্যবহৃত হয়েছে। সঙ্গে দেওয়া প্রশ্নটি নিজের অভিজ্ঞতা নিয়ে ভাবার জন্য।",
+      "replaces": "প্রতিটি এন্ট্রি তার নিজস্ব ক্যালেন্ডার বছর এবং মাস ব্যবহার করে।",
+      "reason": "Omits the entire sentence saying that the accompanying prompt is for reflection.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.b9b5dc8f968fd29aaa": {
+      "sourceSha256": "03be666e3c0aa98880c2c055604667da26823009fd1946c388571af97c7ec061",
+      "text": "জন্মকালীন চন্দ্র থেকে গুনলে বৃহস্পতি কোন ভাবে পড়ে তা দেখুন। তারপর একই তারিখের সারিতে লগ্ন থেকে গোনা ভাবটি খুঁজুন।",
+      "replaces": "জন্ম চাঁদ থেকে বৃহস্পতির ঘরটি পড়ুন, তারপরে আরোহণ থেকে একই তারিখের সারিটি সন্ধান করুন।",
+      "reason": "Translates the astrological ascendant as আরোহণ (the act of climbing) rather than the reference point in the chart.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.042b8fd133c5210967": {
+      "sourceSha256": "5fe68e6956ca2bc46763402d348340def8ffeb54a9135a613b778a46f5b8aa7c",
+      "text": "আপনার ক্যালেন্ডারে এমন একটি পূর্বনির্ধারিত কাজ খুঁজুন যার সময় বদলেছে। পরিবর্তনের বাস্তব কারণটি লিখুন।",
+      "replaces": "আপনার ক্যালেন্ডারটি পর্যালোচনা করুন এবং সেই পরিবর্তনের কার্যকর কারণ লিখুন।",
+      "reason": "Drops the rescheduled commitment itself; the text refers to a change without identifying what changed.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.c907d70b0441ed7dd008": {
+      "sourceSha256": "c907d70b0441ed7dd0084e0a42481dd420acaa0df9b21c9b302acecfcf80952d",
+      "text": "বেছে নেওয়া সময়গুলিতে রাশিতে গ্রহের অবস্থান দেখানো হয়েছে। এগুলি রাশিতে প্রবেশ বা রাশি ত্যাগের সঠিক সময় নয়। কোনো ক্ষতি বা দুর্ভাগ্যের পূর্বাভাস দেওয়া হয়নি।",
+      "replaces": "নমুনা চিহ্ন অবস্থান, সঠিক প্রবেশ বা প্রস্থান সময় নয়; কোন পূর্বাভাস ক্ষতি বা দুর্ভাগ্য।",
+      "reason": "The Bengali fragment কোন পূর্বাভাস ক্ষতি বা দুর্ভাগ্য lacks a negating verb or particle. It does not unambiguously convey that no loss or misfortune is predicted.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-display.label.e6a6c88263b0361ff9": {
+      "sourceSha256": "0b48eae3d6a7b6199495308bd64fe6f1486bc34ec48b5f87444822e6dd79ce5b",
+      "text": "সীমানার বিন্দুগুলিও গণনায় ধরলে রাহু-কেতুর একই অর্ধবৃত্তে সাতটি শাস্ত্রীয় গ্রহের সব কটি পড়ে না।",
+      "replaces": "সাতটি শাস্ত্রীয় গ্রহ রাহু-কেতু অর্ধচক্রের মধ্যে নেই, যার মধ্যে এর সীমান্ত পয়েন্টগুলিও রয়েছে।",
+      "reason": "The source says the planets are not ALL in the same semicircle. The Bengali plural negation drops the all/not-all qualifier, and can imply none are in it.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.060335e81c84049615": {
+      "sourceSha256": "04a2691dfb30be8f56dfce95f1635211dcaa1485322f19263235ee5470910bfa",
+      "text": "ছাপানো ধ্বনিটি জোরে উচ্চারণ করুন। নামগুলি তুলনা করার আগে আপনার পরিবার কোন উচ্চারণটি ব্যবহার করে জেনে নিন।",
+      "replaces": "নামের তুলনা করার আগে আপনার পরিবারের সদস্যদের জিজ্ঞেস করুন তারা কোন উচ্চারণ ব্যবহার করে।",
+      "reason": "Omits the entire instruction to say the printed syllable aloud.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.215fb37ed347ce40ea23c73023e8858e2abe46c9cd5f1610abc69984ec23b0ea": {
+      "sourceSha256": "215fb37ed347ce40ea23c73023e8858e2abe46c9cd5f1610abc69984ec23b0ea",
+      "text": "ত্রৈমাসিক 1 (মাস 1–3): অগ্রাধিকার, শেখা, সম্পর্ক ও আর্থিক অবস্থার বাস্তবসম্মত প্রাথমিক চিত্র নির্ধারণ করুন।",
+      "replaces": "ত্রৈমাসিক 1 (মাস 1 3): অগ্রাধিকার, শিক্ষা, সম্পর্ক এবং অর্থের জন্য একটি বাস্তবসম্মত বেসলাইন সেট করুন।",
+      "reason": "The source range 1–3 is broken into 1 3 in the quarter label, obscuring the included months.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.17d9ce58965bdddeceb5eec97416c5a921d755289d913955eed41637e5cb9a5b": {
+      "sourceSha256": "17d9ce58965bdddeceb5eec97416c5a921d755289d913955eed41637e5cb9a5b",
+      "text": "দিন 31–60: একটি ব্যবহারিক প্রকল্প শেষ করুন, নিজের কাজের নমুনাগুলি হালনাগাদ করুন এবং নির্দিষ্ট বিষয়ে মতামত চান।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.6def0e001b86cef72b6946f2ee22451234fb4c69a1aad89dd596a337f8212f72": {
+      "sourceSha256": "6def0e001b86cef72b6946f2ee22451234fb4c69a1aad89dd596a337f8212f72",
+      "text": "ত্রৈমাসিক 4 (মাস 10–12): কী কাজে এসেছে তা লিখুন, লক্ষ্যগুলি সংশোধন করুন এবং তথ্যপ্রমাণ ও নিজের বিচারবুদ্ধি দিয়ে আগামী বছরের পরিকল্পনা করুন।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.760a40e8126c87b82ce8e634ce5ec7ab6e757b4eb8d78fdeba23071a5558d783": {
+      "sourceSha256": "760a40e8126c87b82ce8e634ce5ec7ab6e757b4eb8d78fdeba23071a5558d783",
+      "text": "ত্রৈমাসিক 3 (মাস 7–9): বাস্তব ফলাফলের আলোকে কাজের চাপ, সম্পর্ক ও খরচ আবার পর্যালোচনা করুন।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.7f2cc8bb2b295ddd6d5d71eb000c19a17a26426d01441f2d29d6e65d81289b69": {
+      "sourceSha256": "7f2cc8bb2b295ddd6d5d71eb000c19a17a26426d01441f2d29d6e65d81289b69",
+      "text": "দিন 61–90: শুরুর অবস্থার সঙ্গে ফলাফল তুলনা করুন, বাস্তবে কী কী কাজের সুযোগ আসছে তা লিখে রাখুন এবং চাকরি বদলের আগে পরিকল্পনাটি সংশোধন করুন।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.8af09dcc53f2136d35b2e3173a8d49a6c15702237fff335542b42ef28b2b2ceb": {
+      "sourceSha256": "8af09dcc53f2136d35b2e3173a8d49a6c15702237fff335542b42ef28b2b2ceb",
+      "text": "এই প্রচলিত নিয়মে ব্যক্তি 2-এর চন্দ্ররাশির শ্রেণির সঙ্গে ব্যক্তি 1-এর চন্দ্ররাশির শ্রেণির তুলনা করা হয়।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.a3131e58927b374ce6a3f1775b909fb9e605d9d86f9cefcd16a42072157ea992": {
+      "sourceSha256": "a3131e58927b374ce6a3f1775b909fb9e605d9d86f9cefcd16a42072157ea992",
+      "text": "দিন 1–30: আপনার কাজের সঙ্গে সম্পর্কিত একটি দক্ষতা বেছে নিন। শুরুতে নিজের দক্ষতার স্তর লিখে রাখুন এবং প্রতি সপ্তাহে শেখার জন্য একটি পরিমাপযোগ্য লক্ষ্য নির্ধারণ করুন।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.b7e59e6eb271100e70aa194267edb6896659a908bb512a9f0fe9586c5ee6873f": {
+      "sourceSha256": "b7e59e6eb271100e70aa194267edb6896659a908bb512a9f0fe9586c5ee6873f",
+      "text": "ত্রৈমাসিক 2 (মাস 4–6): অগ্রগতি পর্যালোচনা করুন, মতামত চান এবং হাতে থাকা সম্পদ অনুযায়ী দায়িত্বগুলি সামঞ্জস্য করুন।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.867b1cd454690afaf4db1ac4bcc2a25eb001ccdc71dd2b50a0df916814d1ce15": {
+      "sourceSha256": "867b1cd454690afaf4db1ac4bcc2a25eb001ccdc71dd2b50a0df916814d1ce15",
+      "text": "পিথাগোরীয় পদ্ধতিতে যোগফল 11, 22 ও 33 অপরিবর্তিত রাখা হয়। ক্যালডীয় সারণিতে অক্ষরগুলিকে 1–8 পর্যন্ত মান দেওয়া হয়, তারপর প্রতিটি যোগফল এক অঙ্কে নামানো হয়। প্রতিটি ফল ব্যবহৃত বর্ণমালা ও বানানের ওপর নির্ভর করে।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.automatic-report-content.copy.152792c63607501d16.d394d9254d50268e": {
+      "sourceSha256": "914305f21412ef29cd5fad5018c19ab7cea89adffe552a8b042055dfcb477681",
+      "text": "নামকরণের সারণিতে নক্ষত্রের {arg1} পদের জন্য {arg0} দেওয়া আছে। {arg2} উচ্চারণ যাচাই করতে পরিবারের সঙ্গে প্রতিটি নাম মুখে উচ্চারণ করুন।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.automatic-report-content.copy.be694ab72e03215afd.3991754076a2b23a": {
+      "sourceSha256": "4452473f20a5b7d968b402f11fc5438076207673b49feec30c45748a65d4dd34",
+      "text": "{arg0}-এ গণনা অনুযায়ী মহাদশা {arg1}, অন্তর্দশা {arg2} এবং প্রত্যন্তর দশা {arg3}। এই গণনায় প্রত্যন্তর দশার শেষ সময় {arg4}। তৃতীয় স্তরের দশার সারণির সঙ্গে এই UTC সময়টি মিলিয়ে দেখুন। প্রতিবেদনে ব্যবহৃত জন্মকালীন চন্দ্রের অবস্থানের ওপর এই সময় নির্ভর করে।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.automatic-report-content.copy.d044984a1992b041f0.1978ee9a0ce7d518": {
+      "sourceSha256": "00e784034d06a8891c5ebd81d005f38e3c208123added2395e9b7ed79ff8815a",
+      "text": "{arg0} তারিখে শনি {arg1} রাশিতে। আপনার জন্মকালীন চন্দ্র {arg3} রাশিতে; সেখান থেকে গুনলে শনির অবস্থান {arg2} ভাবে। তিন রাশির নিয়ম অনুযায়ী ফল “{arg4}”। পরের পর্যবেক্ষণগুলির সঙ্গে তুলনা করতে তারিখসহ সারণিটি দেখুন। এটি দিয়ে শুরু বা শেষের নির্ভুল সময় নির্ধারণ করা যায় না।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.5cc6904c8110801395.533a63f8b406d157": {
+      "sourceSha256": "fe63cbaf53df640bf7e32d79a6666f43720c4df0d651566fc0ef7ddd107e91ee",
+      "text": "আপনার লগ্ন {arg1} রাশির শুরু থেকে {arg0}° অতিক্রম করেছে এবং 9টি অংশের মধ্যে {arg2} অংশে রয়েছে। {arg3} হল {arg4} রাশি। {arg5}-কে অংশ 1 ধরে গণনা করুন। ক্রমটি হল {arg6}। এই হিসাবে D9 লগ্ন পড়ে {arg7} রাশিতে।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.6b25643b50b02483dd": {
+      "sourceSha256": "ad5757860dfe92adabf0c4629c7293d46f2a8aa9ed1698b086d378e36491ee72",
+      "text": "প্রতিটি জন্মছকের নিজস্ব লগ্ন এবং প্রতিটি ভাবের অধিপতি রয়েছে। এই তুলনা আলোচনায় সাহায্য করে। এটি সামঞ্জস্যের কোনো অতিরিক্ত স্কোর দেয় না এবং কাউকে বিচারও করে না।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.9bd718e36ad45be2f6": {
+      "sourceSha256": "d0e4ec3742c9b2dc87f5b0293b3a6cbdca29cb75f2b7ac6abd15b5c5397b1a3f",
+      "text": "শুধু A–Z অক্ষরগুলি গণনায় ধরা হয়। যে গোষ্ঠীতে কোনো অক্ষর নেই, তার কোনো সংখ্যাও নেই। এই প্রতীকী পদ্ধতি দিয়ে ভাগ্য, দক্ষতা বা কোনো শিশুর ভবিষ্যৎ নির্ধারণ করা যায় না।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.f2424f9c03316dee11": {
+      "sourceSha256": "2efdcd0f53f486a362cbcacf117ff6be05cdbdf6987d3b96b6640287b4cd3729",
+      "text": "জন্মছকের প্রতিটি 30° রাশিকে 3°20' করে নয়টি সমান অংশে ভাগ করুন। চর রাশির ক্ষেত্রে সেই রাশি থেকে, স্থির রাশির ক্ষেত্রে সেখান থেকে নবম রাশি এবং দ্বিস্বভাব রাশির ক্ষেত্রে পঞ্চম রাশি থেকে শুরু করুন। শুরুর রাশি নির্ণয়ের সময় জন্মছকের সংশ্লিষ্ট রাশিটিকে প্রথম ধরে গুনুন।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.e02bbc7ee672516e53.a38c8b2d14a82cdc": {
+      "sourceSha256": "325945872d607ad6fbfabfc80a90622a9835d1eea7ea0d1234df214bdd5e7524",
+      "text": "অধিপতি {arg0}, ভাব {arg1}-এ।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-insights.copy.f80f5a810dba429cad.2052403b80df9aae": {
+      "sourceSha256": "8a1d740dba3262313aa320630eca4af35fac724656ca6e750344fa93fe5f0072",
+      "text": "দিন {arg0}",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.0641af39ae86c0233e": {
+      "sourceSha256": "470f43f9163841c7490e410ccc33780491f9d1cca5c927f5d3ba7a7714cb35ef",
+      "text": "01 / আপনার পরিচিতি",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.4f11211580e5b2872d": {
+      "sourceSha256": "79ea93c2b302f0d0e707336f6165eb3fccf9da0c5615367a5d628fe576efea11",
+      "text": "বর্তমান অন্তর্দশা",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.ea2aa5e8efc2a9cddd": {
+      "sourceSha256": "0ebd3582e1427c5797f772a64fe41e4e992de49c3e7ac4e05ff0545170c31749",
+      "text": "ক্যালডীয় পদ্ধতিতে অক্ষরের মান 1–8। এখানে বানানের অক্ষরগুলির মোট যোগফল ও তা থেকে পাওয়া এক অঙ্কের মূল সংখ্যা দেখানো হয়েছে।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.213140bf57f4379e65": {
+      "sourceSha256": "f7a86d659f43d2d2985b63d9977ae29235c7e08b2dbae555a2612c5f5cc84a70",
+      "text": "দুজনের করা একটি সমঝোতা আবার পর্যালোচনা করুন। কোন দিকটি দুজনেরই কাজে এসেছে, আর কোথায় পরিবর্তন দরকার?",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.d93055eafe21a11f20": {
+      "sourceSha256": "de6e3a56cbc0786d6573fb3f2a8dba06691abaa20b6115034cf427944e3cd9bf",
+      "text": "প্রতিবেদনে দেওয়া তিন রাশির ক্রমের সঙ্গে শনির দুটি পর্যবেক্ষণ মিলিয়ে দেখুন।",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.25cbca00394249edb6a5": {
+      "sourceSha256": "25cbca00394249edb6a5ef72a61e938d4aed1d5f4cd84b216ad339dadf1dca94",
+      "text": "D1 / রাশিচক্র",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.43549d37762722c21d5d": {
+      "sourceSha256": "43549d37762722c21d5ddc293817b0499e994cfb2fa7a2ed30bebfc3d76c7eee",
+      "text": "চন্দ্রকক্ষের ছেদবিন্দুর গড় অবস্থান যাচাইয়ের পদ্ধতি",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.57ac8ec601726e4d07d3": {
+      "sourceSha256": "57ac8ec601726e4d07d32db3a648459fe20d46501023c1a9edea0c2478e696c3",
+      "text": "D9 / নবাংশ",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.5dc053f02204647e017e": {
+      "sourceSha256": "5dc053f02204647e017edcb30524d4a9ce30f74926f4ec573911aef4f64b9400",
+      "text": "06 / প্রচলিত সূচক",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.6c4eda071fa94e52d55d": {
+      "sourceSha256": "6c4eda071fa94e52d55d17e150e9192553851da2a141cbfebb598da23bcf1278",
+      "text": "02 / জন্মছকের বিন্যাস",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.79ea93c2b302f0d0e707": {
+      "sourceSha256": "79ea93c2b302f0d0e707336f6165eb3fccf9da0c5615367a5d628fe576efea11",
+      "text": "বর্তমান অন্তর্দশা",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.95ca42a37c49e46f7136": {
+      "sourceSha256": "95ca42a37c49e46f7136cbf06fc5b94a5b0cd558b45d0a9a488d358f8ee381df",
+      "text": "07 / সংখ্যাতত্ত্ব",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.279a4568104f6cfd85e744f09551a21d6af709b7d843ff38152ae4fdeb7a3d49": {
+      "sourceSha256": "279a4568104f6cfd85e744f09551a21d6af709b7d843ff38152ae4fdeb7a3d49",
+      "text": "ভেবে দেখুন, কোন ক্ষেত্রে আপনি নতুন কিছু খোঁজেন আর কোন ক্ষেত্রে সরলতা পছন্দ করেন। ভয় থেকে করা ভবিষ্যদ্বাণীর ওপর নির্ভর না করে নিজের অভিজ্ঞতা ডায়েরিতে লিখুন এবং বাস্তব তথ্যের ভিত্তিতে সিদ্ধান্ত নিন।",
+      "replaces": "আপনি কোথায় নতুনত্ব খুঁজছেন এবং কোথায় সরলতা পছন্দ করেন তা পর্যালোচনা করুন।",
+      "reason": "Omits the instruction to journal and use grounded decisions instead of fear-based predictions.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.calculation.6fd2f1646bd6f72bcaecf4d73ab40b4c4222d96845ca0927db183b8412a94cdd": {
+      "sourceSha256": "6fd2f1646bd6f72bcaecf4d73ab40b4c4222d96845ca0927db183b8412a94cdd",
+      "text": "এই অর্ডারের জন্য রোমান হরফে নামের বানান আলাদাভাবে নিশ্চিত করা হয়নি। তাই এখানে সংখ্যাতাত্ত্বিক ব্যাখ্যায় শুধু আপনার জন্মতারিখ ব্যবহার করা হয়েছে।",
+      "replaces": "এই ক্রমটিতে আলাদাভাবে নিশ্চিত রোমান-অক্ষর বানান নেই। এখানে সংখ্যাসূচক পাঠ্য শুধুমাত্র আপনার জন্ম তারিখ ব্যবহার করে।",
+      "reason": "The purchase order becomes এই ক্রমটিতে (in this sequence), obscuring which stored Roman-letter spelling was checked.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.1788ff0ae3e39bc59bae50c0c3ec437f544a50576446396cd889b1cf4fc49499": {
+      "sourceSha256": "1788ff0ae3e39bc59bae50c0c3ec437f544a50576446396cd889b1cf4fc49499",
+      "text": "এই অর্ডারের সঙ্গে আপনি যে বিকল্প বানানগুলি জমা দিয়েছেন, সেগুলি তুলনার সারণিতে দেওয়া আছে। যে বানানটি তুলনা করতে চান, ঠিক সেই বানানের সারিটি দেখুন।",
+      "replaces": "তুলনা টেবিলে এই ক্রম অনুসারে জমা দেওয়া বিকল্পগুলি তালিকাভুক্ত করা হয়। আপনি যে সঠিক বানান তুলনা করতে চান তার জন্য সারিটি ব্যবহার করুন।",
+      "reason": "The alternatives submitted with the purchase order become those submitted এই ক্রম অনুসারে (in this sequence).",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.48d364b89f8a1ea626d1eb2f6b3fd0c85df6545096c0ed6c7ff0d516ae301883": {
+      "sourceSha256": "48d364b89f8a1ea626d1eb2f6b3fd0c85df6545096c0ed6c7ff0d516ae301883",
+      "text": "এই মাসের পর্যালোচনায় আপনার প্রকৃত আয়, আর্থিক দায়দায়িত্ব ও হাতে থাকা সঞ্চয়ের পরিমাণ লিখে রাখুন। এই চক্র থেকে বিনিয়োগে কত ফেরত পাবেন, কোনো খরচ বহন করার সামর্থ্য আপনার আছে কি না, বা লাভের সম্ভাবনা কত, তা অনুমান করা যায় না।",
+      "replaces": "এই মাসের পর্যালোচনাটি ব্যবহার করে প্রকৃত আয়, বাধ্যবাধকতা এবং উপলব্ধ সঞ্চয়গুলি লিখুন। চক্রটি আয়, সাশ্রয়ী মূল্যের বা লাভের সম্ভাবনা অনুমান করতে পারে না।",
+      "reason": "In the financial limitation, return is translated as আয় (income) and affordability as সাশ্রয়ী মূল্যের (low-priced), changing the quantities the cycle cannot estimate.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.8331445785246fc3c984b147b9eabd224d56402a7700498e27e7ef41b131f2fd": {
+      "sourceSha256": "8331445785246fc3c984b147b9eabd224d56402a7700498e27e7ef41b131f2fd",
+      "text": "সম্প্রতি নেওয়া দুটি সিদ্ধান্তের কথা লিখুন। একটির সঙ্গে এই বিষয়টির মিল আছে, অন্যটির নেই। কোন কোন পরিস্থিতি এই পার্থক্যটি ব্যাখ্যা করে?",
+      "replaces": "সাম্প্রতিক এক সিদ্ধান্তের বর্ণনা দাও যেটা এই থিমের সাথে মিলে যায় এবং যেটা মিলে না। কোন পরিস্থিতিতে পার্থক্য ব্যাখ্যা করা যায়?",
+      "reason": "Requests one recent decision that both fits and does not fit instead of two contrasting choices.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.a5aa0fc413abe755ead557d95cf9a11e0baf15afce0a8e844c734b45e621875f": {
+      "sourceSha256": "a5aa0fc413abe755ead557d95cf9a11e0baf15afce0a8e844c734b45e621875f",
+      "text": "আপনার প্রশ্নে কোন একটি বিষয় আপনি আগেই ধরে নিয়েছেন, তা লিখুন। কী করবেন স্থির করার আগে নিজের অভিজ্ঞতা থেকে দুটি উদাহরণ খুঁজুন: একটি সেই ধারণার পক্ষে যায়, অন্যটি তা নিয়ে প্রশ্ন তোলে।",
+      "replaces": "আপনার প্রশ্নের মধ্যে একটি অনুমানের নাম দিন। আপনার অভিজ্ঞতা থেকে একটি উদাহরণ খুঁজুন যা এটি সমর্থন করে এবং যা সিদ্ধান্ত নেওয়ার আগে এটিকে চ্যালেঞ্জ করে।",
+      "reason": "Requests a single example that both supports and challenges the assumption, losing the source’s instruction to find two different examples.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "report.dateName.fc312055359063367740412ca6dbce03db741fc1dbb177eb9e957c299fb98180": {
+      "sourceSha256": "fc312055359063367740412ca6dbce03db741fc1dbb177eb9e957c299fb98180",
+      "text": "নিজের এমন একটি পছন্দের কথা ভাবুন, যা আপনি অন্যজনকে জানাতে চান। নিজের সংখ্যা থেকে তাঁর পছন্দ অনুমান না করে তাঁকেই জিজ্ঞেস করুন তিনি কী পছন্দ করেন।",
+      "replaces": "আপনার নিজের নম্বর থেকে এটি অনুমান না করে অন্য ব্যক্তির সম্পর্কে জিজ্ঞাসা করুন।",
+      "reason": "Omits the first preference-prompt sentence and drops the other person’s preference, leaving only a vague question about them.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.automatic-report-content.copy.c1dd98bea5eb835ea8.a3f2e31ec7df765f": {
+      "sourceSha256": "30734a0759231d73a4b9384e133472a16e17b405cdd32268775a414f2fef6214",
+      "text": "জন্মমাসের যে দিনের তারিখে আপনার জন্ম ({arg0}), তা থেকে জন্মসংখ্যা {arg1} পাওয়া যায়। সম্পূর্ণ জন্মতারিখ {arg2} থেকে জীবনপথ সংখ্যা {arg3} পাওয়া যায়। জন্মসংখ্যার সারণিতে দুটি ফলই মিলিয়ে দেখুন।",
+      "replaces": "আপনার জন্ম তারিখ {arg0} জন্ম সংখ্যা {arg1} দেয়; আপনার পূর্ণ তারিখ {arg2} জীবন পথ {arg3} দেয়। উভয় ফলাফল পরীক্ষা করতে জন্ম-সংখ্যা টেবিলটি ব্যবহার করুন।",
+      "reason": "Replaces birth day (the day component alone) with জন্ম তারিখ (birth date), blurring the distinction between the two inputs used in this calculation.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.5474c5306fd3521d08": {
+      "sourceSha256": "5841004b9d601ca1016207f5519c1a2bcbcb3c3c52d8ffbff3b1a0f846d9e422",
+      "text": "রাশি, তার প্রচলিত অধিপতি গ্রহ এবং জন্মছকে সেই গ্রহের প্রকৃত অবস্থান, এই তিনটি দিক আলাদাভাবে বিবেচনা করা যায়। এগুলি থেকে কোন কারণে কী ঘটবে তার পূর্বাভাস দেওয়া যায় না।",
+      "replaces": "চিহ্ন, এর ঐতিহ্যবাহী শাসক এবং এর প্রকৃত জন্মস্থান পৃথক পাঠক লেন্স প্রদান করে, কারণগত ভবিষ্যদ্বাণী নয়।",
+      "reason": "Actual natal placement becomes জন্মস্থান (birthplace), a different kind of location.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.63e80246186d9d8592": {
+      "sourceSha256": "768eec1dead041bd729d346b902733b0b90460944a26e56db3dc8f2d171f1ace",
+      "text": "UTC-তে দেওয়া তারিখগুলি এই গণনাপদ্ধতি অনুসারে নির্ধারিত। জন্মমুহূর্তে চন্দ্রের গণনাকৃত অবস্থান বদলালে তারিখগুলি কয়েক দিন এগিয়ে বা পিছিয়ে যেতে পারে। জন্মছকে গ্রহগুলির অবস্থানকে নিজের অভিজ্ঞতা নিয়ে ভাবার সূত্র হিসেবে নিন।",
+      "replaces": "UTC তারিখগুলি এই মডেলটি অনুসরণ করে। গণনা করা জন্ম চাঁদের পরিবর্তনগুলি তাদের কয়েক দিনের দ্বারা স্থানান্তর করতে পারে। প্রতিবিম্বের জন্য প্রম্পট হিসাবে জন্ম স্থানগুলি ব্যবহার করুন।",
+      "reason": "Translates natal placements as জন্ম স্থানগুলি (birth locations), changing what to use for reflection.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-depth.copy.cbe4d1ee871bc9e2f3": {
+      "sourceSha256": "57d56c5abb7793cb7356326450bc0dd5bf0ce65d29db4b6b62589819d7c1cbe7",
+      "text": "এগুলি লো শু ছকের আটটি জ্যামিতিক রেখা। সংখ্যাগুলি শুধু নথিভুক্ত জন্মতারিখে কোন অঙ্ক কতবার আছে তা দেখায়। এ থেকে ব্যক্তিত্বের ত্রুটি বোঝা যায় না, কারও সামর্থ্যও মাপা হয় না।",
+      "replaces": "এই আটটি জ্যামিতিক রেখা লো শু লেআউটের। গণনাগুলি কেবলমাত্র রেকর্ডকৃত জন্ম তারিখের সংখ্যাগুলি দেখায়, ব্যক্তিত্বের ত্রুটি বা পরিমাপযোগ্য ক্ষমতা নয়।",
+      "reason": "Changes measured abilities to পরিমাপযোগ্য ক্ষমতা (measurable abilities), which changes the claim about what the count measures.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.c766c012462c025520": {
+      "sourceSha256": "dff44166935dede37dc7536e2c96a648d5bf1d28d5da58b4fa883ff91d64d8b8",
+      "text": "এগুলি জন্মের সময় থেকে গণনা করা দশার সময়কাল। এগুলি দিয়ে আয়ু অনুমান করা হয় না। জন্মের সময় যে মূল দশাটি চলছিল, তার ইতিমধ্যে অতিবাহিত অংশ গোড়া থেকে আবার গণনা করা হয় না।",
+      "replaces": "এইগুলি জন্মের সাথে শুরু হওয়া গাণিতিক সময়কাল, একটি আয়ু অনুমান নয়। প্রথম পেরিয়ে যাওয়া পিতা বা মাতা পুনরায় শুরু হয় না।",
+      "reason": "The parent Dasha interval becomes পিতা বা মাতা (father or mother) in a duration rule.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.ddb06c92fc73e84d7e": {
+      "sourceSha256": "110f4ac20f8ae5ca8cc81599ed282fbccbdfabd17bd7d6d777d52305ee5709de",
+      "text": "এগুলি উত্তর ভারতীয় রীতির D1 ও D9 ছক। প্রতিটি ভাবের নম্বর নির্দিষ্ট জায়গাতেই থাকে। জন্মতথ্য অনুযায়ী সেই ভাবগুলিতে কোন রাশি ও গ্রহ থাকবে, তা বদলায়।",
+      "replaces": "উত্তর ভারতীয় হাউস-ফিক্সড D1 এবং D9 ডায়াগ্রাম। হাউস নম্বরগুলি স্থির থাকে; ইনপুট অনুসারে লক্ষণ এবং গ্রহগুলি পরিবর্তিত হয়।",
+      "reason": "The fixed-house diagram legend translates zodiac signs as লক্ষণ (symptoms or indications), obscuring the chart elements that vary.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-pdf.label.f13a280cd3148b6e12": {
+      "sourceSha256": "c45dfa14480a81ecbe08a0a0d046efde3150c3ccf0a759da517612cf32e2d1e7",
+      "text": "নিয়মের সঙ্গে মিলের তুলনা: ভাবভিত্তিক নিয়মটির সঙ্গে কোথায় কোথায় মিল পাওয়া গেছে, তা উপরে দেখানো হয়েছে। শুধু মিলের সংখ্যা থেকে সম্পর্কের সামঞ্জস্য প্রমাণ করা যায় না। প্রচলিত কোনো নিয়ম খণ্ডিত হয়েছে কি না, তাও এই সংখ্যা দিয়ে স্থির করা যায় না।",
+      "replaces": "নিয়মের তুলনা: পৃথক হাউস-রুল ম্যাচগুলি উপরে দেখানো হয়েছে। এই গণনাগুলি একা সম্পর্কের সামঞ্জস্য বা একটি traditionalতিহ্যবাহী নিয়ম বাতিল করে না।",
+      "reason": "The malformed mixed-script token traditionalতিহ্যবাহী corrupts the text. The negated phrase also reads as cancelling compatibility instead of failing to establish it.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.editorial-practice.copy.6851d25abc9b3c2e31": {
+      "sourceSha256": "83f7942f50820ae7c65ba4a85ce8726facb856d1046b652a6e68fdbde09edd6b",
+      "text": "কোন সূচকটি একটি মাত্র নিয়ম থেকে পাওয়া যায় এবং কোন ব্যতিক্রমগুলির আলাদা ব্যাখ্যা দরকার, তা লিখে রাখুন।",
+      "replaces": "কোন সূচকটি একক নিয়ম থেকে অনুসরণ করে এবং কোন ব্যতিক্রমের জন্য একটি পৃথক পাঠ্য প্রয়োজন তা রেকর্ড করুন।",
+      "reason": "A distinct reading of the exception becomes পৃথক পাঠ্য (a separate text), changing the requested interpretation task.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.937fcf96d6f95964d3a3": {
+      "sourceSha256": "937fcf96d6f95964d3a3c539615cdab7517e0d6aef528b2a92c7c9b3f512a370",
+      "text": "এক লিপি থেকে অন্য লিপিতে নাম লেখার রীতি এবং নামকরণের প্রথা ভিন্ন হতে পারে। আপনার পরিবার বা এ বিষয়ে অভিজ্ঞ পুরোহিতের সঙ্গে উচ্চারণটি মিলিয়ে নিন।",
+      "replaces": "অনুবাদ এবং নামকরণের ঐতিহ্য ভিন্ন ভিন্ন, আপনার পরিবারের সাথে বা যোগ্যতাসম্পন্ন পুরোহিতের সাথে উচ্চারণ নিশ্চিত করুন।",
+      "reason": "Replaces transliteration with অনুবাদ (translation), changing the naming/pronunciation caveat.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.58b5d8c0cb3a96b20ec1": {
+      "sourceSha256": "58b5d8c0cb3a96b20ec1ed3dadcfa5b8d6260f1b461e0d726f25df8064b7d722",
+      "text": "ভরণী",
+      "sourceText": "Bharani",
+      "sourceRef": "lib/reports/editorial-display.ts#royal.term.58b5d8c0cb3a96b20ec1",
+      "ordinal": 2,
+      "references": [
+        "ray-1915-p248",
+        "viddhanidhi-1924-leaf38"
+      ],
+      "rationale": "The two independent Bengali lists agree on the display name after removal of grammatical case endings.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.02fa79b4754463cd1076": {
+      "sourceSha256": "02fa79b4754463cd10768712a3328ca5905f9dd2484e4618a380b3cf6dd148f6",
+      "text": "কৃত্তিকা",
+      "sourceText": "Krittika",
+      "sourceRef": "lib/reports/editorial-display.ts#royal.term.02fa79b4754463cd1076",
+      "ordinal": 3,
+      "references": [
+        "ray-1915-p248",
+        "viddhanidhi-1924-leaf38"
+      ],
+      "rationale": "The two independent Bengali lists agree on the display name after removal of grammatical case endings.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.ba3797499df332de66d9": {
+      "sourceSha256": "ba3797499df332de66d9bcb6b79a7e5c5a410b9cebcd0e772aaa28092361711d",
+      "text": "মৃগশিরা",
+      "sourceText": "Mrigashira",
+      "sourceRef": "lib/reports/editorial-display.ts#royal.term.ba3797499df332de66d9",
+      "ordinal": 5,
+      "references": [
+        "ray-1915-p248",
+        "viddhanidhi-1924-leaf38"
+      ],
+      "rationale": "The two independent Bengali lists agree on the display name after removal of grammatical case endings.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.7f2dfd115f9e4a4f16e6": {
+      "sourceSha256": "7f2dfd115f9e4a4f16e68cf91f266c8adeb2b902c4e9b61ee5e022b8df754116",
+      "text": "আর্দ্রা",
+      "sourceText": "Ardra",
+      "sourceRef": "lib/reports/editorial-display.ts#royal.term.7f2dfd115f9e4a4f16e6",
+      "ordinal": 6,
+      "references": [
+        "ray-1915-p248",
+        "viddhanidhi-1924-leaf38"
+      ],
+      "rationale": "The two independent Bengali lists agree on the display name after removal of grammatical case endings.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.0d0e99af8de855080e96": {
+      "sourceSha256": "0d0e99af8de855080e96eb9c3ff337dea61cef4a84829ffd580dfe59b092a3ac",
+      "text": "মঘা",
+      "sourceText": "Magha",
+      "sourceRef": "lib/reports/editorial-display.ts#royal.term.0d0e99af8de855080e96",
+      "ordinal": 10,
+      "references": [
+        "ray-1915-p248",
+        "viddhanidhi-1924-leaf38"
+      ],
+      "rationale": "The two independent Bengali lists agree on the display name after removal of grammatical case endings.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.dd7ff7681c7d193439a6": {
+      "sourceSha256": "dd7ff7681c7d193439a630255a20e288299c361bf9f72a4f660896db76fa2b51",
+      "text": "পূর্বফাল্গুনী",
+      "sourceText": "Purva Phalguni",
+      "sourceRef": "lib/reports/editorial-display.ts#royal.term.dd7ff7681c7d193439a6",
+      "ordinal": 11,
+      "references": [
+        "ray-1915-p248",
+        "viddhanidhi-1924-leaf38",
+        "bharati-magha-1333-leaf98"
+      ],
+      "rationale": "Use the long first vowel of ফাল্গুনী in the calendrical table and the astrology text. Ray uses the variant ফল্গুনী and an older spelling of পূর্ব.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.3c83e355810781839bb1": {
+      "sourceSha256": "3c83e355810781839bb102092e5c96eb57f5217c0dcb9f617e44b011a952740e",
+      "text": "হস্তা",
+      "sourceText": "Hasta",
+      "sourceRef": "lib/reports/editorial-display.ts#royal.term.3c83e355810781839bb1",
+      "ordinal": 13,
+      "references": [
+        "ray-1915-p248",
+        "viddhanidhi-1924-leaf38"
+      ],
+      "rationale": "The two independent Bengali lists agree on the display name after removal of grammatical case endings.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.00b6f83b795099b652c4": {
+      "sourceSha256": "00b6f83b795099b652c438976ef23b080d7225d6c5ad4dfefe6ea7592402200f",
+      "text": "পূর্বাষাঢ়া",
+      "sourceText": "Purva Ashadha",
+      "sourceRef": "lib/reports/editorial-display.ts#royal.term.00b6f83b795099b652c4",
+      "ordinal": 20,
+      "references": [
+        "ray-1915-p248",
+        "viddhanidhi-1924-leaf38"
+      ],
+      "rationale": "Use the joined Bengali name with modern পূর্ব, retaining the retroflex aspirate with nukta in আষাঢ়া. The 1915 source uses an older doubled consonant in the prefix.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.aa5c8ea1629cd532ed87": {
+      "sourceSha256": "aa5c8ea1629cd532ed87d27084afa9a196e39f5abb7d3f7fc629342f04451242",
+      "text": "উত্তরাষাঢ়া",
+      "sourceText": "Uttara Ashadha",
+      "sourceRef": "lib/reports/editorial-display.ts#royal.term.aa5c8ea1629cd532ed87",
+      "ordinal": 21,
+      "references": [
+        "ray-1915-p248",
+        "viddhanidhi-1924-leaf38"
+      ],
+      "rationale": "Preserve the distinct উত্তর prefix and the retroflex aspirate with nukta. Both texts corroborate the joined name.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.742377c4f0ad7091862f": {
+      "sourceSha256": "742377c4f0ad7091862fc2d1d343f6e0389be687cf91a371f88acf8e0ca68e36",
+      "text": "ধনিষ্ঠা",
+      "sourceText": "Dhanishta",
+      "sourceRef": "lib/reports/editorial-display.ts#royal.term.742377c4f0ad7091862f",
+      "ordinal": 23,
+      "references": [
+        "ray-1915-p248",
+        "viddhanidhi-1924-leaf38"
+      ],
+      "rationale": "The two independent Bengali lists agree on the display name after removal of grammatical case endings.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.416d56f2a0f3f8b2542d": {
+      "sourceSha256": "416d56f2a0f3f8b2542d10b3759a657c7c2285b3b46e4fb648200088c3c00bcb",
+      "text": "শতভিষা",
+      "sourceText": "Shatabhisha",
+      "sourceRef": "lib/reports/editorial-display.ts#royal.term.416d56f2a0f3f8b2542d",
+      "ordinal": 24,
+      "references": [
+        "ray-1915-p248",
+        "viddhanidhi-1924-leaf38"
+      ],
+      "rationale": "The two independent Bengali lists agree on the display name after removal of grammatical case endings.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.373266900ec1c2678598": {
+      "sourceSha256": "373266900ec1c26785985a9c24761d75ff50881829efa284d8fc64f9d7c598ef",
+      "text": "পূর্বভাদ্রপদ",
+      "sourceText": "Purva Bhadrapada",
+      "sourceRef": "lib/reports/editorial-display.ts#royal.term.373266900ec1c2678598",
+      "ordinal": 25,
+      "references": [
+        "ray-1915-p248",
+        "viddhanidhi-1924-leaf38",
+        "bharati-magha-1333-leaf98"
+      ],
+      "rationale": "Use the Bengali table’s ভাদ্রপদ form, also identifiable in the astrology text’s genitive. Ray gives the variant ending in পদা. Retain the directional prefix.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    },
+    "royal.term.689c60cddd2880d9a23f": {
+      "sourceSha256": "689c60cddd2880d9a23f85f5c74bab12a3ec426576876e7c904c71cf12aca3e6",
+      "text": "উত্তরভাদ্রপদ",
+      "sourceText": "Uttara Bhadrapada",
+      "sourceRef": "lib/reports/editorial-display.ts#royal.term.689c60cddd2880d9a23f",
+      "ordinal": 26,
+      "references": [
+        "ray-1915-p248",
+        "viddhanidhi-1924-leaf38",
+        "bharati-magha-1333-leaf98"
+      ],
+      "rationale": "Use the Bengali table’s ভাদ্রপদ form, also identifiable in the astrology text’s genitive. Ray gives the variant ending in পদা. Retain the directional prefix.",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_BN",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "locale": "ln",
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "sourceRun": 47072580242,
+  "sourceArtifactCorpus": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "entries": {
+    "account.workspace.pujaInfo": {
+      "sourceSha256": "91223a7dd832e9232b7437e6931583786879c3d5898f760bafd3747fe6fcd858",
+      "text": "Information sur Puja",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.pujaInfo",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "notification.push.body": {
+      "sourceSha256": "3a4d1a6dc6315b3f64f20d20fb6b62c723c520937c2fa6b21b2c75c84c6cc010",
+      "text": "Endjole-te na ndjole-te na ndjole-te na ndjole-te na ndjole-te na ndjole-te.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "notification.push.body",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.d3ec9e2b124436bd9c2e2bdca4fb657d": {
+      "sourceSha256": "e9431388a3048f012b62b4ef3ce5ba3635c15aa79da9909a5b83cc293f3c64d1",
+      "text": "O Panchang ko mpozo ko mpozo e calcula na {cityLabel} na {selectedDate}, e ko usa lo situesyon sélectionné é lo décalage de son fuseau horaire ({resolvedOffset}). Si on choisit une autre ville ou une autre date, les résultats seront recalculés. Le Tithi ou le Rahu Kaal d'aujourd'hui pour Paris peut ne pas correspondre à une autre localisation.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.2e9381fb9e0d33261454ce94e6062ec2",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.4fb355dac29ca2b9c10206d54e07c80c": {
+      "sourceSha256": "b906208dbb3768754bd9c544d1a79327525256fe1a191b83422bc31d0ccd3524",
+      "text": "Akambi nde vi vimoshottari dasha, kouma se sekerenya e'relata na nakshatra ya Lune, na nde e'relata na timeline.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.4fb355dac29ca2b9c10206d54e07c80c",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.d89248f56a4edf6d0ca5038b67678bba": {
+      "sourceSha256": "a0bd665f6eb5ab0f249a1b4f8b404d95569dea9919ef30a403ac6737e60c5e8a",
+      "text": "Ayamba na question, akole le méthode classique, aprove ensuite sa calculatrice. Aucun compte ou achat n'est requis pour lire ces guides.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.d89248f56a4edf6d0ca5038b67678bba",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.daily-horoscope-personalization.sections.0.paragraphs.1": {
+      "sourceSha256": "808d1189e24b0ae678e09daf950e1cb8e0a57d64f44ac4fc83a149606aa54fa8",
+      "text": "Si o kompara du siti web, vérifiez quel système de signes ils utilisent plutôt que de supposer qu’un résultat différent est un erreur de calcul.Si vous comparez deux sites web, vérifiez quel système de signes ils utilisent plutôt que de supposer qu’un résultat différent est un erreur de calcul.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.daily-horoscope-personalization.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.how-to-book-puja-online.sections.0.paragraphs.1": {
+      "sourceSha256": "0dc389de45ec1adf8455310ee9c572c1e593ddf494146fb65b29909348be7665",
+      "text": "O kalenda públiko de Puja e konté dates de referénce.Isso ka ndose a te aidé à planifier les questions, mais une date de festival n'est pas un slot de cérémonie réservé. Pour les observations sensibles à la localisation, confirmez la règle locale de Panchang et le fuseau horaire prévu.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.how-to-book-puja-online.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.how-to-book-puja-online.sections.1.paragraphs.1": {
+      "sourceSha256": "0f46b4af2c9e9f00696bc6b93812e6c23d726a3d1c2b8fe5dbeafa0b7a7bb6a8",
+      "text": "Se o no na oora o ta zoba na o account, trata a petision komo e atenda o coordinasion, e nono ke o lista de servisio e mo na linko Reserva Agora (Reserva agora).",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.how-to-book-puja-online.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lo-shu-grid-beginners.sections.2.paragraphs.1": {
+      "sourceSha256": "eb820bfeb4dc534984d8e91b3dc63af66651032fcfde1a72dfb4d6b476369667",
+      "text": "Si e siti e adjota e numero e bitima e diriji, e diriji o e destiny na grili, akoni na e site e adjota e numero e bitima e diriji, e diriji o e destiny na grili, akoni na e site e adjota e numero e bitima e diriji na e grili.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lo-shu-grid-beginners.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.panchang-five-elements.sections.2.paragraphs.0": {
+      "sourceSha256": "c9ba3ddb011e309958eeedbd86815b57e35eb51aa84ad99f8dcec7f91e5d80bc",
+      "text": "Nakshatra eloko la Lune na mikoko ya vinti-sep lunaires.Yoga combine les positions du Soleil et de la Lune selon des règles traditionnelles, tandis que Karana est associée à des divisions de moitié-tithi.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.panchang-five-elements.sections.2.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.0.paragraphs.1": {
+      "sourceSha256": "1b6379c7952d2be07c28ed3c58616583c9de46e4a84d3a167a21cb47b58ce684",
+      "text": "Se o lengo lako o ye kounkola basi basi vocabulaire ya graphique, o ka suffire de les guides éducatifs gratuits et des calculatrices; l'achat n'est pas nécessaire pour apprendre les bases.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.3.paragraphs.1": {
+      "sourceSha256": "c2252918d43396518648630753d28b95e71cedcdf4f728ca30d865662120c014",
+      "text": "Matenga o credentials de o conto privado e abra downloads de relatórios do site com login.Se não recebe um e-mail, primeiro verifique o seu histórico de relatórios e o diretório de spam, então entre em contato com o suporte com a referência do relatório, mas sem um password ou credenciais de pagamento.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.faq.0.1": {
+      "sourceSha256": "9b74d72c6c285cd2fb839070c27d1390575e9da80c21a2ddf364e92d3d9ba6b1",
+      "text": "Na Naksharix, on’a songa o leloko o naté na’o, na’o application a tente de résoudre les coordonnées; on n’a pas besoin de calculer soi-même la latitude et la longitude.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.faq.0.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.faq.2.1": {
+      "sourceSha256": "d95f8f1f3943770ecb742ddc255dbb1fbf6b2355f59852469a30f75a7bc90881",
+      "text": "Bambi na-atumia ayanamsha, maison, fuso-horaire, ou Rahu/Ketu na-atumia na-atumia na-atumia na-atumia na-atumia na-atumia na-atumia na-atumia na-atumia na-atumia na-atumia na-atumia na-atumia na-atumia na-atumia na-atumia",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.faq.2.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.sections.1.1": {
+      "sourceSha256": "1f87697a2c694053d3293c11e72c48bd27a33fc068de9bb21a632a08650818de",
+      "text": "Rashi se referie commonly to the Moon sign in Vedic use, while Nakshatra divides the zodiac into 27 lunar mansion segments. Vimshottari Dasha is a traditional sequence of planetary periods. These are different concepts; a single favorable or unfavorable label should not be treated as an event prediction. Different calculation settings can also lead to differences between websites.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.sections.1.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    }
+  },
+  "sourceArtifactId": 15704883629,
+  "sourceArtifactSha256": "20c5e3a8ff45c9b004a8c6d2f0ccb88c9879330702ccda4325baa6711650bf4f",
+  "sourceCorpusArtifactId": 15702118589,
+  "sourceCorpusArtifactSha256": "fc20fc019949aa1a7e2a5b5e1b6b460cddb9360d85a628d351862857b22d83f5"
+}

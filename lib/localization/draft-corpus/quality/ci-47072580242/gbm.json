@@ -1,0 +1,904 @@
+{
+  "schemaVersion": 1,
+  "locale": "gbm",
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "sourceRun": 47072580242,
+  "sourceArtifactCorpus": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "entries": {
+    "public.8e5dc0ec8282c8f05e27852d335257b0": {
+      "sourceSha256": "8e5dc0ec8282c8f05e27852d335257b0594ddb37ec37a1f969b6e5caae332647",
+      "text": "Read the free product-identification, evidence and delivery checklist | गूगल डूडल",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "public.8e5dc0ec8282c8f05e27852d335257b0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.f04d7be36de9c9432399dfcbaa168f78": {
+      "sourceSha256": "8e5dc0ec8282c8f05e27852d335257b0594ddb37ec37a1f969b6e5caae332647",
+      "text": "Read the free product-identification, evidence and delivery checklist | गूगल डूडल",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.f04d7be36de9c9432399dfcbaa168f78",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "public.abcf764e1d148dad4cc88a7c7a0f50cf": {
+      "sourceSha256": "abcf764e1d148dad4cc88a7c7a0f50cf838270ec6bb2f53dead8a297ec94db1d",
+      "text": "खरीदना चाहते हों प्राकृतिक beads or accessories?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "public.abcf764e1d148dad4cc88a7c7a0f50cf",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.9fdfb55a58107062890deb472b034c22": {
+      "sourceSha256": "abcf764e1d148dad4cc88a7c7a0f50cf838270ec6bb2f53dead8a297ec94db1d",
+      "text": "खरीदना चाहते हों प्राकृतिक beads or accessories?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.9fdfb55a58107062890deb472b034c22",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "public.ecd8b87276309a5db79ecb1387d46c51": {
+      "sourceSha256": "ecd8b87276309a5db79ecb1387d46c51fbd7657fa9de1fff5ae6aec26ad2a334",
+      "text": "Shop Rudraksha, Yantras and spiritual essentials. Browse products, add to cart and checkout safely. | ॐ श्री गणेशाय नमः",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "public.ecd8b87276309a5db79ecb1387d46c51",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.dc45da490ffc819fa582cfac57867d16": {
+      "sourceSha256": "ecd8b87276309a5db79ecb1387d46c51fbd7657fa9de1fff5ae6aec26ad2a334",
+      "text": "Shop Rudraksha, Yantras and spiritual essentials. Browse products, add to cart and checkout safely. | ॐ श्री गणेशाय नमः",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.dc45da490ffc819fa582cfac57867d16",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "pdf.kundliClient.reviewRequired": {
+      "sourceSha256": "f0742e3a82fe8b57c37b57a9e81cf8b1ff50df2d1378496cffd8f118ab5359ef",
+      "text": "आवश्यक समीक्षा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "pdf.kundliClient.reviewRequired",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "ai.membership.REVIEW": {
+      "sourceSha256": "f0742e3a82fe8b57c37b57a9e81cf8b1ff50df2d1378496cffd8f118ab5359ef",
+      "text": "आवश्यक समीक्षा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "ai.membership.REVIEW",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "package.customer.review": {
+      "sourceSha256": "f0742e3a82fe8b57c37b57a9e81cf8b1ff50df2d1378496cffd8f118ab5359ef",
+      "text": "आवश्यक समीक्षा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "package.customer.review",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "expert.operations.hold": {
+      "sourceSha256": "f0742e3a82fe8b57c37b57a9e81cf8b1ff50df2d1378496cffd8f118ab5359ef",
+      "text": "आवश्यक समीक्षा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "expert.operations.hold",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "payment.customer.reportNext": {
+      "sourceSha256": "14fdb0d2df6ef8eac92f23e462175be18ac390088dbe5605f0d9edabba3cca9a",
+      "text": "पूरा करणो खरीदी गयी रिपोर्ट की जानकारी, तब जाँच करो रिपोर्ट की स्थिति बाद में भेजने पर.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "payment.customer.reportNext",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "payment.customer.resume": {
+      "sourceSha256": "8b6872c9bdee8f21c8f5fafae37e0cc7cc8c34dd8fc93df2ceb9f0eb1b661d07",
+      "text": "समीक्षा / जारी रखना मौजूदा भुगतान",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "payment.customer.resume",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "package.customer.reviewPay": {
+      "sourceSha256": "8b6872c9bdee8f21c8f5fafae37e0cc7cc8c34dd8fc93df2ceb9f0eb1b661d07",
+      "text": "समीक्षा / जारी रखना मौजूदा भुगतान",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "package.customer.reviewPay",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "payment.customer.tooMany": {
+      "sourceSha256": "3031bb1e0ea7df99c0f19e835dc9f8449c58217b93afcc23697c3afb662e8c64",
+      "text": "बहुत से प्रयास. जाँच करें मौजूदा भुगतान इतिहास और फिर से कोशिश करें.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "payment.customer.tooMany",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "payment.customer.verifiedReview": {
+      "sourceSha256": "39030112d8718adf60cce2c21160da9975a552e99f8a32070d404061ca52d2be",
+      "text": "चेक करें भुगतान इतिहास और खरीदा गया सेवा पहले फिर से कोशिश करें; न दोबारा भुगतान करें.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "payment.customer.verifiedReview",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "payment.purpose.AI_MEMBERSHIP": {
+      "sourceSha256": "3d3f4dacb7f61129a518dd2b8863b99df463fb46bf7ed9755b6600be837001af",
+      "text": "सदस्यता",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "payment.purpose.AI_MEMBERSHIP",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "payment.purpose.DIGITAL_PACKAGE": {
+      "sourceSha256": "1a29215ba0dbc64707f0256cc85e077fba05e3ca5d467e27e2bcd16d2a5ddf00",
+      "text": "डिजिटल पैकेज",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "payment.purpose.DIGITAL_PACKAGE",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "payment.purpose.EXPERT_SERVICE": {
+      "sourceSha256": "7a694b73a9306e9e51e3ade370d77b42bdaf50b7affb6deec8cae39e146864e2",
+      "text": "सेवा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "payment.purpose.EXPERT_SERVICE",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "payment.purpose.SUBSCRIPTION": {
+      "sourceSha256": "4999c6c6c7badf456f5b0053b09a2076bdb2391a09ab10c9064a680f8f9a0b30",
+      "text": "सब्सक्रिप्शन",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "payment.purpose.SUBSCRIPTION",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "payment.purpose.YEARLY_REPORT": {
+      "sourceSha256": "fface22cef37e20101afe654e56ee0e46d8c639dbff4a459579a77cf5a766fa5",
+      "text": "वार्षिक रिपोर्ट",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "payment.purpose.YEARLY_REPORT",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.CLOSED": {
+      "sourceSha256": "c21ead0614e7e1b70edb3759e1d19ca1e12e6036980d10bfb73052fb1a018efa",
+      "text": "बंद",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.CLOSED",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.HIGH": {
+      "sourceSha256": "c4ebc6d4a5832cd9415f906ad03661110c705a72381c8b8b145761d02e2dd23a",
+      "text": "उच्च",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.HIGH",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.LOW": {
+      "sourceSha256": "f793de205ead5ac302c4a1627829dea41f176b1068b993a32373fc869918374b",
+      "text": "कम",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.LOW",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.NORMAL": {
+      "sourceSha256": "a7248eeb45eb1ce247f81693283e22e8b39e8a50890cecd22d02e75025547d90",
+      "text": "सामान्य",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.NORMAL",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.OPEN": {
+      "sourceSha256": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+      "text": "ओपन",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.OPEN",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.RESOLVED": {
+      "sourceSha256": "5be3c2c8354e1eb924b03a3dcc7fa4172e9aa0f4917b46b44fcc7daf8835d7a7",
+      "text": "हल",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.RESOLVED",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.open": {
+      "sourceSha256": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+      "text": "ओपन",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.open",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.adminIntro": {
+      "sourceSha256": "9fba3fa197d913d776da2478758633fc7ed4aba60c5f974b270113e2fb92b1dd",
+      "text": "समीक्षा ग्राहक मांगों और अपडेट उनके प्राथमिकता और स्थिति.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.adminIntro",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.conflict": {
+      "sourceSha256": "c013ddf4e4b815aec5bbe37dd0cb53ab5a20c12e2bf6053cef1850192f705bed",
+      "text": "संरक्षित अनुरोध बदल गया हो सकता है. फिर से लोड करें पहले कि आप कोई अन्य परिवर्तन करें.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.conflict",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.created": {
+      "sourceSha256": "d70b9e24bca26b409b9458ceca6c9e5c2b5c3171c37ff050c6f6a0d7a4420d2a",
+      "text": "बनाया",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.created",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.customer": {
+      "sourceSha256": "bf3763383aaf43069885db20b386631c6d5d8b8481df2a26769e9de5fe2f9c82",
+      "text": "ग्राहक",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.customer",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.customerIntro": {
+      "sourceSha256": "3d8c761c315982528c2df46a5b70b801a821afbc10b368de9c0691d534db929f",
+      "text": "भेजो एक निजी समर्थन अनुरोध और ट्रैक करो इसकी वर्तमान स्थिति.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.customerIntro",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.customerTitle": {
+      "sourceSha256": "d8c9da33b5d5659fdcfbbfe5a85f27d43e2834ce933f18f124ca76cbacf9d49e",
+      "text": "सेंट्रल सपोर्ट सेंटर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.customerTitle",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.details": {
+      "sourceSha256": "45989de49fb7f66dfe17a8fc26f3a02c7abcd74f7e8e6cf9f39fa0e3775780df",
+      "text": "विवरण",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.details",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.detailsHint": {
+      "sourceSha256": "a475b1893ac66582ac16d4d673bd938c9f760f88e75dd994b38efe8a876639dd",
+      "text": "वर्णन करो समस्या का बिना पासवर्ड या भुगतान विवरण साझा किये.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.detailsHint",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.supportCentre": {
+      "sourceSha256": "d8c9da33b5d5659fdcfbbfe5a85f27d43e2834ce933f18f124ca76cbacf9d49e",
+      "text": "सेंट्रल सपोर्ट सेंटर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.supportCentre",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.overview.created": {
+      "sourceSha256": "d70b9e24bca26b409b9458ceca6c9e5c2b5c3171c37ff050c6f6a0d7a4420d2a",
+      "text": "बनाया",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.overview.created",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.overview.customer": {
+      "sourceSha256": "bf3763383aaf43069885db20b386631c6d5d8b8481df2a26769e9de5fe2f9c82",
+      "text": "ग्राहक",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.overview.customer",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.emptyAdmin": {
+      "sourceSha256": "45527ee623bbca1b80d52b5707aabb43ccf355f747a4b8257c0f72b7bc3c047d",
+      "text": "अभी तक कोई समर्थन अनुरोध नहीं हैं.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.emptyAdmin",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.emptyCustomer": {
+      "sourceSha256": "2e1385519b8885a9c08857843a3e851e669c523330abcd2c0031cba61eba2d96",
+      "text": "आप का कोई समर्थन अनुरोध नहीं है.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.emptyCustomer",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.invalid": {
+      "sourceSha256": "582804cd672d3e7f14181f561430009eade79c4ef4ba3d8d4ba99f35684c17a9",
+      "text": "जाँच करो कि आवश्यक क्षेत्रों और उनके लंबाई, फिर फिर से कोशिश करें.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.invalid",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.limited": {
+      "sourceSha256": "c195247f0905313a046d0df304608b0a69eba3aa9f9d960c9ab3e4e2461c582f",
+      "text": "मांग की सीमा पहुँच गयी. कृपया प्रतीक्षा करें पहले कि आप फिर से कोशिश करें.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.limited",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.originalReply": {
+      "sourceSha256": "e58fdb317b4089e00213065a7dafaeb3198351378263d2cf69831b065ff948da",
+      "text": "एक पूर्व उत्तर न पुष्टि की गयी है. इसका मूल पाठ बहाल करें और बातचीत को फिर से कोशिश करने से पहले जाँचें.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.originalReply",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.originalRequest": {
+      "sourceSha256": "e24c79dd25be8d4c47057114ab3cac03483194c09f4500b1777657c280567e7f",
+      "text": "एक पिछली मांगण न पुष्टि की गयी. फिर से शुरू कर दीजिए और जाँच दीजिए कि मांगण सही है या नहीं.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.originalRequest",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.partnership": {
+      "sourceSha256": "542541948cfc22d2d1b4521fbd4b14947451ddeca4013d4ca463a3616d407aa6",
+      "text": "साझेदारी",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.partnership",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.recorded": {
+      "sourceSha256": "86643438bec2fb62a3843f40dab552f6bafa3c9210bc4d11d0c7788b30e1813d",
+      "text": "आपकी सहायता मांगण दर्ज की जा चुकी है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.recorded",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.refresh": {
+      "sourceSha256": "dd4c9cebf5a1e9892486db20807dd1f69a785f186c0481e27830ad29f544913a",
+      "text": "ताजा करुन",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.refresh",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.replyHint": {
+      "sourceSha256": "0542cb8a029a378165132ec8bcc58b0c959e02d47a22f15a6122dbb1d5997132",
+      "text": "उत्तर दे बिना पासवर्ड, OTPs या कार्ड विवरणों.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.replyHint",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.replyPrivate": {
+      "sourceSha256": "b23808363c62036868703bf0e6f1c3a09a34d431f1ebc772c318d56213075d0d",
+      "text": "उत्तर सुरक्षित किया गया है निजी ग्राहक समर्थन डेस्क. ई-मेल सूचना नहीं पुष्टि की गई थी.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.replyPrivate",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.replyProvider": {
+      "sourceSha256": "9f8320f642a7ea365f55f047b1d7b9670825c3eb2842a8ce6095eb7312d7dd83",
+      "text": "ईमेल प्रदाता ने एक ग्राहक सूचना स्वीकार की; इनबॉक्स वितरण नहीं पुष्टि की गई है.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.replyProvider",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.requests": {
+      "sourceSha256": "4c64a2a1c58138fe301a92028cac974bd41fc9fbef099f668718817c6646c8af",
+      "text": "आपकी मांगें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.requests",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.restoreDetails": {
+      "sourceSha256": "d2304da34aff61cad64425cc4a50047cb9c410748b3fd0ebc970e01266f9441d",
+      "text": "रिकवर अनकन्फिगरेड डेटा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.restoreDetails",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.save": {
+      "sourceSha256": "1509f561f2416598629b886ad7d3c05a7e221e4e0675c84bbff4ee6d9e03913d",
+      "text": "सहेजा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.save",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.savedRefreshFailed": {
+      "sourceSha256": "a37e3dbc50b383d762f9434a807a9086aaf6506bfb9227574c70a9dc296ef424",
+      "text": "परिवर्तन दर्ज कर दिये गये, पर सूची को ताजा कर सकने में अक्षम. ताजा कर दे कि ताजा कर दिये गये रिकॉर्ड को देख सकें.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.savedRefreshFailed",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.status": {
+      "sourceSha256": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+      "text": "स्थिति",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.status",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.subject": {
+      "sourceSha256": "68971283841aecdf1da48428849b3b33164ec5c41d0f3c4d6cea624db5aff8f2",
+      "text": "विषय",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.subject",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.subjectHint": {
+      "sourceSha256": "e4bb03b399c07eeda658d87305435a58818cb5e0c3b76ae054d99564cf14ef6b",
+      "text": "क्या आप मदद की जरूरत है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.subjectHint",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.status": {
+      "sourceSha256": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+      "text": "स्थिति",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.status",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "email.fulfilment.status": {
+      "sourceSha256": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+      "text": "स्थिति",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "email.fulfilment.status",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "dictionary.status": {
+      "sourceSha256": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+      "text": "स्थिति",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "dictionary.status",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.fulfilment.status": {
+      "sourceSha256": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+      "text": "स्थिति",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.fulfilment.status",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.overview.status": {
+      "sourceSha256": "920e413c7d411b61ef3e8c63b1cb6ad058d5f95f8b481dbafe60248387d8c355",
+      "text": "स्थिति",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.overview.status",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.unauthorized": {
+      "sourceSha256": "499715fe281e8aad7aca938f09f0d367d28afcd2f4eb1c9bc2ce24ba901f8727",
+      "text": "लॉगइन करुन क्यूंकि आपका पासवर्ड गलत है, फिर फिर से कोशिश करुन.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.unauthorized",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.unavailable": {
+      "sourceSha256": "99b533fe285309d2e87d9ee490dd2f188947e2ff68f6763e7d24b8cfa02cf1c2",
+      "text": "समर्थन मांगणों को नहीं मान्य कर सकूं. ताजा करुन फिर से कोशिश करुन.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.unavailable",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.unconfirmed": {
+      "sourceSha256": "eb1513821e4cd419628b4b8964cd544944cc7f935371d692cad9785b2eee2956",
+      "text": "परिवर्तन को पुष्टि नहीं की जा सकीं. जाँच करों कि सहेजे गए अनुरोधों को फिर से कोशिश करने से पहले विवरणों को बदल दिया गया है या नहीं.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.unconfirmed",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "support.workspace.unknown": {
+      "sourceSha256": "b84fc4bf0afc710fa77b66ce7292c7d98e5da0a8cae3935b87425489142b208f",
+      "text": "अनजान स्थिति",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "support.workspace.unknown",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.reportState.CANCELLED": {
+      "sourceSha256": "d353a99eb4556847ceeb3c306ac886cf6b4fa13043eb1864b9aeb0607fd5f2cc",
+      "text": "रद्द",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.reportState.CANCELLED",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.fulfilment.unknown": {
+      "sourceSha256": "b84fc4bf0afc710fa77b66ce7292c7d98e5da0a8cae3935b87425489142b208f",
+      "text": "अनजान स्थिति",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.fulfilment.unknown",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.overview.unknown": {
+      "sourceSha256": "b84fc4bf0afc710fa77b66ce7292c7d98e5da0a8cae3935b87425489142b208f",
+      "text": "अनजान स्थिति",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.overview.unknown",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.CANCELLED": {
+      "sourceSha256": "d353a99eb4556847ceeb3c306ac886cf6b4fa13043eb1864b9aeb0607fd5f2cc",
+      "text": "रद्द",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.CANCELLED",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.reportState.READY_FOR_DELIVERY": {
+      "sourceSha256": "dd2415b74669c13513db4c7dc58b69e4cdb22cd4bc5ba1499e945e2a9b0635aa",
+      "text": "तैयार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.reportState.READY_FOR_DELIVERY",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.reportState.READY_FOR_GENERATION": {
+      "sourceSha256": "cf5497dc7f28600febe3a0a64b6c165e5ca049d2f531c2eba706560f86693afd",
+      "text": "तैयार हो जाओ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.reportState.READY_FOR_GENERATION",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.reportState.RECEIVED": {
+      "sourceSha256": "49f19beeecf442ef476211c290c76edaf260b56f7dea5589963947207202c238",
+      "text": "प्राप्त",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.reportState.RECEIVED",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.READY_FOR_DELIVERY": {
+      "sourceSha256": "dd2415b74669c13513db4c7dc58b69e4cdb22cd4bc5ba1499e945e2a9b0635aa",
+      "text": "तैयार",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.READY_FOR_DELIVERY",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.role.USER": {
+      "sourceSha256": "b512d97e7cbf97c273e4db073bbb547aa65a84589227f8f3d9e4a72b9372a24d",
+      "text": "प्रयोगकर्ता",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.role.USER",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.account": {
+      "sourceSha256": "7e1b0d5641f2640ce9a953ec231eea2c27a2a7633f7d3c273e5735e2b30c10b7",
+      "text": "खाता",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.account",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "mobile.shell.account": {
+      "sourceSha256": "7e1b0d5641f2640ce9a953ec231eea2c27a2a7633f7d3c273e5735e2b30c10b7",
+      "text": "खाता",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "mobile.shell.account",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.overview.user": {
+      "sourceSha256": "b512d97e7cbf97c273e4db073bbb547aa65a84589227f8f3d9e4a72b9372a24d",
+      "text": "प्रयोगकर्ता",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.overview.user",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.user": {
+      "sourceSha256": "b512d97e7cbf97c273e4db073bbb547aa65a84589227f8f3d9e4a72b9372a24d",
+      "text": "प्रयोगकर्ता",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.user",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.aiMembership": {
+      "sourceSha256": "132c097d4f1989a27707502c7bf95d3c469b9d20a3972a8e86fb7cbcc69f088e",
+      "text": "AI सदस्यता और रद्द",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.aiMembership",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.availability": {
+      "sourceSha256": "12f67f8539c46701e62d1c50254cf025c22a992b06fea6d4c0e19705f21f4cac",
+      "text": "उपलब्धता",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.availability",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.editorial.availability": {
+      "sourceSha256": "12f67f8539c46701e62d1c50254cf025c22a992b06fea6d4c0e19705f21f4cac",
+      "text": "उपलब्धता",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.editorial.availability",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.calculatorsCopy": {
+      "sourceSha256": "95c926cb7da3cc91fdabe490e83e66c820e26abcce36a053328dae7af6b13605",
+      "text": "खोलो उपलब्ध ज्योतिष और संख्या विज्ञान कैलकुलेटर.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.calculatorsCopy",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.closeBackdrop": {
+      "sourceSha256": "99904db30de4a2a32ee6672a99e77e79c482d4e188860695723d3dd306749879",
+      "text": "बंद करें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.closeBackdrop",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.completedSessions": {
+      "sourceSha256": "d70b7fdb72b209118b6811560edc0836c66c3fc46273dac36b868d57c8240995",
+      "text": "पूर्ण",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.completedSessions",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.dashboard": {
+      "sourceSha256": "67b696468610b879ed7f224dbf6b0861f27e39d20454cb9d7af1ec52d3e5eeaa",
+      "text": "डारबोर्ड",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.dashboard",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.dashboardIntro": {
+      "sourceSha256": "030c95315e684ab166428372eaa6d30631a44655fa1c8894ada2dafbdf6a1065",
+      "text": "Use available Naksharix tools and review your saved account activity.सहायता जो अभी तक उपलब्ध नी छौ वो अलग से चिह्नित छौ.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.dashboardIntro",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.earnings": {
+      "sourceSha256": "81920761dd55a077b4b95ba6bd8fb64fdc63e7d79c74a7d6c2023d7925a1a38d",
+      "text": "कमांड",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.earnings",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.futureModules": {
+      "sourceSha256": "02ee4535e01bd7af2a0e15f29432cdef3c1cd24524b185356b66d29da26d4e60",
+      "text": "भविष्य के मॉड्यूल",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.futureModules",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.historyBoundary": {
+      "sourceSha256": "42745122efe9eea2fad957953cf5375e5f3a2661405b667cfb17f3d2bac7a27f",
+      "text": "इतिहास और डाउनलोड आपकी बचत की गई खाता रिकॉर्ड्स को दर्शाते हैं।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.historyBoundary",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.kundli": {
+      "sourceSha256": "cba834bc1c03bab12eda9439dc0e13dc66b6a329695767a0729c41776e503f08",
+      "text": "जनरेटर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.kundli",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.learningCopy": {
+      "sourceSha256": "0d7efa9560a12b7866cf9085c6a6e533692d662e4d4a3825d2ecc78c49bb84e4",
+      "text": "अध्ययन शुरूवाती Vedic astrology अवधारणाओं के साथ उपलब्ध उपकरणों.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.learningCopy",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.guidanceBoundary": {
+      "sourceSha256": "c1a449d2851feb56443187262c6e39dc87aeb9290af40e47f28e62b7a531215e",
+      "text": "Naksharix पर दी गयी जानकारी केवल विचार-विमर्श और आत्मिक समझ के लिए ही है, न कि परिणामों की गारंटी के लिए।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.guidanceBoundary",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "dictionary.generateKundli": {
+      "sourceSha256": "cba834bc1c03bab12eda9439dc0e13dc66b6a329695767a0729c41776e503f08",
+      "text": "जनरेटर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "dictionary.generateKundli",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.manualProcessing": {
+      "sourceSha256": "9cf46550ce57b771fd946d3d42a2e3349c7c79182fa632e7ca387ce2fa74f6e4",
+      "text": "रिपोर्ट समीक्षा कार्यप्रणाली. डाउनलोड दिखे बाद एक PDF फाइल जमा की जाणो.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.manualProcessing",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.noRequests": {
+      "sourceSha256": "a080b392b51e4bfb5bc7258785aa572d57fce5db63b86f8c38c8aaa4ecf5d4e4",
+      "text": "अभी तक कोई रिपोर्ट मांगी गईं नहीं हैं.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.noRequests",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.numerology": {
+      "sourceSha256": "0634d9a2674fa2f8233b6357699f9329aa34c2d1ce4fa192eee2dfe045a4430e",
+      "text": "प्रयोग",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.numerology",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.numerologyCopy": {
+      "sourceSha256": "33feccf98300dcaaf9c0c5a619e6cda0f1108f8f37b73e369a246bb7d53b9168",
+      "text": "चेक आउट deterministic numerology and Lo Shu tools.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.numerologyCopy",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.onboardingConflict": {
+      "sourceSha256": "888c517195b834e81497a663d469b40a0c89148a081b00e85ca304170eb6a635",
+      "text": "जाँच करो कि आपका खाता सत्यापित है और फिर से कोशिश करो।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.onboardingConflict",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.overview.noReports": {
+      "sourceSha256": "a080b392b51e4bfb5bc7258785aa572d57fce5db63b86f8c38c8aaa4ecf5d4e4",
+      "text": "अभी तक कोई रिपोर्ट मांगी गईं नहीं हैं.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.overview.noReports",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.onboardingForbidden": {
+      "sourceSha256": "277ef349083d208a4006e35f0057240476b39df4ba0079e907dce2c1bda8da77",
+      "text": "इ क्रिया केवल व्यक्तिगत उपयोगकर्ता खाताओं के लिए उपलब्ध है.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.onboardingForbidden",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.onboardingInvalid": {
+      "sourceSha256": "2968bc37c24f36edd4bd44a2c2c28e5c7f296d8d16f853fa64a6f49d2aeaa331",
+      "text": "जाँच करो कि आपका खाता विवरण ठीक से भरा जा रहा है या नहीं।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.onboardingInvalid",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.onboardingSignIn": {
+      "sourceSha256": "66a2b83a424b466977f01a1472e3bc23b1d4d81b74065de032a9f1c2e40f3aeb",
+      "text": "कृपया फिर से लॉग इन करें.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.onboardingSignIn",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.ordersRequests": {
+      "sourceSha256": "35dabcc583ca6af8f0b24caaa21e32a9b06cbfa73ebf0b382e5c04c85bb5a98b",
+      "text": "My Orders / My Report Requests - गूगल प्ले स्टोर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.ordersRequests",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.packageOrders": {
+      "sourceSha256": "fce089e55a8ca82df4825f896199ee3768d6c9ece7bbc97246bbfe38574343ce",
+      "text": "डिजिटल पैकेज ऑर्डर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.packageOrders",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.panchangCopy": {
+      "sourceSha256": "2bd55d38dd6cfd6fb86b502e914fb9315dc82824e6f79b7c6cdafaaa876d5dff",
+      "text": "खोलण मा गणना की गयी Panchang संग स्थान और समय क्षेत्र नोट्स.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.panchangCopy",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.payoutRequests": {
+      "sourceSha256": "4006a68e610dbf5ec28132f65f815bccf77dc7843577963dd717dbeb5a61358a",
+      "text": "मांगें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.payoutRequests",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.pendingRequests": {
+      "sourceSha256": "9979b415083238f7074ec3036cce9f5f362d1e125f265cf90fbe93f2240bfc6b",
+      "text": "मांगें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.pendingRequests",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.portalTitle": {
+      "sourceSha256": "5c2b6b8d830b91346b2a476da7fa4178eb706fca517e671ecbff50240bcf5a00",
+      "text": "Astronomy Portal (अंग्रेजी)",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.portalTitle",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.premiumPdfs": {
+      "sourceSha256": "523cb8c3cbba4777719e0e54892ba719f23ee4c432e5442896e041ab27caf526",
+      "text": "Premium PDF रिपोर्ट्स",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.premiumPdfs",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.premiumPdfsCopy": {
+      "sourceSha256": "7ef3093e2253c1147b5d40d5987452559fde4b59f3fe99f2c99c6f3d8253119c",
+      "text": "रिपोर्ट मांगणों का पालन करना चाहिए। डाउनलोड केवल तब दिखे जब एक PDF फाइल स्टोर की जा रही हो।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.premiumPdfsCopy",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.professionalPortal": {
+      "sourceSha256": "d4ee4cc7c3e48c1e70476cf2f57e0d34e2d08bacea70511ffe1711a225192462",
+      "text": "पोर्टल",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.professionalPortal",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.professionalProfile": {
+      "sourceSha256": "e0dfe703877e0f6273bac0541c2a1ea1a0caec40ca435e9e6e60b62264e2b697",
+      "text": "प्रोफाइल",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.professionalProfile",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.0e746268e4a3a6843be55546c333fcc2": {
+      "sourceSha256": "e0dfe703877e0f6273bac0541c2a1ea1a0caec40ca435e9e6e60b62264e2b697",
+      "text": "प्रोफाइल",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.0e746268e4a3a6843be55546c333fcc2",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.pujaInfoCopy": {
+      "sourceSha256": "d92592274bf02406165edd98455eba3ef58278cf5551cab8616c45adacf69203",
+      "text": "पूछो कि कब से पूजा की जाती है, बिना किसी बुकिंग के।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.pujaInfoCopy",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.report": {
+      "sourceSha256": "b6ce788d9786917c9d19adaa0d904213365607c7f683d7277f508dcf142b4cc2",
+      "text": "रिपोर्ट",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.report",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.reportDrafts": {
+      "sourceSha256": "2398c307a292cf43930adadfc83d3656f1ae9ae57707d6e524096e9234587b6d",
+      "text": "ड्रॉप्स",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.reportDrafts",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.reportRequests": {
+      "sourceSha256": "0f7b7732ae8d7ecc9eee3e179c34a4c59be47e9dd1248bcfa409a85e869ac5e3",
+      "text": "रिपोर्ट मांगण",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.reportRequests",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.reportRequestsCopy": {
+      "sourceSha256": "230f7eb293b6dac49819bdc84973b47fe84bf1443757fd94abb703fe626a0231",
+      "text": "आपकी संरक्षित रिपोर्ट अनुरोधों और उनकी समीक्षा स्थिति उपलब्ध हैं आपकी प्रोफ़ाइल इतिहास में.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.reportRequestsCopy",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.reviews": {
+      "sourceSha256": "84cb7871b741c32eb14f0a65e5e7e4db53ffae1a952ea8e2f1c2c48b1d134a9b",
+      "text": "समीक्षा",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.reviews",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "dictionary.reportRequests": {
+      "sourceSha256": "0f7b7732ae8d7ecc9eee3e179c34a4c59be47e9dd1248bcfa409a85e869ac5e3",
+      "text": "रिपोर्ट मांगण",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "dictionary.reportRequests",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "mobile.accountExplore.0f7b7732ae8d7ecc9eee3e179c34a4c59be47e9dd1248bcfa409a85e869ac5e3": {
+      "sourceSha256": "0f7b7732ae8d7ecc9eee3e179c34a4c59be47e9dd1248bcfa409a85e869ac5e3",
+      "text": "रिपोर्ट मांगण",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "mobile.accountExplore.0f7b7732ae8d7ecc9eee3e179c34a4c59be47e9dd1248bcfa409a85e869ac5e3",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.overview.reports": {
+      "sourceSha256": "0f7b7732ae8d7ecc9eee3e179c34a4c59be47e9dd1248bcfa409a85e869ac5e3",
+      "text": "रिपोर्ट मांगण",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.overview.reports",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.role": {
+      "sourceSha256": "14736a2eb9f4159f4b6b86f192c3c222243fd9659aadf2ecc0139e3d72bed85c",
+      "text": "भूमिका",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.role",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.savedFromSession": {
+      "sourceSha256": "e999798433ed4cedb1c341c3a39181bda42722dcac23833543a36e7f534b530f",
+      "text": "सहेजा गया एक जनरेट किए गए Kundli सत्र से.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.savedFromSession",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.savedHistoryCopy": {
+      "sourceSha256": "81136625c226894dd03c305b50dc266bfee8ea38d6b239c2b9e8b2af4f0516e7",
+      "text": "देखो आपने सहेजे गए बनाये गए Kundli रिकॉर्ड्स को. यदि कोई भी सहेजा नहीं गया है, तो इतिहास खाली रहता है.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.savedHistoryCopy",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "account.workspace.todayBookings": {
+      "sourceSha256": "8acd4e133cd7de5e9c9f7f416b0a1178047da0bb007421c9d0dd98b8fae32a61",
+      "text": "आज के बुकिंग्स",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "account.workspace.todayBookings",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    }
+  },
+  "sourceArtifactId": 15704883629,
+  "sourceArtifactSha256": "20c5e3a8ff45c9b004a8c6d2f0ccb88c9879330702ccda4325baa6711650bf4f",
+  "sourceCorpusArtifactId": 15702118589,
+  "sourceCorpusArtifactSha256": "fc20fc019949aa1a7e2a5b5e1b6b460cddb9360d85a628d351862857b22d83f5"
+}

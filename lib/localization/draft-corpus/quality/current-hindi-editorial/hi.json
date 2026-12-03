@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "locale": "hi",
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "method": "Project-authored Hindi drafts checked against the current English source, the source-bound Hindi edition where present, and the neighboring Panchang transition fragments. The two fragments render as a single end-time sentence.",
+  "entries": {
+    "authored.1e76459c1b006b50cd2f5e660a642fe3": {
+      "sourceSha256": "b9e7c4f23916b29f2e8b4ba338651fe062bdfd4482108d432cebc4da99706083",
+      "text": "एक महादशा में अंतर्दशा कितने समय तक रहती है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "authored.3ee939c14fe1f343525289775eb7d856": {
+      "sourceSha256": "54300b33914d68f065e277cb82bc2bafebca27f02abe770d0f821c2bb54486a1",
+      "text": "पंचांग के चंद्र-आधारित अंगों का परिवर्तन",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "authored.4570e75d4b391ad22cb87e2bd669ba46": {
+      "sourceSha256": "aae687415b64628689a47f7a9d38150eb22a0a82d1e615ef8ede3a603a1d0b4b",
+      "text": "पर, फिर",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "authored.99e05cea3e004e69dcbc7d169fd39dd1": {
+      "sourceSha256": "2e3200de84b9cada83900111ef25b8bfa9cbf45e145c9ceb3b87330b32eff188",
+      "text": "की समाप्ति",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "authored.a11b83b4af9ed38e6494b3b92f2d7bbf": {
+      "sourceSha256": "22748141792d369e83216238a0151dbc7055657a00d506a4a7ecc04c8b89aeb8",
+      "text": "जन्म के समय पहली महादशा कितनी शेष रहती है?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "authored.e9515dfa8cf1162d3e55ad5ed22317a9": {
+      "sourceSha256": "dcc6fe840393283bb4c6910f42e0a77ce953bb2b4f31d109258107bf55ae73fa",
+      "text": "{cityTimezone} में स्थानीय दोपहर के बाद पहला परिवर्तन।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "blog.vimshottari-dasha-timeline.sections.2.paragraphs.0": {
+      "sourceSha256": "9a2f0bfd44321464d602275ded584005d3d94882f78eed2f0fb88997e0f9dffb",
+      "text": "देखें कि जन्म के समय चंद्रमा को अपने नक्षत्र का कितना भाग पार करना शेष था। उदाहरण के लिए, शुक्र के नक्षत्र का तीन चौथाई भाग पार हो चुका हो, तो शुक्र की 20 वर्ष की दशा का एक चौथाई भाग शेष रहता है। इस गणना से जन्म के समय पाँच वर्ष की दशा शेष मिलती है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "blog.vimshottari-dasha-timeline.sections.2.paragraphs.1": {
+      "sourceSha256": "6c7fa1899ee5f399d094849e759e671528d9310df6e7b97b1c9a41492aa2e885",
+      "text": "यह उदाहरण आरंभ में शेष दशा की गणना समझाता है। आपकी अपनी तिथियाँ निकालने के लिए गणक को जन्म के समय चंद्रमा के निरयण देशांतर की आवश्यकता होती है। एक ही नक्षत्र में जन्मे दो लोगों की आरंभिक शेष दशा अलग हो सकती है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "blog.vimshottari-dasha-timeline.sections.3.paragraphs.0": {
+      "sourceSha256": "66b4dc4a2e27a2a8c32327cba34870c8e1a3daba18d4ee6744918f0dc3efd110",
+      "text": "हर महादशा में नौ अंतर्दशाएँ होती हैं। महादशा की अवधि को 120 वर्ष के चक्र में अंतर्दशा के स्वामी के हिस्से से गुणा करें। उदाहरण के लिए, चंद्रमा का हिस्सा 120 में से 10 है। शुक्र की 20 वर्ष की महादशा में चंद्रमा की अंतर्दशा उन 20 वर्षों के बारहवें भाग तक चलती है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "blog.vimshottari-dasha-timeline.sections.3.paragraphs.1": {
+      "sourceSha256": "418747be71bcfdc43eae48c85a3fe0226fe315b09fabe65b4e34013c03f3c5e3",
+      "text": "शुक्र–चंद्र जैसे नाम को बाएँ से दाएँ पढ़ें। शुक्र महादशा का स्वामी है और चंद्रमा अंतर्दशा का। तिथियाँ देखते समय उनका क्रम महत्त्वपूर्ण है, भले ही नामों का क्रम बदलने पर गणितीय अवधि समान रहे।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "blog.vimshottari-dasha-timeline.sections.4.paragraphs.0": {
+      "sourceSha256": "9d4188c433ee272373ce39ee549a24de46c11bb6fc8bd53bc7dc08137d79cb95",
+      "text": "गणक का अयनांश, पंचांग तिथियों के रूपांतरण की विधि, समय क्षेत्र और दशा की अवधि तय करने की पद्धति सभी परिणाम को प्रभावित करते हैं। मध्यरात्रि के आसपास परिवर्तन होने पर अलग-अलग गणक स्थानीय तिथियाँ अलग ढंग से दिखा सकते हैं।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "blog.vimshottari-dasha-timeline.sections.4.paragraphs.1": {
+      "sourceSha256": "a3d76a0eb3de3f9cf4ea2baf3375649e9672bf901d3395deaa0176b4a9c57f5c",
+      "text": "दो परिणामों की तुलना तभी करें जब ये सभी विकल्प समान हों। यदि गणक अपनी पद्धति प्रकाशित नहीं करता, तो परिणाम की परिशुद्धता की स्वतंत्र पुष्टि कठिन हो सकती है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "blog.vimshottari-dasha-timeline.sections.5.paragraphs.0": {
+      "sourceSha256": "6739a72ad61d87ac66ddddd49947018a6d91398045a3b553da94cd6462ebcc2b",
+      "text": "इस समयरेखा से समझें कि पारंपरिक कुंडली में दशाओं का क्रम कैसे बनाया जाता है। किसी दशा के नाम से विवाह, पदोन्नति, बीमारी या निवेश में लाभ होना निश्चित न मानें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "blog.vimshottari-dasha-timeline.sections.5.paragraphs.1": {
+      "sourceSha256": "c1063fe4772124669d6c90799a3f942452842f8320cd04872ad82f88abe22f3a",
+      "text": "अध्ययन करते समय गणना के विकल्प लिखें और देखें कि हर महादशा के भीतर अंतर्दशाएँ कैसे आती हैं। जीवन के निर्णयों में प्रत्यक्ष प्रमाण, संबंधित लोगों से बातचीत और योग्य व्यक्तियों की सलाह को प्राथमिकता दें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "chat.customer.chart": {
+      "sourceSha256": "5ba41d0416b71e1ba5e7c733e13e9ed60c34c60e4480e8cde135e64a0f085c22",
+      "text": "इस बातचीत के लिए इस कुंडली का लग्न, नक्षत्र और ग्रहों की स्थितियाँ Gemini के साथ साझा करें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "chat.customer.noChart": {
+      "sourceSha256": "b93c2497f0ebe8c169b6ef0920ba6cc76a310e0bcb6feeee05e800fad32619ef",
+      "text": "सहेजी गई कुंडली के बिना चैट करें",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "package.document.library": {
+      "sourceSha256": "706e24ca82cd55d93d8ae700c2e6938807eb06772cd572e1bd3124dc15c918f8",
+      "text": "NAKSHARIX  /  डिजिटल संग्रह",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "report.calculation.215fb37ed347ce40ea23c73023e8858e2abe46c9cd5f1610abc69984ec23b0ea": {
+      "sourceSha256": "215fb37ed347ce40ea23c73023e8858e2abe46c9cd5f1610abc69984ec23b0ea",
+      "text": "तिमाही 1 (माह 1–3): प्राथमिकताओं, सीखने, संबंधों और वित्त की वास्तविक शुरुआती स्थिति तय करें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "report.calculation.29a05642ab567339518d39fba2e781080f9d1b4af43e833117d1219c3fb5c1e3": {
+      "sourceSha256": "29a05642ab567339518d39fba2e781080f9d1b4af43e833117d1219c3fb5c1e3",
+      "text": "व्यक्ति 1 से व्यक्ति 2 तक तारा गिनती {forward} है। उलटी दिशा की गिनती {reverse} है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "report.calculation.6def0e001b86cef72b6946f2ee22451234fb4c69a1aad89dd596a337f8212f72": {
+      "sourceSha256": "6def0e001b86cef72b6946f2ee22451234fb4c69a1aad89dd596a337f8212f72",
+      "text": "तिमाही 4 (माह 10–12): सफल प्रयास दर्ज करें, लक्ष्य सुधारें और प्रमाण व अपने विवेक के आधार पर अगले वर्ष की योजना बनाएँ।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "report.calculation.760a40e8126c87b82ce8e634ce5ec7ab6e757b4eb8d78fdeba23071a5558d783": {
+      "sourceSha256": "760a40e8126c87b82ce8e634ce5ec7ab6e757b4eb8d78fdeba23071a5558d783",
+      "text": "तिमाही 3 (माह 7–9): वास्तविक परिणामों के आधार पर कार्यभार, संबंध और खर्च की फिर समीक्षा करें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "report.calculation.8af09dcc53f2136d35b2e3173a8d49a6c15702237fff335542b42ef28b2b2ceb": {
+      "sourceSha256": "8af09dcc53f2136d35b2e3173a8d49a6c15702237fff335542b42ef28b2b2ceb",
+      "text": "इस पारंपरिक नियम में व्यक्ति 2 की चंद्र राशि की श्रेणी की तुलना व्यक्ति 1 की चंद्र राशि की श्रेणी से होती है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "report.calculation.b7e59e6eb271100e70aa194267edb6896659a908bb512a9f0fe9586c5ee6873f": {
+      "sourceSha256": "b7e59e6eb271100e70aa194267edb6896659a908bb512a9f0fe9586c5ee6873f",
+      "text": "तिमाही 2 (माह 4–6): प्रगति देखें, प्रतिक्रिया लें और उपलब्ध संसाधनों के अनुसार प्रतिबद्धताएँ बदलें।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.automatic-report-content.copy.07008a51d346b40c58.7eeb2e4be41ba026": {
+      "sourceSha256": "1e7bdd064d9266976bee6095ff44fcfb68dbfc235aefb1a32238173b3dc8f9d8",
+      "text": "व्यक्ति 1 से व्यक्ति 2 तक तारा गिनती {arg0} है। उलटी दिशा की गिनती {arg1} है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.editorial-depth.copy.247cada63bffaed7b0": {
+      "sourceSha256": "7ef0e77def4fc9f1bfd5f8bab5a94b5542e52822663ae4c5aa83afe21242ef71",
+      "text": "अपने नवांश (D9) लग्न की गणना दोहराएँ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.editorial-depth.copy.5cc6904c8110801395.533a63f8b406d157": {
+      "sourceSha256": "fe63cbaf53df640bf7e32d79a6666f43720c4df0d651566fc0ef7ddd107e91ee",
+      "text": "आपका लग्न {arg1} राशि में {arg0}° पर, 9 भागों में से भाग {arg2} में है। {arg3} एक {arg4} राशि है। {arg5} को भाग 1 मानकर गिनें। क्रम है: {arg6}। इससे D9 लग्न {arg7} में आता है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.editorial-display.label.27c5fc8d05b0cee951.3e551b08a7ec1b60": {
+      "sourceSha256": "596701ed557b9fe413efc19c196e1c73a3cec0a9bd5cecc2ab44e42c61dc28d4",
+      "text": "{arg0} से",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.editorial-insights.copy.02abce0b397fa386cd.0440b062e131a512": {
+      "sourceSha256": "6ab32fb6b247bc5230e4fc79c44659ccab2e768854dc6402d7fbfe14d7c5376a",
+      "text": "जन्म कुंडली में इस भाव में कोई ग्रह नहीं है। इसका पारंपरिक स्वामी {arg0} भाव {arg1} में है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.editorial-insights.copy.2c8e8f2190647eba7b.5b6809ee0ff89c20": {
+      "sourceSha256": "2da3c1c4f002e611244a82600f5d340bfa97ea1544aeafd66d7782ac272d0c19",
+      "text": "यह विवेचन भाव {arg0}, {arg1}, से आरंभ होता है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.editorial-insights.copy.6ac03d34416f71235b.68ae8f1cbd681f34": {
+      "sourceSha256": "f802100dba0ea0349e70e97406a4cb649fadfdb356ba25e46134b5e36fdd5978",
+      "text": "{arg0} का पारंपरिक स्वामी {arg1} भाव {arg2} ({arg3}) में है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.editorial-insights.copy.8a2eee70d87ce18e4a.6bc5fc211f06b0f7": {
+      "sourceSha256": "f5acf86043da9d695f5c18c54b67c3775c11d40bfd7d6504d700279dbafad702",
+      "text": "जन्म कुंडली में {arg0}, {arg1} राशि के भाव {arg2} में है। परंपरा में इसे {arg4} के विषय से {arg3} का संबंध माना जाता है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.editorial-insights.copy.9785a2cfa3dccdad52.bc981c3808b673d6": {
+      "sourceSha256": "8d73b3d5ad7db7a95f12d5287eb53a264c881ac7620773da297a2d6fd947bd01",
+      "text": "आपका प्रश्न {arg0} के बारे में है। इस रिपोर्ट का मुख्य विषय {arg1} है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.editorial-insights.copy.b5524a35f111ac0216.2b7703003c3995ac": {
+      "sourceSha256": "a54f51bb9117013017ca0fb3df5bc59c986185fedaef89ab75279611f1757e9f",
+      "text": "कोई प्रश्न नहीं दिया गया। आप {arg0} पर विचार करने से शुरुआत कर सकते हैं।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.editorial-insights.copy.e02bbc7ee672516e53.a38c8b2d14a82cdc": {
+      "sourceSha256": "325945872d607ad6fbfabfc80a90622a9835d1eea7ea0d1234df214bdd5e7524",
+      "text": "स्वामी {arg0}, भाव {arg1} में।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.editorial-pdf.label.4738408424b46bd01b": {
+      "sourceSha256": "5ea009c38615295b04aacd11d57bd3bbee04e291b80e0603c3daa2478261e6cd",
+      "text": "व्यक्ति 2 / मांगलिक",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.editorial-pdf.label.637db35e024494ef31": {
+      "sourceSha256": "c0b8967590ed12b61336fc714f3232af13804dc448a690f9e02ebc559d52da9d",
+      "text": "अनुमानित जन्म समय से भाव और वर्ग कुंडली के परिणाम बदल सकते हैं। जन्म का क्षण निर्धारित करने के लिए दिया गया समय अंतर लिया गया है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.editorial-pdf.label.9f7737738a86901ae9": {
+      "sourceSha256": "8b304eb552bc787faea007e4010432c3a9ec8d1c3c0a934e154df43b0765aefb",
+      "text": "व्यक्ति 1 / मांगलिक",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.transit-clock-note.copy.1779fdf77b36d261e5.f38dc6690093bea5": {
+      "sourceSha256": "f6f902aed1954a86cba1305cc2ed3b0eedf96ada4be8950c51fb952aa79181ca",
+      "text": "हर गोचर गणना में दर्ज स्थिर जन्मकालीन समय अंतर {arg0} के अनुसार 12:00 बजे का समय लिया गया है। इस अनुरोध के लिए मौसमी घड़ी परिवर्तन की जानकारी उपलब्ध नहीं है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    },
+    "royal.transit-clock-note.copy.ea132d3f85acfd9d35.4a59fe982d1e8471": {
+      "sourceSha256": "bcbfc1ff36c055dcdc229b3cb279beab45331162d218fef4b4453bc5bf271324",
+      "text": "हर गोचर गणना में {arg0} का स्थानीय समय 12:00 लिया गया है। समय अंतर की गणना उस तिथि पर लागू नियमों के अनुसार होती है।",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "origin": "SOURCE_BOUND_PROJECT_EDITORIAL_HI"
+    }
+  }
+}

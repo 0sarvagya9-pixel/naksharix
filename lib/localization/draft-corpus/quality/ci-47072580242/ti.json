@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 1,
+  "locale": "ti",
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "sourceRun": 47072580242,
+  "sourceArtifactCorpus": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "entries": {
+    "package.customer.unknown": {
+      "sourceSha256": "f6a51105adb97147b574dd0c099a4ca93f1146ca05d81e65942c291db0dcd4d6",
+      "text": "እቲ ክረኽብ ዝጸንሐ ኣይተረጋግጸን እዩ። እዚ ረቛሒ እዚ ረኺብዎ፡ ንኸይቕየር ንኸይምርምር፡ ወይ ድማ ኣብ ዘሎ ኣድራሻታት ምትላል መጀመርታ ካልእ ክፍሊት ምውዳቕ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "package.customer.unknown",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "dictionary.numerologyNameNumberCopy": {
+      "sourceSha256": "6bd2b0f93be7ea7c007a6d3f5652293e63f6c743146208c38e3149629c5ae99c",
+      "text": "ድምጺ ስምን ሓሳባትን ጻዕዳታት ጻዕዳታት ንምጥቃስ ምትእስሳር",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "dictionary.numerologyNameNumberCopy",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.catalogue.capability": {
+      "sourceSha256": "e068085858d7b8d71cb3e79c49241ed3a48ee35512a4d8a0b57165d6f4f9d242",
+      "text": "ብነጻነት ናተይ ልምዓት ንምርግጋጽ ንየሆዋ ንኹሉ ዝተመርጸ ስነ ስርዓት፣ ክልል፣ መዓልቲን ፋይናንስን ርኢኻ ምዝራብ ኣለካ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.catalogue.capability",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.operations.unknown": {
+      "sourceSha256": "e723d736e4991da0d77b817858459ac38d8abb9fad8697565f0373e36746d5f8",
+      "text": "ምቕማጥ ኣይከኣለን ክረጋገጽ። ሓደ ቀደም ዝጀመረ ዑደት ውን ተሳቲፉ ክኸውን ይኽእል እዩ። ንኹሉ ዝረጋገጸ ኩነታት ተመልሲሱ ንርእሱ ክመርጽን ንርእሱ ክመርጽን ክጅምር ከሎ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.operations.unknown",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.kundli-matching-score.sections.3.paragraphs.1": {
+      "sourceSha256": "36c8ede07477834bf0a4de4865e1c8ae17f98db626e75434dbd1f62282f4f8b5",
+      "text": "እንተደኣ ውን እቲ ጥንታዊ ድምጺ እንተደኣ ፈለጥካ፡ ኻልኦት መሳርሒታት ሒዝካ፡ ነቲ ፍልልይ ኣብ መንጎኦም ተመልከት። ኵሉ ሓበሬታ ብዛዕባ ምሉእ መወለድካ፡ ንኻልኦት ኣይትሕብርን፡ ኵሉ ሓበሬታ ብዛዕባ ወለድካ ድማ፡ ንኻልኦት ኣይትሕብርን።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.kundli-matching-score.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.0.paragraphs.0": {
+      "sourceSha256": "37102c590a0c1227bdfd138111d6fcc8cf2da9f0dca755f167f98f566fbbb386",
+      "text": "እቲ ላግና ኣብ ቛንቋ ትግርኛ እንታይ ማለት እዩ? እቲ ላግና እቲ ረኺቡ ዝርከብ ምልክት እዩ፣ እቲ ላግና ድማ እቲ ኣብ ግዜን ቦታን ምሉእነት ዝርከብ ምልክት ዞዲያክ’ዩ፣ እቲ ላግና ድማ እቲ ኣብ ህንድን ኣብ ላግና ዝርከብ ምልክት ቤት’ዩ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.1.paragraphs.1": {
+      "sourceSha256": "4ff3bc52c4558fc72352491e529f03485da2c03d18591dd48ec19e92ccae7533",
+      "text": "ሓደ ሰብ ንክኸውን ይኽእል እዩ ተመሳሳሊ ምልክት ፀሓይ፣ ወርሒ፣ ወይ ፀሓይ እንተሃልዩ፣ ምኽንያቱ ሓደ ካብቶም ምልክታት እዚኦም ኣብ ሓደ ቦታ ኣብ ቻርተር ፀሓይ ይርከብ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.2.paragraphs.0": {
+      "sourceSha256": "746202f700643c04a7c9de8e7ed84e4aa801b41170fd1c1df5126c3578ce464d",
+      "text": "ኣልኮልታት ተመሳሳሊ ዞዲክ ኮንቬንሽንታት ክጥቀሙ ይኽእሉ እዮም፣ መተካእታ ayanamsa፣ ትርጕም ግዜ-ምውላድ ወይ ጂኦግራፊካዊ ኮርዲነትታት. ሓደ ውጽኢት ኣብ ዳርጋ ሓደ ምልክት ዳርጋ እንተ ረኺቡ፣ ሓደ ጥቕሲ ፍልልይ እቲ ላቢ ክቕይር ይኽእል እዩ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.2.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.2.paragraphs.1": {
+      "sourceSha256": "ae0ef9ba2c914eb3e075206c788f31106810d6d8e33e606a1f6e870fd28b375f",
+      "text": "ካብ ምውሳድ ናይ ሓደ ካልኩላተር ዘይምዃኑ፡ ቀንዲ መዓልቲ፣ ግዜ፣ ቦታ ምውጻእ፣ ግዜ ዞን፣ንዞን ዞን ዝያዳ ኣዘዝቲ ዞድካይክ ተሓታትቲ። እቲ መሳሪያ ዝብሎ ውልቀ-ሓሳብ ረኺብ። ምትእስሳራት ብዘይ ምትእስሳር ኣረኣእያታት ክሓድሩ ይኽእሉ እዮም።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.3.paragraphs.0": {
+      "sourceSha256": "5000a5b65acf822e2a511b1fb00cba33975585d0527cc68be12a82b79bb9da3c",
+      "text": "እቲ ኣዝዩ ዝዓበየ ምልክት ናጽነትን ወርሒን ከም ክልተ ክፍሊታት ናይቲ ቻርተር ተጠቒምካ፣ ዘይኰነስ ከም ምስክር ናይቲ ካብ ቀደም ዝተወሰነ ሰብኣዊ ባህሪ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.3.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lagna-vs-rashi.sections.3.paragraphs.1": {
+      "sourceSha256": "b206893e33ccdcad6a6bdeccbaf6f1c393591fd114e718e6604c334171ffe08d",
+      "text": "ሰዓት ምውጻእካ እንተዘይተገለጸ፡ ካብ ምቕራብ ናይቲ ልክዕ ወለዶ ርሒቕካ ምቕራብ ግደፍ። መጀመርታ ትርጓሜኡ ተመሃር፣ ድሕሪኡ ድማ ነጻ መዳያት ተጠቒምካ ነቲ ዝተገብረ ኣረኣእያታት ክትፈትሕ፡ ንዘለኣለም ኣብ ሓደ ሓደ ርግጸኛ ዝዀነ ምትእምማን ምጥቃም ኣይትፍረድ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lagna-vs-rashi.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lo-shu-grid-beginners.sections.0.paragraphs.1": {
+      "sourceSha256": "a0ed70f235c513da305d61f91b517db0b98b721d9e581a97a39c15fded23b9f8",
+      "text": "እቲ ዕለተ-ምውላድ ናይ ሎሚ ቍጠባዊ ፍልጠት አብ ግዜኡ ነቲ ቍጠባዊ መስመር ብግቡእ ይጥቀመሉ: ካብቲ ዕለተ-ምውላድ ዝተመርጹ ቁጽራት ይቁጠብ፣ ከምኡ እውን ነቲ ምስኡ ዝምልከት ምልክት ኣብ ዉሽጢ እቲ ቀንዲ ቍጽሪ ዝርከብ ክፍሊ ይጥቀመሉ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lo-shu-grid-beginners.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lo-shu-grid-beginners.sections.1.paragraphs.0": {
+      "sourceSha256": "e791399d4753397c6f69a8388b47d195fbebe1e41f57c5d12da07a66ce30f9d5",
+      "text": "ሓደ መራኸቢ ሒደት ሒደት ቁጽሪ ክምለስ ይኽእል እዩ ንሳቶም ቍጽሪ ሓደ ግዜ እንተዘይኮይኑ ኣብ ቀንዲ መዓልቲ ምሉእ ዓመት ምስ ኣትወሉ። ሓደ ኻልኦት ቍጽሪ እንተዘይኮይኑ እቲ ቍጽሪ ዝተመርጸ ብቐጥታ ኣብ ትሕቲ እቲ ቍጽሪ ዘውጽእ ሕግታት ኣይምመጽእን እዩ ማለት እዩ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lo-shu-grid-beginners.sections.1.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lo-shu-grid-beginners.sections.1.paragraphs.1": {
+      "sourceSha256": "77a9d567ff23b76f7f94d8ea0207efd11e4be3d567e000814518cbcf076f33ee",
+      "text": "ገለ ልምዓትታት ንቁጽሪን ንጥፈታት ብልሽውናትን ርክብ ስነ-ልቦና ይሃቡ፣ ግን እቶም ዝስዕቡ ቃላት ምልክታውያን እዮም፣ ከምኡ’ውን ዘይምርግጋጽ ናይ ፍልጠት፣ ናይ ስነ-ልቦና ጤንነት ወይ ህልውና ምትእስሳር ኣይኮኑን።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lo-shu-grid-beginners.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lo-shu-grid-beginners.sections.2.paragraphs.0": {
+      "sourceSha256": "47daae578103bff92b87cd87fd2f443230c3522e75ba963d4c62d3a66737676b",
+      "text": "መጀመርታ ቀንቲ ምሉእ ዓመት፣ መዓልቲ-ወርሒ-ዓመት ቅርጽን ደንጋሊ ቁጽሪ ናይቲ ዘረባ ርኢ። እቲ ዝተፈጠረ ቁጽሪ ምስቲ ረኺብካዮ ቁጽሪ ተዓጻጺብካ፡ ንተገልጻትኻ ክትርኢ ምኻድካ፡",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lo-shu-grid-beginners.sections.2.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lo-shu-grid-beginners.sections.2.paragraphs.1": {
+      "sourceSha256": "eb820bfeb4dc534984d8e91b3dc63af66651032fcfde1a72dfb4d6b476369667",
+      "text": "ሓደ ገጽ ድራቨር፣ ኮንትራክተር ወይ ቍጽሪ ድልየት ምስ ረክብ ናብ ግሪድ፣ እዚ ኣቐዲሙ ዝተባህለ ኣተሓሳስባ እዚ ንምብራህ ይሕብር ምዃኑ ረኺብካ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lo-shu-grid-beginners.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.lo-shu-grid-beginners.sections.3.paragraphs.1": {
+      "sourceSha256": "204221da61c03126605e0aaf77838b9f54d7e80248f11f02a1f6dbbbef63cbda",
+      "text": "እቲ ነጻ ካልኩላተር ክትፈልጦ ትኽእል ኢኻ፣ ከምኡ እውን ኣብ ደገ እቲ ውጽኢት፡ እቲ ዝቐረበዎ ሓሳባት ክትርኢ ትኽእል ኢኻ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.lo-shu-grid-beginners.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.panchang-five-elements.sections.1.paragraphs.0": {
+      "sourceSha256": "42269e1f2cdacf45507ccbd691d3a6775cf51ba80bd72e1f36f29fedaf37d622",
+      "text": "ቲቲ ኣብ ዞናዊ ፍልልይ ጨረቃን ወርሒን ዝተመርኮሰ እዩ፤ እቲ ምትካል ኣብ መቐመጢ ቀትሪ ኣይምመጽእን እዩ። ሓደ ቀንዲ ቀንዲ ድማ ካብ ሓደ ቲቲ ይበልጽ እዩ፣ እቲ ግዜ ድማ ኣብ ዝተመርኮሰሉ እዋን ይመርኮስ እዩ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.panchang-five-elements.sections.1.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.panchang-five-elements.sections.1.paragraphs.1": {
+      "sourceSha256": "042ae0f4c80491fbd36e02d5f7bfecb530ac30e3998fae4e33786e54bcc43a4e",
+      "text": "ዉርሻ፡ ኣብ ዕለተ ሰንበት ኣብ ዉሑዳት ዕለታት ሰንበት ይምልከት። ኣብ ገለ ዕለታት፡ ናይ ቦታ ሰንበት ሕግታት ካብ ሰዓት ዉሽጢ ካብ ሓደ ዕለት ናብ ካልእ ዝቕይር ይበልጽ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.panchang-five-elements.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.panchang-five-elements.sections.2.paragraphs.0": {
+      "sourceSha256": "c9ba3ddb011e309958eeedbd86815b57e35eb51aa84ad99f8dcec7f91e5d80bc",
+      "text": "ዮጋ ድማ ዞባታት መዓልቲን መዓልቲን ብቐዳምነት ብሕጊ ጥንታዊት ስነ-ፍልጠት ይዛረብ፣ ኣብ ኻራና ድማ ዞባታት ሰለስተ ክፍሊታት ይዛረብ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.panchang-five-elements.sections.2.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.panchang-five-elements.sections.3.paragraphs.0": {
+      "sourceSha256": "46f6861054932b39d9bdf312cc696f8ea4746f348b695ebbec3578df16cec98b",
+      "text": "ፀሓይ ምውጻእን ምውጻእን ኣብ ርዝመት፣ ስፋት፣ ርዝመት መሬትን ቀንዲ ቦታ ዘለዎም እዮም። ሓደ ፌስቲቫል ወይ ምዝካር ዑደት ፀሓይ ኣብ ሓደ ቦታ ዝርከብ ፀሓይ ምውጻእ ስለዝኾነ፡ ኣብ መንጎ ከተባብዓ ትኽእል እያ፡ እቲ መሰረታዊ ስነ-ኣእምሮኣዊ ክፋል እውን እንተዀይኑ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.panchang-five-elements.sections.3.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.panchang-five-elements.sections.3.paragraphs.1": {
+      "sourceSha256": "b9cd93b4ba02acf90985b18ed2c64b668a53f7c816181bd0c293bfa00ce859f3",
+      "text": "ኣብ ግዜ ምውሳድ ናይቲ ኣብ ቦታ ዝሰማማዕ መሳርሒ፡ ናይቲ ከተማኻን መዓልቲኻን ምዝራብ ኣለካ። እቲ ዝወሰነ ናይቲ ፌስቲቫል፡ ኣብ ሕጊ ምትእስሳር ዞባኻን ከተማኻን ይመርጽ፣ ስለዚ፡ ሓደ ብተደጋጋሚ ዝፍጠር ሰሙን ከም ዓለምለኻዊ ኣይትቕጽል።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.panchang-five-elements.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.0.paragraphs.0": {
+      "sourceSha256": "b98532a1843dd7dd944d07138638211f1bdcc09d327595e08ff3c9a86190686a",
+      "text": "ንደቂ ሰብ ዝሃቦ ሪፖርት ኣስትሮሎጂ ክረክብ ከሎ፡ እንታይ ሕቶ እዩ ዝሕብር ዝብል ምርምር ክገብር ይግባእ። ሪፖርት ኩንዳይ ሓደ ናጽነት ይገልጽ፡ ሪፖርት ምትእስሳር ድማ ክልተ ይወዳደር። እቲ መግለጺ እቲ ሪፖርት ዝረኸብካዮ ሓበሬታ ይሕብር።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.0.paragraphs.1": {
+      "sourceSha256": "1b6379c7952d2be07c28ed3c58616583c9de46e4a84d3a167a21cb47b58ce684",
+      "text": "ሓደ ዝተጻሕፈ ክፍሊት ንደሊ እዩ ኣብ ቅድሚ ምውሳድ. እቲ ዓላማኻ ብቐጥታ ንምፍላጥ ቃላት ናይቲ ቻርተር እንተ ዀይኑ፡ ነጻ መምርሒታት ትምህርቲን ካልኩላተራትን ክኾኑ ይኽእሉ እዮም። ንመሰረታዊ ነገራት ንምፍላጥ መግቢ ኣይኰነን።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.1.paragraphs.0": {
+      "sourceSha256": "89d4a7721d9365f08d9f1d7bc5c3963e01886c78edd8f2b8af45ce630c1bb50d",
+      "text": "ሓደ ቻርተር ቀንዲ መዓልቲ ምሉእነት፣ ግዜ ዞባ፣ ቦታ ምሉእነት፣ን ግዜ ዞባ ዝስዕብ ክረክብ ይኽእል እዩ። እቲ ኣሰናዳኢን ኵነታት ቤትን ክቕየር ይኽእል እዩ ልክዕ ከም እቲ ግዜ ምሉእነት ዘይምርግጋጽ፣ ብፍላይ ኣብ ዳርጋ ድንበር. እቲ እትፈልጥዎ መዝገብን ፍልልይ ናይቲ ዝተረጋገጸ መዝገብን መዝገብን",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.1.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.2.paragraphs.0": {
+      "sourceSha256": "cff9500059e4b8231c0b7f7912d88359d845f868c2b39e020c68f8f78d73018b",
+      "text": "ሓደ ፋይል PDF ብተደጋጋሚ ካብቲ ዝተኣሳሰረ ግምታት ወይ ካብቲ ዝተረጋገጸ ክፍሊታት ንምብራህ ክፈጥር ይኽእል እዩ። ኣብ’ዚ እዋን’ዚ፡ ሓደ ኣገልጋሊ ብተደጋጋሚ ነቲ ውጽኢት ክመርጽ ይኽእል እዩ። ሓደ ፋይል ድማ ብተደጋጋሚ ክረክብ ይኽእል እዩ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.2.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.2.paragraphs.1": {
+      "sourceSha256": "3957ab99816587f2c6368314daacb492695c331e9b07503871250d3d618b0815",
+      "text": "ሓደ ሪፖርት ናይ ሓፈሻዊ ደገፍ ቓልሲ ምጽናሕ እንተ ረኺቡ፡ እቲ ዝተመደበ ኣፕረተርን ናይ ኣርእስቲ ርክብ ክረጋገጽ ኣለዎ ይልኣኽዎ ዘይኮነስ ክኣቱ እዩ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.3.paragraphs.0": {
+      "sourceSha256": "e33b2a5209f3ed2b46de8359b4111970a4a6121da7a2ed86c021674df5742003",
+      "text": "ድሕሪ'ቲ ሪፖርት ተኣማሚኑ ዝተፈጠረ፣ ዝተረኽበን ዝተኣሳሰረን ኣብ ትክክለኛ ኣድራሻ ምስ ረኸብካ፡ ሓደ ደህንነቱ ዝተጠበቀ ምዝውታር ክርከብ ይኽእል'ዩ። እዚ ድማ ካብ'ቲ መተግበሪ ኢሜይል ዝህብ ውልቀ-መላኺ ዝረኸበ ሓበሬታ ወይ እቲ መልእኽቲ ኣብ ደብዳቤ-ኣእምሮ ዝረኸበ ሰብ ዝርከብ ፍልልይ የብሉን።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.3.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.4.paragraphs.0": {
+      "sourceSha256": "6cabdf2a43425e617b6eb5364713b19ab8df2d6bbb35b143e340e2efbaf3e6a4",
+      "text": "ስነ-ኣእምሮኣዊ ሓሳብ ብቐዳምነት ፍልጠት እዩ፣ ዘይኰነስ መምርሒ ስነ-ኣእምሮኣዊ፣ ርክብ፣ ሕጋዊ ወይ ልምዓት ኢንቨስትመንት ክረጋገጽ ዝኽእል። ሓደ ጠቃሚ ሰነድ ንኻልኦት ክጠራጠሩ ክሕግዞም ኣለዎ፣ ከምኡ እውን ኣብ ምርጫታት ክሓስቡ ክሕግዞም ኣለዎ፣ ይልቢስካ ድማ ንኻልኦት ክረኽቡ ኣይትገድፎን እዩ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.4.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.personalized-astrology-report-delivery-guide.sections.4.paragraphs.1": {
+      "sourceSha256": "75a96231f2471e531ecb8c6618b967d222e3820e3a43dc53770ecaf3005912b4",
+      "text": "ኣብ ምትእስሳር ሪፖርታት, ርአ እቲ ርግጸኛ ምዝገባ ምትእምማን, ግምታት ቻርተር, መግለጺታት, ጠቃሚ ቅርጺን ምትእስሳር ሂወት. ሓደ ሰፊሕ PDF ወይ ሓደ ሓደጋዊ ዋጋ ብዝኾነ ይኹን መገዲ ምስክር ናይ ሓቂ ምትእስሳር ወይ ናይ ሓደ ፍልጠት ሰብኣዊ ግምገማ ኣይኰነን።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.personalized-astrology-report-delivery-guide.sections.4.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.1.paragraphs.1": {
+      "sourceSha256": "f3f74dcba5672acff550483ff340fca18edc0b64cb95f0dca7609583a7f260e1",
+      "text": "ኣብ ደገፍ ድራማዊ ተስፋታት ከም ርግኣት ብልጽግና፣ ሕክምና፣ ድልየት ስራሕ ወይ ምትእምማን ምትእምማን ኣይትገብር። ሓደ ኣብ እምነት ዝተመርጸ ነገር፡ ሓሳባት ናይ ስነ-ጥበባዊ ወይ መንፈሳዊ ምትእምማን ክህልዎ ይኽእል እዩ። ግን እቲ ምትእምማን ካብቲ ብነጻ ዝተረጋገጸ ናይ ሕክምና፣ ፋይናንሻል ወይ ሕጋዊ ምትእምማን ዝተፈላለየ እዩ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.rudraksha-product-buying-checklist.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.2.paragraphs.0": {
+      "sourceSha256": "b149c3436007f489d30ee16d6f0b3c6b943ddcf02652c61f27d58176b6f49c2a",
+      "text": "እቲ ዋጋ ጠቃሚ እቲ መጨረሻ ዋጋ ዝርከብ እዩ ንዓኻ ዝተመርጸ ነገርን መጠንን, ምስ ኩሉ ዝተገልጸ ጠርሙስ, መላኺት እናተኸተለ እናተወሰነ. እቲ መላኺት ክፍሊት ወይ ቦታ ኣገልግሎት እንተዘይተረጋጊጹ, ኣይትሓስብን ሓደ ግምታዊ ሻብጥ እዩ እቲ መጨረሻ ክፍሊት ክፍሊት.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.rudraksha-product-buying-checklist.sections.2.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.2.paragraphs.1": {
+      "sourceSha256": "6b464fac6271d9e472486cc782d2ac441c17c1508517a7fd8d23e224fce2920b",
+      "text": "ደንቢ ሻምፕዮን ንምርኣይ፡ ዞጋዊ ርክብ፣ ግዜ መላኺት፣ ትራክ ተርኪን ኣድራሻታት ዘይምቕባልን ርአ። እቲ ትእዛዝ ኣብ ኣድራሻኻ ክነግስ ይግባእ፣ ምስ ሓደ ተረኺብካዮ ዘሎ ተርኪን ርኢኻ፡ ንተኸታተል ተርኪን ቍጽሪ ዘይምቕባል።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.rudraksha-product-buying-checklist.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.rudraksha-product-buying-checklist.sections.3.paragraphs.0": {
+      "sourceSha256": "a39dac901b4b65d16195bcae60aa1e328cfa2dbbd1276ce7e880fded75333fe9",
+      "text": "እቲ ብባህሪኡ ዝለወጠ ድንጋጌ ወይ ሓደ ዝተጠቕሰ መንፈሳዊ ዕዮ ንምምላስ ዝኽእለሉ ዕድል ኣብ ኵነታት እቲ ዕዮን ኣብ ሕጊ ናይቲ ዝተጠቕሰ ምድብያውን ደንጋጽን ይመርጽ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.rudraksha-product-buying-checklist.sections.3.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.tarot-reflection.sections.0.paragraphs.0": {
+      "sourceSha256": "ee59096c85c1cd7895156176035bcbffa1078e2e8398526f57c8a78a527d3307",
+      "text": "'ንምንታይ'ዩ እቲ ስራሕ ክረክብ ዝኽእል?' ምስ 'ንምንታይ'ዩ እቲ ኣብ መጀመርታ ናይ ምትእስሳር ዑቕባ ክሰርሕ ዝኽእል?' ምትእስሳር፡ እቲ ካልኣይ ሕቶ ናብ ሓደ ተግባር ይወስድ፡ እቲ ኻርድ ምስ እትጥቀመሉ ወይ ምስ ዘይትጥቀመሉ ተሓቲቱ እዩ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.tarot-reflection.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.tarot-reflection.sections.1.paragraphs.1": {
+      "sourceSha256": "9d0f9c12ba9ad3540dc06893862584767658b8e133fdd296534d83cd95a931b9",
+      "text": "ፍልልያት ተመሃሮ ፍልልያት ምልክታት ይጥቀሙ። ፍልልያት ተመሃሮ ፍልልያት ምልክታት ይጥቀሙ። ፍልልያት ተመሃሮ ፍልልያት ምልክታት ይጥቀሙ። ፍልልያት ተመሃሮ ፍልልያት ምልክታት ይጥቀሙ። ፍልልያት ተመሃሮ ፍልልያት ምልክታት ይጥቀሙ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.tarot-reflection.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.tarot-reflection.sections.2.paragraphs.1": {
+      "sourceSha256": "cb4ff60d4d7c2c0b69f3743a8edc41135fa6655ea48a576c492fbcb81e7084bf",
+      "text": "ኣብ ጉዳይ መድሃኒት፣ ኢንቨስትመንት፣ ሕጋዊ ምትዕርራኽ ወይ ድሕነት ሰብኣዊ ምትዕርራኽ ካብ ንብጻይካ ሓሳባት ኣይትወስድ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.tarot-reflection.sections.2.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.tarot-reflection.sections.3.paragraphs.0": {
+      "sourceSha256": "bee2a0187d3b5fdaf5a394e37119d367a726ab773f649ee144fc8512d84af2c8",
+      "text": "ሓደ ተግባር ዝንቡል ክትፈጽሞ እትኽእልን ሓደ ግዜ ንምምጻእ ዝግባእ ግዜን ጽሒፍካ። ሓደ ምሳሌ፡ ሓበሬታ ምቕማጥ፣ ሓደ ገደብ ምቕማጥ፣ መልሲ ንምርካብ ምውሳድ ወይ ድማ ሓደ ጻዕሪ ምውሳድ ክኸውን ይኽእል እዩ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.tarot-reflection.sections.3.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.tarot-reflection.sections.3.paragraphs.1": {
+      "sourceSha256": "f92692be6a213d8c2bf9f112bc945d0b8dff7b0ead8e7615d838647d6f95fcfc",
+      "text": "እቲ ልምምድ እንተዘይተጸበኻ ወይ እንተተጣዕስካ ኣብ ዝተፈጸመ ርኢቶታት እንተተጸበኻ፡ ንገሊኡ ረኺብካ ናብቲ መሰረታዊ ደገፍ ተመሊስካ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.tarot-reflection.sections.3.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.vimshottari-dasha-timeline.sections.0.paragraphs.0": {
+      "sourceSha256": "36dc9ce8a89e1e453f53292a059250d0018aacb28c0cd585aae4997b468fc4f3",
+      "text": "እቲ ጥንታዊት ቪምሾትታሪ ቅርጺ 120 ዓመት ዝኸውን ዑደት ኣብ ዘልኦ ዘልኦ ግራሃ-ተዛረበ ዋና እዋን ዝፍለጥ ይገልጽ። ርዝመት እዋን ክፍሊ ናይቲ ስርዓት ሕግታት እዩ፤ ርዝመት ህይወት ሰብ ኣይኰኑን።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.vimshottari-dasha-timeline.sections.0.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.vimshottari-dasha-timeline.sections.1.paragraphs.0": {
+      "sourceSha256": "bf008d1ddb65d7e3a2ebc478b5b2f6288a7f4da9c381c6b04d4434d495564206",
+      "text": "ኣብ መሰረታዊ ተግባራት፣ ናይ ወርሒ ወለዶ Nakshatra መጀመርታ እዋን graha ይግለጽ። ርክብ ወርሒ ኣብ ውሽጢ እቲ Nakshatra ድሕሪኡ ንቑጽሪ እቲ እዋን ዝቀረበ መጠን ንምውሳድ ይጥቀመሉ እዩ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.vimshottari-dasha-timeline.sections.1.paragraphs.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.vimshottari-dasha-timeline.sections.1.paragraphs.1": {
+      "sourceSha256": "0ad149d7645d09e2d771195519abe5307c7b383934c64f7eb7e37de0b4f1b518",
+      "text": "እዚ ድማ እቲ ትርጉም ናይቲ ግዜ ምብጻሕ፣ ናይቲ መዓልቲ፣ ናይቲ ቦታ ኣስትሮኖሚያዊን ናይቲ ዝተመርጸ ፊደል ፊደልን ኣገዳሲ እዩ ዝገብር።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.vimshottari-dasha-timeline.sections.1.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.caution": {
+      "sourceSha256": "df7974fef5adcc115ce4bc28564a4886846eea6829bfffa3b705e0968afa7f88",
+      "text": "ጥንታዊት ኣስተምህሮታት ንምንባብ ተጠቒምካ፣ ብተደጋጋሚ ንሕማም፣ ንገንዘብ፣ ንሕግን ንፍቓድ ምትእስሳርን ኣይትጥቀመሉ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.caution",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.cta": {
+      "sourceSha256": "1e66381a1d801f4c08f2c05d977bde00b9bfe2ca75498629880343ed4af5e340",
+      "text": "ነጻ Kundli ምጽሓፍ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.cta",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.faq.0.0": {
+      "sourceSha256": "16a9a589ce1bf6109e462c5ecd288b411f9c24dba0a4d2aa794217c348915f05",
+      "text": "ርክብ ክረክብ ክኢለ ክነብር ኣለኒ?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.faq.0.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.faq.0.1": {
+      "sourceSha256": "9b74d72c6c285cd2fb839070c27d1390575e9da80c21a2ddf364e92d3d9ba6b1",
+      "text": "ኣብ Naksharix፡ ኣብ ቦታ ምብጻሕካ ትኣቱ፡ እቲ ፕሮግራም ድማ ንኮኦርዲነትታት ክትረክብ ይምርምር፡ ላቲትዩድን ሎንጂትዩድን ክትርእዮ ኣይትግባእን።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.faq.0.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.faq.1.0": {
+      "sourceSha256": "263a5dfc41001a472b0d88b78a61475efb793b5e2b25f9b18f4735f8cae66e80",
+      "text": "እቲ ዕለተ-ልደት ኬፍለጥ ይኽእልዶ?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.faq.1.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.faq.1.1": {
+      "sourceSha256": "d91003a95fe04a259bfe45175ffdf5d0b6e7f103414616c9a2782ea79ef67160",
+      "text": "ኣይ. ቬዲካዊ ኣስትሮሎጂ ፍልጠት ባህላዊ ኣስተምህሮ እዩ፣ ዘይኰነስ ስነ-ጥበባዊ ዘረጋግጽ መገዲ ንምንጋስ ናይ ሓደ ሰብ ውጽኢት.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.faq.1.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.faq.2.0": {
+      "sourceSha256": "12101b46c85608ccde3acbefe619c1e78cc7665826ed961807a1aa5895d8aa23",
+      "text": "ስለምንታይ እዮም ክልተ ኩንዳይ ድረ ገጾም ዘይምምሓሩ?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.faq.2.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.faq.2.1": {
+      "sourceSha256": "d95f8f1f3943770ecb742ddc255dbb1fbf6b2355f59852469a30f75a7bc90881",
+      "text": "ንሳቶም ውን ተመሳሳሊ ayanamsha, ቤት, ሰዓት-ዞን ወይ Rahu/Ketu settings ክጥቀሙ ይኽእሉ እዮም።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.faq.2.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.heading": {
+      "sourceSha256": "1464a38bc860fdd3d276929d1e4c78f598d5dfcfe999d6f45eec8d3ae761e974",
+      "text": "ምንድን ነው አንድ Kundli? Birth Chart, Lagna, Rashi እና Dasha Guide",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.heading",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.sections.0.0": {
+      "sourceSha256": "10332a0a0e1cb515c57b7cc6783441175963b1671004085de8c77f43b67f5e27",
+      "text": "ቤት ሰለስተን ላግናን",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.sections.0.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.sections.1.0": {
+      "sourceSha256": "545a6cbe3dae2b17f6fc35283c28dd7a52aae53e0113d972c413983ce91b5553",
+      "text": "ራሺ፣ ናክስትራ፣ ዳሻ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.sections.1.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.sections.1.1": {
+      "sourceSha256": "1f87697a2c694053d3293c11e72c48bd27a33fc068de9bb21a632a08650818de",
+      "text": "ራሺ ብውሑዳት ጊዜታት ኣብ ቬዲካዊ መተግበሪ ንዓወት ወርሒ ይምልከት፣ ኣብ ምትእስሳር ድማ ንዕለተ ዕረፍቲ ኣብ 27 ክፍልታት ወርሒ ይኸፍሎ። ቪምሾትታሪ ዳሻ ድማ ናይ ጥንታዊት ርክብ ናይቲ ዕለታዊ ዑደት መላእኽቲ እዩ። እዚኦም ክልተ ፍልልያት ኣለዉ፡ ሓደ ፍልልያት ወይ ፍልልያት ሓደ ፍልልያት ከም ሓደ ፍልልያት ክጥቀመሉ ኣይግባእን። ፍልልያት ኣብ ምትእስሳር እውን ኣብ ድረ-ገጽታት ተመሳሳሊ ክኸውን ይኽእል እዩ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.sections.1.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.title": {
+      "sourceSha256": "1464a38bc860fdd3d276929d1e4c78f598d5dfcfe999d6f45eec8d3ae761e974",
+      "text": "ምንድን ነው አንድ Kundli? Birth Chart, Lagna, Rashi እና Dasha Guide",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.title",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.sections.2.0": {
+      "sourceSha256": "78287a75188aeed0bc540a0d3deea34ef685a904f2cf02e3b1de92974c552754",
+      "text": "ግዜን ቦታን ምውጻእ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.sections.2.0",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "guide.kundli.sections.2.1": {
+      "sourceSha256": "e1517dd4c2e8ff09ee7a3cb6e79da2f9e9cac37db7b1df714348a9e3d0145180",
+      "text": "ግዜ ምሉእነት ምጥቃም ምዝራብ ሒዝካ፡ ከምኡ'ውን እቲ ልክዕ ቦታ ምሉእነት ምጥቃም ኣብ ዝከኣል እዋን ተጠቒምካ። ግዜ ምሉእነት ምጥቃም፡ እቲ ኣሰናዳኢ ወይ ቦታ ቤት ክቕይር ይኽእል፡ ብፍላይ ኣብ ዳርጋታት ከተማታት። ዞባታት ግዜ ጥንታዊታትን ደንታትን ናይ ዕለታዊ ምሉእነት ምጥቃም ኣገዳሲ እዩ። ግዜ ምሉእነት ምሉእነት እንተተጠቕሰ ወይ ዘይተፈለየ፡ ርግጽነት ውጽኢት ንምፍታሕ፡ ኣብ ግዜ ምሉእነት ምጥቃም ዝተመስረተ፡ ርኢኻዶ?",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "guide.kundli.sections.2.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "kundli.calculation.birthMahadasha": {
+      "sourceSha256": "0fd4e890a9240a19929f4556669210b6b11551e3805b28cc23511a36aae0e77c",
+      "text": "መወለድ ማርያም",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "kundli.calculation.birthMahadasha",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "kundli.calculation.chalitMissing": {
+      "sourceSha256": "5f3fe5c6ef489737bc92c4ed0a46da3fec292a031ace1ba1c4c55e3789ef3bc7",
+      "text": "ሻሊት ሒሳብ ዝግባእ ዲግሪ ምጽዋዕን ናይ ላንቲኩት ሓበሬታን የድልየካ እዩ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "kundli.calculation.chalitMissing",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "kundli.calculation.changed": {
+      "sourceSha256": "131c2bbacda8a7b8b6128ed4278af4e74c3a67f6006ed58e9516796afda77c71",
+      "text": "ቤት-ጽሕፈት",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "kundli.calculation.changed",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "kundli.calculation.noChanged": {
+      "sourceSha256": "5e18929f0c5bb11d173f1495346dc33c3e9372e84a28a82cf53d70d98d748ec7",
+      "text": "ናጽነት",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "kundli.calculation.noChanged",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.overview.blogInfo": {
+      "sourceSha256": "091bc970be8bd4768029459ab72723aed4231087b0957a5311d67d7b17b975e5",
+      "text": "ርክብ ምስ ስነ-ጥበባዊ ፅሑፋት ስነ-ጥበባዊ ፅሑፋት",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.overview.blogInfo",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.overview.pdfs": {
+      "sourceSha256": "fb61ee21a626bdb701cf41a8062ad8cb33e664c123e728b102911916f20e53cb",
+      "text": "ፋይልታት PDF ዝተፈጠሩ",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.overview.pdfs",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.aa2aa7bb32e36bb29781a8723b8ee4c9": {
+      "sourceSha256": "2d1782e919f58a0a307643e2e3c7ecb8059868a3cb52419607340595cf5c3b93",
+      "text": "ርዱራክሳ ወይ ካልእ መንፈሳዊ መሕተት ምስ እትመርጽ፡ ናጽነት ናይቲ ምርካብካዮ ምርካብ፣ ምስቲ ሻይለር ዘሎካ ርክብ፣ ምስቲ ሻይለር ዘሎካ ፎቶግራፍ፣ ምስቲ ሻይለር ዘሎካ መጻሕፍቲ፣ ምስቲ ሻይለር ዘሎካ መላኺት፣ ምስቲ ሻይለር ዘሎካ ርክብ፣ ምስቲ ሻይለር ዘሎካ ርክብ ርዱራክሳ ክትመርጽ ኣለካ።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.1e5e5a19463c6f439885aa326962da6a",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "authored.21fbfb58ceaa2959a0b6944a3b783237": {
+      "sourceSha256": "654336628433f0250a00228a51ad73d7fc9338d628c99b0ef66e6016fd4db512",
+      "text": "ትርጕም ንድፍን ምሳሌን: {previewNativeName}. ንጥፈታት መራኸቢታትን ተለፎንታትን ጥራይ እዮም ዝተርጐሙ፡ ካልእ ንጥፈታት፣ ሪፖርታት፣ ኣድራሻታትን ክፍሊታትን ድማ ኣብ ዝርከብ ቋንቋኦም ይቕመጡ። ጥንታዊት ኣስትሮሎጂ ንርእስኻ ክትሓስብ ትኽእል ኢኻ፣ ፍልጠት ወይ ሓሳብ ፍልጠት ኣይትረጋገጽን።",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "authored.21fbfb58ceaa2959a0b6944a3b783237",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    }
+  },
+  "sourceArtifactId": 15704883629,
+  "sourceArtifactSha256": "20c5e3a8ff45c9b004a8c6d2f0ccb88c9879330702ccda4325baa6711650bf4f",
+  "sourceCorpusArtifactId": 15702118589,
+  "sourceCorpusArtifactSha256": "fc20fc019949aa1a7e2a5b5e1b6b460cddb9360d85a628d351862857b22d83f5"
+}

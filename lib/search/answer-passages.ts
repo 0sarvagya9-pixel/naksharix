@@ -3,6 +3,7 @@ import { growthPages } from "@/lib/growth-pages";
 import { indexableKundliGuideLanguages, kundliEducation, kundliGuidePath } from "@/lib/kundli-education";
 import { seasonalCopy } from "@/lib/seo-seasonal-copy";
 import { seasonalPaths } from "@/lib/seo-seasonal";
+import { panchangQuestions } from "@/lib/astrology/panchang-questions";
 import { answerAnchor } from "./answer-anchor";
 import { normalizeSearchTerm } from "./public-search";
 
@@ -36,6 +37,9 @@ function collectPassages() {
         record(seasonalPaths[key][locale], locale, heading, body, "lib/seo-seasonal-copy.ts");
       }
     }
+  }
+  for (const { heading, answer } of panchangQuestions) {
+    record("/panchang", "en", heading, answer, "app/panchang/page.tsx");
   }
   return passages;
 }

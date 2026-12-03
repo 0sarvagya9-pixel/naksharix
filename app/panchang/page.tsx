@@ -215,11 +215,11 @@ export default async function PanchangPage({
               <dt className="font-semibold text-[#17181d]">Why does today&apos;s Panchang change by city?</dt>
               <dd>Local sunrise, the selected calendar date and timezone can affect the displayed day and auspicious time windows. Use the city selector for the place you want to check.</dd>
             </div>
-            <div>
+            <div id="answer-can-i-check-a-different-date">
               <dt className="font-semibold text-[#17181d]">Can I check a different date?</dt>
               <dd>Yes. Select a calendar date and location, then choose Calculate Panchang. The values above update for that selection rather than showing a generic national result.</dd>
             </div>
-            <div>
+            <div id="answer-is-this-the-same-as-a-birth-nakshatra">
               <dt className="font-semibold text-[#17181d]">Is this the same as a birth Nakshatra?</dt>
               <dd>No. This Panchang shows details for a chosen day. A birth Nakshatra uses a person&apos;s exact birth time and place.</dd>
             </div>

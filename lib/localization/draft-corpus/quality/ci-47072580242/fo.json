@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "locale": "fo",
+  "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "sourceRun": 47072580242,
+  "sourceArtifactCorpus": "fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d",
+  "entries": {
+    "report.correction.version": {
+      "sourceSha256": "dd167905de0defcaf72de673ee44c07431770d129ccffab286bd2edfdaf62396",
+      "text": "Versión",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "report.correction.version",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "email.reportDelivery.version": {
+      "sourceSha256": "dd167905de0defcaf72de673ee44c07431770d129ccffab286bd2edfdaf62396",
+      "text": "Versión",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "email.reportDelivery.version",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.reportOperations.version": {
+      "sourceSha256": "dd167905de0defcaf72de673ee44c07431770d129ccffab286bd2edfdaf62396",
+      "text": "Versión",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.reportOperations.version",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "ai.widget.attachmentLabel": {
+      "sourceSha256": "398b870cf3a9d44ed6bdd080f1a6d40a393e3dce59f886209fc41087fb2c3333",
+      "text": "Textaviðhengi",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "ai.widget.attachmentLabel",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "dictionary.homeLoveRelationships": {
+      "sourceSha256": "d08b03c7525200edafa3b337bcb67ce71d21d6ae9a8ee39b11cc08c52e6f6deb",
+      "text": "Love & Relationships.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "dictionary.homeLoveRelationships",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.catalogue.capability": {
+      "sourceSha256": "e068085858d7b8d71cb3e79c49241ed3a48ee35512a4d8a0b57165d6f4f9d242",
+      "text": "Generic claims do not activate bookings. Independently confirm capability for each chosen rite, region, date and fee.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.catalogue.capability",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "admin.operations.unverified": {
+      "sourceSha256": "eae92ad6f6dc66f70b707a5a9f7409f503765e3bd98a7d7ea2e164b6812dfb11",
+      "text": "Not verified: a freshly encrypted archive and isolated restore receipt are still required.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "admin.operations.unverified",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "learning.customer.saved": {
+      "sourceSha256": "194630b3a0f50607762cffa290d6e6f5d7e4319865f36a5198062f832c6b107b",
+      "text": "Modulkontrollin er liðug og framgongdin er varðveitt.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "learning.customer.saved",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.tarot-reflection.sections.0.paragraphs.1": {
+      "sourceSha256": "eb53fe6805c624986eecb2efc6908af7c14af76d6360375b6969fbae37ee825e",
+      "text": "Á sama hátt er spurningurin \"Hvat kann hjálpa mær at kommunikera meira eyðsýniliga?\" meira konstruktivur enn at spyrja um kortið kann vísa ein annans privatu hugsanir.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.tarot-reflection.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "blog.vimshottari-dasha-timeline.sections.0.paragraphs.1": {
+      "sourceSha256": "fa7802934558dddb4d42690fbe62caca5b091e0ed20e042e013b1ee555fb404d",
+      "text": "For reading a Vimshottari Dasha timeline, locate the date you want to check. Read the major period (Mahadasha) that contains that date, then its nested subperiod (Antardasha). The dates mark periods within the traditional system.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "blog.vimshottari-dasha-timeline.sections.0.paragraphs.1",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    },
+    "kundli.calculation.dashaMissing": {
+      "sourceSha256": "905af1c83be4add9aa0c1d7bce4d175f46e9e966f63673bb863d389dcc70b21e",
+      "text": "Í Føroyum er tað einans felagið Mjølnir, sum hevur skrásett felagið.",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceIdInArtifact": "kundli.calculation.dashaMissing",
+      "origin": "VERIFIED_SOURCE_HASHED_REMOTE_DRAFT"
+    }
+  },
+  "sourceArtifactId": 15704883629,
+  "sourceArtifactSha256": "20c5e3a8ff45c9b004a8c6d2f0ccb88c9879330702ccda4325baa6711650bf4f",
+  "sourceCorpusArtifactId": 15702118589,
+  "sourceCorpusArtifactSha256": "fc20fc019949aa1a7e2a5b5e1b6b460cddb9360d85a628d351862857b22d83f5"
+}
