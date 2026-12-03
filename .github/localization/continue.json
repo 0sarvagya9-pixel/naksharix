@@ -1,9 +1,19 @@
 {
   "schemaVersion": 1,
-  "priorArtifactId": 15600388533,
-  "priorRun": 46866380188,
-  "priorArtifactSha256": "f600446802e357e0c5349e31fc4098d1d372130507c18800c86d5d1b6e202aab",
-  "priorRevision": "bd4810c6c8f5621091d2282686b68a0a98213a71",
-  "reason": "Full remaining-corpus wave: verified artifact 15600388533; recover prior editorial memory, skip complete machine locales, budget 1800 seconds per standard locale and 3600 per Indic locale, 4000 unique source units maximum. Standard public GitHub runners only; no paid providers or production writes. Preserve all unresolved disputes and native review requirements.",
+  "priorArtifactId": 15686051632,
+  "priorRun": 47035326812,
+  "priorArtifactSha256": "2659aa180d5ff84d43892d12e2219deb687de73b88bfed1506f4deaef0724f51",
+  "priorRevision": "9298b76ad2f608548f7603eb2949f948d95f8e9f",
+  "retainExactPriorSelection": true,
+  "blockedModelLocales": [
+    "anp",
+    "bfy",
+    "bgc",
+    "bns",
+    "bra",
+    "kfy",
+    "mwr"
+  ],
+  "reason": "Resume from SHA-256-verified reconciliation. Keep exact prior draft choices and all disputes; infer only missing non-disputed source units in supported locales. Seven regional locales previously produced no model output in pinned-model attempts; held for alternate qualified model, not deferred or counted as complete. No paid providers or production writes.",
   "releaseAuthorized": false
 }

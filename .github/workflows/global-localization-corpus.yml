@@ -86,11 +86,17 @@ jobs:
       - name: Reconcile source-bound seed memory
         run: |
           python scripts/reconcile-scoped-localization.py --self-test
-          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/historical/reanchored" --draft-dir lib/localization/draft-corpus --out "$RUNNER_TEMP/prepared/recovered"
+          prior_args=()
+          if [ "$(node -p 'require("./.github/localization/continue.json").retainExactPriorSelection === true')" = true ]; then
+            node -e 'const assert=require("node:assert/strict");const p=require(process.argv[1]),c=require(process.argv[2]);assert.equal(p.corpusSha256,c.corpusSha256,"Exact prior selection requires unchanged corpus");assert.deepEqual(p.targetLocales,c.targetLocales)' "$RUNNER_TEMP/historical/prior-corpus.json" "$RUNNER_TEMP/prepared/corpus.json"
+            prior_args=(--prior-selected-dir "$RUNNER_TEMP/historical/scoped-review-memory")
+          fi
+          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/historical/reanchored" --draft-dir lib/localization/draft-corpus "${prior_args[@]}" --out "$RUNNER_TEMP/prepared/recovered"
       - name: Plan only actual missing source-bound locales after reconciliation
         id: plan
         run: |
-          node scripts/plan-localization-scope.mjs --coverage "$RUNNER_TEMP/prepared/recovered/coverage.json" --corpus "$RUNNER_TEMP/prepared/corpus.json" > "$RUNNER_TEMP/prepared/plan.json"
+          blocked="$(node -p '(require("./.github/localization/continue.json").blockedModelLocales ?? []).join(",")')"
+          node scripts/plan-localization-scope.mjs --coverage "$RUNNER_TEMP/prepared/recovered/coverage.json" --corpus "$RUNNER_TEMP/prepared/corpus.json" --blocked-model-locales "$blocked" > "$RUNNER_TEMP/prepared/plan.json"
           node -e 'const p=require(process.argv[1]); console.log("standard="+JSON.stringify(p.standardMatrix));console.log("indic="+JSON.stringify(p.indicMatrix));console.log("standard_count="+p.standardJobs);console.log("indic_count="+p.indicJobs);' "$RUNNER_TEMP/prepared/plan.json" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/prepared/plan.json"
       - uses: actions/upload-artifact@v4
@@ -228,7 +234,7 @@ jobs:
           path: ${{ runner.temp }}/new-drafts
       - name: Reconcile actual scope coverage and separate public review candidates
         run: |
-          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/prepared/recovered" --draft-dir "$RUNNER_TEMP/new-drafts" --out "$RUNNER_TEMP/scoped-review-memory"
+          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --seed-dir "$RUNNER_TEMP/prepared/authored" --draft-dir "$RUNNER_TEMP/prepared/recovered" --draft-dir "$RUNNER_TEMP/new-drafts" --prior-selected-dir "$RUNNER_TEMP/prepared/recovered" --out "$RUNNER_TEMP/scoped-review-memory"
           python scripts/build-public-translation-review-queue.py --corpus "$RUNNER_TEMP/prepared/corpus.json" --registry "$RUNNER_TEMP/prepared/registry.json" --draft-dir "$RUNNER_TEMP/scoped-review-memory" --out "$RUNNER_TEMP/scoped-public-review-queue.json"
       - uses: actions/upload-artifact@v4
         with:

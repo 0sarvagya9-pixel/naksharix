@@ -13,6 +13,8 @@ assert.deepEqual([...indicTargets].sort(),inScopeLanguageRegistry.filter(x=>x.gr
 assert.ok(deferredLanguageCodes.every(x=>!codes.includes(x)));
 const arg=name=>{const i=process.argv.indexOf(name);return i<0?undefined:process.argv[i+1];};
 const coveragePath=arg("--coverage"),corpusPath=arg("--corpus");
+const modelBlocked=new Set((arg("--blocked-model-locales")??"").split(",").filter(Boolean));
+assert.ok([...modelBlocked].every(code=>codes.includes(code)&&!special.has(code)),"Blocked model locale must be an in-scope standard locale");
 assert.equal(Boolean(coveragePath),Boolean(corpusPath),"Supply coverage and corpus together");
 let rows=new Map(), sourceUnits=null, corpusSha256=null;
 if(coveragePath){
@@ -38,6 +40,11 @@ if(coveragePath){
   assert.ok(Number.isSafeInteger(row.missing)&&row.missing>=0);
   assert.equal(row.draftEntries+row.missing,sourceUnits);
   assert.equal(row.nativeReviewPassed,0);
+  if(row.missingWithoutConflicts!==undefined){
+   assert.ok(Number.isSafeInteger(row.missingWithoutConflicts)&&row.missingWithoutConflicts>=0);
+   assert.ok(Number.isSafeInteger(row.missingWithConflicts)&&row.missingWithConflicts>=0);
+   assert.equal(row.missingWithoutConflicts+row.missingWithConflicts,row.missing);
+  }
   rows.set(row.locale,row);
  }
  assert.equal(rows.size,140);
@@ -45,8 +52,9 @@ if(coveragePath){
  assert.equal([...rows.values()].reduce((s,r)=>s+r.missing,0),coverage.missing);
 }
 const missing=code=>rows.size?rows.get(code).missing:null;
-const needsInference=code=>!rows.size||missing(code)>0;
-const byGap=(a,b)=>(missing(b.code)??0)-(missing(a.code)??0)||codes.indexOf(a.code)-codes.indexOf(b.code);
+const inferableMissing=code=>rows.size?(rows.get(code).missingWithoutConflicts??missing(code)):null;
+const needsInference=code=>!modelBlocked.has(code)&&(!rows.size||inferableMissing(code)>0);
+const byGap=(a,b)=>(inferableMissing(b.code)??0)-(inferableMissing(a.code)??0)||codes.indexOf(a.code)-codes.indexOf(b.code);
 const standard=inScopeLanguageRegistry.filter(x=>!special.has(x.code)&&needsInference(x.code)).sort(byGap);
 const indic=inScopeLanguageRegistry.filter(x=>indicTargets.has(x.code)&&needsInference(x.code)).sort(byGap);
 const shards=[];
@@ -56,8 +64,10 @@ for(let i=0;i<standard.length;i+=2){
  const pair=standard.slice(i,i+2).map(x=>x.code);
  shards.push({shard:"bulk-"+pair.join("-"),locales:pair.join(",")});
 }
-const completedMachineLocales=codes.filter(code=>!authoredOnly.has(code)&&!needsInference(code));
-const scheduled=shards.flatMap(x=>x.locales.split(",")).concat(indic.map(x=>x.code),[...authoredOnly],completedMachineLocales);
+const completedMachineLocales=codes.filter(code=>!authoredOnly.has(code)&&missing(code)===0);
+const blockedMachineLocales=codes.filter(code=>!authoredOnly.has(code)&&modelBlocked.has(code)&&missing(code)!==0);
+const heldConflictOnlyLocales=codes.filter(code=>!authoredOnly.has(code)&&!modelBlocked.has(code)&&missing(code)>0&&inferableMissing(code)===0);
+const scheduled=shards.flatMap(x=>x.locales.split(",")).concat(indic.map(x=>x.code),[...authoredOnly],completedMachineLocales,blockedMachineLocales,heldConflictOnlyLocales);
 assert.equal(scheduled.length,140);
 assert.equal(new Set(scheduled).size,140);
 assert.deepEqual([...scheduled].sort(),[...codes].sort());
@@ -65,6 +75,7 @@ assert.ok(deferredLanguageCodes.every(x=>!scheduled.includes(x)));
 console.log(JSON.stringify({catalog:144,inScope:140,deferred:deferredLanguageCodes,corpusSha256,sourceUnits,
  standardMatrix:{include:shards},indicMatrix:{include:indic.map(x=>({locale:x.code}))},
  standardJobs:shards.length,indicJobs:indic.length,scheduledMachineLocales:standard.length+indic.length,
- completedMachineLocales,sourceOnly:["en"],authoredHinglish:["hinglish"],
+ completedMachineLocales,modelSupportBlocked:blockedMachineLocales.map(code=>({code,missing:missing(code),missingWithoutConflicts:inferableMissing(code)})),
+ heldConflictOnlyLocales,sourceOnly:["en"],authoredHinglish:["hinglish"],
  authoredMissing:[...authoredOnly].filter(code=>missing(code)>0).map(code=>({code,missing:missing(code)})),
  nativeReviewPassed:0,releaseAuthorized:false}));
