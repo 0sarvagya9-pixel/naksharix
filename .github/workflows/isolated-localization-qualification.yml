@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   full-review-packets:
-    if: github.ref_name == 'research/localization-qualification-20261203'
+    if: github.ref_name == 'research/localization-qualification-20261203' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.added, 'scripts/build-full-corpus-review-queue.py') || contains(github.event.head_commit.modified, 'scripts/build-full-corpus-review-queue.py'))
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -86,5 +86,101 @@ jobs:
         with:
           name: regional-model-preflight-${{ github.sha }}
           path: ${{ runner.temp }}/regional-model-preflight
+          retention-days: 14
+          if-no-files-found: error
+
+  angika-commercial-memory-preflight:
+    if: github.ref_name == 'research/localization-qualification-20261203' && github.event_name == 'push' && contains(github.event.head_commit.modified, '.github/workflows/isolated-localization-qualification.yml')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '120'
+      HF_HUB_ETAG_TIMEOUT: '30'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Recover exact source and verified Hindi selections
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15709262263" > "$RUNNER_TEMP/source-artifact.json"
+          python - "$RUNNER_TEMP/source-artifact.json" <<'PY'
+          import json,sys
+          a=json.load(open(sys.argv[1],encoding='utf-8'))
+          assert a['id']==15709262263 and a['expired'] is False
+          assert a['workflow_run']['id']==47086412165
+          assert a['workflow_run']['head_sha']=='ed2be83c08037c8f1ed8634afa68e87f482639af'
+          assert a['digest']=='sha256:8509d9a4e4521e70a62949c3d10b75e998714b496c412a40b111cba77f729561'
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15709262263/zip" > "$RUNNER_TEMP/source.zip"
+          echo "8509d9a4e4521e70a62949c3d10b75e998714b496c412a40b111cba77f729561  $RUNNER_TEMP/source.zip" | sha256sum --check --strict
+          unzip -tq "$RUNNER_TEMP/source.zip"
+          mkdir -p "$RUNNER_TEMP/source"
+          unzip -q "$RUNNER_TEMP/source.zip" corpus.json recovered/hi.json recovered/anp.json -d "$RUNNER_TEMP/source"
+      - name: Match public CC-BY-4.0 exact Angika memory
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check huggingface-hub==0.34.4
+          python - "$RUNNER_TEMP/source" "$RUNNER_TEMP/angika-commercial-memory" <<'PY'
+          import hashlib,json,os,sys,unicodedata
+          from collections import defaultdict
+          from pathlib import Path
+          from huggingface_hub import HfApi,snapshot_download
+
+          source_root=Path(sys.argv[1]); out=Path(sys.argv[2]); out.mkdir(parents=True)
+          repo='PRX007/angika-hindi-parallel-lexicon'
+          info=HfApi().dataset_info(repo, files_metadata=True)
+          license_value=(info.card_data or {}).get('license')
+          licenses={str(license_value).lower()} if not isinstance(license_value,list) else {str(x).lower() for x in license_value}
+          assert 'cc-by-4.0' in licenses, licenses
+          snapshot=Path(snapshot_download(repo_id=repo,repo_type='dataset',revision=info.sha,allow_patterns=['README.md','data/*.jsonl','ANGIKA-TO-HINDI-TRANSFORMATION-RULES.md']))
+          files=sorted(p for p in snapshot.rglob('*') if p.is_file())
+          assert any(p.suffix=='.jsonl' for p in files)
+
+          corpus=json.loads((source_root/'corpus.json').read_text(encoding='utf-8'))
+          hi=json.loads((source_root/'recovered/hi.json').read_text(encoding='utf-8'))
+          anp=json.loads((source_root/'recovered/anp.json').read_text(encoding='utf-8'))
+          assert corpus['corpusSha256']=='fde7cbe0aa87a9840a7e3b2b1b0f60a011e524a266573522045e1f7a3ecf6f2d'
+          assert len(corpus['units'])==3890 and len(anp['missingIds'])==3660
+          units={row['id']:row for row in corpus['units']}
+
+          def norm(value):
+              return ' '.join(unicodedata.normalize('NFKC',value).split())
+
+          memory=defaultdict(list); rows=0
+          for path in sorted(snapshot.glob('data/*.jsonl')):
+              for line_no,line in enumerate(path.read_text(encoding='utf-8').splitlines(),1):
+                  if not line.strip(): continue
+                  row=json.loads(line); rows+=1
+                  hindi=row.get('hindi'); angika=row.get('angika')
+                  if isinstance(hindi,str) and isinstance(angika,str) and norm(hindi) and norm(angika):
+                      memory[norm(hindi)].append({'angika':angika,'hindi':hindi,'file':path.relative_to(snapshot).as_posix(),'line':line_no,'tag':row.get('Tag'),'comment':row.get('comment')})
+
+          matches=[]
+          for unit_id in anp['missingIds']:
+              hindi=hi['entries'].get(unit_id,{}).get('text')
+              if not isinstance(hindi,str): continue
+              for row in memory.get(norm(hindi),[]):
+                  source=units[unit_id]
+                  matches.append({'locale':'anp','sourceUnit':unit_id,'sourceSha256':source['sourceSha256'],'sourceEnglish':source['source'],'hindiSelected':hindi,'memoryHindi':row['hindi'],'angikaCandidateRaw':row['angika'],'datasetFile':row['file'],'datasetLine':row['line'],'tag':row['tag'],'comment':row['comment'],'decision':'PENDING_NATIVE_AND_ASTROLOGY_REVIEW','incorporated':False})
+
+          file_rows=[{'path':p.relative_to(snapshot).as_posix(),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]
+          evidence={'status':'REVIEW_ONLY','releaseAuthorized':False,'incorporated':False,'dataset':repo,'datasetRevision':info.sha,'license':'cc-by-4.0','corpusSha256':corpus['corpusSha256'],'angikaMissingChecked':len(anp['missingIds']),'hindiSelectionsChecked':sum(1 for x in anp['missingIds'] if x in hi['entries']),'memoryRows':rows,'exactSourceBoundMatches':len(matches),'uniqueSourceUnitsMatched':len({x['sourceUnit'] for x in matches}),'nativeReviewPassed':0,'files':file_rows}
+          (out/'evidence.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          with (out/'candidates.jsonl').open('w',encoding='utf-8') as stream:
+              for row in matches: stream.write(json.dumps(row,ensure_ascii=False)+'\n')
+          (out/'LICENSE-NOTICE.txt').write_text('Source memory: PRX007/angika-hindi-parallel-lexicon at '+info.sha+'\nDeclared license: CC BY 4.0\nNo candidate is incorporated; attribution and independent review remain mandatory.\n',encoding='utf-8')
+          print(json.dumps(evidence,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angika-commercial-memory-preflight-${{ github.sha }}
+          path: ${{ runner.temp }}/angika-commercial-memory
           retention-days: 14
           if-no-files-found: error
