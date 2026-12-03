@@ -3,7 +3,7 @@
 import {isFullRomanNumerologyName, numerologyNameNotice} from "@/lib/numerology/name";
 import {isNumerologyBirthDate, isNumerologyMobile, isNumerologyVehicle} from "@/lib/numerology/input";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type React from "react";
 import Link from "next/link";
 import { ArrowLeft, Calculator, CheckCircle2, Loader2, Sparkles } from "lucide-react";
@@ -72,6 +72,9 @@ export function FocusedCalculatorContent({ kind }: { kind: FocusedCalculatorKind
   const [locations, setLocations] = useState<Record<string, ResolvedLocation | null>>({});
   const [errors, setErrors] = useState<Errors>({});
   const [loading, setLoading] = useState(false);
+  const [ready, setReady] = useState(false);
+  // A server-rendered submit button must not issue a native request before React is ready.
+  useEffect(() => { setReady(true); }, []);
   const [message, setMessage] = useState<string | null>(null);
   const [astroResult, setAstroResult] = useState<AstroResult | null>(null);
   const [numberResult, setNumberResult] = useState<FocusedNumerologyResult | NumerologyReport | null>(null);
@@ -81,6 +84,7 @@ export function FocusedCalculatorContent({ kind }: { kind: FocusedCalculatorKind
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!ready || loading) return;
     setMessage(null);
     if (family === "astro") await submitAstro(kind as AstroKind);
     if (family === "number") submitNumber(kind as NumberKind);
@@ -204,12 +208,12 @@ export function FocusedCalculatorContent({ kind }: { kind: FocusedCalculatorKind
 
           <Card className="inner-card"><CardContent className="p-6">
             <h2 className="font-cinzel text-2xl font-bold nx-copy">{labels.formTitle}</h2>
-            <form ref={formRef} onSubmit={submit} className="mt-5 grid gap-4">
+            <form ref={formRef} method="post" onSubmit={submit} data-focused-calculator={kind} data-calculator-ready={ready} aria-busy={!ready || loading} className="mt-5 grid gap-4">
               {family === "astro" ? <AstroFields values={astro} errors={errors} labels={labels} set={(field, value) => { setAstro((current) => ({ ...current, [field]: value })); if (field === "birthPlace") setLocations((current) => ({ ...current, astro: null })); setErrors((e) => ({ ...e, [field]: undefined })); }} resolve={(location) => setLocations((current) => ({ ...current, astro: location }))} /> : null}
               {family === "number" ? <NumberFields kind={kind as NumberKind} values={number} errors={errors} labels={labels} set={(field, value) => { setNumber((current) => ({ ...current, [field]: value })); setErrors((e) => ({ ...e, [field]: undefined })); }} /> : null}
               {family === "match" ? <MatchFields bride={bride} groom={groom} errors={errors} labels={labels} setBride={(field, value) => { setBride((current) => ({ ...current, [field]: value })); if (field === "birthPlace") setLocations((current) => ({ ...current, bride: null })); setErrors((e) => ({ ...e, [`bride.${field}`]: undefined })); }} setGroom={(field, value) => { setGroom((current) => ({ ...current, [field]: value })); if (field === "birthPlace") setLocations((current) => ({ ...current, groom: null })); setErrors((e) => ({ ...e, [`groom.${field}`]: undefined })); }} resolve={(key, location) => setLocations((current) => ({ ...current, [key]: location }))} /> : null}
               {message ? <p className="rounded-xl border border-[#ef4444]/35 bg-[#ef4444]/10 p-3 text-sm nx-danger-copy">{message}</p> : null}
-              <Button type="submit" disabled={loading} className="bg-gradient-to-r from-[#d89a2b] to-[#b97810] text-white shadow-[0_2px_8px_rgba(216,154,43,0.18)] hover:-translate-y-0.5 transition-all">{loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}{labels.calculate}</Button>
+              <Button type="submit" disabled={!ready || loading} className="bg-gradient-to-r from-[#d89a2b] to-[#b97810] text-white shadow-[0_2px_8px_rgba(216,154,43,0.18)] hover:-translate-y-0.5 transition-all">{loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}{labels.calculate}</Button>
             </form>
           </CardContent></Card>
         </div>

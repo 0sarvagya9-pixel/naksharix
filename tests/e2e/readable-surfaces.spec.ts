@@ -350,9 +350,24 @@ test("report foregrounds stay readable in all supported languages", async ({ pag
 });
 
 test("calculator validation and revealed learning feedback remain readable", async ({ page }) => {
-  await page.goto("/free-calculators/name-number-calculator", { waitUntil: "domcontentloaded" });
-  await page.locator("form button[type=submit]").click();
-  await expect(page.locator("form [data-invalid=true]").first()).toBeVisible();
+  const route="/free-calculators/name-number-calculator";
+  const server=await page.request.get(route);
+  expect(server.ok()).toBeTruthy();
+  const serverForm=(await server.text()).match(/<form\b[^>]*data-focused-calculator="name-number"[^>]*>[\s\S]*?<\/form>/)?.[0];
+  expect(serverForm).toBeTruthy();
+  expect(serverForm).toMatch(/data-calculator-ready="false"/);
+  expect(serverForm).toMatch(/method="post"/);
+  const serverSubmit=serverForm?.match(/<button\b[^>]*type="submit"[^>]*>/)?.[0];
+  expect(serverSubmit).toMatch(/\bdisabled(?:[=\s>])/);
+  await page.goto(route, { waitUntil: "domcontentloaded" });
+  const calculator=page.locator('form[data-focused-calculator="name-number"]');
+  await expect(calculator).toHaveAttribute("data-calculator-ready","true");
+  const submit=calculator.locator("button[type=submit]");
+  await expect(submit).toBeEnabled();
+  await submit.click();
+  await expect(calculator.locator("[data-invalid=true]").first()).toBeVisible();
+  expect(new URL(page.url()).pathname).toBe(route);
+  expect(new URL(page.url()).search).toBe("");
   await settledSurfaces(page);
   const invalid = await new AxeBuilder({ page }).include("#main-content").withRules(["color-contrast"]).analyze();
   expect(invalid.violations, JSON.stringify(invalid.violations, null, 2)).toEqual([]);
