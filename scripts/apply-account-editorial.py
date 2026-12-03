@@ -1,26 +1,14 @@
 """Apply individually examined mobile account wording to a private development corpus."""
 import argparse
-import hashlib
 import json
-import os
 from pathlib import Path
-import tempfile
-import zipfile
+from localization_private_archive import digest, encode, rewrite
 
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "lib/localization/account-editorial-disputes.json"
 EVIDENCE = "evidence/mobile-account-editorial.json"
 COVERAGE = "evidence/coverage.json"
-MANIFEST = "SHA256SUMS.txt"
-
-
-def encode(value):
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
-
-
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
 
 
 def apply_review(pack, units, decisions):
@@ -54,29 +42,21 @@ def apply_review(pack, units, decisions):
 
 
 def adjudicate(source, target):
-    if source.resolve() == target.resolve():
-        raise ValueError("Use a separate destination to keep the inference result intact")
     decisions = json.loads(LEDGER.read_bytes())
     if decisions["releaseAuthorized"] is not False or decisions["schemaVersion"] != 1:
         raise ValueError("Unexpected development ledger")
-    edits = {}
-    with zipfile.ZipFile(source) as before:
-        hashes = dict(line.split("  ", 1)[::-1] for line in before.read(MANIFEST).decode().splitlines())
-        if set(before.namelist()) != set(hashes) | {MANIFEST} or len(before.namelist()) != len(hashes) + 1:
-            raise ValueError("Archive manifest does not match its entries")
+    languages = {lang for row in decisions["decisions"] for lang in row["locales"]}
 
-        def verified(name):
-            data = before.read(name)
-            if digest(data) != hashes[name]:
-                raise ValueError("Checksum mismatch: " + name)
-            return data
-
+    def edit(verified, names):
+        edits = {}
         summary = json.loads(verified(COVERAGE))
         corpus = json.loads(verified("source/corpus.json"))
         units = {u["id"]: u for u in corpus["units"]}
-        if summary["releaseAuthorized"] is not False or len(units) != summary["sourceUnits"]:
+        serialized_units = json.dumps(corpus["units"], ensure_ascii=False, separators=(",", ":")).encode()
+        if (summary["releaseAuthorized"] is not False or len(units) != summary["sourceUnits"]
+                or digest(serialized_units) != corpus["corpusSha256"]):
             raise ValueError("Unexpected corpus scope")
-        prior_evidence = json.loads(verified(EVIDENCE)) if EVIDENCE in hashes else None
+        prior_evidence = json.loads(verified(EVIDENCE)) if EVIDENCE in names else None
         rule_digest = digest(LEDGER.read_bytes())
         if prior_evidence and prior_evidence.get("ledgerSha256") != rule_digest:
             raise ValueError("Archive previously edited with a different ledger")
@@ -85,7 +65,7 @@ def adjudicate(source, target):
                    "historicalSelectedDraftsRetained", "accountEditorialDisputesResolved")
         for row in summary["coverage"]:
             code = row["locale"]
-            if code not in {"fr", "es"}:
+            if code not in languages:
                 continue
             filename = f"locales/{code}.json"
             pack = json.loads(verified(filename))
@@ -110,34 +90,17 @@ def adjudicate(source, target):
                 for value in pack["entries"].values())
             edits[filename] = encode(pack)
         if not prior_evidence:
-            if set(evidence) != {"fr", "es"}:
+            if set(evidence) != languages:
                 raise ValueError("Missing mobile target locale")
             for key in metrics:
                 summary[key] = sum(row.get(key, 0) for row in summary["coverage"])
             edits[COVERAGE] = encode(summary)
             edits[EVIDENCE] = encode({"ledgerSha256": rule_digest, "corpusSha256": corpus["corpusSha256"],
                                       "nativeReviewPassed": 0, "releaseAuthorized": False, "examined": evidence})
-        target.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as temp:
-            temporary = Path(temp.name)
-        try:
-            with zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED, compresslevel=5) as out:
-                names = list(hashes) + sorted(edits.keys() - hashes.keys())
-                manifest = []
-                for name in names:
-                    original = verified(name) if name in hashes else None
-                    value = edits.get(name, original)
-                    out.writestr(zipfile.ZipInfo(name), value, compress_type=zipfile.ZIP_DEFLATED, compresslevel=5)
-                    manifest.append(f"{digest(value)}  {name}\n")
-                out.writestr(zipfile.ZipInfo(MANIFEST), "".join(manifest), compress_type=zipfile.ZIP_DEFLATED)
-            with zipfile.ZipFile(temporary) as check:
-                if check.testzip() is not None:
-                    raise ValueError("Output readback failed")
-            os.replace(temporary, target)
-        finally:
-            temporary.unlink(missing_ok=True)
-    return {"resolved": summary["accountEditorialDisputesResolved"], "remainingConflicts": summary["conflicts"],
-            "selected": summary["draftEntries"], "nativeReviewPassed": summary["nativeReviewPassed"]}
+        return edits, {"resolved": summary["accountEditorialDisputesResolved"], "remainingConflicts": summary["conflicts"],
+                    "selected": summary["draftEntries"], "nativeReviewPassed": summary["nativeReviewPassed"]}
+
+    return rewrite(source, target, edit)
 
 
 if __name__ == "__main__":

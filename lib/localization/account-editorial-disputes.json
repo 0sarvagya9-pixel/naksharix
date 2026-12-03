@@ -14,6 +14,22 @@
         "es": {
           "examinedSha256": "bf10c3bc74230740317b7a0aa6ef87fc08f12ae6b375804611349a759066f015",
           "text": "Tu sesión ha caducado. Vuelve a conectar tu cuenta."
+        },
+        "de": {
+          "text": "Ihre Sitzung ist abgelaufen. Verknüpfen Sie Ihr Konto erneut.",
+          "examinedSha256": "56e53589a0ab51439273362d446344a88a88b8b301590ae2eecce9c6160183a0"
+        },
+        "it": {
+          "text": "La sessione è scaduta. Collega di nuovo il tuo account.",
+          "examinedSha256": "08aa5081facf5f5ade84ca6f119672497f49e0fb5aebdebf9c1c6cc846673013"
+        },
+        "nl": {
+          "examinedSha256": "c187cd4095507db66e48437753143dc1438a1e63063376d155117dc48be5e0ba",
+          "text": "Uw sessie is verlopen. Koppel uw account opnieuw."
+        },
+        "pl": {
+          "examinedSha256": "7d84e0c732b6dd7631485709d500efa494c9bc4b8e7e8e97bb1b8a36f2af5f0b",
+          "text": "Twoja sesja wygasła. Połącz konto ponownie."
         }
       }
     },
@@ -29,6 +45,18 @@
         "es": {
           "examinedSha256": "b2d041f6b28ace8d39979ff73b2f7e4580a880a055f50a9635866bb0abc7906d",
           "text": "La conexión ha caducado."
+        },
+        "de": {
+          "text": "Die Verbindungsanfrage ist abgelaufen.",
+          "examinedSha256": "ddbd9e8c82b1f11b4ed3d97a624fe9feded03e5052e89f73f805fb39d3e65b6b"
+        },
+        "it": {
+          "text": "La richiesta di collegamento è scaduta.",
+          "examinedSha256": "a9d26a94b2931e1cacba838d2d1c775c45a9bfcd7777ab5f213604ca021dacd2"
+        },
+        "nl": {
+          "examinedSha256": "50e9119ef8de24efd8e01db19680d197f2a66a4e87866ef60e835cf251e21d11",
+          "text": "De verbinding is verlopen."
         }
       }
     },
@@ -40,6 +68,14 @@
         "fr": {
           "examinedSha256": "185b3476186318dd66f0961b6bcf959e4916b18fc1da66884b209ef21f4d4889",
           "text": "Voir les détails ↗"
+        },
+        "it": {
+          "text": "Vedi i dettagli ↗",
+          "examinedSha256": "5d31beb4c4edb1e79123c82a3565b5ab587cb54e74c2520be19fb5f4f9479957"
+        },
+        "pl": {
+          "examinedSha256": "484d1c462088fb5e0a9cf912771a2cef6167033b8474c3e9c3a35f8c9d304ada",
+          "text": "Zobacz szczegóły ↗"
         }
       }
     },
@@ -51,6 +87,22 @@
         "fr": {
           "examinedSha256": "b02c31162248fb2ee20aa6545710290705a995df59b77a9bb293fef6a9c2cc60",
           "text": "Le lien d’association a déjà été utilisé ou a expiré."
+        },
+        "de": {
+          "text": "Der Link zur Geräteverknüpfung wurde bereits verwendet oder ist abgelaufen.",
+          "examinedSha256": "687f72602a5827199998ee966d3aa6c310034bf64c802f8bb77463620ad82ae7"
+        },
+        "it": {
+          "text": "Il link per associare il dispositivo è già stato usato oppure è scaduto.",
+          "examinedSha256": "9393789e62e4effae7174fe81eb3012857f2ae0721eb2b198ac0a5eaa8bb471c"
+        },
+        "nl": {
+          "examinedSha256": "cf2173213adf7ecba59041327ddfc934c209a026f16aac533ec2e4cd27986c8f",
+          "text": "De koppelingslink is al gebruikt of verlopen."
+        },
+        "pl": {
+          "examinedSha256": "dca67aa9f281879c60dd8ffcfcf2a71c544e376692d714a298a1435313f53bd7",
+          "text": "Ten link do parowania został już użyty lub wygasł."
         }
       }
     },
@@ -66,6 +118,26 @@
         "es": {
           "examinedSha256": "02f9e751e1da5d5a7c410c776a6bcc2f158d67284f92bb49c48ad4a256e82f97",
           "text": "Demasiadas solicitudes. Inténtalo de nuevo en unos instantes."
+        },
+        "de": {
+          "text": "Zu viele Anfragen. Bitte versuchen Sie es in Kürze erneut.",
+          "examinedSha256": "fb2e82fd0d23172ab3bca9f529252a410c80cfddf99237ce65af56ba95a633dd"
+        },
+        "it": {
+          "text": "Troppe richieste. Attendi un momento e riprova.",
+          "examinedSha256": "1b6f650f8c27c2d59bc9a2ee99f6b65230d21665ebb7f84e16c1b93dc7ff538e"
+        },
+        "nl": {
+          "examinedSha256": "0acf0f34aa0c7358119756f03017b235674be5fff4e1e06e51167293044f67c3",
+          "text": "Te veel verzoeken. Probeer het straks opnieuw."
+        },
+        "pl": {
+          "examinedSha256": "ce4c07cc8aa8b9144ff10f5880e3538de64cd75b237ead39359ef88f8f01b683",
+          "text": "Zbyt wiele żądań. Spróbuj ponownie za chwilę."
+        },
+        "pt": {
+          "examinedSha256": "453746b4f5f80338d6bbe688fef73f04a29c731e93a97761e95fe4d7f34d6888",
+          "text": "Muitas solicitações. Tente novamente em instantes."
         }
       }
     },
@@ -81,6 +153,22 @@
         "es": {
           "examinedSha256": "9ced54052085bb753e9057d6ec82a55e397fb9d7a53dfd82a5829f042642954b",
           "text": "Iniciar la vinculación sin usar las cookies del navegador."
+        },
+        "de": {
+          "text": "Starten Sie die Geräteverknüpfung ohne Browser-Cookies.",
+          "examinedSha256": "811b33b0d1ad51b99a767153d21fa4e88e721c3e95da4248a34cf400ca203d80"
+        },
+        "it": {
+          "text": "Avvia l’associazione del dispositivo senza cookie del browser.",
+          "examinedSha256": "ba9b1145c757abc6ca35f1bd27b01d4f879b7de7ec8fc132de14752fb0f061cf"
+        },
+        "nl": {
+          "examinedSha256": "32aec937eaca3651752d217262b3ec208b1856ca826953e41fb8eb45e4b3fae7",
+          "text": "Start het koppelen zonder browsercookies."
+        },
+        "pt": {
+          "examinedSha256": "c191c5ce00a0f28e6ae961907869659578ca206be92ba8d2620b100b82b7e075",
+          "text": "Iniciar o emparelhamento sem usar cookies do navegador."
         }
       }
     },
@@ -96,6 +184,14 @@
         "es": {
           "examinedSha256": "ab0dbd33105882b60fc94f305adae39868a0a4a4118fec9227855e94fcae3b50",
           "text": "Cargando tu cuenta segura…"
+        },
+        "nl": {
+          "examinedSha256": "0ce62eb64a1c6e045de1cf9e93958f11c65a456ec5284f4e5066e94a7ee1c4e2",
+          "text": "Uw beveiligde account wordt geladen..."
+        },
+        "pl": {
+          "examinedSha256": "f7314b0e23f11df14c7b4acc58b8b0329f9a76a94873ef9fc02ec72d30e0394a",
+          "text": "Wczytywanie Twojego bezpiecznego konta..."
         }
       }
     },
@@ -111,6 +207,26 @@
         "es": {
           "examinedSha256": "86662e70f7a059b94ce4a96090f11d587d40a04d29a7d079d06bf567cf46902c",
           "text": "Se ha superado el límite de solicitudes de vinculación."
+        },
+        "de": {
+          "text": "Zu viele Anfragen zur Geräteverknüpfung.",
+          "examinedSha256": "8eefc45e2fb8e1a2c969ffcd0938904578c5e3b747242845c1a0a1dfc7b6d85b"
+        },
+        "it": {
+          "text": "Hai superato il limite di richieste di associazione del dispositivo.",
+          "examinedSha256": "2078a88adcaddf95c0e11249b1ee13ec285e49429da7ccc8a5c4816028003d84"
+        },
+        "nl": {
+          "examinedSha256": "6170398d9a722380fc1ade043c14d6bf7c719cfe3ab158bc78522334a50c5359",
+          "text": "Het toegestane aantal koppelingsverzoeken is overschreden."
+        },
+        "pl": {
+          "examinedSha256": "0a39365d612723d4527f69993890bd511892c2332245f8f1da0d1bc694829a30",
+          "text": "Przekroczono limit żądań parowania."
+        },
+        "pt": {
+          "examinedSha256": "f200f17c5602f56f9af2476c780d39cc4f31f3c0a10e5731b2c574f8cbe6c02b",
+          "text": "O limite de solicitações de emparelhamento foi excedido."
         }
       }
     },
@@ -126,6 +242,22 @@
         "es": {
           "examinedSha256": "fc353876d6f0686a1d808388a2d642fdeb0890518346a039c76de01155f0c67b",
           "text": "Primero, inicia sesión en tu cuenta del sitio web."
+        },
+        "de": {
+          "text": "Melden Sie sich zuerst auf der Website bei Ihrem Konto an.",
+          "examinedSha256": "9475aa140edec81a2cc31249bdbbb348eb58329c608f80c9b1ebde800b97f9ba"
+        },
+        "it": {
+          "text": "Accedi prima al tuo account sul sito web.",
+          "examinedSha256": "b16b7217f5a00d9e30237468531225e9b8d06eb2e2def16f72ad1fec7753561a"
+        },
+        "nl": {
+          "examinedSha256": "71d16fb0ef71c051a4c5f8c693f27c77362c1b5cc9ed85ced5ec3419f97a2bf0",
+          "text": "Meld u eerst aan bij uw account op de website."
+        },
+        "pl": {
+          "examinedSha256": "175d79ffad024534203266b578f3de05945af2de9fbc73f6dcd19a2a86affc66",
+          "text": "Najpierw zaloguj się na swoje konto w serwisie."
         }
       }
     },
@@ -141,6 +273,18 @@
         "es": {
           "examinedSha256": "57f0ef5dcd4a3d6909da0a7445d6eb864f61ae8c6dfe2d7d87d17e5a3f78f10a",
           "text": "Pedidos de la tienda"
+        },
+        "de": {
+          "text": "Shop-Bestellungen",
+          "examinedSha256": "aeaf46dd5b6095a6669f39e6b5fb556f1560bdcc4c74d6f29ac5cbd52468d4da"
+        },
+        "nl": {
+          "examinedSha256": "fcd366dd1d5093370ebc559649267d4cf6285e8248af3d57c17c441215aa7d37",
+          "text": "Bestellingen in de webshop"
+        },
+        "pt": {
+          "examinedSha256": "1440180ad26d1ea5a557f268e6ade27f4839d0d0f6d12ebb85abf63f025f9c6a",
+          "text": "Pedidos da loja"
         }
       }
     },
@@ -152,6 +296,22 @@
         "fr": {
           "examinedSha256": "50182583169dcaa85628a494fb872c58a0f44410b390d931153ba78ec2d825e5",
           "text": "SITE WEB + ANDROID • UN SEUL COMPTE"
+        },
+        "de": {
+          "text": "WEBSITE + ANDROID • EIN KONTO",
+          "examinedSha256": "abb28e9fe58a43634dbbd2d05eca462c25fccba8187badaea4d9fdad55ed6e87"
+        },
+        "it": {
+          "text": "SITO WEB + ANDROID • UN SOLO ACCOUNT",
+          "examinedSha256": "bb80a3c6dfd16089861dbab1ddc905fa3f6a9bcc37912f6d2897db112385c505"
+        },
+        "nl": {
+          "examinedSha256": "dad9ec9944951522c0ba7ce78fdc1df7eb3c2db9250b639a17590c3203e31950",
+          "text": "WEBSITE + ANDROID • ÉÉN ACCOUNT"
+        },
+        "pl": {
+          "examinedSha256": "1617d2e95c2f6801513ddc93df46e264c06574eb93ecd6e7b162013a41776267",
+          "text": "SERWIS INTERNETOWY + ANDROID • JEDNO KONTO"
         }
       }
     },
@@ -167,6 +327,22 @@
         "es": {
           "examinedSha256": "8344b95175d21419fa9ad7d8b5dce1c55118a743574fb6d2117f9483d34a1359",
           "text": "Demasiadas solicitudes. Inténtalo de nuevo en unos instantes."
+        },
+        "de": {
+          "text": "Zu viele Anfragen. Versuchen Sie es in Kürze erneut.",
+          "examinedSha256": "d4f06adc2ae2f196ae3f813baf5521e31586cff43ec55514b7450578c63bafd2"
+        },
+        "it": {
+          "text": "Troppe richieste. Riprova tra poco.",
+          "examinedSha256": "f7c34b951afa7e9659335233824b4bbae99027ed5459a75f1da5660c0b33d5a9"
+        },
+        "nl": {
+          "examinedSha256": "d0ddb4a77b0e4176cf203e2f35657d24c8d958244443ca8b6507446491bbda11",
+          "text": "Te veel verzoeken. Probeer het straks opnieuw."
+        },
+        "pt": {
+          "examinedSha256": "acff094399fc18151db45e2bdfbe8c21bef0e6d2dc3e54adb900a6e7bfb8402f",
+          "text": "Muitas solicitações. Tente novamente em instantes."
         }
       }
     },
@@ -178,6 +354,10 @@
         "fr": {
           "examinedSha256": "117e93c58cc168b55ebac1813bac81269a7b333f10dcf5211603d30f0620d344",
           "text": "La destination demandée pour ce compte est incorrecte."
+        },
+        "pl": {
+          "examinedSha256": "09c4bfcb14b404ca6a7d41a698dd827e11ee624e09be3ddf7d44586140f63de4",
+          "text": "Nieprawidłowy adres docelowy konta."
         }
       }
     },
@@ -193,6 +373,26 @@
         "es": {
           "examinedSha256": "a22835e1ac5e7a4797d7617a92748da93ea8fa5d46124c7ebd71aee137095254",
           "text": "Esta aplicación de Google Play no permite comprar informes digitales. La lista es solo informativa."
+        },
+        "de": {
+          "text": "In dieser Google Play-App können Sie keine digitalen Berichte kaufen. Diese Liste dient nur zur Information.",
+          "examinedSha256": "96e4b9c949c03a1aae212d6423ff9c67f4614ae4ba640c86a4ad10a3674f28ce"
+        },
+        "it": {
+          "text": "In questa app di Google Play non è possibile acquistare report digitali. L’elenco ha solo scopo informativo.",
+          "examinedSha256": "4571e8d5a77f4a5e572a54b51114feef0ab6f6471d390ac4594c28e950d1e3e1"
+        },
+        "nl": {
+          "examinedSha256": "fdb6245b86b45d2519dc8cb251ae15c7a5ad3d050883a1ec2efdc11b054fb88f",
+          "text": "In deze Google Play-app kunt u geen digitale rapporten afrekenen. De lijst is alleen ter informatie."
+        },
+        "pl": {
+          "examinedSha256": "dce4df21194df8f39853b2864e3c4ef9c85215807d7086127ef814273c381434",
+          "text": "W tej aplikacji z Google Play nie można sfinalizować zakupu raportów cyfrowych. Lista ma charakter informacyjny."
+        },
+        "pt": {
+          "examinedSha256": "c08283710c69291891ff9164677991a78aaba1cdcba194585f3320b7fac3ed68",
+          "text": "Não é possível finalizar a compra de relatórios digitais neste aplicativo do Google Play. A lista é apenas informativa."
         }
       }
     },
@@ -208,6 +408,14 @@
         "es": {
           "examinedSha256": "6397f7e0e79499594ad5048a0fcf03cc350914b4444c1704a21e936fac254a9f",
           "text": "Los cambios de nombre e idioma se sincronizan con el sitio web."
+        },
+        "de": {
+          "text": "Änderungen an Ihrem Namen und Ihrer Spracheinstellung werden mit der Website synchronisiert.",
+          "examinedSha256": "e02e39398df9ff8bd48ae8cf37e9fc08f4f89c906aa0980bf89ee11397e3a4f9"
+        },
+        "it": {
+          "text": "Le modifiche al nome e alla lingua vengono sincronizzate con il sito web.",
+          "examinedSha256": "c3e12ccb092c9f56f983944943113b695be64ada49f1abdff37809d9940bf4df"
         }
       }
     },
@@ -219,6 +427,14 @@
         "fr": {
           "examinedSha256": "783dbac87cfe5577ee7eac433e65e50e0ce749c12a0e757760e1fe566c2a4f81",
           "text": "La réponse du service de compte est incorrecte."
+        },
+        "it": {
+          "text": "La risposta del servizio account non è valida.",
+          "examinedSha256": "946e4a2fb42186b2a37b2054adc20b4607ff7ea63bd803da854b7e7015b7b5c9"
+        },
+        "nl": {
+          "examinedSha256": "129e4a206e0eeefe1b83d76a299af5287f155d5ee76cf380347b9331dfd305c6",
+          "text": "De accountservice heeft een ongeldig antwoord gegeven."
         }
       }
     },
@@ -230,6 +446,14 @@
         "fr": {
           "examinedSha256": "6c4b521fc979e5e985032e841525538a41b076d3108b562e6e9284e71d3b235a",
           "text": "Compte indisponible"
+        },
+        "de": {
+          "text": "Konto nicht verfügbar",
+          "examinedSha256": "84474d02e4f14ad54e4e81ec9a3b217a9dc808a5712b39663904bc1412f40602"
+        },
+        "pt": {
+          "examinedSha256": "954f12a90e656111d06945fa3cab6bd4e3eb71c07e63ebc8290f38a391f3968e",
+          "text": "Conta indisponível"
         }
       }
     },
@@ -245,6 +469,22 @@
         "es": {
           "examinedSha256": "2096b4151811a9ab9aac0753da4e7e4694961f217f083ec190baf4b2fd380ab6",
           "text": "Vincular mi cuenta del sitio web ↗"
+        },
+        "de": {
+          "text": "Mein Website-Konto verknüpfen ↗",
+          "examinedSha256": "c648aa9d31c4ae41fae997589f92ffbb5180d18c62a093cf68ff095fe48d1c0a"
+        },
+        "it": {
+          "text": "Collega il mio account del sito web ↗",
+          "examinedSha256": "3fcbebe77b033ce3dd7036412e37cfc51ea9404fc301e2e03d506f36acf629d9"
+        },
+        "nl": {
+          "examinedSha256": "a588566010e084a0eb0f6957b67f1dcfdb79565d4ff43dfd86006792f2388d30",
+          "text": "Mijn websiteaccount koppelen ↗"
+        },
+        "pl": {
+          "examinedSha256": "91623369ccd5209582d5b7dc8e2ec040193f4341ef355364e719921690cbeb9a",
+          "text": "Połącz moje konto w serwisie ↗"
         }
       }
     },
@@ -256,6 +496,18 @@
         "fr": {
           "examinedSha256": "10703a46822a6ee7cdc524e87d7e00bed31fed0fa039752d1da0b2ac877aa030",
           "text": "Consulter les dossiers détaillés sur le site web ↗"
+        },
+        "de": {
+          "text": "Einträge im Detail auf der Website ansehen ↗",
+          "examinedSha256": "26a24c5faff7b04b8984aaf6b7972b54aa74e5ead4ea57da4086881fe944ee70"
+        },
+        "nl": {
+          "examinedSha256": "6d96b31c85cd6b84479eab630c0e0f7ae1b4c6342e6d3b9a2ce377fb036a61e4",
+          "text": "Gegevens in detail bekijken op de website ↗"
+        },
+        "pl": {
+          "examinedSha256": "76586c162290e2048699c27aee9c02be3b326946c2b022de30458aa0006d249c",
+          "text": "Otwórz szczegółowe dane w serwisie ↗"
         }
       }
     },
@@ -267,6 +519,18 @@
         "fr": {
           "examinedSha256": "0b214604b97106e77f8378f4201465ff35f889a2b4718d5e065747f319ae1a85",
           "text": "Votre profil, vos réservations et votre historique enregistré proviennent de la même base de données que celle du site web."
+        },
+        "de": {
+          "text": "Ihr Profil, Ihre Buchungen und Ihr gespeicherter Verlauf stammen aus derselben Datenbank der Website.",
+          "examinedSha256": "68b95888b6d2d1f1eb5f601aebf398c501e60ed7c0f2becaf1b5de1591d44fc6"
+        },
+        "nl": {
+          "examinedSha256": "8444598b12b5f5fb55fb24623d997633c3fff16e2d6b1f1aae2c6d82b83f9f6a",
+          "text": "Uw profiel, uw boekingen en uw opgeslagen geschiedenis komen uit dezelfde database van de website."
+        },
+        "pt": {
+          "examinedSha256": "94496a7fddd15b710f81197b77e1bbf35effadca8a47a01d77362122e5e20bc4",
+          "text": "Seu perfil, suas reservas e seu histórico salvo vêm do mesmo banco de dados do site."
         }
       }
     },
@@ -282,6 +546,26 @@
         "es": {
           "examinedSha256": "709c22e5d2c0bdc09ccc6719b308ffdd465d8a03fd671ac948fc13124a669767",
           "text": "Se ha agotado el tiempo de espera de la conexión."
+        },
+        "de": {
+          "text": "Zeitüberschreitung bei der Verbindung.",
+          "examinedSha256": "29f0c7ddbf6eedbdf5eddd3e7b804e35a9568f4d0b3d509cf2d4a78fd24432a0"
+        },
+        "it": {
+          "text": "Tempo di attesa della connessione scaduto.",
+          "examinedSha256": "a905fa986f38712b7d5350b8afdced365f8be59078e72bfbb10fabe071c0b9ae"
+        },
+        "nl": {
+          "examinedSha256": "aabe1a6bd929b132026ce2974fe0dbdb88ff62e917319ff7feb3a3ada9abe39f",
+          "text": "Er is een time-out opgetreden bij het verbinden."
+        },
+        "pl": {
+          "examinedSha256": "9cfeb225b912794bfdef03223a7ed33095ca52b152fa4342e00dcaf3e2fb2ab0",
+          "text": "Upłynął czas oczekiwania na połączenie."
+        },
+        "pt": {
+          "examinedSha256": "e8f794782816fcd626e972d185bc45f484733de8b8385e29c031f37ec31b2685",
+          "text": "O tempo de espera pela conexão se esgotou."
         }
       }
     },
@@ -293,6 +577,22 @@
         "fr": {
           "examinedSha256": "f5eaae9380072e031159135914b0dcebd58a668d65a6d165d3b3a5df2213ad93",
           "text": "L’association du téléphone ne nécessite aucun cookie du navigateur."
+        },
+        "de": {
+          "text": "Für die Verknüpfung des Mobilgeräts sind keine Browser-Cookies erforderlich.",
+          "examinedSha256": "93818da7c65be2b8198cf044c3b3629e6f2a9a7f0f9e53a99a6e14e90af372a2"
+        },
+        "it": {
+          "text": "Per associare il dispositivo mobile non servono cookie del browser.",
+          "examinedSha256": "ac57c3754948583cc0c93691dd7a1bad83b5feb20b63ee76893ef4bf917e01f7"
+        },
+        "nl": {
+          "examinedSha256": "63f0325cdf70bab97a13ec1a03262b21b01f587fab686d113f4b23fbf268a24f",
+          "text": "U hebt geen browsercookies nodig om uw mobiele apparaat te koppelen."
+        },
+        "pt": {
+          "examinedSha256": "91b6c6ae59a5786b47767501e6ecf99476c80150124bf2df1b5380c976508ea5",
+          "text": "O emparelhamento do dispositivo móvel não requer cookies do navegador."
         }
       }
     },
@@ -323,6 +623,26 @@
         "es": {
           "examinedSha256": "ba69c3646f2f67e02b0ea22745992c900112a3325ad04b373ad4a077972d5e81",
           "text": "Todavía deben confirmarse la disponibilidad del sacerdote y la fecha."
+        },
+        "de": {
+          "text": "Ob ein Priester verfügbar ist und ob der Termin frei ist, wurde nicht bestätigt.",
+          "examinedSha256": "da3a1bf3bd35f0d8cbe651cbeae991aab4ab25f0bb4a6aa695c59c32a6793ace"
+        },
+        "it": {
+          "text": "Non è confermata né la disponibilità del sacerdote né quella della data.",
+          "examinedSha256": "30c120b0eb5388a35aeaec5be948a84dbd05ad869f52de6d8c0a4bc57c1e63c0"
+        },
+        "nl": {
+          "examinedSha256": "0b6da8612d91ef1efdc40d56b52c4062197bd6948278caa03779b73f4d3e8aea",
+          "text": "Het is nog niet bevestigd of de priester en de gewenste datum beschikbaar zijn."
+        },
+        "pl": {
+          "examinedSha256": "ea03e4f35d7f7f79fbef1714273481df7c99d770d7cc00dc930b1eb0c184c1c7",
+          "text": "Nie potwierdzono dostępności kapłana ani terminu."
+        },
+        "pt": {
+          "examinedSha256": "a8f72b06c46fb9c0ff0e3e5d8e2dfbca1d6455ccccb48d36666750e1e5632892",
+          "text": "A disponibilidade do sacerdote e da data ainda não foi confirmada."
         }
       }
     },
@@ -338,6 +658,22 @@
         "es": {
           "examinedSha256": "c82bc3043fea891e03f9ed7210417f95060caa967ad99011c21870fdb2176807",
           "text": "Vincular la cuenta que ya tienes en el sitio web"
+        },
+        "de": {
+          "text": "Ihr bestehendes Website-Konto verknüpfen",
+          "examinedSha256": "fa4f4fc22a05c29c87f55ccd8ac45da35014941b510aac1dd0d443bfcfc820f0"
+        },
+        "it": {
+          "text": "Collega l’account che hai già sul sito web",
+          "examinedSha256": "55e486afd7a28186f5a6e6ebed952c1661d66a8b6ed1ef80e314cdee66ddebcd"
+        },
+        "nl": {
+          "examinedSha256": "7d1712b513e920ea256df07c0a68e38eb9caea274c56017b239d0d8715a3c178",
+          "text": "Uw bestaande websiteaccount koppelen"
+        },
+        "pt": {
+          "examinedSha256": "0b36664ffd85d457ede7d326c7824a3a2dd5facb8e00b221460e151fcf8b1e8a",
+          "text": "Conectar a conta que você já usa no site"
         }
       }
     },
@@ -353,6 +689,18 @@
         "es": {
           "examinedSha256": "14839c74c24cace84ce35c7a197a7c5fde02747159fd46b1e28daada81ce253b",
           "text": "Inicia sesión en tu cuenta desde la aplicación móvil."
+        },
+        "de": {
+          "text": "Sie müssen auf dem Mobilgerät bei Ihrem Konto angemeldet sein.",
+          "examinedSha256": "c8c623538eb4c09e7003300de433b4b06506b2313139f606256162974cc1e6bb"
+        },
+        "it": {
+          "text": "Devi aver effettuato l’accesso al tuo account sul dispositivo mobile.",
+          "examinedSha256": "3ed3bfd0fe0d050d70074e61e72e02ee943584e56fcbde56827b3bf630f59e19"
+        },
+        "pt": {
+          "examinedSha256": "96f3fb9d394fb976e3e168183c6320de43ee573e8b4d0578cc90dec8ca1871ab",
+          "text": "É preciso iniciar uma sessão na sua conta no dispositivo móvel."
         }
       }
     },
@@ -368,6 +716,26 @@
         "es": {
           "examinedSha256": "7b25686a829a18c57e850b39c5cf9bc4611b4fca37f1c1b2a79edb173edd0935",
           "text": "Lugar de nacimiento guardado:"
+        },
+        "de": {
+          "text": "Gespeicherter Geburtsort:",
+          "examinedSha256": "eebc7e8e8213689fc84838f7f8dad9077e68664cd47565de36c677df7a54e52e"
+        },
+        "it": {
+          "text": "Luogo di nascita salvato:",
+          "examinedSha256": "0b746e1d0ff5546c0b0c3a619491d65bbcd7959ffe4525b90e998f2e0173ae7e"
+        },
+        "nl": {
+          "examinedSha256": "2970c85e7f8444fd7f8d55352f8e975aef0a1776ef71b1b8a3b7ef34c2beeff7",
+          "text": "Opgeslagen geboorteplaats:"
+        },
+        "pl": {
+          "examinedSha256": "447748a59065778ae07fea5fcb7a42f72fb46c8995a0b081edcfa5f42be0ed11",
+          "text": "Zapisane miejsce urodzenia:"
+        },
+        "pt": {
+          "examinedSha256": "484b7d4d949923c4da5d9bf75b3e28bdbb33616cbc3358a0a4c77ce48efeb4c2",
+          "text": "Local de nascimento salvo:"
         }
       }
     },
@@ -383,6 +751,26 @@
         "es": {
           "examinedSha256": "e7779e3bc087678180e5298a023e8bba4d4438dfa6e18a90d7768b8e7821c8ba",
           "text": "Solo se muestran los registros vinculados a este identificador de usuario verificado. Una coincidencia en la dirección de correo nunca vincula los registros creados como invitado. Las descargas confidenciales y los datos de pago permanecen en el sitio web seguro."
+        },
+        "de": {
+          "text": "Hier sehen Sie nur Einträge, die mit dieser verifizierten Benutzer-ID verknüpft sind. Gasteinträge werden dem Konto nie anhand einer übereinstimmenden E-Mail-Adresse zugeordnet. Vertrauliche Downloads und Zahlungsdetails bleiben auf der sicheren Website.",
+          "examinedSha256": "41b0c58648f940e3de786c81e11efea3dd60b7c4bfd84a7a4157ccfe8a896a37"
+        },
+        "it": {
+          "text": "Qui vedi solo le voci collegate a questo ID utente verificato. Le voci registrate come ospite non vengono mai attribuite all’account in base alla corrispondenza dell’indirizzo email. I download riservati e i dettagli dei pagamenti restano sul sito web sicuro.",
+          "examinedSha256": "41b62dc6793e025e7be3d558745fd33c560ba09e279415a1ad4358a8244f4995"
+        },
+        "nl": {
+          "examinedSha256": "85dcab427e5d8e92512179a07c5dd6261f16f33187409ad7fa64341fc1559684",
+          "text": "U ziet alleen gegevens die aan deze geverifieerde gebruikers-ID zijn gekoppeld. Gegevens van gasten worden nooit aan een account toegewezen op basis van een overeenkomend e-mailadres. Vertrouwelijke downloads en betaalgegevens blijven op de beveiligde website."
+        },
+        "pl": {
+          "examinedSha256": "96aa37f45744815de0271b75a5a1787beb5310e535032bab8061a1e2098d6a10",
+          "text": "Widać tylko dane powiązane z tym zweryfikowanym identyfikatorem użytkownika. Dane gości nigdy nie są przypisywane do konta na podstawie zgodności adresu e-mail. Poufne pliki do pobrania i szczegóły płatności pozostają w bezpiecznym serwisie internetowym."
+        },
+        "pt": {
+          "examinedSha256": "a5ee84a1eace8885cb33dc4d3317997fec3208466c4cb85ad74eaed316b40954",
+          "text": "Só aparecem os registros vinculados a este ID de usuário verificado. Os registros de visitantes nunca são vinculados à conta por coincidência de endereço de e-mail. Os downloads de conteúdo confidencial e os dados de pagamento ficam no site seguro."
         }
       }
     },
@@ -394,6 +782,26 @@
         "fr": {
           "examinedSha256": "e10cda0325fb1109b58d33222621d2f558bec4005f9a0dbc1ee22431b12473b9",
           "text": "Enregistrer dans le compte du site web"
+        },
+        "de": {
+          "text": "Im Website-Konto speichern",
+          "examinedSha256": "7785a6ed3ec1abee85eedce380bda64835a96e1884b9da4ea396ee7304b39419"
+        },
+        "it": {
+          "text": "Salva nell’account del sito web",
+          "examinedSha256": "1d7aac6e78578496d3d90a3d7a9f9ef9d9b3f849528b760e6fb46cc10b4dd355"
+        },
+        "nl": {
+          "examinedSha256": "da06a22506006aa8037743297d7861ef240ef7894cde95fbc546fc8a7277bdc6",
+          "text": "Opslaan in uw websiteaccount"
+        },
+        "pl": {
+          "examinedSha256": "a3b624f6f4ac4efe499a73c8bafab57d68b470fc509965bbd5b0f33970798019",
+          "text": "Zapisz na koncie w serwisie"
+        },
+        "pt": {
+          "examinedSha256": "f8ba30077ddac7a9927b972bbc5ef90dfd4a8ef1a9dca48ed8e046c16b28d117",
+          "text": "Salvar na conta do site"
         }
       }
     },
@@ -409,6 +817,10 @@
         "es": {
           "examinedSha256": "8af995b0ab16945a66ea6c0fad8e2e71fa4734b58132f033d79dfcaeca3718da",
           "text": "Vuelve a intentarlo cuando tengas conexión a internet."
+        },
+        "it": {
+          "text": "Riprova quando hai una connessione a Internet.",
+          "examinedSha256": "bfb8a843a6f053817009e7dd17c02ca4e180501ef6720cf2c0f6f06c4ea59a55"
         }
       }
     },
@@ -420,6 +832,14 @@
         "fr": {
           "examinedSha256": "acee4dd2ec8e29281e60427ea6ab056199dcb7d235400b378bd60d8e21fe28b7",
           "text": "La réponse du service de compte partagé était incomplète."
+        },
+        "it": {
+          "text": "La risposta del servizio per l’account condiviso tra sito e app era incompleta.",
+          "examinedSha256": "3ba26cb047969ffce072fea2d1312e39067ae57b920a4f312f49a6fafc240a7a"
+        },
+        "pl": {
+          "examinedSha256": "f4484b35675310a5d1fa481e1d6fdc2e7d881c2453e696d5c38a06e6a2861136",
+          "text": "Odpowiedź dotycząca konta używanego w serwisie i aplikacji była niepełna."
         }
       }
     },
@@ -435,6 +855,22 @@
         "es": {
           "examinedSha256": "5f5d1f6037be47dcc7f217df7fe8cd7f873773e1f6f802639f13755163cae05a",
           "text": "Aún no hay registros guardados en esta cuenta."
+        },
+        "de": {
+          "text": "In diesem Konto sind noch keine Einträge gespeichert.",
+          "examinedSha256": "bc8d3e2c333d374d08049d7553f42a3dabb7fda1d130797679c4cc89cecdd2e7"
+        },
+        "it": {
+          "text": "In questo account non ci sono ancora voci salvate.",
+          "examinedSha256": "d0cd4da6353016d8ab22d83108fc7c4bc406e914067e009fc3d7b448f580c040"
+        },
+        "pl": {
+          "examinedSha256": "a905ea6fa6e3f0e8f6535f473f45599f54f0fac95c55886e56490bbe1b0fc947",
+          "text": "Na tym koncie nie ma jeszcze zapisanych danych."
+        },
+        "pt": {
+          "examinedSha256": "16663568ed3ac24d4f39c72cfb6378f2d7fde7c94ab840aa29e7372d985bac8b",
+          "text": "Ainda não há registros salvos nesta conta."
         }
       }
     },
@@ -450,6 +886,22 @@
         "es": {
           "examinedSha256": "227fc10ea1b705b1c456756c8d30b8d1fd05500c83d2611fd27ff12e8c9f88d5",
           "text": "No se pudo establecer la conexión. Comprueba tu red y vuelve a intentarlo."
+        },
+        "de": {
+          "text": "Die Verbindung konnte nicht hergestellt werden. Prüfen Sie Ihre Netzwerkverbindung und versuchen Sie es erneut.",
+          "examinedSha256": "5463fa19913a1f360d91ad6ec0f1abf74b04da5823d0968e0f4eb74ad8cfc99d"
+        },
+        "it": {
+          "text": "Impossibile stabilire la connessione. Controlla la connessione di rete e riprova.",
+          "examinedSha256": "d91b2e6c6a530dcc58964da8fd1109372ca2dddea8358cdd52451c76106f4acf"
+        },
+        "nl": {
+          "examinedSha256": "4a36e98644cd63560fdf6b2675876b0f4ec9282ad610d833038698c184513e3c",
+          "text": "Er kon geen verbinding worden gemaakt. Controleer uw netwerk en probeer het opnieuw."
+        },
+        "pl": {
+          "examinedSha256": "eb21ef254bb9b8c803b046ab3ebbbe967da9b824166e8c95f95b74921471dd63",
+          "text": "Nie udało się połączyć. Sprawdź połączenie z siecią i spróbuj ponownie."
         }
       }
     },
@@ -465,6 +917,26 @@
         "es": {
           "examinedSha256": "7796cede0d7c438c4033c22c516c01e871c11fed2289d2bcabbc47435ecff103",
           "text": "La conexión ha caducado. Vuelve a empezar."
+        },
+        "de": {
+          "text": "Die Verbindungsanfrage ist abgelaufen. Starten Sie den Vorgang erneut.",
+          "examinedSha256": "09b00737e81511b62eea50b56e843173bb3eb115b1a6223eca0be874ea382d98"
+        },
+        "it": {
+          "text": "La richiesta di collegamento è scaduta. Ricomincia la procedura.",
+          "examinedSha256": "c5e4399c48492e9a65ef7c8dedd8770deb07039bc1e2f66b55bb4bd5493bf1c1"
+        },
+        "nl": {
+          "examinedSha256": "7ed1931b76d9a64f65db52a5a0568f0db9f1738e86bde46b627f02f36e6deb42",
+          "text": "De verbinding is verlopen. Begin opnieuw."
+        },
+        "pl": {
+          "examinedSha256": "7cb8f636cc8539e4fd7428ad2721ecd2dc413b91695145a0bd92de74690346cb",
+          "text": "Połączenie wygasło. Zacznij od nowa."
+        },
+        "pt": {
+          "examinedSha256": "8f21258bc3375f6ecd7c0a7133388bc02676c1246e46d06f7ef1c57012b748b8",
+          "text": "A conexão expirou. Comece de novo."
         }
       }
     },
@@ -476,6 +948,18 @@
         "fr": {
           "examinedSha256": "ee6bb3af1bba1c156355f578cefd8fba7fd56f0d8974d033998e52cbd8864569",
           "text": "Trop de modifications du profil."
+        },
+        "de": {
+          "text": "Zu viele Profiländerungen.",
+          "examinedSha256": "9272d5876a96990fd790e96d3ab3f7581c77c4dd9bef442890295f921c1b6917"
+        },
+        "it": {
+          "text": "Troppe modifiche al profilo.",
+          "examinedSha256": "b6a2cf2b90f73d44f28de866fb5c129c5a935f4a50033b54cd89efdc48aed389"
+        },
+        "pl": {
+          "examinedSha256": "126e5717252fee12d4db87185605b0f118d35437e2fc822f2dcdcb89f3fe2ce5",
+          "text": "Zbyt wiele zmian w profilu."
         }
       }
     },
@@ -491,6 +975,26 @@
         "es": {
           "examinedSha256": "1995586a0d40a7d45016e10bd7ab40a50056468ce36c76bc7271f7ad129711b0",
           "text": "Inicia sesión con Google o con tu correo electrónico en el navegador oficial y autoriza este teléfono. La aplicación de Android nunca recibe la contraseña ni las cookies del sitio web."
+        },
+        "de": {
+          "text": "Melden Sie sich im offiziellen Browser mit Ihrem Google-Konto oder Ihrer E-Mail-Adresse an und geben Sie dieses Telefon frei. Ihr Website-Passwort und die Cookies der Website gelangen nie in die Android-App.",
+          "examinedSha256": "62a3299f59c6bc3c7bfb62215723f430d9051a3d1ad5e050e888794dcb92e0be"
+        },
+        "it": {
+          "text": "Accedi nel browser ufficiale con Google o con il tuo indirizzo email e autorizza questo telefono. Né la password del sito web né i suoi cookie vengono mai trasmessi all’app Android.",
+          "examinedSha256": "98f81357a9750053ff2874e3127f4eb2acb1c7605dea286b0529760c809e41e6"
+        },
+        "nl": {
+          "examinedSha256": "46d8933f43dc50cc4365cbdb021e6e2798f85dd3765b8802850c8e06d7560924",
+          "text": "Meld u in de officiële browser aan met uw Google-account of e-mailadres en geef toestemming voor deze telefoon. De Android-app ontvangt nooit uw wachtwoord voor de website of de cookies van de website."
+        },
+        "pl": {
+          "examinedSha256": "0b96f06da2c79a08f126f3ea230b7e111280b9e741ed06ffabff0d2dc0b87435",
+          "text": "Zaloguj się w oficjalnej przeglądarce za pomocą konta Google lub adresu e-mail i zatwierdź ten telefon. Hasło do serwisu i pliki cookie nigdy nie trafiają do aplikacji na Androida."
+        },
+        "pt": {
+          "examinedSha256": "bf239fa88815ce2fd0efe74268855ed5fcfcd7d839046bb6e622bafba446d425",
+          "text": "No navegador oficial, entre com sua conta do Google ou seu e-mail e autorize este telefone. O aplicativo Android nunca recebe sua senha nem os cookies do site."
         }
       }
     },
@@ -506,6 +1010,14 @@
         "es": {
           "examinedSha256": "85d17a499019ed67c3c04c53956f1427166cd2c8d62d8cb51a19035204d5ca43",
           "text": "Solo información • ninguna reserva confirmada"
+        },
+        "de": {
+          "text": "Nur zur Information • keine Buchung bestätigt",
+          "examinedSha256": "e01f28d2bbfc1f4b59dd67c4d22f334d32502eb04330cb0f29f4bfbd473e1f43"
+        },
+        "pt": {
+          "examinedSha256": "11a267687917925548330325f4c4b44ef8648b0f9ac61a5caf64791e058fbc4f",
+          "text": "Apenas informações • nenhuma reserva confirmada"
         }
       }
     },
@@ -517,6 +1029,18 @@
         "fr": {
           "examinedSha256": "2b85eb22c62be8cc5a4f8b623ffeb5ae5330c8d2d3f0e7788b90883c24c55537",
           "text": "Connexion impossible"
+        },
+        "de": {
+          "text": "Verbindung nicht möglich",
+          "examinedSha256": "664fd573666958b1ee5067b24589693e78de171de8e12204bd6ec5a975af2b82"
+        },
+        "pl": {
+          "examinedSha256": "ee33b8bf63aefc595a6c4be6f5972ab8a8c501b7895babc131e741c39e852d4a",
+          "text": "Nie można się połączyć"
+        },
+        "pt": {
+          "examinedSha256": "ef282650444a919493dbae34fb67bbdfaa311603484886df8f6243774fb30018",
+          "text": "Não é possível estabelecer a conexão"
         }
       }
     },
@@ -528,6 +1052,22 @@
         "fr": {
           "examinedSha256": "f954fd852e23d9b603b019e23fd0ce45bee775d04f89cc3139d34e6f7143c04f",
           "text": "La session mobile est inactive."
+        },
+        "de": {
+          "text": "Die mobile Sitzung ist nicht aktiv.",
+          "examinedSha256": "fe686ccbf99f4e1a52a2d1c911cd277adafee1b3cee20d790fa26dc74dd7512b"
+        },
+        "nl": {
+          "examinedSha256": "fbe8279f622f59d313f074ed40029186090988f9fb5a55e4194fcc3fa5e5bab4",
+          "text": "De mobiele sessie is niet actief."
+        },
+        "pl": {
+          "examinedSha256": "b7cb07d7b0a9d1627437774fcd75fdb5a8ae4c8870c9574a08ac08320d591a97",
+          "text": "Sesja w aplikacji mobilnej jest nieaktywna."
+        },
+        "pt": {
+          "examinedSha256": "4c174bc9e3a12ef6d06b32d8ebe3015fb800c5a6663427f14123607e5631417f",
+          "text": "A sessão no dispositivo móvel não está ativa."
         }
       }
     },
@@ -543,6 +1083,26 @@
         "es": {
           "examinedSha256": "fd238b3be1a4b79ea5a40ae3b46ae787e97f54e515191fb9ddfd62e0c03d0725",
           "text": "Los precios publicados no acreditan que haya existencias, que un especialista esté disponible ni que se haya prestado un servicio. No se efectúan pagos dentro de la aplicación ni compras en segundo plano."
+        },
+        "de": {
+          "text": "Die angegebenen Preise stammen aus den Angeboten. Sie belegen weder, dass Waren auf Lager oder Fachleute verfügbar sind, noch, dass Leistungen erbracht wurden. In der App erfolgen keine Zahlungen und im Hintergrund keine Käufe.",
+          "examinedSha256": "effe892320cc695335ad56828af2c5a85d8d70ea776b09f9f90723804baba73d"
+        },
+        "it": {
+          "text": "I prezzi riportati sono quelli delle inserzioni. Non dimostrano che i prodotti siano in magazzino, che gli esperti siano disponibili o che i servizi siano stati erogati. Non vengono effettuati pagamenti nell’app né acquisti in background.",
+          "examinedSha256": "0ac3a8753e958565b5fc23927c5fc0e410b73794e945bc33314dea1552d7b984"
+        },
+        "nl": {
+          "examinedSha256": "6c49fc6d2e27a58086befc2ab263aa3c2956091ffda9fb8368afe88bbe9b3851",
+          "text": "De vermelde prijzen zijn geen bewijs dat er fysieke voorraad is, dat een deskundige beschikbaar is of dat een dienst is geleverd. Er wordt niets in de app betaald en er worden geen aankopen op de achtergrond gedaan."
+        },
+        "pl": {
+          "examinedSha256": "cfa0fcbd10d96ab794a8a7dfdb0348051de49ef295461bf94645af0b800fc291",
+          "text": "Podane ceny są cenami ofertowymi. Nie potwierdzają, że towary są w magazynie, eksperci są dostępni lub usługi zostały wykonane. Aplikacja nie realizuje płatności ani nie dokonuje zakupów w tle."
+        },
+        "pt": {
+          "examinedSha256": "39400d2285725498de249bdec83e9dfca36daea8d72b0e4e1e1d435215f6a7ad",
+          "text": "Os preços anunciados não comprovam a existência de estoque físico, a disponibilidade de especialistas nem a prestação dos serviços. Nenhum pagamento é feito no aplicativo e nenhuma compra é realizada em segundo plano."
         }
       }
     },
@@ -558,6 +1118,18 @@
         "es": {
           "examinedSha256": "7fe48cbceee0abe0e608b8d223461b3873f98e7e16cd16449140cdc71485fd82",
           "text": "Pendiente de autorización. Vuelve aquí después de autorizar la solicitud en el navegador."
+        },
+        "de": {
+          "text": "Freigabe ausstehend. Kehren Sie hierher zurück, sobald Sie dieses Telefon im Browser freigegeben haben.",
+          "examinedSha256": "66db639e04c5c5c9c4d1c8818e736ac8e01a92cbd1da2ab9757046d30efbe9f1"
+        },
+        "nl": {
+          "examinedSha256": "336163c72b011fc2778d4a77601baf1c062b9aadcc5f0be8afd11f40d809ab7a",
+          "text": "Wachten op goedkeuring. Kom hier terug nadat u in de browser toestemming hebt gegeven."
+        },
+        "pt": {
+          "examinedSha256": "ccedf338bc5c58588dfd948c87e643d65e78395f148b615dc4f4a6f8b18dbc6c",
+          "text": "Aguardando aprovação. Volte aqui depois de autorizar o dispositivo no navegador."
         }
       }
     },
@@ -569,6 +1141,22 @@
         "fr": {
           "examinedSha256": "4576e9ad79f0887b8f847dc6321fa7cf034d42ee6e66efb7ac559b6c6a30e8f9",
           "text": "Ce compte n’est plus disponible."
+        },
+        "de": {
+          "text": "Dieses Konto ist nicht mehr verfügbar.",
+          "examinedSha256": "4600e91ab2175d329ace5afcfffbad0acbb86705d5b155336f29222b028ae03e"
+        },
+        "it": {
+          "text": "Questo account non è più disponibile.",
+          "examinedSha256": "386e10fce5f6d548ff55150c5d766834ba2a397f8a322d98ab53139184f9dc23"
+        },
+        "nl": {
+          "examinedSha256": "a74f55bebe66ac74f9906329866f4872cfef1ec7c56e16ff978372667fa30e3c",
+          "text": "Het account is niet meer beschikbaar."
+        },
+        "pt": {
+          "examinedSha256": "713c7c7452b918203bb51c2282662698edf7d27f68ed0f2961fd184751cd8f46",
+          "text": "A conta não está mais disponível."
         }
       }
     },
@@ -580,6 +1168,14 @@
         "es": {
           "examinedSha256": "03eb323e3434dc7b0e406c6ea247c64175632c90710aae56bace26bb125d9b40",
           "text": "Inicia sesión en tu cuenta de Naksharix en este teléfono."
+        },
+        "de": {
+          "text": "Melden Sie sich auf diesem Telefon bei Ihrem Naksharix-Konto an.",
+          "examinedSha256": "97806e0bba073c4ce1441eb9bc6f4f47ac3e308a33851db90635770c82f427bf"
+        },
+        "nl": {
+          "examinedSha256": "d17b9bd2180fc1dac13557eabc94db601f94eaaa7809bc8736a1315993251ab7",
+          "text": "Meld u op deze telefoon aan bij uw Naksharix-account."
         }
       }
     },
@@ -591,6 +1187,26 @@
         "es": {
           "examinedSha256": "8491f7261291613789e0b2a2910e11fa2b262f0cefae43a5b1c99a61544bdf94",
           "text": "Desvincular este dispositivo Android"
+        },
+        "de": {
+          "text": "Verknüpfung mit diesem Android-Gerät aufheben",
+          "examinedSha256": "b3c436b2d90f02297082a978210c58f115d5101f8919ecb69fcdf83edcb9050a"
+        },
+        "it": {
+          "text": "Scollega questo dispositivo Android",
+          "examinedSha256": "7ad8f4ee013207423c1626271715ed07e96c71010d5878a53ec8acb4818e0914"
+        },
+        "nl": {
+          "examinedSha256": "3b43e62234cd7078d49d172f646223eaa50f855bb4d198903a86f6ed9f8176cb",
+          "text": "Dit Android-apparaat ontkoppelen"
+        },
+        "pl": {
+          "examinedSha256": "a98e075bb15c04cf834789f3cb1f4bd06096a430cfac58473076e6a9f36de0dc",
+          "text": "Odłącz to urządzenie z Androidem"
+        },
+        "pt": {
+          "examinedSha256": "5707a5b38095323d57a9716ed8105efd27cf2a5300fdb1a3268001b0491c64a5",
+          "text": "Desconectar este dispositivo Android"
         }
       }
     },
@@ -602,6 +1218,10 @@
         "es": {
           "examinedSha256": "0584d7e9fcc17b89deb88e4a2d224f450b0901084c6f2e86c9fd5e7749c2486e",
           "text": "Datos del perfil"
+        },
+        "nl": {
+          "examinedSha256": "566f539b7bc8f022e6b99496070e7523250078fe4e5e4dbec5c2b61315fbdea6",
+          "text": "Profielgegevens"
         }
       }
     }

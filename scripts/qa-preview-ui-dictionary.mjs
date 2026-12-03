@@ -25,8 +25,9 @@ const {buildPreviewUiDictionary}=load("lib/preview-ui-dictionary.ts",{
  "@/lib/localization/public-copy-expansion.json":curated,"@/lib/localization/public-copy-reviewed.json":reviewed,
  "@/lib/localization/reviewed-dictionary.json":JSON.parse(fs.readFileSync("lib/localization/reviewed-dictionary.json","utf8"))
 });
-const {resolveUiTranslation}=load("components/language-provider.tsx",{
- react:{createContext:()=>({})},"react/jsx-runtime":{},"next/navigation":{},"@/lib/security/csrf":{},
+const React=require("react"), {renderToStaticMarkup}=require("react-dom/server");
+const {LanguageProvider,useLanguage,resolveUiTranslation}=load("components/language-provider.tsx",{
+ react:React,"react/jsx-runtime":require("react/jsx-runtime"),"next/navigation":{useRouter:()=>({})},"@/lib/security/csrf":{},
  "@/lib/i18n":i18n,"@/lib/i18n-safe-overrides":safe
 });
 let cases=0,localized=0;
@@ -69,6 +70,29 @@ for(const [code,key,text] of [["anp","navHome","मुख्य पृष्ठ"
  assert.deepEqual(buildPreviewUiDictionary(preview,false),{});
  cases+=2;
 }
+const {createPublicCopy}=load("lib/localization/public-copy.ts",{
+ "@/lib/localization/public-copy.json":publicCopy,"@/lib/localization/public-copy-expansion.json":curated,
+ "@/lib/localization/public-copy-reviewed.json":reviewed
+});
+function validationContext(locale, preview, enabled) {
+ const previewRequiredMessage=preview && createPublicCopy(locale,preview,true).tx(i18n.requiredMessages.en);
+ let result;
+ function ReadValidationContext() {
+  const {requiredMessage,apiLocale}=useLanguage();
+  result={requiredMessage,apiLocale};
+  return null;
+ }
+ renderToStaticMarkup(React.createElement(LanguageProvider,{initialLocale:locale,previewEnabled:enabled,preview,previewRequiredMessage},React.createElement(ReadValidationContext)));
+ return result;
+}
+for(const locale of i18n.locales){
+ const bengali=getCoreLanguagePreview("bn");
+ assert.deepEqual(validationContext(locale,bengali,true),{requiredMessage:"এই ঘরটি আবশ্যক",apiLocale:locale});
+ for(const [preview,enabled] of [[bengali,false],[undefined,true],[getCoreLanguagePreview("kfy"),true]]){
+  assert.deepEqual(validationContext(locale,preview,enabled),{requiredMessage:i18n.requiredMessages[locale],apiLocale:locale});
+ }
+ cases+=4;
+}
 const privateDir=fs.mkdtempSync(path.join(os.tmpdir(),"nx-private-display-test-"));
 const variables=["NODE_ENV","VERCEL","VERCEL_ENV","NAKSHARIX_PRIVATE_LOCALIZATION_PREVIEW_DIR","NAKSHARIX_PRIVATE_LOCALIZATION_CORPUS_SHA256"];
 const original=variables.map(key=>process.env[key]);
@@ -80,6 +104,15 @@ try{
   entries:{"dictionary.aboutIntro":[safe.safeTranslation("en","aboutIntro",i18n.dictionary.en.aboutIntro).trim(),"Ein klar gekennzeichneter Testtext."],
            "dictionary.navHome":["Home","Veralteter Testtext."],"public.0123":["Example only","Nur ein Beispiel"]}};
  fs.writeFileSync(path.join(privateDir,"de.json"),JSON.stringify(fixture));
+ const requiredSource=i18n.requiredMessages.en;
+ const bulgarian={...fixture,locale:"bg",entries:{"public.6876f12ea673f6b1e07fadbe778bd5fa":[requiredSource,"Това поле е задължително"]}};
+ fs.writeFileSync(path.join(privateDir,"bg.json"),JSON.stringify(bulgarian));
+ const bg=getCoreLanguagePreview("bg");
+ assert.deepEqual(validationContext("hi",bg,true),{requiredMessage:"Това поле е задължително",apiLocale:"hi"});
+ assert.deepEqual(validationContext("hi",bg,false),{requiredMessage:i18n.requiredMessages.hi,apiLocale:"hi"});
+ const stale={...bg,privatePublic:{[requiredSource+"."]:"Това поле е задължително"}};
+ assert.deepEqual(validationContext("hi",stale,true),{requiredMessage:i18n.requiredMessages.hi,apiLocale:"hi"});
+ cases+=3;
  const preview=getCoreLanguagePreview("de");
  assert.equal(preview.privatePublic["Example only"],"Nur ein Beispiel");
  assert.equal(buildPreviewUiDictionary(preview,true).aboutIntro,"Ein klar gekennzeichneter Testtext.");

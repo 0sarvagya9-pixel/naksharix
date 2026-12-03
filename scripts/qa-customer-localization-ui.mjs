@@ -8,6 +8,7 @@ const files=[
  "components/razorpay-checkout-button.tsx","components/payment-history.tsx","components/report-request/automatic-report-progress.tsx",
  "components/ui/site-notification-center.tsx","components/language-provider.tsx","lib/global-languages.mjs","lib/i18n.ts","lib/i18n-safe-overrides.ts","lib/i18n-copy.ts",
  "lib/payments/customer-copy.ts","lib/payments/client-checkout-contract.ts","lib/reports/delivery-copy.ts",
+ "lib/digital-packages/business-editions.ts","lib/digital-packages/customer-copy.ts",
  "lib/ui/notification-copy.ts","lib/ui/site-notification.ts","lib/security/csrf.ts","lib/puja/fee-terms.ts","lib/auth/permissions.ts",
  "lib/reports/checkout-catalogue.ts","lib/paid-reports.ts","lib/manual-catalogue.ts","lib/shop/real-photo-seeds.ts","lib/shop/market-price-seeds.ts"
 ];
@@ -100,13 +101,16 @@ try{
   const rows=[{id:"pending-1",purpose:"KUNDLI_REPORT",status:"PENDING",amount:"699",currency:"INR",metadata:{reportId:"kundli-pro"}},
    {id:"paid-2",purpose:"KUNDLI_REPORT",status:"PAID",amount:"699",currency:"INR",metadata:{reportId:"kundli-pro"}},
    {id:"paid-3",purpose:"KUNDLI_REPORT",status:"PAID",amount:"699",currency:"INR",metadata:{reportId:"kundli-pro"},reportRequest:{id:"request-3"},invoice:{id:"invoice-3"}},
-   {id:"refund-4",purpose:"KUNDLI_REPORT",status:"REFUNDED",amount:"699",currency:"INR",metadata:{reportId:"kundli-pro"}}];
+   {id:"refund-4",purpose:"KUNDLI_REPORT",status:"REFUNDED",amount:"699",currency:"INR",metadata:{reportId:"kundli-pro"}},
+   {id:"package-5",purpose:"DIGITAL_PACKAGE",status:"PAID",amount:"499",currency:"INR",metadata:{digitalPackageKey:"business-name-numerology",documentLocale:"bn"}}];
   await mount(locale,"history",{"/api/payments/history":{body:{data:{payments:rows}}}});
   await expect(subject.getByRole("heading",{name:copy.payment.history})).toBeVisible();
   await expect(subject.getByRole("link",{name:copy.payment.resume})).toHaveAttribute("href","/reports/premium-kundli");
   await expect(subject.getByRole("link",{name:copy.payment.completeReport})).toHaveAttribute("href","/report-request/new?plan=PREMIUM&reportSlug=premium-kundli&orderId=paid-2");
   await expect(subject.getByRole("link",{name:copy.payment.reportStatus})).toHaveAttribute("href","/report-request/success?id=request-3");
   await expect(subject.getByRole("link",{name:copy.payment.receipt})).toHaveAttribute("href","/api/invoices/invoice-3");cases++;
+  await expect(subject.locator('span[lang="bn"]')).toHaveText("বাংলা");
+  await expect(subject.getByRole("link",{name:copy.payment.packages})).toHaveAttribute("href","/digital-packages");cases++;
   await mount(locale,"history",{"/api/payments/history":{status:503,body:{error:"ARBITRARY_SERVER_TEXT"}}});await expect(subject.getByRole("status")).toHaveText(copy.payment.loadFailed);await expect(subject.getByText(copy.payment.empty,{exact:true})).toHaveCount(0);cases++;
 
   for(const [response,key] of [[{body:{data:{queued:true}}},"queued"],[{body:{data:{}}},"retryUnavailable"],[{status:409,body:{error:"ARBITRARY_SERVER_TEXT"}},"retryNotEligible"],[{status:503,body:{error:"ARBITRARY_SERVER_TEXT"}},"retryPaused"]]){

@@ -40,7 +40,7 @@ export function resolveUiTranslation(locale:Locale,key:TranslationKey,referenceL
   return safeTranslation(locale, key, t(locale, key));
 }
 
-export function LanguageProvider({ children, initialLocale = "en", routeLocale, documentLanguage = "en", recommendation, mayBeSignedIn=false, previewEnabled=false, previewCodes=[], preview, previewManualPreference=false, previewDictionary }: { children: React.ReactNode; initialLocale?: Locale; routeLocale?: Locale; documentLanguage?: string; recommendation?: RegionalRecommendation; mayBeSignedIn?: boolean; previewEnabled?: boolean; previewCodes?: readonly string[]; preview?: LanguagePreview; previewManualPreference?: boolean; previewDictionary?: Readonly<Record<string,string>> }) {
+export function LanguageProvider({ children, initialLocale = "en", routeLocale, documentLanguage = "en", recommendation, mayBeSignedIn=false, previewEnabled=false, previewCodes=[], preview, previewManualPreference=false, previewDictionary, previewRequiredMessage }: { children: React.ReactNode; initialLocale?: Locale; routeLocale?: Locale; documentLanguage?: string; recommendation?: RegionalRecommendation; mayBeSignedIn?: boolean; previewEnabled?: boolean; previewCodes?: readonly string[]; preview?: LanguagePreview; previewManualPreference?: boolean; previewDictionary?: Readonly<Record<string,string>>; previewRequiredMessage?: string }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const localeRef = useRef<Locale>(initialLocale);
   const [hasManualPreference, setHasManualPreference] = useState(Boolean(recommendation?.hasPreference));
@@ -174,7 +174,8 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
       if (changed || preview) router.refresh();
     },
     tr: (key, referenceLanguage) => resolveUiTranslation(locale,key,referenceLanguage,previewEnabled,preview,previewDictionary),
-    requiredMessage: requiredMessages[locale],
+    requiredMessage: previewEnabled && preview && previewRequiredMessage?.trim() && previewRequiredMessage !== requiredMessages.en
+      ? previewRequiredMessage : requiredMessages[locale],
     apiLocale: locale,
     recommendation,
     hasManualPreference,
@@ -185,7 +186,7 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
     previewEnabled,
     previewCodes,
     setPreviewLocale
-  }), [locale,router,updateLocale,recommendation,hasManualPreference,preferenceSync,resetLocale,saveAccountPreference,preview,previewManualPreference,previewEnabled,previewCodes,setPreviewLocale,clearPreview,previewDictionary]);
+  }), [locale,router,updateLocale,recommendation,hasManualPreference,preferenceSync,resetLocale,saveAccountPreference,preview,previewManualPreference,previewEnabled,previewCodes,setPreviewLocale,clearPreview,previewDictionary,previewRequiredMessage]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

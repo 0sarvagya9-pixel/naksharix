@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import hashlib
+import fcntl
 import importlib.util
 import json
 import os
@@ -21,6 +22,7 @@ def module(filename):
 private = module("localization-private-shards")
 indic = module("localization-indic-recovery")
 mt = indic.base
+semantic = module("localization-entity-review")
 
 
 def digest(data):
@@ -206,6 +208,9 @@ def export(args):
                     and plan["corpusSha256"] == source_sha and len(corpus["targetLocales"]) == plan["inScope"],
                     "Unverified source baseline")
             units = {u["id"]:u for u in corpus["units"]}
+            identities = semantic.entity_groups(units)
+            country_names, cldr = semantic.territories(corpus["targetLocales"])
+            explicit = semantic.load_decisions(args.semantic, source_sha)
             worker_sha = mt.sha_text(json.dumps(sorted(corpus["units"], key=mt.priority), ensure_ascii=False, separators=(",",":")))
             grants = read_grant(wave, grant_meta, head, run, corpus)
             summary_bytes = before.read("evidence/coverage.json")
@@ -216,7 +221,8 @@ def export(args):
                        "selectionBaseline":policy["selectionSha256"], "nativeReviewPassed":0, "releaseAuthorized":False,
                        "scheduledShards":len(planned), "returnedShards":len(by_name),
                        "outstandingShards":sorted(set(planned)-by_name.keys()), "workers":[]}
-            total_model = total_authored = total_lexical = 0
+            total_model = total_authored = total_lexical = total_semantic_repairs = total_semantic_holds = 0
+            correction_origins=Counter()
             with zipfile.ZipFile(temp, "w", zipfile.ZIP_DEFLATED, compresslevel=5) as result:
                 def put(name, data):
                     hashes[name] = digest(data)
@@ -238,12 +244,27 @@ def export(args):
                         returned = decode(wave, meta, head, run, args.key)
                         additions, rejected, evidence = select_worker(returned, code, engine, source_sha, worker_sha,
                                                                       grants[code], units, pack["entries"])
+                        validate = lambda unit,text: (indic.validated(unit,text,code) if engine == "indic" else mt.valid(unit,text,code))
+                        held, corrected, audit = semantic.decisions(additions, pack["entries"], pack["conflicts"], units, code,
+                                                              identities, country_names[code], cldr, explicit, validate)
+                        rejected.update(held)
+                        for uid in held: del additions[uid]
+                        additions.update(corrected)
+                        correction_origins.update(row["origin"] for row in corrected.values())
+                        if audit: put(f"evidence/semantic-review/{code}.json", encode(audit))
+                        total_semantic_holds += len(held)
+                        total_semantic_repairs += len(corrected)
                         reviews["workers"].append({"locale":code, "artifact":meta, "accepted":len(additions), **evidence,
+                                                   "semanticHolds":len(held), "semanticRepairs":len(corrected),
+                                                   "correctionOrigins":dict(Counter(row["origin"] for row in corrected.values())),
                                                    "rejectionReasons":dict(Counter(rejected.values()))})
                         if rejected:
                             put(f"evidence/worker-rejections/{code}.json", encode(rejected))
-                        total_model += len(additions)
-                        rows[code]["protectedModelDraftsAdded"] = len(additions)
+                        total_model += len(additions) - len(corrected)
+                        rows[code]["protectedModelDraftsAdded"] = len(additions) - len(corrected)
+                        rows[code]["semanticHolds"] = len(held)
+                        rows[code]["sourceBoundModelRepairs"] = len(corrected)
+                        rows[code]["sourceAttestedModelRepairs"] = sum(row["origin"] == "SOURCE_ATTESTED_MODEL_CORRECTION" for row in corrected.values())
                     if code == "hinglish" and args.hinglish:
                         additions, proof = read_hinglish(args.hinglish, source_sha, grants[code], units)
                         put("evidence/hinglish-retained-terms.json", encode(proof))
@@ -269,6 +290,10 @@ def export(args):
                     summary[field] = sum(row[field] for row in rows.values())
                 summary.update({"protectedModelDraftsAdded":total_model, "sourceBoundHinglishAdded":total_authored, "sourceAttestedRegionalAdded":total_lexical})
                 reviews.update({"modelDraftsAdded":total_model, "authoredHinglishAdded":total_authored, "sourceAttestedRegionalAdded":total_lexical})
+                for record in [summary, reviews]:
+                    record.update({"sourceBoundModelRepairs":total_semantic_repairs, "sourceAttestedModelRepairs":correction_origins["SOURCE_ATTESTED_MODEL_CORRECTION"],
+                                   "modelCorrectionOrigins":dict(correction_origins), "semanticHolds":total_semantic_holds})
+                if args.semantic: put("evidence/semantic-decisions.json", args.semantic.read_bytes())
                 put("evidence/protected-wave.json", encode(reviews))
                 put("evidence/coverage.json", encode(summary))
                 result.writestr(zipfile.ZipInfo("SHA256SUMS.txt"), "".join(f"{sha}  {name}\n" for name,sha in hashes.items()), compress_type=zipfile.ZIP_DEFLATED, compresslevel=5)
@@ -280,7 +305,7 @@ def export(args):
         finally:
             path.unlink(missing_ok=True)
     print(json.dumps({"archive":str(args.output), "sha256":mt.sha_file(args.output), "returnedShards":len(by_name),
-                      "scheduledShards":len(planned), "modelAdditions":total_model, "authoredHinglish":total_authored, "regionalLexical":total_lexical,
+                      "scheduledShards":len(planned), "modelAdditions":total_model, "authoredHinglish":total_authored, "regionalLexical":total_lexical, "semanticHolds":total_semantic_holds, "sourceBoundModelRepairs":total_semantic_repairs, "correctionOrigins":dict(correction_origins),
                       "selected":summary["draftEntries"], "missing":summary["missing"], "conflicts":summary["conflicts"]}))
 
 
@@ -291,6 +316,11 @@ if __name__ == "__main__":
     parser.add_argument("--head", required=True)
     parser.add_argument("--run", type=int, required=True)
     parser.add_argument("--hinglish", type=Path)
+    parser.add_argument("--semantic", type=Path, help="Exact source and candidate-hash-bound editor decisions.")
     parser.add_argument("--regional", type=Path, help="Independent source-attributed entries for model-unsupported targets.")
     parser.add_argument("--partial", action="store_true", help="Allow a development checkpoint while workers are outstanding.")
-    export(parser.parse_args())
+    options = parser.parse_args()
+    options.output.parent.mkdir(parents=True, exist_ok=True)
+    with (options.output.parent / ("." + options.output.name + ".lock")).open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        export(options)
