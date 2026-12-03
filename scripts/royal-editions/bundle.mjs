@@ -4,6 +4,9 @@ export function inspectEdition(manifest,bundle) {
   if(bundle?.version!==1||!Array.isArray(bundle.entries)||typeof bundle.locale!=="string")
     throw Error("Invalid Royal edition bundle");
   const known=new Map(manifest.units.map(unit=>[unit.id,unit])), valid=new Map(), seen=new Set(), invalid=[];
+  const authoredTerms=new Set(manifest.units
+    .filter(unit=>unit.kind==="term" && unit.authored?.[bundle.locale]?.trim()===unit.text.trim())
+    .map(unit=>unit.text.trim()));
   for(const row of bundle.entries){
     if(typeof row?.id!=="string"||seen.has(row.id))throw Error("Duplicate or missing edition ID");
     seen.add(row.id);
@@ -12,7 +15,8 @@ export function inspectEdition(manifest,bundle) {
     if(row.sourceHash!==unit.sourceHash){invalid.push({id:row.id,reason:"changed"});continue;}
     if(typeof row.text!=="string"||!row.text.trim()){invalid.push({id:row.id,reason:"empty"});continue;}
     const copied=row.text.trim()===unit.text.trim()&&/[A-Za-z]{2}/.test(unit.text);
-    const knownSpelling=unit.authored?.[bundle.locale]?.trim()===row.text.trim();
+    const labelUsesAuthoredTerm=unit.kind==="label" && unit.slots.length===0 && authoredTerms.has(unit.text.trim());
+    const knownSpelling=unit.authored?.[bundle.locale]?.trim()===row.text.trim() || labelUsesAuthoredTerm;
     const retainedTerm=row.retained===true&&unit.kind==="term"&&unit.text.length<=40&&!/[.!?]/.test(unit.text);
     if(bundle.locale!=="en"&&copied&&!knownSpelling&&!retainedTerm){
       invalid.push({id:row.id,reason:"copied-source"});continue;

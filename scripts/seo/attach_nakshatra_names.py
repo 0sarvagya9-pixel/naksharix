@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import sqlite3
 import unicodedata
 
@@ -77,6 +78,32 @@ def attach(db, inventory, corpus_file, packs, editorial_file):
     for locale,topic,term in db.execute('SELECT locale,topic,draft_text FROM localization_draft_keyword WHERE inventory_id=?',(inventory,)):
         collisions[locale,term_digest(term)].add(topic)
     latin={t:{f for p in names if (f:=folded_latin(p))} for t,names in proper.items()}
+    compact={t:{name.replace(' ','') for name in names} for t,names in proper.items()}
+    qualifiers=defaultdict(set)
+    for locale,topic,term,kind,_,_ in values:
+        if topic not in topics or kind not in ('canonical','external_sitelink_title'):
+            continue
+        match=re.fullmatch(r'(.+?)\s*\(([^()]*)\)',term)
+        if match:
+            qualifiers[locale,normal_form(match.group(2))].add(topic)
+
+    def supported_spelling(topic,term):
+        n=normal_form(term)
+        return (n in proper[topic] or n.replace(' ','') in compact[topic]
+                or (folded_latin(term) is not None and folded_latin(term) in latin[topic]))
+
+    def supported_alias(locale,topic,term):
+        if supported_spelling(topic,term):
+            return True
+        n=normal_form(term)
+        for suffix in ('nakshatra','lunar mansion'):
+            if n.endswith(' '+suffix) and supported_spelling(topic,n[:-(len(suffix)+1)]):
+                return True
+        # Preserve a disambiguator that is independently attested for multiple
+        # other lunar mansions in this exact language; never manufacture phrases.
+        match=re.fullmatch(r'(.+?)\s*\(([^()]*)\)',term)
+        return bool(match and len(qualifiers[locale,normal_form(match.group(2))]-{topic})>=2
+                    and supported_spelling(topic,match.group(1)))
     corroborated=defaultdict(set)
     terms={}
     new=set()
@@ -87,8 +114,7 @@ def attach(db, inventory, corpus_file, packs, editorial_file):
     for locale,topic,term,kind,entity,receipt in values:
         if topic not in topics or not format_ok(term):continue
         norm=normal_form(term)
-        if kind=='external_alias' and norm not in proper[topic] and not any(
-            p+' nakshatra'==norm or p+' lunar mansion'==norm for p in proper[topic]):
+        if kind=='external_alias' and not supported_alias(locale,topic,term):
             triage['unconfirmed_alias_only_observations']+=1
             continue
         key=(locale,topic,norm)
@@ -131,7 +157,7 @@ def attach(db, inventory, corpus_file, packs, editorial_file):
                 continue
             if native:
                 evidence='bengali_two_published_name_lists'
-            elif n in proper[topic] or (folded_latin(term) and folded_latin(term) in latin[topic]):
+            elif supported_spelling(topic,term):
                 evidence='mobile_and_royal_with_attested_proper_name'
             else:
                 triage['paired_drafts_without_name_corroboration']+=1
@@ -164,11 +190,18 @@ def bindings(db,inventory):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for arg in ('database','coverage','corpus','packs','editorial','migration','revision'):p.add_argument(arg,type=Path)
-    p.add_argument('--qa-fixtures',type=Path);a=p.parse_args();cov=load(a.coverage);i=cov['inventory']
+    p.add_argument('--qa-fixtures',type=Path)
+    p.add_argument('--previous-db',type=Path)
+    p.add_argument('--previous-inventory')
+    a=p.parse_args();cov=load(a.coverage);i=cov['inventory']
     with sqlite3.connect(a.database) as db:
         db.execute('PRAGMA foreign_keys=ON');triage=attach(db,i,a.corpus,a.packs,a.editorial);rows,examples=bindings(db,i)
         local,=db.execute('SELECT sum(new_local_observation) FROM nakshatra_search_name WHERE inventory_id=?',(i,)).fetchone()
-    gen,migration=render(rows);a.migration.write_text(migration);a.revision.write_text(f'export const previewNakshatraRevision = "{gen}";\n')
+    previous=None
+    if a.previous_db:
+        with sqlite3.connect(a.previous_db.resolve().as_uri()+'?mode=ro',uri=True) as previous_db:
+            previous,_=bindings(previous_db,a.previous_inventory or i)
+    gen,migration=render(rows,previous);a.migration.write_text(migration);a.revision.write_text(f'export const previewNakshatraRevision = "{gen}";\n')
     assessed=(cov['localesInScope']-1)*27-triage.get('missing_mobile_and_royal_units',0)
     cov['nakshatraNameEvidence']=dict(qualifiedProtectedNames=len(rows),locales=len({r[0] for r in rows}),guides=len({r[2] for r in rows}),
                                       nonemptyLocaleNamePairsAssessed=assessed,withheldLocalNamePairs=assessed-local,

@@ -1,8 +1,8 @@
 {
-  "inventory": "37008ced83e423de3143dc38442c8f681a2e496967b90650337a12166b41410b",
-  "applicationSourceGitRevision": "e9f7b5c4fa4bb1a28d57bf9b6cbf9f80e0b31ec0",
+  "inventory": "5858608d0ae4efd8547eb472bb1f97bf0a2d1b11836879e88a7198a5bf09d866",
+  "applicationSourceGitRevision": "1e19ab4ba5b0e5171c156f200dd98a5d8f419fd4",
   "localizedSourceCorpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
-  "localizationReviewReceiptSha256": "c472668564b37750a1eb74b8e2c428a1206c34f91648c9345729629860698ddd",
+  "localizationReviewReceiptSha256": "e5de3fed5427143bcf4f7db4fd59b58592ef6fdd7bce3bcd622c1a1181311cf3",
   "wikidataReceiptSha256": "0ec64ccdebfa32ae94c0aba1022353058c2aa0c6009f0ae0633a925e27d740a4",
   "cldr48ArchiveSha256": [
     "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74"
@@ -14,25 +14,43 @@
     "computed_scenario": 4058
   },
   "localesWithEvidence": 140,
-  "intakeNonemptyEvidenceRows": 16527,
-  "withheldIntakeRows": 2587,
-  "absentLocalizationRowsExcludedFromIntake": 1424,
+  "intakeNonemptyEvidenceRows": 18842,
+  "withheldIntakeRows": 4714,
+  "absentLocalizationRowsExcludedFromIntake": 2862,
   "authoredStreamRejected": 0,
   "localizationTriage": {
     "already_in_source_candidate_inventory": 40,
     "different_topics_collapsed_to_same_draft": 64,
     "invalid_keyword_shape": 4,
-    "missing_draft": 1424,
+    "missing_draft": 1412,
     "same_as_english_label": 345,
-    "unexpected_review_status": 3,
+    "unexpected_review_status": 13,
     "unresolved_variant_conflict": 2171
   },
+  "nakshatraNameTriage": {
+    "qualifiedProtectedNames": 533,
+    "locales": 62,
+    "guides": 27,
+    "nonemptyLocaleNamePairsAssessed": 2303,
+    "withheldLocalNamePairs": 2117,
+    "corroboratedLocaleNameObservations": 186,
+    "editorialReceiptSha256": "a7fa53ef769c06c007e0023354e11ed163d0da6e9840123d1aacd1314ef03ff6",
+    "triage": {
+      "local_pair_unavailable_or_different": 33,
+      "local_pairs_with_disputed_variant": 480,
+      "missing_mobile_and_royal_units": 1450,
+      "paired_drafts_without_name_corroboration": 1585,
+      "unchanged_english_spelling_in_drafts": 19,
+      "unconfirmed_alias_only_observations": 95
+    },
+    "revision": "bed483218d4f2ebc3c2f4510743e07f33b06a666d0f6e13db769e7b7771d0192"
+  },
   "duplicatesBeforeRetaining": 40,
-  "retainedEvidenceRows": 13900,
-  "duplicatesWithinRetainedEvidence": 2336,
-  "totalDuplicateRows": 2376,
-  "distinctResearchCandidates": 11564,
-  "researchShortfall": 42828436,
+  "retainedEvidenceRows": 14088,
+  "duplicatesWithinRetainedEvidence": 2405,
+  "totalDuplicateRows": 2445,
+  "distinctResearchCandidates": 11683,
+  "researchShortfall": 42828317,
   "generatedByCombiningTerms": 0,
   "sourceLayers": {
     "authored": {
@@ -40,8 +58,8 @@
       "distinctLocalePhrases": 825
     },
     "retainedNativeDraft": {
-      "retainedRows": 7208,
-      "distinctLocalePhrases": 7208
+      "retainedRows": 7210,
+      "distinctLocalePhrases": 7210
     },
     "wikidata": {
       "retainedRows": 4689,
@@ -50,6 +68,10 @@
     "cldrZodiac": {
       "retainedRows": 1160,
       "distinctLocalePhrases": 1160
+    },
+    "corroboratedNakshatraLocaleNames": {
+      "retainedRows": 186,
+      "distinctLocalePhrases": 186
     }
   },
   "qualification": "Retained phrases have a source association. Independent native review and measured search demand are separate qualifications.",
@@ -58,14 +80,21 @@
     "answerPassages": 106,
     "navigationAliases": 23,
     "dualAttestedZodiacKeys": 383,
-    "protectedAnswerQueries": 3554,
+    "protectedNakshatraNames": 533,
+    "protectedAnswerQueries": 3556,
     "protectedCatalogueNames": 3029
   },
   "canonicalTextDestinations": 24,
   "protectedApplicationRevisions": {
+    "protectedNakshatraNames": {
+      "revision": "bed483218d4f2ebc3c2f4510743e07f33b06a666d0f6e13db769e7b7771d0192",
+      "terms": 533,
+      "locales": 62,
+      "targets": 27
+    },
     "protectedAnswerQueries": {
-      "revision": "73ce143b43f6ab1c515a599e419f84f52d75f19c06bbbac764f6d4a37859580e",
-      "terms": 3554,
+      "revision": "f292528a487a3fbf72518c5cfdd9960ace1b2c3769279e25fad7b6bba80fccf5",
+      "terms": 3556,
       "locales": 126,
       "targets": 47
     },
@@ -77,8 +106,8 @@
     }
   },
   "overlappingApplicationUses": 233,
-  "distinctLocalApplicationKeys": 6862,
-  "researchOnlyKeys": 4702,
+  "distinctLocalApplicationKeys": 7397,
+  "researchOnlyKeys": 4286,
   "deploymentScope": "Source plus disposable local PostgreSQL and HTTP. Draft alias resolution is preview-only; the destination keeps its supported language.",
   "firstPartyMeasurements": {
     "start": "2025-08-03",

@@ -156,6 +156,20 @@ def read_hinglish(directory, source_sha, grant, units):
     return packet["entries"], proof
 
 
+
+def read_regional(directory, code, source_sha, grant, units):
+    packet = mt.read(directory / (code + ".json"))
+    require(packet.get("schemaVersion") == 1 and packet.get("locale") == code
+            and packet.get("corpusSha256") == source_sha and packet.get("releaseAuthorized") is False
+            and packet.get("nativeReviewPassed") == 0, "Invalid regional lexical evidence")
+    entries = {}
+    for uid, row in packet["entries"].items():
+        require(uid in grant and units[uid]["sourceSha256"] == row["sourceSha256"]
+                and row.get("reviewStatus") == "DRAFT_NATIVE_REVIEW_REQUIRED" and row.get("sourceEvidence")
+                and mt.valid(units[uid], row["text"], code) is None, "Invalid lexical entry: " + code + "/" + uid)
+        entries[uid] = {**row, "origin":"SOURCE_ATTESTED_REGIONAL_LEXICAL_DRAFT"}
+    return entries, packet
+
 def export(args):
     wave, baseline = args.wave, args.baseline
     plan = mt.read(args.plan)
@@ -175,6 +189,9 @@ def export(args):
     require(set(by_name) <= planned.keys(), "Unexpected worker artifact names")
     require(args.partial or set(by_name) == planned.keys(), "Incomplete worker artifacts")
     by_code = {planned[name][1]:(planned[name][0], meta) for name, meta in by_name.items()}
+    regional = {p.stem for p in args.regional.glob("*.json")} if args.regional else set()
+    blocked = {item["code"] for item in plan["modelSupportBlocked"]}
+    require(regional <= blocked and regional.isdisjoint(by_code), "Unexpected independent lexical target")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(baseline) as before, tempfile.NamedTemporaryFile(dir=args.output.parent, delete=False) as temp:
         path = Path(temp.name)
@@ -199,7 +216,7 @@ def export(args):
                        "selectionBaseline":policy["selectionSha256"], "nativeReviewPassed":0, "releaseAuthorized":False,
                        "scheduledShards":len(planned), "returnedShards":len(by_name),
                        "outstandingShards":sorted(set(planned)-by_name.keys()), "workers":[]}
-            total_model = total_authored = 0
+            total_model = total_authored = total_lexical = 0
             with zipfile.ZipFile(temp, "w", zipfile.ZIP_DEFLATED, compresslevel=5) as result:
                 def put(name, data):
                     hashes[name] = digest(data)
@@ -233,6 +250,11 @@ def export(args):
                         total_authored = len(additions)
                         rows[code]["sourceBoundHinglishAdded"] = total_authored
                         reviews["hinglish"] = {"sourceBound":total_authored, "attestedRetainedLabels":len(proof["entries"])}
+                    if code in regional:
+                        additions, evidence = read_regional(args.regional, code, source_sha, grants[code], units)
+                        put(f"evidence/regional-lexical/{code}.json", encode(evidence))
+                        total_lexical += len(additions)
+                        rows[code]["sourceAttestedRegionalAdded"] = len(additions)
                     if additions:
                         append_entries(pack, grants[code], additions)
                         for field in ("draftEntries", "recovered", "unconflictedDraftEntries"):
@@ -245,8 +267,8 @@ def export(args):
                 require(ledger.hexdigest() == policy["selectionSha256"], "Private baseline selection fingerprint mismatch")
                 for field in ["draftEntries","missing","unconflictedDraftEntries","missingWithoutConflicts"]:
                     summary[field] = sum(row[field] for row in rows.values())
-                summary.update({"protectedModelDraftsAdded":total_model, "sourceBoundHinglishAdded":total_authored})
-                reviews.update({"modelDraftsAdded":total_model, "authoredHinglishAdded":total_authored})
+                summary.update({"protectedModelDraftsAdded":total_model, "sourceBoundHinglishAdded":total_authored, "sourceAttestedRegionalAdded":total_lexical})
+                reviews.update({"modelDraftsAdded":total_model, "authoredHinglishAdded":total_authored, "sourceAttestedRegionalAdded":total_lexical})
                 put("evidence/protected-wave.json", encode(reviews))
                 put("evidence/coverage.json", encode(summary))
                 result.writestr(zipfile.ZipInfo("SHA256SUMS.txt"), "".join(f"{sha}  {name}\n" for name,sha in hashes.items()), compress_type=zipfile.ZIP_DEFLATED, compresslevel=5)
@@ -258,7 +280,7 @@ def export(args):
         finally:
             path.unlink(missing_ok=True)
     print(json.dumps({"archive":str(args.output), "sha256":mt.sha_file(args.output), "returnedShards":len(by_name),
-                      "scheduledShards":len(planned), "modelAdditions":total_model, "authoredHinglish":total_authored,
+                      "scheduledShards":len(planned), "modelAdditions":total_model, "authoredHinglish":total_authored, "regionalLexical":total_lexical,
                       "selected":summary["draftEntries"], "missing":summary["missing"], "conflicts":summary["conflicts"]}))
 
 
@@ -269,5 +291,6 @@ if __name__ == "__main__":
     parser.add_argument("--head", required=True)
     parser.add_argument("--run", type=int, required=True)
     parser.add_argument("--hinglish", type=Path)
+    parser.add_argument("--regional", type=Path, help="Independent source-attributed entries for model-unsupported targets.")
     parser.add_argument("--partial", action="store_true", help="Allow a development checkpoint while workers are outstanding.")
     export(parser.parse_args())

@@ -62,17 +62,25 @@ def render(rows, previous=None):
     to_insert = rows
     if previous is not None:
         prior = set(previous)
-        if not prior < set(rows):
-            raise ValueError("Incremental migration requires an unchanged subset of prior bindings")
+        if prior == set(rows):
+            raise ValueError("No binding changed in this revision")
         previous_revision = revision_for(previous)
         to_insert = [row for row in rows if row not in prior]
+        removed = sorted((locale, key) for locale, key, target in prior - set(rows))
+        exclude = ""
+        if removed:
+            exclusions = json.dumps([dict(locale=l, key=k) for l,k in removed], separators=(",", ":")).replace("'", "''")
+            exclude = f''' AND NOT EXISTS (
+  SELECT 1 FROM jsonb_to_recordset('{exclusions}'::jsonb) AS dropped(locale TEXT,key TEXT)
+  WHERE dropped.locale="PreviewAnswerAlias"."locale" AND dropped.key="PreviewAnswerAlias"."key"
+)'''
         carry_forward = f'''DO $$ BEGIN
   IF (SELECT count(*) FROM "PreviewAnswerAlias" WHERE "revision"='{previous_revision}') <> {len(previous)} THEN
     RAISE EXCEPTION 'Expected the complete preceding preview alias revision';
   END IF;
 END $$;
 INSERT INTO "PreviewAnswerAlias" ("revision","locale","key","target")
-SELECT '{revision}',"locale","key","target" FROM "PreviewAnswerAlias" WHERE "revision"='{previous_revision}'
+SELECT '{revision}',"locale","key","target" FROM "PreviewAnswerAlias" WHERE "revision"='{previous_revision}'{exclude}
 ON CONFLICT ("revision","locale","key") DO NOTHING;
 '''
     grouped = defaultdict(list)

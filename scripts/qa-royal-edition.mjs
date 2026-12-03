@@ -39,6 +39,19 @@ assert.equal(edition.translate(templated.id,values),[...values].reverse().join("
 assert.throws(()=>edition.translate(templated.id,[]),/argument absent/);
 assert.ok(inspectEdition(manifest,{...bundle,locale:"fr"}).invalid.some(row=>row.reason==="copied-source"));
 
+const termLabels=units.filter(u=>u.kind==="label" && ["Nakshatra","Mahadasha"].includes(u.text));
+assert.equal(termLabels.length,2);
+for(const locale of ["hinglish","fr"]){
+  const partial={version:1,locale,entries:termLabels.map(u=>({id:u.id,sourceHash:u.sourceHash,text:u.text}))};
+  const checked=inspectEdition(manifest,partial);
+  assert.equal(checked.valid.size,locale==="hinglish"?2:0);
+}
+const prose=units.find(u=>u.kind==="copy" && u.text.includes("Mahadasha") && !u.authored?.hinglish);
+if(prose){
+ const failed=inspectEdition(manifest,{version:1,locale:"hinglish",entries:[{id:prose.id,sourceHash:prose.sourceHash,text:prose.text}]});
+ assert.equal(failed.invalid[0].reason,"copied-source");
+}
+
 if(process.argv.includes("--pdf")){
   const dir=mkdtempSync(path.join(os.tmpdir(),"naksharix-royal-edition-"));
   try {
