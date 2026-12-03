@@ -312,10 +312,18 @@ for (const card of tarotDeck) {
 }
 
 const nakshatraFile = "lib/astrology/own-engine/nakshatra.ts";
-for (const name of data(nakshatraFile).nakshatras) {
+const mansionDirectory = data("lib/nakshatra/directory.ts").nakshatraDirectory;
+const mansionPage = source("app/nakshatra/[slug]/page.tsx");
+if (!mansionPage.includes("index: false") || !mansionPage.includes("nakshatraDirectory.map")) {
+  throw new Error("Review Nakshatra directory visibility before generating protected names");
+}
+for (const [index, name] of data(nakshatraFile).nakshatras.entries()) {
   const id = `nakshatra:${slug(name)}`;
+  const guide = mansionDirectory[index];
+  if (guide.name !== name || guide.slug !== slug(name)) throw new Error("Nakshatra directory differs from the engine");
   const topic = addTopic(id, "nakshatra", name, nakshatraFile, {
-    parent: "page:nakshatra", attributes: { directoryPath: `/nakshatra/${slug(name)}` }
+    parent: "page:nakshatra", attributes: { directoryPath: `/nakshatra/${guide.slug}`, ordinal: index + 1,
+      hindi: guide.hindi, names: guide.aliases ?? [], robots: "noindex,follow" }
   });
   addCandidate(topic, "en", name);
   if (name === "Shatabhisha") {

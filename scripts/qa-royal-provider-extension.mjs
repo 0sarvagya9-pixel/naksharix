@@ -7,7 +7,7 @@ const term=value=>new Map([["Sun","সূর্য"],["Mercury","বুধ"]]).g
 const ext=loadProviderExtension("bn",{registry:source,term});
 const units=source.modules.flatMap(module=>module.units);
 const select=original=>units.find(unit=>unit.source===original);
-assert.equal(ext.size,250);
+assert.equal(ext.size,256);
 assert.equal(source.nativeReviewPassed,0);
 assert.equal(loadProviderExtension("fr"),undefined);
 assert.equal(ext.apply(select("Ground inspiration through simple daily discipline.").id),

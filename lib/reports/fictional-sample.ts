@@ -6,21 +6,32 @@ import {assembleAutomaticPaidReport} from "@/lib/reports/automatic-report-conten
 import {autoReportSlugSet} from "@/lib/reports/automatic-report-input";
 import {generatePremiumReportPdf} from "@/lib/reports/premium-report-generation-service";
 import {getManualReportCheckout} from "@/lib/reports/checkout-catalogue";
-// Only fixed fictional demonstration inputs; no account, payment or stored report lookup.
-export async function buildFictionalReportSample(slug:string,language:Locale="en"):Promise<Uint8Array>{
+const sampleCopy={
+  en:{prefix:"FICTIONAL SAMPLE",notice:"FICTIONAL SAMPLE - NOT A PERSONAL REPORT",question:"Fictional demonstration only. No actual customer's birth details.",counter:(page:number,pages:number,total:number)=>`Preview ${page} of ${pages} pages | Full report ${total} pages`},
+  hi:{prefix:"काल्पनिक नमूना",notice:"काल्पनिक नमूना - व्यक्तिगत रिपोर्ट नहीं",question:"यह उदाहरण काल्पनिक जन्म विवरण पर आधारित है।",counter:(page:number,pages:number,total:number)=>`नमूना पृष्ठ ${page} / ${pages} | पूरी रिपोर्ट ${total} पृष्ठ`},
+  hinglish:{prefix:"KALPANIK SAMPLE",notice:"KALPANIK SAMPLE - PERSONAL REPORT NAHI",question:"Yeh namuna kalpanik janm vivaran par aadharit hai.",counter:(page:number,pages:number,total:number)=>`Namuna panna ${page} / ${pages} | Poori report ${total} panne`},
+  bn:{prefix:"কাল্পনিক বাংলা খসড়া",notice:"কাল্পনিক নমুনা • সম্পাদকীয় খসড়া",question:"এটি কাল্পনিক জন্মতথ্য দিয়ে তৈরি একটি নমুনা।",counter:(page:number,pages:number,total:number)=>`নমুনা পৃষ্ঠা ${page} / ${pages} | পূর্ণ প্রতিবেদনে ${total} পৃষ্ঠা`},
+};
+// Fixed fictional demonstration inputs shared by the public renderer and staged sampler.
+export function fictionalSampleRequest(slug:string,language:Locale|"bn"){
  if(!autoReportSlugSet.has(slug)||!getManualReportCheckout(slug))throw Error("UNKNOWN_SAMPLE");
  const birth={name:"Fictional Sample A",gender:"female",dateOfBirth:"1992-05-18",timeOfBirth:"08:15",birthPlace:"Delhi, India (example)",latitude:28.6139,longitude:77.209,timezone:5.5};
  const partner={...birth,name:"Fictional Sample B",gender:"male",dateOfBirth:"1991-11-23",timeOfBirth:"17:20",birthPlace:"Mumbai, India (example)",latitude:19.076,longitude:72.8777};
  const extra={confirmed:true as const,partner,partnerPermission:true,...(slug==="baby-name-report"?{guardianPermission:true}:{}),romanName:"Fictional Sample A",candidateNames:["Sample Asha","Sample Anya"]};
- const copy={
-  en:{prefix:"FICTIONAL SAMPLE",notice:"FICTIONAL SAMPLE - NOT A PERSONAL REPORT",question:"Fictional demonstration only. No actual customer's birth details.",counter:(page:number,pages:number,total:number)=>`Preview ${page} of ${pages} pages | Full report ${total} pages`},
-  hi:{prefix:"काल्पनिक नमूना",notice:"काल्पनिक नमूना - व्यक्तिगत रिपोर्ट नहीं",question:"यह उदाहरण काल्पनिक जन्म विवरण पर आधारित है।",counter:(page:number,pages:number,total:number)=>`नमूना पृष्ठ ${page} / ${pages} | पूरी रिपोर्ट ${total} पृष्ठ`},
-  hinglish:{prefix:"KALPANIK SAMPLE",notice:"KALPANIK SAMPLE - PERSONAL REPORT NAHI",question:"Yeh namuna kalpanik janm vivaran par aadharit hai.",counter:(page:number,pages:number,total:number)=>`Namuna panna ${page} / ${pages} | Poori report ${total} panne`},
- }[language];
- const {title,content}=await assembleAutomaticPaidReport({slug,birth,extra,question:copy.question,language,now:new Date("2026-11-24T12:00:00Z")});
+ return {slug,birth,extra,question:sampleCopy[language].question,asOfUtc:"2026-11-24T12:00:00Z"};
+}
+export async function buildFictionalReportSample(slug:string,language:Locale="en"):Promise<Uint8Array>{
+ const {birth,extra,question,asOfUtc}=fictionalSampleRequest(slug,language);
+ const copy=sampleCopy[language];
+ const {title,content}=await assembleAutomaticPaidReport({slug,birth,extra,question,language,now:new Date(asOfUtc)});
  const result=await generatePremiumReportPdf({requestId:"public-sample-"+slug+(language==="en"?"":"-"+language),templateId:slug,status:"ready_for_generation",content,automatedInputValidated:true,reportTitle:copy.prefix+" | "+title,customerName:birth.name,language});
  if(!result.generated)throw Error("SAMPLE_RENDER_UNAVAILABLE");
- const source=await PDFDocument.load(result.bytes);
+ return excerptFictionalSample(result.bytes,title,language);
+}
+
+export async function excerptFictionalSample(bytes:Uint8Array,title:string,language:Locale|"bn"){
+ const copy=sampleCopy[language];
+ const source=await PDFDocument.load(bytes);
  if(source.getPageCount()<1)throw Error("EMPTY_SAMPLE");
  const sample=await PDFDocument.create();
  // Remove cross-page references before copying the excerpt. Otherwise copying a
@@ -71,8 +82,13 @@ export async function buildFictionalReportSample(slug:string,language:Locale="en
   watermark(page,pagination,8,4);
  }
  sample.setTitle("NAKSHARIX | "+copy.prefix+" | "+title);
- sample.setLanguage(language==="hi"?"hi-IN":language==="hinglish"?"hi-Latn-IN":"en-IN");
+ sample.setLanguage(language==="bn"?"bn":language==="hi"?"hi-IN":language==="hinglish"?"hi-Latn-IN":"en-IN");
+ if(language==="bn"){
+  const fixtureInstant=new Date("2026-11-24T12:00:00Z");
+  sample.setCreationDate(fixtureInstant);
+  sample.setModificationDate(fixtureInstant);
+ }
  sample.setAuthor("NAKSHARIX");
- sample.setSubject("Selected pages from the actual report renderer with fixed fictional inputs; independently certified chart accuracy is not claimed.");
+ sample.setSubject(language==="bn"?"স্থির কাল্পনিক জন্মতথ্য দিয়ে তৈরি বাংলা খসড়ার প্রথম তিন পৃষ্ঠা।":"Selected pages from the actual report renderer with fixed fictional inputs; independently certified chart accuracy is not claimed.");
  return sample.save();
 }

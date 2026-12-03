@@ -4,7 +4,10 @@ import Module,{createRequire} from "node:module";
 import {pathToFileURL} from "node:url";
 import ts from "typescript";
 import {collectRoyalSources,royalSourceTransform} from "./royal-editions/source.mjs";
-import {loadProviderExtension,providerSourceTransform} from "./royal-editions/provider-extension.mjs";
+import {bengaliPanchangValue} from "./royal-editions/panchang-values.mjs";
+import {loadBengaliChartDisplay} from "./royal-editions/chart-display.mjs";
+import {localizeMatchingValues} from "./royal-editions/matching-values.mjs";
+import {panchangDisplayTransform,bindCalculatedTerms,loadProviderExtension,providerSourceTransform} from "./royal-editions/provider-extension.mjs";
 import {editionFromCorpus} from "./royal-editions/from-corpus.mjs";
 import {inspectEdition,loadEdition,reconcileEdition} from "./royal-editions/bundle.mjs";
 
@@ -34,7 +37,15 @@ if(command==="catalog"&&args.length===1){
   }else if(command==="render"&&args.length===3){
     const edition=loadEdition(manifest,bundle);
     const request=read(args[1]);
-    const provider=loadProviderExtension(target.code,{term:value=>terms.has(value)?edition.translate(terms.get(value)):value});
+    const registeredTerm=value=>terms.has(value)?edition.translate(terms.get(value)):value;
+    const provider=loadProviderExtension(target.code,{term:registeredTerm});
+    const contextualTranslate=provider?bindCalculatedTerms(manifest,edition.translate,registeredTerm):edition.translate;
+    const editorialSource=modules.get("lib/reports/editorial-pdf.ts").code;
+    const charts=loadBengaliChartDisplay(target.code,editorialSource);
+    const calendarTransform=provider?panchangDisplayTransform(editorialSource):undefined;
+    const calendarFields=new Set(["tithi","paksha","vaar","yoga","karan","choghadiya"]);
+    const calendarValue=(key,value)=>key==="nakshatra"?registeredTerm(value):
+      calendarFields.has(key)?bengaliPanchangValue(value)??value:value;
     // Stage one fixed calculation input on this host. No DB, order creation,
     // email or live checkout path is involved.
     process.env.ASTROLOGY_PROVIDER="own_engine";
@@ -48,15 +59,22 @@ if(command==="catalog"&&args.length===1){
       const before=[];
       if(source)before.push(royalSourceTransform(source.points));
       if(providerPoints)before.push(providerSourceTransform(providerPoints));
+      if(charts&&relative==="lib/reports/editorial-pdf.ts")before.push(charts.transform,calendarTransform);
       const output=ts.transpileModule(source?.code??fs.readFileSync(file,"utf8"),{
         fileName:file,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true},
         transformers:{before}
       });
       // Pass a scoped resolver into the transformed module. Do not install a
       // translation global in the real app or serialize the request values.
-      mod.__royalUnit=edition.translate;
+      mod.__royalUnit=contextualTranslate;
+      mod.__bnChart=charts?.runtime;
+      mod.__panchangValue=calendarValue;
       mod.__providerUnit=provider?.apply;
-      mod._compile("const __nxRoyalUnit = module.__royalUnit, __nxProviderUnit = module.__providerUnit;\n"+output.outputText,file);
+      mod._compile("const __nxRoyalUnit = module.__royalUnit, __nxProviderUnit = module.__providerUnit, __nxBnChart = module.__bnChart, __nxPanchangValue = module.__panchangValue;\n"+output.outputText,file);
+      if(provider&&relative==="lib/matching/kundli-matching.ts"){
+        const calculate=mod.exports.buildPremiumCompatibilityReport;
+        mod.exports.buildPremiumCompatibilityReport=(...inputs)=>localizeMatchingValues(calculate(...inputs),registeredTerm);
+      }
       if(relative==="lib/reports/editorial-display.ts"){
         const fallback=mod.exports.editorialTerm;
         mod.exports.editorialTerm=(value,locale)=>terms.has(value)?edition.translate(terms.get(value)):fallback(value,locale);
@@ -70,7 +88,7 @@ if(command==="catalog"&&args.length===1){
     const rendered=await generatePremiumReportPdf({
       requestId:"staged-royal-"+request.slug,templateId:request.slug,content:assembled.content,
       customerName:request.birth.name,reportTitle:provider?provider.previewTitle("STAGED EDITORIAL PREVIEW | ",assembled.title):"STAGED EDITORIAL PREVIEW | "+assembled.title,status:"ready_for_generation",automatedInputValidated:true,
-      language:"en",editionLocale:target.code,editionFontSamples:[...edition.fontSamples,...(provider?.fontSamples??[])]
+      language:"en",editionLocale:target.code,editionFontSamples:[...edition.fontSamples,...(provider?.fontSamples??[]),...(charts?.fontSamples??[])]
     });
     if(!rendered.generated)throw Error(rendered.reason);
     fs.writeFileSync(args[2],rendered.bytes,{flag:"wx"});

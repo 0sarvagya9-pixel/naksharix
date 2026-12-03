@@ -1,3 +1,4 @@
+import {getBengaliSample} from "@/lib/reports/bengali-sample";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
@@ -55,6 +56,7 @@ export default async function ReportDetailPage({ params }: { params: Params }) {
   const labels = detailLabels(locale),surface=reportSurfaceCopy[locale];
   const checkout = getManualReportCheckout(report.slug);
   const automaticDelivery=Boolean(checkout)&&env.AUTO_REPORT_DELIVERY_ENABLED==="true";
+  const bengaliSampleAvailable=Boolean(await getBengaliSample(report.slug));
   const publicPreview = checkout ? automaticReportPublicPreview(report.slug, locale) : null;
   const publicReportUrl = new URL(`/reports/${report.slug}`, canonicalSeoOrigin(env.NEXT_PUBLIC_APP_URL)).toString();
   const ownerApprovedManualFee=!checkout?(await getPublishedManualReportOffers())[report.slug]:undefined;
@@ -113,6 +115,7 @@ export default async function ReportDetailPage({ params }: { params: Params }) {
               <h2 className="mt-4 font-cinzel text-2xl font-bold nx-accent-copy">{labels.samplePreview}</h2>
               <p className="mt-3 text-sm leading-6 nx-muted-copy">{checkout?surface.sampleDescription:report.preview[locale]}</p>
               {autoReportSlugSet.has(report.slug)&&publicReportSampleAvailable(report.slug,getActiveAstrologyProviderName())?<div className="mt-4 space-y-2"><Button asChild variant="outline"><Link href={`/reports/${report.slug}/sample${locale==="en"?"":"/"+locale}`} target="_blank" rel="noopener noreferrer">{surface.sample} ({surface.sampleLanguage})</Link></Button><p className="text-xs nx-muted-copy">{surface.sampleNote}</p></div>:null}
+              {bengaliSampleAvailable?<Button asChild variant="outline" className="mt-2"><Link href={`/reports/${report.slug}/sample/bn`} lang="bn" target="_blank" rel="noopener noreferrer">বাংলা খসড়ার নমুনা (PDF)</Link></Button>:null}
             </CardContent>
           </Card>
           <Card className="inner-card">

@@ -46,7 +46,12 @@ try {
   for (const path of destinations.keys()) {
     const response = await fetch(new URL(path, origin), { headers: { "User-Agent": "Googlebot" }, redirect: "error" });
     assert.equal(response.status, 200, path);
-    assert.ok(htmlParser.parse(await response.text()).querySelector("h1")?.text.trim(), path);
+    const doc = htmlParser.parse(await response.text());
+    assert.ok(doc.querySelector("h1")?.text.trim(), path);
+    if (path.startsWith("/nakshatra/")) {
+      assert.match(doc.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "", /\bnoindex\b/);
+      assert.equal(new URL(doc.querySelector('link[rel="canonical"]').getAttribute("href")).pathname, path);
+    }
   }
   console.log(JSON.stringify({ persistedLookups: verified, localesWithVerifiedHttpAnswer: samples.size,
     verifiedTopicLandingPages: destinations.size, verifiedAddedSearchQueries: added.length }));

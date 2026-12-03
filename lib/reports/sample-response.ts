@@ -9,5 +9,8 @@ export async function publicSampleResponse(slug:string,language:Locale){
  if(!publicReportSampleAvailable(slug,getActiveAstrologyProviderName()))return new Response("Sample unavailable",{status:503});
  // Build fails visibly if a supported sample cannot be generated. No placeholder PDF.
  const bytes=await buildFictionalReportSample(slug,language);
- return new Response(new Uint8Array(bytes),{headers:{"Content-Type":"application/pdf","Content-Language":language==="hinglish"?"hi-Latn":language,"Content-Disposition":`inline; filename="naksharix-${slug}${language==="en"?"":"-"+language}-fictional-sample.pdf"`,"X-Robots-Tag":"noindex, nofollow","X-Content-Type-Options":"nosniff","Cache-Control":"public, max-age=3600"}});
+ return fictionalSampleResponse(bytes,slug,language,"public, max-age=3600");
+}
+export function fictionalSampleResponse(bytes:Uint8Array,slug:string,language:Locale|"bn",cache:string){
+ return new Response(new Uint8Array(bytes),{headers:{"Content-Type":"application/pdf","Content-Language":language==="hinglish"?"hi-Latn":language,"Content-Disposition":`inline; filename="naksharix-${slug}${language==="en"?"":"-"+language}-fictional-sample.pdf"`,"X-Robots-Tag":"noindex, nofollow","X-Content-Type-Options":"nosniff","Cache-Control":cache}});
 }

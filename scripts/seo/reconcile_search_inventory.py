@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 from export_preview_answers import extract as extract_preview, render
 from export_zodiac_lookup import extract as extract_zodiac
+from attach_nakshatra_names import bindings as nakshatra_bindings
 from keyword_inventory import normal_form
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,6 +34,12 @@ def count_inventory(database, validation, gsc):
                            ('wikidata', 'external_entity_label'), ('cldrZodiac', 'cldr_zodiac_label')]:
             rows = list(db.execute(f'SELECT locale,normalized FROM {table} WHERE inventory_id=?', (inventory,)))
             layers[key] = {'evidenceRows': len(rows), 'keys': set(rows)}
+        if 'nakshatraNameEvidence' in coverage:
+            observations = db.execute(
+                'SELECT locale,normalized FROM nakshatra_search_name WHERE inventory_id=? AND new_local_observation=1',
+                (inventory,)).fetchall()
+            layers['corroboratedNakshatraLocaleNames'] = {'evidenceRows': len(observations), 'keys': set(observations)}
+            star_rows, star_examples = nakshatra_bindings(db, inventory)
         layers['authored']['evidenceRows'] = coverage['structurallyAcceptedRecords']
         for key, table in [('answerPassages', 'answer_placement'), ('navigationAliases', 'search_guide_alias')]:
             consumers[key] = set(db.execute(f'SELECT k.locale,k.normalized FROM {table} p JOIN keyword k '
@@ -48,6 +55,13 @@ def count_inventory(database, validation, gsc):
         raise ValueError('CLDR/Wikidata lookup differs from application label evidence')
     consumers['dualAttestedZodiacKeys'] = {(locale, normal_form(term)) for locale, terms in zodiac.items() for term in terms}
     protected = {}
+    if 'nakshatraNameEvidence' in coverage:
+        star_revision, _ = render(star_rows)
+        if star_revision not in (ROOT / 'lib/search/preview-nakshatra-revision.ts').read_text():
+            raise ValueError('Protected Nakshatra revision differs from the application')
+        consumers['protectedNakshatraNames'] = {(e['locale'],normal_form(e['term'])) for e in star_examples}
+        protected['protectedNakshatraNames'] = dict(revision=star_revision, terms=len(star_rows),
+            locales=len({r[0] for r in star_rows}), targets=len({r[2] for r in star_rows}))
     for key, topic, script in [('protectedAnswerQueries', False, 'answer'), ('protectedCatalogueNames', True, 'topic')]:
         rows, examples = extract_preview(database, inventory, topic)
         generation, _ = render(rows)
@@ -65,6 +79,9 @@ def count_inventory(database, validation, gsc):
     missing = triage.get('missing_draft', 0)
     early_duplicate = triage.get('already_in_source_candidate_inventory', 0)
     withheld = sum(triage.values()) - missing - early_duplicate + coverage['rejectedRecords']
+    names = coverage.get('nakshatraNameEvidence', {})
+    withheld += names.get('withheldLocalNamePairs', 0)
+    missing += names.get('triage', {}).get('missing_mobile_and_royal_units', 0)
     observed = read_json(gsc)
     if observed.get('hasMore') is not False:
         raise ValueError('Expected complete query-page export')
@@ -80,7 +97,8 @@ def count_inventory(database, validation, gsc):
         'target': 42840000, 'topics': coverage['topicsByInventoryClass'], 'localesWithEvidence': len({l for l, _ in terms}),
         'intakeNonemptyEvidenceRows': retained + withheld + early_duplicate, 'withheldIntakeRows': withheld,
         'absentLocalizationRowsExcludedFromIntake': missing, 'authoredStreamRejected': coverage['rejectedRecords'],
-        'localizationTriage': triage, 'duplicatesBeforeRetaining': early_duplicate, 'retainedEvidenceRows': retained,
+        'localizationTriage': triage, **({'nakshatraNameTriage': names} if names else {}),
+        'duplicatesBeforeRetaining': early_duplicate, 'retainedEvidenceRows': retained,
         'duplicatesWithinRetainedEvidence': retained - len(terms), 'totalDuplicateRows': retained - len(terms) + early_duplicate,
         'distinctResearchCandidates': len(terms), 'researchShortfall': 42840000 - len(terms), 'generatedByCombiningTerms': 0,
         'sourceLayers': {k: dict(retainedRows=v['evidenceRows'], distinctLocalePhrases=len(v['keys'])) for k, v in layers.items()},

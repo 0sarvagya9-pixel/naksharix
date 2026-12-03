@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "profile": "fixed-fictional-v1",
+  "locale": "bn",
+  "royalSourceFingerprint": "8fb3e4acc32f192d2a240b81f6307a8c6b8c36e70c6db457763180f5a6f9267a",
+  "editionSha256": "2d2596746aec6f8f390349a2e0d757851dd6cc762f76c803f2fd8c8eaf65be37",
+  "pipelineSha256": "4a871b3c105fa174c33985acbb3736734283ca0ccae45d164dcc0af9a9d847fa",
+  "releaseAuthorized": false,
+  "nativeApprovals": 0,
+  "samples": [
+    {
+      "sku": "premium-kundli",
+      "pages": 3,
+      "sourcePages": 28,
+      "bytes": 304523,
+      "sha256": "dfeff2166b890c94887c753884127afa9b22f359e32379dad350b5d0258189bb",
+      "fixtureSha256": "a92d4b15dec4c9cec56be0e74387fa41c49f8a3e97486f8ccebf809d959f3e86"
+    },
+    {
+      "sku": "couple-kundli",
+      "pages": 3,
+      "sourcePages": 16,
+      "bytes": 247010,
+      "sha256": "66637f3f2aba825f4fffb9cd2b7c71e426681e2de9030c738fec87946af378ae",
+      "fixtureSha256": "bd9de2e88cc6a1d58035b0b8f24b361488c30d0753c924aee4fc238da605daea"
+    },
+    {
+      "sku": "career-report",
+      "pages": 3,
+      "sourcePages": 14,
+      "bytes": 213045,
+      "sha256": "38ca30d6fd81f3b4b27c93070ae2657e4309bec41abecd07775039aa96fdb659",
+      "fixtureSha256": "3679628a1a1d78cad70bb20acd1be69c304f149a344f12ecadea2b95840e6d55"
+    },
+    {
+      "sku": "wealth-report",
+      "pages": 3,
+      "sourcePages": 14,
+      "bytes": 230096,
+      "sha256": "e26e85185ec12e4a9987df78182b23373fb8373a98ed024bc2bf04fca41f71f3",
+      "fixtureSha256": "6d7febe3d657b66cdcf78b0a8934e62501c3fec35fb73ff039c2cca2fd3ab921"
+    },
+    {
+      "sku": "love-report",
+      "pages": 3,
+      "sourcePages": 13,
+      "bytes": 211811,
+      "sha256": "ae6b0de68e7e2566f5f533b7dca67a3e04983f7fb5bc380c27c6372082219647",
+      "fixtureSha256": "20ea5f935f2eab3325c599689bdbf9e0c92af55a52702a22c44bf35e25ed3fcf"
+    },
+    {
+      "sku": "baby-name-report",
+      "pages": 3,
+      "sourcePages": 13,
+      "bytes": 214629,
+      "sha256": "0927b8fe9bda2e6819f592f0628de0a8da3f68e4aa82ff15ec63e29826e47f24",
+      "fixtureSha256": "eac19614564c2b73b636429bbac1fd2a569ef1d612752fb1cf6aa020a7205685"
+    },
+    {
+      "sku": "sade-sati-report",
+      "pages": 3,
+      "sourcePages": 11,
+      "bytes": 208770,
+      "sha256": "9a3ebe1c13fa89e0ee408826e46f0e380ee672420011e50ae616e635f6ccf420",
+      "fixtureSha256": "ef629bf0a231b800ae20e471dd3a9031b875304cea23014db0c72b533a6f6677"
+    },
+    {
+      "sku": "manglik-kaal-sarp-report",
+      "pages": 3,
+      "sourcePages": 12,
+      "bytes": 212833,
+      "sha256": "becc6c1a5bd4dafd39a30b4cbec76b46146cc3417f6d10ff4faccb402046f949",
+      "fixtureSha256": "41f5c8932bf2da4e4d30e50c2e661c08aaca450dddedb0cac7289c4bf14d9fa0"
+    },
+    {
+      "sku": "numerology-lo-shu-report",
+      "pages": 3,
+      "sourcePages": 16,
+      "bytes": 220187,
+      "sha256": "07e798fc4c5661b268db6fcd2591246526ed5fabb7dbf728abb901351b5a2175",
+      "fixtureSha256": "e75f5d2f9509258d1ef1be8435e29966c4db9814585a814eb3f5b81cad0201e5"
+    },
+    {
+      "sku": "name-correction-report",
+      "pages": 3,
+      "sourcePages": 13,
+      "bytes": 205363,
+      "sha256": "bd45306758b5f01e78095d7e56b2bef1324850e415433e12052e59d7d47b6b83",
+      "fixtureSha256": "36704a1761c9938f03be3402ab62763ebeffcd22a7f4a345a4fdb5081b775948"
+    },
+    {
+      "sku": "yearly-horoscope-report",
+      "pages": 3,
+      "sourcePages": 24,
+      "bytes": 258161,
+      "sha256": "821a440b2dbd4195ca56d6e11e7b4c272b388d8500a28b23fc10c9bbcbc58ed1",
+      "fixtureSha256": "b076ddd3fdcaa662001cdd4a0be3cd9aae906b79ed1daa60421ea91c614769a0"
+    },
+    {
+      "sku": "transit-report",
+      "pages": 3,
+      "sourcePages": 15,
+      "bytes": 225814,
+      "sha256": "f14f136e49cd363e4b4bff8c4b839ece6d1dab970d19202f144e6560538c6335",
+      "fixtureSha256": "70086383ee917373008ee93953c4027952eaeab271c3d66b495fc0c4a4049bb9"
+    },
+    {
+      "sku": "rahu-ketu-report",
+      "pages": 3,
+      "sourcePages": 11,
+      "bytes": 218861,
+      "sha256": "9159de1808f0150434ef6907400b3e7b428790058086222c1bed06062575c56a",
+      "fixtureSha256": "e2ac12e6bd5d0a6f31984e231a4ce54f25dc57af9d71897873af40a90aef2388"
+    },
+    {
+      "sku": "jupiter-transit-report",
+      "pages": 3,
+      "sourcePages": 10,
+      "bytes": 207506,
+      "sha256": "5b91071f997dd0ca3cb568fff52dc48322bc7499523a33060c7e7a7e9c15c8f1",
+      "fixtureSha256": "b14e908203421c08aa88125eede69509ff4df4f531d4d333d884e17cc93f19cd"
+    },
+    {
+      "sku": "fortune-report",
+      "pages": 3,
+      "sourcePages": 21,
+      "bytes": 295464,
+      "sha256": "ccdbbb5731b303919810667ea5d8ec7a969d41804717089d015479457b8167f6",
+      "fixtureSha256": "bfa559222c2f9335c305ca6456d5e32a09afcc5bcc976d83c66ff7548795fa78"
+    }
+  ]
+}

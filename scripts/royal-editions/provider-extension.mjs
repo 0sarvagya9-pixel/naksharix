@@ -75,6 +75,27 @@ export function loadProviderExtension(locale, {root=process.cwd(), registry, ter
     }};
 }
 
+// Only these registered input expressions carry computed astrological names without
+// passing through editorialTerm. Never infer a type from an arbitrary string value.
+const calculatedTermSlots = {
+  "royal.editorial-insights.copy.02abce0b397fa386cd": {"0":"ruler"},
+  "royal.editorial-insights.copy.e02bbc7ee672516e53": {"0":"ruler"},
+  "royal.editorial-insights.copy.8a2eee70d87ce18e4a": {"0":"p.planet","1":"p.sign"},
+  "royal.editorial-insights.copy.6ac03d34416f71235b": {"0":"main.sign","1":"ruler","3":"rulerPos.sign"},
+};
+export function bindCalculatedTerms(manifest, translate, term) {
+  const byId=new Map(manifest.units.map(unit=>[unit.id,unit]));
+  for (const [id,slots] of Object.entries(calculatedTermSlots)) {
+    for (const [i,expression] of Object.entries(slots)) {
+      if (byId.get(id)?.slots[i]?.expression!==expression) throw Error("Changed chart term binding: "+id);
+    }
+  }
+  return (id,values=[])=>{
+    const slots=calculatedTermSlots[id];
+    return translate(id,slots ? values.map((value,i)=>Object.hasOwn(slots,i)?term(value):value) : values);
+  };
+}
+
 export function providerSourceTransform(points) {
   return ctx=>sf=>{
     const visit=node=>{
@@ -86,6 +107,34 @@ export function providerSourceTransform(points) {
             ts.factory.createStringLiteral(unit.id), ts.factory.createArrayLiteralExpression(bindings.map(b=>ts.visitNode(b,visit)))
           ]);
         }
+      }
+      return ts.visitEachChild(node,visit,ctx);
+    };
+    return ts.visitNode(sf,visit);
+  };
+}
+
+// The calendar grid renders both labels and customer-independent calendar values.
+// Bind the two measuring/painting calls and the supplementary-row call together.
+export function panchangDisplayTransform(source) {
+  const ast=ts.createSourceFile("editorial-pdf.ts",source,ts.ScriptTarget.Latest,true);
+  const locations=new Set();
+  function inspect(node,within=false) {
+    if (ts.isFunctionDeclaration(node) && node.name?.text==="panchangGrid") within=true;
+    if (within && ts.isCallExpression(node) && ["shown","display"].includes(node.expression.getText(ast))
+        && node.arguments.length===1 && node.arguments[0].getText(ast)==="r[k]") {
+      locations.add(node.getStart(ast)+":"+node.end);
+    }
+    ts.forEachChild(node,child=>inspect(child,within));
+  }
+  inspect(ast);
+  if(locations.size!==3)throw Error("Changed staged Panchang grid value bindings");
+  return ctx=>sf=>{
+    const visit=node=>{
+      if(ts.isCallExpression(node)&&node.pos>=0&&locations.has(node.getStart(sf)+":"+node.end)) {
+        const value=ts.factory.createCallExpression(ts.factory.createIdentifier("__nxPanchangValue"),undefined,
+          [ts.factory.createIdentifier("k"),node.arguments[0]]);
+        return ts.factory.updateCallExpression(node,node.expression,node.typeArguments,[value]);
       }
       return ts.visitEachChild(node,visit,ctx);
     };

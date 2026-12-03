@@ -2544,6 +2544,66 @@
           "sourceSha256": "e6e6eaf82d0ae2016efb58ba9cca3656759ed206d5575de0118295d3f6b386e0",
           "rawNodeSha256": "745a4c28574cca91c846e49f9dd4b2f0d26a3c0686fed35d78e9dd7cd98f3c69",
           "text": "নথির পরিচিতি: "
+        },
+        {
+          "id": "provider.14c080bb3142013ef85272a7",
+          "context": "numerology table display label",
+          "start": 43201,
+          "end": 43210,
+          "source": "Moolank",
+          "sourceSha256": "b8250edd5e2d04b8b9e2cfb1c17a27b4eee2e8fa790ba496480de84aae8a865a",
+          "rawNodeSha256": "f06af606dbe93709952db594377d2d5f5b390e9e0c8d5c3f390db30b1be12a9d",
+          "text": "মূলাঙ্ক"
+        },
+        {
+          "id": "provider.525835fc82a021f6328c2a82",
+          "context": "numerology table display label",
+          "start": 43211,
+          "end": 43221,
+          "source": "Bhagyank",
+          "sourceSha256": "7415eef5b5d1d7ffbab607bf1fe921d9bf5cb35f10cfd2e2dda41b146cbf2a0b",
+          "rawNodeSha256": "62bf1fa0df529cb6205243b869e452a977974f12ba5c6acbfd1a64ddc0997917",
+          "text": "ভাগ্যাঙ্ক"
+        },
+        {
+          "id": "provider.119f7d42c67961a71c5f98f1",
+          "context": "numerology table display label",
+          "start": 43222,
+          "end": 43231,
+          "source": "Naamank",
+          "sourceSha256": "88a485e11ffcecd9df1eaf8bf43444fb5b5a26ce8fabeabdf27929318d7d33fd",
+          "rawNodeSha256": "139cf9d33166559622a3ce5ea80746c098f58842a36832dfaba71a193ea595ab",
+          "text": "নামাঙ্ক"
+        },
+        {
+          "id": "provider.3e527b35d5c9f2017b5ca074",
+          "context": "numerology table display label",
+          "start": 43579,
+          "end": 43588,
+          "source": "Moolank",
+          "sourceSha256": "b8250edd5e2d04b8b9e2cfb1c17a27b4eee2e8fa790ba496480de84aae8a865a",
+          "rawNodeSha256": "f06af606dbe93709952db594377d2d5f5b390e9e0c8d5c3f390db30b1be12a9d",
+          "text": "মূলাঙ্ক"
+        },
+        {
+          "id": "provider.a2774803443dba65a5e66d01",
+          "context": "numerology table display label",
+          "start": 43589,
+          "end": 43599,
+          "source": "Bhagyank",
+          "sourceSha256": "7415eef5b5d1d7ffbab607bf1fe921d9bf5cb35f10cfd2e2dda41b146cbf2a0b",
+          "rawNodeSha256": "62bf1fa0df529cb6205243b869e452a977974f12ba5c6acbfd1a64ddc0997917",
+          "text": "ভাগ্যাঙ্ক"
+        },
+        {
+          "id": "provider.72b594925ea9674fad2e9a79",
+          "context": "numerology table display label",
+          "start": 43600,
+          "end": 43609,
+          "source": "Naamank",
+          "sourceSha256": "88a485e11ffcecd9df1eaf8bf43444fb5b5a26ce8fabeabdf27929318d7d33fd",
+          "rawNodeSha256": "139cf9d33166559622a3ce5ea80746c098f58842a36832dfaba71a193ea595ab",
+          "text": "নামাঙ্ক"
         }
       ]
     },
