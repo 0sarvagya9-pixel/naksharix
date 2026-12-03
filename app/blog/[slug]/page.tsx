@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { Section } from "@/components/section";
 import { JsonLd } from "@/components/seo/json-ld";
 import { SeoInternalLinks } from "@/components/seo/internal-links";
-import { getBlogPost, blogPosts } from "@/lib/blog-content";
+import { getBlogPost, blogPosts, chartTermExamples } from "@/lib/blog-content";
 import { findHindiBlogGuide } from "@/lib/blog-guides-hi";
 import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
 import { seo } from "@/lib/seo";
@@ -33,6 +33,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) notFound();
+
+  const termExample = chartTermExamples.find(example => example.slug === slug);
 
   // JSON-LD must use the same www origin as the page canonical and sitemap,
   // not the operational URL used for authentication/payment integrations.
@@ -72,6 +74,13 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         </Link>
         <h1 className="mt-3 text-balance text-4xl font-black">{post.title}</h1>
         <p className="mt-5 text-lg leading-8 naksh-muted-text">{post.body}</p>
+        {termExample && (
+          <section id={answerAnchor(termExample.heading)} className="mt-7 rounded-2xl border border-[#D4AF37]/25 p-6">
+            <h2 className="font-cinzel text-xl font-bold">{termExample.heading}</h2>
+            <p className="mt-3 leading-8 naksh-muted-text">{termExample.answer}</p>
+            <Link href={termExample.link.href} className="mt-3 inline-block font-semibold underline underline-offset-4">{termExample.link.label}</Link>
+          </section>
+        )}
         <div className="mt-9 space-y-9">
           {post.sections.map((part) => (
             <section id={answerAnchor(part.heading)} key={part.heading} aria-label={part.heading}>

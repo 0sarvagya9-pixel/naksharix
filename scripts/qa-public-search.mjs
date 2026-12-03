@@ -25,6 +25,25 @@ const { shopProducts } = load(path.join(root, "lib/manual-catalogue.ts"));
 const entries = publicSearchCatalogue(shopProducts);
 let checks = 0;
 function test(name, action) { action(); checks++; console.log("PASS", name); }
+const { moonPhaseAnswers } = load(path.join(root, "lib/search/moon-phase-answers.ts"));
+const { moonPhaseLabels } = load(path.join(root, "lib/search/moon-phase-labels.ts"));
+test("Moon phase names resolve within their own locale and publication scope", () => {
+  for (const [locale, names] of Object.entries(moonPhaseLabels)) {
+    for (const [phase, label] of Object.entries(names)) {
+      const guide = moonPhaseAnswers(label, locale, true);
+      assert.equal(guide.length, 1, locale + " / " + phase);
+      assert.ok(guide[0].href.includes("festival-calendar#answer-"));
+      assert.equal(guide[0].locale, locale === "hi" ? "hi" : "en");
+      assert.equal(moonPhaseAnswers(label, locale, false).length, ["en", "hi"].includes(locale) ? 1 : 0);
+    }
+  }
+  for (const locale of ["tcy", "kfa", "grt", "trp"]) assert.deepEqual(moonPhaseAnswers("full moon", locale, true), []);
+  assert.deepEqual(moonPhaseAnswers("full moon hotel", "en", true), []);
+  assert.deepEqual(moonPhaseAnswers("कृष्ण पक्ष अर्धचंद्र", "hi", true), []);
+  assert.deepEqual(moonPhaseAnswers("lune croissante", "fr", true), []);
+  assert.equal(moonPhaseAnswers("शुक्ल पक्ष का आधा चाँद", "hi", false)[0]?.heading, "शुक्ल पक्ष का आधा चाँद");
+  assert.deepEqual(moonPhaseAnswers(moonPhaseLabels.fr.full, "hi", true), []);
+});
 test("empty/duplicate/bounded query handling", () => {
   assert.equal(readSearchQuery(undefined), "");
   assert.equal(readSearchQuery(["  kundli  ", "unrelated"]), "kundli");
@@ -63,6 +82,53 @@ test("inactive products are excluded and public identifiers are unique", () => {
   assert.equal(new Set(entries.map(entry => entry.href)).size, entries.length);
   assert.ok(entries.every(entry => entry.href.startsWith("/") && !entry.href.startsWith("//")));
   assert.equal(entries.filter(entry => entry.category === "report").length, 15);
+});
+test("calendar year matches only while it still has listed events in the rolling window", () => {
+  const during = publicSearchCatalogue([], new Date("2026-12-03T08:00:00Z"));
+  const after = publicSearchCatalogue([], new Date("2031-01-01T08:00:00Z"));
+  for (const query of ["festival calendar 2027", "पूजा 2026"]) {
+    assert.ok(searchPublicEntries(during, query, "en").some(entry => entry.href === "/puja-calendar"));
+    assert.ok(!searchPublicEntries(after, query, "en").some(entry => entry.href === "/puja-calendar"));
+  }
+});
+const { kumbhScheduleAnswers } = load(path.join(root, "lib/search/kumbh-schedule.ts"));
+const { kumbhGuideDates: schedule, seasonalPaths } = load(path.join(root, "lib/seo-seasonal.ts"));
+test("each published schedule event links to its own date and language", () => {
+  for (const row of schedule) for (const locale of ["en", "hi"]) {
+    const place = locale === "hi" ? row.placeHi : row.placeEn;
+    const heading = row[locale].split(" — ")[0];
+    const query = [row.date.slice(0, 4), heading, place].join(" ");
+    const [hit, ...other] = kumbhScheduleAnswers(query);
+    assert.equal(other.length, 0);
+    assert.equal(hit?.href, seasonalPaths.kumbh[locale] + "#kumbh-" + row.date);
+    assert.equal(hit.heading, row[locale]);
+    assert.ok(hit.answer.includes(place));
+  }
+});
+test("Hindi schedule lookup accepts Devanagari years and alternate dash punctuation", () => {
+  assert.equal(kumbhScheduleAnswers("नाशिक-त्र्यंबकेश्वर कुंभ मेला २०२६ ध्वजारोहण")[0]?.href, "/hi/kumbh-mela-2027#kumbh-2026-10-31");
+  assert.equal(kumbhScheduleAnswers("नाशिक-त्र्यंबकेश्वर कुंभ मेला २०२७ ध्वजारोहण").length, 0);
+});
+test("an unrelated venue, wrong year or inconsistent bathing site cannot select an event", () => {
+  for (const query of ["Prayagraj Kumbh Mela 2027 Third Amrut Snan", "नाशिक कुंभ मेला 2035 नगर प्रदक्षिणा",
+    "Kushavarta Tirth Third Amrut Snan Nashik", "कुशावर्त तीर्थ तृतीय अमृत स्नान नाशिक"]) {
+    assert.deepEqual(kumbhScheduleAnswers(query), []);
+  }
+});
+test("named online calculators are discoverable without altering educational results", () => {
+  for (const [query, target] of [
+    ["online Guna Milan", "/matchmaking"], ["Kundli Matching online", "/matchmaking"],
+    ["online Birth Chart for free", "/kundli"], ["free online Kundli Generator", "/kundli"],
+  ]) {
+    assert.equal(searchPublicEntries(entries, query, "en")[0]?.href, target);
+  }
+  assert.ok(searchPublicEntries(entries, "Guna Milan", "en").some(row => row.href === "/kundli-matching"));
+});
+test("calculator access qualifiers cannot turn products, paid reports or other services into named free tools", () => {
+  for (const query of ["online custom birth chart consultation", "free online paid report", "free Gun Milan",
+    "birth chart for free delivery", "online marriage", "unrelated brand Guna Milan online"]) {
+    assert.ok(!searchPublicEntries(entries, query, "en").some(row => row.href === "/kundli" || row.href === "/matchmaking"), query);
+  }
 });
 test("empty inventory still offers public tools/reports/articles", () => {
   const available = publicSearchCatalogue([]);
@@ -106,5 +172,30 @@ test("every retained multilingual sign lookup reaches its real sign in the catal
     }
   }
   assert.equal(zodiacSearchPath("unlisted sign", "en", true), undefined);
+});
+const { searchAnswerPassages } = load(path.join(root, "lib/search/answer-passages.ts"));
+const { chartTermExamples } = load(path.join(root, "lib/blog-content.ts"));
+const { answerAnchor } = load(path.join(root, "lib/search/answer-anchor.ts"));
+test("qualified chart definitions lead to the same worked example shown in the guide", () => {
+  for (const example of chartTermExamples) {
+    for (const term of example.terms) {
+      const [first] = searchAnswerPassages("Explain the " + term);
+      assert.equal(first?.href, "/blog/" + example.slug + "#" + answerAnchor(example.heading));
+      assert.equal(first.answer, example.answer);
+    }
+    assert.ok(fs.existsSync(path.join(root, "app", example.link.href, "page.tsx")));
+  }
+  const [dateOnly] = searchAnswerPassages("Ascendant by birth date alone");
+  assert.ok(dateOnly.answer.includes("local birth time and birthplace"));
+  for (const unrelated of ["weather by birth date", "vimshottari by birth date", "explain the weather", "moon sign calculator", "vimshottari dasha for sale"]) {
+    assert.equal(searchAnswerPassages(unrelated).length, 0);
+  }
+});
+test("daily and weekly sign searches reach the requested zodiac sign", () => {
+  for (const { slug, name } of load(path.join(root, "lib/zodiac.ts")).zodiacSigns) {
+    for (const query of [`daily horoscope for ${name}`, `${name} this week`]) {
+      assert.equal(searchPublicEntries(entries, query, "en")[0]?.href, "/horoscope/" + slug);
+    }
+  }
 });
 console.log("PUBLIC_SEARCH_CONTRACT=" + JSON.stringify({ checks, indexedPublicEntries: entries.length, externalRequests: 0 }));

@@ -11,6 +11,8 @@ import { publishedSearchEntries, verifiedSearchDocuments } from "@/lib/search/ve
 import { getShopCatalogue } from "@/lib/shop/catalogue-store";
 import { publicSearchCatalogue, publicSearchTools } from "@/lib/search/public-catalogue";
 import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
+import { moonPhaseAnswers } from "@/lib/search/moon-phase-answers";
+import { festivalAnswers } from "@/lib/search/festival-answers";
 import { zodiacSearchPath } from "@/lib/search/zodiac-lookup";
 import { translatedSearchPreview } from "@/lib/search/preview-answers";
 import { matchingInputAnswers } from "@/components/public-reading-guide";
@@ -33,7 +35,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   });
   const copy = searchCopy[locale];
   const query = readSearchQuery(params.q);
-  const localAnswers = [...searchAnswerPassages(query), ...matchingInputAnswers(query, locale)];
+  const previewEnabled = languagePreviewEnabled();
+  const localAnswers = [...searchAnswerPassages(query), ...matchingInputAnswers(query, locale),
+    ...moonPhaseAnswers(query, suggested, previewEnabled), ...festivalAnswers(query, suggested, previewEnabled)];
   const [catalogue, placements, translated] = query ? await Promise.all([
     getShopCatalogue().catch(() => ({ products: [], storageReady: false })),
     verifiedSearchDocuments(query, locale),

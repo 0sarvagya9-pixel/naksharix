@@ -9,6 +9,9 @@ export type PublicSearchEntry = {
   description: SearchText;
   category: "tool" | "report" | "product" | "article";
   keywords?: readonly string[];
+  // Only named interactive tools opt into access qualifiers. Price language
+  // requires the public tool to explicitly describe itself as free.
+  calculator?: { names: readonly string[]; free?: true };
 };
 
 export function readSearchQuery(value: string | string[] | undefined): string {
@@ -24,14 +27,18 @@ export function searchPublicEntries(entries: readonly PublicSearchEntry[], query
   const normalized = normalizeSearchTerm(readSearchQuery(query));
   const terms = normalized.split(/\s+/u).filter(Boolean);
   if (!terms.length) return [];
+  const calculatorName = normalized.replace(/^(?:(?:free|online) )+/u, "").replace(/(?: (?:for free|online))+$/u, "");
+  const hasAccessQualifier = calculatorName !== normalized;
   return entries.map((entry, index) => {
     const title = normalizeSearchTerm(entry.title[locale]);
     const allTitles = normalizeSearchTerm(Object.values(entry.title).join(" "));
     const haystack = normalizeSearchTerm([allTitles, ...Object.values(entry.description), ...(entry.keywords ?? [])].join(" "));
     const placed = verifiedPaths?.has(entry.href);
-    if (!placed && !terms.every(term => haystack.includes(term))) return null;
+    const namedCalculator = hasAccessQualifier && entry.calculator?.names.includes(calculatorName)
+      && (!terms.includes("free") || entry.calculator.free);
+    if (!placed && !namedCalculator && !terms.every(term => haystack.includes(term))) return null;
     const exactAlias = placed || entry.keywords?.some(term => normalizeSearchTerm(term) === normalized);
-    const score = (title === normalized ? 100 : exactAlias ? 50 : 0) + (title.startsWith(normalized) ? 30 : 0)
+    const score = (title === normalized ? 100 : namedCalculator ? 80 : exactAlias ? 50 : 0) + (title.startsWith(normalized) ? 30 : 0)
       + terms.reduce((sum, term) => sum + (title.includes(term) ? 5 : allTitles.includes(term) ? 3 : 1), 0);
     return { entry, score, index };
   }).filter((item): item is NonNullable<typeof item> => item !== null)

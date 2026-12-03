@@ -1,9 +1,10 @@
-import { blogPosts } from "@/lib/blog-content";
+import { blogPosts, chartTermExamples } from "@/lib/blog-content";
 import { growthPages } from "@/lib/growth-pages";
 import { indexableKundliGuideLanguages, kundliEducation, kundliGuidePath } from "@/lib/kundli-education";
 import { seasonalCopy } from "@/lib/seo-seasonal-copy";
 import { seasonalPaths } from "@/lib/seo-seasonal";
 import { panchangQuestions } from "@/lib/astrology/panchang-questions";
+import { kumbhScheduleAnswers } from "./kumbh-schedule";
 import { answerAnchor } from "./answer-anchor";
 import { normalizeSearchTerm } from "./public-search";
 
@@ -19,6 +20,9 @@ function collectPassages() {
     for (const { heading, paragraphs } of post.sections) {
       record("/blog/" + post.slug, "en", heading, paragraphs[0], "lib/blog-content.ts");
     }
+  }
+  for (const example of chartTermExamples) {
+    record("/blog/" + example.slug, "en", example.heading, example.answer, "lib/blog-content.ts");
   }
   for (const key of renderedGrowthGuideKeys) {
     const page = growthPages[key];
@@ -61,7 +65,16 @@ for (const entry of indexedPassages) {
 }
 
 export function searchAnswerPassages(query: string) {
-  return (byTerm.get(normalizeSearchTerm(query)) ?? []).map(passage => ({
+  const normalized = normalizeSearchTerm(query);
+  // Match a known chart concept only when the reader asks for an explanation.
+  // Plain names still use ordinary search, including the calculator entries.
+  const birthDateRequest = /^(lagna(?: rashi)?|ascendant|rising sign) by (?:birth date|date of birth)(?: alone)?$/u.exec(normalized);
+  const concept = birthDateRequest?.[1] ?? normalized.replace(/^(?:what (?:is|are)|explain|definition of|meaning of) (?:the )?/u, "")
+    .replace(/ (?:in english|meaning|definition|explained|explanation|(?:in )?(?:vedic )?astrology)$/u, "");
+  const example = concept !== normalized ? chartTermExamples.find(row => row.terms.includes(concept)) : undefined;
+  const heading = example ? normalizeSearchTerm(example.heading) : normalized;
+  const exact = (byTerm.get(normalized) ?? byTerm.get(heading) ?? []).map(passage => ({
     ...passage, href: passage.path + "#" + answerAnchor(passage.heading),
   }));
+  return [...exact, ...kumbhScheduleAnswers(query)];
 }
