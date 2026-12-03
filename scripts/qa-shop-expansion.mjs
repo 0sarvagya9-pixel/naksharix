@@ -8,7 +8,7 @@ import {fileURLToPath} from "node:url";
 import {renderMerchantFeed} from "../lib/shop/merchant-feed.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."),cache=new Map();
 function load(file){file=path.resolve(file);if(cache.has(file))return cache.get(file);assert.ok(file.startsWith(root+path.sep));const compiled=ts.transpileModule(fs.readFileSync(file,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;const m={exports:{}};cache.set(file,m.exports);new Function("require","module","exports",compiled)(name=>{const resolved=name.startsWith("@/")?path.join(root,name.slice(2)):path.resolve(path.dirname(file),name);return load(resolved.endsWith(".mjs")?resolved:resolved+".ts");},m,m.exports);return m.exports;}
-const {shopProducts,plannedShopProducts,shopCategories,isPublicShopProduct,isOrderableShopProduct,mergePlannedShopProducts,refreshPlannedReferenceGallery}=load(path.join(root,"lib/manual-catalogue.ts"));
+const {shopProducts,plannedShopProducts,shopCategories,isPublicShopProduct,isOrderableShopProduct,mergePlannedShopProducts,refreshPlannedReferenceGallery,earlierConceptImages}=load(path.join(root,"lib/manual-catalogue.ts"));
 const all=mergePlannedShopProducts(shopProducts);
 assert.equal(shopProducts.length,12);assert.equal(plannedShopProducts.length,100);assert.equal(all.length,112);
 assert.equal(new Set(all.map(p=>p.id)).size,112);assert.equal(new Set(all.map(p=>p.slug)).size,112);
@@ -47,14 +47,37 @@ const acceptedBaseline=[
 ];
 const assetUrls=new Set(assets.map(asset=>asset.url));
 assert.equal(assetUrls.size,assets.length,"Each gallery reference must use a distinct asset URL");
-for(const url of acceptedBaseline)assert.ok(assetUrls.has(url),"Previously accepted gallery reference missing: "+url);
+const legacyUrls=new Set(plannedShopProducts.flatMap(earlierConceptImages));
+for (const url of acceptedBaseline) {
+  assert.ok(assetUrls.has(url) || legacyUrls.has(url), "Previously accepted gallery reference missing: " + url);
+  assert.ok(fs.existsSync(path.join(root, "public", url)), "Missing legacy reference file: " + url);
+}
+const {acceptedConceptAssets}=load(path.join(root,"lib/shop/accepted-concept-assets.ts"));
+const imported=Object.entries(acceptedConceptAssets);
+assert.equal(imported.length,44);
+const masters=new Set();
+for(const [slug,records] of imported){
+  const product=plannedShopProducts.find(p=>p.slug===slug);
+  assert.ok(product,slug);
+  assert.equal(records.length,5);
+  assert.deepEqual(product.galleryImages.map(photo=>photo.url),records.map(asset=>asset.url));
+  for (const asset of records) {
+    assert.match(asset.masterSha256,/^[a-f0-9]{64}$/);
+    masters.add(asset.masterSha256);
+    const bytes=fs.readFileSync(path.join(root,"public",asset.url));
+    assert.equal(createHash("sha256").update(bytes).digest("hex"),asset.webpSha256);
+    const meta=await sharp(bytes).metadata();
+    assert.deepEqual([meta.format,meta.width,meta.height],["webp",1440,1440]);
+  }
+}
+assert.equal(masters.size,220);
 assert.ok(assets.length>=acceptedBaseline.length&&assets.length<=plannedShopProducts.length*5,"Gallery slot count outside approved bounds");
 const lava=plannedShopProducts.find(product=>product.slug==='nx-lava-stone-bracelet');
-assert.ok(lava);assert.ok(lava.galleryImages.length>=1&&lava.galleryImages.length<=5);assert.equal(lava.imageUrl,'/shop/concept-reference/lava-stone-bracelet/01-hero.jpg');
+assert.ok(lava);assert.ok(lava.galleryImages.length>=1&&lava.galleryImages.length<=5);assert.equal(lava.imageUrl,lava.galleryImages[0].url);
 const pyrite=plannedShopProducts.find(product=>product.slug==='nx-pyrite-bracelet');
 assert.ok(pyrite);assert.equal(pyrite.galleryImages.length,5);assert.equal(pyrite.imageUrl,pyrite.galleryImages[0].url);
 assert.ok(pyrite.galleryImages.every(image=>image.url.startsWith('/shop/concept-reference/pyrite-bracelet/')));
-const hashes=new Set();for(const asset of assets){const bytes=fs.readFileSync(path.join(root,"public",asset.url));const meta=await sharp(bytes).metadata();assert.equal(meta.format,"jpeg");assert.ok(meta.width>=800&&meta.height>=600,"Concept image too small: "+asset.url);hashes.add(createHash("sha256").update(bytes).digest("hex"));}
+const hashes=new Set();for(const asset of assets){const bytes=fs.readFileSync(path.join(root,"public",asset.url));const meta=await sharp(bytes).metadata();assert.equal(meta.format,asset.url.endsWith(".webp")?"webp":"jpeg");assert.ok(meta.width>=800&&meta.height>=600,"Concept image too small: "+asset.url);hashes.add(createHash("sha256").update(bytes).digest("hex"));}
 assert.equal(hashes.size,assets.length,"Distinct image bytes required");
 const conceptProduct=plannedShopProducts.find(p=>p.galleryImages.length>0);assert.ok(!isOrderableShopProduct({...conceptProduct,status:"active",unitPricePaise:12300,merchantListing:{confirmed:true,identifiers:"none"}}));
 assert.equal(renderMerchantFeed(plannedShopProducts,"https://www.naksharix.com",()=>null).count,0);
@@ -86,6 +109,11 @@ assert.ok(read("app/api/admin/shop-catalogue/route.ts").includes("isExpansionPro
  const previous={...seeded,galleryImages:seeded.galleryImages.slice(0,2)};
  assert.deepEqual(refreshPlannedReferenceGallery(previous).galleryImages,seeded.galleryImages);
  assert.notEqual(refreshPlannedReferenceGallery(previous).galleryImages,seeded.galleryImages);
+ const oldUrls=acceptedBaseline.filter(url=>url.startsWith("/shop/concept-reference/rose-quartz-bracelet/"));
+ const legacySaved={...seeded,imageUrl:oldUrls[0],galleryImages:oldUrls.map((url,index)=>({...seeded.galleryImages[index],url}))};
+ const ownerEdited={...legacySaved,galleryImages:legacySaved.galleryImages.map((photo,index)=>index===4?{...photo,alt:"Owner caption"}:photo)};
+ assert.deepEqual(refreshPlannedReferenceGallery(legacySaved).galleryImages,seeded.galleryImages);
+ assert.equal(refreshPlannedReferenceGallery(ownerEdited),ownerEdited);
  const custom={...blankDraft,imageUrl:"/shop/owner-photo.jpg"};
  const customGallery={...previous,galleryImages:[{...previous.galleryImages[0],alt:"Owner curated caption"}]};
  const licensed={...blankDraft,imageRights:"LICENSED",imageEvidenceUrl:"https://example.com/photo-license"};
