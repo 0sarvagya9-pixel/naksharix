@@ -42,7 +42,8 @@ assert.ok(orders.includes("product.unitPricePaise*item.quantity")&&
  orders.includes("shippingPaise:shipping.shippingPaise")&&orders.includes("taxPaise:shipping.taxPaise")&&orders.includes("totalPaise:shipping.totalPaise")&&orders.includes("expectedShippingQuoteKey!==quoteKey")&&
  orders.includes('env.SHOP_PAYMENTS_ENABLED==="true"'),
  "SERVER_PRICED_CHECKOUT_OR_DEFAULT_UNPAID_GUARD_LOST");
-assert.ok(read("components/shop-coming-soon-content.tsx").includes("Listed selling price")&&
+assert.ok(read("components/shop-coming-soon-content.tsx").includes("label.totalNote")&&
+ read("lib/shop/storefront-copy.ts").includes("Listed selling price · checkout shows your full payable total.")&&
  read("components/shop/cart-page-client.tsx").includes("{copy.totalINR}")&&
  read("components/shop/cart-page-client.tsx").includes("money(finalTotal)")&&
  read("components/shop/cart-page-client.tsx").includes("{copy.signInTitle}")&&

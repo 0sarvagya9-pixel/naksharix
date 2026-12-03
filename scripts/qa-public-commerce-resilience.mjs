@@ -76,13 +76,29 @@ assert.ok(read("app/page.tsx").includes("if (shop.storageReady) for (const produ
 assert.ok(read("app/cart/page.tsx").includes("catalogue.storageReady&&") &&
   read("app/cart/page.tsx").includes("Checkout temporarily unavailable"),
   "CART_CHECKOUT_MUST_FAIL_CLOSED");
-for (const page of ["app/shop/page.tsx", "app/shop/[slug]/page.tsx"]) {
-  assert.ok(read(page).includes("!catalogue.storageReady") &&
-    read(page).includes("temporarily unavailable"), "PUBLIC_SHOP_OUTAGE_PAGE_" + page);
+const storefrontCopy = read("lib/shop/storefront-copy.ts");
+for (const [page,heading,note] of [
+  ["app/shop/page.tsx","shopOutage","shopOutageNote"],
+  ["app/shop/[slug]/page.tsx","detailOutage","detailOutageNote"]
+]) {
+  const source=read(page);
+  const branch=source.split("if (!catalogue.storageReady) return")[1]?.split("</div>;")[0]??"";
+  assert.ok(branch.includes('role="alert"') && branch.includes("{copy."+heading+"}") &&
+    branch.includes("{copy."+note+"}") && !branch.includes("AddToCartButton") &&
+    storefrontCopy.includes('"'+heading+'"') && storefrontCopy.includes('"'+note+'"'),
+    "PUBLIC_SHOP_OUTAGE_PAGE_" + page);
 }
+assert.ok(storefrontCopy.includes("Shop temporarily unavailable") &&
+  storefrontCopy.includes("Product details temporarily unavailable") &&
+  storefrontCopy.includes("Ordering and checkout are paused for your protection") &&
+  storefrontCopy.includes("No order or payment will be taken until the catalogue is available."),
+  "LOCALIZED_SHOP_OUTAGE_MUST_KEEP_FAIL_CLOSED_DISCLOSURE");
 const product = read("app/shop/[slug]/page.tsx");
-assert.ok(product.includes("Product details and secure checkout") &&
-  product.includes("pay securely with Razorpay"), "PRODUCT_DETAIL_CHECKOUT_MESSAGING");
+assert.ok(product.includes("copy.secureDetails") && product.includes("copy.checkoutNote") &&
+  storefrontCopy.includes("Product details and secure checkout") &&
+  storefrontCopy.includes("pay securely with Razorpay") &&
+  product.includes("orderable?<") && product.includes("<AddToCartButton"),
+  "PRODUCT_DETAIL_CHECKOUT_MESSAGING");
 assert.ok(!product.includes("No automatic online checkout is active") &&
   !product.includes("Your order is an unpaid request"),
   "STALE_PRODUCT_DETAIL_PAYMENT_COPY");

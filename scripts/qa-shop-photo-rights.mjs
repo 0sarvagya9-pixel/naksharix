@@ -8,7 +8,7 @@ const admin=read("components/admin-shop-content.tsx");
 const shopAdminCopy=read("lib/shop/admin-copy.ts");
 const api=read("app/api/admin/shop-catalogue/route.ts");
 const model=read("lib/manual-catalogue.ts");
-for(const part of ["safeProductVisual(product)","ResilientShopPhoto", "Images are for reference", "product.imageRights", "product.imageEvidenceUrl"]) {
+for(const part of ["safeProductVisual(product)","ResilientShopPhoto", "label.referenceNote", "product.imageRights", "product.imageEvidenceUrl"]) {
   assert.ok(ui.includes(part),"SHOP_PHOTO_RENDER_GUARD_MISSING="+part);
 }
 for(const part of ["imageRights: z.enum", "imageEvidenceUrl: z.string().url()", "External product image requires documented image-use rights.", "evidence.protocol !== \"https:\""]) {
