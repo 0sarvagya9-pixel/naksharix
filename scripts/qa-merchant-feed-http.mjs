@@ -24,6 +24,16 @@ function productSchema(html, slug) {
  assert.ok(element, "Product JSON-LD missing from its actual page");
  return JSON.parse(element.innerHTML);
 }
+async function assertSitemapProducts(products) {
+ const response = await fetch(new URL("/sitemap.xml", base), {redirect:"manual", cache:"no-store", signal:AbortSignal.timeout(25000)});
+ assert.equal(response.status, 200);
+ const xml = htmlParser.parse(await response.text());
+ const paths = xml.querySelectorAll("loc").map(node => new URL(node.text).pathname);
+ assert.ok(paths.includes("/shop"), "Storefront remains discoverable");
+ assert.deepEqual(paths.filter(path => path.startsWith("/shop/")).sort(),
+   products.map(product => "/shop/" + encodeURIComponent(product.slug)).sort(), "Sitemap matches the currently indexable products");
+ checks++;
+}
 let original=null,stored=false;
 try{
  original=await prisma.shopCatalogueSnapshot.findUnique({where:{id:key}});
@@ -33,6 +43,7 @@ try{
  second.merchantListing = {confirmed:true, identifiers:"assigned", brand:"Synthetic Maker", mpn:"QA-5678"};
  await prisma.shopCatalogueSnapshot.upsert({where:{id:key},create:{id:key,products:[first,organic],version:1,updatedBy:"merchant-feed-ci-fixture"},update:{products:[first,organic],version:{increment:1},updatedBy:"merchant-feed-ci-fixture"}});
  stored=true;
+ await assertSitemapProducts([first, organic]);
  let feed=await readFeed();
  ok(feed.count===1&&feed.xml.includes("<g:id>merchant-qa-first</g:id>")&&feed.xml.includes("1234.00 INR"),"first actual saved catalogue");
  ok(!feed.xml.includes("merchant-qa-future")&&!feed.xml.includes("disposable-qa-proof")&&!feed.xml.includes("<g:shipping>"),"no future item/private evidence/shipping override");
@@ -59,6 +70,7 @@ try{
  ok(!Object.hasOwn(organicSchema, "brand"), "seller must never be inferred as the product manufacturer");
  ok(!feed.xml.includes(organic.id), "organic product without a Merchant listing stays out of the feed");
  await prisma.shopCatalogueSnapshot.update({where:{id:key},data:{products:[first,second],version:{increment:1}}});
+ await assertSitemapProducts([first, second]);
  feed=await readFeed();
  ok(feed.count===2&&feed.xml.includes("<g:id>merchant-qa-future</g:id>")&&feed.xml.includes("5678.00 INR"),"future saved product automatically appears");
  const page=await fetch(new URL("/shop/merchant-qa-future",base),{redirect:"manual",signal:AbortSignal.timeout(25000)});
@@ -69,7 +81,9 @@ try{
    "confirmed product brand and store seller are retained independently");
  ok(feed.xml.includes("<g:brand>Synthetic Maker</g:brand>"), "feed uses the same confirmed brand");
  ok(body.includes("In stock")&&body.includes("5678.00")&&body.includes("https://schema.org/InStock"),"landing content / actual feed price and availability schema");
- await prisma.shopCatalogueSnapshot.update({where:{id:key},data:{products:[{...first,status:"inactive",merchantListing:undefined},{...second,unitPricePaise:678900}],version:{increment:1}}});
+ const unpriced = {...organic, unitPricePaise:null};
+ await prisma.shopCatalogueSnapshot.update({where:{id:key},data:{products:[{...first,status:"inactive",merchantListing:undefined},{...second,unitPricePaise:678900},unpriced],version:{increment:1}}});
+ await assertSitemapProducts([second]);
  feed=await readFeed();
  ok(feed.count===1&&!feed.xml.includes("merchant-qa-first")&&feed.xml.includes("6789.00 INR")&&!feed.xml.includes("5678.00 INR"),"deactivated product removed and price automatically updated");
  console.log("MERCHANT_FEED_DB_HTTP_QA=PASS;ASSERTIONS="+checks+";SYNTHETIC_ONLY=YES");

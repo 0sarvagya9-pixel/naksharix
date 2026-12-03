@@ -25,6 +25,22 @@ const { shopProducts } = load(path.join(root, "lib/manual-catalogue.ts"));
 const entries = publicSearchCatalogue(shopProducts);
 let checks = 0;
 function test(name, action) { action(); checks++; console.log("PASS", name); }
+const { moonPhaseAnswers } = load(path.join(root, "lib/search/moon-phase-answers.ts"));
+const { moonPhaseLabels } = load(path.join(root, "lib/search/moon-phase-labels.ts"));
+test("Moon phase names resolve within their own locale and publication scope", () => {
+  for (const [locale, names] of Object.entries(moonPhaseLabels)) {
+    for (const [phase, label] of Object.entries(names)) {
+      const guide = moonPhaseAnswers(label, locale, true);
+      assert.equal(guide.length, 1, locale + " / " + phase);
+      assert.ok(guide[0].href.includes("festival-calendar#answer-"));
+      assert.equal(guide[0].locale, locale === "hi" ? "hi" : "en");
+      assert.equal(moonPhaseAnswers(label, locale, false).length, ["en", "hi"].includes(locale) ? 1 : 0);
+    }
+  }
+  for (const locale of ["tcy", "kfa", "grt", "trp"]) assert.deepEqual(moonPhaseAnswers("full moon", locale, true), []);
+  assert.deepEqual(moonPhaseAnswers("full moon hotel", "en", true), []);
+  assert.deepEqual(moonPhaseAnswers(moonPhaseLabels.fr.full, "hi", true), []);
+});
 test("empty/duplicate/bounded query handling", () => {
   assert.equal(readSearchQuery(undefined), "");
   assert.equal(readSearchQuery(["  kundli  ", "unrelated"]), "kundli");
@@ -153,5 +169,30 @@ test("every retained multilingual sign lookup reaches its real sign in the catal
     }
   }
   assert.equal(zodiacSearchPath("unlisted sign", "en", true), undefined);
+});
+const { searchAnswerPassages } = load(path.join(root, "lib/search/answer-passages.ts"));
+const { chartTermExamples } = load(path.join(root, "lib/blog-content.ts"));
+const { answerAnchor } = load(path.join(root, "lib/search/answer-anchor.ts"));
+test("qualified chart definitions lead to the same worked example shown in the guide", () => {
+  for (const example of chartTermExamples) {
+    for (const term of example.terms) {
+      const [first] = searchAnswerPassages("Explain the " + term);
+      assert.equal(first?.href, "/blog/" + example.slug + "#" + answerAnchor(example.heading));
+      assert.equal(first.answer, example.answer);
+    }
+    assert.ok(fs.existsSync(path.join(root, "app", example.link.href, "page.tsx")));
+  }
+  const [dateOnly] = searchAnswerPassages("Ascendant by birth date alone");
+  assert.ok(dateOnly.answer.includes("local birth time and birthplace"));
+  for (const unrelated of ["weather by birth date", "vimshottari by birth date", "explain the weather", "moon sign calculator", "vimshottari dasha for sale"]) {
+    assert.equal(searchAnswerPassages(unrelated).length, 0);
+  }
+});
+test("daily and weekly sign searches reach the requested zodiac sign", () => {
+  for (const { slug, name } of load(path.join(root, "lib/zodiac.ts")).zodiacSigns) {
+    for (const query of [`daily horoscope for ${name}`, `${name} this week`]) {
+      assert.equal(searchPublicEntries(entries, query, "en")[0]?.href, "/horoscope/" + slug);
+    }
+  }
 });
 console.log("PUBLIC_SEARCH_CONTRACT=" + JSON.stringify({ checks, indexedPublicEntries: entries.length, externalRequests: 0 }));

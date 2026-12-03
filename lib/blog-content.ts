@@ -631,6 +631,24 @@ export const blogPosts = [
   }
 ] as const satisfies readonly EditorialPost[];
 
+// Worked examples shared by the article and its on-site definition search.
+export const chartTermExamples = [
+  {
+    slug: "lagna-vs-rashi",
+    terms: ["lagna", "ascendant", "rising sign", "lagna rashi", "lagna and rashi", "rashi and lagna", "janma rashi", "moon sign"],
+    heading: "Reading the ascendant and Moon sign in one chart",
+    answer: "Lagna means ascendant in English. If Libra was rising in the east when a child was born and the Moon was in Taurus, the chart would show Libra Lagna and Taurus Janma Rashi. The birth date alone cannot establish which sign was rising. Use the local birth time and birthplace as well.",
+    link: { href: "/kundli", label: "Find both signs in a birth chart" },
+  },
+  {
+    slug: "vimshottari-dasha-timeline",
+    terms: ["vimshottari", "vimshottari dasha"],
+    heading: "Reading a Vimshottari Dasha date",
+    answer: "In Vedic astrology, Vimshottari Dasha divides a 120-year cycle into nine major planetary periods. On a timeline, a row labelled Venus–Moon means the Moon subperiod within the Venus major period. Find the row containing the date you want to look up and read its two labels in that order.",
+    link: { href: "/free-calculators/dasha-calculator", label: "Explore the major periods and subperiods in the Dasha calculator" },
+  },
+];
+
 export const blogCategories = [
   {
     "slug": "horoscope",

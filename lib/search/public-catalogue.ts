@@ -105,7 +105,9 @@ export function publicSearchCatalogue(products: readonly ShopProduct[], now: Dat
     ...zodiacSigns.map(({ slug, name }) => ({
       href: `/horoscope/${slug}`, category: "article" as const,
       title: text(`${name} horoscope`, `${zodiacHomeCopy.hi.signs[slug]} राशिफल`, `${zodiacHomeCopy.hinglish.signs[slug]} rashifal`),
-      description: text("Read the horoscope for this sign.", "इस राशि का राशिफल पढ़ें।", "Is rashi ka rashifal padhein."),
+      description: text(`Read the daily horoscope for ${name} and explore this week’s theme.`,
+        `${zodiacHomeCopy.hi.signs[slug]} राशि का दैनिक राशिफल और इस सप्ताह का विषय पढ़ें।`,
+        `${zodiacHomeCopy.hinglish.signs[slug]} rashi ka daily rashifal aur is hafte ki theme padhein.`),
     })),
     ...manualReports.map(report => ({ entityId:canonicalEntityId("report",report.slug), href: `/reports/${report.slug}`, title: report.name, description: report.description, category: "report" as const, keywords: [report.category, report.slug] })),
     ...products.filter(product => product && product.status === "active" && typeof product.slug === "string"

@@ -1,3 +1,4 @@
+import { verifyMoonPhaseSearch } from "../../scripts/seo/qa_moon_phase_http.mjs";
 import { expect, test, type Page } from "@playwright/test";
 
 test.skip(process.env.GLOBAL_LANGUAGE_PREVIEW!=="true","Separate draft-preview server required");
@@ -212,3 +213,10 @@ for (const slug of ["kundli-matching-score", "tarot-reflection"]) {
   await expect(page.locator("article > section > h2")).toHaveCount(4);
  });
 }
+
+
+test("Each attested Moon phase label reaches its published calendar explanation", async ({}, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium-desktop", "The server response is shared by all browser engines");
+  test.setTimeout(240_000);
+  await verifyMoonPhaseSearch(process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3011", true);
+});

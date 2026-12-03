@@ -1,3 +1,4 @@
+import { verifyMoonPhaseSearch } from "./seo/qa_moon_phase_http.mjs";
 import assert from "node:assert/strict";
 
 const base = (process.env.PLAYWRIGHT_BASE_URL || process.env.NEXT_PUBLIC_APP_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
@@ -240,6 +241,32 @@ for (const [path,topic,english,hindi,links] of [
     assert.ok([...html.matchAll(/<link\b[^>]*\brel="canonical"[^>]*>/gi)].map(m=>m[0]).some(tag=>hrefMatches(tag,path)),"Guide canonical "+path);
   }
 }
+// Exercise the first visible search card and its destination in the built site.
+const searchJourneys = [
+  { query: "Explain the rising sign", page: "/blog/lagna-vs-rashi", anchor: "answer-reading-the-ascendant-and-moon-sign-in-one-chart", next: "/kundli" },
+  { query: "Definition of Vimshottari", page: "/blog/vimshottari-dasha-timeline", anchor: "answer-reading-a-vimshottari-dasha-date", next: "/free-calculators/dasha-calculator" },
+  { query: "Daily horoscope for Aries", page: "/horoscope/aries", next: "/horoscope/aries/today" },
+];
+for (const journey of searchJourneys) {
+  const response = await fetch(base + "/search?" + new URLSearchParams({ q: journey.query }));
+  assert.equal(response.status, 200);
+  const search = stripMarkup(await response.text());
+  const results = search.match(/<div\b[^>]*\bdata-search-results(?:="[^"]*")?[^>]*>([\s\S]*)/i);
+  const first = results?.[1].match(/<a\b[^>]*\bhref="([^"]+)"/i)?.[1];
+  assert.equal(first, journey.page + (journey.anchor ? "#" + journey.anchor : ""));
+  const destination = await fetch(base + journey.page);
+  assert.equal(destination.status, 200);
+  const document = stripMarkup(await destination.text());
+  if (journey.anchor) assert.ok(document.includes('id="' + journey.anchor + '"'));
+  assert.ok(document.includes('href="' + journey.next + '"'));
+  assert.equal((await fetch(base + journey.next)).status, 200);
+}
+console.log("SEMANTIC_SEARCH_HTTP=PASS;FIRST_CARDS=3;EDITORIAL_ANCHORS=2;FOLLOW_ON_ROUTES=3");
+
 const guideDirectory=await(await fetch(base+"/llms.txt")).text();
 assert.ok(guideDirectory.includes("https://www.naksharix.com/weekly-love-horoscope")&&guideDirectory.includes("https://www.naksharix.com/free-calculators/name-number-calculator"));
 console.log("QUERY_LED_PUBLIC_GUIDES_HTTP=PASS;2_EXISTING_ROUTES;EN_HI_VISIBLE;CANONICAL;PUBLIC_TOOL_LINKS");
+
+if (["localhost", "127.0.0.1", "[::1]"].includes(new URL(base).hostname)) {
+  await verifyMoonPhaseSearch(base, draftGuidePreview);
+}

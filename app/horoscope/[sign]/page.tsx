@@ -91,6 +91,11 @@ export default async function ZodiacDetailPage({ params }: PageProps) {
               <div className="nx-horo-card-copy">
                 <h2>{title}</h2>
                 <p>{text}</p>
+                {title === "Daily Insight" && (
+                  <Link href={`/horoscope/${sign.slug}/today`} className="mt-2 inline-block font-semibold underline underline-offset-4">
+                    Read today’s {sign.name} horoscope
+                  </Link>
+                )}
               </div>
             </article>
           ))}
