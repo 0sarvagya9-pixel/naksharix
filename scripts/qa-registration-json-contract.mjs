@@ -174,6 +174,7 @@ try {
   await test("actual middleware routes both legacy page forms to the same verified signup", async () => {
     modules["@/lib/kundli-guide-routes"] = load("lib/kundli-guide-routes.ts");
     modules["@/lib/localization/preview-availability"] = load("lib/localization/preview-availability.ts");
+    modules["@/lib/business-integrations/white-label/host-binding"] = load("lib/business-integrations/white-label/host-binding.ts");
     const { middleware } = load("middleware.ts");
     const { NextRequest } = modules["next/server"];
     for (const pathname of ["/astrologer/onboarding", "/astrologer/onboarding/"]) {

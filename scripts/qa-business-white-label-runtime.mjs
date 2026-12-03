@@ -73,7 +73,7 @@ try{
  const { middleware } = require("@/middleware");
  const { NextRequest } = require("next/server");
  const host = "proof.example.com";
- const publication = async (authority = host) => site.GET(new Request("https://" + authority + "/", { headers: { host: authority } }));
+ const publication = async (authority = host) => site.GET(new Request("https://" + authority + "/", { headers: { "x-naksharix-public-site": authority } }));
  await scenario("custom-host-publishes-only-the-explicit-approved-profile", async () => {
    assert.equal((await publication()).status, 404);
    process.env.B2B_WHITE_LABEL_PUBLIC_HOSTS = host + "=" + b.brand.id;
@@ -91,7 +91,7 @@ try{
    assert.ok(!html.includes(a.brand.licenceReference));
    assert.equal((await publication("naksharix.com")).status, 404);
    const request = (path, method = "GET") => new NextRequest("https://" + host + path, { method, headers: { host } });
-   assert.equal(new URL(middleware(request("/")).headers.get("x-middleware-rewrite")).pathname, "/api/partner-site");
+   assert.equal(middleware(request("/")).headers.get("x-middleware-request-x-naksharix-public-site"), host);
    for (const path of ["/dashboard", "/api/auth/session", "/shop", "/_next/image"]) assert.equal(middleware(request(path)).status, 404);
    assert.equal(middleware(request("/", "POST")).status, 404);
  });

@@ -67,15 +67,21 @@ function hasValidCsrf(request: NextRequest) {
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (pathname === "/api/partner-site" || pathname === "/api/partner-site/") {
+    return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+  }
   const binding = publicBrandBinding(request.headers.get("host"));
   if (binding) {
     if (pathname !== "/" || !binding.profileId || !["GET", "HEAD"].includes(request.method)) {
       return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
     }
-    const destination = request.nextUrl.clone();
-    destination.pathname = "/api/partner-site";
-    destination.search = "";
-    return NextResponse.rewrite(destination);
+    // The app's relative beforeFiles rewrite consumes this server-set header.
+    return NextResponse.next({ request: { headers: new Headers({ "x-naksharix-public-site": binding.hostname }) } });
+  }
+  if (pathname === "/" && request.headers.has("x-naksharix-public-site")) {
+    const headers = new Headers(request.headers);
+    headers.delete("x-naksharix-public-site");
+    return NextResponse.next({ request: { headers } });
   }
 
   // These Hindi editorial article routes currently exist only in the regional preview.
@@ -132,6 +138,7 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/",
     "/api/:path*",
     "/ai-membership/:path*",
     "/expert-services/:path*",

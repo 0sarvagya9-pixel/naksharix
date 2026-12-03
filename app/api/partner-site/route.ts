@@ -16,7 +16,7 @@ const headers = {
 };
 
 export async function GET(request: Request) {
-  const binding = publicBrandBinding(request.headers.get("host"));
+  const binding = publicBrandBinding(request.headers.get("x-naksharix-public-site"));
   const unavailable = (status = 404) => new Response(null, { status, headers });
   if (!binding?.profileId || !r31Enabled()) return unavailable();
   const now = new Date();
