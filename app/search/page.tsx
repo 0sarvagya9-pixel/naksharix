@@ -10,6 +10,7 @@ import sitemap from "@/app/sitemap";
 import { publishedSearchEntries, verifiedSearchDocuments } from "@/lib/search/verified-placements";
 import { getShopCatalogue } from "@/lib/shop/catalogue-store";
 import { publicSearchCatalogue, publicSearchTools } from "@/lib/search/public-catalogue";
+import { resolveCoreLanguagePreview } from "@/lib/localization/preview";
 import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
 import { moonPhaseAnswers } from "@/lib/search/moon-phase-answers";
 import { festivalAnswers } from "@/lib/search/festival-answers";
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const [params, cookieStore, requestHeaders] = await Promise.all([searchParams, cookies(), headers()]);
-  const { active: locale, suggested } = resolveRegionalLanguage({
+  const { active: locale, suggested, hasPreference } = resolveRegionalLanguage({
     saved: cookieStore.get("naksharix-language")?.value,
     acceptLanguage: requestHeaders.get("accept-language"),
     country: requestHeaders.get("x-vercel-ip-country"),
@@ -36,12 +37,17 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const copy = searchCopy[locale];
   const query = readSearchQuery(params.q);
   const previewEnabled = languagePreviewEnabled();
+  const { preview } = resolveCoreLanguagePreview({
+    enabled: previewEnabled, dedicated: false, hasPreference, suggested,
+    savedPreview: cookieStore.get("naksharix-preview-language")?.value,
+  });
+  const searchLanguage = preview?.code ?? suggested;
   const localAnswers = [...searchAnswerPassages(query), ...matchingInputAnswers(query, locale),
-    ...moonPhaseAnswers(query, suggested, previewEnabled), ...festivalAnswers(query, suggested, previewEnabled)];
+    ...moonPhaseAnswers(query, searchLanguage, previewEnabled), ...festivalAnswers(query, searchLanguage, previewEnabled)];
   const [catalogue, placements, translated] = query ? await Promise.all([
     getShopCatalogue().catch(() => ({ products: [], storageReady: false })),
     verifiedSearchDocuments(query, locale),
-    localAnswers.length ? null : translatedSearchPreview(query, suggested),
+    localAnswers.length ? null : translatedSearchPreview(query, searchLanguage),
   ]) : [null, [], null];
   const entries = query ? await publishedSearchEntries(
     publicSearchCatalogue(catalogue?.storageReady ? catalogue.products : []), placements,
@@ -50,7 +56,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const placedPaths = new Set(placements.map(row => row.path));
   const observedPath = measuredNavigationPath(query);
   if (observedPath) placedPaths.add(observedPath);
-  const zodiacPath = zodiacSearchPath(query, suggested, languagePreviewEnabled());
+  const zodiacPath = zodiacSearchPath(query, searchLanguage, previewEnabled);
   if (zodiacPath) placedPaths.add(zodiacPath);
   if (translated?.cataloguePath) placedPaths.add(translated.cataloguePath);
   const passages = localAnswers.length ? localAnswers : translated?.answers ?? [];
