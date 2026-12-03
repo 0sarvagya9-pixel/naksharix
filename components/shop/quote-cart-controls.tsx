@@ -54,7 +54,8 @@ export function clearConfirmedCart(fingerprint:string,intent:string):Promise<boo
  });
 }
 type CartResult="idle"|"added"|"limit"|"full"|"unavailable";
-export function AddToCartButton({productId}:{productId:string}){
+export function AddToCartButton({productId,compact=false,allowQuantity=false}:{productId:string;compact?:boolean;allowQuantity?:boolean}){
+  const [quantity,setQuantity]=useState(1);
   const [result,setResult]=useState<CartResult>("idle");
   const router=useRouter();
   const {apiLocale,preview}=useLanguage(),copy=checkoutDisplayCopy(apiLocale,preview?.code,preview?.reviewedCheckoutCopy);
@@ -62,9 +63,11 @@ export function AddToCartButton({productId}:{productId:string}){
     const list=readCart();
     const index=list.findIndex(line=>line.productId===productId);
     if(index>=0&&list[index].quantity>=10){setResult("limit");siteNotice.warning(copy.limitMessage,copy.limitTitle);return}
+    const amount=allowQuantity?quantity:1;
+    if(index>=0&&list[index].quantity+amount>10){setResult("limit");siteNotice.warning(copy.limitMessage,copy.limitTitle);return}
     if(index<0&&list.length>=20){setResult("full");siteNotice.warning(copy.fullMessage,copy.fullTitle);return}
-    if(index>=0)list[index]={...list[index],quantity:list[index].quantity+1};
-    else list.push({productId,quantity:1});
+    if(index>=0)list[index]={...list[index],quantity:list[index].quantity+amount};
+    else list.push({productId,quantity:amount});
     try{
       writeCart(list);
       setResult("added");
@@ -76,7 +79,9 @@ export function AddToCartButton({productId}:{productId:string}){
     }
   }
   const message=result==="limit"?copy.limitMessage:result==="full"?copy.fullMessage:result==="unavailable"?copy.cartStorage:null;
+  if(compact)return <div className="w-full"><button type="button" aria-label={copy.add} onClick={()=>add(false)} className="nx-shop-press flex min-h-10 w-full items-center justify-center gap-1 rounded-lg bg-[#822c40] px-1.5 text-xs font-bold text-white hover:bg-[#671f31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d39942]"><ShoppingCart className="h-3.5 w-3.5 shrink-0"/><span>{result==="added"?copy.added:copy.add}</span></button>{message?<p role="status" className="mt-1 text-xs text-[#7d3445]">{message}</p>:null}</div>;
   return <div className="w-full space-y-2">
+    {allowQuantity?<label className="flex items-center gap-3 text-sm font-semibold">{copy.quantity}<select aria-label={copy.quantity} className="h-10 min-w-16 rounded-lg border bg-white px-2" value={quantity} onChange={event=>setQuantity(Number(event.target.value))}>{Array.from({length:10},(_,i)=><option key={i+1} value={i+1}>{i+1}</option>)}</select></label>:null}
     <div className="flex w-full flex-wrap gap-2">
       <button type="button" onClick={()=>add(false)} aria-label={copy.add}
         className="inline-flex min-h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-[#822c40] px-4 py-3 font-bold text-white transition hover:bg-[#671f31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d39942]">

@@ -172,6 +172,24 @@ def read_regional(directory, code, source_sha, grant, units):
         entries[uid] = {**row, "origin":"SOURCE_ATTESTED_REGIONAL_LEXICAL_DRAFT"}
     return entries, packet
 
+def editorial_additions(directory, code, source_sha, grant, units, covered):
+    packet = mt.read(directory / (code + ".json"))
+    require(packet.get("schemaVersion") == 1 and packet.get("locale") == code
+            and packet.get("corpusSha256") == source_sha and packet.get("releaseAuthorized") is False
+            and packet.get("nativeReviewPassed") == 0 and packet.get("provenance"), "Invalid editorial evidence")
+    entries = packet["entries"]
+    require(set(entries) <= grant and not (entries.keys() & covered), "Editor would replace a selected draft")
+    for uid, row in entries.items():
+        unit = units[uid]
+        evidence = row.get("sourceEvidence", {})
+        require(row.get("sourceSha256") == unit["sourceSha256"] and evidence.get("english") == unit["source"]
+                and evidence.get("sourceRef") in [unit["sourceRef"], *unit.get("sourceRefs", [])]
+                and row.get("reviewStatus") == "DRAFT_NATIVE_REVIEW_REQUIRED"
+                and row.get("origin") == "SOURCE_BOUND_EDITORIAL_DRAFT"
+                and mt.valid(unit, row["text"], code) is None, "Invalid source-bound editorial entry " + uid)
+    return entries, packet
+
+
 def export(args):
     wave, baseline = args.wave, args.baseline
     plan = mt.read(args.plan)
@@ -192,6 +210,8 @@ def export(args):
     require(args.partial or set(by_name) == planned.keys(), "Incomplete worker artifacts")
     by_code = {planned[name][1]:(planned[name][0], meta) for name, meta in by_name.items()}
     regional = {p.stem for p in args.regional.glob("*.json")} if args.regional else set()
+    editorial = {p.stem for p in args.editorial_missing.glob("*.json")} if args.editorial_missing else set()
+    require(editorial <= by_code.keys(), "Editorial result must follow its scoped worker")
     blocked = {item["code"] for item in plan["modelSupportBlocked"]}
     require(regional <= blocked and regional.isdisjoint(by_code), "Unexpected independent lexical target")
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -211,6 +231,7 @@ def export(args):
             identities = semantic.entity_groups(units)
             country_names, cldr = semantic.territories(corpus["targetLocales"])
             explicit = semantic.load_decisions(args.semantic, source_sha)
+            astronomy = semantic.astronomical_catalogues(args.astronomical_catalogues)
             worker_sha = mt.sha_text(json.dumps(sorted(corpus["units"], key=mt.priority), ensure_ascii=False, separators=(",",":")))
             grants = read_grant(wave, grant_meta, head, run, corpus)
             summary_bytes = before.read("evidence/coverage.json")
@@ -222,7 +243,9 @@ def export(args):
                        "scheduledShards":len(planned), "returnedShards":len(by_name),
                        "outstandingShards":sorted(set(planned)-by_name.keys()), "workers":[]}
             total_model = total_authored = total_lexical = total_semantic_repairs = total_semantic_holds = 0
+            total_editorial = 0
             correction_origins=Counter()
+            astronomical_rows = astronomical_retained = 0
             with zipfile.ZipFile(temp, "w", zipfile.ZIP_DEFLATED, compresslevel=5) as result:
                 def put(name, data):
                     hashes[name] = digest(data)
@@ -265,6 +288,20 @@ def export(args):
                         rows[code]["semanticHolds"] = len(held)
                         rows[code]["sourceBoundModelRepairs"] = len(corrected)
                         rows[code]["sourceAttestedModelRepairs"] = sum(row["origin"] == "SOURCE_ATTESTED_MODEL_CORRECTION" for row in corrected.values())
+                        attested = semantic.astronomical_additions(code, units, identities, grants[code], pack["entries"],
+                                                                  additions, returned[code]["entries"], rejected, astronomy, validate)
+                        additions.update(attested)
+                        retained = sum(row["reviewStatus"] == "RETAINED_DISPLAY_TERM" for row in attested.values())
+                        astronomical_rows += len(attested)
+                        astronomical_retained += retained
+                        rows[code]["astronomicalDisplayAdded"] = len(attested)
+                        rows[code]["astronomicalRetainedAdded"] = retained
+                    if code in editorial:
+                        authored, proof = editorial_additions(args.editorial_missing, code, source_sha, grants[code], units, additions.keys())
+                        additions.update(authored)
+                        put(f"evidence/editorial-missing/{code}.json", encode(proof))
+                        rows[code]["sourceBoundEditorialMissingAdded"] = len(authored)
+                        total_editorial += len(authored)
                     if code == "hinglish" and args.hinglish:
                         additions, proof = read_hinglish(args.hinglish, source_sha, grants[code], units)
                         put("evidence/hinglish-retained-terms.json", encode(proof))
@@ -291,9 +328,13 @@ def export(args):
                 summary.update({"protectedModelDraftsAdded":total_model, "sourceBoundHinglishAdded":total_authored, "sourceAttestedRegionalAdded":total_lexical})
                 reviews.update({"modelDraftsAdded":total_model, "authoredHinglishAdded":total_authored, "sourceAttestedRegionalAdded":total_lexical})
                 for record in [summary, reviews]:
-                    record.update({"sourceBoundModelRepairs":total_semantic_repairs, "sourceAttestedModelRepairs":correction_origins["SOURCE_ATTESTED_MODEL_CORRECTION"],
-                                   "modelCorrectionOrigins":dict(correction_origins), "semanticHolds":total_semantic_holds})
+                    record.update({"sourceBoundEditorialMissingAdded":total_editorial, "sourceBoundModelRepairs":total_semantic_repairs, "sourceAttestedModelRepairs":correction_origins["SOURCE_ATTESTED_MODEL_CORRECTION"],
+                                   "modelCorrectionOrigins":dict(correction_origins), "semanticHolds":total_semantic_holds,
+                                   "astronomicalDisplayAdded":astronomical_rows, "astronomicalRetainedAdded":astronomical_retained})
                 if args.semantic: put("evidence/semantic-decisions.json", args.semantic.read_bytes())
+                if args.astronomical_catalogues:
+                    for name in ["kstars-planets.json","stellarium-planets.json"]:
+                        put("evidence/astronomy/"+name, (args.astronomical_catalogues / name).read_bytes())
                 put("evidence/protected-wave.json", encode(reviews))
                 put("evidence/coverage.json", encode(summary))
                 result.writestr(zipfile.ZipInfo("SHA256SUMS.txt"), "".join(f"{sha}  {name}\n" for name,sha in hashes.items()), compress_type=zipfile.ZIP_DEFLATED, compresslevel=5)
@@ -306,7 +347,8 @@ def export(args):
             path.unlink(missing_ok=True)
     print(json.dumps({"archive":str(args.output), "sha256":mt.sha_file(args.output), "returnedShards":len(by_name),
                       "scheduledShards":len(planned), "modelAdditions":total_model, "authoredHinglish":total_authored, "regionalLexical":total_lexical, "semanticHolds":total_semantic_holds, "sourceBoundModelRepairs":total_semantic_repairs, "correctionOrigins":dict(correction_origins),
-                      "selected":summary["draftEntries"], "missing":summary["missing"], "conflicts":summary["conflicts"]}))
+                      "astronomicalDisplayAdded":astronomical_rows,"astronomicalRetainedAdded":astronomical_retained,
+                      "sourceBoundEditorialMissingAdded":total_editorial, "selected":summary["draftEntries"], "missing":summary["missing"], "conflicts":summary["conflicts"]}))
 
 
 if __name__ == "__main__":
@@ -316,6 +358,8 @@ if __name__ == "__main__":
     parser.add_argument("--head", required=True)
     parser.add_argument("--run", type=int, required=True)
     parser.add_argument("--hinglish", type=Path)
+    parser.add_argument("--astronomical-catalogues", type=Path, help="Independent, blob-bound astronomical translation references.")
+    parser.add_argument("--editorial-missing", type=Path, help="Source-bound editorial drafts for still-missing IDs after their worker returned.")
     parser.add_argument("--semantic", type=Path, help="Exact source and candidate-hash-bound editor decisions.")
     parser.add_argument("--regional", type=Path, help="Independent source-attributed entries for model-unsupported targets.")
     parser.add_argument("--partial", action="store_true", help="Allow a development checkpoint while workers are outstanding.")

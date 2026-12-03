@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import { BriefcaseBusiness, CalendarDays, CircleHelp, Flame, Hash, Heart, LayoutGrid, Loader2, Minus, Paperclip, ScrollText, Send, ShieldCheck, Trash2, X } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { secureFetch } from "@/lib/security/csrf";
-import { aiChatFailure, aiChatNoticeText, type AiChatNotice } from "@/lib/ai/chat-customer-copy";
+import { aiChatFailure, aiChatNoticeMessage, type AiChatNotice } from "@/lib/ai/chat-customer-copy";
 import { resolveAiWidgetDraft } from "@/lib/ai/widget-preview-copy";
 import { AstroWaveMotion } from "./astro-wave-motion";
 import styles from "./ask-ai-astro-widget.module.css";
@@ -92,6 +92,7 @@ export function AskAiAstroWidget() {
   const rootRef = useRef<HTMLDivElement>(null);
   const attachmentVersion = useRef(0);
   const loading = pending !== null;
+  const noticeMessage = notice ? aiChatNoticeMessage(notice,locale,preview?.code,previewEnabled,preview?.privateChatNotices) : undefined;
 
   // Keep the conversation in this tab's root layout, not in browser storage.
   // Do not automatically retrieve or disclose a saved birth profile.
@@ -310,13 +311,13 @@ export function AskAiAstroWidget() {
               <input ref={fileRef} type="file" accept=".txt,text/plain" onChange={selectAttachment} className={styles.fileInput} tabIndex={-1} aria-label={labels.attach} />
               <button type="button" className={styles.attach} aria-label={labels.attach} title={labels.attach} onClick={() => fileRef.current?.click()} disabled={loading}><Paperclip size={19} aria-hidden="true" /></button>
               {/* Explicit bg- marker opts out of the legacy global white-input override. */}
-              <textarea className={styles.composerInput + " bg-astro-composer"} ref={inputRef} aria-label={labels.placeholder} placeholder={labels.placeholder} value={input} maxLength={2000} rows={1} disabled={loading} onKeyDown={keyDown} onChange={event => { setInput(event.target.value); setNotice(null); setAttachmentError(null); }} />
+              <textarea dir="auto" className={styles.composerInput + " bg-astro-composer"} ref={inputRef} aria-label={labels.placeholder} placeholder={labels.placeholder} value={input} maxLength={2000} rows={1} disabled={loading} onKeyDown={keyDown} onChange={event => { setInput(event.target.value); setNotice(null); setAttachmentError(null); }} />
               <button className={styles.send} type="submit" aria-label={labels.send} aria-describedby="nx-astro-processing" disabled={loading || availability !== "ready" || !input.trim()}>{loading ? <Loader2 size={19} aria-hidden="true" /> : <Send size={19} aria-hidden="true" />}</button>
             </div>
             <p className={styles.processingNotice} id="nx-astro-processing">{labels.processing}</p>
-            {preview?<p className={styles.processingNotice}>Free preview response language: <span lang={preview.code} dir={preview.direction}>{preview.nativeName}</span>. Model language quality is not independently verified.</p>:null}
+            {preview?<p lang="en" dir="ltr" className={styles.processingNotice}>Free preview response language: <span lang={preview.code} dir={preview.direction}>{preview.nativeName}</span>. Model language quality is not independently verified.</p>:null}
             {attachmentError && <p role="alert" className={styles.error}>{labels[attachmentError]}</p>}
-            {notice && <p role="alert" className={styles.error}>{aiChatNoticeText(notice, locale, preview?.code, previewEnabled)}</p>}
+            {noticeMessage && <p role="alert" lang={noticeMessage.lang} dir="auto" className={styles.error}>{noticeMessage.text}</p>}
             <div className={styles.footer}><ShieldCheck size={15} aria-hidden="true" /><span>{labels.safety} <Link href="/privacy-policy">{labels.privacy}</Link> · <Link href="/ai-astrologer">{labels.full}</Link></span></div>
           </form>
         </section>

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { kundliGuideLanguages, isIndexableKundliGuideLanguage } from "@/lib/kundli-guide-routes";
 import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
 
+import { publicBrandBinding } from "@/lib/business-integrations/white-label/host-binding";
+
 const protectedPrefixes = ["/ai-membership","/expert-services","/learn/paid-course","/digital-packages","/business-workspace","/dashboard", "/admin", "/astrologer", "/profile", "/my-readings", "/saved-reports"];
 const authJsCookieNames = [
   "authjs.session-token",
@@ -65,6 +67,23 @@ function hasValidCsrf(request: NextRequest) {
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (pathname === "/api/partner-site" || pathname === "/api/partner-site/") {
+    return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+  }
+  const binding = publicBrandBinding(request.headers.get("host"));
+  if (binding) {
+    if (pathname !== "/" || !binding.profileId || !["GET", "HEAD"].includes(request.method)) {
+      return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+    }
+    // The app's relative beforeFiles rewrite consumes this server-set header.
+    return NextResponse.next({ request: { headers: new Headers({ "x-naksharix-public-site": binding.hostname }) } });
+  }
+  if (pathname === "/" && request.headers.has("x-naksharix-public-site")) {
+    const headers = new Headers(request.headers);
+    headers.delete("x-naksharix-public-site");
+    return NextResponse.next({ request: { headers } });
+  }
+
   // These Hindi editorial article routes currently exist only in the regional preview.
   if (/^\/hi\/blog\/[^/]+\/?$/.test(pathname) && !languagePreviewEnabled()) {
     return new NextResponse(
@@ -119,6 +138,7 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/",
     "/api/:path*",
     "/ai-membership/:path*",
     "/expert-services/:path*",
@@ -136,6 +156,7 @@ export const config = {
     "/mr/:path*",
     "/bn/:path*",
     "/es/:path*",
-    "/fr/:path*"
+    "/fr/:path*",
+    { source: "/:path*", has: [{ type: "host", value: "(?!(?:www\\.)?naksharix\\.com$).+" }] }
   ]
 };

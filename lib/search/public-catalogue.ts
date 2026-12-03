@@ -2,6 +2,7 @@ import { manualReports, type ShopProduct } from "@/lib/manual-catalogue";
 import { canonicalEntityId } from "@/lib/knowledge/entity-id";
 import { blogPosts } from "@/lib/blog-content";
 import { nakshatraDirectory } from "@/lib/nakshatra/directory";
+import { nextTwoYearsPujaCalendar } from "@/lib/puja/observances";
 import { zodiacSigns } from "@/lib/zodiac";
 import { zodiacHomeCopy } from "@/lib/zodiac-home-copy";
 import type { PublicSearchEntry, SearchText } from "./public-search";
@@ -11,9 +12,9 @@ const hasSearchText = (value: unknown): value is SearchText => Boolean(value && 
   && ["en", "hi", "hinglish"].every(locale => typeof (value as Record<string, unknown>)[locale] === "string"));
 
 export const publicSearchTools: PublicSearchEntry[] = [
-  { href: "/kundli", title: text("Free Kundli", "निःशुल्क कुंडली", "Free Kundli"), description: text("Create a birth chart from your birth details.", "जन्म विवरण से जन्म कुंडली बनाएँ।", "Birth details se janam kundli banayein."), category: "tool", keywords: ["kundali", "janam patri", "birth chart", "कुण्डली"] },
+  { href: "/kundli", calculator: { names: ["kundli", "kundali", "janam kundali", "birth chart", "kundli generator", "कुंडली"], free: true }, title: text("Free Kundli", "निःशुल्क कुंडली", "Free Kundli"), description: text("Create a birth chart online using your birth date, local time and place. Read your signs and Dasha.", "जन्म तिथि, स्थानीय समय और स्थान से ऑनलाइन कुंडली बनाएँ। अपनी राशि और दशा देखें।", "Janm ki tareekh, local samay aur jagah se online kundli banayein. Apni rashi aur dasha dekhein."), category: "tool", keywords: ["kundali", "janam patri", "birth chart", "chart reading", "chart analysis", "chart making", "कुण्डली"] },
   { href: "/horoscope/all-signs/today", title: text("Today Horoscope", "आज का राशिफल", "Aaj ka Rashifal"), description: text("Read the daily reference for all twelve signs.", "सभी बारह राशियों का दैनिक संदर्भ पढ़ें।", "Sabhi 12 rashiyon ka daily reference padhein."), category: "tool", keywords: ["zodiac", "rashi", "rashifal"] },
-  { href: "/matchmaking", title: text("Kundli Milan", "कुंडली मिलान"), description: text("Compare two birth charts with traditional matching tools.", "पारंपरिक मिलान टूल से दो जन्म कुंडलियों की तुलना करें।", "Traditional matching tools se do birth charts compare karein."), category: "tool", keywords: ["marriage", "guna", "gun milan", "vivah", "विवाह"] },
+  { href: "/matchmaking", calculator: { names: ["kundli milan", "guna milan", "gun milan", "kundli matching", "कुंडली मिलान", "गुण मिलान"] }, title: text("Kundli Milan", "कुंडली मिलान"), description: text("Compare two birth charts with the traditional 36-point Ashtakoota calculator.", "पारंपरिक अष्टकूट कैलकुलेटर से दो जन्म कुंडलियों का 36 गुणों पर मिलान करें।", "Paramparik Ashtakoota calculator se do janm kundliyon ke 36 gun milayein."), category: "tool", keywords: ["marriage", "guna", "gun milan", "vivah", "विवाह"] },
   { href: "/reports", title: text("Premium Reports", "प्रीमियम रिपोर्ट"), description: text("Explore available personalized report topics and details.", "उपलब्ध व्यक्तिगत रिपोर्ट के विषय और विवरण देखें।", "Available personalized reports ke topics aur details dekhein."), category: "tool" },
   { href: "/chatbot", title: text("AI Astrology Chat", "AI ज्योतिष चैट"), description: text("Explore the AI astrology conversation service.", "AI ज्योतिष संवाद सेवा देखें।", "AI astrology conversation service dekhein."), category: "tool" },
   { href: "/blog", title: text("Astrology Blog", "ज्योतिष ब्लॉग"), description: text("Read free educational guides and practical explainers.", "निःशुल्क शैक्षिक लेख और उपयोगी जानकारी पढ़ें।", "Free educational guides aur useful explainers padhein."), category: "tool" },
@@ -36,12 +37,12 @@ export const publicSearchGuides: PublicSearchEntry[] = [
   {
     href: "/weekly-horoscope", category: "article", keywords: [],
     title: text("Weekly horoscope", "साप्ताहिक राशिफल", "Weekly rashifal"),
-    description: text("Read the weekly guide for your sign.", "अपनी राशि के लिए सप्ताह का राशिफल पढ़ें।", "Apni rashi ka weekly horoscope padhein."),
+    description: text("Read the weekly astrology guide for your sign.", "अपनी राशि के लिए सप्ताह का राशिफल पढ़ें।", "Apni rashi ka weekly horoscope padhein."),
   },
   {
     href: "/yearly-horoscope", category: "article", keywords: [],
     title: text("Yearly horoscope", "वार्षिक राशिफल", "Yearly rashifal"),
-    description: text("Explore the current year's guide for each sign.", "हर राशि के लिए इस वर्ष का मार्गदर्शन पढ़ें।", "Har rashi ke liye is saal ka guide padhein."),
+    description: text("Explore the annual astrology guide for each sign.", "हर राशि के लिए इस वर्ष का मार्गदर्शन पढ़ें।", "Har rashi ke liye is saal ka guide padhein."),
   },
   {
     href: "/hi/grahan-2027", category: "article", keywords: [],
@@ -87,10 +88,13 @@ export const publicSearchGuides: PublicSearchEntry[] = [
   },
 ];
 
-export function publicSearchCatalogue(products: readonly ShopProduct[]): PublicSearchEntry[] {
+export function publicSearchCatalogue(products: readonly ShopProduct[], now: Date = new Date()): PublicSearchEntry[] {
+  const calendarYears = new Set(nextTwoYearsPujaCalendar(now).events.map(event => event.date.slice(0, 4)));
   return [
     ...publicSearchTools,
-    ...publicSearchGuides,
+    ...publicSearchGuides.map(guide => guide.href === "/puja-calendar"
+      ? { ...guide, keywords: [...(guide.keywords ?? []), ...calendarYears] }
+      : guide),
     ...nakshatraDirectory.map(({ slug, name, hindi, aliases }) => ({
       href: `/nakshatra/${slug}`, category: "article" as const,
       title: text(`${name} Nakshatra`, `${hindi} नक्षत्र`, `${name} Nakshatra`),

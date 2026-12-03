@@ -1,0 +1,486 @@
+{
+  "The Fool": {
+    "en": {
+      "name": "The Fool",
+      "upright": "What small first step could teach you something new?",
+      "reversed": "Which risk deserves a closer look before you begin?"
+    },
+    "hi": {
+      "name": "नया यात्री",
+      "upright": "कौन-सा छोटा पहला कदम आपको कुछ नया सिखा सकता है?",
+      "reversed": "शुरू करने से पहले किस जोखिम को समझना चाहेंगे?"
+    },
+    "hinglish": {
+      "name": "Naya musafir",
+      "upright": "Kaunsa chhota pehla kadam aapko kuch naya sikha sakta hai?",
+      "reversed": "Shuru karne se pehle kaunsa risk samajhna zaroori hai?"
+    },
+    "es": {
+      "name": "El Loco",
+      "upright": "¿Qué primer paso sencillo podría enseñarte algo nuevo?",
+      "reversed": "¿Qué riesgo conviene examinar antes de empezar?"
+    }
+  },
+  "The Magician": {
+    "en": {
+      "name": "The Magician",
+      "upright": "Which skill or tool can you use today?",
+      "reversed": "Which resource are you overlooking?"
+    },
+    "hi": {
+      "name": "जादूगर",
+      "upright": "आज आप किस हुनर या साधन का उपयोग कर सकते हैं?",
+      "reversed": "किस उपलब्ध साधन पर आपका ध्यान नहीं गया है?"
+    },
+    "hinglish": {
+      "name": "Jadugar",
+      "upright": "Aaj aap kaunsi skill ya tool istemaal kar sakte hain?",
+      "reversed": "Aapke paas kaunsa resource hai jis par dhyaan nahi gaya?"
+    },
+    "es": {
+      "name": "El Mago",
+      "upright": "¿Qué habilidad o herramienta puedes usar hoy?",
+      "reversed": "¿Qué recurso tienes a mano y todavía no has aprovechado?"
+    }
+  },
+  "The High Priestess": {
+    "en": {
+      "name": "The High Priestess",
+      "upright": "What do you notice when you leave room for silence?",
+      "reversed": "Which assumption needs more evidence?"
+    },
+    "hi": {
+      "name": "महायाजिका",
+      "upright": "कुछ देर शांत रहने पर आपको क्या समझ आता है?",
+      "reversed": "किस धारणा को परखने के लिए और प्रमाण चाहिए?"
+    },
+    "hinglish": {
+      "name": "Maha yajika",
+      "upright": "Thodi der shaant rehkar aap kya notice karte hain?",
+      "reversed": "Kaunsi baat sach maan lene se pehle aur saboot chahiye?"
+    },
+    "es": {
+      "name": "La Sacerdotisa",
+      "upright": "¿Qué percibes cuando te das un momento de silencio?",
+      "reversed": "¿Qué suposición necesita más pruebas?"
+    }
+  },
+  "The Empress": {
+    "en": {
+      "name": "The Empress",
+      "upright": "What would help something you care about grow?",
+      "reversed": "Where could you give yourself the care you offer others?"
+    },
+    "hi": {
+      "name": "साम्राज्ञी",
+      "upright": "जिस चीज़ की आपको परवाह है, उसे बढ़ने के लिए क्या चाहिए?",
+      "reversed": "दूसरों जैसी देखभाल आप ख़ुद को कहाँ दे सकते हैं?"
+    },
+    "hinglish": {
+      "name": "Samragyi",
+      "upright": "Jiski aapko parvaah hai, use badhne ke liye kya chahiye?",
+      "reversed": "Doosron jaisi dekhbhaal aap khud ko kahaan de sakte hain?"
+    },
+    "es": {
+      "name": "La Emperatriz",
+      "upright": "¿Qué ayudaría a crecer a algo que te importa?",
+      "reversed": "¿Dónde podrías ofrecerte el cuidado que das a otras personas?"
+    }
+  },
+  "The Emperor": {
+    "en": {
+      "name": "The Emperor",
+      "upright": "Which clear boundary would make this decision easier?",
+      "reversed": "Which rule could use a little flexibility?"
+    },
+    "hi": {
+      "name": "सम्राट",
+      "upright": "कौन-सी स्पष्ट सीमा फ़ैसला लेने में मदद करेगी?",
+      "reversed": "किस नियम में थोड़ी गुंजाइश रखना बेहतर होगा?"
+    },
+    "hinglish": {
+      "name": "Samraat",
+      "upright": "Kaunsi saaf boundary faisla lena aasaan karegi?",
+      "reversed": "Kis rule mein thodi flexibility ki jagah hai?"
+    },
+    "es": {
+      "name": "El Emperador",
+      "upright": "¿Qué límite claro facilitaría esta decisión?",
+      "reversed": "¿Qué norma podría admitir algo de flexibilidad?"
+    }
+  },
+  "The Hierophant": {
+    "en": {
+      "name": "The Hierophant",
+      "upright": "Whose teaching or experience could guide your choice?",
+      "reversed": "Which inherited rule deserves a fresh look?"
+    },
+    "hi": {
+      "name": "धर्मगुरु",
+      "upright": "किसकी सीख या अनुभव आपके चुनाव में मदद कर सकता है?",
+      "reversed": "पुराने किस नियम पर नए सिरे से सोचना चाहेंगे?"
+    },
+    "hinglish": {
+      "name": "Dharmguru",
+      "upright": "Kiski seekh ya tajurba aapke choice mein madad karega?",
+      "reversed": "Kis purane rule par naye sire se sochna chahenge?"
+    },
+    "es": {
+      "name": "El Sumo Sacerdote",
+      "upright": "¿Qué enseñanza o experiencia ajena puede orientarte?",
+      "reversed": "¿Qué regla heredada merece otra mirada?"
+    }
+  },
+  "The Lovers": {
+    "en": {
+      "name": "The Lovers",
+      "upright": "What choice best reflects your values?",
+      "reversed": "Where do your priorities and actions disagree?"
+    },
+    "hi": {
+      "name": "प्रेमी युगल",
+      "upright": "कौन-सा चुनाव आपके मूल्यों से सबसे अधिक मेल खाता है?",
+      "reversed": "आपकी प्राथमिकताओं और आपके काम में कहाँ अंतर है?"
+    },
+    "hinglish": {
+      "name": "Premi jodi",
+      "upright": "Kaunsa choice aapki values se sabse zyada milta hai?",
+      "reversed": "Aapki priorities aur actions kahaan alag hain?"
+    },
+    "es": {
+      "name": "Los Enamorados",
+      "upright": "¿Qué elección refleja mejor tus valores?",
+      "reversed": "¿Dónde se contradicen tus prioridades y tus actos?"
+    }
+  },
+  "The Chariot": {
+    "en": {
+      "name": "The Chariot",
+      "upright": "Which direction will you commit to first?",
+      "reversed": "Which competing goals are pulling you apart?"
+    },
+    "hi": {
+      "name": "रथ",
+      "upright": "सबसे पहले आप किस दिशा में बढ़ना चाहेंगे?",
+      "reversed": "कौन-से दो लक्ष्य आपको अलग दिशाओं में खींच रहे हैं?"
+    },
+    "hinglish": {
+      "name": "Rath",
+      "upright": "Sabse pehle kis direction mein badhna chahenge?",
+      "reversed": "Kaunse do goals aapko alag dishaon mein kheench rahe hain?"
+    },
+    "es": {
+      "name": "El Carro",
+      "upright": "¿Qué rumbo quieres tomar primero?",
+      "reversed": "¿Qué objetivos te arrastran en direcciones opuestas?"
+    }
+  },
+  "Strength": {
+    "en": {
+      "name": "Strength",
+      "upright": "How could patience change your response?",
+      "reversed": "When would asking for help be an act of strength?"
+    },
+    "hi": {
+      "name": "शक्ति",
+      "upright": "धैर्य से आपकी प्रतिक्रिया कैसे बदल सकती है?",
+      "reversed": "मदद माँगना कब साहस का काम होगा?"
+    },
+    "hinglish": {
+      "name": "Shakti",
+      "upright": "Thoda sabr aapka response kaise badal sakta hai?",
+      "reversed": "Kab madad maangna himmat ka kaam hoga?"
+    },
+    "es": {
+      "name": "La Fuerza",
+      "upright": "¿Cómo podría cambiar tu respuesta con un poco de paciencia?",
+      "reversed": "¿Cuándo sería una muestra de fortaleza pedir ayuda?"
+    }
+  },
+  "The Hermit": {
+    "en": {
+      "name": "The Hermit",
+      "upright": "Which question deserves quiet time alone?",
+      "reversed": "Who could help you think after time on your own?"
+    },
+    "hi": {
+      "name": "एकांत साधक",
+      "upright": "किस सवाल पर आपको अकेले में सोचने का समय चाहिए?",
+      "reversed": "अकेले विचार करने के बाद किससे बात करना मददगार होगा?"
+    },
+    "hinglish": {
+      "name": "Ekaant saadhak",
+      "upright": "Kis sawaal par akele sochne ka waqt chahiye?",
+      "reversed": "Akele sochne ke baad kis se baat karna helpful hoga?"
+    },
+    "es": {
+      "name": "El Ermitaño",
+      "upright": "¿Qué pregunta merece un rato de reflexión a solas?",
+      "reversed": "¿Con quién te ayudaría hablar después de reflexionar?"
+    }
+  },
+  "Wheel of Fortune": {
+    "en": {
+      "name": "Wheel of Fortune",
+      "upright": "What can you adapt as circumstances change?",
+      "reversed": "Which part of a recurring pattern can you influence?"
+    },
+    "hi": {
+      "name": "भाग्य चक्र",
+      "upright": "हालात बदलें तो आप अपने तरीके में क्या बदल सकते हैं?",
+      "reversed": "बार-बार दोहराते सिलसिले के किस हिस्से पर आपका असर है?"
+    },
+    "hinglish": {
+      "name": "Bhagya chakra",
+      "upright": "Haalaat badlein to apna tareeka kaise badal sakte hain?",
+      "reversed": "Baar-baar dohrate pattern ke kis hisse par aapka asar hai?"
+    },
+    "es": {
+      "name": "La Rueda de la Fortuna",
+      "upright": "¿Qué puedes adaptar si cambian las circunstancias?",
+      "reversed": "¿En qué parte de un patrón que se repite puedes influir?"
+    }
+  },
+  "Justice": {
+    "en": {
+      "name": "Justice",
+      "upright": "What information would help you decide fairly?",
+      "reversed": "Whose perspective has been left out?"
+    },
+    "hi": {
+      "name": "न्याय",
+      "upright": "निष्पक्ष फ़ैसले के लिए कौन-सी जानकारी चाहिए?",
+      "reversed": "किसका नज़रिया अब तक नहीं सुना गया है?"
+    },
+    "hinglish": {
+      "name": "Nyaay",
+      "upright": "Fair decision ke liye kaunsi jaankaari chahiye?",
+      "reversed": "Kiska nazariya ab tak suna nahi gaya?"
+    },
+    "es": {
+      "name": "La Justicia",
+      "upright": "¿Qué información necesitas para decidir con equidad?",
+      "reversed": "¿Qué perspectiva aún no se ha escuchado?"
+    }
+  },
+  "The Hanged Man": {
+    "en": {
+      "name": "The Hanged Man",
+      "upright": "What changes when you look from another angle?",
+      "reversed": "Is this pause giving you insight or delaying a decision?"
+    },
+    "hi": {
+      "name": "उलटा लटका व्यक्ति",
+      "upright": "दूसरे नज़रिए से देखने पर क्या बदलता है?",
+      "reversed": "रुकने से समझ बढ़ रही है या फ़ैसला टल रहा है?"
+    },
+    "hinglish": {
+      "name": "Ulta latka vyakti",
+      "upright": "Doosre angle se dekhein to kya badalta hai?",
+      "reversed": "Is pause se samajh badh rahi hai ya faisla tal raha hai?"
+    },
+    "es": {
+      "name": "El Colgado",
+      "upright": "¿Qué cambia si lo miras desde otro ángulo?",
+      "reversed": "¿Esta pausa te ayuda a comprender o aplaza la decisión?"
+    }
+  },
+  "Death": {
+    "en": {
+      "name": "Death",
+      "upright": "What has run its course and can be released?",
+      "reversed": "Which ending are you finding hard to accept?"
+    },
+    "hi": {
+      "name": "मृत्यु",
+      "upright": "कौन-सा दौर पूरा हो चुका है जिसे आप विदा कर सकते हैं?",
+      "reversed": "किस बदलाव को स्वीकार करना अभी कठिन लग रहा है?"
+    },
+    "hinglish": {
+      "name": "Mrityu",
+      "upright": "Kaunsa daur poora ho chuka hai jise aap jaane de sakte hain?",
+      "reversed": "Kaunsa badlaav accept karna abhi mushkil lag raha hai?"
+    },
+    "es": {
+      "name": "La Muerte",
+      "upright": "¿Qué etapa ha terminado y puedes dejar atrás?",
+      "reversed": "¿Qué final te está costando aceptar?"
+    }
+  },
+  "Temperance": {
+    "en": {
+      "name": "Temperance",
+      "upright": "Which two needs could you balance more gently?",
+      "reversed": "Where could a smaller adjustment restore balance?"
+    },
+    "hi": {
+      "name": "संयम",
+      "upright": "कौन-सी दो ज़रूरतों के बीच संतुलन बनाना चाहेंगे?",
+      "reversed": "कहाँ एक छोटा बदलाव संतुलन लौटा सकता है?"
+    },
+    "hinglish": {
+      "name": "Sanyam",
+      "upright": "Kaunsi do zarooraton ko balance karna chahenge?",
+      "reversed": "Kaunsa chhota badlaav balance lauta sakta hai?"
+    },
+    "es": {
+      "name": "La Templanza",
+      "upright": "¿Qué dos necesidades podrías equilibrar con más calma?",
+      "reversed": "¿Qué pequeño ajuste devolvería el equilibrio?"
+    }
+  },
+  "The Devil": {
+    "en": {
+      "name": "The Devil",
+      "upright": "Which habit limits your freedom to choose?",
+      "reversed": "What support would help you loosen that habit?"
+    },
+    "hi": {
+      "name": "शैतान",
+      "upright": "कौन-सी आदत आपके चुनाव की आज़ादी सीमित करती है?",
+      "reversed": "किस सहारे से उस आदत की पकड़ ढीली हो सकती है?"
+    },
+    "hinglish": {
+      "name": "Shaitaan",
+      "upright": "Kaunsi aadat aapki chunne ki azaadi ghataati hai?",
+      "reversed": "Kiski madad se us aadat ki pakad dheeli ho sakti hai?"
+    },
+    "es": {
+      "name": "El Diablo",
+      "upright": "¿Qué hábito limita tu libertad de elegir?",
+      "reversed": "¿Qué apoyo te ayudaría a aflojar ese hábito?"
+    }
+  },
+  "The Tower": {
+    "en": {
+      "name": "The Tower",
+      "upright": "What needs rebuilding on firmer ground?",
+      "reversed": "What small repair could reduce a larger disruption?"
+    },
+    "hi": {
+      "name": "मीनार",
+      "upright": "किस चीज़ को मज़बूत आधार पर फिर से बनाना चाहिए?",
+      "reversed": "कौन-सा छोटा सुधार किसी बड़ी अड़चन को कम कर सकता है?"
+    },
+    "hinglish": {
+      "name": "Meenaar",
+      "upright": "Kya mazboot neenv par dobara banaana chahiye?",
+      "reversed": "Kaunsi chhoti marammat badi dikkat kam kar sakti hai?"
+    },
+    "es": {
+      "name": "La Torre",
+      "upright": "¿Qué necesita reconstruirse sobre bases más firmes?",
+      "reversed": "¿Qué arreglo pequeño podría evitar un contratiempo mayor?"
+    }
+  },
+  "The Star": {
+    "en": {
+      "name": "The Star",
+      "upright": "Which realistic hope gives you energy?",
+      "reversed": "What modest sign of progress could you notice today?"
+    },
+    "hi": {
+      "name": "तारा",
+      "upright": "कौन-सी व्यावहारिक आशा आपको ऊर्जा देती है?",
+      "reversed": "आज आप प्रगति का कौन-सा छोटा संकेत देख सकते हैं?"
+    },
+    "hinglish": {
+      "name": "Taara",
+      "upright": "Kaunsi realistic umeed aapko energy deti hai?",
+      "reversed": "Aaj progress ka kaunsa chhota sanket dekh sakte hain?"
+    },
+    "es": {
+      "name": "La Estrella",
+      "upright": "¿Qué esperanza realista te da energía?",
+      "reversed": "¿Qué pequeño indicio de progreso puedes reconocer hoy?"
+    }
+  },
+  "The Moon": {
+    "en": {
+      "name": "The Moon",
+      "upright": "What remains unclear, and how could you check it?",
+      "reversed": "Which uncertainty is beginning to make sense?"
+    },
+    "hi": {
+      "name": "चंद्रमा",
+      "upright": "क्या अभी साफ़ नहीं है और आप उसकी जाँच कैसे करेंगे?",
+      "reversed": "कौन-सी उलझन अब सुलझने लगी है?"
+    },
+    "hinglish": {
+      "name": "Chandrama",
+      "upright": "Kya abhi clear nahi hai aur aap use kaise check karenge?",
+      "reversed": "Kaunsi uljhan ab samajh mein aa rahi hai?"
+    },
+    "es": {
+      "name": "La Luna",
+      "upright": "¿Qué sigue sin estar claro y cómo puedes comprobarlo?",
+      "reversed": "¿Qué incertidumbre empieza a aclararse?"
+    }
+  },
+  "The Sun": {
+    "en": {
+      "name": "The Sun",
+      "upright": "What is going well that you can acknowledge?",
+      "reversed": "Which small pleasure have you been overlooking?"
+    },
+    "hi": {
+      "name": "सूर्य",
+      "upright": "क्या अच्छा चल रहा है जिसे आप पहचान सकते हैं?",
+      "reversed": "किस छोटी ख़ुशी पर आपका ध्यान नहीं गया?"
+    },
+    "hinglish": {
+      "name": "Surya",
+      "upright": "Jo achchha chal raha hai use kaise pehchaanenge?",
+      "reversed": "Kaunsi chhoti khushi par dhyaan nahi gaya?"
+    },
+    "es": {
+      "name": "El Sol",
+      "upright": "¿Qué va bien y merece reconocimiento?",
+      "reversed": "¿Qué pequeña alegría has pasado por alto?"
+    }
+  },
+  "Judgement": {
+    "en": {
+      "name": "Judgement",
+      "upright": "What lesson from an earlier choice can you use now?",
+      "reversed": "Where is harsh self-criticism getting in the way of learning?"
+    },
+    "hi": {
+      "name": "आत्ममंथन",
+      "upright": "अपने किसी पुराने फ़ैसले से मिली कौन-सी सीख आज काम आएगी?",
+      "reversed": "ख़ुद को कठोरता से आँकना कहाँ सीखने में बाधा बन रहा है?"
+    },
+    "hinglish": {
+      "name": "Aatma-manthan",
+      "upright": "Apne puraane faisle ki kaunsi seekh aaj kaam aayegi?",
+      "reversed": "Khud ko sakhti se judge karna seekhne mein kahaan rukavat hai?"
+    },
+    "es": {
+      "name": "El Juicio",
+      "upright": "¿Qué aprendiste de una decisión anterior que puedas aplicar hoy?",
+      "reversed": "¿Cuándo te impide aprender una autocrítica demasiado dura?"
+    }
+  },
+  "The World": {
+    "en": {
+      "name": "The World",
+      "upright": "What has come together, and how will you mark it?",
+      "reversed": "What final detail needs attention before you move on?"
+    },
+    "hi": {
+      "name": "विश्व",
+      "upright": "क्या पूरा हुआ है और आप उसे कैसे मनाएँगे?",
+      "reversed": "आगे बढ़ने से पहले किस आख़िरी बात पर ध्यान देना है?"
+    },
+    "hinglish": {
+      "name": "Vishwa",
+      "upright": "Kya poora hua hai aur aap use kaise celebrate karenge?",
+      "reversed": "Aage badhne se pehle kaunsa aakhri kaam baaki hai?"
+    },
+    "es": {
+      "name": "El Mundo",
+      "upright": "¿Qué etapa has completado y cómo quieres celebrarla?",
+      "reversed": "¿Qué detalle te queda por atender antes de seguir adelante?"
+    }
+  }
+}

@@ -66,6 +66,7 @@ const labels = {
     dasha: "Vimshottari Dasha",
     currentMahadasha: "Current Mahadasha",
     currentAntardasha: "Current Antardasha",
+    currentPratyantar: "Current Pratyantar Dasha (UTC)",
     dashaBalance: "Dasha Balance",
     dashaTimeline: "Dasha Timeline",
     summary: "Summary",
@@ -156,6 +157,7 @@ const labels = {
     dasha: "विंशोत्तरी दशा",
     currentMahadasha: "वर्तमान महादशा",
     currentAntardasha: "वर्तमान अंतर्दशा",
+    currentPratyantar: "वर्तमान प्रत्यंतर दशा (UTC)",
     dashaBalance: "दशा शेष",
     dashaTimeline: "दशा समयरेखा",
     summary: "सारांश",
@@ -246,6 +248,7 @@ const labels = {
     dasha: "Vimshottari Dasha",
     currentMahadasha: "Current Mahadasha",
     currentAntardasha: "Current Antardasha",
+    currentPratyantar: "Current Pratyantar Dasha (UTC)",
     dashaBalance: "Dasha Balance",
     dashaTimeline: "Dasha Timeline",
     summary: "Summary",
@@ -646,6 +649,17 @@ function dashaSummary(h: PdfElementFactory, text: PdfTextFactory, View: PdfCompo
       text(labels[lang].currentAntardasha, styles.key, { key: "k" }),
       text(dashaPeriodLabel(calculated.currentAntardasha, lang), styles.value, { key: "v" })
     ]),
+    ...(calculated.currentPratyantar ? [
+      h(View, { key: "current-pratyantar", style: styles.row, wrap: false }, [
+        text(labels[lang].currentPratyantar, styles.key, { key: "k" }),
+        h(View, { key: "v", style: styles.value }, [
+          text([calculated.currentPratyantar.mahadashaLord, calculated.currentPratyantar.antardashaLord, calculated.currentPratyantar.lord]
+            .map(lord => translatePlanetValue(lord, lang)).join(" / "), styles.paragraph, { key: "lords" }),
+          text(calculated.currentPratyantar.startsAt, styles.paragraph, { key: "start" }),
+          text(calculated.currentPratyantar.endsAt, styles.paragraph, { key: "end" })
+        ])
+      ])
+    ] : []),
     h(View, { key: "balance", style: styles.row }, [
       text(labels[lang].dashaBalance, styles.key, { key: "k" }),
       text(typeof calculated.birthBalanceYears === "number" ? `${calculated.birthBalanceYears.toFixed(2)} years` : labels[lang].notAvailable, styles.value, { key: "v" })

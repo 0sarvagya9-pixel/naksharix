@@ -12,7 +12,20 @@ export function compileSource(file,{baseline,baselineFiles=[]}={}){
  const relative=path.relative(process.cwd(),file).replaceAll(path.sep,"/");
  const source=baseline&&baselineFiles.includes(relative)?execFileSync("git",["show",baseline+":"+relative],{encoding:"utf8"}):readFileSync(file,"utf8");
  if(file.endsWith(".json"))return "module.exports="+source+";";
- return /\.tsx?$/.test(file)?ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText:source;
+ return /\.(?:tsx?|mjs)$/.test(file)?ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText:source;
+}
+/** Follow emitted local imports for browser fixtures that register modules by source filename. */
+export function localBrowserFiles(entry) {
+ const files = new Set();
+ function visit(file) {
+  if (files.has(file)) return;
+  files.add(file);
+  for (const match of compileSource(file).matchAll(/require\(["'](@\/[^"']+|\.[^"']+)["']\)/g)) {
+   visit(resolveSource(match[1], file));
+  }
+ }
+ visit(path.resolve(entry));
+ return [...files].map(file => path.relative(process.cwd(), file).split(path.sep).join("/"));
 }
 /** Bundles actual local source and installed pure-JS packages. External seams must be declared. */
 export function browserModules(entries,external,options={}){

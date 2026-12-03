@@ -5,7 +5,7 @@ import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = seo({
   title: "Astrology Calculators: Moon Sign & Lagna",
-  description: "Use Naksharix calculators for Moon Sign, Sun Sign, Ascendant, Nakshatra, Ayanamsa, Love, Friendship, and Numerology.",
+  description: "Use Naksharix calculators for Moon Sign, Sun Sign, Ascendant, Nakshatra, Ayanamsa and the numerology life path number.",
   path: "/calculators",
   keywords: ["Moon Sign Calculator", "Sun Sign Calculator", "Ascendant Calculator", "Nakshatra Calculator", "Ayanamsa Calculator"]
 });
@@ -14,10 +14,7 @@ export default function CalculatorsPage() {
   return (
     <div className="star-field">
       <Section>
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#FFD700]">Astrology Calculators</p>
-        <h1 className="mt-3 font-cinzel text-4xl font-black">Moon Sign, Sun Sign, Ascendant, Nakshatra and More</h1>
-        <p className="mt-4 max-w-3xl naksh-muted-text">Quick calculators for sign, nakshatra, ayanamsa, love, friendship, and numerology. For deeper detail, generate a full Kundli after this quick check.</p>
-        <div className="mt-8"><CalculatorSuite /></div>
+        <CalculatorSuite />
       </Section>
     </div>
   );

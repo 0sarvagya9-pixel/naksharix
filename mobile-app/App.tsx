@@ -25,7 +25,11 @@ export default function App() {
 }
 
 function Application(){
-  const { locale, setLocale, text } = useAppLanguage();
+  const { selectedLanguage, regional, selectRegional, setLocale, direction, text } = useAppLanguage();
+  const choices: {code: string; label: string; choose: () => void}[] = Object.entries(appLanguages).map(([code, label]) => ({
+    code, label, choose: () => { setLocale(code as AppLocale); }
+  }));
+  if (regional) choices.push({ code: regional.locale, label: regional.nativeName, choose: selectRegional });
   const [screen,setScreen]=useState<AppTab>("home");
   useEffect(()=>{
     const listener=BackHandler.addEventListener("hardwareBackPress",()=>{
@@ -36,12 +40,12 @@ function Application(){
     return ()=>listener.remove();
   },[screen]);
   return <SafeAreaProvider>
-    <SafeAreaView style={styles.root} edges={["top","bottom"]}>
+    <SafeAreaView style={[styles.root, { direction }]} edges={["top","bottom"]}>
       <StatusBar style="dark" backgroundColor={colors.background}/>
       <View style={styles.languages} accessibilityRole="radiogroup" accessibilityLabel={text("App language")}>
-        {Object.entries(appLanguages).map(([code, label]) => <Pressable key={code} accessibilityRole="radio" aria-checked={locale === code} accessibilityState={{checked: locale === code}}
-          onPress={() => setLocale(code as AppLocale)} style={[styles.languageChoice, locale === code && styles.navActive]}>
-          <Text style={[styles.languageText, locale === code && styles.activeText]}>{label}</Text>
+        {choices.map(({code, label, choose}) => <Pressable key={code} accessibilityRole="radio" aria-checked={selectedLanguage === code} accessibilityState={{checked: selectedLanguage === code}}
+          onPress={choose} style={[styles.languageChoice, selectedLanguage === code && styles.navActive]}>
+          <Text style={[styles.languageText, selectedLanguage === code && styles.activeText]}>{label}</Text>
         </Pressable>)}
       </View>
       <View style={styles.content}>
@@ -70,7 +74,7 @@ function Application(){
 
 const styles=StyleSheet.create({
   root:{flex:1,backgroundColor:colors.background},
-  languages:{flexDirection:"row",justifyContent:"flex-end",alignItems:"center",paddingHorizontal:8,gap:3},
+  languages:{flexDirection:"row",flexWrap:"wrap",justifyContent:"flex-end",alignItems:"center",paddingHorizontal:8,gap:3},
   languageChoice:{minHeight:44,paddingHorizontal:10,justifyContent:"center",borderRadius:10},
   languageText:{color:colors.muted,fontSize:13,fontWeight:"600"},
   content:{flex:1},

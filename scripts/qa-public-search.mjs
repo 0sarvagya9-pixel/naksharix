@@ -15,7 +15,7 @@ function load(file) {
   new Function("require", "module", "exports", compiled)(name => {
     const resolved = name.startsWith("@/") ? path.join(root, name.slice(2)) : path.resolve(path.dirname(file), name);
     assert.ok(resolved.startsWith(root + path.sep), "Only application data modules are loaded");
-    return load(resolved + ".ts");
+    return load(resolved.endsWith(".mjs") ? resolved : resolved + ".ts");
   }, compiledModule, compiledModule.exports);
   return compiledModule.exports;
 }
@@ -63,6 +63,53 @@ test("inactive products are excluded and public identifiers are unique", () => {
   assert.equal(new Set(entries.map(entry => entry.href)).size, entries.length);
   assert.ok(entries.every(entry => entry.href.startsWith("/") && !entry.href.startsWith("//")));
   assert.equal(entries.filter(entry => entry.category === "report").length, 15);
+});
+test("calendar year matches only while it still has listed events in the rolling window", () => {
+  const during = publicSearchCatalogue([], new Date("2026-12-03T08:00:00Z"));
+  const after = publicSearchCatalogue([], new Date("2031-01-01T08:00:00Z"));
+  for (const query of ["festival calendar 2027", "पूजा 2026"]) {
+    assert.ok(searchPublicEntries(during, query, "en").some(entry => entry.href === "/puja-calendar"));
+    assert.ok(!searchPublicEntries(after, query, "en").some(entry => entry.href === "/puja-calendar"));
+  }
+});
+const { kumbhScheduleAnswers } = load(path.join(root, "lib/search/kumbh-schedule.ts"));
+const { kumbhGuideDates: schedule, seasonalPaths } = load(path.join(root, "lib/seo-seasonal.ts"));
+test("each published schedule event links to its own date and language", () => {
+  for (const row of schedule) for (const locale of ["en", "hi"]) {
+    const place = locale === "hi" ? row.placeHi : row.placeEn;
+    const heading = row[locale].split(" — ")[0];
+    const query = [row.date.slice(0, 4), heading, place].join(" ");
+    const [hit, ...other] = kumbhScheduleAnswers(query);
+    assert.equal(other.length, 0);
+    assert.equal(hit?.href, seasonalPaths.kumbh[locale] + "#kumbh-" + row.date);
+    assert.equal(hit.heading, row[locale]);
+    assert.ok(hit.answer.includes(place));
+  }
+});
+test("Hindi schedule lookup accepts Devanagari years and alternate dash punctuation", () => {
+  assert.equal(kumbhScheduleAnswers("नाशिक-त्र्यंबकेश्वर कुंभ मेला २०२६ ध्वजारोहण")[0]?.href, "/hi/kumbh-mela-2027#kumbh-2026-10-31");
+  assert.equal(kumbhScheduleAnswers("नाशिक-त्र्यंबकेश्वर कुंभ मेला २०२७ ध्वजारोहण").length, 0);
+});
+test("an unrelated venue, wrong year or inconsistent bathing site cannot select an event", () => {
+  for (const query of ["Prayagraj Kumbh Mela 2027 Third Amrut Snan", "नाशिक कुंभ मेला 2035 नगर प्रदक्षिणा",
+    "Kushavarta Tirth Third Amrut Snan Nashik", "कुशावर्त तीर्थ तृतीय अमृत स्नान नाशिक"]) {
+    assert.deepEqual(kumbhScheduleAnswers(query), []);
+  }
+});
+test("named online calculators are discoverable without altering educational results", () => {
+  for (const [query, target] of [
+    ["online Guna Milan", "/matchmaking"], ["Kundli Matching online", "/matchmaking"],
+    ["online Birth Chart for free", "/kundli"], ["free online Kundli Generator", "/kundli"],
+  ]) {
+    assert.equal(searchPublicEntries(entries, query, "en")[0]?.href, target);
+  }
+  assert.ok(searchPublicEntries(entries, "Guna Milan", "en").some(row => row.href === "/kundli-matching"));
+});
+test("calculator access qualifiers cannot turn products, paid reports or other services into named free tools", () => {
+  for (const query of ["online custom birth chart consultation", "free online paid report", "free Gun Milan",
+    "birth chart for free delivery", "online marriage", "unrelated brand Guna Milan online"]) {
+    assert.ok(!searchPublicEntries(entries, query, "en").some(row => row.href === "/kundli" || row.href === "/matchmaking"), query);
+  }
 });
 test("empty inventory still offers public tools/reports/articles", () => {
   const available = publicSearchCatalogue([]);

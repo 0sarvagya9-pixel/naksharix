@@ -2,7 +2,7 @@ name: Android emulator language and numerology proof
 
 on:
   push:
-    branches: [feat/global-multilingual-regional-engine-20261201]
+    branches: [feat/global-multilingual-regional-engine-20261201, development/stage1-completion-20261203]
     paths:
       - ".github/workflows/android-emulator-proof.yml"
       - "scripts/qa-android-emulator.py"
@@ -12,7 +12,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: android-emulator-proof-pr168
+  group: android-emulator-proof-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -32,6 +32,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Select the tested Stage 1 APK for the development branch
+        if: github.ref_name == 'development/stage1-completion-20261203'
+        run: |
+          cat >> "$GITHUB_ENV" <<'APK'
+          APK_RUN=47127127669
+          APK_ARTIFACT=15734540822
+          APK_HEAD=0d3ffb17e247e963a974e8eb641be1921bce39eb
+          APK_CHECKOUT=013ceaaa51307ef22c4529b4e8daa9933cf87176
+          ARCHIVE_SHA256=f37b8a1e3dbab0add92a3fd6e9a9b110635ffb799d92f4ba3089f046d146ea99
+          APK_SHA256=d019b35862b5e6b490c994fc6dd02c7287823d7657f9556bc6962b2ad18523bb
+          APK
       - name: Verify the existing APK and match its mobile build inputs
         env:
           GH_TOKEN: ${{ github.token }}

@@ -42,6 +42,13 @@ const nextConfig = {
       { protocol: "https", hostname: "upload.wikimedia.org" }
     ]
   },
+  async rewrites() {
+    return { beforeFiles: [{
+      source: "/",
+      has: [{ type: "header", key: "x-naksharix-public-site", value: ".+" }],
+      destination: "/api/partner-site"
+    }], afterFiles: [], fallback: [] };
+  },
   async redirects() {
     return [
       // Search Console: use actual HTTP 308, not streamed Next.js HTML meta refresh.

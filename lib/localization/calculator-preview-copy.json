@@ -1,0 +1,147 @@
+{
+  "bn": {
+    "birth": {
+      "calculatorHeading": "চন্দ্ররাশি, সূর্যরাশি ও লগ্ন নির্ণয়",
+      "calculatorIntro": "আপনার রাশি, নক্ষত্র, অয়নাংশ ও জীবনপথ সংখ্যা জানতে জন্মতারিখ, স্থানীয় সময় ও জন্মস্থান লিখুন।",
+      "calculatorAwaitingInput": "গণনার ফল দেখতে জন্মের তথ্য দিন।",
+      "calculatorCheckDetails": "জন্মের তথ্য যাচাই করে আবার চেষ্টা করুন।",
+      "calculatorCivilTime": "তারিখ, স্থানীয় সময় ও সময় অঞ্চল যাচাই করুন। ঘড়ির সময় বদল হয়ে থাকলে জন্মের মুহূর্তে কার্যকর UTC ব্যবধান দিন।",
+      "calculatorUnavailable": "জন্মকুণ্ডলী গণনা করা যায়নি। আবার চেষ্টা করুন।",
+      "calculatorMethod": "নির্বাচিত পদ্ধতিতে জন্মের তথ্য থেকে রাশি ও নক্ষত্র নির্ণয় করা হয়েছে। কুণ্ডলী মেলাতে দুজনের জন্মের তথ্য প্রয়োজন।",
+      "calculatorTwoPeople": "দুজনের কুণ্ডলী মেলান"
+    },
+    "numerology": {
+      "formTitle": "অঙ্কজ্যোতিষের হিসাব করুন",
+      "formCopy": "নামের সম্পূর্ণ রোমান বানান (A–Z) ও জন্মতারিখ লিখুন। মোবাইল ও গাড়ির নম্বর ঐচ্ছিক।",
+      "fullName": "পুরো নাম",
+      "dob": "জন্মতারিখ",
+      "mobile": "মোবাইল নম্বর",
+      "vehicle": "গাড়ির নম্বর",
+      "optional": "ঐচ্ছিক",
+      "calculate": "হিসাব করুন",
+      "calculating": "হিসাব চলছে…",
+      "required": "এই ঘরটি পূরণ করুন।",
+      "invalidDate": "সঠিক জন্মতারিখ লিখুন।",
+      "invalidMobile": "সঠিক মোবাইল নম্বর লিখুন বা ঘরটি খালি রাখুন।",
+      "invalidVehicle": "সঠিক গাড়ির নম্বর লিখুন বা ঘরটি খালি রাখুন।",
+      "error": "হিসাব করা যায়নি। আবার চেষ্টা করুন।",
+      "romanName": "এই পদ্ধতির জন্য নামের সম্পূর্ণ রোমান বানান (A–Z) লিখুন।"
+    }
+  },
+  "mr": {
+    "birth": {
+      "calculatorHeading": "चंद्रराशी, सूर्यराशी आणि लग्न काढा",
+      "calculatorIntro": "राशी, नक्षत्र, अयनांश आणि जीवनपथ अंक पाहण्यासाठी जन्मतारीख, स्थानिक वेळ आणि जन्मस्थान भरा.",
+      "calculatorAwaitingInput": "गणना पाहण्यासाठी जन्माची माहिती भरा.",
+      "calculatorCheckDetails": "जन्माची माहिती तपासून पुन्हा प्रयत्न करा.",
+      "calculatorCivilTime": "तारीख, स्थानिक वेळ आणि वेळक्षेत्र तपासा. घड्याळाची वेळ बदलली असल्यास जन्माच्या वेळी लागू असलेला UTC फरक निवडा.",
+      "calculatorUnavailable": "कुंडलीची गणना करता आली नाही. पुन्हा प्रयत्न करा.",
+      "calculatorMethod": "तुमच्या जन्ममाहितीवरून निवडलेल्या पद्धतीने राशी आणि नक्षत्र काढले आहेत. पारंपरिक कुंडली जुळवण्यासाठी दोघांची जन्ममाहिती लागते.",
+      "calculatorTwoPeople": "दोघांच्या कुंडल्या जुळवा"
+    },
+    "numerology": {
+      "formTitle": "अंकशास्त्राची गणना करा",
+      "formCopy": "नावाचे पूर्ण रोमन स्पेलिंग (A–Z) आणि जन्मतारीख लिहा. मोबाइल व वाहन क्रमांक ऐच्छिक आहेत.",
+      "fullName": "संपूर्ण नाव",
+      "dob": "जन्मतारीख",
+      "mobile": "मोबाइल क्रमांक",
+      "vehicle": "वाहन क्रमांक",
+      "optional": "ऐच्छिक",
+      "calculate": "गणना करा",
+      "calculating": "गणना सुरू आहे…",
+      "required": "ही माहिती भरणे आवश्यक आहे.",
+      "invalidDate": "योग्य जन्मतारीख लिहा.",
+      "invalidMobile": "योग्य मोबाइल क्रमांक लिहा किंवा हा रकाना रिकामा ठेवा.",
+      "invalidVehicle": "योग्य वाहन क्रमांक लिहा किंवा हा रकाना रिकामा ठेवा.",
+      "error": "गणना करता आली नाही. पुन्हा प्रयत्न करा.",
+      "romanName": "या पद्धतीसाठी नावाचे पूर्ण रोमन स्पेलिंग (A–Z) लिहा."
+    }
+  },
+  "es": {
+    "birth": {
+      "calculatorHeading": "Calcula tu signo lunar, signo solar y ascendente",
+      "calculatorIntro": "Introduce la fecha, la hora local y el lugar de nacimiento para ver tus signos, nakshatra, ayanamsa y número de camino de vida.",
+      "calculatorAwaitingInput": "Introduce tus datos de nacimiento para ver el cálculo.",
+      "calculatorCheckDetails": "Revisa tus datos de nacimiento y vuelve a intentarlo.",
+      "calculatorCivilTime": "Revisa la fecha, la hora local y la zona horaria. Si hubo un cambio de hora, indica la diferencia horaria respecto a UTC vigente en el momento del nacimiento.",
+      "calculatorUnavailable": "No se ha podido calcular la carta natal. Vuelve a intentarlo.",
+      "calculatorMethod": "Los signos y el nakshatra se calculan a partir de los datos de nacimiento con el método elegido. La comparación tradicional de cartas requiere los datos de ambas personas.",
+      "calculatorTwoPeople": "Comparar dos cartas natales"
+    },
+    "numerology": {
+      "formTitle": "Calcula tu informe de numerología",
+      "formCopy": "Escribe tu nombre completo en letras de la A a la Z y tu fecha de nacimiento. El teléfono y la matrícula son opcionales.",
+      "fullName": "Nombre completo",
+      "dob": "Fecha de nacimiento",
+      "mobile": "Número de móvil",
+      "vehicle": "Matrícula del vehículo",
+      "optional": "opcional",
+      "calculate": "Calcular numerología",
+      "calculating": "Calculando…",
+      "required": "Este campo es obligatorio.",
+      "invalidDate": "Introduce una fecha de nacimiento válida.",
+      "invalidMobile": "Introduce un número de móvil válido o deja el campo en blanco.",
+      "invalidVehicle": "Introduce una matrícula válida o deja el campo en blanco.",
+      "error": "No se ha podido realizar el cálculo. Vuelve a intentarlo.",
+      "romanName": "Este método requiere el nombre completo en letras de la A a la Z, sin tildes."
+    }
+  },
+  "fr": {
+    "birth": {
+      "calculatorHeading": "Calcul du signe lunaire, du signe solaire et de l’ascendant",
+      "calculatorIntro": "Indiquez votre date, votre heure locale et votre lieu de naissance pour obtenir vos signes, votre nakshatra, votre ayanamsa et votre nombre de chemin de vie.",
+      "calculatorAwaitingInput": "Renseignez vos données de naissance pour afficher le calcul.",
+      "calculatorCheckDetails": "Vérifiez vos données de naissance et réessayez.",
+      "calculatorCivilTime": "Vérifiez la date, l’heure locale et le fuseau horaire. En cas de changement d’heure, indiquez le décalage UTC en vigueur au moment de la naissance.",
+      "calculatorUnavailable": "Le calcul du thème natal a échoué. Veuillez réessayer.",
+      "calculatorMethod": "Les signes et le nakshatra sont calculés à partir des données de naissance selon la méthode choisie. La comparaison traditionnelle nécessite les données des deux personnes.",
+      "calculatorTwoPeople": "Comparer deux thèmes nataux"
+    },
+    "numerology": {
+      "formTitle": "Calculez votre profil numérologique",
+      "formCopy": "Saisissez votre nom complet en lettres de A à Z et votre date de naissance. Le numéro de téléphone et l’immatriculation sont facultatifs.",
+      "fullName": "Nom complet",
+      "dob": "Date de naissance",
+      "mobile": "Numéro de portable",
+      "vehicle": "Immatriculation du véhicule",
+      "optional": "facultatif",
+      "calculate": "Calculer mon profil",
+      "calculating": "Calcul en cours…",
+      "required": "Ce champ est obligatoire.",
+      "invalidDate": "Saisissez une date de naissance valide.",
+      "invalidMobile": "Saisissez un numéro de portable valide ou laissez ce champ vide.",
+      "invalidVehicle": "Saisissez une immatriculation valide ou laissez ce champ vide.",
+      "error": "Le calcul a échoué. Veuillez réessayer.",
+      "romanName": "Cette méthode nécessite votre nom complet en lettres de A à Z, sans accents."
+    }
+  },
+  "ar": {
+    "birth": {
+      "calculatorHeading": "احسب برج القمر وبرج الشمس والطالع",
+      "calculatorIntro": "أدخل تاريخ الميلاد والوقت المحلي ومكان الميلاد لعرض الأبراج والمنزلة القمرية والأيانامشا ورقم مسار الحياة.",
+      "calculatorAwaitingInput": "أدخل بيانات الميلاد لعرض نتيجة الحساب.",
+      "calculatorCheckDetails": "تحقق من بيانات الميلاد ثم حاول مرة أخرى.",
+      "calculatorCivilTime": "تحقق من التاريخ والوقت المحلي والمنطقة الزمنية. إذا تغير التوقيت عند الميلاد، فاختر فرق التوقيت عن UTC الذي كان سارياً حينها.",
+      "calculatorUnavailable": "تعذر حساب خريطة الميلاد. حاول مرة أخرى.",
+      "calculatorMethod": "تُحسب الأبراج والمنزلة القمرية من بيانات الميلاد وفق الطريقة المختارة. تتطلب المقارنة التقليدية بين خريطتين بيانات الميلاد لكل شخص.",
+      "calculatorTwoPeople": "قارن بين خريطتي ميلاد"
+    },
+    "numerology": {
+      "formTitle": "احسب تقرير علم الأعداد",
+      "formCopy": "أدخل اسمك كاملاً بالحروف اللاتينية من A إلى Z وتاريخ ميلادك. رقم الهاتف ورقم تسجيل المركبة اختياريان.",
+      "fullName": "الاسم الكامل",
+      "dob": "تاريخ الميلاد",
+      "mobile": "رقم الهاتف المحمول",
+      "vehicle": "رقم تسجيل المركبة",
+      "optional": "اختياري",
+      "calculate": "احسب التقرير",
+      "calculating": "جارٍ الحساب…",
+      "required": "هذا الحقل مطلوب.",
+      "invalidDate": "أدخل تاريخ ميلاد صحيحاً.",
+      "invalidMobile": "أدخل رقم هاتف صحيحاً أو اترك الحقل فارغاً.",
+      "invalidVehicle": "أدخل رقم تسجيل مركبة صحيحاً أو اترك الحقل فارغاً.",
+      "error": "تعذر إتمام الحساب. حاول مرة أخرى.",
+      "romanName": "تتطلب هذه الطريقة كتابة الاسم كاملاً بالحروف اللاتينية من A إلى Z."
+    }
+  }
+}

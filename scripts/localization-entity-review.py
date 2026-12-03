@@ -129,3 +129,64 @@ def load_decisions(path, source_sha):
         out[k]=row
     return out
 
+
+
+def astronomical_catalogues(directory):
+    if not directory:
+        return {}
+    catalogues = []
+    for filename, repo in [("kstars-planets.json","KDE/kstars"), ("stellarium-planets.json","Stellarium/stellarium")]:
+        catalogue = json.loads((directory / filename).read_bytes())
+        if catalogue["repo"] != repo:
+            raise ValueError("Unexpected astronomical catalogue publisher")
+        catalogues.append((repo,catalogue["locales"]))
+    selected = {}
+    for code in catalogues[0][1].keys() & catalogues[1][1].keys():
+        records = [entry[1][code] for entry in catalogues]
+        file_locale = {"zh-Hans":"zh_CN","zh-Hant":"zh_TW"}.get(code, code)
+        paths = [f"po/{file_locale}/kstars.po",f"po/stellarium-sky/{file_locale}.po"]
+        if any(record["path"] != expected or not re.fullmatch(r"[0-9a-f]{40}",record["blobSha1"])
+               for record,expected in zip(records,paths)):
+            raise ValueError("Unbound astronomical translation file: " + code)
+        planets = {}
+        for english in ("Sun","Moon","Mercury","Venus","Mars","Jupiter","Saturn"):
+            labels = [record["planetLabels"].get(english) for record in records]
+            if not all(labels) or labels[0]["text"] != labels[1]["text"]:
+                continue
+            text = labels[0]["text"]
+            if not text.strip() or not all(label["locator"] for label in labels):
+                continue
+            evidence = [{"repo":repo, "blobSha1":record["blobSha1"], "path":record["path"], "locator":label["locator"]}
+                        for (repo,_),record,label in zip(catalogues,records,labels)]
+            planets[english] = {"text":text, "evidence":evidence}
+        selected[code] = planets
+    return selected
+
+
+def astronomical_additions(code, units, identities, grant, prior, selected, rows, rejected, catalogues, valid):
+    planets = catalogues.get(code,{})
+    additions = {}
+    for uid in sorted(grant - selected.keys()):
+        if not uid.startswith("royal.term.") or uid not in identities or identities[uid][0] != "graha":
+            continue
+        source = units[uid]
+        label = planets.get(source["source"])
+        if not label:
+            continue
+        text = label["text"]
+        # Both independent astronomy applications explicitly translate this same named body.
+        # An unchanged Roman spelling remains a factual display label, distinct from translated text.
+        retained = text == source["source"]
+        failure = valid(source,text)
+        if failure and not (failure == "UNCHANGED_SOURCE" and retained):
+            continue
+        if uid in rejected and uid in rows and key(rows[uid]["text"]) == key(text):
+            continue
+        other_identities = {identities[k][1] for k,v in (prior | selected | additions).items()
+                            if k in identities and identities[k][0] == "graha" and key(v["text"]) == key(text)}
+        if other_identities - {source["source"]}:
+            continue
+        additions[uid] = {"text":text, "sourceSha256":source["sourceSha256"], "origin":"ATTESTED_ASTRONOMICAL_DISPLAY",
+                          "reviewStatus":"RETAINED_DISPLAY_TERM" if retained else "DRAFT_NATIVE_REVIEW_REQUIRED",
+                          "lexicalEvidence":label["evidence"]}
+    return additions

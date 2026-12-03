@@ -1,0 +1,2587 @@
+{
+  "provenance": {
+    "baselineCommit": "16e2b0a38396d8371e70e945cc245a48d4d80971",
+    "baselineTree": "a280f1943ebdfb88422087b0f166e0494c7eab0e",
+    "legacyFixtureSha256": "921add05c7b3ca67c557a6d681f7e1c9e2a39ffe77c68f81ad42e0da4454dc48",
+    "fixtureVersion": "royal-defaults-v2"
+  },
+  "rows": [
+    {
+      "key": "premium-kundli/en",
+      "shape": {
+        "pages": 29,
+        "title": "NAKSHARIX | Premium Personalized Kundli Report | r31-origin-premium-kundli-en",
+        "receipt": "naksharix-royal-qc-v1-b0a17f64ee5d0db35123f6bbf8ed979cf2de87350341fc01b5d31442647b331b",
+        "streamCount": 29,
+        "streamsSha256": "c45e77604e8031c73d685fc441a76bf1895c247cf761b7e3f30c6931f90fa3d3",
+        "annotationsSha256": "cfecc83314b9605c9eb406ea6a2a4116aebe03aa56b7ff523711608c6d211b36",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            2,
+            17
+          ],
+          [
+            2,
+            18
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            25
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            2,
+            29
+          ]
+        ]
+      }
+    },
+    {
+      "key": "premium-kundli/hi",
+      "shape": {
+        "pages": 26,
+        "title": "NAKSHARIX | प्रीमियम व्यक्तिगत कुंडली रिपोर्ट | r31-origin-premium-kundli-hi",
+        "receipt": "naksharix-royal-qc-v1-e3b1a5a5ffd6f8a0b80cd8819c42f71c2df68c715c6c77f04011be4e19e2a818",
+        "streamCount": 26,
+        "streamsSha256": "cef62964251bd89534faec566c558721541574e1d4ce5b93b4c4cb18ef9048a2",
+        "annotationsSha256": "1e2ff42e79e01978a6aa27f87e206b3a51672dadab3113fad4a99b8a4f65ebee",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            2,
+            17
+          ],
+          [
+            2,
+            18
+          ],
+          [
+            2,
+            21
+          ],
+          [
+            2,
+            23
+          ],
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            25
+          ],
+          [
+            2,
+            26
+          ]
+        ]
+      }
+    },
+    {
+      "key": "premium-kundli/hinglish",
+      "shape": {
+        "pages": 28,
+        "title": "NAKSHARIX | Premium Personalized Kundli Report | r31-origin-premium-kundli-hinglish",
+        "receipt": "naksharix-royal-qc-v1-08292e21e239c74b58ec7801520bf834197948bfa0b5f7d11074928bd858b46a",
+        "streamCount": 28,
+        "streamsSha256": "35aefac965fbf238b6a68dfdb96422dae6bb334daa7f23b88a8d1c791886ddfe",
+        "annotationsSha256": "2a64077e9e5d6f79aa9b2c423c847c4a0bb0e9b513cec6b084b9f33251ea8fb2",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            2,
+            17
+          ],
+          [
+            2,
+            18
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            25
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            2,
+            28
+          ]
+        ]
+      }
+    },
+    {
+      "key": "couple-kundli/en",
+      "shape": {
+        "pages": 17,
+        "title": "NAKSHARIX | Couple Kundli / Match Making Report | r31-origin-couple-kundli-en",
+        "receipt": "naksharix-royal-qc-v1-bebd8d9d10be60e60adea2000b10833c33ce5dd6a241a1865b775f82e18265a5",
+        "streamCount": 17,
+        "streamsSha256": "ee831f3fcc6856671192104d983ca417de5781f8f64829485fc39da3a42aa94b",
+        "annotationsSha256": "a3ebd08ea95cc80dd595b017e7e4f4059f607643e7b60b440fc85b5f01a5a0f9",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "key": "couple-kundli/hi",
+      "shape": {
+        "pages": 15,
+        "title": "NAKSHARIX | कपल कुंडली / मिलान रिपोर्ट | r31-origin-couple-kundli-hi",
+        "receipt": "naksharix-royal-qc-v1-7086be7a42c0ffd074acfe4f39878a6f27d44bdac7c1f65263527ffe3736af61",
+        "streamCount": 15,
+        "streamsSha256": "bcf464921a45219da618d266490c2a46416096d2695ab2514f0ffcb8d886e83a",
+        "annotationsSha256": "f971c78b2c86b89f07620740415f4f436c0a46b12fcd38c49e2fac9a922921bd",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "key": "couple-kundli/hinglish",
+      "shape": {
+        "pages": 17,
+        "title": "NAKSHARIX | Couple Kundli / Match Making Report | r31-origin-couple-kundli-hinglish",
+        "receipt": "naksharix-royal-qc-v1-3aad8f9863fa2d8937698f8d76035d5faa0d3a155fa39a4d2b57c0214c40761a",
+        "streamCount": 17,
+        "streamsSha256": "9146bf4ed211c0010868608ba839356c831d1285d6918a7fdfb6d8959f667d14",
+        "annotationsSha256": "48b8e2fba839cb3af5d15dda8b59dca7ccfba0cbae341021dce78db7cbe0f01a",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "key": "career-report/en",
+      "shape": {
+        "pages": 14,
+        "title": "NAKSHARIX | Career Report | r31-origin-career-report-en",
+        "receipt": "naksharix-royal-qc-v1-71fd228f0dd1843dd8eb3e4fb6c1043424c2e00bb84e4f560d83de7294f272db",
+        "streamCount": 14,
+        "streamsSha256": "928d6f00c9590b60f515c1c8bcd2a4e5bfc0e135ea560de0341cf6416936b8e8",
+        "annotationsSha256": "25a5f824545605ae8b5a7400267b8afdf5e196af744846beedebe485cd8bae7c",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            14
+          ]
+        ]
+      }
+    },
+    {
+      "key": "career-report/hi",
+      "shape": {
+        "pages": 12,
+        "title": "NAKSHARIX | करियर रिपोर्ट | r31-origin-career-report-hi",
+        "receipt": "naksharix-royal-qc-v1-0ffa4552393cc1b26059067f687a1225c6529896ac9307124894e2506eb4d4aa",
+        "streamCount": 12,
+        "streamsSha256": "cd90d4f9f88aad5d16eec2fddad3fa6c661268093fb9e3b2c091ac6a357d9e80",
+        "annotationsSha256": "da22f03ae7bcb3c211216b721f28f64c4deeb5fb0474a14d6f330be052ba034a",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "key": "career-report/hinglish",
+      "shape": {
+        "pages": 14,
+        "title": "NAKSHARIX | Career Report | r31-origin-career-report-hinglish",
+        "receipt": "naksharix-royal-qc-v1-9161521fd9e74fdc2148bb856e1df580c62aaec3aef8f62e07be661b8b28c9ed",
+        "streamCount": 14,
+        "streamsSha256": "22fc2724ed9182766f2b087b8cfacae52208401f1a08e1fec069b75dbe31f62e",
+        "annotationsSha256": "0776b1aa607384731b80ea82fefa8f4410c493f26c749301febc3804a96b408c",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            14
+          ]
+        ]
+      }
+    },
+    {
+      "key": "wealth-report/en",
+      "shape": {
+        "pages": 14,
+        "title": "NAKSHARIX | Wealth Report | r31-origin-wealth-report-en",
+        "receipt": "naksharix-royal-qc-v1-07752154b0f0fbdab1a42acdf4ed870470e255aba2cd6c8c71cc3824a3deb2b4",
+        "streamCount": 14,
+        "streamsSha256": "f80a4390608533f87e6c24144f33c08d791f9c0ebbc98ac5f0ab063ff2d09460",
+        "annotationsSha256": "2497379313a7de262dabee923382e4f3b912e5dfc4b69cd3cf22cb27268fbfb7",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            14
+          ]
+        ]
+      }
+    },
+    {
+      "key": "wealth-report/hi",
+      "shape": {
+        "pages": 12,
+        "title": "NAKSHARIX | धन रिपोर्ट | r31-origin-wealth-report-hi",
+        "receipt": "naksharix-royal-qc-v1-cdcca0b53ef5a0d860bde70bbf39a1b4064975cb1bae86647940dbea7343f964",
+        "streamCount": 12,
+        "streamsSha256": "89d480db24dee60392d47f156f78a30ca784e196dc59d0106aa333cb9365682b",
+        "annotationsSha256": "dcf2f5c4a933b4ec47b09dda65bc2b1ee8d8d8c632e61f1cc21cdb8eaaaabbe4",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "key": "wealth-report/hinglish",
+      "shape": {
+        "pages": 14,
+        "title": "NAKSHARIX | Wealth Report | r31-origin-wealth-report-hinglish",
+        "receipt": "naksharix-royal-qc-v1-ec212cf5fb1e1518a9458fe14851fdd7ec4a3b3556c063f1cb9613326e43f63c",
+        "streamCount": 14,
+        "streamsSha256": "005cb30826506282264e9cbc613e45cc8cb51d3bd084aabe0f45261cfe8f9d09",
+        "annotationsSha256": "ec8fbad8a0d1be354de8d4b9ad977063f35a8704a3849dfa8f5f99331e0481ea",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            14
+          ]
+        ]
+      }
+    },
+    {
+      "key": "love-report/en",
+      "shape": {
+        "pages": 13,
+        "title": "NAKSHARIX | Love / Relationship Report | r31-origin-love-report-en",
+        "receipt": "naksharix-royal-qc-v1-e94ed129cfcb9d46db64edcac2af319fa8264afd3baadc4c63c2dac6f077897b",
+        "streamCount": 13,
+        "streamsSha256": "eabbf42f5cd26454ce94ae78aab91cc0c2a2547fc1c6112b056006a547fa4d73",
+        "annotationsSha256": "9c98ada7fec467c48c30d0f691accb67b344af16bb81429a0fb29bca7ec18c1e",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "key": "love-report/hi",
+      "shape": {
+        "pages": 11,
+        "title": "NAKSHARIX | प्रेम / संबंध रिपोर्ट | r31-origin-love-report-hi",
+        "receipt": "naksharix-royal-qc-v1-53ed76fd481fe9a8cb9f03189328b82c23a8663b3197afc09e9f8e332cc29853",
+        "streamCount": 11,
+        "streamsSha256": "27d3084cff370ea6e72f7f3fbaaa6f71afb57f4940bcbe750fe10ca19b65cac8",
+        "annotationsSha256": "6413fa18ae0e0c80c7de22ab605c32fa587fb6db250d99d84758b84877d6cd3b",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "key": "love-report/hinglish",
+      "shape": {
+        "pages": 13,
+        "title": "NAKSHARIX | Love / Relationship Report | r31-origin-love-report-hinglish",
+        "receipt": "naksharix-royal-qc-v1-dd155975cd5813140c2c21759b03dffdb378a8f79a63ea156dc0144e663edc8d",
+        "streamCount": 13,
+        "streamsSha256": "d51c402944f40eeea360b3460139ae210e0ebf67b445e20b68cd6f4b0bb7f108",
+        "annotationsSha256": "2ecb62cf4c8ae64803d7826b1089897318f85ba687a2e4a2e8e81ee0192e4686",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "key": "baby-name-report/en",
+      "shape": {
+        "pages": 12,
+        "title": "NAKSHARIX | Baby Name Report | r31-origin-baby-name-report-en",
+        "receipt": "naksharix-royal-qc-v1-0a6fb96c28c4fcd37f9b68117f8e65c3c88b064886bcbd92dccefa576d1a4f2f",
+        "streamCount": 12,
+        "streamsSha256": "51a9150c047de4746ecf8429ec629d3cf883d4c7c2ff5a6ab72bdfdf25cb0832",
+        "annotationsSha256": "645fc70d8d5fc58c7c7a4e4f28066e0fa7c4b6874a6493440d5d0105a7b6d1d1",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "key": "baby-name-report/hi",
+      "shape": {
+        "pages": 11,
+        "title": "NAKSHARIX | बेबी नाम रिपोर्ट | r31-origin-baby-name-report-hi",
+        "receipt": "naksharix-royal-qc-v1-b3f78469c53bfe3edcf9521927eacd930cc93b3be2eed11748f3aefd0a0de7b2",
+        "streamCount": 11,
+        "streamsSha256": "2da947e93e9ae730506c11409581672e87b6ddb4af28b18fd49d16fdce28dfe8",
+        "annotationsSha256": "66c43988d72d04be885d0833bae5bef26546c112400a22518d6d5d7a46c542d8",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "key": "baby-name-report/hinglish",
+      "shape": {
+        "pages": 12,
+        "title": "NAKSHARIX | Baby Name Report | r31-origin-baby-name-report-hinglish",
+        "receipt": "naksharix-royal-qc-v1-6904388a5509a7aba3d19fdddf04f04ea58d61d1269edd094c257974649e7cae",
+        "streamCount": 12,
+        "streamsSha256": "99e7aad33ea755417424db873c11381ee65c2178b80ebe1cd7e519d78102731d",
+        "annotationsSha256": "61f6ce0d8510f9fa45030c8fea54f4bd51ae735e8ab448cd5c32867f20d02d4f",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "key": "sade-sati-report/en",
+      "shape": {
+        "pages": 11,
+        "title": "NAKSHARIX | Sade Sati Report | r31-origin-sade-sati-report-en",
+        "receipt": "naksharix-royal-qc-v1-c3144a5c423490194ad00f1cd80394351084ad0c8e3c97ee47cc60721896ff08",
+        "streamCount": 11,
+        "streamsSha256": "e8f68b7a70eaaad91b98a2c1bd5aba03445190fe8eac6ef4518ca4df8ecfe7e0",
+        "annotationsSha256": "6bf5f7d6bff4546f459e7c7b104a712c60efefe9f4955d0074b2321b73f19498",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "key": "sade-sati-report/hi",
+      "shape": {
+        "pages": 10,
+        "title": "NAKSHARIX | साढ़े साती रिपोर्ट | r31-origin-sade-sati-report-hi",
+        "receipt": "naksharix-royal-qc-v1-0e40573f0783522701c9c3bb390019daa7a9880523d068bf1bb8392260922ca6",
+        "streamCount": 10,
+        "streamsSha256": "e42521f45c713557763dcdb2eb0eab9d5020202a80c73563f2f1d136caf76508",
+        "annotationsSha256": "63b1d8a390daeaa565336a6398b5316eccbcd943aaae3989954cd2e7079bc569",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "key": "sade-sati-report/hinglish",
+      "shape": {
+        "pages": 11,
+        "title": "NAKSHARIX | Sade Sati Report | r31-origin-sade-sati-report-hinglish",
+        "receipt": "naksharix-royal-qc-v1-994409b5409ec537aef12cca902fc0a4376bf62ebe47b0c6c566f192dbcf8e61",
+        "streamCount": 11,
+        "streamsSha256": "749377965dc83e11a497fae1bc2d98691495c5fb21a4c2fa15a3c0aeb6890147",
+        "annotationsSha256": "56b0cce440b9a394e8a99069248d46a4b032d31d5f618f27d878b4907d0d8440",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "key": "manglik-kaal-sarp-report/en",
+      "shape": {
+        "pages": 12,
+        "title": "NAKSHARIX | Manglik / Kaal Sarp Report | r31-origin-manglik-kaal-sarp-report-en",
+        "receipt": "naksharix-royal-qc-v1-3b0f2cb944b338bbf079597678740876610420291aca7b9460c195381a1c5671",
+        "streamCount": 12,
+        "streamsSha256": "293c4443e790a66c0c5f4feeb904ca000aa67183fcce1f586fb298d12792c0cb",
+        "annotationsSha256": "7aa43b39fcae41528c6782f60ebc2ae153044ca2699831bcc3eb97ee033c8f9f",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "key": "manglik-kaal-sarp-report/hi",
+      "shape": {
+        "pages": 11,
+        "title": "NAKSHARIX | मांगलिक / काल सर्प रिपोर्ट | r31-origin-manglik-kaal-sarp-report-hi",
+        "receipt": "naksharix-royal-qc-v1-4b2186839ff5b666311e2fdc1ee31fc0e0cd5588ec330d524423ee7222e45a99",
+        "streamCount": 11,
+        "streamsSha256": "e69413acfab91981b7311d841ca0a5fa02d9574d67f74f25e1278c397d185799",
+        "annotationsSha256": "2b93b759fd524eee5f05e270e744bb430c1b0ffdd2b75edafeda046ffb91728e",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "key": "manglik-kaal-sarp-report/hinglish",
+      "shape": {
+        "pages": 12,
+        "title": "NAKSHARIX | Manglik / Kaal Sarp Report | r31-origin-manglik-kaal-sarp-report-hinglish",
+        "receipt": "naksharix-royal-qc-v1-82a0e1e0047942d5a044c111ffd8bf8a75ccd7cf98bc1f72617f7f6d78977334",
+        "streamCount": 12,
+        "streamsSha256": "386c4cb19151feb3b839825281f75a48d440252b836322f2fb6ebe5f575fb5c2",
+        "annotationsSha256": "c3616f687bd069c6b22b69339436d43f8410fc225a8d03435b002e1848d26032",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "key": "numerology-lo-shu-report/en",
+      "shape": {
+        "pages": 16,
+        "title": "NAKSHARIX | Numerology + Lo Shu Report | r31-origin-numerology-lo-shu-report-en",
+        "receipt": "naksharix-royal-qc-v1-d5fc84f274ed751561633491f71e75f690ea7e0e97f791d233df410d14099e9b",
+        "streamCount": 16,
+        "streamsSha256": "011ab64178fb7feb37f94b72ac9bd5894000f266c880ada9a7ad6543c08acaf0",
+        "annotationsSha256": "64a13adc4e1f2e156c6c18c10dcdd23da1f9c6de57262e514ce2b2940bf5ace0",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "key": "numerology-lo-shu-report/hi",
+      "shape": {
+        "pages": 15,
+        "title": "NAKSHARIX | अंक ज्योतिष + लो शू रिपोर्ट | r31-origin-numerology-lo-shu-report-hi",
+        "receipt": "naksharix-royal-qc-v1-a4af8ee3d7b42d980d2ef4d42ac0b06e6c8fd8127121d25b6565508f2069733e",
+        "streamCount": 15,
+        "streamsSha256": "acf2165cd8f784314bfea583256def81adc1aaa7588b1941ef7862c15731d688",
+        "annotationsSha256": "f4e316430c5952411c4fac350da4d47d8ad935872bbd192f7c8f16b4939e14ec",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            14
+          ]
+        ]
+      }
+    },
+    {
+      "key": "numerology-lo-shu-report/hinglish",
+      "shape": {
+        "pages": 16,
+        "title": "NAKSHARIX | Numerology + Lo Shu Report | r31-origin-numerology-lo-shu-report-hinglish",
+        "receipt": "naksharix-royal-qc-v1-d768e2783a4bcff2f4020dd91017bf604d618939667b58e8c60ffba01bd11ebb",
+        "streamCount": 16,
+        "streamsSha256": "10ccd6f917b5f7360c04414ec1de456f75ffa2ac654aff34b6e6632c69a6eaab",
+        "annotationsSha256": "026044716588098a5f1cd48456eef9fc215f1e45d7a279c6cea36a9b12b9c776",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "key": "name-correction-report/en",
+      "shape": {
+        "pages": 14,
+        "title": "NAKSHARIX | Name Correction Report | r31-origin-name-correction-report-en",
+        "receipt": "naksharix-royal-qc-v1-fdee2a55c21712933bf0d8409748c9843d11617de00e7402930fbd4553e5d3dd",
+        "streamCount": 14,
+        "streamsSha256": "6cbcbd0eb523facf3204cc1bb04551c0f3cccac2c12a95471646d399347c6ca7",
+        "annotationsSha256": "70d48d2bff8ce15342a4ec65a6b218ebbc399c2dba8c50f3e2d01eabb28b1662",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "key": "name-correction-report/hi",
+      "shape": {
+        "pages": 13,
+        "title": "NAKSHARIX | नाम सुधार रिपोर्ट | r31-origin-name-correction-report-hi",
+        "receipt": "naksharix-royal-qc-v1-2499d97f6e4769845a8cc22a0cea8392a535c716c900f53275cac3d47a7f37f8",
+        "streamCount": 13,
+        "streamsSha256": "95ab8f95cf6e8af23327be8d57fb68c78d027fe272e64866ddf788ad28ade777",
+        "annotationsSha256": "2d801c4ed74e3c9d446632045442f253ac7a2c5640acdde191100dd82199a508",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "key": "name-correction-report/hinglish",
+      "shape": {
+        "pages": 13,
+        "title": "NAKSHARIX | Name Correction Report | r31-origin-name-correction-report-hinglish",
+        "receipt": "naksharix-royal-qc-v1-16e2915778f49912e796765778c4151ed05f2cbc231844f04052646b9dc53ac5",
+        "streamCount": 13,
+        "streamsSha256": "e9650b47f9f835a9062bc32813b7167d525aa421c4b5735ef7325ac847792e09",
+        "annotationsSha256": "9f8a277d3b5eee71a5ed8e0704c55055ea0af95ea739237d39f7901ba04db07d",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "key": "yearly-horoscope-report/en",
+      "shape": {
+        "pages": 29,
+        "title": "NAKSHARIX | Yearly Horoscope Report | r31-origin-yearly-horoscope-report-en",
+        "receipt": "naksharix-royal-qc-v1-94ece5846d6e34156d624919810046b5a9b595461bd5b352aecfe4f144ce86b9",
+        "streamCount": 29,
+        "streamsSha256": "abbfe2e2b7590aa75c5ce8b1e4178e94beaa0c379adbf8b95aaf46d35744d556",
+        "annotationsSha256": "6c2ffe707f7336e27ca2c22d4e0e8b7485dc7d21fbe832e819c018849665ebb9",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            2,
+            29
+          ]
+        ]
+      }
+    },
+    {
+      "key": "yearly-horoscope-report/hi",
+      "shape": {
+        "pages": 21,
+        "title": "NAKSHARIX | वार्षिक राशिफल रिपोर्ट | r31-origin-yearly-horoscope-report-hi",
+        "receipt": "naksharix-royal-qc-v1-21fd87490325bc7f2a0faafe0a686ebd5fa7ea1d4325d16b3d32d932f1b27402",
+        "streamCount": 21,
+        "streamsSha256": "31c0e61dbc44ba4ca0fff3ea5ba2466e655a2c9e6d6ef9e8a39ce7c6bf0ee695",
+        "annotationsSha256": "2e2ef41cf94285cd0effc339ae5eb98419a2400618e9fd629b44e139a5da9e53",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            19
+          ],
+          [
+            2,
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "key": "yearly-horoscope-report/hinglish",
+      "shape": {
+        "pages": 24,
+        "title": "NAKSHARIX | Yearly Horoscope Report | r31-origin-yearly-horoscope-report-hinglish",
+        "receipt": "naksharix-royal-qc-v1-705730617dbd1451949e5b57a5f46b9830b79948bd7e93b79aedf840ff558d23",
+        "streamCount": 24,
+        "streamsSha256": "f36f21ba5ca5c30fad38c4205e1beb7e93211f1f6e07b7769c66514ef92e978b",
+        "annotationsSha256": "0bf5ce8dd44cac8b74999555f02a4180e8f6f69f85bdefac43baed24cee01470",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            2,
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "key": "transit-report/en",
+      "shape": {
+        "pages": 17,
+        "title": "NAKSHARIX | Transit Report | r31-origin-transit-report-en",
+        "receipt": "naksharix-royal-qc-v1-ff3c21a4b4938326009326ae899325fc7f10833a5ae7824fbc795767e61c1083",
+        "streamCount": 17,
+        "streamsSha256": "6870bce38456df14e8d6a29235715d8dd365ef7b4ed68c9e497b7fae340aebbe",
+        "annotationsSha256": "db5819ea26ecd9a032b91a427c063c0cf08ce77b462f6ac19942ba64c47397a6",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "key": "transit-report/hi",
+      "shape": {
+        "pages": 14,
+        "title": "NAKSHARIX | गोचर रिपोर्ट | r31-origin-transit-report-hi",
+        "receipt": "naksharix-royal-qc-v1-949b5d5e6ce36710127734b0fd27801021bb5e1af72a6e22de0ad6256d117d60",
+        "streamCount": 14,
+        "streamsSha256": "b2e72887cb87719edb731701679fb4ad90686e8ecf2e3968e3c8526101cca251",
+        "annotationsSha256": "6b5b61dd5137909ac1f3f1ee94d416207f6d178c89862f07741a2af9e4711c32",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            14
+          ]
+        ]
+      }
+    },
+    {
+      "key": "transit-report/hinglish",
+      "shape": {
+        "pages": 16,
+        "title": "NAKSHARIX | Transit Report | r31-origin-transit-report-hinglish",
+        "receipt": "naksharix-royal-qc-v1-2f2fe9aa243e242d8125871de25b3d61276d1e22f45e66bc7ba932f525747cb4",
+        "streamCount": 16,
+        "streamsSha256": "eadec57ca1471105f9f822f59603bd6117701ca063ca903565616325f43942a9",
+        "annotationsSha256": "7cb244cd52d157687a92750855a755feeb3fef585ab32d2c5b349eec8234d032",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "key": "rahu-ketu-report/en",
+      "shape": {
+        "pages": 11,
+        "title": "NAKSHARIX | Rahu Ketu Report | r31-origin-rahu-ketu-report-en",
+        "receipt": "naksharix-royal-qc-v1-e6b8eb90045e79052379f3b4c5dc32073f0ba0a30d35f1b5baeabbdc872adde8",
+        "streamCount": 11,
+        "streamsSha256": "401b27ba7707938aaa6e2fadc0bc4f4a9eeb2898b867096c3e3e967075364297",
+        "annotationsSha256": "8a779473cca8ce5339ed6e8c64665d789e856222cc6520262568b918df3a37b5",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "key": "rahu-ketu-report/hi",
+      "shape": {
+        "pages": 10,
+        "title": "NAKSHARIX | राहु केतु रिपोर्ट | r31-origin-rahu-ketu-report-hi",
+        "receipt": "naksharix-royal-qc-v1-657090ca5bf2c4b3ce994f47a2a1fcfe899f744e380dc1778230adc382d6a8a7",
+        "streamCount": 10,
+        "streamsSha256": "3a5d0750f7d207002fbf7b6667e1ac4432c59b66e1530bbb6026c85e91af53ad",
+        "annotationsSha256": "630e32406e48ed7f69f0ad811fcfcd337bd5e82887e0d72f8930dab1137244eb",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "key": "rahu-ketu-report/hinglish",
+      "shape": {
+        "pages": 10,
+        "title": "NAKSHARIX | Rahu Ketu Report | r31-origin-rahu-ketu-report-hinglish",
+        "receipt": "naksharix-royal-qc-v1-f6e8b43e142941f237f0754f81f01fd39ef7d7125c6d0d8d2de5b916dc37d384",
+        "streamCount": 10,
+        "streamsSha256": "fcef301b351055f668a6087cfbe1b2f88e75940e6a7b9eb6c513b451d750c5ad",
+        "annotationsSha256": "3c44f29527afd59653c38769b6084d9adb0aff78251988ac7874f13a3143509e",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "key": "jupiter-transit-report/en",
+      "shape": {
+        "pages": 10,
+        "title": "NAKSHARIX | Jupiter Transit Report | r31-origin-jupiter-transit-report-en",
+        "receipt": "naksharix-royal-qc-v1-9dff9bbb6178e7d7baf42da5d039338bd9a697a73f94b6a1854880453d451cfc",
+        "streamCount": 10,
+        "streamsSha256": "62f58e4242eddb2e4b9b516c2699d4282ce700a5cb0d57d55b302c6d087ea484",
+        "annotationsSha256": "0ac9e3f0354d7e8158ec447fe6911f1888539f68f623313ba96a739a720187da",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "key": "jupiter-transit-report/hi",
+      "shape": {
+        "pages": 9,
+        "title": "NAKSHARIX | गुरु गोचर रिपोर्ट | r31-origin-jupiter-transit-report-hi",
+        "receipt": "naksharix-royal-qc-v1-ce7088cbfe514dd0096f3ee32c697565960654a86fdb60baf820aad45bad86e6",
+        "streamCount": 9,
+        "streamsSha256": "a03c5ebdf1bff80c02220ac0dcb2e7809dd5d6d881ef1798c1b38596ee094f40",
+        "annotationsSha256": "123fe1a37fb613bf1621cc4d8800a3758778df5cc8763a18535b8fbe68251142",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "key": "jupiter-transit-report/hinglish",
+      "shape": {
+        "pages": 10,
+        "title": "NAKSHARIX | Jupiter Transit Report | r31-origin-jupiter-transit-report-hinglish",
+        "receipt": "naksharix-royal-qc-v1-259689d54b28093687705c5d5f5950dd5a0719d36ae3efd0f716549a06e320ab",
+        "streamCount": 10,
+        "streamsSha256": "0ed49128d51db443e392b46289297b3276ee9da2be9f800e30407409614100d1",
+        "annotationsSha256": "582f7f0d96f5bc94271ed98c37d5491cfef793884361c1177f3930b9d98b6371",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "key": "fortune-report/en",
+      "shape": {
+        "pages": 20,
+        "title": "NAKSHARIX | Fortune Report | r31-origin-fortune-report-en",
+        "receipt": "naksharix-royal-qc-v1-d3c75c788daf28a2ac0008786565e0f6cb7d391ef8550c7a843480fe733f61e9",
+        "streamCount": 20,
+        "streamsSha256": "de384bebf962d1833777da102b06451229bd6b149cd277e48b0ba2f5eb2b9e77",
+        "annotationsSha256": "6a8124ae3373a7c1cbe1d905e78d37ce8bfa26b7f573f0c45b513a5176b1c55a",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            2,
+            17
+          ],
+          [
+            2,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "key": "fortune-report/hi",
+      "shape": {
+        "pages": 19,
+        "title": "NAKSHARIX | भाग्य रिपोर्ट | r31-origin-fortune-report-hi",
+        "receipt": "naksharix-royal-qc-v1-d8dc0c25a5335823ed96329586d383ca07a62a7b6269db1dc9dbdcd2cd3102c3",
+        "streamCount": 19,
+        "streamsSha256": "fead6203d0e6de6bae1f0444164608b933560c5957b61374045411e816621b4c",
+        "annotationsSha256": "e8d52ed9e16ecbb946d88b0989c882ff86bcceb74fa95b5ae7411984a061198b",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            2,
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "key": "fortune-report/hinglish",
+      "shape": {
+        "pages": 20,
+        "title": "NAKSHARIX | Fortune Report | r31-origin-fortune-report-hinglish",
+        "receipt": "naksharix-royal-qc-v1-5612464b7f08d5ace576c6ba6ba02f320e3022f48ad9334fe372e15c6dbd3205",
+        "streamCount": 20,
+        "streamsSha256": "dcdc6d8de0bc882f0b9a17542c198a5cd2ba7ab52bb9fc4b7953040924abc1f0",
+        "annotationsSha256": "466392980f3f4fd54cffa366907b056cd5b92b2bb87041872be13c6cf0019cc5",
+        "destinations": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            2,
+            17
+          ],
+          [
+            2,
+            20
+          ]
+        ]
+      }
+    }
+  ]
+}

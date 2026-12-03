@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03",
+  "applicationRevisionServed": "0b718ae0baaa4e43544895e1a23856fd4e8653d6",
+  "sourceInventory": "5858608d0ae4efd8547eb472bb1f97bf0a2d1b11836879e88a7198a5bf09d866",
+  "loopbackReadbackSha256": "619730d518d792312c97a18992cb68b1a2c4030387399d784619d03b8ff695a4",
+  "scope": "Source-authored queries with an eligible mapped page, verified against the compiled site's rendered canonical, language and indexable primary text. Local development only.",
+  "eligibleMappedSourceTerms": 267,
+  "distinctPagesRead": 108,
+  "exactPlacementMatches": 249,
+  "absentInCurrentPageText": 18,
+  "existingProductionReceiptPlacements": 199,
+  "additionalLocalBuildPlacements": 50,
+  "additionalDestinations": 25,
+  "additionalByLocale": {"en": 48, "hi": 2},
+  "additionalWithExistingAnswerPassage": 38,
+  "additionalDistinctApplicationKeys": 12,
+  "lookupChecksAcrossThreeInterfaces": 747,
+  "actualHttpSearchRendersForAdditions": 150,
+  "actualHttpSearchRendersLinkingAnAnswerFragment": 114,
+  "actualHttpSearchRendersLinkingAnOrdinaryPage": 36,
+  "inventoryReconciliation": {
+    "countingUnit": "Distinct locale plus NFKC/casefolded phrase across all documented application consumers. Protected local previews are included.",
+    "existingDocumentedApplicationKeys": 7397,
+    "includingTenQualifiedMeasuredNavigationKeys": 7407,
+    "includingExisting199DatabasePlacements": 7525,
+    "includingCurrentDatabasePlacements": 7537,
+    "distinctResearchCandidates": 11692,
+    "researchCandidatesWithoutDocumentedApplicationUse": 4155,
+    "researchTarget": 42840000,
+    "researchShortfall": 42828308
+  },
+  "productionApplicationOfNewSeed": "unverified"
+}

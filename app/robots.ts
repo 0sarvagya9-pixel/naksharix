@@ -3,6 +3,9 @@ import { isAiAstrologerReady } from "@/lib/ai/feature-status";
 import { env } from "@/lib/env";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
 
+// Use the running site’s canonical origin and current publication settings.
+export const dynamic = "force-dynamic";
+
 export default function robots(): MetadataRoute.Robots {
   const aiReady = isAiAstrologerReady();
   const seoOrigin = canonicalSeoOrigin(env.NEXT_PUBLIC_APP_URL);

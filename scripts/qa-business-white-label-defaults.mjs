@@ -5,6 +5,24 @@ import Module,{createRequire} from "node:module";
 import {createHash} from "node:crypto";
 import {execFileSync} from "node:child_process";
 
+import { defaultRoyalShape, verifyRoyalShapeControls } from "./r31-default-shape.mjs";
+
+const fixtureMetadata = {
+  baselineCommit: "16e2b0a38396d8371e70e945cc245a48d4d80971",
+  baselineTree: "a280f1943ebdfb88422087b0f166e0494c7eab0e",
+  legacyFixtureSha256: "921add05c7b3ca67c557a6d681f7e1c9e2a39ffe77c68f81ad42e0da4454dc48",
+  fixtureVersion: "royal-defaults-v2",
+};
+// To reproduce, run this script with the pinned tree as the working directory
+// and an absolute output path. Normal CI never writes either baseline.
+const capturePath = process.argv[2] === "--capture-royal-fixture" ? process.argv[3] : undefined;
+if (process.argv.length > 2) {
+  assert.ok(capturePath && process.argv.length === 4, "Usage: --capture-royal-fixture OUT.json");
+  const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
+  assert.equal(git("rev-parse", "HEAD^{tree}"), fixtureMetadata.baselineTree, "Capture only from the independently verified Royal tree");
+  git("diff", "--exit-code", "HEAD", "--", ".");
+  assert.equal(git("ls-files", "--others", "--exclude-standard"), "", "Capture requires a clean source checkout");
+}
 process.env.NODE_ENV="test";
 process.env.ASTROLOGY_PROVIDER="own_engine";
 process.env.B2B_INTEGRATION_ENABLED="false";
@@ -42,7 +60,16 @@ const {ROYAL_BRANDING_LAYOUT,ROYAL_LAYOUT_PDF_KEY,ROYAL_INPUT_PDF_KEY,ROYAL_AS_O
 let baselineGenerator;
 if(baselineRev){baselineLoading=true;baselineGenerator=baselineModule("lib/reports/premium-report-generation-service.ts").generatePremiumReportPdf;baselineLoading=false;}
 const fixturePath=path.resolve("tests/fixtures/r31-unbranded-defaults-v1.json");
-const recorded=baselineRev?null:JSON.parse(fs.readFileSync(fixturePath,"utf8"));
+assert.equal(hash(fs.readFileSync(fixturePath)), fixtureMetadata.legacyFixtureSha256, "Original pre-R31 fixture changed");
+const recorded = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
+assert.ok(!(baselineRev && capturePath), "Choose one renderer checkpoint");
+const active = baselineRev || capturePath ? null : JSON.parse(fs.readFileSync("tests/fixtures/r31-unbranded-defaults-v2.json", "utf8"));
+const entries = active ? new Map(active.rows.map(row => [row.key, row.shape])) : null;
+if (active) {
+  assert.deepEqual(active.provenance, fixtureMetadata, "Incorrect Royal checkpoint provenance");
+  assert.equal(entries.size, 45);
+  assert.equal(active.rows.length, 45);
+}
 const evidence=process.env.R31_EVIDENCE_DIR?path.resolve(process.env.R31_EVIDENCE_DIR):null;
 if(evidence)fs.mkdirSync(path.join(evidence,"defaults"),{recursive:true});
 async function describe(bytes){
@@ -56,27 +83,33 @@ async function describe(bytes){
   annotations:pdf.getPages().map(page=>page.node.Annots()?.asArray().map(ref=>pdf.context.lookup(ref).toString())??[])
  };
 }
-const rows=[];let pages=0;
+const rows=[];let pages=0,streams=0,links=0;
 for(const slug of AUTO_REPORT_SLUGS)for(const language of ["en","hi","hinglish"]){
  const prepared=await r31FictionalReport(slug,language),request={requestId:`r31-origin-${slug}-${language}`,templateId:slug,status:"ready_for_generation",expectedInputHash:prepared.expectedInputHash,content:prepared.content,automatedInputValidated:true,customerName:prepared.customerName,reportTitle:prepared.title,language};
  const current=await generatePremiumReportPdf(request);assert.equal(current.generated,true);assert.equal(current.deliveryEnabled,false);assert.equal(current.status,"generated_internal_unverified");
- const shape=await describe(current.bytes),key=slug+"/"+language;
- let expected;
- if(baselineGenerator){const original=await baselineGenerator(request);assert.equal(original.generated,true);expected=await describe(original.bytes);}
- else expected=recorded.rows.find(row=>row.key===key)?.original;
- assert.ok(expected,"Missing approved default fixture: "+key);
- assert.deepEqual(shape,expected,"Unbranded page streams, metadata or TOC links changed: "+key);
+ const key=slug+"/"+language,shape=await defaultRoyalShape(current.bytes);
+ const historical=recorded.rows.find(row=>row.key===key);
+ assert.ok(historical,"Missing original pre-R31 product/language "+key);
+ if(baselineGenerator){
+  const original=await baselineGenerator(request);assert.equal(original.generated,true);
+  assert.deepEqual(await describe(original.bytes),historical.original,"Pre-R31 renderer changed: "+key);
+  assert.deepEqual(await describe(current.bytes),historical.original,"Current rendering differs from pre-R31: "+key);
+ }else if(entries){
+  assert.deepEqual(shape,entries.get(key),"Unbranded Royal streams, title, QC receipt, annotations or actual destination pages changed: "+key);
+ }
+ if (entries && rows.length === 0) await verifyRoyalShapeControls(current.bytes, shape);
  const pdf=await PDFDocument.load(current.bytes,{updateMetadata:false});
  assert.equal(pdf.catalog.lookup(PDFName.of(ROYAL_LAYOUT_PDF_KEY),PDFString).decodeText(),ROYAL_BRANDING_LAYOUT);
  assert.equal(pdf.catalog.lookup(PDFName.of(ROYAL_INPUT_PDF_KEY),PDFString).decodeText(),prepared.expectedInputHash);
  assert.equal(pdf.catalog.lookup(PDFName.of(ROYAL_AS_OF_PDF_KEY),PDFString).decodeText(),prepared.content.metadata.binding.asOfUtc);
  assert.ok(shape.pages>=4&&shape.pages<=30);pages+=shape.pages;
- rows.push({key,original:expected});
+ streams+=shape.streamCount;links+=shape.destinations.length;rows.push({key,shape});
  if(evidence)fs.writeFileSync(path.join(evidence,"defaults",slug+"-"+language+".pdf"),current.bytes);
  if(language==="hinglish")console.log("R31_DEFAULT_PRODUCT_PASS "+JSON.stringify({slug,languages:3}));
 }
 assert.equal(databaseImports,0);assert.equal(brandingImports,0);
-const receipt={baselineCommit:baselineRev??recorded.baselineCommit,fixtureVersion:"naksharix-fictional-brand-preview-v1",documents:rows.length,pages,unchangedPageStreams:true,unchangedTocLinks:true,unchangedTitlesAndQcReceipts:true,newLayoutProvenanceOnly:true,featureEnabled:false,databaseImports,brandingImports,externalCalls:0,rows};
-if(baselineRev){fs.mkdirSync(path.dirname(fixturePath),{recursive:true});fs.writeFileSync(fixturePath,JSON.stringify(receipt,null,2)+"\n");}
+const receipt={...fixtureMetadata,documents:rows.length,pages,streams,links,unchangedPageStreams:!capturePath,unchangedTocLinks:!capturePath,unchangedTitlesAndQcReceipts:!capturePath,featureEnabled:false,databaseImports,brandingImports,externalCalls:0,rows};
+assert.equal(rows.length,45);
+if(capturePath)fs.writeFileSync(path.resolve(capturePath),JSON.stringify({provenance:fixtureMetadata,rows},null,2)+"\n",{flag:"wx"});
 if(evidence)fs.writeFileSync(path.join(evidence,"default-preservation.json"),JSON.stringify(receipt,null,2)+"\n");
-console.log("R31_DEFAULTS_PASS "+JSON.stringify({...receipt,rows:undefined}));
+console.log((capturePath?"R31_ROYAL_FIXTURE_CAPTURED ":"R31_DEFAULTS_PASS ")+JSON.stringify({...receipt,rows:undefined}));

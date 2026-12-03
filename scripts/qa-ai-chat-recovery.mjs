@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {localBrowserFiles} from './qa-browser-module-loader.mjs';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
@@ -6,12 +7,12 @@ import path from 'node:path';
 import {languageRegistry,existingLocale} from '../lib/global-languages.mjs';
 const require=createRequire(import.meta.url),ts=require('typescript'),{chromium}=require('playwright'),{expect}=require('@playwright/test');
 const baseline=process.env.AI_CHAT_BASELINE;if(baseline&&!/^[a-f0-9]{7,40}$/.test(baseline))throw Error('Immutable baseline required');
-const files=['components/ai-astrologer-chat.tsx','components/ai-credit-controls.tsx','components/razorpay-checkout-button.tsx','components/language-provider.tsx','lib/ai/chat-customer-copy.ts','lib/ai/customer-copy.ts','lib/ai/customer-contract.ts','lib/ai/credit-contract.ts','lib/ai/membership-contract.ts','lib/i18n.ts','lib/i18n-safe-overrides.ts','lib/i18n-copy.ts','lib/payments/customer-copy.ts','lib/payments/client-checkout-contract.ts','lib/ui/notification-copy.ts','lib/ui/site-notification.ts','lib/security/csrf.ts','lib/puja/fee-terms.ts','lib/auth/permissions.ts','lib/reports/checkout-catalogue.ts','lib/paid-reports.ts','lib/manual-catalogue.ts','lib/shop/real-photo-seeds.ts','lib/shop/market-price-seeds.ts'];
+const files=['components/ai-astrologer-chat.tsx','components/ai-credit-controls.tsx','components/razorpay-checkout-button.tsx','components/language-provider.tsx','lib/ai/chat-customer-copy.ts','lib/ai/customer-copy.ts','lib/ai/customer-contract.ts','lib/ai/credit-contract.ts','lib/ai/membership-contract.ts','lib/i18n.ts','lib/i18n-safe-overrides.ts','lib/i18n-copy.ts','lib/payments/customer-copy.ts','lib/payments/client-checkout-contract.ts','lib/ui/notification-copy.ts','lib/ui/site-notification.ts','lib/security/csrf.ts','lib/puja/fee-terms.ts','lib/auth/permissions.ts','lib/reports/checkout-catalogue.ts','lib/paid-reports.ts',...localBrowserFiles('lib/manual-catalogue.ts')];
 const modules=files.map(file=>{let source=baseline&&file==='components/ai-astrologer-chat.tsx'?execFileSync('git',['show',baseline+':'+file],{encoding:'utf8'}):readFileSync(file,'utf8');if(file==='components/ai-astrologer-chat.tsx')source+='\nexport {chatLabels as qaChatLabels};';return JSON.stringify('@/'+file.replace(/\.tsx?$/,''))+':function(module,exports,require){'+ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.React,esModuleInterop:true}}).outputText+'}';}).join(',');
-const bundle=`(()=>{const modules={${modules}},cache={};const box=tag=>({first,variant,size,asChild,...props})=>asChild?props.children:React.createElement(tag,props,props.children);function require(name){if(name==='react')return React;if(name==='next/link')return {__esModule:true,default:box('a')};if(name==='next/navigation')return {useRouter:()=>({refresh(){},push(){}})};if(name==='lucide-react')return new Proxy({},{get:()=>()=>null});if(name==='@/components/ui/button')return {Button:box('button')};if(name==='@/components/ui/card')return {Card:box('section'),CardContent:box('div')};if(name==='@/components/section')return {Section:box('section')};if(name==='@/lib/analytics/google-client')return {googleAnalyticsSession:()=>undefined};if(cache[name])return cache[name].exports;if(!modules[name])throw Error('Unconfigured dependency '+name);const module={exports:{}};cache[name]=module;modules[name](module,module.exports,require);return module.exports;}let root;function Subject(){window.changeLocale=require('@/components/language-provider').useLanguage().setLocale;return React.createElement(require('@/components/ai-astrologer-chat').AiAstrologerChat,{creditFeature:true,charts:window.caseState.charts});}window.mountCase=input=>{if(root)root.unmount();document.cookie='naksharix-language='+input.locale+'; path=/';document.cookie='naksharix_csrf=synthetic-token; path=/';localStorage.setItem('naksharix-language',input.locale);window.caseState={...input,requests:[],pending:[]};window.fetch=async(url,options={})=>{const method=options.method??'GET';window.caseState.requests.push({url,method,body:options.body?JSON.parse(options.body):null,headers:Object.fromEntries(new Headers(options.headers).entries())});let reply=window.caseState.responses[url];if(Array.isArray(reply))reply=reply.shift();if(!reply)throw Error('Unconfigured transport '+url);if(reply.hold)await new Promise(resolve=>window.caseState.pending.push(resolve));if(reply.networkError)throw Error('Synthetic interruption');return new Response(reply.raw??JSON.stringify(reply.body),{status:reply.status??200,headers:{'Content-Type':'application/json'}});};root=ReactDOM.createRoot(document.getElementById('root'));root.render(React.createElement(require('@/components/language-provider').LanguageProvider,{initialLocale:input.locale},React.createElement(Subject)));};window.copyFor=locale=>({chat:require('@/lib/ai/chat-customer-copy').aiChatCustomerCopy(locale),credits:require('@/lib/ai/customer-copy').aiCustomerCopy(locale),labels:require('@/components/ai-astrologer-chat').qaChatLabels(locale)});window.noticeFor=(status,paid,locale)=>require('@/lib/ai/chat-customer-copy').aiChatNoticeText(require('@/lib/ai/chat-customer-copy').aiChatFailure(status,paid),locale);})()`;
+const bundle=`(()=>{const modules={${modules}},cache={};const box=tag=>({first,variant,size,asChild,...props})=>asChild?props.children:React.createElement(tag,props,props.children);function require(name){if(name==='react')return React;if(name==='next/link')return {__esModule:true,default:box('a')};if(name==='next/navigation')return {useRouter:()=>({refresh(){},push(){}})};if(name==='lucide-react')return new Proxy({},{get:()=>()=>null});if(name==='@/components/ui/button')return {Button:box('button')};if(name==='@/components/ui/card')return {Card:box('section'),CardContent:box('div')};if(name==='@/components/section')return {Section:box('section')};if(name==='@/lib/analytics/google-client')return {googleAnalyticsSession:()=>undefined};if(cache[name])return cache[name].exports;if(!modules[name])throw Error('Unconfigured dependency '+name);const module={exports:{}};cache[name]=module;modules[name](module,module.exports,require);return module.exports;}let root;function Subject(){window.changeLocale=require('@/components/language-provider').useLanguage().setLocale;return React.createElement(require('@/components/ai-astrologer-chat').AiAstrologerChat,{creditFeature:true,charts:window.caseState.charts});}window.mountCase=input=>{if(root)root.unmount();document.cookie='naksharix-language='+input.locale+'; path=/';document.cookie='naksharix_csrf=synthetic-token; path=/';localStorage.setItem('naksharix-language',input.locale);window.caseState={...input,requests:[],pending:[]};window.fetch=async(url,options={})=>{const method=options.method??'GET';window.caseState.requests.push({url,method,body:options.body?JSON.parse(options.body):null,headers:Object.fromEntries(new Headers(options.headers).entries())});let reply=window.caseState.responses[url];if(Array.isArray(reply))reply=reply.shift();if(!reply)throw Error('Unconfigured transport '+url);if(reply.hold)await new Promise(resolve=>window.caseState.pending.push(resolve));if(reply.networkError)throw Error('Synthetic interruption');return new Response(reply.raw??JSON.stringify(reply.body),{status:reply.status??200,headers:{'Content-Type':'application/json'}});};root=ReactDOM.createRoot(document.getElementById('root'));root.render(React.createElement(require('@/components/language-provider').LanguageProvider,{initialLocale:input.locale,preview:input.preview,previewEnabled:Boolean(input.preview)},React.createElement(Subject)));};window.copyFor=locale=>({chat:require('@/lib/ai/chat-customer-copy').aiChatCustomerCopy(locale),credits:require('@/lib/ai/customer-copy').aiCustomerCopy(locale),labels:require('@/components/ai-astrologer-chat').qaChatLabels(locale)});window.noticeFor=(status,paid,locale)=>require('@/lib/ai/chat-customer-copy').aiChatNoticeText(require('@/lib/ai/chat-customer-copy').aiChatFailure(status,paid),locale);})()`;
 const credit={enabled:true,offer:null,remaining:3,unresolvedPurchase:false,pendingIntent:null,pendingOffer:null};const success={answer:'A complete synthetic answer, for testing only.',creditUsed:0,memory:'Synthetic memory'};
 const browser=await chromium.launch({headless:true,args:['--no-sandbox'],...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});const page=await browser.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));await page.route('**/*',route=>route.request().url()==='https://ai-chat.test/'?route.fulfill({contentType:'text/html',body:'<!doctype html><div id="root"></div>'}):route.abort());let cases=0;
-async function mount(locale,reply={body:{data:success}},charts=[]){await page.evaluate(value=>window.mountCase(value),{locale,charts,responses:{'/api/ai/credits':{body:{data:credit}},'/api/ai/chat':reply}});const copy=await page.evaluate(locale=>window.copyFor(locale),locale);await expect(page.getByRole('heading',{name:copy.credits.paidCredits})).toBeVisible();return copy;}
+async function mount(locale,reply={body:{data:success}},charts=[],preview){await page.evaluate(value=>window.mountCase(value),{locale,charts,preview,responses:{'/api/ai/credits':{body:{data:credit}},'/api/ai/chat':reply}});const copy=await page.evaluate(locale=>window.copyFor(locale),locale);await expect(page.getByRole('heading',{name:copy.credits.paidCredits})).toBeVisible();return copy;}
 async function prepare(copy,paid=false,question='Synthetic question?'){if(paid)await page.getByLabel(copy.credits.usePaid,{exact:true}).check();if(await page.locator('form input[type=checkbox]').count())await page.locator('form input[type=checkbox]').click();await page.locator('#ai-astrologer-message').fill(question);}
 async function submitTwice(){await page.locator('form').evaluate(form=>{form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));});}
 async function chats(){return page.evaluate(()=>window.caseState.requests.filter(row=>row.url==='/api/ai/chat'));}
@@ -26,6 +27,83 @@ try{await page.goto('https://ai-chat.test/');await page.addScriptTag({path:path.
    copy=await mount(locale,{body:{data:{...success,creditUsed:paid?1:0}}});await prepare(copy,paid);await submitTwice();await expect(page.locator('[data-chat-message=assistant]')).toContainText(success.answer);await expect(page.locator('[data-chat-message=user]')).toHaveCount(1);await expect(page.locator('#ai-astrologer-message')).toHaveValue('');assert.equal((await chats()).length,1);assert.equal((await chats())[0].body.language,locale);await expect(page.getByLabel(copy.credits.usePaid,{exact:true})).not.toBeChecked();cases++;
   }
   copy=await mount(locale,[{networkError:true},{body:{data:success}}]);await prepare(copy);await submitTwice();await expect(page.getByRole('alert')).toHaveText(copy.chat.unconfirmed);await submitTwice();await expect(page.locator('[data-chat-message=assistant]')).toContainText(success.answer);const sent=await chats();assert.equal(sent.length,2);assert.deepEqual(sent[1].body.messages,[{role:'user',content:'Synthetic question?'}]);cases++;
+ }
+ const previewDir=process.env.NAKSHARIX_PRIVATE_LOCALIZATION_PREVIEW_DIR;
+ const privateChatDrafts=process.env.NAKSHARIX_PRIVATE_AI_CHAT_DRAFTS;
+ if(previewDir && privateChatDrafts){
+  // Use the real locally compiled, source-verified rows. Never put private fixture text in a receipt.
+  const {sourceLoader}=await import('./qa-browser-module-loader.mjs');
+  const registry=await import('../lib/global-languages.mjs');
+  const loadPreview=sourceLoader({'server-only':{},'@/lib/global-languages.mjs':registry});
+  const {corePreviewCodes,getCoreLanguagePreview}=loadPreview('lib/localization/preview.ts');
+  const {aiChatCustomerCopy,aiChatConsentStatus,aiChatNoticeMessage}=loadPreview('lib/ai/chat-customer-copy.ts');
+  const english=aiChatCustomerCopy('en'), fallback=aiChatCustomerCopy('hi');
+  let sourceBoundFreeTexts=0;
+  for(const code of corePreviewCodes()){
+   const rows=getCoreLanguagePreview(code)?.privateChatNotices;
+   assert.equal(Object.keys(rows??{}).length,7,`Incomplete local free-chat preview for ${code}`);
+   for(const [key,pair] of Object.entries(rows)){
+    const consent=key==='consentAccepted'||key==='consentNeeded';
+    const notice=(paid,entries)=>consent
+     ?aiChatConsentStatus(key==='consentAccepted',paid,'hi',code,true,entries)
+     :aiChatNoticeMessage({kind:key,paid},'hi',code,true,entries);
+    assert.equal(pair[0],english[key]);
+    assert.deepEqual(notice(false,rows),{text:pair[1],lang:code});
+    assert.equal(notice(true,rows).lang,'hi');
+    const stale={[key]:['Outdated source','Invalid stale preview']};
+    assert.notEqual(notice(false,stale).text,'Invalid stale preview');
+    if(code==='mr')assert.equal(notice(false,stale).text,fallback[key]);
+    sourceBoundFreeTexts++;
+   }
+  }
+  console.log('AI_CHAT_PRIVATE_MESSAGES_PASS '+JSON.stringify({completeLocales:corePreviewCodes().length,sourceBoundFreeTexts}));
+  const authored=JSON.parse(readFileSync(privateChatDrafts,'utf8'));
+  let regionalCases=0;
+  for(const code of Object.keys(authored.locales)){
+   const preview=getCoreLanguagePreview(code);
+   assert.ok(preview?.privateChatNotices,`Missing compiled free-chat notices for ${code}`);
+   const notices=preview.privateChatNotices;
+   assert.equal(Object.keys(notices).length,7);
+   const sample='Synthetic regional question?';
+   let copy=await mount('hi',undefined,[],preview);
+   const composer=page.locator('#ai-astrologer-message');
+   await composer.fill('سؤال');
+   assert.equal(await composer.evaluate(el=>getComputedStyle(el).direction),'rtl');
+   await composer.fill('English question');
+   assert.equal(await composer.evaluate(el=>getComputedStyle(el).direction),'ltr');
+   await expect(page.getByText('Free preview response language:',{exact:false})).toHaveAttribute('lang','en');
+   const consent=page.locator('p[lang="'+code+'"]').filter({hasText:notices.consentNeeded[1]});
+   await expect(consent).toHaveText(notices.consentNeeded[1]);
+   await page.locator('#ai-astrologer-message').fill(sample);
+   await submitTwice();
+   await expect(page.getByRole('alert')).toHaveText(notices.consentRequired[1]);
+   await expect(page.getByRole('alert')).toHaveAttribute('lang',code);
+   assert.equal((await chats()).length,0);
+   await page.getByLabel(copy.credits.usePaid,{exact:true}).check();
+   await expect(page.getByRole('alert')).toHaveText(copy.chat.consentRequired);
+   await submitTwice();
+   await expect(page.getByRole('link',{name:copy.chat.history,exact:true})).toHaveCount(0);
+   await expect(page.getByRole('alert')).toHaveText(copy.chat.consentRequired);
+   await expect(page.getByRole('alert')).toHaveAttribute('lang','hi');
+   assert.equal((await chats()).length,0);
+   regionalCases+=3;
+   for(const [status,key] of [[422,'invalid'],[429,'limited'],[503,'unavailable'],[500,'unconfirmed']]){
+    copy=await mount('hi',{status,body:{error:'Synthetic transport failure'}},[],preview);
+    await prepare(copy,false,sample);
+    await expect(page.locator('p[lang="'+code+'"]').filter({hasText:notices.consentAccepted[1]})).toHaveText(notices.consentAccepted[1]);
+    await submitTwice();
+    await expect(page.getByRole('alert')).toHaveText(notices[key][1]);
+    await expect(page.getByRole('alert')).toHaveAttribute('lang',code);
+    await expect(page.locator('#ai-astrologer-message')).toHaveValue(sample);
+    const requests=await chats();
+    assert.equal(requests.length,1);
+    assert.equal(requests[0].body.responseLocale,code);
+    assert.equal(requests[0].body.billing,'free');
+    assert.equal(requests[0].body.language,'hi');
+    regionalCases++;
+   }
+  }
+  console.log('AI_CHAT_PRIVATE_BROWSER_PASS '+JSON.stringify({locales:Object.keys(authored.locales).length,regionalCases}));
  }
  let copy=await mount('en',[{body:{data:{...success,answer:'L'.repeat(5000),memory:'M'.repeat(5000)}}},{body:{data:success}}]);await prepare(copy);await submitTwice();await expect(page.locator('[data-chat-message=assistant]')).toContainText('L'.repeat(5000));await page.locator('#ai-astrologer-message').fill('Follow-up?');await submitTwice();await expect.poll(async()=>(await chats()).length).toBe(2);let sent=await chats();assert.equal(sent[1].body.messages[1].content.length,2000);assert.equal(sent[1].body.kundliContext.length,3500);cases++;
  copy=await mount('en',{hold:true,body:{data:success}});await prepare(copy);await submitTwice();await expect.poll(()=>page.evaluate(()=>window.caseState.pending.length)).toBe(1);await expect(page.locator('#ai-astrologer-message')).toBeDisabled();await expect(page.getByRole('button',{name:copy.labels.clear,exact:true})).toBeDisabled();assert.equal((await chats()).length,1);await page.evaluate(()=>window.caseState.pending.shift()());await expect(page.locator('[data-chat-message=assistant]')).toContainText(success.answer);cases++;

@@ -17,6 +17,9 @@ const checked=rel=>{
   return actual;
 };
 const deps=["lib/shop/merchant-feed.mjs","lib/shop/real-photo-seeds.ts","lib/shop/market-price-seeds.ts",file];
+if(checked(file).toString("utf8").includes('from "@/lib/shop/accepted-concept-assets"')){
+  deps.splice(-1,0,"lib/shop/accepted-concept-assets.ts");
+}
 const digests=Object.fromEntries(deps.map(p=>[p,sha(checked(p))]));
 const merchant=await import(pathToFileURL(path.resolve(root,deps[0])).href);
 const overrides={"@/lib/shop/merchant-feed.mjs":merchant};

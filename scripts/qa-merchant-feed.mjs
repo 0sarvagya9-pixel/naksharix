@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import { readFileSync, writeFileSync } from "node:fs";
+import { validMerchantListing,merchantFeedItem,renderMerchantFeed,merchantProductSchema } from "../lib/shop/merchant-feed.mjs";
+const site="https://www.naksharix.com",photo=(p,o)=>p.exactPhoto===true?o+"/shop/p.jpg":null;
+const approved={id:"sku-one",slug:"sku-one",category:"mala",status:"active",name:{en:"Mala & beads <new>"},longDescription:{en:"Real beads & cotton"},unitPricePaise:89900,exactPhoto:true,merchantListing:{confirmed:true,identifiers:"none"}};
+let checks=0;
+const ok=(condition,message)=>{assert.ok(condition,message);checks++};
+let r=renderMerchantFeed([approved],site,photo);
+ok(r.count===1&&r.withheld===0,"eligible item");
+ok(r.xml.includes("Mala &amp; beads &lt;new&gt;"),"escaped XML");
+ok(r.xml.includes("<g:price>899.00 INR</g:price>"),"exact INR price");
+ok(!r.xml.includes("<g:shipping>")&&!r.xml.includes("<g:min_handling_time>")&&!r.xml.includes("<g:max_transit_time>"),"preserve configured account shipping, including time");
+ok(r.xml.includes("<g:included_destination>Free_listings</g:included_destination>")&&r.xml.includes("<g:excluded_destination>Shopping_ads</g:excluded_destination>"),"no paid ads");
+ok(r.xml.includes("<g:availability>in_stock</g:availability>"),"confirmed availability");
+const future={...approved,id:"new-product",slug:"new-product",unitPricePaise:129900};
+r=renderMerchantFeed([approved,future],site,photo);
+ok(r.count===2&&r.xml.includes("new-product"),"new dynamic product");
+ok(renderMerchantFeed([{...future,unitPricePaise:149900}],site,photo).xml.includes("1499.00 INR"),"price update");
+for(const patch of [{status:"inactive"},{merchantListing:undefined},{exactPhoto:false},{unitPricePaise:null},{category:"report-remedy"},{merchantListing:{confirmed:false,identifiers:"none"}},{id:"x".repeat(51)},{slug:"../secret"},{name:{en:""}},{longDescription:{en:"bad\u0000text"}},{unitPricePaise:-5}]){
+ ok(renderMerchantFeed([{...approved,...patch}],site,photo).count===0,"withhold "+Object.keys(patch)[0]);
+}
+ok(renderMerchantFeed([approved],site,()=>site+"/shop/sample.svg").count===0,"reject SVG");
+ok(renderMerchantFeed([approved],site,()=>site+"/shop/reference.jpg").count===0,"reject reference");
+ok(renderMerchantFeed([approved],site,()=>"https://user:pass@photos.test/a.jpg").count===0,"reject credential URL");
+ok(validMerchantListing({confirmed:true,identifiers:"assigned",brand:"Real Maker",mpn:"ABC-1"}),"brand and assigned MPN");
+ok(validMerchantListing({confirmed:true,identifiers:"assigned",gtin:"4006381333931"}),"valid GTIN");
+ok(!validMerchantListing({confirmed:true,identifiers:"assigned",gtin:"4006381333932"}),"bad GTIN");
+ok(!validMerchantListing({confirmed:true,identifiers:"assigned"}),"missing assigned identifiers");
+ok(!validMerchantListing({confirmed:true,identifiers:"none",gtin:"4006381333931"}),"contradictory identifier state");
+ok(!validMerchantListing({confirmed:true,identifiers:"none",privateEvidence:"secret"}),"private field rejected");
+const schema=merchantProductSchema(merchantFeedItem(approved,site,photo));
+ok(schema.offers.price==="899.00"&&schema.offers.availability==="https://schema.org/InStock"&&!schema.brand,"schema matches feed");
+let duplicate=false;try{renderMerchantFeed([approved,approved],site,photo)}catch{duplicate=true;}
+ok(duplicate,"duplicate catalogue fails closed");
+ok(renderMerchantFeed([],site,photo).count===0,"intentional empty catalogue");
+ok(!renderMerchantFeed([{...approved,imageEvidenceUrl:"https://private.example/secret"}],site,photo).xml.includes("private.example"),"no evidence leakage");
+const route=readFileSync("app/merchant-feed.xml/route.ts","utf8");
+ok(route.includes("getShopCatalogue()")&&route.includes("if(!state.storageReady)return unavailable()")&&route.includes("status:503")&&route.includes("eligibleProductImage"),"authoritative catalogue / outage guard");
+const api=readFileSync("app/api/admin/shop-catalogue/route.ts","utf8");
+ok(api.includes(".strict().refine(validMerchantListing).optional()")&&api.includes("getAdminApiUser()")&&api.includes("!merchantFeedItem(item"),"admin qualification guard");
+const ui=readFileSync("components/admin-shop-content.tsx","utf8");
+ok(ui.includes("copy.merchantConfirm")&&ui.includes("merchantListing:nextStatus==='inactive'?undefined")&&ui.includes("savedAdminShopCatalogue"),"admin control and saved readback");
+if(process.env.MERCHANT_FEED_QA_XML)writeFileSync(process.env.MERCHANT_FEED_QA_XML,r.xml);
+console.log("MERCHANT_FEED_QA=PASS;ASSERTIONS="+checks+";SYNTHETIC_ONLY=YES");

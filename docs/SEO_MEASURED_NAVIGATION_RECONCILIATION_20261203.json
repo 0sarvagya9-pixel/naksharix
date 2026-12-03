@@ -1,0 +1,19 @@
+{
+  "baselineInventory": "5858608d0ae4efd8547eb472bb1f97bf0a2d1b11836879e88a7198a5bf09d866",
+  "baselineDistinctCandidates": 11683,
+  "navigationSource": "lib/search/measured-navigation.ts",
+  "navigationSourceSha256": "b7175132dba4f133a1c4c1f0b651ccc309b4d79eb276ed1bb1e3b45d409b269e",
+  "measurementSource": "Final Web query/page records for sc-domain:naksharix.com",
+  "measurementStart": "2025-08-03",
+  "measurementEnd": "2026-12-01",
+  "measurementReceiptSha256": "43cd0f7c4182b78d38102b3b524892ed7b60ca69e13ce82532c0d86791cc230e",
+  "observedQueryPagePairs": 275,
+  "distinctObservedQueryStrings": 254,
+  "exactWebsiteNavigationMappings": 10,
+  "navigationKeysAlreadyCounted": 1,
+  "additionalDistinctCandidates": 9,
+  "distinctResearchCandidates": 11692,
+  "target": 42840000,
+  "researchShortfall": 42828308,
+  "countingUnit": "One locale and NFKC casefolded phrase. Topics, impressions, languages and destinations do not multiply term counts."
+}

@@ -1,11 +1,12 @@
-import {useState} from "react";
+import {useMemo,useState} from "react";
 import {Pressable,ScrollView,StyleSheet,Text,TextInput,View} from "react-native";
 import {useAppLanguage} from "../ui/language";
 import {colors,sharedStyles as S} from "../ui/theme";
-import {computeBirthNumber} from "./numerology";
+import {computeBirthNumber,normalizeBirthDateDigits} from "./numerology";
 
 export function NumerologyScreen({onBack}:{onBack:()=>void}){
-  const { text } = useAppLanguage();
+  const { text, formatLocale } = useAppLanguage();
+  const digits = useMemo(() => new Intl.NumberFormat(formatLocale, {useGrouping:false}), [formatLocale]);
   const [birthDate,setBirthDate]=useState("");
   const result=computeBirthNumber(birthDate);
   return <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={S.scroll}>
@@ -21,15 +22,16 @@ export function NumerologyScreen({onBack}:{onBack:()=>void}){
       <TextInput accessibilityLabel={text("Date of birth, year month day")} placeholder="1995-08-12"
         placeholderTextColor="#9C8791" style={styles.input} keyboardType="numbers-and-punctuation"
         autoCorrect={false} autoCapitalize="none" maxLength={10}
-        value={birthDate} onChangeText={value => setBirthDate(value.replace(/[०-९]/g, digit => String(digit.charCodeAt(0) - 0x0966)))}/>
+        value={birthDate.replace(/\d/g, digit => digits.format(Number(digit)))}
+        onChangeText={value => setBirthDate(normalizeBirthDateDigits(value, digits))}/>
       {result?<View style={styles.numbers}>
         <View style={styles.numberCard}>
           <Text style={S.cardText}>{text("Birth number")}</Text>
-          <Text style={styles.value}>{result.dayNumber}</Text>
+          <Text style={styles.value}>{digits.format(result.dayNumber)}</Text>
         </View>
         <View style={styles.numberCard}>
           <Text style={S.cardText}>{text("Life-path digit")}</Text>
-          <Text style={styles.value}>{result.lifePath}</Text>
+          <Text style={styles.value}>{digits.format(result.lifePath)}</Text>
         </View>
       </View>:birthDate.length===10?
         <Text accessibilityRole="alert" style={styles.error}>{text("Enter a real date between 1900-01-01 and 2100-12-31.")}</Text>:

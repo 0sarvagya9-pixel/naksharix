@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/components/language-provider";
 import {paymentCopy, paymentPurposeLabel, paymentStatusLabel} from "@/lib/payments/customer-copy";
-import {businessDocumentLabel,businessDocumentLanguageTag,isBusinessDocumentLocale} from "@/lib/digital-packages/business-editions";
+import {businessDocumentLabel,businessDocumentLanguageTag,packageEditionAllowed} from "@/lib/digital-packages/business-editions";
 import {packageCustomerCopy} from "@/lib/digital-packages/customer-copy";
 import {getManualReport} from "@/lib/manual-catalogue";
 
@@ -59,7 +59,7 @@ export function PaymentHistory() {
           <div key={payment.id} className="flex flex-col gap-3 rounded-md border border-[#D4AF37]/20 bg-[#02112C]/60 p-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-medium">{getManualReport(getReportSlugForPaidId(payment.metadata?.reportId ?? "") ?? "")?.name[locale] ?? payment.purchasedReport?.title ?? paymentPurposeLabel(payment.purpose, locale)}</p>
-              {payment.purpose==="DIGITAL_PACKAGE" && payment.metadata?.digitalPackageKey==="business-name-numerology" && isBusinessDocumentLocale(payment.metadata.documentLocale) &&
+              {payment.purpose==="DIGITAL_PACKAGE" && payment.metadata && packageEditionAllowed(payment.metadata.digitalPackageKey,payment.metadata.documentLocale) &&
                 <p className="text-sm naksh-muted-text">{packageCopy.language}: <span lang={businessDocumentLanguageTag(payment.metadata.documentLocale)}>{businessDocumentLabel(payment.metadata.documentLocale,packageCopy)}</span></p>}
               <p className="text-sm naksh-muted-text">{payment.currency} {payment.amount} - {paymentStatusLabel(payment.status, locale)}</p>
             </div>

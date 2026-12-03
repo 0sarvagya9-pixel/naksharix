@@ -1,9 +1,10 @@
-export type CourseData={orderId:string;modules:{id:string;title:string;completed:boolean}[];lesson:{id:string;title:string;objective:string;caseStudy:string;chapter:string[];exercise:string;questions:{prompt:string;choices:string[]}[]}};
+export type CourseData={orderId:string;contentLocale?:"en"|"hi"|"hinglish";modules:{id:string;title:string;completed:boolean}[];lesson:{id:string;title:string;objective:string;caseStudy:string;chapter:string[];exercise:string;questions:{prompt:string;choices:string[]}[]}};
 export type CourseFeedback={orderId:string;moduleId:string;passed:boolean;feedback:{correct:boolean;explanation:string}[]};
 const record=(v:unknown):v is Record<string,unknown>=>Boolean(v)&&typeof v==="object"&&!Array.isArray(v);
 const text=(v:unknown):v is string=>typeof v==="string"&&v.trim().length>0;
 export function readCourseData(value:unknown,orderId:string,selected:string):CourseData|null{
  if(!record(value)||value.orderId!==orderId||!Array.isArray(value.modules)||!value.modules.length||!record(value.lesson))return null;
+ if(value.contentLocale!==undefined && !["en","hi","hinglish"].some(locale=>locale===value.contentLocale))return null;
  const modules=value.modules,lesson=value.lesson;
  if(!modules.every(m=>record(m)&&text(m.id)&&text(m.title)&&typeof m.completed==="boolean")||new Set(modules.map(m=>m.id)).size!==modules.length)return null;
  if(!text(lesson.id)||!modules.some(m=>m.id===lesson.id)||(selected&&lesson.id!==selected)||!selected&&lesson.id!==modules[0].id)return null;

@@ -27,9 +27,13 @@ require.extensions[".ts"] = function (module, file) {
 
 const { renderBundledKundliPdf } = require("@/lib/pdf/kundli-renderer");
 const { normalizeKundliPdfData } = require("@/lib/kundli/pdf-data");
+const { calculateVimshottariDasha } = require("@/lib/astrology/core-calculations");
+const instant = new Date("1990-01-15T05:00:00.000Z");
+const calculation = calculateVimshottariDasha([{ planet: "Moon", sign: "Aries", absoluteLongitude: 12 }], instant, "hi", instant);
+assert.ok(calculation.currentPratyantar);
 const marker = "Synthetic परीक्षा, कि कक्षा कर्म";
 const data = normalizeKundliPdfData({
-  profile: { name: marker },
+  profile: { name: marker }, calculatedDasha: calculation, vimshottariDasha: calculation.mahadashas,
   birthDetails: { dateOfBirth: "1990-01-15", timeOfBirth: "10:30", birthPlace: "Delhi, India", latitude: 28.6, longitude: 77.2, timezone: "Asia/Kolkata" },
   planetPositions: [{ planet: "Sun", sign: "Capricorn", house: 10, degree: 12.345 }]
 });
@@ -45,7 +49,7 @@ async function drawings(bytes) {
 }
 
 const marked = /\/Span << \/ActualText <FEFF([\dA-F]+)> >> BDC\n(BT\n[\s\S]*?\nET)\nEMC/g;
-const terms = ["जन्म विवरण", "कुंडली रिपोर्ट", "विंशोत्तरी दशा", "कर्म"];
+const terms = ["जन्म विवरण", "कुंडली रिपोर्ट", "विंशोत्तरी दशा", "प्रत्यंतर दशा", "कर्म"];
 const result = [];
 let popplerAvailable = true;
 try { execFileSync("pdftotext", ["-v"], { stdio: "ignore" }); }
@@ -71,6 +75,7 @@ for (const type of ["FREE", "PREMIUM"]) {
       assert.ok(!extract(baseline).includes("जन्म विवरण"), `Unmodified ${type} fixture no longer reproduces the text-order failure`);
       const fixed = extract(candidate);
       for (const term of terms) assert.ok(fixed.includes(term), `Could not extract ${type} term ${term} in ${mode.join(" ") || "default"}`);
+      for (const utc of [calculation.currentPratyantar.startsAt, calculation.currentPratyantar.endsAt]) assert.ok(fixed.includes(utc), "Missing exact Pratyantar UTC boundary");
       assert.ok(fixed.includes("10:30"), `${type} birth data changed`);
     }
   }

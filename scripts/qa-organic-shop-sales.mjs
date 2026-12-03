@@ -37,8 +37,11 @@ assert.ok(!product.includes("schema.org/InStock") &&
   !product.includes('"gtin"') &&
   !product.includes('"review"'),
   "SHOP_SCHEMA_MUST_NOT_INVENT_STOCK_IDENTIFIERS_OR_REVIEWS");
+const storefrontCopy=read("lib/shop/storefront-copy.ts");
 assert.ok(gallery.includes("itemPhotoVerified") &&
-  gallery.includes("Product images are for reference"),
+  gallery.includes("concept?copy.conceptNote:itemPhotoVerified?copy.sellerPhotoNote:copy.galleryReference") &&
+  storefrontCopy.includes("Product images are for reference") && storefrontCopy.includes("not actual supplier photos") &&
+  storefrontCopy.includes("वास्तविक विक्रेता की तस्वीरें नहीं") && storefrontCopy.includes("actual supplier photos nahi"),
   "NO_REFERENCE_PHOTO_DISCLOSURE_LOSS");
 assert.ok(guides.includes('"/shop/5-mukhi-rudraksha"') &&
   guides.includes('"/shop/rudraksha-mala"') &&

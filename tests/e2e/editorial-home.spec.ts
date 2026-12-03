@@ -48,8 +48,15 @@ test.describe("Naksharix editorial photo homepage", () => {
   test("public service pages have photographic banners without changing their core content", async ({ page }) => {
     for (const path of ["/consultation", "/reports", "/shop", "/learn", "/puja-calendar"]) {
       await page.goto(path, { waitUntil: "domcontentloaded" });
-      await expect(page.locator(".nx-ed-inner-banner img")).toHaveCount(1);
-      await expect(page.locator(".nx-ed-inner-banner h2")).toBeVisible();
+      if(path==="/shop"){
+        const compact=page.getByTestId("shop-context-header");
+        await expect(compact.locator("img")).toHaveCount(1);
+        await expect(compact.getByRole("heading",{level:1})).toBeVisible();
+        await expect.poll(async()=>Math.round((await compact.boundingBox())?.height??999)).toBeLessThanOrEqual(120);
+      }else{
+        await expect(page.locator(".nx-ed-inner-banner img")).toHaveCount(1);
+        await expect(page.locator(".nx-ed-inner-banner h2")).toBeVisible();
+      }
       await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
       const dimensions = await page.evaluate(() => ({
         width: document.documentElement.scrollWidth,

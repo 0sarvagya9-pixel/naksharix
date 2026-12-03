@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
       dateOfBirth=normalizeBirthDate(body.birthDate);
       timeOfBirth=normalizeBirthTime(body.birthTime);
       parseTimezoneOffsetToHours(body.timezone,dateOfBirth,timeOfBirth);
-    } catch {return fail("Select a valid birth date, local time and timezone. Ambiguous clock changes require the actual birth-time UTC offset.",422);}
+    } catch {return fail("Select a valid birth date, local time and timezone. Ambiguous clock changes require the actual birth-time UTC offset.",422,{code:"birth_civil_time"});}
     const chart=await getAstrologyProvider().getBirthChart({
       name:body.name,dateOfBirth,timeOfBirth,birthPlace:body.birthPlace,
       latitude:body.latitude,longitude:body.longitude,timezone:body.timezone,language:body.locale
