@@ -25,7 +25,7 @@ export function privatePreviewRows(code: string): DisplayRows | undefined {
         !pack.entries || typeof pack.entries !== "object" || Array.isArray(pack.entries)) return;
     const rows: DisplayRows = Object.create(null);
     for (const [id, pair] of Object.entries(pack.entries)) {
-      if (!/^(?:public|dictionary|report\.delivery|mobile\.(?:shell|accountExplore)|package\.(?:customer|item|description))\.[A-Za-z0-9_-]+$/.test(id) ||
+      if (!/^(?:(?:public|dictionary|report\.delivery|mobile\.(?:shell|accountExplore)|package\.(?:customer|item|description))\.[A-Za-z0-9_-]+|ai\.chatStatus\.(?:consentRequired|invalid|limited|unavailable|unconfirmed|consentAccepted|consentNeeded))$/.test(id) ||
           !Array.isArray(pair) || pair.length !== 2 || !pair.every(v => typeof v === "string" && v.trim())) return;
       rows[id] = [pair[0], pair[1]];
     }

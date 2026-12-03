@@ -66,11 +66,31 @@ const previewFreeNotices={
 export function aiChatCustomerCopy(locale:Locale){const index=locale==="hi"?1:locale==="hinglish"?2:0;return Object.fromEntries(Object.entries(messages).map(([key,values])=>[key,values[index]])) as {[K in keyof typeof messages]:string};}
 export type AiChatNotice={kind:"consentRequired"|"signedOut"|"empty"|"account"|"conflict"|"invalid"|"limited"|"unavailable"|"unconfirmed";paid:boolean};
 export function aiChatFailure(status:number,paid:boolean):AiChatNotice{const kinds:Partial<Record<number,AiChatNotice["kind"]>>={401:"signedOut",402:"empty",403:"account",409:"conflict",422:"invalid",429:"limited",503:"unavailable"};return {kind:kinds[status]??"unconfirmed",paid};}
-export function aiChatNoticeText(notice:AiChatNotice,locale:Locale,previewCode?:string,previewEnabled=false){
+type FreeNoticeKey = keyof typeof previewFreeNoticeSource;
+export type RegionalChatNotices = Readonly<Partial<Record<FreeNoticeKey, readonly [string, string]>>>;
+
+function freeNotice(key: FreeNoticeKey, code?: string, enabled = false, regional?: RegionalChatNotices) {
+ if (!enabled || !code || previewFreeNoticeSource[key] !== messages[key][0]) return;
+ const pair = regional?.[key];
+ if (pair && pair[0] === messages[key][0] && pair[1].trim() && pair[1] !== pair[0]) return pair[1];
+ if (Object.hasOwn(previewFreeNotices, code)) return previewFreeNotices[code as keyof typeof previewFreeNotices][key];
+}
+
+export function aiChatConsentStatus(accepted:boolean, paid:boolean, locale:Locale, code?:string, enabled=false,
+                                    regional?:RegionalChatNotices) {
+ const key = accepted ? "consentAccepted" : "consentNeeded";
+ const draft = !paid ? freeNotice(key,code,enabled,regional) : undefined;
+ return { text: draft ?? aiChatCustomerCopy(locale)[key], lang: draft ? code : locale === "hinglish" ? "hi-Latn" : locale };
+}
+
+export function aiChatNoticeMessage(notice:AiChatNotice,locale:Locale,code?:string,enabled=false,regional?:RegionalChatNotices) {
  const copy=aiChatCustomerCopy(locale);
- if(!notice.paid&&previewEnabled&&previewCode&&Object.hasOwn(previewFreeNotices,previewCode)&&Object.hasOwn(previewFreeNoticeSource,notice.kind)){
-  const key=notice.kind as keyof typeof previewFreeNoticeSource;
-  if(previewFreeNoticeSource[key]===messages[key][0])return previewFreeNotices[previewCode as keyof typeof previewFreeNotices][key];
- }
- return copy[notice.kind]+(notice.paid&&["conflict","limited","unavailable","unconfirmed"].includes(notice.kind)?" "+copy.paidReview:"");
+ const draft=!notice.paid && Object.hasOwn(previewFreeNoticeSource,notice.kind)
+   ? freeNotice(notice.kind as FreeNoticeKey,code,enabled,regional) : undefined;
+ const released=copy[notice.kind]+(notice.paid&&["conflict","limited","unavailable","unconfirmed"].includes(notice.kind)?" "+copy.paidReview:"");
+ return {text:draft ?? released,lang:draft ? code : locale==="hinglish" ? "hi-Latn" : locale};
+}
+
+export function aiChatNoticeText(notice:AiChatNotice,locale:Locale,code?:string,enabled=false,regional?:RegionalChatNotices) {
+ return aiChatNoticeMessage(notice,locale,code,enabled,regional).text;
 }

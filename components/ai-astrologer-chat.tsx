@@ -10,7 +10,7 @@ import { Section } from "@/components/section";
 import { useLanguage } from "@/components/language-provider";
 import { secureFetch } from "@/lib/security/csrf";
 import {AiCreditControls,useCreditAccount} from "@/components/ai-credit-controls";
-import {aiChatCustomerCopy,aiChatFailure,aiChatNoticeText,type AiChatNotice} from "@/lib/ai/chat-customer-copy";
+import {aiChatCustomerCopy,aiChatFailure,aiChatNoticeMessage,aiChatConsentStatus,type AiChatNotice} from "@/lib/ai/chat-customer-copy";
 
 type ChatMessage = {
   id: string;
@@ -38,6 +38,9 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [loading, messages]);
+
+  const notice = status ? aiChatNoticeMessage(status,locale,preview?.code,previewEnabled,preview?.privateChatNotices) : undefined;
+  const consentStatus = aiChatConsentStatus(consent,paid,locale,preview?.code,previewEnabled,preview?.privateChatNotices);
 
   async function submit(event?: FormEvent<HTMLFormElement>) {
     event?.preventDefault();
@@ -227,7 +230,7 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
                 </label> : null}
                 {status?.kind==="signedOut"?<Link className="mt-3 inline-block font-semibold underline" href="/login?redirectTo=%2Fai-astrologer">{recoveryCopy.signIn}</Link>:null}
                 {status?.paid?<Link className="mt-3 inline-block font-semibold underline" href="/dashboard">{recoveryCopy.history}</Link>:null}
-                {status ? <p className="mt-3 rounded-lg border border-amber-300/25 nx-subtle-surface px-3 py-2 text-sm font-semibold nx-copy" role="alert">{aiChatNoticeText(status,locale,preview?.code,previewEnabled)}</p> : null}
+                {notice ? <p lang={notice.lang} dir="auto" className="mt-3 rounded-lg border border-amber-300/25 nx-subtle-surface px-3 py-2 text-sm font-semibold nx-copy" role="alert">{notice.text}</p> : null}
               </form>
             </CardContent>
           </Card>
@@ -255,7 +258,7 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
             {creditFeature?<Card className="inner-card"><CardContent className="p-4"><AiCreditControls account={creditAccount} paid={paid} onPaid={setPaid} busy={loading}/></CardContent></Card>:null}
             <Card className="inner-card border-[#263957] bg-[#0f1c3a]/82">
               <CardContent className="p-5">
-                <p className="text-sm font-semibold leading-6 nx-accent-copy">{consent ? recoveryCopy.consentAccepted : recoveryCopy.consentNeeded}</p>
+                <p lang={consentStatus.lang} dir="auto" className="text-sm font-semibold leading-6 nx-accent-copy">{consentStatus.text}</p>
                 <p className="mt-4 text-xs leading-5 nx-muted-copy">{labels.privacy}</p>
               </CardContent>
             </Card>

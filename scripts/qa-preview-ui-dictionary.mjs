@@ -100,9 +100,14 @@ try{
  const corpus="0".repeat(64);
  Object.assign(process.env,{NODE_ENV:"development",NAKSHARIX_PRIVATE_LOCALIZATION_PREVIEW_DIR:privateDir,NAKSHARIX_PRIVATE_LOCALIZATION_CORPUS_SHA256:corpus});
  delete process.env.VERCEL;delete process.env.VERCEL_ENV;
+ const chat=load("lib/ai/chat-customer-copy.ts",{});
+ const chatSource=chat.aiChatCustomerCopy("en");
  const fixture={schemaVersion:1,locale:"de",corpusSha256:corpus,releaseAuthorized:false,status:"LOCAL_UNREVIEWED_DISPLAY",
   entries:{"dictionary.aboutIntro":[safe.safeTranslation("en","aboutIntro",i18n.dictionary.en.aboutIntro).trim(),"Ein klar gekennzeichneter Testtext."],
-           "dictionary.navHome":["Home","Veralteter Testtext."],"public.0123":["Example only","Nur ein Beispiel"]}};
+           "dictionary.navHome":["Home","Veralteter Testtext."],"public.0123":["Example only","Nur ein Beispiel"],
+           "ai.chatStatus.consentNeeded":[chatSource.consentNeeded,"Nur ein Test für Einwilligung."],
+           "ai.chatStatus.limited":[chatSource.limited,"Nur ein Test für das Limit."],
+           "ai.chatStatus.unavailable":["Retired source","Veralteter Testtext."]}};
  fs.writeFileSync(path.join(privateDir,"de.json"),JSON.stringify(fixture));
  const requiredSource=i18n.requiredMessages.en;
  const bulgarian={...fixture,locale:"bg",entries:{"public.6876f12ea673f6b1e07fadbe778bd5fa":[requiredSource,"Това поле е задължително"]}};
@@ -114,6 +119,15 @@ try{
  assert.deepEqual(validationContext("hi",stale,true),{requiredMessage:i18n.requiredMessages.hi,apiLocale:"hi"});
  cases+=3;
  const preview=getCoreLanguagePreview("de");
+ const regional=preview.privateChatNotices;
+ const free=chat.aiChatFailure(429,false),paid=chat.aiChatFailure(429,true);
+ assert.deepEqual(chat.aiChatConsentStatus(false,false,"hi","de",true,regional),{text:"Nur ein Test für Einwilligung.",lang:"de"});
+ assert.deepEqual(chat.aiChatNoticeMessage(free,"hi","de",true,regional),{text:"Nur ein Test für das Limit.",lang:"de"});
+ assert.equal(chat.aiChatNoticeMessage(paid,"hi","de",true,regional).text,chat.aiChatNoticeText(paid,"hi"));
+ assert.equal(chat.aiChatConsentStatus(false,true,"hi","de",true,regional).lang,"hi");
+ assert.equal(chat.aiChatNoticeMessage(free,"hi","de",false,regional).lang,"hi");
+ assert.equal(chat.aiChatNoticeMessage(chat.aiChatFailure(503,false),"hi","de",true,regional).lang,"hi");
+ cases+=6;
  assert.equal(preview.privatePublic["Example only"],"Nur ein Beispiel");
  assert.equal(buildPreviewUiDictionary(preview,true).aboutIntro,"Ein klar gekennzeichneter Testtext.");
  assert.equal(buildPreviewUiDictionary(preview,true).navHome,"Startseite");
