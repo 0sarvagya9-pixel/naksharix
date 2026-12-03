@@ -1,0 +1,89 @@
+name: Isolated regional model and full review preparation
+on:
+  push:
+    branches: [research/localization-qualification-20261203]
+    paths:
+      - '.github/workflows/isolated-localization-qualification.yml'
+      - 'scripts/qualification-regional-model.py'
+      - 'scripts/build-full-corpus-review-queue.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: isolated-localization-qualification-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  full-review-packets:
+    if: github.ref_name == 'research/localization-qualification-20261203'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate and recover exact source-bound checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15684224958" > "$RUNNER_TEMP/source-artifact.json"
+          python - "$RUNNER_TEMP/source-artifact.json" <<'PY'
+          import json,sys
+          a=json.load(open(sys.argv[1],encoding="utf-8"))
+          assert a["id"]==15684224958 and a["expired"] is False
+          assert a["workflow_run"]["id"]==47036235746
+          assert a["workflow_run"]["head_sha"]=="6573c71e1dde93f66714b539510ee2113de1f3c7"
+          assert a["digest"]=="sha256:d964073c249852820ffe3e06f41b09b51ea18273571e8ad3b61c53dedbe02d95"
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15684224958/zip" > "$RUNNER_TEMP/source.zip"
+          echo "d964073c249852820ffe3e06f41b09b51ea18273571e8ad3b61c53dedbe02d95  $RUNNER_TEMP/source.zip" | sha256sum --check --strict
+          unzip -tq "$RUNNER_TEMP/source.zip"
+          mkdir -p "$RUNNER_TEMP/source"
+          unzip -q "$RUNNER_TEMP/source.zip" 'corpus.json' 'recovered/*' -d "$RUNNER_TEMP/source"
+      - name: Generate all locale review files and verify exact readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build-full-corpus-review-queue.py --self-test
+          python scripts/build-full-corpus-review-queue.py --corpus "$RUNNER_TEMP/source/corpus.json" --packs "$RUNNER_TEMP/source/recovered" --out "$RUNNER_TEMP/full-review-queue"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-corpus-review-queue-${{ github.sha }}
+          path: ${{ runner.temp }}/full-review-queue
+          retention-days: 14
+          if-no-files-found: error
+  regional-model-preflight:
+    if: github.ref_name == 'research/localization-qualification-20261203'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '120'
+      HF_HUB_ETAG_TIMEOUT: '30'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check structural fixtures and install isolated CPU inference dependencies
+        run: |
+          python scripts/qualification-regional-model.py --self-test
+          python -m pip install --disable-pip-version-check --only-binary=:all: ctranslate2==4.6.0 transformers==4.56.2 sentencepiece==0.2.1 huggingface-hub==0.34.4
+      - name: Test exact vendor revision, target vocabulary and bounded inference
+        run: python scripts/qualification-regional-model.py --out "$RUNNER_TEMP/regional-model-preflight"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regional-model-preflight-${{ github.sha }}
+          path: ${{ runner.temp }}/regional-model-preflight
+          retention-days: 14
+          if-no-files-found: error
