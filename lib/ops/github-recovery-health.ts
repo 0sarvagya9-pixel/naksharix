@@ -61,3 +61,22 @@ export async function githubRecoveryHealth(fetcher: typeof fetch = fetch, now = 
     return { operational: false as const, reason: "github_metadata_unavailable" };
   }
 }
+
+type GithubRecovery = Awaited<ReturnType<typeof githubRecoveryHealth>>;
+let cached: { until: number; value: GithubRecovery } | undefined;
+let pending: Promise<GithubRecovery> | undefined;
+
+/** Coalesce concurrent status requests and keep the public provider's request budget bounded. */
+export function publicGithubRecoveryHealth(): Promise<GithubRecovery> {
+  const now = Date.now();
+  if (cached && now < cached.until) return Promise.resolve(cached.value);
+  if (pending) return pending;
+  pending = githubRecoveryHealth().then(value => {
+    const until = value.operational
+      ? Math.min(now + 600000, Date.parse(value.lastSuccessfulAt) + freshnessMs, Date.parse(value.artifactExpiresAt))
+      : now + 300000;
+    cached = { until, value };
+    return value;
+  }).finally(() => { pending = undefined; });
+  return pending;
+}

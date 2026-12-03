@@ -34,11 +34,16 @@ try{
   const before=await db.$queryRaw`SELECT count(*)::int AS n FROM pg_tables WHERE schemaname='public'`;
   assert.equal((await db.$queryRaw`SELECT to_regclass('public."NxRegistryRevision"')::text AS name`)[0].name,null);
   // Rehearse rollback of the exact DDL before installing the projection for the fixture.
-  const ddl=migration.trim().split(";").map(s=>s.trim()).filter(s=>s&&s!=="BEGIN"&&s!=="COMMIT");
-  await assert.rejects(db.$transaction(async tx=>{
-    for(const stmt of ddl)await tx.$executeRawUnsafe(stmt);
-    throw new Error("ROLLBACK_DDL_FIXTURE");
-  }),/ROLLBACK_DDL_FIXTURE/);
+  assert.match(migration, /COMMIT;\s*$/u);
+  const rollbackSql=migration.replace(/COMMIT;\s*$/u, () => `
+    DO $$ BEGIN
+      IF to_regclass('public."NxRegistryRevision"') IS NULL THEN
+        RAISE EXCEPTION 'Registry DDL did not create its revision table';
+      END IF;
+    END $$;
+    ROLLBACK;
+  `);
+  execFileSync("./node_modules/.bin/prisma",["db","execute","--stdin","--schema","prisma/schema.prisma"],{input:rollbackSql});
   assert.equal((await db.$queryRaw`SELECT to_regclass('public."NxRegistryRevision"')::text AS name`)[0].name,null);
   for(let pass=0;pass<2;pass++)execFileSync("./node_modules/.bin/prisma",["db","execute","--schema","prisma/schema.prisma","--file","deploy/sql/20261203-canonical-entity-registry.sql"]);
   const [v1,v2]=await Promise.all([installRegistry(db,bytes),installRegistry(db,bytes)]);

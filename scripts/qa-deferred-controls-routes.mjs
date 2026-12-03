@@ -5,6 +5,7 @@ import path from 'node:path';
 const require=createRequire(import.meta.url),ts=require('typescript'),React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
 const cache=new Map(),flags={DEFERRED_SERVICE_REQUESTS_ENABLED:'true',DEFERRED_SERVICE_OPERATIONS_ENABLED:'true',VERCEL_ENV:'production',ADMIN_EMAIL:'owner@example.invalid'};
 let user={id:'synthetic-user',role:'USER',isAdminLogin:false,email:'owner@example.invalid'},verifiedAccount=true,rateAllowed=true,quota=0,mailReady=true,mailResult=true,mailFailAt=-1,configured=true,failTransaction=false,workerError=null,workerCalls=0,healthIndex=0,healthResponses=[],adminCount=2,locale='en',planningFailure=false;
+let githubStatus={operational:false,reason:'fresh_verified_receipt_missing'};
 const configuredMail={ADMIN_EMAIL:'owner@example.invalid',EMAIL_QA_RECIPIENT:'qa@example.invalid'},tickets=new Map(),sent=[],audit=[],plannerCalls=[];let requestWrites=0,lockCalls=0;
 const stamp=new Date(Date.now()-60000).toISOString(),start=new Date(Date.now()-86400000).toISOString(),end=new Date(Date.now()+3*86400000).toISOString();
 const plan={id:'synthetic-plan',label:'Fictional internal plan',kind:'follow-up',target:'',state:'DRAFT',capacity:10,remaining:8,startsAt:start,endsAt:end,providerRef:'SYNTHETIC-PROVIDER',evidenceRef:'SYNTHETIC-EVIDENCE',termsRef:'SYNTHETIC-TERMS'};
@@ -22,6 +23,7 @@ const overrides={
  '@/lib/rate-limit':{rateLimit:async()=>({allowed:rateAllowed})},
  '@/lib/env':{env:configuredMail},
  '@/lib/email/email-service':{getEmailReadiness:()=>({emailEnabled:mailReady,provider:'smtp',deliveryMode:'resend_api'}),sendEmail:async args=>{sent.push(args);const accepted=mailResult&&sent.length!==mailFailAt;return{sent:accepted,providerMessageId:accepted?'synthetic-receipt-'+sent.length:undefined};}},
+ '@/lib/ops/github-recovery-health':{publicGithubRecoveryHealth:async()=>githubStatus},
  '@/lib/ops/daily-recovery':{dailyRecoveryConfigured:()=>configured,recoveryHealth:async()=>{const r=healthResponses[Math.min(healthIndex++,healthResponses.length-1)];if(r instanceof Error)throw r;return r;},runDailyRecovery:async()=>{workerCalls++;if(workerError)throw workerError;}},
  'next/navigation':{notFound(){throw Error('NOT_FOUND');},redirect(to){throw Error('REDIRECT '+to);}},
  'next/headers':{cookies:async()=>({get:()=>({value:locale})})},
@@ -91,6 +93,14 @@ await check('recovery sanitized worker failure',async()=>{setHealth(unverified);
 await check('recovery actual single-admin fallback',async()=>{user={id:'single-owner',role:'ADMIN',email:'different@example.invalid'};adminCount=1;setHealth(health);assert.equal((await recoveryRoute.POST(request(runInput))).status,200);adminCount=2;});
 await check('recovery actual SUPER_ADMIN privilege',async()=>{user={id:'super',role:'SUPER_ADMIN',email:'different@example.invalid'};setHealth(health);assert.equal((await recoveryRoute.POST(request(runInput))).status,200);});
 for(const proof of [health,unverified,Error('PRIVATE_SYNTHETIC_STATUS_DETAIL')])await check('backup health actual GET',async()=>{setHealth(proof);const r=await healthRoute.GET(),data=(await r.json()).data;assert.equal(r.status,proof===health?200:503);assert.equal(r.headers.get('Cache-Control'),'no-store');assert.equal(r.headers.get('X-Robots-Tag'),'noindex, nofollow');assert.ok(!JSON.stringify(data).includes('PRIVATE_SYNTHETIC_STATUS_DETAIL'));if(proof===health)assert.equal(opsClient.recoveryReceipt(data,'status'),stamp);});
+await check('independent restore does not certify legacy provider',async()=>{
+  setHealth(unverified);githubStatus={...health,runId:101,artifactId:202};
+  const response=await healthRoute.GET(),{data}=await response.json();
+  assert.equal(response.status,200);assert.equal(data.provider,'github');assert.equal(data.providers.vercel.operational,false);
+  assert.equal(data.providers.github.artifactId,202);
+  setHealth(health);assert.equal((await (await healthRoute.GET()).json()).data.provider,'vercel');
+  githubStatus={operational:false,reason:'fresh_verified_receipt_missing'};
+});
 const customerPage=load('app/dashboard/deferred-services/page.tsx'),adminPage=load('app/admin/deferred-services/page.tsx'),copy=load('lib/deferred-services/copy.ts');
 for(const language of ['en','hi','hinglish']){
  locale=language;const c=copy.deferredCopy(language);
