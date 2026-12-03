@@ -3,6 +3,7 @@ export type SearchLocale = "en" | "hi" | "hinglish";
 export type SearchText = Record<SearchLocale, string>;
 export type PublicSearchEntry = {
   entityId?: string;
+  textLanguage?: "en" | "hi" | "hi-Latn";
   href: string;
   title: SearchText;
   description: SearchText;

@@ -78,13 +78,13 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             </Link>
           ))}
           {results.map(result => (
-            <Link key={result.href} href={result.href} lang={locale === "hinglish" ? "hi-Latn" : locale}>
+            <Link key={result.href} href={result.href} hrefLang={result.textLanguage} lang={locale === "hinglish" ? "hi-Latn" : locale}>
               <Card className="glass h-full transition hover:border-[#D4AF37]/55">
                 <CardHeader>
                   <p className="nx-accent-copy text-xs font-semibold">{copy.categories[result.category]}</p>
-                  <CardTitle className="flex items-center gap-2 font-cinzel"><Search aria-hidden="true" className="nx-accent-copy h-4 w-4 shrink-0" />{result.title[locale]}</CardTitle>
+                  <CardTitle lang={result.textLanguage} className="flex items-center gap-2 font-cinzel"><Search aria-hidden="true" className="nx-accent-copy h-4 w-4 shrink-0" />{result.title[locale]}</CardTitle>
                 </CardHeader>
-                <CardContent className="text-sm naksh-muted-text">{result.description[locale]}</CardContent>
+                <CardContent lang={result.textLanguage} className="text-sm naksh-muted-text">{result.description[locale]}</CardContent>
               </Card>
             </Link>
           ))}
