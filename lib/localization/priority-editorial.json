@@ -849,6 +849,535 @@
           ]
         }
       }
+    },
+    "admin.catalogue.cancel": {
+      "source": "Cancel",
+      "sourceSha256": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+      "locales": {
+        "anp": {
+          "text": "रद्द करौ",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/anp.json",
+            "blobSha1": "01e8e707625452597f818e43d68185d661799182",
+            "referenceKey": "cancel"
+          }
+        },
+        "bgc": {
+          "text": "रद्द कर लेवें",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/bgc.json",
+            "blobSha1": "5e7a2ccc48dd182adde9426979e7726d7f5a34da",
+            "referenceKey": "cancel"
+          }
+        }
+      }
+    },
+    "ai.chatStatus.signIn": {
+      "source": "Sign in",
+      "sourceSha256": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "locales": {
+        "anp": {
+          "text": "लॉग-इन करौ",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/anp.json",
+            "blobSha1": "01e8e707625452597f818e43d68185d661799182",
+            "referenceKey": "loginreqlink"
+          }
+        },
+        "bgc": {
+          "text": "लॉग-इन",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/bgc.json",
+            "blobSha1": "5e7a2ccc48dd182adde9426979e7726d7f5a34da",
+            "referenceKey": "loginreqlink"
+          }
+        }
+      }
+    },
+    "auth.page.create": {
+      "source": "Create an account",
+      "sourceSha256": "86033f75a4c0876adfabca55e558f0ae8f9fa098506123fae47b7601411cc3e2",
+      "locales": {
+        "anp": {
+          "text": "खाता बनाबौ",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/anp.json",
+            "blobSha1": "01e8e707625452597f818e43d68185d661799182",
+            "referenceKey": "createaccount"
+          }
+        },
+        "bgc": {
+          "text": "खातो बनावें",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/bgc.json",
+            "blobSha1": "5e7a2ccc48dd182adde9426979e7726d7f5a34da",
+            "referenceKey": "createaccount"
+          }
+        }
+      }
+    },
+    "auth.page.signIn": {
+      "source": "Sign in",
+      "sourceSha256": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "locales": {
+        "anp": {
+          "text": "लॉग-इन करौ",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/anp.json",
+            "blobSha1": "01e8e707625452597f818e43d68185d661799182",
+            "referenceKey": "loginreqlink"
+          }
+        },
+        "bgc": {
+          "text": "लॉग-इन",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/bgc.json",
+            "blobSha1": "5e7a2ccc48dd182adde9426979e7726d7f5a34da",
+            "referenceKey": "loginreqlink"
+          }
+        }
+      }
+    },
+    "authored.4796edfcccb9bb32462b9ee9dadf0541": {
+      "source": "Home",
+      "sourceSha256": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+      "locales": {
+        "anp": {
+          "text": "मुख्य पृष्ठ",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/anp.json",
+            "blobSha1": "01e8e707625452597f818e43d68185d661799182",
+            "referenceKey": "mainpage"
+          }
+        },
+        "bgc": {
+          "text": "प्रधान पन्ना",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/bgc.json",
+            "blobSha1": "5e7a2ccc48dd182adde9426979e7726d7f5a34da",
+            "referenceKey": "mainpage"
+          }
+        }
+      }
+    },
+    "authored.557c07575cca6e6688788c20890b9842": {
+      "source": "Sign in",
+      "sourceSha256": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "locales": {
+        "anp": {
+          "text": "लॉग-इन करौ",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/anp.json",
+            "blobSha1": "01e8e707625452597f818e43d68185d661799182",
+            "referenceKey": "loginreqlink"
+          }
+        },
+        "bgc": {
+          "text": "लॉग-इन",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/bgc.json",
+            "blobSha1": "5e7a2ccc48dd182adde9426979e7726d7f5a34da",
+            "referenceKey": "loginreqlink"
+          }
+        }
+      }
+    },
+    "consultation.booking.signIn": {
+      "source": "Sign in",
+      "sourceSha256": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "locales": {
+        "anp": {
+          "text": "लॉग-इन करौ",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/anp.json",
+            "blobSha1": "01e8e707625452597f818e43d68185d661799182",
+            "referenceKey": "loginreqlink"
+          }
+        },
+        "bgc": {
+          "text": "लॉग-इन",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/bgc.json",
+            "blobSha1": "5e7a2ccc48dd182adde9426979e7726d7f5a34da",
+            "referenceKey": "loginreqlink"
+          }
+        }
+      }
+    },
+    "dictionary.navHome": {
+      "source": "Home",
+      "sourceSha256": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+      "locales": {
+        "anp": {
+          "text": "मुख्य पृष्ठ",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/anp.json",
+            "blobSha1": "01e8e707625452597f818e43d68185d661799182",
+            "referenceKey": "mainpage"
+          }
+        },
+        "bgc": {
+          "text": "प्रधान पन्ना",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/bgc.json",
+            "blobSha1": "5e7a2ccc48dd182adde9426979e7726d7f5a34da",
+            "referenceKey": "mainpage"
+          }
+        }
+      }
+    },
+    "mobile.accountExplore.19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27": {
+      "source": "Cancel",
+      "sourceSha256": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+      "locales": {
+        "anp": {
+          "text": "रद्द करौ",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/anp.json",
+            "blobSha1": "01e8e707625452597f818e43d68185d661799182",
+            "referenceKey": "cancel"
+          }
+        },
+        "bgc": {
+          "text": "रद्द कर लेवें",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/bgc.json",
+            "blobSha1": "5e7a2ccc48dd182adde9426979e7726d7f5a34da",
+            "referenceKey": "cancel"
+          }
+        }
+      }
+    },
+    "mobile.shell.home": {
+      "source": "Home",
+      "sourceSha256": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+      "locales": {
+        "anp": {
+          "text": "मुख्य पृष्ठ",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/anp.json",
+            "blobSha1": "01e8e707625452597f818e43d68185d661799182",
+            "referenceKey": "mainpage"
+          }
+        },
+        "bgc": {
+          "text": "प्रधान पन्ना",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/bgc.json",
+            "blobSha1": "5e7a2ccc48dd182adde9426979e7726d7f5a34da",
+            "referenceKey": "mainpage"
+          }
+        }
+      }
+    },
+    "package.customer.signIn": {
+      "source": "Sign in",
+      "sourceSha256": "bfd402b2f6f3812529b55596136d3a11c51616317e3b1cd999928e2d4eae7d3f",
+      "locales": {
+        "anp": {
+          "text": "लॉग-इन करौ",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/anp.json",
+            "blobSha1": "01e8e707625452597f818e43d68185d661799182",
+            "referenceKey": "loginreqlink"
+          }
+        },
+        "bgc": {
+          "text": "लॉग-इन",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/bgc.json",
+            "blobSha1": "5e7a2ccc48dd182adde9426979e7726d7f5a34da",
+            "referenceKey": "loginreqlink"
+          }
+        }
+      }
+    },
+    "payment.customer.cancel": {
+      "source": "Cancel",
+      "sourceSha256": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+      "locales": {
+        "anp": {
+          "text": "रद्द करौ",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/anp.json",
+            "blobSha1": "01e8e707625452597f818e43d68185d661799182",
+            "referenceKey": "cancel"
+          }
+        },
+        "bgc": {
+          "text": "रद्द कर लेवें",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/bgc.json",
+            "blobSha1": "5e7a2ccc48dd182adde9426979e7726d7f5a34da",
+            "referenceKey": "cancel"
+          }
+        }
+      }
+    },
+    "checkout.create": {
+      "source": "Create an account",
+      "sourceSha256": "86033f75a4c0876adfabca55e558f0ae8f9fa098506123fae47b7601411cc3e2",
+      "locales": {
+        "bgc": {
+          "text": "खातो बनावें",
+          "examined": [],
+          "evidence": {
+            "reference": "https://github.com/wikimedia/mediawiki/blob/master/languages/i18n/bgc.json",
+            "blobSha1": "5e7a2ccc48dd182adde9426979e7726d7f5a34da",
+            "referenceKey": "createaccount"
+          }
+        }
+      }
+    },
+    "dictionary.thursday": {
+      "source": "Thursday",
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "locales": {
+        "kfy": {
+          "text": "बीपे",
+          "examined": [],
+          "evidence": {
+            "reference": "https://www.speakkumaoni.com/language/English/2/38/353",
+            "scriptReference": "https://www.scribd.com/document/887042349/",
+            "referenceKey": "कुमाऊँनी गढ़वाली शब्दावली भाग 04, weekday/month table"
+          }
+        }
+      }
+    },
+    "mobile.shell.labelFriday": {
+      "source": "Friday",
+      "sourceSha256": "e21f3f372a46d4be7b49f6809fc91baefeadae004af06485518e124a142c0271",
+      "locales": {
+        "kfy": {
+          "text": "शुक्क",
+          "examined": [],
+          "evidence": {
+            "reference": "https://www.speakkumaoni.com/language/English/2/38/353",
+            "scriptReference": "https://www.scribd.com/document/887042349/",
+            "referenceKey": "कुमाऊँनी गढ़वाली शब्दावली भाग 04, weekday/month table"
+          }
+        }
+      }
+    },
+    "mobile.shell.labelMonday": {
+      "source": "Monday",
+      "sourceSha256": "6a00dfc1dc867e8454c2c8856e1512d9bf02a76710e3411c0972aec886c76c61",
+      "locales": {
+        "kfy": {
+          "text": "सौमबार",
+          "examined": [],
+          "evidence": {
+            "reference": "https://www.speakkumaoni.com/language/English/2/38/353",
+            "scriptReference": "https://www.scribd.com/document/887042349/",
+            "referenceKey": "कुमाऊँनी गढ़वाली शब्दावली भाग 04, weekday/month table"
+          }
+        }
+      }
+    },
+    "mobile.shell.labelSaturday": {
+      "source": "Saturday",
+      "sourceSha256": "dbe35c7363c2f7ec747b902fb240907fc58ae00b98f107be2d4c7b9cd7f6226e",
+      "locales": {
+        "kfy": {
+          "text": "छंचर",
+          "examined": [],
+          "evidence": {
+            "reference": "https://www.speakkumaoni.com/language/English/2/38/353",
+            "scriptReference": "https://www.scribd.com/document/887042349/",
+            "referenceKey": "कुमाऊँनी गढ़वाली शब्दावली भाग 04, weekday/month table"
+          }
+        }
+      }
+    },
+    "mobile.shell.labelSunday": {
+      "source": "Sunday",
+      "sourceSha256": "873fef760e5d001ba0a843bf1846713fd92538699f323ef00d51f97a2ad2756c",
+      "locales": {
+        "kfy": {
+          "text": "एतवार",
+          "examined": [],
+          "evidence": {
+            "reference": "https://www.speakkumaoni.com/language/English/2/38/353",
+            "scriptReference": "https://www.scribd.com/document/887042349/",
+            "referenceKey": "कुमाऊँनी गढ़वाली शब्दावली भाग 04, weekday/month table"
+          }
+        }
+      }
+    },
+    "mobile.shell.labelThursday": {
+      "source": "Thursday",
+      "sourceSha256": "fc2662062ffdef9610020183ea2b087c21d71150d78a7c7463be8a9050bd3ac9",
+      "locales": {
+        "kfy": {
+          "text": "बीपे",
+          "examined": [],
+          "evidence": {
+            "reference": "https://www.speakkumaoni.com/language/English/2/38/353",
+            "scriptReference": "https://www.scribd.com/document/887042349/",
+            "referenceKey": "कुमाऊँनी गढ़वाली शब्दावली भाग 04, weekday/month table"
+          }
+        }
+      }
+    },
+    "mobile.shell.labelTuesday": {
+      "source": "Tuesday",
+      "sourceSha256": "7d8af1de1262f150187d5938bf649d6c35726970685f916d1ec6392a801b9762",
+      "locales": {
+        "kfy": {
+          "text": "मंगलबार",
+          "examined": [],
+          "evidence": {
+            "reference": "https://www.speakkumaoni.com/language/English/2/38/353",
+            "scriptReference": "https://www.scribd.com/document/887042349/",
+            "referenceKey": "कुमाऊँनी गढ़वाली शब्दावली भाग 04, weekday/month table"
+          }
+        }
+      }
+    },
+    "mobile.shell.labelWednesday": {
+      "source": "Wednesday",
+      "sourceSha256": "c0a6cc829cd08735294765c75938a7da2b0f222d52e98bff13cb237cd99deaac",
+      "locales": {
+        "kfy": {
+          "text": "बुद्ध",
+          "examined": [],
+          "evidence": {
+            "reference": "https://www.speakkumaoni.com/language/English/2/38/353",
+            "scriptReference": "https://www.scribd.com/document/887042349/",
+            "referenceKey": "कुमाऊँनी गढ़वाली शब्दावली भाग 04, weekday/month table"
+          }
+        }
+      }
+    },
+    "mobile.shell.month": {
+      "source": "Month",
+      "sourceSha256": "310ca503ef36f177ddbc760463fcaec1edc6eca12bfd590ad7bb244b31e59543",
+      "locales": {
+        "kfy": {
+          "text": "मैण",
+          "examined": [],
+          "evidence": {
+            "reference": "https://www.speakkumaoni.com/language/English/2/38/353",
+            "scriptReference": "https://www.scribd.com/document/887042349/",
+            "referenceKey": "कुमाऊँनी गढ़वाली शब्दावली भाग 04, weekday/month table"
+          }
+        }
+      }
+    },
+    "pdf.kundliClient.month": {
+      "source": "Month",
+      "sourceSha256": "310ca503ef36f177ddbc760463fcaec1edc6eca12bfd590ad7bb244b31e59543",
+      "locales": {
+        "kfy": {
+          "text": "मैण",
+          "examined": [],
+          "evidence": {
+            "reference": "https://www.speakkumaoni.com/language/English/2/38/353",
+            "scriptReference": "https://www.scribd.com/document/887042349/",
+            "referenceKey": "कुमाऊँनी गढ़वाली शब्दावली भाग 04, weekday/month table"
+          }
+        }
+      }
+    },
+    "mobile.shell.today": {
+      "source": "Today",
+      "sourceSha256": "2b065c7c9ce466e5ebcad757987d5d660ee4c9ea708bc62c43444b53334738ba",
+      "locales": {
+        "bns": {
+          "text": "आज",
+          "examined": [],
+          "evidence": {
+            "reference": "https://hi.wiktionary.org/wiki/विक्षनरी:बुन्देली_कोश/अ-से-ण_तक",
+            "referenceKey": "आज, अद्य / वर्तमान दिवस"
+          }
+        },
+        "bra": {
+          "text": "आजु",
+          "examined": [],
+          "evidence": {
+            "reference": "https://www.hindwi.org/hindi-dictionary/meaning-of-aaju",
+            "languageReference": "https://hi.wikisource.org/wiki/हिंदी_भाषा_और_उसके_साहित्य_का_विकास/२/३_हिन्दी_साहित्य_का_माध्यमिककाल/सूरदास",
+            "referenceKey": "Braj usage in Surdas and gloss of आजु"
+          }
+        },
+        "mwr": {
+          "text": "आज",
+          "examined": [],
+          "evidence": {
+            "reference": "https://censusindia.gov.in/nada/index.php/catalog/34830/download/38518/LSI_RAJASTHAN_PART-I.pdf",
+            "comparativeReference": "https://speakmarwari.blogspot.com/2013/07/basic-marwari-words.html",
+            "referenceKey": "Comparative lexicon, item 442; regional Aaj"
+          }
+        },
+        "bfy": {
+          "text": "आज",
+          "examined": [],
+          "evidence": {
+            "reference": "https://scert.cg.gov.in/pdf/textbook-dwibhashik-2024-25/Reduced_Class-2-Bagheli%20-%202024-25.pdf",
+            "referenceKey": "Bagheli fair narrative, आज हमार गाँव म"
+          }
+        }
+      }
+    },
+    "royal.term.5fc165254f4f817ba6f8": {
+      "source": "Moon",
+      "sourceSha256": "5fc165254f4f817ba6f8b6f80c08b3174c0fea225398b5b84c17c0af975feacf",
+      "locales": {
+        "bra": {
+          "text": "चंदा",
+          "examined": [],
+          "evidence": {
+            "reference": "https://langmaps.com/hi/wordmap/bra",
+            "referenceKey": "चाँद, Braj column"
+          }
+        },
+        "bfy": {
+          "text": "चाँद",
+          "examined": [],
+          "evidence": {
+            "reference": "https://scert.cg.gov.in/pdf/textbook-dwibhashik-2024-25/Reduced_Class-2-Bagheli%20-%202024-25.pdf",
+            "referenceKey": "Bagheli exercise, lesson 8, question 2(a)"
+          }
+        }
+      }
+    },
+    "royal.term.db18f17fe532007616d0": {
+      "source": "Sun",
+      "sourceSha256": "db18f17fe532007616d0d0fcc303281c35aafc940b13e6af55e63f8fed304718",
+      "locales": {
+        "bra": {
+          "text": "सूरज",
+          "examined": [],
+          "evidence": {
+            "reference": "https://langmaps.com/hi/wordmap/bra",
+            "referenceKey": "सूरज, Braj column"
+          }
+        }
+      }
     }
   }
 }

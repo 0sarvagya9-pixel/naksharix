@@ -1,5 +1,7 @@
 import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
 import "server-only";
+import {businessDocumentLanguageTag,businessDocumentLocaleForTag,isBusinessDocumentLocale} from "./business-editions";
+import {PDFDocument,PDFName,PDFString,PDFHexString} from "pdf-lib";
 import {createHmac,randomUUID,createHash} from "node:crypto";
 import {Prisma as RuntimePrisma,type Prisma,type Payment,type DigitalPackageOrder} from "@prisma/client";
 import {env} from "@/lib/env";
@@ -12,9 +14,9 @@ import {getPackageDefinition,packagePriceOffers,packagePriceMatches,PACKAGE_TERM
 import {preparePackageItems,type PackageDraft} from "@/lib/digital-packages/input";
 import {reminderServiceReady} from "@/lib/calendar/reminder-readiness";
 import {referenceReminderSalesWindowOpen} from "@/lib/calendar/reminder-contract";
-export const packageOrderSelect={id:true,productKey:true,productVersion:true,pricePaise:true,status:true,expiresAt:true,createdAt:true,items:{select:{id:true,kind:true,position:true,status:true,attempts:true,pdfSize:true},orderBy:{position:"asc" as const}}} satisfies Prisma.DigitalPackageOrderSelect;
+export const packageOrderSelect={id:true,productKey:true,productVersion:true,documentLocale:true,pricePaise:true,status:true,expiresAt:true,createdAt:true,items:{select:{id:true,kind:true,position:true,status:true,attempts:true,pdfSize:true},orderBy:{position:"asc" as const}}} satisfies Prisma.DigitalPackageOrderSelect;
 export async function packageSchemaReady(){
- try{const [row]=await prisma.$queryRaw<{ready:boolean}[]>`SELECT to_regclass('public."DigitalPackageOrder"') IS NOT NULL AND to_regclass('public."DigitalPackageItem"') IS NOT NULL AND EXISTS(SELECT 1 FROM pg_enum e JOIN pg_type t ON t.oid=e.enumtypid WHERE t.typname='PaymentPurpose' AND e.enumlabel='DIGITAL_PACKAGE') AS ready`;return row?.ready===true;}catch{return false;}
+ try{const [row]=await prisma.$queryRaw<{ready:boolean}[]>`SELECT to_regclass('public."DigitalPackageOrder"') IS NOT NULL AND to_regclass('public."DigitalPackageItem"') IS NOT NULL AND EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='DigitalPackageOrder' AND column_name='documentLocale') AND EXISTS(SELECT 1 FROM pg_enum e JOIN pg_type t ON t.oid=e.enumtypid WHERE t.typname='PaymentPurpose' AND e.enumlabel='DIGITAL_PACKAGE') AS ready`;return row?.ready===true;}catch{return false;}
 }
 export async function availablePackageOffers(){
  const allowed=env.DIGITAL_PACKAGE_SALES_ENABLED==="true"&&env.DIGITAL_PACKAGE_GENERATION_ENABLED==="true"&&getRazorpayReadiness().enabled&&getReportStorageReadiness().enabled&&
@@ -51,7 +53,7 @@ export async function preparePackage(userId:string,input:PackageDraft){
   // while an earlier order remains active has no additional benefit.
   if(input.productKey==="reference-reminders-2027"&&await tx.digitalPackageOrder.findFirst({where:{userId,productKey:input.productKey,status:{in:["DRAFT","PAYMENT_PENDING","REVIEW","PAID"]}},select:{id:true}}))return {kind:"conflict" as const};
   if(await tx.digitalPackageOrder.count({where:{userId,status:{in:["DRAFT","PAYMENT_PENDING","REVIEW"]}}})>=5)return {kind:"limit" as const};
-  const order=await tx.digitalPackageOrder.create({data:{userId,clientIntent:input.clientIntent,productKey:offer.key,productVersion:offer.version,pricePaise:offer.pricePaise,consentVersion:PACKAGE_TERMS_VERSION,inputDigest:digest,expiresAt:new Date(now.getTime()+24*3600000),items:{create:items.map((item,position)=>({position,kind:item.kind,privateInput:JSON.parse(JSON.stringify(item.privateInput)) as Prisma.InputJsonValue}))}},select:packageOrderSelect});
+  const order=await tx.digitalPackageOrder.create({data:{userId,clientIntent:input.clientIntent,productKey:offer.key,productVersion:offer.version,documentLocale:offer.key==="business-name-numerology"?(input.documentLocale??input.language):null,pricePaise:offer.pricePaise,consentVersion:PACKAGE_TERMS_VERSION,inputDigest:digest,expiresAt:new Date(now.getTime()+24*3600000),items:{create:items.map((item,position)=>({position,kind:item.kind,privateInput:JSON.parse(JSON.stringify(item.privateInput)) as Prisma.InputJsonValue}))}},select:packageOrderSelect});
   return {kind:"saved" as const,order};
  });
 }
@@ -72,7 +74,7 @@ export async function resolvePackageCheckout(userId:string,orderId:string,versio
  const offers=await availablePackageOffers();
  if(!offers.some(o=>o.key===order.productKey&&packagePriceMatches(o,{version,pricePaise})))return null;
  if(order.status==="DRAFT"&&order.expiresAt<=new Date())return null;
- return {name:def.title,amount:order.pricePaise/100,metadata:{digitalPackageId:order.id,digitalPackageKey:order.productKey,digitalPackageVersion:version,digitalPackagePricePaise:pricePaise,digitalPackageTermsVersion:PACKAGE_TERMS_VERSION}};
+ return {name:def.title,amount:order.pricePaise/100,metadata:{digitalPackageId:order.id,digitalPackageKey:order.productKey,...(order.productKey==="business-name-numerology"&&isBusinessDocumentLocale(order.documentLocale)?{documentLocale:order.documentLocale}:{}),digitalPackageVersion:version,digitalPackagePricePaise:pricePaise,digitalPackageTermsVersion:PACKAGE_TERMS_VERSION}};
 }
 export function exactPackagePayment(order:DigitalPackageOrder,payment:Payment){
  const m=payment.metadata as Record<string,unknown>|null;
@@ -109,6 +111,13 @@ export async function claimPackageItem(userId:string,orderId:string,itemId:strin
  });
 }
 
+async function businessPdfLocale(bytes: Buffer) {
+ const pdf=await PDFDocument.load(bytes,{updateMetadata:false});
+ const entry=pdf.catalog.lookup(PDFName.of("Lang"));
+ if(!(entry instanceof PDFString||entry instanceof PDFHexString))return undefined;
+ return businessDocumentLocaleForTag(entry.decodeText());
+}
+
 export async function completePackageItem(userId:string,orderId:string,itemId:string,leaseToken:string,bytes:Buffer){
  if(bytes.length<100||bytes.length>8*1024*1024||bytes.subarray(0,5).toString("ascii")!=="%PDF-")throw Error("PACKAGE_PDF_INVALID");
  const checksum=createHash("sha256").update(bytes).digest("hex");
@@ -118,6 +127,8 @@ export async function completePackageItem(userId:string,orderId:string,itemId:st
   if(!order||!await hasUnrefundedPackageEntitlement(tx,order,order.payment))return false;
   const item=await tx.digitalPackageItem.findFirst({where:{id:itemId,orderId},select:{position:true,kind:true}});
   if(!item||getPackageDefinition(order.productKey)?.kinds[item.position]!==item.kind)return false;
+  if(item.kind==="business-name"&&isBusinessDocumentLocale(order.documentLocale)&&
+    await businessPdfLocale(bytes)!==order.documentLocale)throw Error("PACKAGE_DOCUMENT_EDITION_MISMATCH");
   const updated=await tx.digitalPackageItem.updateMany({where:{id:itemId,orderId,status:"GENERATING",leaseToken,leaseUntil:{gt:new Date()}},data:{status:"READY",pdfBytes:new Uint8Array(bytes),pdfChecksum:checksum,pdfSize:bytes.length,pdfStorageDriver:"database",pdfStorageKey:"db://digital-package-items/"+itemId,generatedAt:new Date(),leaseToken:null,leaseUntil:null,privateInput:RuntimePrisma.DbNull}});
   return updated.count===1;
  });
@@ -134,5 +145,13 @@ export async function loadPackageItemForDownload(userId:string,orderId:string,it
  if(createHash("sha256").update(bytes).digest("hex")!==item.pdfChecksum||bytes.subarray(0,5).toString("ascii")!=="%PDF-")throw Error("PACKAGE_PDF_CHECKSUM_INVALID");
  const current=await prisma.digitalPackageOrder.findFirst({where:{id:orderId,userId},include:{payment:true}});
  if(!current||!await hasUnrefundedPackageEntitlement(prisma,current,current.payment))return null;
- return {bytes,kind:item.kind};
+ if(item.kind!=="business-name")return {bytes,kind:item.kind,language:undefined};
+ const locale=await businessPdfLocale(bytes);
+ if(current.documentLocale && current.documentLocale!==locale)throw Error("PACKAGE_DOCUMENT_EDITION_MISMATCH");
+ // Older completed orders have no remaining input. Recover only the language
+ // of their verified, owned file, without reconstructing personal inputs.
+ if(!current.documentLocale && locale)await prisma.digitalPackageOrder.updateMany({
+  where:{id:orderId,userId,documentLocale:null},data:{documentLocale:locale}
+ });
+ return {bytes,kind:item.kind,language:locale ? businessDocumentLanguageTag(locale) : undefined};
 }

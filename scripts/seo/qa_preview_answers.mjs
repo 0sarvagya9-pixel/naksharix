@@ -16,27 +16,38 @@ try {
   const stored = await db.$queryRaw`SELECT "key", "locale", "target" FROM "PreviewAnswerAlias" WHERE "revision"=${fixtures.revision}`;
   const bindings = new Map(stored.map(r => [r.locale + ":" + r.key, r.target]));
   const samples = new Map();
+  const destinations = new Map();
   for (const row of fixtures.rows) {
     const term = row.term.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
     const key = row.locale + ":" + sha(term);
-    if (bindings.get(key) !== sha([row.path, row.heading, row.answerSha256].join("\0"))) {
+    const target = row.answerSha256 ? [row.path, row.heading, row.answerSha256] : [row.path, row.heading];
+    if (bindings.get(key) !== sha(target.join("\0"))) {
       assert.fail("Invalid stored lookup for " + row.locale);
     }
     verified++;
     if (!samples.has(row.locale)) samples.set(row.locale, row);
+    if (!row.anchor && !destinations.has(row.path)) destinations.set(row.path, row);
   }
   assert.equal(verified, stored.length);
-  for (const row of samples.values()) {
+  for (const row of new Set([...samples.values(), ...destinations.values()])) {
     const response = await fetch(new URL("/search?q=" + encodeURIComponent(row.term), origin), {
       headers: { "Accept-Language": row.locale, "User-Agent": "Googlebot" }, redirect: "error",
     });
     assert.equal(response.status, 200);
     const doc = htmlParser.parse(await response.text());
     const anchors = doc.querySelectorAll("[data-search-results] a");
-    assert.ok(anchors.some(a => decodeURIComponent(a.getAttribute("href")) === row.path + "#" + row.anchor &&
-      a.getAttribute("lang") === "en"), "Wrong language or destination for " + row.locale);
+    const target = row.anchor ? row.path + "#" + row.anchor : row.path;
+    const expectedLanguage = row.anchor ? "en" : row.locale === "hi" ? "hi" : row.locale === "hinglish" ? "hi-Latn" : "en";
+    assert.ok(anchors.some(a => decodeURIComponent(a.getAttribute("href")) === target &&
+      a.getAttribute("lang") === expectedLanguage), "Wrong language or destination for " + row.locale);
   }
-  console.log(JSON.stringify({ persistedLookups: verified, localesWithVerifiedHttpAnswer: samples.size }));
+  for (const path of destinations.keys()) {
+    const response = await fetch(new URL(path, origin), { headers: { "User-Agent": "Googlebot" }, redirect: "error" });
+    assert.equal(response.status, 200, path);
+    assert.ok(htmlParser.parse(await response.text()).querySelector("h1")?.text.trim(), path);
+  }
+  console.log(JSON.stringify({ persistedLookups: verified, localesWithVerifiedHttpAnswer: samples.size,
+    verifiedTopicLandingPages: destinations.size }));
 } finally {
   await db.$disconnect();
 }

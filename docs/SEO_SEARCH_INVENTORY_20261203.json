@@ -1,0 +1,91 @@
+{
+  "inventory": "24ad4629437a76ad5aec55da69c46ba1af40218e1645a0e913683fc559dc7819",
+  "applicationSourceGitRevision": "70ef9581063f5eced8f89895553f3c82719f69b1",
+  "localizedSourceCorpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+  "localizationReviewReceiptSha256": "0276d0f1f8f71667189fc1bb0ad2cbf87f0fd33bf5a92ec26f513a8223c9939e",
+  "wikidataReceiptSha256": "0ec64ccdebfa32ae94c0aba1022353058c2aa0c6009f0ae0633a925e27d740a4",
+  "cldr48ArchiveSha256": [
+    "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74"
+  ],
+  "countingUnit": "One locale and NFKC casefolded phrase. Topics, impressions, languages and destinations do not multiply term counts.",
+  "target": 42840000,
+  "topics": {
+    "canonical_source_topic": 488,
+    "computed_scenario": 4058
+  },
+  "localesWithEvidence": 140,
+  "intakeNonemptyEvidenceRows": 16476,
+  "withheldIntakeRows": 2587,
+  "absentLocalizationRowsExcludedFromIntake": 1475,
+  "authoredStreamRejected": 0,
+  "localizationTriage": {
+    "already_in_source_candidate_inventory": 40,
+    "different_topics_collapsed_to_same_draft": 64,
+    "invalid_keyword_shape": 4,
+    "missing_draft": 1475,
+    "same_as_english_label": 345,
+    "unexpected_review_status": 3,
+    "unresolved_variant_conflict": 2171
+  },
+  "duplicatesBeforeRetaining": 40,
+  "retainedEvidenceRows": 13849,
+  "duplicatesWithinRetainedEvidence": 2336,
+  "totalDuplicateRows": 2376,
+  "distinctResearchCandidates": 11513,
+  "researchShortfall": 42828487,
+  "generatedByCombiningTerms": 0,
+  "sourceLayers": {
+    "authored": {
+      "retainedRows": 843,
+      "distinctLocalePhrases": 825
+    },
+    "retainedNativeDraft": {
+      "retainedRows": 7157,
+      "distinctLocalePhrases": 7157
+    },
+    "wikidata": {
+      "retainedRows": 4689,
+      "distinctLocalePhrases": 3615
+    },
+    "cldrZodiac": {
+      "retainedRows": 1160,
+      "distinctLocalePhrases": 1160
+    }
+  },
+  "qualification": "Retained phrases have a source association. Independent native review and measured search demand are separate qualifications.",
+  "independentlyNativeApprovedNewKeywords": 0,
+  "localApplicationUses": {
+    "answerPassages": 104,
+    "navigationAliases": 23,
+    "dualAttestedZodiacKeys": 383,
+    "protectedAnswerQueries": 3347,
+    "protectedCatalogueNames": 3029
+  },
+  "canonicalTextDestinations": 23,
+  "protectedApplicationRevisions": {
+    "protectedAnswerQueries": {
+      "revision": "66474ceb99396e9d3e38ac2da7edd81ac116037c95425bd10812fa73b1998bd5",
+      "terms": 3347,
+      "locales": 125,
+      "targets": 43
+    },
+    "protectedCatalogueNames": {
+      "revision": "26222c02dcfe36f66efdb0381b5dec223d98043f127768ba587c8bd12a284848",
+      "terms": 3029,
+      "locales": 139,
+      "targets": 27
+    }
+  },
+  "overlappingApplicationUses": 233,
+  "distinctLocalApplicationKeys": 6653,
+  "researchOnlyKeys": 4860,
+  "deploymentScope": "Source plus disposable local PostgreSQL and HTTP. Draft alias resolution is preview-only; the destination keeps its supported language.",
+  "firstPartyMeasurements": {
+    "start": "2025-08-03",
+    "end": "2026-11-30",
+    "queryPageRows": 257,
+    "distinctObservedPhrases": 236,
+    "observedQueryPagePairsBoundToExactFaqFragments": 2,
+    "includedAsAdditionalCandidates": 0
+  }
+}

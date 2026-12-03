@@ -409,7 +409,8 @@ for (const factor of ["Varna", "Vashya", "Tara", "Yoni", "Graha Maitri", "Gana",
   addCandidate(topic, "en", `${factor} in Guna Milan`, "intent_phrase");
 }
 
-const panchangFile = "lib/astrology/own-engine/panchang.ts";
+const lunarFieldsFile = "lib/astrology/own-engine/panchang-lunar.ts";
+const panchangFile = existsSync(path.join(root, lunarFieldsFile)) ? lunarFieldsFile : "lib/astrology/own-engine/panchang.ts";
 const tithis = literalArray(panchangFile, "tithis");
 const panchangGroups = [
   ["tithi", [...new Set(tithis)]],
@@ -497,6 +498,19 @@ for (const guide of publicSearchGuides) {
     const queryLocale = /\p{Script=Devanagari}/u.test(term) ? "hi" : romanHindi ? "hinglish" : "en";
     addCandidate(topic, queryLocale, term, "onsite_alias", "navigational", siteSearchFile);
     guideAliases.push({ topic: topic.id, locale: queryLocale, pageLocale, path: guide.href, text: term });
+  }
+}
+const matchingIntentFile = "lib/search/matching-input-intents.ts";
+if (existsSync(path.join(root, matchingIntentFile))) {
+  const { matchingInputIntents } = data(matchingIntentFile);
+  const guideSource = source("components/public-reading-guide.tsx");
+  for (const { text, locale, path: route, heading, anchor } of matchingInputIntents) {
+    const topic = articleTargets.get(locale + ":" + route);
+    if (!topic || !guideSource.includes(JSON.stringify(heading)) || anchor !== answerAnchor(heading)) {
+      throw new Error("Unresolved matching input intent for " + text);
+    }
+    addCandidate(topic, locale, text, "onsite_alias", "navigational", matchingIntentFile);
+    guideAliases.push({ topic: topic.id, locale, pageLocale: locale, path: route, text, heading, anchor });
   }
 }
 const existingPhrases = new Set(candidates.map(row => JSON.stringify([row.topic, row.locale, row.text])));

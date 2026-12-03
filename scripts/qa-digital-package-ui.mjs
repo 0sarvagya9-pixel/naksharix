@@ -35,7 +35,7 @@ window.mountPackage=input=>{
   if(response?.delay)await new Promise(resolve=>setTimeout(resolve,response.delay));
   if(response?.networkError)throw Error('Synthetic transport interruption');
   let reply=response?.body;
-  if(response?.ack){const def=window.packageDefinitions.find(x=>x.key===body.productKey);reply={data:{clientIntent:body.clientIntent,order:{id:'synthetic-order',productKey:body.productKey,productVersion:body.version,pricePaise:body.pricePaise,status:'DRAFT',expiresAt:'2030-01-01T00:00:00Z',createdAt:'2026-11-27T00:00:00Z',items:def.kinds.map((kind,position)=>({id:'item-'+position,kind,position,status:'PENDING',attempts:0,pdfSize:null}))}}};if(response.patch)Object.assign(reply.data.order,response.patch);if(response.badIntent)reply.data.clientIntent='wrong-intent';}
+  if(response?.ack){const def=window.packageDefinitions.find(x=>x.key===body.productKey);reply={data:{clientIntent:body.clientIntent,order:{id:'synthetic-order',productKey:body.productKey,productVersion:body.version,documentLocale:def.key==='business-name-numerology'?(body.documentLocale??body.language):null,pricePaise:body.pricePaise,status:'DRAFT',expiresAt:'2030-01-01T00:00:00Z',createdAt:'2026-11-27T00:00:00Z',items:def.kinds.map((kind,position)=>({id:'item-'+position,kind,position,status:'PENDING',attempts:0,pdfSize:null}))}}};if(response.patch)Object.assign(reply.data.order,response.patch);if(response.badIntent)reply.data.clientIntent='wrong-intent';}
   if(response?.registryAfter)state.registry=response.registryAfter;
   return new Response(response?.raw??JSON.stringify(reply),{status:response?.status??200});
  };
@@ -96,6 +96,12 @@ try{
   assert.notEqual(display.labels.birthDate,display.labels.birthTime);
  }
  console.log('PACKAGE_REGIONAL_DISPLAY_PASS '+JSON.stringify({editorLabels,languageNames,previewBrowserLocales:3,nativeApprovals:0}));
+ for(const [code,label] of Object.entries({bn:"বাংলা",mr:"मराठी",fr:"Français",es:"Español"})){
+  const purchased={...order,productKey:"business-name-numerology",documentLocale:code,status:"PAID",items:[{...order.items[0],kind:"business-name",status:"READY",pdfSize:100}]};
+  await mount("hi",{registry:{body:{data:{available:true,offers,orders:[purchased]}}}});
+  await expect(page.locator('span[lang="'+code+'"]',{hasText:label})).toBeVisible();
+  cases++;
+ }
  for(const locale of ['en','hi','hinglish']){
   let c=await mount(locale);for(const def of definitions){const title=await page.evaluate(({key,locale})=>window.packageTitle(key,locale),{key:def.key,locale});await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible();cases++;}
   await choose(c);await expect(page.getByText(c.englishOnly,{exact:true})).toBeVisible();cases++;

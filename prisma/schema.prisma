@@ -1125,6 +1125,7 @@ model DigitalPackageOrder {
   clientIntent  String
   productKey    String
   productVersion String
+  documentLocale String?
   pricePaise    Int
   consentVersion String
   inputDigest   String

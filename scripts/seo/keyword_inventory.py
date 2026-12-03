@@ -63,6 +63,11 @@ CREATE TABLE IF NOT EXISTS search_guide_alias (
     PRIMARY KEY (inventory_id, keyword_id, path),
     FOREIGN KEY (inventory_id, topic, page_locale) REFERENCES target(inventory_id, topic, locale)
 );
+CREATE TABLE IF NOT EXISTS search_guide_alias_fragment (
+    inventory_id TEXT NOT NULL, keyword_id INTEGER NOT NULL, path TEXT NOT NULL, anchor TEXT NOT NULL, heading TEXT NOT NULL,
+    PRIMARY KEY (inventory_id, keyword_id, path),
+    FOREIGN KEY (inventory_id, keyword_id, path) REFERENCES search_guide_alias(inventory_id, keyword_id, path)
+);
 CREATE TABLE IF NOT EXISTS answer_placement (
     inventory_id TEXT NOT NULL, locale TEXT NOT NULL, topic TEXT NOT NULL, keyword_id INTEGER NOT NULL REFERENCES keyword(id),
     path TEXT NOT NULL, anchor TEXT NOT NULL, answer_sha256 TEXT NOT NULL,
@@ -274,6 +279,9 @@ def index_guide_aliases(connection, inventory_id, aliases):
                 raise ValueError("Unresolved search guide alias for " + row["text"])
             connection.execute("INSERT OR IGNORE INTO search_guide_alias VALUES (?, ?, ?, ?, ?)",
                                (inventory_id, mapped[0], row["topic"], row["pageLocale"], row["path"]))
+            if row.get("anchor"):
+                connection.execute("INSERT OR IGNORE INTO search_guide_alias_fragment VALUES (?, ?, ?, ?, ?)",
+                                   (inventory_id, mapped[0], row["path"], row["anchor"], row["heading"]))
 
 
 def index_answers(connection, inventory_id, placements):

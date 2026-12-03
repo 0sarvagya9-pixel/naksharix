@@ -62,5 +62,21 @@ for (const source of ["swiss", "own_engine"]) {
   assert.ok(result.gunaMilan.ashtakoot.every(row => row.available));
   assert.equal(result.gunaMilan.maxScore, 36);
 }
+// The native dependency is loaded outside the Webpack bundle. The source tests
+// alone cannot detect a bundler replacing Node's module loader.
+if (process.argv.includes("--built-route")) {
+  const {default: {routeModule}} = await import("../.next/server/app/api/kundli/swiss/route.js");
+  const fixture = cases.find(row => row.id === "delhi-noon");
+  const request = body => new Request("http://localhost/api/kundli/swiss", {method: "POST", body: JSON.stringify(body)});
+  const input = {...fixture.input, timezoneOffset: "+05:30"};
+  const response = await routeModule.userland.POST(request(input));
+  assert.equal(response.status, 200);
+  const {kundli} = await response.json();
+  assert.equal(kundli.planets.length, 9);
+  assert.ok(Math.abs(kundli.ascendant.longitude - fixture.longitudeDegrees.ascendant) < 0.02);
+  const invalid = await routeModule.userland.POST(request({...input, latitude: 91}));
+  assert.equal(invalid.status, 400);
+  console.log("SWISS_BUNDLED_ROUTE_PASS", fixture.id);
+}
 console.log("SWISS_NATAL_RUNTIME_PASS", JSON.stringify({charts: cases.length, angularChecks, riseSetChecks, maxDegrees,
   nodeConvention: "true nodes checked for opposition only", invalidInputs: 8}));

@@ -18,5 +18,15 @@ const stale={...selection.entries,[row.sourceId]:{...selection.entries[row.sourc
 assert.ok(editionFromCorpus(manifest,corpus,{...selection,entries:stale}).missingIds.includes(row.id));
 assert.throws(()=>editionFromCorpus(manifest,corpus,{...selection,corpusSha256:"wrong"}),/exact corpus/);
 assert.throws(()=>editionFromCorpus(manifest,{...corpus,units:corpus.units.slice(1)},selection),/digest/);
+const cancer=manifest.units.find(unit=>unit.kind==="term"&&unit.text==="Cancer"),entity=corpus.units.find(unit=>unit.id==="zodiac.cancer");
+const spanish={schemaVersion:1,locale:"es",corpusSha256:corpus.corpusSha256,conflicts:{},entries:{"zodiac.cancer":{text:"Cáncer",sourceSha256:entity.sourceSha256}}};
+const inherited=editionFromCorpus(manifest,corpus,spanish);
+assert.equal(inherited.entries.find(row=>row.id===cancer.id)?.sourceId,"zodiac.cancer");
+assert.equal(inherited.entries.find(row=>row.id===cancer.id)?.text,"Cáncer");
+const direct=corpus.royalEditorial.bindings[cancer.id].id;
+for(const disputedId of [direct,"zodiac.cancer"]){
+ const held=editionFromCorpus(manifest,corpus,{...spanish,conflicts:{[disputedId]:{}}});
+ assert.ok(held.disputedIds.includes(cancer.id)&&held.missingIds.includes(cancer.id));
+}
 console.log(JSON.stringify({royal:manifest.units.length,distinctCorpusIds:new Set(Object.values(corpus.royalEditorial.bindings).map(v=>v.id)).size,
   usableAuthoredHindiSeeds:recovered.entries.length,deferredOrMissing:recovered.missingIds.length,disputesWithheld:true,staleHashesWithheld:true}));

@@ -379,6 +379,27 @@ def load_prior_selection(directory, corpus, codes):
     return selected
 
 
+def retain_reanchored_display_terms(code, units, entries, conflicts, prior):
+    """Restore exact, already identified display literals after their source line moves."""
+    bound_terms = {(row["sourceSha256"], row["text"]) for row in BULK_EDITORIAL["records"]
+                   if code == "hinglish" and row["kind"] == "RETAINED_DISPLAY_TERM"}
+    retained = 0
+    for uid, old in prior.items():
+        if uid in entries or uid in conflicts or not isinstance(old, dict):
+            continue
+        unit = units.get(uid)
+        if not unit or old.get("sourceSha256") != unit["sourceSha256"] or old.get("text") != unit["source"]:
+            continue
+        mark = (old.get("reviewStatus") == "IMMUTABLE_SOURCE_LITERAL" and
+                unit["source"] in IMMUTABLE_DISPLAY_LITERALS.values())
+        term = (old.get("reviewStatus") == "RETAINED_DISPLAY_TERM" and
+                (unit["sourceSha256"], old["text"]) in bound_terms)
+        if mark or term:
+            entries[uid] = dict(old)
+            retained += 1
+    return retained
+
+
 def retain_prior_drafts(code, units, entries, conflicts, prior):
     """Retain an exact still-valid prior selection only as a disputed draft.
 
@@ -558,8 +579,10 @@ def merge(corpus,registry,seed_dir,folders,out,prior_selected_dir=None):
         immutable_count, editorial_applied, editorial_resolved = apply_editorial_recovery(code, byid, entries, conflicts)
         bulk_counts = bulk.apply_hinglish_editorial(code, byid, entries, conflicts, mt, BULK_EDITORIAL)
         current_editorial_counts = bulk.apply_current_editorial(code, byid, entries, conflicts, mt, CURRENT_EDITORIAL, corpus['corpusSha256'])
+        retained_display = retain_reanchored_display_terms(code, byid, entries, conflicts, prior_selected.get(code, {}))
         priority_filled, priority_corrected, priority_resolved = priority_editorial.apply(code, byid, entries, conflicts, mt)
         exact_memory_count = bulk.recover_exact_memory(code, byid, entries, conflicts, mt)
+        royal_named_terms = bulk.recover_royal_named_terms(code, byid, entries, conflicts, mt)
         historical_retained=retain_prior_drafts(code,byid,entries,conflicts,prior_selected.get(code,{}))
         quarantine_birth_field_collision(byid,entries,conflicts)
         historical_retained=sum(row.get("historicalSelection")=="EXACT_CORPUS_PRIOR_DRAFT_RETAINED_WITH_DISPUTE" for row in entries.values())
@@ -569,15 +592,46 @@ def merge(corpus,registry,seed_dir,folders,out,prior_selected_dir=None):
         missing_disputed=sum(uid in conflicts for uid in missing)
         confirmed=sum(row.get("classification")=="CANONICAL_PLACEHOLDER_ONLY" for row in conflicts.values())
         possible=sum(row.get("classification")=="POSSIBLE_CANONICAL_PLACEHOLDER" for row in conflicts.values())
-        coverage.append({"locale":code,"sourceUnits":len(units),"authoredSeeds":seed_count,"recovered":len(entries)-seed_count,"draftEntries":len(entries),"missing":len(missing),"conflicts":len(conflicts),"conflictsRequiringReview":len(conflicts)-confirmed,"confirmedCanonicalPlaceholderConflicts":confirmed,"possibleCanonicalPlaceholderConflicts":possible,"nativeReviewPassed":0,"historicalSelectedDraftsRetained":historical_retained,"selectedWithUnresolvedConflicts":selected_disputed,"unconflictedDraftEntries":len(entries)-selected_disputed,"missingWithConflicts":missing_disputed,"missingWithoutConflicts":len(missing)-missing_disputed,"immutableSourceEntries":immutable_count,"editorialDraftRepairs":editorial_applied,"editorialDisputesResolved":editorial_resolved,"bulkEditorialMissingFilled":bulk_counts["missingFilled"],"bulkEditorialExistingCorrected":bulk_counts["existingCorrected"],"bulkEditorialDisputesAdjudicated":bulk_counts["knownDisputesAdjudicated"],"bulkEditorialUnexaminedHeld":bulk_counts["unexaminedVariantsHeld"],"bulkEditorialRetainedTerms":bulk_counts["retainedDisplayTerms"],"bulkExactMemoryFilled":exact_memory_count,"priorityEditorialFilled":priority_filled,"priorityEditorialCorrected":priority_corrected,"priorityEditorialDisputesResolved":priority_resolved,"currentEditorialMissingFilled":current_editorial_counts["missingFilled"],"currentEditorialCorrected":current_editorial_counts["existingCorrected"],"currentEditorialDisputesAdjudicated":current_editorial_counts["knownDisputesAdjudicated"],"currentEditorialUnexaminedHeld":current_editorial_counts["unexaminedVariantsHeld"]})
+        coverage.append({"locale":code,"sourceUnits":len(units),"authoredSeeds":seed_count,"recovered":len(entries)-seed_count,"draftEntries":len(entries),"missing":len(missing),"conflicts":len(conflicts),"conflictsRequiringReview":len(conflicts)-confirmed,"confirmedCanonicalPlaceholderConflicts":confirmed,"possibleCanonicalPlaceholderConflicts":possible,"nativeReviewPassed":0,"historicalSelectedDraftsRetained":historical_retained,"selectedWithUnresolvedConflicts":selected_disputed,"unconflictedDraftEntries":len(entries)-selected_disputed,"missingWithConflicts":missing_disputed,"missingWithoutConflicts":len(missing)-missing_disputed,"immutableSourceEntries":immutable_count,"reanchoredDisplayTermsRetained":retained_display,"editorialDraftRepairs":editorial_applied,"editorialDisputesResolved":editorial_resolved,"bulkEditorialMissingFilled":bulk_counts["missingFilled"],"bulkEditorialExistingCorrected":bulk_counts["existingCorrected"],"bulkEditorialDisputesAdjudicated":bulk_counts["knownDisputesAdjudicated"],"bulkEditorialUnexaminedHeld":bulk_counts["unexaminedVariantsHeld"],"bulkEditorialRetainedTerms":bulk_counts["retainedDisplayTerms"],"bulkExactMemoryFilled":exact_memory_count,"royalNamedTermsFilled":royal_named_terms,"priorityEditorialFilled":priority_filled,"priorityEditorialCorrected":priority_corrected,"priorityEditorialDisputesResolved":priority_resolved,"currentEditorialMissingFilled":current_editorial_counts["missingFilled"],"currentEditorialCorrected":current_editorial_counts["existingCorrected"],"currentEditorialDisputesAdjudicated":current_editorial_counts["knownDisputesAdjudicated"],"currentEditorialUnexaminedHeld":current_editorial_counts["unexaminedVariantsHeld"]})
         mt.write(out/(code+".json"),{"schemaVersion":1,"locale":code,"corpusSha256":corpus["corpusSha256"],"releaseAuthorized":False,"entries":entries,"missingIds":missing,"conflicts":conflicts})
     result={"status":"DRAFT_ONLY","releaseAuthorized":False,"catalogCount":len(codes)+len(DEFERRED),"inScopeCount":len(codes),"deferredLocales":sorted(DEFERRED),"sourceUnits":len(units),"draftEntries":sum(r["draftEntries"] for r in coverage),"missing":sum(r["missing"] for r in coverage),"conflicts":sum(r["conflicts"] for r in coverage),"rejected":rejects,"nativeReviewPassed":0,"coverage":coverage}
-    for metric in ("historicalSelectedDraftsRetained","selectedWithUnresolvedConflicts","unconflictedDraftEntries","missingWithConflicts","missingWithoutConflicts","conflictsRequiringReview","confirmedCanonicalPlaceholderConflicts","possibleCanonicalPlaceholderConflicts","immutableSourceEntries","editorialDraftRepairs","editorialDisputesResolved","bulkEditorialMissingFilled","bulkEditorialExistingCorrected","bulkEditorialDisputesAdjudicated","bulkEditorialUnexaminedHeld","bulkEditorialRetainedTerms","bulkExactMemoryFilled","priorityEditorialFilled","priorityEditorialCorrected","priorityEditorialDisputesResolved","currentEditorialMissingFilled","currentEditorialCorrected","currentEditorialDisputesAdjudicated","currentEditorialUnexaminedHeld"):
+    for metric in ("historicalSelectedDraftsRetained","selectedWithUnresolvedConflicts","unconflictedDraftEntries","missingWithConflicts","missingWithoutConflicts","conflictsRequiringReview","confirmedCanonicalPlaceholderConflicts","possibleCanonicalPlaceholderConflicts","immutableSourceEntries","reanchoredDisplayTermsRetained","editorialDraftRepairs","editorialDisputesResolved","bulkEditorialMissingFilled","bulkEditorialExistingCorrected","bulkEditorialDisputesAdjudicated","bulkEditorialUnexaminedHeld","bulkEditorialRetainedTerms","bulkExactMemoryFilled","royalNamedTermsFilled","priorityEditorialFilled","priorityEditorialCorrected","priorityEditorialDisputesResolved","currentEditorialMissingFilled","currentEditorialCorrected","currentEditorialDisputesAdjudicated","currentEditorialUnexaminedHeld"):
         result[metric]=sum(row[metric] for row in coverage)
     assert result["draftEntries"]==result["unconflictedDraftEntries"]+result["selectedWithUnresolvedConflicts"]
     assert result["missing"]==result["missingWithConflicts"]+result["missingWithoutConflicts"]
     mt.write(out/"coverage.json",result)
     return result
+
+def test_royal_named_terms():
+    digest=mt.sha_text("Cancer")
+    refs=["zodiac.cancer","royal.term.cancer","dictionary.medicalCancer"]
+    units={uid:{"id":uid,"source":"Cancer","sourceSha256":digest} for uid in refs}
+    old={"text":"Krebs","sourceSha256":digest,"reviewStatus":"DRAFT_NATIVE_REVIEW_REQUIRED"}
+    for conflict in ({refs[0]:{}},{refs[1]:{}}):
+        entries={refs[0]:old}
+        assert not bulk.recover_royal_named_terms("de",units,entries,conflict,mt)
+    entries={refs[0]:old}
+    assert bulk.recover_royal_named_terms("de",units,entries,{},mt)==1
+    assert entries[refs[1]]["text"]=="Krebs" and refs[2] not in entries
+    assert not bulk.recover_royal_named_terms("de",units,entries,{},mt)
+    entries={refs[0]:{**old,"sourceSha256":"stale"}}
+    assert not bulk.recover_royal_named_terms("de",units,entries,{},mt)
+
+
+def test_reanchored_display_terms():
+    term = next(row for row in BULK_EDITORIAL["records"] if row["kind"] == "RETAINED_DISPLAY_TERM" and row["text"] == "Nakshatra")
+    uid = "authored.moved"
+    unit = {"source": term["text"], "sourceSha256": term["sourceSha256"]}
+    old = {"sourceSha256": unit["sourceSha256"], "text": unit["source"], "reviewStatus": "RETAINED_DISPLAY_TERM"}
+    entries = {}
+    assert retain_reanchored_display_terms("hinglish", {uid: unit}, entries, {}, {uid: old}) == 1
+    assert entries[uid] == old
+    assert retain_reanchored_display_terms("hinglish", {uid: unit}, entries, {}, {uid: old}) == 0
+    for code, conflict, selected in (("hi", {}, old), ("hinglish", {uid: {}}, old),
+                                     ("hinglish", {}, {**old, "sourceSha256": "stale"})):
+        entries = {}
+        assert retain_reanchored_display_terms(code, {uid: unit}, entries, conflict, {uid: selected}) == 0 and not entries
+
 
 def test_prior_selection_retention():
     source="Home"; uid="public.home"; digest=mt.sha_text(source)
@@ -702,6 +756,8 @@ def self_test():
         assert mt.read(replay/"de.json")["entries"]["public.home"]["text"]=="Zu Hause am Café"
     test_placeholder_evidence()
     test_birth_field_collision()
+    test_reanchored_display_terms()
+    test_royal_named_terms()
     test_editorial_recovery()
     bulk.self_test(mt,BULK_EDITORIAL)
     bulk.self_test_current_editorial(mt,CURRENT_EDITORIAL)

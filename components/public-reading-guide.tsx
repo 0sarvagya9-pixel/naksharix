@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { normalizeLocale } from "@/lib/i18n";
+import { matchingInputIntents } from "@/lib/search/matching-input-intents";
+import { answerAnchor } from "@/lib/search/answer-anchor";
+import { normalizeSearchTerm } from "@/lib/search/public-search";
+import { normalizeLocale, type Locale } from "@/lib/i18n";
 
 const resources = {
   "love": {
@@ -235,6 +238,10 @@ const resources = {
         [
           "How should I read a Kundli matching score?",
           "Read each factor as well as the conventional total out of 36. A high or low score does not determine whether a marriage should proceed. Discuss consent, safety, values, expectations and communication without using a chart as a decision rule."
+        ],
+        [
+          "Does numerology calculate the Kundli matching score?",
+          "Guna Milan uses the Moon’s position in both birth charts to calculate eight traditional factors. Enter each person’s recorded birth date, local time and place. A numerology reading uses numbers derived from a birth date or the letters of a name. It cannot fill in a missing birth time or supply the 36-point score."
         ]
       ],
       "links": [
@@ -263,6 +270,10 @@ const resources = {
         [
           "कुंडली मिलान के अंक कैसे समझें?",
           "36 में से कुल अंकों के साथ हर गुण का अलग परिणाम देखें। अधिक या कम अंक से शादी करने का निर्णय तय नहीं होता। सहमति, सुरक्षा, साझा मूल्य, अपेक्षाएँ और संवाद पर आपस में बात करें।"
+        ],
+        [
+          "क्या अंकज्योतिष से कुंडली मिलान के गुण निकलते हैं?",
+          "गुण मिलान में दोनों जन्मकुंडलियों में चंद्रमा की स्थिति के आधार पर आठ पारंपरिक पक्षों की गणना होती है। दोनों की दर्ज जन्म तिथि, स्थानीय जन्म समय और स्थान भरें। अंकज्योतिष में जन्म तिथि या नाम के अक्षरों से अंक निकाले जाते हैं। इन अंकों से अज्ञात जन्म समय या 36 में से गुण नहीं निकाले जा सकते।"
         ]
       ],
       "links": [
@@ -287,6 +298,10 @@ const resources = {
         [
           "Kundli matching score kaise padhein?",
           "36 mein se conventional total ke saath har factor dekhein. High ya low score shaadi ka decision tay nahi karta. Consent, safety, shared values, expectations aur communication par baat karein."
+        ],
+        [
+          "Kya numerology se Kundli matching ka score nikalta hai?",
+          "Guna Milan dono janm kundliyon mein Chandra ki sthiti se aath paramparik factors nikalta hai. Dono ki darj janm tithi, sthaniya janm samay aur sthan bharein. Numerology janm tithi ya naam ke aksharon se ank nikalti hai. In ankon se agyaat janm samay ya 36 mein se Guna score nahi nikalta."
         ]
       ],
       "links": [
@@ -475,6 +490,16 @@ const resources = {
   }
 } as const;
 
+export function matchingInputAnswers(query:string,locale:Locale) {
+  const normalized=normalizeSearchTerm(query);
+  const intent=matchingInputIntents.find(row=>normalizeSearchTerm(row.text)===normalized);
+  if(!intent)return [];
+  const index=resources.matching.en.questions.findIndex(([heading])=>heading===intent.heading);
+  if(index<0)return [];
+  const [heading,answer]=resources.matching[locale].questions[index];
+  return [{path:intent.path,href:intent.path+"#"+intent.anchor,locale:locale==="hinglish"?"hi-Latn":locale,heading,answer}];
+}
+
 export async function PublicReadingGuide({ topic }: { topic: keyof typeof resources }) {
   const locale = normalizeLocale((await cookies()).get("naksharix-language")?.value);
   const content = resources[topic][locale];
@@ -483,9 +508,9 @@ export async function PublicReadingGuide({ topic }: { topic: keyof typeof resour
       <div className="rounded-3xl border border-[#e7cda3] nx-surface-panel p-5 nx-copy sm:p-8">
         <h2 id={`reading-guide-${topic}`} className="font-cinzel text-2xl font-bold nx-accent-copy">{content.heading}</h2>
         <p className="mt-4 max-w-4xl leading-7 nx-muted-copy">{content.intro}</p>
-        {content.questions.map(([question, answer]) => (
+        {content.questions.map(([question, answer],index) => (
           <div key={question} className="mt-5 border-t border-[#e7cda3]/70 pt-4">
-            <h3 className="text-base font-semibold">{question}</h3>
+            <h3 id={topic==="matching"?answerAnchor(resources.matching.en.questions[index][0]):undefined} className="text-base font-semibold">{question}</h3>
             <p className="mt-2 max-w-4xl text-sm leading-7 nx-muted-copy">{answer}</p>
           </div>
         ))}

@@ -12,7 +12,7 @@ import {lahiriMoonLongitude} from "@/lib/astrology/own-engine/lahiri-moon";
 import {nakshatraFromLongitude} from "@/lib/astrology/own-engine/nakshatra";
 import {calculatePremiumPanchang} from "@/lib/astrology/premium-engine/panchang";
 import { businessEditionCopy } from "./business-edition-copy";
-import { isRegionalBusinessLocale, type RegionalBusinessLocale } from "./business-editions";
+import { businessDocumentLanguageTag, isRegionalBusinessLocale, type RegionalBusinessLocale } from "./business-editions";
 import {calendarReflection} from "@/lib/numerology";
 import type {Locale} from "@/lib/i18n";
 import {translateAstroValue} from "@/lib/kundli/chart-mapping";
@@ -34,7 +34,7 @@ function preparePages(title:string){
 async function simpleDocument(title:string,write:(doc:ReturnType<typeof preparePages>)=>void,language:Locale|RegionalBusinessLocale="en"){
  const copy=isRegionalBusinessLocale(language)?businessEditionCopy[language]:documentCopy(language);
  const pdf=await PDFDocument.create();
- pdf.setTitle("Naksharix | "+title);pdf.setAuthor("Naksharix");pdf.setLanguage(language==="hi"?"hi-IN":language==="hinglish"?"hi-Latn-IN":language==="en"?"en-IN":language);
+ pdf.setTitle("Naksharix | "+title);pdf.setAuthor("Naksharix");pdf.setLanguage(businessDocumentLanguageTag(language));
  const doc=preparePages(title);write(doc);
  const samples=doc.blocks.flatMap(b=>b.kind==="text"?[b.text]:[]);
  const fonts=await createMultiscriptText(pdf,[copy.library,copy.footer,...samples]);

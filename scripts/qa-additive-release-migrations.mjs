@@ -48,6 +48,10 @@ for(let round=1;round<=2;round++){
  else assert.deepEqual(compareReleaseCatalog(firstCatalog),gate);
  console.log("RELEASE_SCHEMA_CATALOG_PASS="+JSON.stringify({round,...gate.checked,missing:gate.missingCount}));
 }
+// Apply the later edition upgrade after verifying the original release catalog.
+const editionMigration="prisma/migrations/20261203154500_business_document_locale/migration.sql";
+psql(["-f",editionMigration]);
+psql(["-f",editionMigration]);
 const schema=readFileSync("prisma/schema.prisma","utf8");
 const columns=JSON.parse(psql(["-Atc","SELECT COALESCE(json_agg(json_build_object('table',table_name,'column',column_name,'type',data_type,'nullable',is_nullable)),'[]'::json) FROM information_schema.columns WHERE table_schema='public' AND table_name IN ("+qnames+")"]).trim());
 let checked=0;

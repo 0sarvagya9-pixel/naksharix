@@ -1,6 +1,7 @@
 import {getPackageDefinition,type PackageOffer} from "@/lib/digital-packages/catalogue";
+import {isBusinessDocumentLocale,type BusinessDocumentLocale} from "./business-editions";
 import type {PackageDraft} from "@/lib/digital-packages/input";
-export type PackageOrder={id:string;productKey:string;productVersion:"v1";pricePaise:number;status:string;expiresAt:string;createdAt:string;items:{id:string;kind:string;position:number;status:string;attempts:number;pdfSize:number|null}[]};
+export type PackageOrder={id:string;productKey:string;productVersion:"v1";documentLocale?:BusinessDocumentLocale|null;pricePaise:number;status:string;expiresAt:string;createdAt:string;items:{id:string;kind:string;position:number;status:string;attempts:number;pdfSize:number|null}[]};
 const record=(v:unknown):v is Record<string,unknown>=>Boolean(v)&&typeof v==="object"&&!Array.isArray(v);
 const identifier=(v:unknown):v is string=>typeof v==="string"&&/^[a-zA-Z0-9_-]{1,100}$/.test(v);
 const date=(v:unknown):v is string=>typeof v==="string"&&Number.isFinite(Date.parse(v));
@@ -8,6 +9,7 @@ export function readPackageOrder(value:unknown):PackageOrder|null{
  if(!record(value)||!identifier(value.id)||typeof value.productKey!=="string")return null;
  const def=getPackageDefinition(value.productKey);
  if(!def||value.productVersion!==def.version||!Number.isSafeInteger(value.pricePaise)||Number(value.pricePaise)<100||Number(value.pricePaise)>10000000||typeof value.status!=="string"||!["DRAFT","PAYMENT_PENDING","PAID","REVIEW","REFUNDED","CANCELED"].includes(value.status)||!date(value.expiresAt)||!date(value.createdAt)||!Array.isArray(value.items)||value.items.length!==def.kinds.length)return null;
+ if(value.documentLocale!=null&&(value.productKey!=="business-name-numerology"||!isBusinessDocumentLocale(value.documentLocale)))return null;
  const seen=new Set<string>();
  for(let i=0;i<value.items.length;i++){
   const item=value.items[i];if(!record(item)||!identifier(item.id)||seen.has(item.id)||item.kind!==def.kinds[i]||item.position!==i||typeof item.status!=="string"||!["PENDING","GENERATING","RETRY","READY","FAILED"].includes(item.status)||!Number.isSafeInteger(item.attempts)||Number(item.attempts)<0||!(item.pdfSize===null||Number.isSafeInteger(item.pdfSize)&&Number(item.pdfSize)>0))return null;
@@ -31,5 +33,6 @@ export function readPackageAccount(value:unknown):{offers:PackageOffer[];orders:
 }
 export function readPackageDraftAck(value:unknown,input:PackageDraft):PackageOrder|null{
  if(!record(value)||value.clientIntent!==input.clientIntent)return null;const order=readPackageOrder(value.order);
+ if(order?.productKey==="business-name-numerology" && order.documentLocale!==(input.documentLocale??input.language))return null;
  return order&&order.productKey===input.productKey&&order.productVersion===input.version&&order.pricePaise===input.pricePaise?order:null;
 }

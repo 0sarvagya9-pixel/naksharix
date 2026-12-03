@@ -17,21 +17,31 @@ def term_digest(value):
     return digest(" ".join("".join(c if unicodedata.category(c)[0] in "LMN" else " " for c in lower).split()))
 
 
-def extract(database, inventory):
+def extract(database, inventory, topic_pages=False):
     bindings = defaultdict(set)
     examples = {}
     with sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True) as db:
-        rows = db.execute("""
+        passages = """
             SELECT d.locale,d.draft_text,d.source_text,a.path,a.anchor,a.answer_sha256
             FROM localization_draft_keyword d JOIN keyword k ON k.inventory_id=d.inventory_id AND k.locale='en'
               AND k.display_text=d.source_text
             JOIN answer_placement a ON a.inventory_id=d.inventory_id AND a.keyword_id=k.id AND a.topic=d.topic
             WHERE d.inventory_id=? AND d.review_status='DRAFT_NATIVE_REVIEW_REQUIRED'
             ORDER BY d.locale,d.draft_text,a.path,a.anchor
-        """, (inventory,))
+        """
+        topics = """
+            SELECT d.locale,d.draft_text,d.source_text,t.path,'',''
+            FROM localization_draft_keyword d JOIN topic s ON s.inventory_id=d.inventory_id AND s.id=d.topic
+            JOIN target t ON t.inventory_id=s.inventory_id AND t.topic=s.id AND t.locale='en'
+            WHERE d.inventory_id=? AND d.review_status='DRAFT_NATIVE_REVIEW_REQUIRED'
+              AND s.kind IN ('report','zodiac-sign') AND s.availability='indexed_source'
+              AND d.source_text=s.label
+            ORDER BY d.locale,d.draft_text,t.path
+        """
+        rows = db.execute(topics if topic_pages else passages, (inventory,))
         for locale, term, heading, path, anchor, answer_sha in rows:
             # This key expires automatically if the canonical passage is moved, retitled or edited.
-            address = digest("\0".join((path, heading, answer_sha)))
+            address = digest("\0".join((path, heading, answer_sha) if answer_sha else (path, heading)))
             key = (locale, term_digest(term))
             bindings[key].add(address)
             examples.setdefault(key, dict(locale=locale, term=term, path=path, anchor=anchor,
@@ -73,11 +83,14 @@ if __name__ == "__main__":
     parser.add_argument("revision", type=Path)
     parser.add_argument("--qa-fixtures", type=Path,
                         help="Write private input terms for the disposable PostgreSQL and HTTP check.")
+    parser.add_argument("--topic-pages", action="store_true",
+                        help="Bind exact report and zodiac names to individual public catalogue pages.")
     args = parser.parse_args()
-    rows, examples = extract(args.db, args.inventory)
+    rows, examples = extract(args.db, args.inventory, args.topic_pages)
     revision, migration = render(rows)
     args.sql.write_text(migration)
-    args.revision.write_text(f'export const previewAnswerRevision = "{revision}";\n')
+    revision_name = "previewTopicRevision" if args.topic_pages else "previewAnswerRevision"
+    args.revision.write_text(f'export const {revision_name} = "{revision}";\n')
     if args.qa_fixtures:
         args.qa_fixtures.write_text(json.dumps({"revision": revision, "rows": examples}, ensure_ascii=False))
     print(json.dumps({"terms": len(rows), "locales": len(set(r[0] for r in rows)),

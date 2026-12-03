@@ -66,6 +66,8 @@ def apply(code, units, entries, conflicts, mt):
         row = {"sourceSha256": unit["sourceSha256"], "text": value,
                "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
                "editorialEvidence": "SOURCE_BOUND_PROJECT_EDITORIAL"}
+        if "evidence" in desired:
+            row["lexicalEvidence"] = desired["evidence"]
         if literal:
             row["reviewStatus"] = "IMMUTABLE_SOURCE_LITERAL" if value == "-" else "RETAINED_DISPLAY_TERM"
         if variants - {value}:

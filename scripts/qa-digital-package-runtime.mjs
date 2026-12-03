@@ -49,6 +49,56 @@ try{
   assert.equal(packageDraftSchema.safeParse({...draft(marriageDef),ceremony:{...ceremony,...bad}}).success,false);
  }
  assert.throws(()=>preparePackageItems({...draft(businessDef),ceremony}),/ceremony/);
+ // Bind the purchased edition through checkout, completion, private history and download.
+ process.env.GLOBAL_LANGUAGE_PREVIEW="true";
+ const {GET:download}=require("@/app/api/digital-packages/[orderId]/items/[itemId]/download/route");
+ const {GET:history}=require("@/app/api/payments/history/route");
+ const {readPackageDraftAck,readPackageAccount}=require("@/lib/digital-packages/customer-contract");
+ const {GET:account}=require("@/app/api/digital-packages/route");
+ const migration=fs.readFileSync("prisma/migrations/20261203154500_business_document_locale/migration.sql","utf8");
+ const migrateEdition=async()=>{for(const statement of migration.split(";").filter(s=>s.trim()))await prisma.$executeRawUnsafe(statement);};
+ for(const [code,tag] of Object.entries({en:"en-IN",hi:"hi-IN",hinglish:"hi-Latn-IN",bn:"bn",mr:"mr",fr:"fr",es:"es"})){
+  fixtureAccount=user;
+  const local=["en","hi","hinglish"].includes(code);
+  const input={...draft(businessDef),language:local?code:"hi",...(!local?{documentLocale:code}:{})};
+  const {order}=await ledger.preparePackage(user.id,input);
+  assert.equal(order.documentLocale,code);
+  const ack={clientIntent:input.clientIntent,order:JSON.parse(JSON.stringify(order))};
+  assert.ok(readPackageDraftAck(ack,input));
+  assert.equal(readPackageDraftAck({...ack,order:{...ack.order,documentLocale:code==="hi"?"en":"hi"}},input),null);
+  const paymentTerms=await ledger.resolvePackageCheckout(user.id,order.id,"v1",10000);
+  assert.equal(paymentTerms.metadata.documentLocale,code);
+  const payment=await prisma.payment.create({data:{userId:user.id,provider:"RAZORPAY",purpose:"DIGITAL_PACKAGE",status:"PAID",amount:100,currency:"INR",providerPaymentId:"pay_edition"+id+code,metadata:{...paymentTerms.metadata,gatewayStatus:"captured"}}});
+  await prisma.digitalPackageOrder.update({where:{id:order.id},data:{status:"PAID",paymentId:payment.id,documentLocale:null}});
+  await migrateEdition();
+  assert.equal((await prisma.digitalPackageOrder.findUniqueOrThrow({where:{id:order.id}})).documentLocale,code);
+  const itemId=order.items[0].id, claim=await ledger.claimPackageItem(user.id,order.id,itemId);
+  assert.equal(claim.kind,"claimed");
+  const bytes=await renderPackageItem(claim.item,claim.createdAt);
+  const wrong=await PDFDocument.load(bytes);
+  wrong.setLanguage(code==="hi"?"en-IN":"hi-IN");
+  await assert.rejects(ledger.completePackageItem(user.id,order.id,itemId,claim.leaseToken,Buffer.from(await wrong.save())),/EDITION_MISMATCH/);
+  assert.equal(await ledger.completePackageItem(user.id,order.id,itemId,claim.leaseToken,bytes),true);
+  assert.equal((await prisma.digitalPackageItem.findUniqueOrThrow({where:{id:itemId}})).privateInput,null);
+  const getFile=()=>download(new Request("http://localhost/download"),{params:Promise.resolve({orderId:order.id,itemId})});
+  if(code==="bn"){
+   // Simulate a completed order created before edition metadata existed.
+   await prisma.digitalPackageOrder.update({where:{id:order.id},data:{documentLocale:null}});
+   await migrateEdition();
+   assert.equal((await prisma.digitalPackageOrder.findUniqueOrThrow({where:{id:order.id}})).documentLocale,null);
+  }
+  fixtureAccount=other;assert.equal((await getFile()).status,403);
+  fixtureAccount=user;const response=await getFile();assert.equal(response.status,200);
+  assert.equal(response.headers.get("Content-Language"),tag);
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()),bytes);
+  const orders=readPackageAccount((await (await account(new Request("http://localhost/api/digital-packages"))).json()).data);
+  assert.equal(orders.orders.find(o=>o.id===order.id).documentLocale,code);
+  const payments=(await (await history()).json()).data.payments;
+  assert.equal(payments.find(p=>p.id===payment.id).metadata.documentLocale,code);
+ }
+ fixtureAccount=null;
+ delete process.env.GLOBAL_LANGUAGE_PREVIEW;
+ console.log("BUSINESS_EDITION_DELIVERY_PASS languages=7 mismatchRejected=7 privateDownloads=7 historicalRecovery=1");
  const fixedDate=new Date("2026-12-01T00:00:00Z");
  for(const language of ["en","hi","hinglish"]){
   for(const def of [marriageDef,businessDef]){

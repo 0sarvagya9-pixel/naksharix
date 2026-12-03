@@ -16,6 +16,6 @@ export async function GET(_request:Request,{params}:{params:Params}){
  if(!item)return fail("A verified, non-refunded purchase with a completed document is required.",403);
  const body=new Uint8Array(item.bytes.length);body.set(item.bytes);
  const safe=item.kind.replace(/[^a-z0-9-]/g,"-");
- return new NextResponse(body.buffer,{headers:{"Content-Type":"application/pdf","Content-Length":String(body.length),"Content-Disposition":'attachment; filename="naksharix-'+safe+'-'+itemId+'.pdf"',"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow"}});
+ return new NextResponse(body.buffer,{headers:{"Content-Type":"application/pdf",...(item.language?{"Content-Language":item.language}:{}),"Content-Length":String(body.length),"Content-Disposition":'attachment; filename="naksharix-'+safe+'-'+itemId+'.pdf"',"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow"}});
  }catch(e){return handleApiError(e);}
 }

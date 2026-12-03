@@ -107,6 +107,40 @@ def recover_exact_memory(code, units, entries, conflicts, mt):
             recovered+=1
     return recovered
 
+def recover_royal_named_terms(code, units, entries, conflicts, mt):
+    """Share named zodiac and lunar-mansion terms only with the Royal term dictionary."""
+    if code == "en":
+        return 0
+    donors = collections.defaultdict(list)
+    for uid, unit in units.items():
+        if re.fullmatch(r"zodiac\.[a-z]+|mobile\.shell\.star[0-9]+", uid):
+            donors[unit["sourceSha256"]].append(unit)
+    filled = 0
+    for uid, target in units.items():
+        if not uid.startswith("royal.term.") or uid in entries or uid in conflicts:
+            continue
+        sources = donors.get(target["sourceSha256"], [])
+        if len(sources) != 1:
+            continue
+        source = sources[0]
+        donor_id = source["id"]
+        row = entries.get(donor_id)
+        if (donor_id in conflicts or not row or source["source"] != target["source"]
+                or row.get("sourceSha256") != target["sourceSha256"] or row.get("origin") == "CANONICAL_SOURCE_PLACEHOLDER"):
+            continue
+        value = row.get("text")
+        if mt.valid(source, value, code):
+            continue
+        status = mt.valid(target, value, code)
+        shared_sign = (status == "UNCHANGED_SOURCE" and value == source["source"] and donor_id.startswith("zodiac."))
+        if status and not shared_sign:
+            continue
+        entries[uid] = {"sourceSha256": target["sourceSha256"], "text": value, "exactMemoryDonor": donor_id,
+                        "reviewStatus": "RETAINED_DISPLAY_TERM" if shared_sign else "DRAFT_NATIVE_REVIEW_REQUIRED"}
+        filled += 1
+    return filled
+
+
 def recover_historical_exact(code, units, entries, conflicts, historical_packs, mt):
     # Old sources are admissible only on identical stable unit ID and digest.
     # No old alternative can overwrite a current entry or resolve a dispute.

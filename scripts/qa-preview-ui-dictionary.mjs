@@ -53,4 +53,17 @@ for(const code of registry.deferredLanguageCodes){assert.deepEqual(buildPreviewU
 assert.deepEqual(buildPreviewUiDictionary(undefined,true),{});cases++;
 const de=buildPreviewUiDictionary({code:"de",copy:core.packs.de},true);
 assert.equal(de.birthPlace,"Geburtsort");assert.equal(de.navHome,"Startseite");cases+=2;
+const {getCoreLanguagePreview}=load("lib/localization/preview.ts",{
+ "server-only":{},"./core-language-packs.json":core,
+ "./zodiac-language-packs.json":JSON.parse(fs.readFileSync("lib/localization/zodiac-language-packs.json","utf8")),
+ "./priority-editorial.json":JSON.parse(fs.readFileSync("lib/localization/priority-editorial.json","utf8")),
+ "@/lib/global-languages.mjs":registry,"./preview-availability":{}
+});
+for(const [code,key,text] of [["anp","navHome","मुख्य पृष्ठ"],["bgc","navHome","प्रधान पन्ना"],["kfy","thursday","बीपे"]]){
+ const preview=getCoreLanguagePreview(code);
+ const words=buildPreviewUiDictionary(preview,true);
+ assert.equal(resolveUiTranslation("en",key,undefined,true,preview,words),text);
+ assert.deepEqual(buildPreviewUiDictionary(preview,false),{});
+ cases+=2;
+}
 console.log(JSON.stringify({result:"PREVIEW_UI_DICTIONARY_PASS",locales:scoped.length,exactMatchedDictionaryEntries:localized,assertions:cases,releaseAuthorized:false}));

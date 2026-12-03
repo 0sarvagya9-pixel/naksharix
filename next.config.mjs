@@ -1,5 +1,7 @@
 import { HTML_LIMITED_BOT_UA_RE } from "next/dist/shared/lib/router/utils/html-bots.js";
 
+const lowMemoryBuild = process.env.NEXT_LOW_MEMORY_BUILD === "true";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -15,7 +17,14 @@ const nextConfig = {
   outputFileTracingIncludes:Object.fromEntries([
     "/api/report-requests","/api/report-requests/*/retry","/api/admin/report-requests/**","/api/cron/report-delivery","/api/digital-packages/**","/reports/*/sample","/reports/*/sample/*"
   ].map(route=>[route,["./assets/report-fonts/*.woff","./public/report-design/royal/*.pdf","./public/fonts/*.ttf","./node_modules/@fontsource/noto-sans/files/noto-sans-latin-{400,700}-normal.woff","./node_modules/@fontsource/noto-serif/files/noto-serif-latin-700-normal.woff","./node_modules/@fontsource/noto-serif-devanagari/files/noto-serif-devanagari-devanagari-700-normal.woff"]])),
+  ...(lowMemoryBuild ? {
+    webpack(config) {
+      config.cache = false;
+      return config;
+    }
+  } : {}),
   experimental: {
+    ...(lowMemoryBuild ? { webpackMemoryOptimizations: true, webpackBuildWorker: true } : {}),
     serverActions: {
       bodySizeLimit: "2mb"
     }

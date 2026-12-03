@@ -12,7 +12,7 @@ import {PACKAGE_TERMS_VERSION,type PackageOffer} from "@/lib/digital-packages/ca
 import {packageDraftSchema,preparePackageItems,type PackageDraft} from "@/lib/digital-packages/input";
 type Subject={name:string;dateOfBirth:string;timeOfBirth:string;place:string;location:ResolvedLocation|null;offset:string;permission:boolean;romanName:string};
 const blank=():Subject=>({name:"",dateOfBirth:"",timeOfBirth:"",place:"",location:null,offset:"",permission:false,romanName:""});
-import { regionalBusinessLocales, businessEditionLabels, isRegionalBusinessLocale, type RegionalBusinessLocale } from "@/lib/digital-packages/business-editions";
+import { regionalBusinessLocales, businessEditionLabels, businessDocumentLabel, businessDocumentLanguageTag, isRegionalBusinessLocale, type RegionalBusinessLocale } from "@/lib/digital-packages/business-editions";
 import {useLanguage} from "@/components/language-provider";
 import type {PackageDisplayPreview} from "@/lib/localization/package-display";
 import {packageCustomerCopy,packageTitle,packageDescription,packageStatus,packageItemTitle,type PackageNotice} from "@/lib/digital-packages/customer-copy";
@@ -109,6 +109,7 @@ export function DigitalPackageWorkspace({display}: {display?: PackageDisplayPrev
  <section className="rounded-2xl border border-[#dfc5ac] bg-white p-5"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-bold text-[#70283d]">{copy.orders}</h2><Button variant="outline" type="button" disabled={Boolean(busy)} onClick={()=>{if(!inflight.current)void refresh();}}>{copy.refresh}</Button></div>
  {ready&&!orders.length?<p className="mt-4 text-sm">{copy.empty}</p>:null}
  <div className="mt-4 space-y-4">{orders.map(o=>{const current=offers.find(x=>x.key===o.productKey&&x.version===o.productVersion&&x.pricePaise===o.pricePaise),canPay=Boolean(ready&&!busy&&!submitted.current&&!uncertainAction.current&&current&&(o.status==="PAYMENT_PENDING"||o.status==="DRAFT"&&Date.parse(o.expiresAt)>Date.now()));return <article key={o.id} className="rounded-xl border border-[#ead8c7] p-4"><h3 className="font-semibold text-[#70283d]">{packageTitle(o.productKey,locale)}</h3><p className="mt-1 text-sm">{price(o.pricePaise,locale)} · {packageStatus(o.status,locale)}</p><p className="text-xs">{copy.reference}: {o.id}</p>
+ {o.documentLocale&&<p className="text-xs">{copy.language}: <span lang={businessDocumentLanguageTag(o.documentLocale)}>{businessDocumentLabel(o.documentLocale,copy)}</span></p>}
  {canPay?<div className="mt-3"><RazorpayCheckoutButton payload={{purpose:"DIGITAL_PACKAGE",packageOrderId:o.id,version:o.productVersion,pricePaise:o.pricePaise,termsVersion:PACKAGE_TERMS_VERSION}} label={o.status==="PAYMENT_PENDING"?copy.reviewPay:copy.pay+" "+price(o.pricePaise,locale)} onVerified={async()=>{await refresh();}}/></div>:null}
  {o.status==="DRAFT"?<Button className="mt-3" type="button" variant="outline" disabled={Boolean(busy)||!ready} onClick={()=>void mutate(o)}>{copy.cancel}</Button>:null}
  {o.status==="PAYMENT_PENDING"&&!canPay?<p className="mt-3 text-sm">{copy.reconcile}</p>:null}

@@ -12,7 +12,8 @@ import { getShopCatalogue } from "@/lib/shop/catalogue-store";
 import { publicSearchCatalogue, publicSearchTools } from "@/lib/search/public-catalogue";
 import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
 import { zodiacSearchPath } from "@/lib/search/zodiac-lookup";
-import { translatedAnswerPreview } from "@/lib/search/preview-answers";
+import { translatedSearchPreview } from "@/lib/search/preview-answers";
+import { matchingInputAnswers } from "@/components/public-reading-guide";
 import { searchAnswerPassages } from "@/lib/search/answer-passages";
 import { readSearchQuery, searchCopy, searchPublicEntries } from "@/lib/search/public-search";
 
@@ -31,12 +32,12 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   });
   const copy = searchCopy[locale];
   const query = readSearchQuery(params.q);
-  const localAnswers = searchAnswerPassages(query);
+  const localAnswers = [...searchAnswerPassages(query), ...matchingInputAnswers(query, locale)];
   const [catalogue, placements, translated] = query ? await Promise.all([
     getShopCatalogue().catch(() => ({ products: [], storageReady: false })),
     verifiedSearchDocuments(query, locale),
-    localAnswers.length ? [] : translatedAnswerPreview(query, suggested),
-  ]) : [null, [], []];
+    localAnswers.length ? null : translatedSearchPreview(query, suggested),
+  ]) : [null, [], null];
   const entries = query ? await publishedSearchEntries(
     publicSearchCatalogue(catalogue?.storageReady ? catalogue.products : []), placements,
     async () => new Set((await sitemap()).map(entry => new URL(entry.url).pathname)),
@@ -44,7 +45,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const placedPaths = new Set(placements.map(row => row.path));
   const zodiacPath = zodiacSearchPath(query, suggested, languagePreviewEnabled());
   if (zodiacPath) placedPaths.add(zodiacPath);
-  const passages = localAnswers.length ? localAnswers : translated;
+  if (translated?.cataloguePath) placedPaths.add(translated.cataloguePath);
+  const passages = localAnswers.length ? localAnswers : translated?.answers ?? [];
   const answeredPaths = new Set(passages.map(passage => passage.path));
   const results = query ? searchPublicEntries(entries, query, locale, placedPaths).filter(entry => !answeredPaths.has(entry.href)) : publicSearchTools.slice(0, 6);
   return (
@@ -73,7 +75,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             </Link>
           ))}
           {results.map(result => (
-            <Link key={result.href} href={result.href}>
+            <Link key={result.href} href={result.href} lang={locale === "hinglish" ? "hi-Latn" : locale}>
               <Card className="glass h-full transition hover:border-[#D4AF37]/55">
                 <CardHeader>
                   <p className="nx-accent-copy text-xs font-semibold">{copy.categories[result.category]}</p>

@@ -1,5 +1,4 @@
 import "server-only";
-import { createRequire } from "node:module";
 import path from "node:path";
 import { localBirthToUtcDate, normalizeDegrees, parseBirthDateTime } from "./own-engine/time";
 import { boundedDegreeDisplay } from "./own-engine/zodiac";
@@ -221,8 +220,10 @@ export function wholeSignHouse(planetRashiNumber: number, ascendantRashiNumber: 
 
 function loadSwissEph(): SwissEph {
   try {
-    const requireNative = createRequire(path.join(process.cwd(), "package.json"));
-    return requireNative(["swiss", "eph"].join("")) as SwissEph;
+    // Resolve this optional native binding at runtime, outside the Webpack bundle.
+    const nodeModule = process.getBuiltinModule("node:module") as typeof import("node:module");
+    const requireNative = nodeModule.createRequire(path.join(process.cwd(), "package.json"));
+    return requireNative("swisseph") as SwissEph;
   } catch {
     throw new Error("Swiss Ephemeris native module is not installed. Install optional dependency swisseph and ensure node-gyp build tools are available.");
   }
