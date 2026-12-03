@@ -24,7 +24,7 @@ function imageFor(item: ShopProduct) {
 }
 async function productBySlug(slug:string) {
   const data=await getShopCatalogue();
-  return data.products.find(p=>p.slug===slug && p.status==="active");
+  return data.storageReady ? data.products.find(p=>p.slug===slug && p.status==="active") : undefined;
 }
 export async function generateMetadata({params}:Props):Promise<Metadata> {
   const {slug}=await params;
