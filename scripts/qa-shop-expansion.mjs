@@ -98,3 +98,12 @@ assert.ok(read("app/api/admin/shop-catalogue/route.ts").includes("isExpansionPro
  assert.ok(fs.readFileSync(path.join(root,"lib/shop/catalogue-store.ts"),"utf8").includes(".map(photoFallbackForLegacySeed).map(refreshPlannedReferenceGallery)"));
 
 console.log("SHOP_EXPANSION_SOURCE_QA=PASS;DRAFT_REFERENCE_REFRESH=PASS;ORIGINAL=12;PLANNED=100;UNIQUE=112;NO_INVENTED_STOCK_OR_PRICE=YES;MERCHANT_DRAFT_EXCLUDED=YES;REFERENCE_ASSETS="+assets.length);
+
+// Keep language wiring bound to the existing purchase and catalogue invariants.
+const {storefrontCopy,purposeLabel}=load(path.join(root,"lib/shop/storefront-copy.ts"));
+const copyKeys=Object.keys(storefrontCopy.en).sort();
+for(const locale of ["en","hi","hinglish"]){assert.deepEqual(Object.keys(storefrontCopy[locale]).sort(),copyKeys);assert.ok(copyKeys.every(key=>typeof storefrontCopy[locale][key]==="string"&&storefrontCopy[locale][key].trim()));assert.ok(storefrontCopy[locale].under500.includes("₹500"));assert.ok(storefrontCopy[locale].over1000.includes("₹1,000"));assert.ok(storefrontCopy[locale].checkoutNote.includes("Razorpay"));}
+assert.equal(purposeLabel("Peace","hi"),"शांति");assert.equal(purposeLabel("Peace","hinglish"),"Shanti");assert.equal(purposeLabel("Custom","hi"),"Custom");
+for(const file of ["app/shop/page.tsx","app/shop/[slug]/page.tsx","components/shop-coming-soon-content.tsx","components/shop/product-gallery.tsx","components/shop/product-share-actions.tsx","components/shop/resilient-shop-photo.tsx"])assert.ok(read(file).includes("storefrontCopy[locale]"),"Storefront locale not bound: "+file);
+assert.ok(read("app/shop/[slug]/page.tsx").includes("product.longDescription[locale]")&&read("app/shop/[slug]/page.tsx").includes("isOrderableShopProduct(item)"));
+console.log("SHOP_STOREFRONT_LOCALE_CONTRACT_PASS: "+copyKeys.length+" keys x 3 editions; not independent native approval");

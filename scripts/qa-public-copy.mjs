@@ -50,8 +50,9 @@ assert.ok(read("components/footer.tsx").includes('href="/image-credits"'),
   "IMAGE_CREDITS_FOOTER_ACCESS_MISSING");
 const card=read("components/shop-coming-soon-content.tsx");
 const detail=read("components/shop/product-gallery.tsx");
-assert.ok(card.includes("Images are for reference") &&
-  detail.includes("Product images are for reference") &&
+const storefrontCopy=read("lib/shop/storefront-copy.ts");
+assert.ok(card.includes("label.referenceNote") && detail.includes("copy.galleryReference") &&
+  storefrontCopy.includes("Images are for reference") && storefrontCopy.includes("Product images are for reference") &&
   read("components/shop/quote-cart-controls.tsx").includes('href="/cart"'),
   "HONEST_IMAGE_REFERENCE_OR_CART_LINK_MISSING");
 assert.ok(read("components/reports-content.tsx").includes("RazorpayCheckoutButton") &&
