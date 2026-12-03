@@ -497,6 +497,14 @@ def reuse_exact_text(units, entries, code, blocked=()):
 
 def selected_but_not_reusable(units, code, seed, entries, corpus_sha):
     """A retained draft can be ineligible as a model example and still be selected."""
+    if "eligibleMissingIds" in seed:
+        allowed = set(seed["eligibleMissingIds"])
+        ids = {u["id"] for u in units}
+        if (not corpus_sha or seed.get("corpusSha256") != corpus_sha or seed.get("locale") != code
+                or seed.get("releaseAuthorized") is not False or not allowed.issubset(ids)
+                or len(allowed) != len(seed["eligibleMissingIds"])):
+            raise ValueError("Invalid missing-only worker grant")
+        return ids - allowed
     if not corpus_sha or seed.get("corpusSha256") != corpus_sha or "missingIds" not in seed:
         return set()
     by_id = {u["id"]: u for u in units}

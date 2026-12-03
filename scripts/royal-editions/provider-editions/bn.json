@@ -1,0 +1,2567 @@
+{
+  "version": 1,
+  "locale": "bn",
+  "sourceLanguage": "en",
+  "origin": "AI-authored Bengali from the pinned public provider output literals. Report inputs and calculation values retain their original source.",
+  "releaseAuthorized": false,
+  "nativeReviewPassed": 0,
+  "previewPrefix": {
+    "id": "royal.preview-prefix",
+    "source": "STAGED EDITORIAL PREVIEW | ",
+    "sourceSha256": "52199786c5adab054038ee26078573aeba95761b96922e5fa1c14030cbc911eb",
+    "text": "সম্পাদকীয় খসড়ার পূর্বরূপ | "
+  },
+  "modules": [
+    {
+      "file": "lib/astrology/core-calculations.ts",
+      "sourceSha256": "c6317732f2f550d1d290429faca4a5869349ac4bf216706fe8bd2c7b1cd175b7",
+      "units": [
+        {
+          "id": "provider.7b9125b8656d28665e1a604d",
+          "context": "provider.yoga.caveat",
+          "start": 12952,
+          "end": 13030,
+          "source": "Needs full chart, strength, aspects, and dasha review before final judgment.",
+          "sourceSha256": "247ecb255390b119af29c5c72214a9af8f6d5692940ac7073b813aad9b1ff46e",
+          "rawNodeSha256": "ccb1781c5c98b991cba8911cdf03759410526ab85c076d19ce336b4f4f63b671",
+          "text": "সিদ্ধান্তে পৌঁছানোর আগে সম্পূর্ণ জন্মছক, গ্রহবল, দৃষ্টি ও দশা বিচার করা প্রয়োজন।"
+        },
+        {
+          "id": "provider.6d623523afa5344a18872034",
+          "context": "provider.dashaMissingNote",
+          "start": 13288,
+          "end": 13341,
+          "source": "Dasha calculation needs Moon nakshatra degree data.",
+          "sourceSha256": "905af1c83be4add9aa0c1d7bce4d175f46e9e966f63673bb863d389dcc70b21e",
+          "rawNodeSha256": "fcc64d8aa9bc5b3356c0b21c9b5758a96fa5578e5eecd6b7a68c8544ea78f123",
+          "text": "দশা গণনার জন্য জন্মকালীন চন্দ্র কোন নক্ষত্রের কত ডিগ্রিতে ছিল, তা জানা প্রয়োজন।"
+        },
+        {
+          "id": "provider.06aa62b901819024dcbfe92e",
+          "context": "provider.chalitMissingNote",
+          "start": 13613,
+          "end": 13686,
+          "source": "Chalit calculation needs ascendant degree and planetary longitude data.",
+          "sourceSha256": "5f3fe5c6ef489737bc92c4ed0a46da3fec292a031ace1ba1c4c55e3789ef3bc7",
+          "rawNodeSha256": "7e6d5ed140f1e58bdfec45733b9be815f32934f8f2a92e52b4f2139d6e78e0f2",
+          "text": "চলিত ছক গণনার জন্য লগ্নের ডিগ্রি ও গ্রহগুলির দ্রাঘিমা প্রয়োজন।"
+        },
+        {
+          "id": "provider.8f34b15639dacba59be7181f",
+          "context": "provider.chalitMovementNote",
+          "start": 13990,
+          "end": 14058,
+          "source": "Moved from D1 house {arg0} to Chalit house {arg1}.",
+          "sourceSha256": "411bf501c99750dac07386751b8dd42b8de75fd9f6f717f4054df8530d698b16",
+          "rawNodeSha256": "e56c4067dc96e7e0422e96306957ae1dd14c005709c282451c167b3bdb5b8402",
+          "text": "D1 ছকের {arg0} ভাব থেকে চলিত ছকের {arg1} ভাবে অবস্থান সরে গেছে।"
+        },
+        {
+          "id": "provider.75235fcf65890699cb818c40",
+          "context": "provider.chalitStableNote",
+          "start": 14243,
+          "end": 14278,
+          "source": "D1 and Chalit house are the same.",
+          "sourceSha256": "35397855373f6a1355d51c6051c644088fc231725a2064baa7abffe15137346f",
+          "rawNodeSha256": "8ef2a6e12dc2dd46d3e07c4a892bbc013db7ab1351127f00f30661dbf0f4dee4",
+          "text": "D1 ছক ও চলিত ছকে ভাবের অবস্থান একই।"
+        },
+        {
+          "id": "provider.788edb2457c1270265851b32",
+          "context": "provider.manglikSeverity",
+          "start": 14591,
+          "end": 14599,
+          "source": "Strong",
+          "sourceSha256": "30a04fdcb6bb10b03f55db14e88d7c1f5bcc9129d511e9b6b7dadd49bcb1a755",
+          "rawNodeSha256": "f82927a01d4c5e45113cc1949a3c15018b2f982305c99683a69ceea1715f9e79",
+          "text": "প্রবল"
+        },
+        {
+          "id": "provider.5a93e240aa014c940ca5be13",
+          "context": "provider.manglikSeverity",
+          "start": 14616,
+          "end": 14626,
+          "source": "Moderate",
+          "sourceSha256": "5c42afc7a23018d32dcff346792b575bcdf63be118b98a61084b1afac32b93e9",
+          "rawNodeSha256": "3f41c1ae844ef149ba9cbd44d786760fd00ae1ae492e4f583008af4e5bf64029",
+          "text": "মাঝারি"
+        },
+        {
+          "id": "provider.9c32171fe49bd55221e8d1f9",
+          "context": "provider.manglikSeverity",
+          "start": 14629,
+          "end": 14635,
+          "source": "Mild",
+          "sourceSha256": "329d81722740efdd0d33a5f122e491d8627614d5dc3a2b5838dffe697d964cb9",
+          "rawNodeSha256": "6228f5b149f7382b3ca61759cc8ff0244bea1eb065bd97d12aa116d032679020",
+          "text": "মৃদু"
+        },
+        {
+          "id": "provider.24773be4389599464e79bb64",
+          "context": "provider.noneSeverity",
+          "start": 14771,
+          "end": 14777,
+          "source": "None",
+          "sourceSha256": "dc937b59892604f5a86ac96936cd7ff09e25f18ae6b758e8014a24c7fa039e91",
+          "rawNodeSha256": "f2953d2931e36d0c55640f51865f8394ebe52194765d04e521017232558f871c",
+          "text": "নেই"
+        },
+        {
+          "id": "provider.6ef65512818d326b88f82716",
+          "context": "provider.notEnoughData",
+          "start": 14935,
+          "end": 14952,
+          "source": "Not enough data",
+          "sourceSha256": "e100f464ad30fcaf44b6677dfafc37687ec0149fc875c93b994b71ec2f3dfed4",
+          "rawNodeSha256": "ab3d7c74149974288915659d77c42200d7ae061da7a0d600dc395a849834c362",
+          "text": "তথ্য অপর্যাপ্ত"
+        },
+        {
+          "id": "provider.6d1bb8df010dfc2b619780eb",
+          "context": "provider.manglikSummary",
+          "start": 15912,
+          "end": 16057,
+          "source": "Mars is not strongly placed in traditional Manglik-sensitive houses. Review the full chart, dasha, and compatibility before marriage decisions.",
+          "sourceSha256": "a0c47f607119884325dc30083c92e88f34d0b6318e76ef7f35bdbf2a1a643385",
+          "rawNodeSha256": "80074322051fea663dc296c2d7bec559dfcbde23dc1f46b3a14526d6a1509996",
+          "text": "প্রচলিত নিয়মে মাঙ্গলিক বিচারের জন্য ধরা ভাবগুলিতে মঙ্গলের জোরালো অবস্থান পাওয়া যায়নি। বিবাহ সম্পর্কে সিদ্ধান্তের আগে সম্পূর্ণ জন্মছক, দশা ও পারস্পরিক সামঞ্জস্য পর্যালোচনা করুন।"
+        },
+        {
+          "id": "provider.317f6d7042aaf125bc3e4de4",
+          "context": "provider.manglikSummary",
+          "start": 16068,
+          "end": 16265,
+          "source": "Mars touches Manglik-sensitive houses: from Lagna {arg0}, from Moon {arg1}, from Venus {arg2}. Review the full chart, dasha, and compatibility before marriage decisions.",
+          "sourceSha256": "aebd22736c965b9f5afc7bf0c865405603895bc1ed302d6203fe67af54f4ccc0",
+          "rawNodeSha256": "5621086a7d55bf586d99ce8bec22823d30199ba3b4f46accadf158e66ff73ecb",
+          "text": "প্রচলিত মাঙ্গলিক বিচারে মঙ্গলের ভাবের অবস্থান লগ্ন থেকে {arg0}, চন্দ্র থেকে {arg1} এবং শুক্র থেকে {arg2}। বিবাহ সম্পর্কে সিদ্ধান্তের আগে সম্পূর্ণ জন্মছক, দশা ও পারস্পরিক সামঞ্জস্য পর্যালোচনা করুন।"
+        },
+        {
+          "id": "provider.c1a6dcb2f3463dec9ef7faeb",
+          "context": "provider.manglikRemedies",
+          "start": 16592,
+          "end": 16621,
+          "source": "Avoid fear-based decisions.",
+          "sourceSha256": "7a623071f60ccdec97c796f43d827d282a94707abb5cc215ebd7997ba76b0a6f",
+          "rawNodeSha256": "0d51c824fd867252b4af8fa43aa0a6d8d4dd97c329569ae27bddb473dd828de2",
+          "text": "ভয়ের বশে সিদ্ধান্ত নেবেন না।"
+        },
+        {
+          "id": "provider.6d657eb2d9ccc799a72bd7cf",
+          "context": "provider.manglikRemedies",
+          "start": 16623,
+          "end": 16691,
+          "source": "Review the full chart and compatibility before marriage decisions.",
+          "sourceSha256": "825ff06399ec5becf948d3a01bff91866458681907d8330af752e20e1d02571b",
+          "rawNodeSha256": "332ca3bfb84438239156d0df0e41e0c8939634cc8f8ad0d3915eafe052b88b9a",
+          "text": "বিবাহ সম্পর্কে সিদ্ধান্তের আগে সম্পূর্ণ জন্মছক ও পারস্পরিক সামঞ্জস্য পর্যালোচনা করুন।"
+        },
+        {
+          "id": "provider.5149dc4f107b9d902a12d86b",
+          "context": "provider.doshaCaveat",
+          "start": 16923,
+          "end": 16980,
+          "source": "Dosha indicators should be read with context, not fear.",
+          "sourceSha256": "685dbe84e5e734a54a194160cbddc7f64d63330244ecd64fd75df9781507d861",
+          "rawNodeSha256": "794e235fa561e6798725b0678b8eb446684322da3333b2a22921eb8d314da775",
+          "text": "দোষের সূচকগুলি পুরো জন্মছকের প্রেক্ষাপটে বিচার করুন। ভয় পাওয়ার ভিত্তি হিসেবে এগুলি ব্যবহার করবেন না।"
+        },
+        {
+          "id": "provider.64b9eebb6880397c5d5becbf",
+          "context": "provider.kaalSarpMissing",
+          "start": 17248,
+          "end": 17313,
+          "source": "Kaal Sarp check needs Rahu, Ketu, and planetary longitude data.",
+          "sourceSha256": "d16a2c3a9be05894db76284a260b6f297de6879f6454cb3897785114ff8daec9",
+          "rawNodeSha256": "80a9127c1a77c98fea0207fb8b2f2a0ab987d4e1c18912a3e3bb57437b8ebba6",
+          "text": "কালসর্প বিচারের জন্য রাহু, কেতু ও গ্রহগুলির দ্রাঘিমা প্রয়োজন।"
+        },
+        {
+          "id": "provider.65e2809df07646075831eb59",
+          "context": "provider.kaalSarpSeverity",
+          "start": 17486,
+          "end": 17508,
+          "source": "Needs context review",
+          "sourceSha256": "b5dd60865d23b9406eed72def8e26883c585df8920c746d3635140b617a4a80a",
+          "rawNodeSha256": "7151d4035db1e8e7ec57346da9e66c2d5ad82c861b12d0be362612006fbd920a",
+          "text": "সম্পূর্ণ প্রেক্ষাপট পর্যালোচনা প্রয়োজন"
+        },
+        {
+          "id": "provider.7e9e31eb572f7a4cea2192be",
+          "context": "provider.kaalSarpPresent",
+          "start": 17867,
+          "end": 17987,
+          "source": "Available longitude data places the planets on one side of the Rahu-Ketu axis. Read this only with full chart context.",
+          "sourceSha256": "c7fb3acde4f3aae2fdb75fc3f67f6c56372b466863e3a9f6046649d3b35feeff",
+          "rawNodeSha256": "b82381d32ae6202700809e8a05c08f9cdebe3654f48e5b50d02f434134a05b46",
+          "text": "প্রাপ্ত দ্রাঘিমা অনুযায়ী গ্রহগুলি রাহু–কেতু অক্ষের এক পাশে রয়েছে। সমগ্র জন্মছকের প্রেক্ষাপটেই এই অবস্থানটি বিচার করুন।"
+        },
+        {
+          "id": "provider.921b523e0c1c057dbb37d723",
+          "context": "provider.kaalSarpAbsent",
+          "start": 18222,
+          "end": 18282,
+          "source": "Kaal Sarp is not clearly detected from the available data.",
+          "sourceSha256": "0f126a0b7f02b507b3928023a95e689703240f6060c8ba65aee2606bb769450b",
+          "rawNodeSha256": "80daf36df6a5d97c2f2bbd68d29ae9e20cd30be43fa087ef0b05328009420571",
+          "text": "প্রাপ্ত তথ্য থেকে কালসর্প যোগ স্পষ্টভাবে শনাক্ত করা যায়নি।"
+        },
+        {
+          "id": "provider.5fe763c58b8e4857ae2bc541",
+          "context": "provider.kaalSarpRemedies",
+          "start": 18590,
+          "end": 18660,
+          "source": "Use balanced practices such as calm prayer, discipline, and service.",
+          "sourceSha256": "4fb62d69566e67f673766f962c1b55a4693a3b51f8c04a03a952b46d1c87eb4e",
+          "rawNodeSha256": "595104973c75ca353fe5d0381aad57dd90ab9f2d6f1eece5bf842faf7467b224",
+          "text": "শান্ত মনে প্রার্থনা, নিয়মানুবর্তিতা ও সেবার মতো সংযত অনুশীলন বেছে নিন।"
+        },
+        {
+          "id": "provider.8fcec438bba7d4191db74628",
+          "context": "provider.kaalSarpRemedies",
+          "start": 18662,
+          "end": 18690,
+          "source": "Avoid fear-based remedies.",
+          "sourceSha256": "dca300e90b0cf48da11bd91516960b86e2dd6ca1d5f87bb4228f71eac279c604",
+          "rawNodeSha256": "318e3cdccee3917d3e7d7cf77ec8c91ac847f747144891d2a39adf144d2038b6",
+          "text": "ভয়ের ওপর ভিত্তি করে কোনো প্রতিকার বেছে নেবেন না।"
+        },
+        {
+          "id": "provider.28c81fdae26bbf43c43fd5fb",
+          "context": "provider.noYogaNote",
+          "start": 18928,
+          "end": 18991,
+          "source": "No major yoga was detected from the currently available data.",
+          "sourceSha256": "052c377045b8a1d39f92cfc2389c99486ca99a5d0d7ddd2f0db983edf435c21c",
+          "rawNodeSha256": "d9890f801de6594824188a0b0f807e1bb771246b7654e1bccfd3983c89fb8675",
+          "text": "বর্তমানে প্রাপ্ত তথ্য থেকে কোনো প্রধান যোগ শনাক্ত করা যায়নি।"
+        },
+        {
+          "id": "provider.cc193473eabdddd226c8a451",
+          "context": "provider.yogaCaveat",
+          "start": 19267,
+          "end": 19354,
+          "source": "Yoga indicators should be verified with strength, aspects, dasha, and the full chart.",
+          "sourceSha256": "20753e785eb58fa95731df78e190bfd418f3614ee1d5b2c946f5c78f95be2d47",
+          "rawNodeSha256": "1c1a58405434d6e5f36cf6591c8c0ed24a80dab267cbe4c137919fbb89e4a58a",
+          "text": "গ্রহবল, দৃষ্টি, দশা ও সম্পূর্ণ জন্মছকের সঙ্গে মিলিয়ে যোগের সূচকগুলি যাচাই করা উচিত।"
+        },
+        {
+          "id": "provider.ae0f3f3a632224c980f73dd2",
+          "context": "provider.basisSame",
+          "start": 19602,
+          "end": 19654,
+          "source": "{arg0} and {arg1} are in the same sign/house.",
+          "sourceSha256": "4b649c4c1810838565d44870594cc7cb4e281a421b07c8c3e4c268784e85d73f",
+          "rawNodeSha256": "df1d4705903ab0cc126fd6d9ba91b2dc411e96421e5c944e929f580f66f1f6a0",
+          "text": "{arg0} ও {arg1} একই রাশিতে বা একই ভাবে রয়েছে।",
+          "termSlots": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "provider.05c384a1c88993ce08ddcbb4",
+          "context": "provider.basisKendra",
+          "start": 19900,
+          "end": 19954,
+          "source": "{arg0} is in a kendra relationship from {arg1}.",
+          "sourceSha256": "5524e3478cc648f87352804992a4edae71c626567053941f2d6ee07f01c4b4ec",
+          "rawNodeSha256": "abcd5bce05542d6a8a8d1f929a2afac4356c0cf5a6651aa3d7ab99dd6face6b5",
+          "text": "{arg1} থেকে গণনা করলে {arg0} কেন্দ্রভাবে রয়েছে।",
+          "termSlots": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "provider.0e8a275d67bd5be29bc6807e",
+          "context": "provider.basisMahapurusha",
+          "start": 20217,
+          "end": 20283,
+          "source": "{arg0} is in a kendra house with own/exaltation sign context.",
+          "sourceSha256": "cb9340b2de0112e81ca265181af06ec437ebe8b1089c033f2dedf00ae7cf862b",
+          "rawNodeSha256": "44542ff6082d42541e9b176bf538e50d5a7e6d4d02184bfc71b2481fb644c108",
+          "text": "{arg0} কেন্দ্রভাবে নিজ রাশি বা উচ্চরাশিতে রয়েছে।",
+          "termSlots": [
+            0
+          ]
+        },
+        {
+          "id": "provider.a99bfb60eddfad09f1d7988b",
+          "context": "provider.yogaText.en.budhAditya",
+          "start": 20392,
+          "end": 20466,
+          "source": "Supports intellect, communication, learning, and administrative clarity.",
+          "sourceSha256": "fac558cd21b54cddf8e45270a688ad88d8ca5a212fc2c6108d782f394afcf096",
+          "rawNodeSha256": "cbacc35ba468edcb71c66aef095ec3567ac9a4eb87b8343c8025253f0b6b57db",
+          "text": "প্রচলিত ব্যাখ্যায় এটি বুদ্ধি, যোগাযোগ, শিক্ষা ও প্রশাসনিক স্বচ্ছতার অনুকূল বলে ধরা হয়।"
+        },
+        {
+          "id": "provider.6d68e61a28a501cebfc0cfd3",
+          "context": "provider.yogaText.en.gajaKesari",
+          "start": 20484,
+          "end": 20558,
+          "source": "Supports wise counsel, protection, reputation, and emotional steadiness.",
+          "sourceSha256": "db8d69ad8eaf8345ff1e08a2f3b9fbbaf82340b669aace495af3b40d0179fbf1",
+          "rawNodeSha256": "8f1c07b54d30090f8ccc9499b9f90e90f4cc8bd16ab1b624cf60cf59e9b7a842",
+          "text": "প্রচলিত ব্যাখ্যায় এটি সুবিবেচিত পরামর্শ, সুরক্ষা, সুনাম ও মানসিক স্থিরতার অনুকূল বলে ধরা হয়।"
+        },
+        {
+          "id": "provider.5206e5510373caaed72f9257",
+          "context": "provider.yogaText.en.chandraMangal",
+          "start": 20579,
+          "end": 20655,
+          "source": "Adds initiative and practical drive, but emotional reactions need balance.",
+          "sourceSha256": "098263b6f7853cf10a95368a1a3468c6edccb284954c02966b0644ee1636bb4c",
+          "rawNodeSha256": "74075c7b52a0e4dd856675e86846304bdb955fe5c1b1b17634d717b21f4f7664",
+          "text": "এতে উদ্যোগ ও কাজের তাগিদের ইঙ্গিত ধরা হয়। আবেগের প্রতিক্রিয়ায় ভারসাম্য রাখা প্রয়োজন।"
+        },
+        {
+          "id": "provider.eab08186c586a4f70d41e798",
+          "context": "provider.yogaText.en.ruchaka",
+          "start": 20670,
+          "end": 20752,
+          "source": "Gives action, courage, initiative, and competitive strength when well supported.",
+          "sourceSha256": "3f06e53a9ead108d6b56b51316cbf9f9759ae4cbb40e3e889c5b619c685e1fea",
+          "rawNodeSha256": "3b31245fa2b0465db5787963ce4123836a44625efafa34d11595b117157ca2ef",
+          "text": "অন্য সূচকগুলিও সহায়ক হলে কর্মতৎপরতা, সাহস, উদ্যোগ ও প্রতিযোগিতার শক্তির ইঙ্গিত ধরা হয়।"
+        },
+        {
+          "id": "provider.0b42ad45224d02a17bd0171d",
+          "context": "provider.yogaText.en.bhadra",
+          "start": 20766,
+          "end": 20839,
+          "source": "Supports analytical skill, communication, business sense, and learning.",
+          "sourceSha256": "df7057018b9e99313d7bb5a6a3ce5dc6420500aacd83418726c5e1a72a450931",
+          "rawNodeSha256": "77d53ff6294d0b56834e8a8d5822c667244460aaa37ece9a0db028d760ff4c1b",
+          "text": "প্রচলিত ব্যাখ্যায় এটি বিশ্লেষণী দক্ষতা, যোগাযোগ, ব্যবসায়িক বোধ ও শিক্ষার অনুকূল।"
+        },
+        {
+          "id": "provider.0ab653927b4dde515df977d1",
+          "context": "provider.yogaText.en.hamsa",
+          "start": 20852,
+          "end": 20918,
+          "source": "Supports wisdom, teaching, ethics, and guidance-oriented growth.",
+          "sourceSha256": "c6fee5eb9892e07f28519db949d337421a4c24e6b4362e7fd7857d0728dadec5",
+          "rawNodeSha256": "bf7b6009018356a04738903434d30d3f6914118145fa1d82c9c94953d695ff4a",
+          "text": "প্রচলিত ব্যাখ্যায় প্রজ্ঞা, শিক্ষাদান, নীতিবোধ ও পরামর্শের মাধ্যমে বিকাশের ইঙ্গিত রয়েছে।"
+        },
+        {
+          "id": "provider.7a3de01c63208b3563559468",
+          "context": "provider.yogaText.en.malavya",
+          "start": 20933,
+          "end": 21004,
+          "source": "Supports harmony, beauty, comfort, relationships, and refined values.",
+          "sourceSha256": "9fa81e4a3865aa2d9798a58f08b495f50ab949d7ca5edc725c40faac288c8608",
+          "rawNodeSha256": "8ce9dde9053000db6e79194e9ecf440cb7cebbbcd3e6fb94f48ef3c68b78c6bb",
+          "text": "প্রচলিত ব্যাখ্যায় এটি সম্প্রীতি, সৌন্দর্যবোধ, স্বাচ্ছন্দ্য, সম্পর্ক ও পরিশীলিত মূল্যবোধের অনুকূল।"
+        },
+        {
+          "id": "provider.f2506fbae9ba5bb1ab7d67f5",
+          "context": "provider.yogaText.en.shasha",
+          "start": 21018,
+          "end": 21091,
+          "source": "Supports discipline, structure, patience, and long-term responsibility.",
+          "sourceSha256": "c01d8217644cf0118693d50455a0690fcb1c11202c802dbb256999d7336dae27",
+          "rawNodeSha256": "7244ed0462de9de5552f355c8039a47cb8ec6947ddfc19d7e5e286f5d8c99460",
+          "text": "প্রচলিত ব্যাখ্যায় এটি শৃঙ্খলা, সংগঠন, ধৈর্য ও দীর্ঘমেয়াদি দায়িত্ব পালনের অনুকূল।"
+        }
+      ]
+    },
+    {
+      "file": "lib/manual-catalogue.ts",
+      "sourceSha256": "3142082c8034bc7c4f5e6fe44edda99a4a198a5eb6a61de630a37467a229a8a6",
+      "units": [
+        {
+          "id": "provider.90766eed2e6847e7f52e3486",
+          "context": "royal.title.premium-kundli",
+          "start": 6833,
+          "end": 6869,
+          "source": "Premium Personalized Kundli Report",
+          "sourceSha256": "99fe45cacd9830de0495ed0682c08173ce676593fed634a15063dfeb76428ad8",
+          "rawNodeSha256": "63a8bdd59fc3f302eb62f4cb3f96330e4b93796ee838d73f2fdcf1c20d3156d4",
+          "text": "ব্যক্তিগত জন্মকুণ্ডলীর প্রিমিয়াম প্রতিবেদন"
+        },
+        {
+          "id": "provider.698b37b66997f11fb896c311",
+          "context": "royal.title.couple-kundli",
+          "start": 6985,
+          "end": 7022,
+          "source": "Couple Kundli / Match Making Report",
+          "sourceSha256": "bed15842699921d465b33e44ab05e40af5447558a08e15567b9203a12566bfc2",
+          "rawNodeSha256": "3d9975929ca792446d614445c453d4ea36a76eb4321bb18045b1de9fe6bf4790",
+          "text": "যুগলের জন্মকুণ্ডলী ও বিবাহের মিল বিচারের প্রতিবেদন"
+        },
+        {
+          "id": "provider.d67fc079624e1d7dd933d4d9",
+          "context": "royal.title.career-report",
+          "start": 7130,
+          "end": 7145,
+          "source": "Career Report",
+          "sourceSha256": "e4a6f00db362c816cb8c9c0303fce1dac5a80ad8bc60f7882fcf63c0dd89bc82",
+          "rawNodeSha256": "67ab1123346da247bbacb3890e0bd356fa7c4bd0f8d3c3feba509a5f12ea6df9",
+          "text": "কর্মজীবন বিষয়ক প্রতিবেদন"
+        },
+        {
+          "id": "provider.6c2c91fb20af8d8251c75076",
+          "context": "royal.title.wealth-report",
+          "start": 7218,
+          "end": 7233,
+          "source": "Wealth Report",
+          "sourceSha256": "0c46d7e4d7c9bec2a7d7fb35987e6aa4388c699fdb62ad593229d0417fc286a5",
+          "rawNodeSha256": "8d605e9aa73856ddaea4ca1f3691ec071132752783f76b2df0b851bceef07420",
+          "text": "অর্থসম্পদ বিষয়ক প্রতিবেদন"
+        },
+        {
+          "id": "provider.816a988fea39406ec8774425",
+          "context": "royal.title.love-report",
+          "start": 7307,
+          "end": 7335,
+          "source": "Love / Relationship Report",
+          "sourceSha256": "e106726e990e1e4bff1d020743a3be568379905692f1cdaa650d78bf21272be8",
+          "rawNodeSha256": "054c80d4e083cccdf63c6b5b46e23a0297fed6d86fc2aab89ab17a69e9974e8f",
+          "text": "প্রেম ও সম্পর্ক বিষয়ক প্রতিবেদন"
+        },
+        {
+          "id": "provider.a8b612ad0eba7c5f7189385f",
+          "context": "royal.title.baby-name-report",
+          "start": 7430,
+          "end": 7448,
+          "source": "Baby Name Report",
+          "sourceSha256": "6f462328cd8b52ad5afab61da1f75f0597f0ece67da0680d1794fc2c40cd4a0c",
+          "rawNodeSha256": "f0ea464ef84db00cf125ab805f8e448eb31edffaa39597ece9bd387466090ce7",
+          "text": "শিশুর নামকরণ বিষয়ক প্রতিবেদন"
+        },
+        {
+          "id": "provider.3f5d97b79b55447b56add5ec",
+          "context": "royal.title.sade-sati-report",
+          "start": 7531,
+          "end": 7549,
+          "source": "Sade Sati Report",
+          "sourceSha256": "ed9572a53d30236ee6b330fd2a3dde0f0586f8f52d4b68336b49fd4d4e17f74e",
+          "rawNodeSha256": "65a231770816ed31a8473d180bd681fbc26691a88982182abc3c637176e6fec8",
+          "text": "শনির সাড়ে সাতি বিষয়ক প্রতিবেদন"
+        },
+        {
+          "id": "provider.8fc5c6b696dc51933380ff5f",
+          "context": "royal.title.manglik-kaal-sarp-report",
+          "start": 7640,
+          "end": 7668,
+          "source": "Manglik / Kaal Sarp Report",
+          "sourceSha256": "5367ad5eab868c7ef2719a6f525fede8642f70507f352be1dc8b2f51ecec062b",
+          "rawNodeSha256": "3cfef0b28affd68cc193f4a2b2072b83240083e114c71c00a2d475e797aa25cd",
+          "text": "মাঙ্গলিক ও কালসর্প দোষ বিষয়ক প্রতিবেদন"
+        },
+        {
+          "id": "provider.6d545eff247a2214a935d419",
+          "context": "royal.title.numerology-lo-shu-report",
+          "start": 7782,
+          "end": 7810,
+          "source": "Numerology + Lo Shu Report",
+          "sourceSha256": "5146171c93bd066e40ba9dd5bd56444b1d1ce86e31eece9240ea0a823d3e8092",
+          "rawNodeSha256": "adc90ac9c8faec975f35d9c5eef6083f8f6a929413a549a3c2ea8fd625f6843e",
+          "text": "সংখ্যাতত্ত্ব ও লো শু ছক বিষয়ক প্রতিবেদন"
+        },
+        {
+          "id": "provider.5987b6889abb588850cadc3d",
+          "context": "royal.title.name-correction-report",
+          "start": 7917,
+          "end": 7941,
+          "source": "Name Correction Report",
+          "sourceSha256": "6a9c71b91f4d1341e3309b554f514780b7c0510f3cae519e30ef9c76f133537e",
+          "rawNodeSha256": "cafd369e61b22fa3c86fd5db79e54474776aef4a0b06bc03ee3a3dcbe03659a0",
+          "text": "নামের বানান সংশোধন বিষয়ক প্রতিবেদন"
+        },
+        {
+          "id": "provider.21c6d49d1f3a2636f2eacd12",
+          "context": "royal.title.yearly-horoscope-report",
+          "start": 8037,
+          "end": 8062,
+          "source": "Yearly Horoscope Report",
+          "sourceSha256": "b5698b39f0eddf1fe6e13d56c7d0a3202dca124d62c16b1cfb88f3e23e22fed3",
+          "rawNodeSha256": "76ce1e8769f3a23ac55857134eb994bbc6b4816879ef3a8158519bf0bd20b1d1",
+          "text": "বার্ষিক রাশিফলের প্রতিবেদন"
+        },
+        {
+          "id": "provider.95f1dd9d23ddb3c50a4df5a0",
+          "context": "royal.title.transit-report",
+          "start": 8156,
+          "end": 8172,
+          "source": "Transit Report",
+          "sourceSha256": "8ab0efd4fb2ef06a57a19bfc35e83fc7d10b6c6772fb7e425da1a9dbc543e899",
+          "rawNodeSha256": "2a73a8f2dc743c8b8ca26ea38c7a4f3520a0c2f66e0ac319096662513e4652ac",
+          "text": "গ্রহের গোচর বিষয়ক প্রতিবেদন"
+        },
+        {
+          "id": "provider.dac7a4e3bb6199c7afef1d90",
+          "context": "royal.title.rahu-ketu-report",
+          "start": 8249,
+          "end": 8267,
+          "source": "Rahu Ketu Report",
+          "sourceSha256": "e57fb1366b3a9a95e4f997c1a45af0e043ed411414a7c8dfebfe15d09fd5c3c7",
+          "rawNodeSha256": "1ed39d400a544cac26b246179fc1748886f0b6b7047f77b59cfec74b7a6359e0",
+          "text": "রাহু ও কেতু বিষয়ক প্রতিবেদন"
+        },
+        {
+          "id": "provider.1413bbfc795032c9c44de2cb",
+          "context": "royal.title.jupiter-transit-report",
+          "start": 8357,
+          "end": 8381,
+          "source": "Jupiter Transit Report",
+          "sourceSha256": "b11d107586a0d60beb2e2b80b81d8913cffe5ce11301d08ad28357a25d6ea5cc",
+          "rawNodeSha256": "2bb85234cc08ef894fa31a01871616061f5de3f63ef7a07f4afa70cb8fe44c24",
+          "text": "বৃহস্পতির গোচর বিষয়ক প্রতিবেদন"
+        },
+        {
+          "id": "provider.c289ad5845250355594de590",
+          "context": "royal.title.fortune-report",
+          "start": 8469,
+          "end": 8485,
+          "source": "Fortune Report",
+          "sourceSha256": "a06a563c72fd2ffc12b81d6a0749026be12b96d4a384cf518f84c47d7bf8a163",
+          "rawNodeSha256": "cde5ea7c93e0e5bd547e62426bb73862da19d00c01cb6baa4d066d70799d17e8",
+          "text": "ভাগ্য বিষয়ক প্রতিবেদন"
+        }
+      ]
+    },
+    {
+      "file": "lib/matching/kundli-matching.ts",
+      "sourceSha256": "02459d642a75bb1b16d33c5528a4512c90bff892b5463d949216cc3c1ef77e79",
+      "units": [
+        {
+          "id": "provider.9b95341912916c522374423f",
+          "context": "relationLabel.labels.en.relation.mutualFriend",
+          "start": 28240,
+          "end": 28255,
+          "source": "mutual friend",
+          "sourceSha256": "4e1ea584dd6f2b13306874a02a7ae7aaacd00832841f8da2e8a9cd88f21a335d",
+          "rawNodeSha256": "39048ace1c21f77b3c978687a7831967848555cb7fce2bd87dc218fa860f72f0",
+          "text": "পরস্পর মিত্র"
+        },
+        {
+          "id": "provider.9ac3d0107ecf66547ce0b5e9",
+          "context": "relationLabel.labels.en.relation.friend",
+          "start": 28265,
+          "end": 28273,
+          "source": "friend",
+          "sourceSha256": "cde48537ca2c28084ff560826d0e6388b7c57a51497a6cb56f397289e52ff41b",
+          "rawNodeSha256": "3cb6cf4a0d3fd511413f7ccd5379089fb0273fc68592e536b3fcd2b0d9b9be85",
+          "text": "মিত্র"
+        },
+        {
+          "id": "provider.e09439fa497ec2cc2dcf4ab1",
+          "context": "relationLabel.labels.en.relation.neutral",
+          "start": 28284,
+          "end": 28293,
+          "source": "neutral",
+          "sourceSha256": "7e2372f4115c43bac7248772d891df3dbc830a85aa27eeed933688f61c44226c",
+          "rawNodeSha256": "9d3b02424c514de974e91bd2d20d4c0babe51d2de11b5f5cd92bd3c5f8cb67cf",
+          "text": "সম"
+        },
+        {
+          "id": "provider.3f9733f38816968b58315879",
+          "context": "relationLabel.labels.en.relation.mixed",
+          "start": 28302,
+          "end": 28309,
+          "source": "mixed",
+          "sourceSha256": "3f8fee624f43b2a9d685353269a0ab3eac785863ab6227636db1060fba1855e0",
+          "rawNodeSha256": "0aa52ffaa672c5a43dd1b5cf6239a3c3de78a77b37f6dca3f8ea10b9153c84c7",
+          "text": "মিশ্র"
+        },
+        {
+          "id": "provider.90d2095d88c5f5234bcc48c4",
+          "context": "relationLabel.labels.en.relation.enemy",
+          "start": 28318,
+          "end": 28325,
+          "source": "enemy",
+          "sourceSha256": "6610cc55246908a68b83fd56d0b36411fc28559d85b90f7e30b9f0e21b86a730",
+          "rawNodeSha256": "cd7f3e933ed87705e4cac5840a4953c65c36d7cbb24421c532116d5f2c390bf1",
+          "text": "শত্রু"
+        },
+        {
+          "id": "provider.b0993c5b56244463ba38b18d",
+          "context": "copy.defaultEnglish.varna",
+          "start": 45697,
+          "end": 45704,
+          "source": "Varna",
+          "sourceSha256": "a2040f87f05e58026523bc220593c23870b5f8c5e0ee507840f3351b595e0628",
+          "rawNodeSha256": "8d2d730d93354246a1a7570aa0c0c557f567202a725ea22d2511c9cb61083454",
+          "text": "বর্ণ"
+        },
+        {
+          "id": "provider.69da7e5c8c8d3f2c6153e920",
+          "context": "copy.defaultEnglish.vashya",
+          "start": 45714,
+          "end": 45722,
+          "source": "Vashya",
+          "sourceSha256": "87711b3de1c77b0d1aab41b22f67947f1b992ab4acb0b488ed7fb3d03a1e547f",
+          "rawNodeSha256": "f9180d9c1e9486105e15e60d20838f1f9e600d57de7ff7c0cfeb0b0dcb6b4074",
+          "text": "বশ্য"
+        },
+        {
+          "id": "provider.744f46c87bf70acf47a289de",
+          "context": "copy.defaultEnglish.tara",
+          "start": 45730,
+          "end": 45736,
+          "source": "Tara",
+          "sourceSha256": "11607c3b3c59a5eeb2a67e8b954e01151c3433d5ac514c80842d42d8de7d09f2",
+          "rawNodeSha256": "1b44014dff2e32c49fa2c674e2137697ba7e2df0a27cb3f2f5c8e50311c333db",
+          "text": "তারা"
+        },
+        {
+          "id": "provider.57007d40378356c1149de90e",
+          "context": "copy.defaultEnglish.yoni",
+          "start": 45744,
+          "end": 45750,
+          "source": "Yoni",
+          "sourceSha256": "9c241b370f68198d691acedbb59acccbac1f0685edb0794e5f3306e3c2dc2e6c",
+          "rawNodeSha256": "2fc013b7a083662fe502aff191e24242b9af51b0c18ff84f6eaa608e88034f7a",
+          "text": "যোনি"
+        },
+        {
+          "id": "provider.ea3129765f6c3f49fe8d18e7",
+          "context": "copy.defaultEnglish.grahMaitri",
+          "start": 45764,
+          "end": 45778,
+          "source": "Graha Maitri",
+          "sourceSha256": "cd5ae57465abd0ae1044bca6b5e2b80a015a5db28f1b5542b79722cab0567fe3",
+          "rawNodeSha256": "bd2591cfe6622a72cceed6ecd9cef76023f386530a18a2c28b9fe4db1d6573a4",
+          "text": "গ্রহমৈত্রী"
+        },
+        {
+          "id": "provider.7f250ff6b5ee1b1da3a89077",
+          "context": "copy.defaultEnglish.gana",
+          "start": 45786,
+          "end": 45792,
+          "source": "Gana",
+          "sourceSha256": "2ba628ca608c6ed94ee65677a589fcc1cbfbf43a0e3cc96c8c890c631dba9fa8",
+          "rawNodeSha256": "df23695a39d3ff0a13f664dc90fd757b980becc5a7b90076218c4b8e3ab5c038",
+          "text": "গণ"
+        },
+        {
+          "id": "provider.9a8b6dab61271f342eb39728",
+          "context": "copy.defaultEnglish.bhakoot",
+          "start": 45803,
+          "end": 45812,
+          "source": "Bhakoot",
+          "sourceSha256": "657d2a7f1610ad6fde201a6b54cfa3b326ab7a4d08f8b284d6d6f20560080586",
+          "rawNodeSha256": "4b74634e1e86c06907c01b71b1523347baee40d9d058dd3fa67c44b6a36988ba",
+          "text": "ভকূট"
+        },
+        {
+          "id": "provider.6ba3290ce46aa6a5dd6932b1",
+          "context": "copy.defaultEnglish.nadi",
+          "start": 45820,
+          "end": 45826,
+          "source": "Nadi",
+          "sourceSha256": "a99a14c9ba1c4dd0015ee37acfd4fb5db790c0c5de07943053b37bb7d40f0a9e",
+          "rawNodeSha256": "9e8f2aae778aa1ffd93e9665d66bae0263e0b7451af71e1b3efc951a6314a013",
+          "text": "নাড়ী"
+        },
+        {
+          "id": "provider.cbb959910cf5368126bfe3a0",
+          "context": "copy.defaultEnglish.varnaMeaning",
+          "start": 45846,
+          "end": 45878,
+          "source": "Varna matching from Moon sign.",
+          "sourceSha256": "84e966d0715b349dfbab194301be9207950a13cd380995ae4ac78d3e306445b4",
+          "rawNodeSha256": "1fbbce5c33b6fd2358d7f5b74ae08bde83cb2c1886bb010707cb61a55fdffd14",
+          "text": "চন্দ্ররাশি থেকে বর্ণের মিল দেখা হয়।"
+        },
+        {
+          "id": "provider.1e39730fe2146cd3c47dc69a",
+          "context": "copy.defaultEnglish.vashyaMeaning",
+          "start": 45895,
+          "end": 45936,
+          "source": "Vashya class from Moon sign and degree.",
+          "sourceSha256": "d6aca0c00ab40d7f0f8ca0e669b5b328c478709e56ddb9d99ea93606e88a18f7",
+          "rawNodeSha256": "338a7307d72baacf74120a289ccafc10e9bd36e1cceea461e67300ad26e2c45b",
+          "text": "চন্দ্রের রাশি ও সেই রাশিতে তার ডিগ্রি থেকে বশ্যের শ্রেণি নির্ধারণ করা হয়।"
+        },
+        {
+          "id": "provider.2a93de31b48ac0bc8bf822b4",
+          "context": "copy.defaultEnglish.taraMeaning",
+          "start": 45951,
+          "end": 45988,
+          "source": "Nakshatra count in both directions.",
+          "sourceSha256": "5a1cd267ce3c4beb510dd087611e6812e4d1f0ce67fcee09aaeb37fab0997cba",
+          "rawNodeSha256": "12678bd800d71b39e52046374a592498d07c22863c88a12c202db18d5e4ba0b6",
+          "text": "দুজনের জন্মনক্ষত্রের মধ্যে উভয় দিকেই গণনা করা হয়।"
+        },
+        {
+          "id": "provider.9fa9e67c5e94d0b85e5d7f3f",
+          "context": "copy.defaultEnglish.yoniMeaning",
+          "start": 46003,
+          "end": 46042,
+          "source": "Nakshatra-based yoni animal matching.",
+          "sourceSha256": "e30e8b0656834306308c4444606b999d5b5e64c033132482a1a5ffdbe8940e76",
+          "rawNodeSha256": "f72375dffe7ae5af2e71e663e4487dff4bd1e1aea8764073262a05273a846621",
+          "text": "জন্মনক্ষত্র অনুযায়ী নির্ধারিত প্রতীকী প্রাণী দুটির ভিত্তিতে যোনির মিল দেখা হয়।"
+        },
+        {
+          "id": "provider.9e18255fc6d20ea20fc34795",
+          "context": "copy.defaultEnglish.grahMaitriMeaning",
+          "start": 46063,
+          "end": 46103,
+          "source": "Natural friendship of Moon-sign lords.",
+          "sourceSha256": "ceb24029bfe0bc03e56947065874918d886727c7740eb86dc569a7b26f5589ae",
+          "rawNodeSha256": "f3d6ebdb97c46a3c0166d641dcd458548d952ab861479bf2549615f91f55f3a3",
+          "text": "দুজনের চন্দ্ররাশির অধিপতি গ্রহের নৈসর্গিক মৈত্রী দেখা হয়।"
+        },
+        {
+          "id": "provider.588cc0f24b4fb9c836dae4cd",
+          "context": "copy.defaultEnglish.ganaMeaning",
+          "start": 46118,
+          "end": 46150,
+          "source": "Nakshatra-based Gana matching.",
+          "sourceSha256": "00596234f2622c5fdb011a135852fb204ef747d5554d357a5e61b6c3e8b385d7",
+          "rawNodeSha256": "dabd9a5afa04472a789bea9875ec9e925f9fa853d76568a5337c478dbfd0068e",
+          "text": "জন্মনক্ষত্র অনুযায়ী গণের মিল দেখা হয়।"
+        },
+        {
+          "id": "provider.443f1e8b577375fd97146934",
+          "context": "copy.defaultEnglish.bhakootMeaning",
+          "start": 46168,
+          "end": 46200,
+          "source": "Mutual distance of Moon signs.",
+          "sourceSha256": "3996210eaa11b918b55708a8d411e879f2df1ed0c55ddfec871d6944bfb5fe4f",
+          "rawNodeSha256": "f8d8de667d2efdf5d12dd67265113e69655b888da22f142f7061f0774e73feaf",
+          "text": "দুজনের চন্দ্ররাশি পরস্পর থেকে কত দূরে, তা দেখা হয়।"
+        },
+        {
+          "id": "provider.d796f3fe6dc385add17c7b53",
+          "context": "copy.defaultEnglish.nadiMeaning",
+          "start": 46215,
+          "end": 46247,
+          "source": "Nakshatra-based Nadi matching.",
+          "sourceSha256": "7b216b74402d34d93ca48fcd9b69354f61a2da9da8fce7490680a607aebbc5bc",
+          "rawNodeSha256": "7ea9a0560071ff0220b41d5baf07b3b53fe5d058f355b1af21b48c7e3b1be943",
+          "text": "জন্মনক্ষত্র অনুযায়ী নাড়ীর মিল দেখা হয়।"
+        },
+        {
+          "id": "provider.c4f3192cf39133bafbb32202",
+          "context": "copy.defaultEnglish.varnaBasis",
+          "start": 46265,
+          "end": 46325,
+          "source": "Groom varna should be equal to or higher than bride varna.",
+          "sourceSha256": "6548e57f42132f35b366d108babdc21c7e3dfd15f3422da77c8e704885f50fda",
+          "rawNodeSha256": "74e367c858793c81cc980dcd96f25155fc91d0c5310ae8c0d6d4e044d384bb5f",
+          "text": "এই প্রচলিত নিয়মে বরের বর্ণের ক্রম কনের বর্ণের সমান বা তার উপরে হলে মিল ধরা হয়।"
+        },
+        {
+          "id": "provider.34d42625dd1fd005f0887bbf",
+          "context": "copy.defaultEnglish.vashyaBasis",
+          "start": 46340,
+          "end": 46386,
+          "source": "Compatibility of rashi-based Vashya classes.",
+          "sourceSha256": "2f2e25edd7478a6cda45fab1c09a7ae3caa54a162572b26a20285110e1cf74ee",
+          "rawNodeSha256": "97978c26502432d592febdd9c833c9b984e021b918c69b9f8488a10041164f30",
+          "text": "রাশি অনুযায়ী নির্ধারিত বশ্যের শ্রেণি দুটির মিল দেখা হয়।"
+        },
+        {
+          "id": "provider.4c0b3b19de28b85f0d07ed47",
+          "context": "copy.defaultEnglish.taraBasis",
+          "start": 46399,
+          "end": 46440,
+          "source": "9-Tara cycle from each birth nakshatra.",
+          "sourceSha256": "dc7bb46fdedb243a93db7207c9c15527248070e3da7a7defb24e939d21e31546",
+          "rawNodeSha256": "e02ecea329810d1c4a32931225bee4f6b0fc0889cc8643827eb28292949d3fab",
+          "text": "প্রত্যেকের জন্মনক্ষত্র থেকে 9 তারার চক্র ধরে গণনা করা হয়।"
+        },
+        {
+          "id": "provider.5e09a39961dbca46f26528ef",
+          "context": "copy.defaultEnglish.yoniBasis",
+          "start": 46453,
+          "end": 46490,
+          "source": "Nakshatra yoni animal relationship.",
+          "sourceSha256": "233203ba40a0968059782d1965135bf9ec9405b9545fb51c41da3fc5f68e8a06",
+          "rawNodeSha256": "9539e567b9c14b8ab7fafcc0e81f685a2351c162ca3d6b828bad665d23de7c7f",
+          "text": "জন্মনক্ষত্র অনুযায়ী নির্ধারিত যোনির প্রতীকী প্রাণী দুটির পারস্পরিক সম্পর্ক দেখা হয়।"
+        },
+        {
+          "id": "provider.65158cd1ef95d6951b221ecb",
+          "context": "copy.defaultEnglish.grahMaitriBasis",
+          "start": 46509,
+          "end": 46564,
+          "source": "Friendship, neutrality, or enmity of Moon sign lords.",
+          "sourceSha256": "7efe1710f8551ecf8309b79c667e8d26262272c1261de01a303e261b5bfbf724",
+          "rawNodeSha256": "6274943d577baa211e50383a2c8704f272d63257f79ef78af0508f248b2bf55d",
+          "text": "চন্দ্ররাশির অধিপতি গ্রহ দুটি পরস্পরের মিত্র, সম বা শত্রু কি না দেখা হয়।"
+        },
+        {
+          "id": "provider.f797e61406fa794893c8bc95",
+          "context": "copy.defaultEnglish.ganaBasis",
+          "start": 46577,
+          "end": 46622,
+          "source": "Traditional Deva, Manushya, Rakshasa table.",
+          "sourceSha256": "547487e811d68a2ac63b478ea93674f65fa5b2f65f831b57f4e5c98fefc94d11",
+          "rawNodeSha256": "b951ac27b8a5525787a8e55e7388a8febd93683e5d13671a1c323328ca4b143c",
+          "text": "প্রচলিত সারণি অনুযায়ী দেব, মনুষ্য ও রাক্ষস গণের মিল দেখা হয়।"
+        },
+        {
+          "id": "provider.e9a09e8645772b778543d4ad",
+          "context": "copy.defaultEnglish.bhakootBasis",
+          "start": 46638,
+          "end": 46705,
+          "source": "2-12, 5-9, and 6-8 relations are treated as caution combinations.",
+          "sourceSha256": "10251bea275f177fc7841e6fcf5c85a40b7887b0b69b24d1741235170efaf7c9",
+          "rawNodeSha256": "2799bde7487b4a9719c768d0fb2c70b997e5f2ed1dd0f87d33c5a33d534bb499",
+          "text": "এই নিয়মে 2-12, 5-9 ও 6-8 রাশিসম্বন্ধে সতর্কতার ইঙ্গিত ধরা হয়।"
+        },
+        {
+          "id": "provider.86dd46612aab6a1e622d3d98",
+          "context": "copy.defaultEnglish.nadiBasis",
+          "start": 46718,
+          "end": 46764,
+          "source": "Same Nadi scores 0; different Nadi scores 8.",
+          "sourceSha256": "a12e30bed71838b9264952dc00df93f11144d77b4cef00caaa369400903ac31c",
+          "rawNodeSha256": "ee615ba097b2d037a587e9539d7b20c937513c15722a6bb05b02a16e5f2ee530",
+          "text": "একই নাড়ী হলে 0, ভিন্ন নাড়ী হলে 8 গুণ পাওয়া যায়।"
+        },
+        {
+          "id": "provider.55d263bd0bd97b0959afb2eb",
+          "context": "copy.defaultEnglish.taraResult",
+          "start": 46846,
+          "end": 46952,
+          "source": "Bride-to-groom Tara distance {arg0}, groom-to-bride distance {arg1}; result {arg2}.",
+          "sourceSha256": "806faef79ecbc16cc3fa1158151be7e8147a21a6c43b41737e5daf3991cd6a40",
+          "rawNodeSha256": "046d074913ddb0a102b636afeafca39608ab69336c5d737f10814d6ffff099f9",
+          "text": "কনের জন্মনক্ষত্র থেকে বরের জন্মনক্ষত্র পর্যন্ত তারা গণনায় দূরত্ব {arg0}, বিপরীত দিকে {arg1}। ফল: {arg2}।"
+        },
+        {
+          "id": "provider.544abda0e3908e8ad4472f2a",
+          "context": "copy.defaultEnglish.grahRelation",
+          "start": 47010,
+          "end": 47062,
+          "source": "Rashi lord relation {arg0}; result {arg1}.",
+          "sourceSha256": "4e825f4e9ab7bdba741b3ee6732aa1ce3b58d78bb1b51aa1058cc857412b2acd",
+          "rawNodeSha256": "b283f84a5d51a16ad0093ad1276d4e08adf2d871030b3dbb61545839b7d7898e",
+          "text": "রাশির অধিপতি গ্রহ দুটির পারস্পরিক সম্পর্ক: {arg0}। ফল: {arg1}।"
+        },
+        {
+          "id": "provider.5f276289164ec6e1335f8214",
+          "context": "copy.defaultEnglish.bhakootResult",
+          "start": 47136,
+          "end": 47183,
+          "source": "Sign distance {arg0}/{arg1}; {arg2}",
+          "sourceSha256": "6a738b3658b81c654b06acd8e497b859ff54e22f3d0c4922a58c9f1edc4f65b3",
+          "rawNodeSha256": "4f5a02877084342fb00201fb33ba5e03cb34971a298369ae05ac13b49fb7e112",
+          "text": "দুই দিকে রাশির দূরত্ব {arg0}/{arg1}। {arg2}"
+        },
+        {
+          "id": "provider.4dc9477befc1c888c0a387e4",
+          "context": "copy.defaultEnglish.nadiResult",
+          "start": 47234,
+          "end": 47285,
+          "source": "{arg0}; {arg1}",
+          "sourceSha256": "debc460be728b1ab30fd66613f33d3262432ca309425c8f7fff45c452679bb58",
+          "rawNodeSha256": "91bb4ca0b6d4287813908fea8b8b9ec68a6e1d5edcc2c4c67d4be6f1daa7486b",
+          "text": "{arg0}। {arg1}"
+        },
+        {
+          "id": "provider.9c8a089a7e2762568e210611",
+          "context": "copy.defaultEnglish.nadiResult.arg0.true",
+          "start": 47244,
+          "end": 47255,
+          "source": "Same Nadi",
+          "sourceSha256": "aa7509cdec059153246f009a3f0d13e63003b677dde93943a0e19228b9074428",
+          "rawNodeSha256": "48350aa36dcc83d0431f1838b35521000444b47babc54ab48ad27c256dbb3cf8",
+          "text": "একই নাড়ী"
+        },
+        {
+          "id": "provider.535b0f9cf779bebb42a538af",
+          "context": "copy.defaultEnglish.nadiResult.arg0.false",
+          "start": 47258,
+          "end": 47274,
+          "source": "Different Nadi",
+          "sourceSha256": "bf3f48bf32c3186d0b4c4f2ba00801b3e4f4d3d0afca821659b398dfb0f37746",
+          "rawNodeSha256": "bd46cccec9f936af018fade9dda95e12f409dd12b30b03dc3eb6e9694b6d7d45",
+          "text": "ভিন্ন নাড়ী"
+        },
+        {
+          "id": "provider.b84d9c84feb4b4f17c70bfd2",
+          "context": "copy.defaultEnglish.varnaGood",
+          "start": 47302,
+          "end": 47329,
+          "source": "Varna rule is supportive.",
+          "sourceSha256": "d7e38474dc72a55b9faa8e49a39c58ff4572872ca0e5de6be7e4e0ab5b076a26",
+          "rawNodeSha256": "8f8fc54f49435cc0e793d85553914bf7b46fd617a434b01b3c314216b5c90f32",
+          "text": "বর্ণের নিয়ম অনুযায়ী মিলের অনুকূল ইঙ্গিত রয়েছে।"
+        },
+        {
+          "id": "provider.9daeb25a5375e1dee1cbcf7d",
+          "context": "copy.defaultEnglish.varnaConcern",
+          "start": 47345,
+          "end": 47376,
+          "source": "Varna rule indicates caution.",
+          "sourceSha256": "47263f43c986bd3d8b78802e9d5e224bf3492f3913e5de23e449b082bd4b4836",
+          "rawNodeSha256": "a8e34a440430fa23c3e3c5da4b8d01a8f6bd237e6f6ecda87c0dabb89ea27cd7",
+          "text": "বর্ণের নিয়মে সতর্কতার ইঙ্গিত রয়েছে।"
+        },
+        {
+          "id": "provider.c7b926d140dfb2d0be0dc7e3",
+          "context": "copy.defaultEnglish.vashyaGood",
+          "start": 47390,
+          "end": 47417,
+          "source": "Vashya class is the same.",
+          "sourceSha256": "824a39f6c884811f06cef842d23226a10aa814b880023b41f239b4fd4790b1ba",
+          "rawNodeSha256": "d9344ddb4d120d8005ec326da36a674a1ce2d6f757254d5d75b23f54df1d814a",
+          "text": "দুজনের বশ্যের শ্রেণি একই।"
+        },
+        {
+          "id": "provider.f41cc5a1c3387ed1b71a3b32",
+          "context": "copy.defaultEnglish.vashyaAverage",
+          "start": 47434,
+          "end": 47473,
+          "source": "Vashya class is partially compatible.",
+          "sourceSha256": "b5df5622ef0086173f290740b6023ff861d270f7328c618827a9c17816cbf00c",
+          "rawNodeSha256": "7a74262d4cc0a9c2e90cf7b10715d1cf18bdad8555be53b1c1b55bbc1e31ffae",
+          "text": "বশ্যের শ্রেণি দুটির মধ্যে আংশিক মিল রয়েছে।"
+        },
+        {
+          "id": "provider.65947d6b1d4db8624db92e73",
+          "context": "copy.defaultEnglish.taraGood",
+          "start": 47485,
+          "end": 47527,
+          "source": "Tara is supportive from both directions.",
+          "sourceSha256": "2347101d4ef3100058f6b87f27f0520d997147ec84af28b57ade80f420b29fa4",
+          "rawNodeSha256": "a84932ab7a24f22507c7869d38a3134e9fe1eb6af775513c6936d5206d4e59f0",
+          "text": "উভয় দিক থেকে তারা গণনার ফল অনুকূল।"
+        },
+        {
+          "id": "provider.de7228fc4bac92ff80e0711f",
+          "context": "copy.defaultEnglish.taraAverage",
+          "start": 47542,
+          "end": 47570,
+          "source": "Tara is partly supportive.",
+          "sourceSha256": "2856ae4086c5f35f287e29de3e6e5ce2df73b6da090cecb5522f7db55b210320",
+          "rawNodeSha256": "53d7d219fa703386a0520f3c1243358f117b578048e4883c82533dd71febe2fd",
+          "text": "তারা গণনার ফল আংশিক অনুকূল।"
+        },
+        {
+          "id": "provider.822c039be60f5e732e8c1606",
+          "context": "copy.defaultEnglish.taraConcern",
+          "start": 47585,
+          "end": 47612,
+          "source": "Tara signal needs review.",
+          "sourceSha256": "f44ca95b5bb709b22ba152aa101027760cd40f7adb8352433e57d212a8dcd8f4",
+          "rawNodeSha256": "45a839e8dd36b4943703b782e5f45806692c08ec47ef14d045a49a263e78fa6c",
+          "text": "তারা গণনার ফল আরও খতিয়ে দেখা দরকার।"
+        },
+        {
+          "id": "provider.2209e27d67ef82b154b1faac",
+          "context": "copy.defaultEnglish.yoniGood",
+          "start": 47624,
+          "end": 47653,
+          "source": "Yoni compatibility is good.",
+          "sourceSha256": "9889ab49ee81a338eae02ca60df6f1c130c7ab05397cc2e7d25a6275c2c33459",
+          "rawNodeSha256": "2d93b60ce3854cc7b429a91fd099267180366edf77331af5628a51ac6dead119",
+          "text": "যোনির মিল ভালো।"
+        },
+        {
+          "id": "provider.e452b0be4be36be31212303e",
+          "context": "copy.defaultEnglish.yoniAverage",
+          "start": 47668,
+          "end": 47700,
+          "source": "Yoni compatibility is average.",
+          "sourceSha256": "2ea60a7e0a79e54b6a1c08d4f7b2097296dd445f30b57a5f53c4b1e0fa6a54d9",
+          "rawNodeSha256": "c5b9afa87a5a19aa1e6bd9d6c81d522593723907ca5879ac038a2a00d6869a04",
+          "text": "যোনির মিল মাঝারি।"
+        },
+        {
+          "id": "provider.1f61b6e4e093c7b5992d99b0",
+          "context": "copy.defaultEnglish.yoniConcern",
+          "start": 47715,
+          "end": 47743,
+          "source": "Yoni signal needs caution.",
+          "sourceSha256": "3feb98e06ee6bdac900db2cdbdd711564e99bb278e2373095db20b622404c09a",
+          "rawNodeSha256": "32f1279c65091570650c29c605b2dfbbab9bc204ec6d81d705553e982511df84",
+          "text": "যোনির মিলে সতর্কতার ইঙ্গিত রয়েছে।"
+        },
+        {
+          "id": "provider.9d98d8f93f87068ed3397399",
+          "context": "copy.defaultEnglish.grahGood",
+          "start": 47755,
+          "end": 47784,
+          "source": "Graha Maitri is supportive.",
+          "sourceSha256": "e79012f2db45bd036612c8a39171aec03e0ade3eeb25a6407f391f6eb60cad5a",
+          "rawNodeSha256": "a586672249c339c6e5dae281b85d2aae4653f708e13febc648677f65d84d104d",
+          "text": "গ্রহমৈত্রীর ফল অনুকূল।"
+        },
+        {
+          "id": "provider.310045480dd684f294432d2d",
+          "context": "copy.defaultEnglish.grahAverage",
+          "start": 47799,
+          "end": 47825,
+          "source": "Graha Maitri is average.",
+          "sourceSha256": "a8df897823e4cc20e67c0c5ad85f26ef449046fe6f7ec8894e4672815b98bdec",
+          "rawNodeSha256": "7ac3d683278103c8e0ef8c63f3cc9bbe9f2ea33f0c360fd3ddc8ef33c28e754a",
+          "text": "গ্রহমৈত্রীর ফল মাঝারি।"
+        },
+        {
+          "id": "provider.007602d14b5c2e23f6326f7f",
+          "context": "copy.defaultEnglish.grahConcern",
+          "start": 47840,
+          "end": 47869,
+          "source": "Graha Maitri shows tension.",
+          "sourceSha256": "ab6f5216d1ebcbd1b119df77a87889e1cd9ca6eaf96d259f4ce4db8aa0aff993",
+          "rawNodeSha256": "4b57d9863581e9f498b22b35cb92bd3c2b7f20cde8aa26a6501f3e19e8442fc3",
+          "text": "গ্রহমৈত্রীর বিচারে টানাপোড়েনের ইঙ্গিত রয়েছে।"
+        },
+        {
+          "id": "provider.5a8a5088bb2393ddec067072",
+          "context": "copy.defaultEnglish.ganaGood",
+          "start": 47881,
+          "end": 47910,
+          "source": "Gana compatibility is good.",
+          "sourceSha256": "588f5eaed19a645424a8a5f37ee9203dd4d3a93169e36c7e8dd2b18559ac5be5",
+          "rawNodeSha256": "8a36b191b38cfaa036ee7d208daed5c1f9ff5880dfe104a006234a7970640a76",
+          "text": "গণের মিল ভালো।"
+        },
+        {
+          "id": "provider.7251fffda8f35ef5885a2473",
+          "context": "copy.defaultEnglish.ganaAverage",
+          "start": 47925,
+          "end": 47957,
+          "source": "Gana compatibility is average.",
+          "sourceSha256": "0fdb996ebff3c9452ffdafe476706e3b068ebb04db7d5ecc71537af38ff8ac3d",
+          "rawNodeSha256": "34d20765e8bc8041d084d42b87f9ed6d43e95ff8126e86dad5fa589f7b90d22c",
+          "text": "গণের মিল মাঝারি।"
+        },
+        {
+          "id": "provider.1369ee8a3dfd2bc9490726df",
+          "context": "copy.defaultEnglish.ganaConcern",
+          "start": 47972,
+          "end": 47999,
+          "source": "Gana needs deeper review.",
+          "sourceSha256": "b095bd7012e2edc5eab3c48cbc89c1aedd521fc7f3406db307ca7073a352e84f",
+          "rawNodeSha256": "8e17c1e759ee6ff515098921d33ad12671fc67e69d6e544727a2256cd029928a",
+          "text": "গণের মিল আরও বিশদে দেখা দরকার।"
+        },
+        {
+          "id": "provider.e578b9b51a01f5e8fccea8a5",
+          "context": "copy.defaultEnglish.bhakootGood",
+          "start": 48014,
+          "end": 48048,
+          "source": "No Bhakoot concern is indicated.",
+          "sourceSha256": "666e48db4eb49200c4d5b2da6ae14de0eaba71c4e355d03489d02a0d06688152",
+          "rawNodeSha256": "75145212ee5fb55585c080858774e67da73cbcd851a285249fe42cb6ea260696",
+          "text": "ভকূটের বিচারে উদ্বেগের ইঙ্গিত নেই।"
+        },
+        {
+          "id": "provider.b917f7fd1471c08d709d358c",
+          "context": "copy.defaultEnglish.bhakootConcern",
+          "start": 48066,
+          "end": 48099,
+          "source": "Bhakoot relation needs caution.",
+          "sourceSha256": "9a55b706ea0d0736f0e5d7d8c9aa4f19e2d697242701a05ab8f93ca2b3e293be",
+          "rawNodeSha256": "9bd50f264731961f0c703084354d4ab5ca3bfd78891bb210b217896fe9069caa",
+          "text": "ভকূটের মিলে সতর্কতা প্রয়োজন।"
+        },
+        {
+          "id": "provider.0b0fec47609c1553e89a7517",
+          "context": "copy.defaultEnglish.nadiGood",
+          "start": 48111,
+          "end": 48140,
+          "source": "Different Nadi, full score.",
+          "sourceSha256": "03753a710dee9b89027d9dc59b0e4c5358fac4e94fcece577598ede31ff30895",
+          "rawNodeSha256": "53dd52b1609022f33db5ef6acd6b876ea1618cee74fdc54860d9ed62b47a4908",
+          "text": "নাড়ী ভিন্ন হওয়ায় পূর্ণ গুণ পাওয়া গেছে।"
+        },
+        {
+          "id": "provider.fd986afa2fcba1ae7f032d5c",
+          "context": "copy.defaultEnglish.nadiConcern",
+          "start": 48155,
+          "end": 48192,
+          "source": "Same Nadi, deeper review is needed.",
+          "sourceSha256": "0501db3ddfe4e6b0a83a9d8419dc7d1ff4bc10ac834b4ae9ef66d2f13da728d3",
+          "rawNodeSha256": "1da869b3f732280f34edfeaa21a0ecf42b4ca48a362cc3a319996b6cc98ce230",
+          "text": "নাড়ী একই হওয়ায় আরও বিশদ পর্যালোচনা প্রয়োজন।"
+        },
+        {
+          "id": "provider.00bf3898c6d0a41d304bb63a",
+          "context": "copy.defaultEnglish.good",
+          "start": 48204,
+          "end": 48210,
+          "source": "Good",
+          "sourceSha256": "c939327ca16dcf97ca32521d8b834bf1de16573d21deda3bb2a337cf403787a6",
+          "rawNodeSha256": "4d4b765f6d4e129d5179d2aa7d3dbecd37c5b739a6b1720113e299c49aa6ad9d",
+          "text": "ভালো"
+        },
+        {
+          "id": "provider.2610916c934a073458390897",
+          "context": "copy.defaultEnglish.average",
+          "start": 48221,
+          "end": 48230,
+          "source": "Average",
+          "sourceSha256": "b38ae2c5b84529e8027b43a69c8ce9426a3cb081dae97b77bdcd2fdc5a9df742",
+          "rawNodeSha256": "ccbc50869b6f94862db7497fa6bbd632a9ec40787b375831877dd67a8ad18b6c",
+          "text": "মাঝারি"
+        },
+        {
+          "id": "provider.d8b23c845b7557785f16102d",
+          "context": "copy.defaultEnglish.concern",
+          "start": 48241,
+          "end": 48250,
+          "source": "Concern",
+          "sourceSha256": "bead1be3fa973b5005fb88838bd033f21160dbc6a13d004bd3f500de517a99a9",
+          "rawNodeSha256": "f3876de4fe784a1f1e47bd8d39ff05de3b733b770e188144f9f570f229691882",
+          "text": "সতর্কতা প্রয়োজন"
+        },
+        {
+          "id": "provider.0d8450c07bb63cd2d1efba65",
+          "context": "copy.defaultEnglish.review",
+          "start": 48260,
+          "end": 48268,
+          "source": "Review",
+          "sourceSha256": "aff0766a5290e117b8433c351bae7b7b23bed682b2369bd822d88a647cc58512",
+          "rawNodeSha256": "552e425de43e12fc97c2b0ca14848411831b4f0018b5f3b3437403c4e4172ef2",
+          "text": "পর্যালোচনা প্রয়োজন"
+        },
+        {
+          "id": "provider.de28a140e060f35409aa2710",
+          "context": "copy.defaultEnglish.none",
+          "start": 48276,
+          "end": 48282,
+          "source": "None",
+          "sourceSha256": "dc937b59892604f5a86ac96936cd7ff09e25f18ae6b758e8014a24c7fa039e91",
+          "rawNodeSha256": "f2953d2931e36d0c55640f51865f8394ebe52194765d04e521017232558f871c",
+          "text": "নেই"
+        },
+        {
+          "id": "provider.d6bad96bc5d4bcb7f67cd085",
+          "context": "copy.defaultEnglish.mild",
+          "start": 48290,
+          "end": 48296,
+          "source": "Mild",
+          "sourceSha256": "329d81722740efdd0d33a5f122e491d8627614d5dc3a2b5838dffe697d964cb9",
+          "rawNodeSha256": "6228f5b149f7382b3ca61759cc8ff0244bea1eb065bd97d12aa116d032679020",
+          "text": "মৃদু"
+        },
+        {
+          "id": "provider.e59515713b5d9ac34f9002f4",
+          "context": "copy.defaultEnglish.moderate",
+          "start": 48308,
+          "end": 48318,
+          "source": "Moderate",
+          "sourceSha256": "5c42afc7a23018d32dcff346792b575bcdf63be118b98a61084b1afac32b93e9",
+          "rawNodeSha256": "3f41c1ae844ef149ba9cbd44d786760fd00ae1ae492e4f583008af4e5bf64029",
+          "text": "মাঝারি"
+        },
+        {
+          "id": "provider.4bed047559b54eb1cf9ba47e",
+          "context": "copy.defaultEnglish.strong",
+          "start": 48328,
+          "end": 48336,
+          "source": "Strong",
+          "sourceSha256": "30a04fdcb6bb10b03f55db14e88d7c1f5bcc9129d511e9b6b7dadd49bcb1a755",
+          "rawNodeSha256": "f82927a01d4c5e45113cc1949a3c15018b2f982305c99683a69ceea1715f9e79",
+          "text": "প্রবল"
+        },
+        {
+          "id": "provider.c2369bb436e03f6fda17757a",
+          "context": "copy.defaultEnglish.notAvailable",
+          "start": 48352,
+          "end": 48367,
+          "source": "Not available",
+          "sourceSha256": "67a926f7008e2b0e7f2b3f7a4b37597834830110be1d51138f425d6f3449bc09",
+          "rawNodeSha256": "60922503e2e8ab10d621c8feb13dd08427deefa61d22628eaff32c73813335f9",
+          "text": "তথ্য পাওয়া যায়নি"
+        },
+        {
+          "id": "provider.9b67ee5193863f19ea47eb16",
+          "context": "copy.defaultEnglish.notEnoughManglik",
+          "start": 48387,
+          "end": 48423,
+          "source": "Mars house data is not sufficient.",
+          "sourceSha256": "959f6b057066e3019838e1b09479dab1bcf6c10987b50e843a4231d9faf67aaa",
+          "rawNodeSha256": "b0287510755cbf5724b7d0c632c2700e639dbcd3de05521147c2fc0df38772fb",
+          "text": "মঙ্গল কোন ভাবে রয়েছে, সে সম্পর্কে যথেষ্ট তথ্য নেই।"
+        },
+        {
+          "id": "provider.8ec3fe5e3b18a1ddf624c1bf",
+          "context": "copy.defaultEnglish.insufficient",
+          "start": 48439,
+          "end": 48488,
+          "source": "Required nakshatra/rashi data is not available.",
+          "sourceSha256": "5be9918803334acce21159a91bcf2ac62c27487ed12aacde78718eb1bbbc2791",
+          "rawNodeSha256": "3f0ad3753e4a6e823f29190af0e080f765bbc53f1867d764562e1bd62dedc05f",
+          "text": "প্রয়োজনীয় নক্ষত্র বা রাশির তথ্য পাওয়া যায়নি।"
+        },
+        {
+          "id": "provider.390493e54a36ace093c9681f",
+          "context": "copy.defaultEnglish.nakshatraRequired",
+          "start": 48509,
+          "end": 48560,
+          "source": "Both birth nakshatras are required for Ashtakoot.",
+          "sourceSha256": "75fa29834a0fc2c7623d932cd46f82d006d0d36cd5d22bdce5a8284ef7a38050",
+          "rawNodeSha256": "a55a0c7ee0f5e1a67ca3927480b25416ed2f483d78a79e9422cc150a46cadec1",
+          "text": "অষ্টকূট গণনার জন্য দুজনেরই জন্মনক্ষত্র জানা দরকার।"
+        },
+        {
+          "id": "provider.bb4cdc1550350fc5b3290cee",
+          "context": "copy.defaultEnglish.manglikBalanced",
+          "start": 48583,
+          "end": 48623,
+          "source": "Manglik levels look balanced or close.",
+          "sourceSha256": "28c5e054fcca2b3f541a67cf05f0857544498b689f3fdedb69f2bf6b10f77301",
+          "rawNodeSha256": "3893236af56470bf3bee661dcd0af9c9fa5cb07fcb951d04077e1915c0c18ff0",
+          "text": "মাঙ্গলিক নির্দেশকের মাত্রা দুজনের ক্ষেত্রে সমান বা কাছাকাছি বলে দেখা যাচ্ছে।"
+        },
+        {
+          "id": "provider.d6140d9def6fc5e3d564908a",
+          "context": "copy.defaultEnglish.manglikNoStrongSignal",
+          "start": 48648,
+          "end": 48736,
+          "source": "Strong Manglik indication is not visible from available Lagna, Moon, and Venus checks.",
+          "sourceSha256": "ef5c385b989aec6958f2ca19cc00c0d7d27e636c23d8ef6dee7b3dd11df090b6",
+          "rawNodeSha256": "26bb6fa175f878d1228266fa2b78e7c48d3b8e98628a3faa8293cc2769c1f99f",
+          "text": "লগ্ন, চন্দ্র ও শুক্র থেকে মঙ্গলের অবস্থান সম্পর্কে যতটুকু তথ্য পাওয়া গেছে, তাতে প্রবল মাঙ্গলিক ইঙ্গিত দেখা যায় না।"
+        },
+        {
+          "id": "provider.bd655c573743a31146f195ae",
+          "context": "copy.defaultEnglish.manglikReview",
+          "start": 48753,
+          "end": 48800,
+          "source": "Manglik levels differ; review the full chart.",
+          "sourceSha256": "8492311aa81a926fa07610fb217627a98136f7484a04254103d05d1672063e78",
+          "rawNodeSha256": "4b08d70647db91d2d09d0e7f864c2c7a64a772d0b8d0b3ef7f879dc42a205dfa",
+          "text": "মাঙ্গলিক নির্দেশকের মাত্রা দুজনের ক্ষেত্রে আলাদা। পূর্ণ জন্মছক পর্যালোচনা করুন।"
+        },
+        {
+          "id": "provider.254f74e7084e17732f969b20",
+          "context": "copy.defaultEnglish.manglikBasis",
+          "start": 48836,
+          "end": 48908,
+          "source": "Mars house signals: {arg0}. Sensitive houses are 1, 2, 4, 7, 8, 12.",
+          "sourceSha256": "9c3055182266fe353b3e60bbd850e30fbb58c4d96bc978f2ad0f383e9af3bf90",
+          "rawNodeSha256": "5bad260cdb50998c8891543b34686db4a57be864b908eb921832f9d8c7f08cf3",
+          "text": "মঙ্গল যে ভাবগুলিতে গণনা করা হয়েছে: {arg0}। এই নিয়মে সংবেদনশীল ভাবগুলি হল 1, 2, 4, 7, 8, 12।"
+        },
+        {
+          "id": "provider.65a3bdeaff08c0559bd90bb5",
+          "context": "copy.defaultEnglish.strengthGuna",
+          "start": 48928,
+          "end": 48972,
+          "source": "Total Guna score is in a supportive range.",
+          "sourceSha256": "d73ed3c5258aa613fbdb084c9cb1f9320389f115cfa9600d757d9c88643856f9",
+          "rawNodeSha256": "17eb4bedfd835ffd23fda7c01a82296737dba6b12c9c85d8081ae65d6f393870",
+          "text": "মোট গুণের ফল অনুকূল সীমার মধ্যে রয়েছে।"
+        },
+        {
+          "id": "provider.fbd3c022293319fbb932d7fb",
+          "context": "copy.defaultEnglish.strengthTara",
+          "start": 48988,
+          "end": 49030,
+          "source": "Tara supports timing and mutual support.",
+          "sourceSha256": "92ea39771a308be61f6ba3a5ecd6ebd4c31fdb60ab4dbf91e9f57f635240655b",
+          "rawNodeSha256": "32417db22011eeb7491155cd1d2fcbefbe298654f023072bdfb2858cd193da47",
+          "text": "তারা গণনায় সময়ের মিল ও পারস্পরিক সহযোগিতার অনুকূল ইঙ্গিত রয়েছে।"
+        },
+        {
+          "id": "provider.a647344e8bb87c01aa23311a",
+          "context": "copy.defaultEnglish.strengthGrah",
+          "start": 49046,
+          "end": 49084,
+          "source": "Graha Maitri supports mental tuning.",
+          "sourceSha256": "4c21bf146e5d041205ce16e595151b3db19121f5284e2d7ebc23fcdf893f4dfd",
+          "rawNodeSha256": "6596fd7ed2fa93162e733b36e58ea3e8848e9fc31204348d146e0c304a1f611e",
+          "text": "গ্রহমৈত্রীর বিচারে মানসিক বোঝাপড়ার অনুকূল ইঙ্গিত রয়েছে।"
+        },
+        {
+          "id": "provider.227282a52260d222f41a60bd",
+          "context": "copy.defaultEnglish.strengthYoni",
+          "start": 49100,
+          "end": 49130,
+          "source": "Yoni match supports comfort.",
+          "sourceSha256": "8dc695630b6ed36af0deeab2bad7b7fe0fe93210c3c6eaa62a2470b8b5005226",
+          "rawNodeSha256": "846c7d947307faf3305cd7b75a5a01b8487e407124a19fe393e1e7fc283dc5af",
+          "text": "যোনির মিলে একসঙ্গে স্বচ্ছন্দ থাকার অনুকূল ইঙ্গিত রয়েছে।"
+        },
+        {
+          "id": "provider.34157bed7bc820c402fb4826",
+          "context": "copy.defaultEnglish.strengthCommunication",
+          "start": 49155,
+          "end": 49204,
+          "source": "Clear communication can become a main strength.",
+          "sourceSha256": "052fc33b3c5ad2c2ece26661540b72710fdf4c41a02cdf7f554022b532590f3f",
+          "rawNodeSha256": "f486efc998010c2f097e9f1511f07d37bedf5ce94d18ee2b6055120c0d0dd102",
+          "text": "স্পষ্টভাবে কথা বলা সম্পর্কের অন্যতম শক্তি হয়ে উঠতে পারে।"
+        },
+        {
+          "id": "provider.9265135e389a41d2cc657527",
+          "context": "copy.defaultEnglish.strengthManglik",
+          "start": 49223,
+          "end": 49253,
+          "source": "Manglik levels are balanced.",
+          "sourceSha256": "a81ff04a9aa1a59ddb09cf8ac7adbd0509f6f593a54fe42e51dc904956e49572",
+          "rawNodeSha256": "62f262f43edcf7afe9451d14ae47c2848d62dfbd479d5f83b44092b482f3ff9a",
+          "text": "মাঙ্গলিক নির্দেশকের মাত্রা দুজনের ক্ষেত্রে ভারসাম্যপূর্ণ।"
+        },
+        {
+          "id": "provider.c20100cb09c694084762faa3",
+          "context": "copy.defaultEnglish.concernGunaLow",
+          "start": 49275,
+          "end": 49330,
+          "source": "Total guna is below 18; detailed review is important.",
+          "sourceSha256": "9caf0b5c3987b19f5d22a15e38f837e2dd8e03f239598c3a0a86880cb62e9c6a",
+          "rawNodeSha256": "3e11269b98ef4d4852c45ac89a1b231c9dc9fbbcbb3ca924b31fec68071af9b2",
+          "text": "মোট গুণ 18-এর কম। বিশদ পর্যালোচনা গুরুত্বপূর্ণ।"
+        },
+        {
+          "id": "provider.5e5418a0bf5fa3426b5b2841",
+          "context": "copy.defaultEnglish.concernGunaAverage",
+          "start": 49352,
+          "end": 49410,
+          "source": "Total guna is average; caution and communication matter.",
+          "sourceSha256": "02d7a5da642d4f0eb36dd1c271130c2a9a63b16148045dbf5772d6ba2da65218",
+          "rawNodeSha256": "11ff441b229c1197ebdca6f2b5e6c9836dafa3313f08f0f0f29f085292d9da73",
+          "text": "মোট গুণ মাঝারি। সতর্ক থাকা ও নিজেদের মধ্যে কথা বলা গুরুত্বপূর্ণ।"
+        },
+        {
+          "id": "provider.9e7cc571e58df50cee30b34c",
+          "context": "copy.defaultEnglish.concernNadi",
+          "start": 49425,
+          "end": 49455,
+          "source": "Nadi dosh signal is present.",
+          "sourceSha256": "473c4d839ee0cc51d40126cf372e4db9627a4a803cbb6da1e3001f643833ad6e",
+          "rawNodeSha256": "359bacdf1b1682fcbc0c8d4484036da4108d882969f6fffae58bec41868bd2b3",
+          "text": "নাড়ীদোষের ইঙ্গিত রয়েছে।"
+        },
+        {
+          "id": "provider.778312a3f7739b70cbe330e5",
+          "context": "copy.defaultEnglish.concernBhakoot",
+          "start": 49473,
+          "end": 49506,
+          "source": "Bhakoot relation needs caution.",
+          "sourceSha256": "9a55b706ea0d0736f0e5d7d8c9aa4f19e2d697242701a05ab8f93ca2b3e293be",
+          "rawNodeSha256": "9bd50f264731961f0c703084354d4ab5ca3bfd78891bb210b217896fe9069caa",
+          "text": "ভকূটের মিলে সতর্কতা প্রয়োজন।"
+        },
+        {
+          "id": "provider.b0217cbf3aa40ee4437b993f",
+          "context": "copy.defaultEnglish.concernManglik",
+          "start": 49524,
+          "end": 49548,
+          "source": "Manglik levels differ.",
+          "sourceSha256": "1e239d4b3a2e89e8eecc2f1b7ed1240ce7ccdf29b4cf8394a953cffbbffd2601",
+          "rawNodeSha256": "ab3effcb50364e8d3f35b9189b86c90777edb38588039e0dbd19366c22e9a0a2",
+          "text": "মাঙ্গলিক নির্দেশকের মাত্রা দুজনের ক্ষেত্রে আলাদা।"
+        },
+        {
+          "id": "provider.4c6e77da08ec58804f4987cd",
+          "context": "copy.defaultEnglish.concernNoGuarantee",
+          "start": 49570,
+          "end": 49626,
+          "source": "This is guidance, not a guarantee of marriage outcome.",
+          "sourceSha256": "196e43c0ca0839db297e0dbd538470fe7a4c7ba0d13c16218669308f286f8cfa",
+          "rawNodeSha256": "f3079380ed47caf071033bef7aed8e0aa993a4f4b3073f12e0a839dfbfb9936f",
+          "text": "এটি আলোচনার জন্য দিকনির্দেশ। বিবাহের পরিণতি সম্পর্কে কোনো নিশ্চয়তা দেয় না।"
+        },
+        {
+          "id": "provider.dd9c0458f5200b946d2c0d03",
+          "context": "copy.defaultEnglish.guidanceTalk",
+          "start": 49646,
+          "end": 49724,
+          "source": "Discuss expectations, career, finances, and family responsibilities clearly.",
+          "sourceSha256": "48f0f90cb2d773c7d029850a59d03b412c2021390bd181d71f18ad6b833122be",
+          "rawNodeSha256": "140714c09efbe3e94a422b4a01decbcf3bacd4587c39d78c23eaea55d08acfce",
+          "text": "প্রত্যাশা, পেশা, আর্থিক বিষয় ও পারিবারিক দায়িত্ব নিয়ে পরস্পরের সঙ্গে স্পষ্টভাবে কথা বলুন।"
+        },
+        {
+          "id": "provider.ee1e4b9fe42d66926408e872",
+          "context": "copy.defaultEnglish.guidanceFamily",
+          "start": 49742,
+          "end": 49809,
+          "source": "Understand family culture and lifestyle differences respectfully.",
+          "sourceSha256": "496b375c201df0f1dfdfbed57ce292e9a457d35348450dfadbda9196855bcb1d",
+          "rawNodeSha256": "42ba55289184f8c58cdabfbef3929b252db9fc437bee4ab796f7f170495ae5ec",
+          "text": "পারিবারিক সংস্কৃতি ও জীবনযাত্রার পার্থক্যগুলি পরস্পরের প্রতি সম্মান রেখে বোঝার চেষ্টা করুন।"
+        },
+        {
+          "id": "provider.e3052cbd8ac00ee5edf43726",
+          "context": "copy.defaultEnglish.guidanceTiming",
+          "start": 49827,
+          "end": 49882,
+          "source": "Combine dasha, transits, and practical circumstances.",
+          "sourceSha256": "3b5db45e1ca1d16c19939ae3aed6bcfe9531ad6540501f2c97c43e9c77e84f0e",
+          "rawNodeSha256": "0e47a88b098f596c76cca7770422036a14aeecb1b8a185d7da523266a0ff5c3b",
+          "text": "দশা ও গোচরের সঙ্গে নিজেদের বাস্তব পরিস্থিতিও বিবেচনা করুন।"
+        },
+        {
+          "id": "provider.ad2fe7928d2266b71fda2aba",
+          "context": "copy.defaultEnglish.guidanceConsult",
+          "start": 49901,
+          "end": 49977,
+          "source": "Before final decisions, review the full chart with a qualified astrologer.",
+          "sourceSha256": "7193b33f7c1b01d68bf94c9829b2dac92da619b4484ac182c83f7b1afb7c4dde",
+          "rawNodeSha256": "147c8ecf390cf27c856b9bc29b715271ca4d3602f06ef28d9030a6588b34ddad",
+          "text": "চূড়ান্ত সিদ্ধান্তের আগে একজন যোগ্য জ্যোতিষীর সঙ্গে পূর্ণ জন্মছক পর্যালোচনা করুন।"
+        },
+        {
+          "id": "provider.fd70ca5b6d1ec1e18907b677",
+          "context": "copy.defaultEnglish.moonLine",
+          "start": 50040,
+          "end": 50134,
+          "source": "{arg0} and {arg1} Moon signs show a {arg2} relationship.",
+          "sourceSha256": "5777eb546ba899d9a9768f4ac44197f5a9c9d804fe6cf0793ec6fbe51f8df8c2",
+          "rawNodeSha256": "9692f7805a835249c28a1a041d9378cc84d7291fb4d68c840e9b835d1540f727",
+          "text": "{arg0} ও {arg1} চন্দ্ররাশির পারস্পরিক সম্পর্ক {arg2} বলে দেখা যাচ্ছে।",
+          "termSlots": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "provider.cd407012379398c29d28c58d",
+          "context": "copy.defaultEnglish.moonLine.arg2.true",
+          "start": 50088,
+          "end": 50100,
+          "source": "supportive",
+          "sourceSha256": "edd48285d153fc4f0fc57347520eb32a291d69e980b16c52773e64c7ce87a439",
+          "rawNodeSha256": "6d5a4ef9e87a72960cd3397d4c54363ee7a9f3e631b258c6c246373d90ee5c5d",
+          "text": "অনুকূল"
+        },
+        {
+          "id": "provider.1ae6ab1ffbe405f34ca0ab97",
+          "context": "copy.defaultEnglish.moonLine.arg2.false",
+          "start": 50103,
+          "end": 50118,
+          "source": "review-worthy",
+          "sourceSha256": "547fd6adf81222f32e98f59b107ca340be0e1851480779dcb0899dff9b96b1eb",
+          "rawNodeSha256": "130c38c1d09f7ab9b427ced182318bdadf0f133060511b10bbd48abbe1721905",
+          "text": "আরও পর্যালোচনার যোগ্য"
+        },
+        {
+          "id": "provider.9d48ea0bb9d398a092fe23f5",
+          "context": "copy.defaultEnglish.nakshatraLine",
+          "start": 50192,
+          "end": 50343,
+          "source": "{arg0} and {arg1} nakshatras are {arg2}",
+          "sourceSha256": "d576564697522bdb8046d0470bfeb27e92a918fa15bb5c4660ab903adf657f36",
+          "rawNodeSha256": "31265c80668d8c1372e08a8dac10b03413f6212676f6480483a91df7b69efab3",
+          "text": "{arg0} ও {arg1} নক্ষত্র দুটি {arg2}",
+          "termSlots": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "provider.336b8f99d41b955cffa66cb5",
+          "context": "copy.defaultEnglish.nakshatraLine.arg2.true",
+          "start": 50231,
+          "end": 50282,
+          "source": "the same; pay special attention to Nadi and Tara.",
+          "sourceSha256": "4d1fdac95367a4a2870597879e3be24bd76e18591a6830914074123346345dbd",
+          "rawNodeSha256": "111ca089ec2f3698f086035bf6d51675959619090dea907ca42516ab56c9f8d5",
+          "text": "একই। নাড়ী ও তারার মিলে বিশেষ নজর দিন।"
+        },
+        {
+          "id": "provider.35c3e079c89c66623d1e3595",
+          "context": "copy.defaultEnglish.nakshatraLine.arg2.false",
+          "start": 50285,
+          "end": 50341,
+          "source": "different; review balance through the Ashtakoot score.",
+          "sourceSha256": "59b5628154baaca12b8970d46111ac285ab9f5cbc023128101a903363723ef38",
+          "rawNodeSha256": "f65832ed7eba6b00b71a84e7669a55b9628eab770234265e39e29950d4c1077e",
+          "text": "আলাদা। অষ্টকূটের গুণ দেখে সামগ্রিক মিল পর্যালোচনা করুন।"
+        },
+        {
+          "id": "provider.39030a9d13405bb75e0cbef9",
+          "context": "copy.defaultEnglish.insufficientMoon",
+          "start": 50367,
+          "end": 50402,
+          "source": "Moon sign data is not sufficient.",
+          "sourceSha256": "fd3648cc30018846a101bf4e3b9df4c89950534543d93d9b47a3930066dfcb34",
+          "rawNodeSha256": "5dea7db37c05018d2964a585484774c211c0d0595ececdd4e5bc5f1de1312dfd",
+          "text": "চন্দ্ররাশি সম্পর্কে যথেষ্ট তথ্য নেই।"
+        },
+        {
+          "id": "provider.161017b47d6170e7609667b3",
+          "context": "copy.defaultEnglish.insufficientNakshatra",
+          "start": 50427,
+          "end": 50462,
+          "source": "Nakshatra data is not sufficient.",
+          "sourceSha256": "9290fcf8a7e24fa87de9c67e629db2702a55c681aabe9d3eb8f4cd1eaac01fe1",
+          "rawNodeSha256": "cf8c4ca5162fdc7b5dab64f462fc8cd4ec69da741529bb3f3f099ca59ff39400",
+          "text": "নক্ষত্র সম্পর্কে যথেষ্ট তথ্য নেই।"
+        },
+        {
+          "id": "provider.f109be655549ada86441331e",
+          "context": "copy.defaultEnglish.verdictStrong",
+          "start": 50483,
+          "end": 50512,
+          "source": "Strong matching indicators.",
+          "sourceSha256": "92b6b7bad0073f3644c796a75a1d4b63bf44118092bf63784802b451b47c9f07",
+          "rawNodeSha256": "6b89652b029e18db78c47c3716eca15cfdd3ec9fc1ddbe5a145d84c083d9f301",
+          "text": "মিলের জোরালো ইঙ্গিত রয়েছে।"
+        },
+        {
+          "id": "provider.0057a16b9386f3da8eec7310",
+          "context": "copy.defaultEnglish.verdictGood",
+          "start": 50527,
+          "end": 50582,
+          "source": "Good match, with practical readiness still important.",
+          "sourceSha256": "ae4c1c339c0f898adde0ee25ad930524a86b3d8763260a17592c125f1e523dda",
+          "rawNodeSha256": "c878c3563bdf7ee94df19f95b6221471ea78b6d2bc4219da8df9d5723ff98154",
+          "text": "মিল ভালো। বাস্তব জীবনের প্রস্তুতিও গুরুত্বপূর্ণ।"
+        },
+        {
+          "id": "provider.1f25d14a7fae3d2e6f77f87a",
+          "context": "copy.defaultEnglish.verdictAverage",
+          "start": 50600,
+          "end": 50647,
+          "source": "Average or workable match; caution is useful.",
+          "sourceSha256": "c723c2ecea129ed19c3818a9d83b1d9b1814809fc6a6eac4ec35e63f836fd3aa",
+          "rawNodeSha256": "7d2417aadd1fed83eddda662f29d4c7fcebdfdee588ffd6792f1919c14c41154",
+          "text": "মিল মাঝারি, তবে সম্পর্কটি কার্যকর হতে পারে। সতর্ক থাকা উপকারী।"
+        },
+        {
+          "id": "provider.c7faa65c926219621f044e96",
+          "context": "copy.defaultEnglish.verdictReview",
+          "start": 50664,
+          "end": 50697,
+          "source": "Detailed review is recommended.",
+          "sourceSha256": "8cd8c25a042a39c95f23aa0216414cea9336779a5d021bf38f9299af909941db",
+          "rawNodeSha256": "4e50c5abca264fab72004db1f55196d3a320c2f5d1d0fc0fcc550972c79f2829",
+          "text": "বিশদে পর্যালোচনা করার পরামর্শ দেওয়া হচ্ছে।"
+        },
+        {
+          "id": "provider.b47c3fedafaba2ca0202bdef",
+          "context": "copy.defaultEnglish.calculationBasisNote",
+          "start": 50725,
+          "end": 50867,
+          "source": "This Ashtakoot score uses Moon sign, Nakshatra, Gana, Nadi, Yoni, Rashi lord, Varna, Vashya, Tara distance, and Bhakoot sign-distance rules.",
+          "sourceSha256": "5f888ac69d7a895c63d4e0cfd19dd7f42ed29f8b18407b6dd2c3c683820e6f55",
+          "rawNodeSha256": "d6b00aed948327cd4faf6cb6206cdd7ee097d9903503afc9f7c1e97db536d817",
+          "text": "এই অষ্টকূট গণনায় চন্দ্ররাশি, নক্ষত্র, গণ, নাড়ী, যোনি, রাশির অধিপতি, বর্ণ, বশ্য, তারা গণনার দূরত্ব এবং ভকূটে রাশির পারস্পরিক দূরত্বের নিয়ম ব্যবহৃত হয়েছে।"
+        },
+        {
+          "id": "provider.d558e040bcb4a8bb9b5a0a70",
+          "context": "copy.defaultEnglish.aiFallback",
+          "start": 50885,
+          "end": 50923,
+          "source": "Calculated matching report is ready.",
+          "sourceSha256": "bc4350a205677acc063e827e2a76a93ea9a40325869750fe3aefaab869e32d01",
+          "rawNodeSha256": "8759dfc8da14f39ef64ce663fe9322b1c57d6b2147a4d91cc67b2639efc43fd6",
+          "text": "গণনার ভিত্তিতে তৈরি মিলনের প্রতিবেদন প্রস্তুত।"
+        },
+        {
+          "id": "provider.c155ecd81de04facb742e433",
+          "context": "copy.defaultEnglish.disclaimer",
+          "start": 50937,
+          "end": 51004,
+          "source": "Kundli matching is guidance, not a guarantee of marriage outcome.",
+          "sourceSha256": "dc59ab83feef1759851cacea670b55f4d874e850566989c035b1e679ac00c7ee",
+          "rawNodeSha256": "5c3f3a3f7efb59aacde9e76f6ee7a849568ba680d97888856a43c0d142b2e317",
+          "text": "কুণ্ডলী মিলন দিকনির্দেশ দেয়। বিবাহের পরিণতি সম্পর্কে এটি কোনো নিশ্চয়তা দেয় না।"
+        },
+        {
+          "id": "provider.450f1b3450287fe4cf4ad7ab",
+          "context": "copy.defaultEnglish.reportReadyTitle",
+          "start": 51024,
+          "end": 51051,
+          "source": "Matching Report Structure",
+          "sourceSha256": "9f8674f0c8075227a4b2933ef39cc8cb05ba200260d4cf064c1c83f6eb9a3fd2",
+          "rawNodeSha256": "2ef99cd5c1ed002acad1e5e6fb5ce2b2c970bcb1b88996593d68fe74213ba87e",
+          "text": "মিলনের প্রতিবেদনের বিষয়বিন্যাস"
+        },
+        {
+          "id": "provider.3d55dc3e456a89eada58cb59",
+          "context": "copy.defaultEnglish.matchingReportComingSoon",
+          "start": 51079,
+          "end": 51108,
+          "source": "Matching report coming soon",
+          "sourceSha256": "090654388784c7ecb20711ea10eb9c0127519f004abc063b1a3c4c64eb789f97",
+          "rawNodeSha256": "3afcf662a319419d201f7176dc55989093319bdc383fdb977323da42103e792b",
+          "text": "মিলনের প্রতিবেদন শীঘ্রই আসছে"
+        },
+        {
+          "id": "provider.708dffb7b4579ed32ad75f23",
+          "context": "copy.defaultEnglish.reportReadyNote",
+          "start": 51127,
+          "end": 51173,
+          "source": "Downloadable matching PDF is not active yet.",
+          "sourceSha256": "8d16ba91dbd3f0b505f97f684d44116f247c121f3a8fbe5152cac4468d6ea4e7",
+          "rawNodeSha256": "b4ff9055f86b737f1b93b3f714ab17c4d1b410aa3071a9ccfb7a42e61876b850",
+          "text": "মিলনের প্রতিবেদন PDF হিসেবে ডাউনলোডের সুবিধা এখনও চালু হয়নি।"
+        },
+        {
+          "id": "provider.2fef99fb126e80bb5e4f6147",
+          "context": "copy.defaultEnglish.score",
+          "start": 51182,
+          "end": 51189,
+          "source": "Score",
+          "sourceSha256": "38e5a46cbc5ad32842ac60a4f1425ac9b31c06bac685f446a06ab72b87de31ed",
+          "rawNodeSha256": "ee6251f853e10e7fb27ede4afb9f240c17ecb0b38e1616539efb062c40fbd792",
+          "text": "প্রাপ্ত নম্বর"
+        },
+        {
+          "id": "provider.c147da210eedc6e6e4312ae7",
+          "context": "copy.defaultEnglish.guna",
+          "start": 51197,
+          "end": 51203,
+          "source": "Guna",
+          "sourceSha256": "79ef3b88049e7d886799163f34b67ac79fb1346fc2c361a5db90f72f850f3c2a",
+          "rawNodeSha256": "232e1f73180c90760c87004b6288171d24702010eb078b48e2ea2d9db72e626a",
+          "text": "গুণ"
+        },
+        {
+          "id": "provider.13c8fcbd3d250040d6b171bc",
+          "context": "copy.defaultEnglish.manglik",
+          "start": 51214,
+          "end": 51223,
+          "source": "Manglik",
+          "sourceSha256": "c11910c09e993dfcf583b37cdc5f696dad2b31513812e2afca14f12eb6d0eac4",
+          "rawNodeSha256": "f0d9b0ca7f008c0b7bca8138c18261481ea28467f881abffb5fc0b6e47758dea",
+          "text": "মাঙ্গলিক"
+        },
+        {
+          "id": "provider.e5afff9e78e11f80c7c478eb",
+          "context": "copy.defaultEnglish.compatibility",
+          "start": 51240,
+          "end": 51255,
+          "source": "Compatibility",
+          "sourceSha256": "b37ddf1f6e0fac69414c5ed7f6e65f8f0a7ea1922afd602483392d695ee92065",
+          "rawNodeSha256": "d0754d89d66547b444c2d299152807f3a619f1d39e725c29d4b28dd2e2f3bdd1",
+          "text": "সামঞ্জস্য"
+        },
+        {
+          "id": "provider.babaf08441f03e2afe85cad9",
+          "context": "copy.defaultEnglish.guidance",
+          "start": 51267,
+          "end": 51277,
+          "source": "Guidance",
+          "sourceSha256": "10af9928ba801e7d223b816e783edf7c6d77d3bf5390ae16616eb6a5a1a195a8",
+          "rawNodeSha256": "fd4c2965c801d1ceb3381c4ab128578fb83b3bdf2e0b368a5bcde95ad2b554dd",
+          "text": "দিকনির্দেশ"
+        }
+      ]
+    },
+    {
+      "file": "lib/numerology/index.ts",
+      "sourceSha256": "854c19caa4ba026d224b3d52c958ca4ff7a2af7f882ddf7160656a61676805b7",
+      "units": [
+        {
+          "id": "provider.0708c779b0d9422d98429b22",
+          "context": "copy.en.labels.moolank",
+          "start": 1657,
+          "end": 1681,
+          "source": "Moolank / Birth Number",
+          "sourceSha256": "23489a0d0f10a202622480639d872f86d541d5b7f60a4c5b6c3691661dd28bf7",
+          "rawNodeSha256": "59196a54ab0d8eac59e1b1848be9fac48b9e821bca059ef81eeb8292feb2fc47",
+          "text": "মূলাঙ্ক / জন্মাঙ্ক"
+        },
+        {
+          "id": "provider.c94e6f5da726c1feb9160ea1",
+          "context": "copy.en.labels.lifePath",
+          "start": 1699,
+          "end": 1728,
+          "source": "Bhagyank / Life Path Number",
+          "sourceSha256": "753be05ef867b3ba25023daf394105d753db474548a6d6a259f96a3058911e67",
+          "rawNodeSha256": "ae103816a5a038e7fa7f7817981994f9151ad5a6ae083a0a35e3f6c1913c8065",
+          "text": "ভাগ্যাঙ্ক / জীবনপথের সংখ্যা"
+        },
+        {
+          "id": "provider.aa9c1dc3a00285a358f8b33e",
+          "context": "copy.en.labels.destiny",
+          "start": 1745,
+          "end": 1761,
+          "source": "Destiny Number",
+          "sourceSha256": "1029c77e2a60e6d5cd860483fa4c62237aea54c129dcd059b23eb465e88422f7",
+          "rawNodeSha256": "57d62cc80a6f494b13696616cd14eabfe55bbc0908bb97e6654a22f73f0a6513",
+          "text": "নিয়তি সংখ্যা (নাম থেকে)"
+        },
+        {
+          "id": "provider.78ea37c84b73972cb20e30cd",
+          "context": "copy.en.labels.nameNumber",
+          "start": 1781,
+          "end": 1804,
+          "source": "Name Number / Naamank",
+          "sourceSha256": "6f2c4b83d69ac2adddcbe08ae4cbeef3ba437d5ae424ecc7e489b01e0d8bc7df",
+          "rawNodeSha256": "994e83fbca17b06a82f4d73a9429d6766fff07720db825804f2d9ffe24a9ed40",
+          "text": "নামের সংখ্যা / নামাঙ্ক"
+        },
+        {
+          "id": "provider.233b32f31867df38734ea6ea",
+          "context": "copy.en.labels.soulUrge",
+          "start": 1822,
+          "end": 1840,
+          "source": "Soul Urge Number",
+          "sourceSha256": "84318e5b9fa54319fd192ff731f1a3d13aabbc850a02be5019b41a7011269d87",
+          "rawNodeSha256": "2a2e7621ed1c59cb9c058944de00d90e6685e831d46e14f3ce7a3f05eda976d4",
+          "text": "অন্তরের আকাঙ্ক্ষার সংখ্যা"
+        },
+        {
+          "id": "provider.bc865d4513c9b5b6e25826d6",
+          "context": "copy.en.labels.personality",
+          "start": 1861,
+          "end": 1881,
+          "source": "Personality Number",
+          "sourceSha256": "6e299f873dd95386bb12e3415d3e01b1188cce3350356153148ec48579e20d57",
+          "rawNodeSha256": "9cb7ea28b469c0297843e5b5834e55debc80693cde5a973b37afd9b75d941df0",
+          "text": "ব্যক্তিত্বের সংখ্যা"
+        },
+        {
+          "id": "provider.c4b1b290e40f8194135df322",
+          "context": "copy.en.labels.mobile",
+          "start": 1897,
+          "end": 1921,
+          "source": "Mobile Number Analysis",
+          "sourceSha256": "7bb3a969bbd75e995d3522d175a5e3343240436456765cbd63c1521ddacd7228",
+          "rawNodeSha256": "69f7565e3c155fdf4c406a78d775f4323e659135281695e840b3cac94fbaa7c9",
+          "text": "মোবাইল নম্বরের বিশ্লেষণ"
+        },
+        {
+          "id": "provider.cb2c297467a5bdfc06e9c0d1",
+          "context": "copy.en.labels.vehicle",
+          "start": 1938,
+          "end": 1963,
+          "source": "Vehicle Number Analysis",
+          "sourceSha256": "e1457c4cb4fb8e0416d0063794de08ee354b5e3f73125cd0b4221617a044eb2f",
+          "rawNodeSha256": "185d8bc0543a00384c82f0a494b277f43fafeff222acc7016da0570e04794d3c",
+          "text": "গাড়ির নম্বরের বিশ্লেষণ"
+        },
+        {
+          "id": "provider.43a1b3a3321e2c1eed48a338",
+          "context": "copy.en.missing",
+          "start": 1984,
+          "end": 2073,
+          "source": "This number is missing in the Lo Shu grid, so its qualities need conscious cultivation.",
+          "sourceSha256": "05836dbd605e9f44762f802b0be363d28146ecd9d014c5721c5cbf5345d6c9aa",
+          "rawNodeSha256": "8cb740b374c22ec55282a5c75e52960a6cd64a91b7b2abf66548dffad0797622",
+          "text": "লো শু ছকে এই সংখ্যাটি নেই। এর সঙ্গে যুক্ত গুণগুলো সচেতন অনুশীলনে গড়ে তুলতে হয়।"
+        },
+        {
+          "id": "provider.2afa255077a95254a4014c7b",
+          "context": "copy.en.repeated",
+          "start": 2089,
+          "end": 2182,
+          "source": "This number repeats in the Lo Shu grid, so its qualities become more visible in daily life.",
+          "sourceSha256": "cd8e8ed5133ddd6669b88e5a1e3aa252e5a6ea3be18371c0d7eb3dbd16a66606",
+          "rawNodeSha256": "7f7b117119438732940f85ab1bb7c7deeea8c746c1a0ecb5a3bb37bfb8884d4f",
+          "text": "লো শু ছকে এই সংখ্যাটি একাধিকবার রয়েছে। তাই এর সঙ্গে যুক্ত গুণগুলো দৈনন্দিন জীবনে আরও স্পষ্ট হয়ে ওঠে।"
+        },
+        {
+          "id": "provider.4a303f5d264b320a27d30ee7",
+          "context": "copy.en.daily",
+          "start": 2195,
+          "end": 2293,
+          "source": "Today's personal number supports focused action, clear priorities, and practical follow-through.",
+          "sourceSha256": "f03691bf9fa174e711dc7afb6d292fafc959252711612fe3bc9e71bfbcb9d924",
+          "rawNodeSha256": "3f302e3ecac2a6d16adfe03fb079a4474ed17fd5778f46fa65d63091788644c2",
+          "text": "আজকের ব্যক্তিগত সংখ্যা মন দিয়ে কাজ করা, অগ্রাধিকার স্থির করা এবং পরিকল্পনামতো কাজ শেষ করার পক্ষে অনুকূল।"
+        },
+        {
+          "id": "provider.637c89eeb18cf52ff05eeea7",
+          "context": "copy.en.disclaimer",
+          "start": 2311,
+          "end": 2439,
+          "source": "Numerology is a reflective planning tool. It does not replace professional medical, legal, financial, or mental-health advice.",
+          "sourceSha256": "b7fc62450cd06e12939b9fe3dc2d9a4a3dc5c9d8eb0cf6a79b4a5f8231836940",
+          "rawNodeSha256": "5a41c10bf54e7b977ed3c776d69d98e09cafe94295baac66ca6936638350372a",
+          "text": "সংখ্যাতত্ত্ব আত্মপর্যালোচনা ও পরিকল্পনার একটি উপায়। চিকিৎসা, আইন, অর্থ বা মানসিক স্বাস্থ্য বিষয়ে পেশাদারের পরামর্শের বিকল্প এটি নয়।"
+        },
+        {
+          "id": "provider.bd9b820bd19eb6e2301e0989",
+          "context": "copy.en.remedies.0",
+          "start": 2456,
+          "end": 2495,
+          "source": "Keep one clear intention for the day.",
+          "sourceSha256": "e9cdfd852438a923c8efd30ea505c7d600a4c0c78e78c0746a6a3f6ef5da698b",
+          "rawNodeSha256": "aab9828bb526cdc3b1d6a08d8dd4fb061d53fe44931ce4ffd439b77e1ca3d53b",
+          "text": "আজকের জন্য একটি স্পষ্ট লক্ষ্য স্থির করুন।"
+        },
+        {
+          "id": "provider.7f9e94581bfce1a1830d8df4",
+          "context": "copy.en.remedies.1",
+          "start": 2497,
+          "end": 2552,
+          "source": "Use disciplined communication before major decisions.",
+          "sourceSha256": "16a0336b22d98eddff57a121c0ce10d50dea063b1ae661417a2179fcc7ebbf27",
+          "rawNodeSha256": "d760ac460830212dc332fce0fc24e2420b4266aba889db1748013ba50869d1c0",
+          "text": "বড় সিদ্ধান্তের আগে ভেবেচিন্তে ও সংযতভাবে কথা বলুন।"
+        },
+        {
+          "id": "provider.10972a95053cef44388704f2",
+          "context": "copy.en.remedies.2",
+          "start": 2554,
+          "end": 2605,
+          "source": "Practice gratitude, service, and steady routines.",
+          "sourceSha256": "a846fc31836b7e84c9a1d79be1cddbc8966d900a0326b8c011a6647bf44a02d6",
+          "rawNodeSha256": "b8f3f389ac84b3dd1e63ad039277b6f445eaf5534a2174d7e6034cdb6b2c6ad8",
+          "text": "কৃতজ্ঞতা প্রকাশ করুন, অন্যের সেবা করুন এবং নিয়মিত দৈনন্দিন অভ্যাস বজায় রাখুন।"
+        },
+        {
+          "id": "provider.285b93583715b0e8af4f835e",
+          "context": "numberProfiles.en.1.meaning",
+          "start": 4880,
+          "end": 4925,
+          "source": "Leadership, initiative, and self-direction.",
+          "sourceSha256": "e9688d0a20568b22e018c8588777326102f5fe5a076eaeb6a295f81f90565add",
+          "rawNodeSha256": "4d9e35360a1dce9e99f3eaec2a0b6d6e3c548af5f3c7e56be5050afde500e254",
+          "text": "নেতৃত্ব, উদ্যোগ ও নিজের পথ বেছে নেওয়ার ক্ষমতা।"
+        },
+        {
+          "id": "provider.6ae2103b9e84b26d7171ca04",
+          "context": "numberProfiles.en.1.strengths.0",
+          "start": 4928,
+          "end": 4940,
+          "source": "confidence",
+          "sourceSha256": "ff0139d07c592e9ae929bd63ee9f24bb555ae6f97b6d8891af8213944126be80",
+          "rawNodeSha256": "526009817ef4263771aef512967c933ca4cf34a4de819784bc6f28606bfeabdf",
+          "text": "আত্মবিশ্বাস"
+        },
+        {
+          "id": "provider.1b54df56d06341b071833908",
+          "context": "numberProfiles.en.1.strengths.1",
+          "start": 4942,
+          "end": 4958,
+          "source": "new beginnings",
+          "sourceSha256": "654443a7da4cb37453f587aabcb941c9f1edff4a408cf21c112ed035c5a7eff3",
+          "rawNodeSha256": "ffb73d2a933e8843434acffbc3e0bd6dc6ba9f5d61904c638f388e43d76ece49",
+          "text": "নতুন করে শুরু করার ক্ষমতা"
+        },
+        {
+          "id": "provider.7a92bafa7748f9f7acd2b4d5",
+          "context": "numberProfiles.en.1.growthAreas.0",
+          "start": 4962,
+          "end": 4974,
+          "source": "impatience",
+          "sourceSha256": "fa33c2a214ec1b654178471e48cabf25851211df658c4025a814a2ce706fed6b",
+          "rawNodeSha256": "f89e3e1fb5bd051a276e4a0a7227174e4dd817969d1b3bd5b90962e924aa3a80",
+          "text": "অধৈর্য"
+        },
+        {
+          "id": "provider.958377eb24629dce9c40971a",
+          "context": "numberProfiles.en.1.growthAreas.1",
+          "start": 4976,
+          "end": 4989,
+          "source": "ego balance",
+          "sourceSha256": "851f759f3dd012590137538ed3e3cea137f964b742fb6c9619b67833918a863a",
+          "rawNodeSha256": "2b310cd6b3339b8f8ac634b539b38effb81364818316c5737a83d00d7e3650e9",
+          "text": "অহংবোধে ভারসাম্য রাখা"
+        },
+        {
+          "id": "provider.48013cf03683640dc180fc1e",
+          "context": "numberProfiles.en.1.guidance",
+          "start": 4992,
+          "end": 5037,
+          "source": "Lead with clarity and listen before acting.",
+          "sourceSha256": "77903f51f63917b3c91b26e45ef0320a27c575d57d035106afb3ccbd19d2bb78",
+          "rawNodeSha256": "cccfd8e2bde743f523fab53d64c2d9fb2e61b2cbfebb88df7502a2561e87a270",
+          "text": "নেতৃত্ব দেওয়ার সময় দিকনির্দেশ স্পষ্ট করুন। কাজে নামার আগে অন্যদের কথা শুনুন।"
+        },
+        {
+          "id": "provider.3f2f244f2d0aa4521ed04af1",
+          "context": "numberProfiles.en.2.meaning",
+          "start": 5055,
+          "end": 5110,
+          "source": "Cooperation, sensitivity, and emotional intelligence.",
+          "sourceSha256": "d7967d3a5022df494f66fcb05ebe6e0368e04b2047dd9bdb97e57279098abfe7",
+          "rawNodeSha256": "17b572db201691fd3dbe1b8ed7d403a886cf4e65920dd9c866ece6537766ba21",
+          "text": "সহযোগিতা, সংবেদনশীলতা ও আবেগ বোঝার ক্ষমতা।"
+        },
+        {
+          "id": "provider.100e8839c1d22ad4a3f0be0c",
+          "context": "numberProfiles.en.2.strengths.0",
+          "start": 5113,
+          "end": 5124,
+          "source": "diplomacy",
+          "sourceSha256": "c1cb74e23f5ffd0793b66266c01ba4e9f189466fb2027bc9faf5d32ee9c36ea4",
+          "rawNodeSha256": "1800389a067a1f936ec021930364a8dddb4dfdc4e2c473e11a2baff77cf60d03",
+          "text": "কৌশলে মতভেদ সামলানো"
+        },
+        {
+          "id": "provider.0f95574c72f41a33df263fef",
+          "context": "numberProfiles.en.2.strengths.1",
+          "start": 5126,
+          "end": 5136,
+          "source": "patience",
+          "sourceSha256": "96d61fe343ddf5e0d8d68b1d0b08b9af50973a0ebdd38021fae327bbea1b4c13",
+          "rawNodeSha256": "a3a4890b383e281a80783f9c0131855bc3c50b8a45cec21e7ac261c6741d7eeb",
+          "text": "ধৈর্য"
+        },
+        {
+          "id": "provider.9e99562dabd053e778137ae0",
+          "context": "numberProfiles.en.2.growthAreas.0",
+          "start": 5140,
+          "end": 5157,
+          "source": "over-dependence",
+          "sourceSha256": "ce617f7d1538844fa874635769822a5cca556574a45fcb9d1286fbeacba8c0fa",
+          "rawNodeSha256": "ca8b84af741eb5465b61d4432cd61c9becaddd3e1b820b107a34e43f63d8dd29",
+          "text": "অতিরিক্ত নির্ভরতা"
+        },
+        {
+          "id": "provider.a0e1fc18a8241b7ed4074787",
+          "context": "numberProfiles.en.2.growthAreas.1",
+          "start": 5159,
+          "end": 5171,
+          "source": "hesitation",
+          "sourceSha256": "a3e5918c39441096100cf4e9a7e5edeb6a8109c112e4d5e1cd2f5fd7f7c7f298",
+          "rawNodeSha256": "cf1cf5d8b347633ec82e71b9dde9a61a4e149054527f300c49888be8fbbc6dff",
+          "text": "দ্বিধা"
+        },
+        {
+          "id": "provider.58e446edc44291b418831c34",
+          "context": "numberProfiles.en.2.guidance",
+          "start": 5174,
+          "end": 5218,
+          "source": "Use calm partnership and clear boundaries.",
+          "sourceSha256": "fd1fb87c902c494bcab0908611e56ce02de127c73d0b89f02544a70436aa45bb",
+          "rawNodeSha256": "243b87b9a1cf7f271da052014dfdd6463aaa1bbd7e210c21697ef8490440209d",
+          "text": "শান্তভাবে একসঙ্গে কাজ করুন এবং নিজের সীমা স্পষ্ট রাখুন।"
+        },
+        {
+          "id": "provider.24032149e544343c2a55b93f",
+          "context": "numberProfiles.en.3.meaning",
+          "start": 5236,
+          "end": 5287,
+          "source": "Expression, creativity, and joyful communication.",
+          "sourceSha256": "8a086b60b5c41c21a7beb145dfe9d2d0534d3aaccca4633105c7970222153fc4",
+          "rawNodeSha256": "7de4ea1d643be15f2719083c4f3d7947453942aa5ffeb45a29d0311765697710",
+          "text": "আত্মপ্রকাশ, সৃজনশীলতা ও আনন্দের সঙ্গে ভাবের আদানপ্রদান।"
+        },
+        {
+          "id": "provider.0f406a4cf7ce49c7da57edb4",
+          "context": "numberProfiles.en.3.strengths.0",
+          "start": 5290,
+          "end": 5302,
+          "source": "creativity",
+          "sourceSha256": "5a59225b5aa6af6cc5505c4f0e4d67746f9ef0ad0fb3079c0a3098878d4b77f5",
+          "rawNodeSha256": "de5cc756c057ec3739f292284aa952353c32ea28cec45b36423e311f6448d1b9",
+          "text": "সৃজনশীলতা"
+        },
+        {
+          "id": "provider.75ea7f714b72878fd3c2acde",
+          "context": "numberProfiles.en.3.strengths.1",
+          "start": 5304,
+          "end": 5314,
+          "source": "optimism",
+          "sourceSha256": "c9c3722d768c33938b0a250c9e252ae33021f52d40e5e95ac3edd1355501274e",
+          "rawNodeSha256": "ebb0f7a865631839241b1eb4041730bb529d6125c4da74e5dce2774d857b1ea1",
+          "text": "আশাবাদ"
+        },
+        {
+          "id": "provider.cffeff32283133642d5a0ffa",
+          "context": "numberProfiles.en.3.growthAreas.0",
+          "start": 5318,
+          "end": 5335,
+          "source": "scattered focus",
+          "sourceSha256": "07492ae28e5f2359e4bd1739d4eb0bfb99c2ba2301005e5c283b42a83ded9ce4",
+          "rawNodeSha256": "0f03112e86f7f44adc6e4aeb8e0961b63d928507c5beaefe6ac76e351f066b5e",
+          "text": "মনোযোগ ছড়িয়ে পড়া"
+        },
+        {
+          "id": "provider.ec90d6b72270e3d3846805a9",
+          "context": "numberProfiles.en.3.growthAreas.1",
+          "start": 5337,
+          "end": 5351,
+          "source": "over-talking",
+          "sourceSha256": "41b1f32f5c6bdb96a9263d44556925b078b3f19feafa80fca3d360ecf3df5767",
+          "rawNodeSha256": "a5f1178cc25cc72de8e4b79290f7c5ec4d933b0cdb90283ad76a7ba0ae158ade",
+          "text": "অতিরিক্ত কথা বলা"
+        },
+        {
+          "id": "provider.9545f818b55f3da2767bba9a",
+          "context": "numberProfiles.en.3.guidance",
+          "start": 5354,
+          "end": 5400,
+          "source": "Choose one idea and complete it beautifully.",
+          "sourceSha256": "a8cb63a1cae4e3eb4bcb40beb1267d0c821a0fc8a020fb5fb9b5e83b98fb7319",
+          "rawNodeSha256": "ff8726d585de388e6cbd8617888aaf443d51ed7f3a0e027b2665f17de9e7b3fc",
+          "text": "একটি ভাবনা বেছে নিন এবং যত্ন নিয়ে তা বাস্তব রূপ দিন।"
+        },
+        {
+          "id": "provider.e863b782bd812fb2bd6eed94",
+          "context": "numberProfiles.en.4.meaning",
+          "start": 5418,
+          "end": 5467,
+          "source": "Structure, discipline, and practical stability.",
+          "sourceSha256": "a951d39fbf07d5f6c4ffcff69deb9a55dcdb6f9935c52538c0ee40ce728ad2c2",
+          "rawNodeSha256": "27e8d584171ef0b9b386f27118d3c7ddf57febc29f59a905c7f22a8002cc9dc5",
+          "text": "সুশৃঙ্খল কাঠামো, নিয়মানুবর্তিতা ও কাজে স্থিরতা।"
+        },
+        {
+          "id": "provider.43d3f92365f4b89e3fd7d7d4",
+          "context": "numberProfiles.en.4.strengths.0",
+          "start": 5470,
+          "end": 5480,
+          "source": "planning",
+          "sourceSha256": "423614833cbdcee4c5d05f43520d155207e5f272fddb7225ada6caf7d6904dc2",
+          "rawNodeSha256": "cb1e58d9479430bc60841495f8150f2534895ef34e547cc1fdf0739455c3f438",
+          "text": "পরিকল্পনার দক্ষতা"
+        },
+        {
+          "id": "provider.ee208a6c65f0da97c7c6a976",
+          "context": "numberProfiles.en.4.strengths.1",
+          "start": 5482,
+          "end": 5495,
+          "source": "reliability",
+          "sourceSha256": "819bb986f4199f141bc48a85fee53780516ee28183b3cc883c3411ff7d9e4ada",
+          "rawNodeSha256": "a50857ad8f50ac3923855d4d4d92050361632bb416301fca6985425f87d9d163",
+          "text": "নির্ভরযোগ্যতা"
+        },
+        {
+          "id": "provider.45044d11e97bcc21944f9017",
+          "context": "numberProfiles.en.4.growthAreas.0",
+          "start": 5499,
+          "end": 5509,
+          "source": "rigidity",
+          "sourceSha256": "3dea9319bc3dbd2015227e77f075865c256a7002ae7e17568800bf8a7bfb1f22",
+          "rawNodeSha256": "3743bb412b5b89962f83ae87ea5731e0200ec24492f907bde0d769c74208ba8c",
+          "text": "অনমনীয়তা"
+        },
+        {
+          "id": "provider.199a45c04dc5de73d29a7a1b",
+          "context": "numberProfiles.en.4.growthAreas.1",
+          "start": 5511,
+          "end": 5527,
+          "source": "fear of change",
+          "sourceSha256": "5260b512987bec51800511adf021354a4162640ed24407c49021ef36bd8e2469",
+          "rawNodeSha256": "b5c259fbb64467358728449036eabf6a5cadcb8afbb015873ebbc350e2788e0f",
+          "text": "পরিবর্তনের ভয়"
+        },
+        {
+          "id": "provider.6ecf20c3c961323e8663ede2",
+          "context": "numberProfiles.en.4.guidance",
+          "start": 5530,
+          "end": 5579,
+          "source": "Build slow systems instead of rushing outcomes.",
+          "sourceSha256": "2bfade5fe635a063999eb2d42cabd63747474ff2b9a4e8129ca998fc6ba098e1",
+          "rawNodeSha256": "1843183df8d4c4a7abb80b34c5fa0c78603c9e1d89f75c223758de921c4826bc",
+          "text": "দ্রুত ফল পাওয়ার জন্য তাড়াহুড়ো না করে কাজের পদ্ধতিটি ধীরে ধীরে গড়ে তুলুন।"
+        },
+        {
+          "id": "provider.e94c995c822626f3cde13a1d",
+          "context": "numberProfiles.en.5.meaning",
+          "start": 5597,
+          "end": 5645,
+          "source": "Freedom, movement, learning, and adaptability.",
+          "sourceSha256": "2fc889c926c86462bc53f71ce6c1ebea51ed7837640db7ee7f647ba66d35c81c",
+          "rawNodeSha256": "6b9769eacb182e414d15cecf2abd437a5ecf5df1414718e86f595d3c66203714",
+          "text": "স্বাধীনতা, চলনশীলতা, শেখা ও মানিয়ে নেওয়ার ক্ষমতা।"
+        },
+        {
+          "id": "provider.5085bda4c218a9a5b16308f5",
+          "context": "numberProfiles.en.5.strengths.0",
+          "start": 5648,
+          "end": 5661,
+          "source": "versatility",
+          "sourceSha256": "d878f795b95de5ad3d59d3e4d29db3b29065a5775badfebf8d0311abfb869858",
+          "rawNodeSha256": "e67b0290c229e7b0a9969b475d66b03ee175ac7400218aafc9c23338c2666561",
+          "text": "বহুমুখী দক্ষতা"
+        },
+        {
+          "id": "provider.df077a8b1c5859a204cdc8d0",
+          "context": "numberProfiles.en.5.strengths.1",
+          "start": 5663,
+          "end": 5678,
+          "source": "travel energy",
+          "sourceSha256": "d8e8b4287a18e8af11f6bac908a2bc5bc9c6a79dc26b5fc457dfe44cd1b8b5c1",
+          "rawNodeSha256": "941e6c7222f6bcae95cb8dca325e154361be8e8bb32055742b4bee2b903f5b49",
+          "text": "ভ্রমণের উৎসাহ"
+        },
+        {
+          "id": "provider.ff74b82504b87354df369b33",
+          "context": "numberProfiles.en.5.growthAreas.0",
+          "start": 5682,
+          "end": 5696,
+          "source": "restlessness",
+          "sourceSha256": "3a59b5d106c747e78bd0c9345e83e2ce4d8f92508cf849d3bae9adec9cbc180e",
+          "rawNodeSha256": "04cb52e29d61a820ffce1227750dbaacc194b733cb7823c2648e559da2577f98",
+          "text": "অস্থিরতা"
+        },
+        {
+          "id": "provider.102150d6d859ac3fbe7d578c",
+          "context": "numberProfiles.en.5.growthAreas.1",
+          "start": 5698,
+          "end": 5713,
+          "source": "inconsistency",
+          "sourceSha256": "162cc4ccca78f4023d3f9a2f3cb6e5122accbfe82c3e33f9c267aff782721330",
+          "rawNodeSha256": "51722cd8b973bc9eae05540a7bf8148015c6b123ef7d0dd67ddbd48277117e54",
+          "text": "ধারাবাহিকতার অভাব"
+        },
+        {
+          "id": "provider.d17f3f0b90b9425f99dcd0c5",
+          "context": "numberProfiles.en.5.guidance",
+          "start": 5716,
+          "end": 5754,
+          "source": "Use flexibility with a written plan.",
+          "sourceSha256": "a0daaf34e59aa858b240474eca2ef25fbd853690855ac5f71a0137670c289171",
+          "rawNodeSha256": "155bd4da2cdea27bf0a7e19abbe409baf57665612d9315acffce11581e4353b6",
+          "text": "পরিকল্পনা লিখে রাখুন এবং প্রয়োজনে তাতে বদল আনার সুযোগ রাখুন।"
+        },
+        {
+          "id": "provider.cfcb085b9637184598cbe308",
+          "context": "numberProfiles.en.6.meaning",
+          "start": 5772,
+          "end": 5823,
+          "source": "Care, responsibility, beauty, and family harmony.",
+          "sourceSha256": "bbeb880a4fa2dce8ed601310088918d6b34f3b0a0683e025b16e18618a8419fb",
+          "rawNodeSha256": "6760013b65c0c21c2b9ae9b817d66b471d7ea02d41fdf9807dd2c8d08ec3443d",
+          "text": "যত্ন, দায়িত্ববোধ, সৌন্দর্য ও পরিবারে সম্প্রীতি।"
+        },
+        {
+          "id": "provider.48dbc571055d6956d2cbcec5",
+          "context": "numberProfiles.en.6.strengths.0",
+          "start": 5826,
+          "end": 5837,
+          "source": "nurturing",
+          "sourceSha256": "db3686c9a273b66ab68b9b027e208d2d0353199c301ba45491eb02b19b2ea33d",
+          "rawNodeSha256": "33904c41fd661d68194c5965cfd8f5b5b291cbc14fd8982b682bf726ba943450",
+          "text": "যত্ন নিয়ে লালনপালন"
+        },
+        {
+          "id": "provider.4b4f342a2132e039565dce81",
+          "context": "numberProfiles.en.6.strengths.1",
+          "start": 5839,
+          "end": 5848,
+          "source": "service",
+          "sourceSha256": "9df6b026a8c6c26e3c3acd2370a16e93fffdc0015ff5bd879218788025db0280",
+          "rawNodeSha256": "3e9b10a4431746317edc4ca1ac711ea80956f15927b5e89b88a4120106da0e74",
+          "text": "সেবার মনোভাব"
+        },
+        {
+          "id": "provider.49e3b0ea496500b34ae8d36d",
+          "context": "numberProfiles.en.6.growthAreas.0",
+          "start": 5852,
+          "end": 5873,
+          "source": "over-responsibility",
+          "sourceSha256": "a1e99f1be3d12892c3b406cf37da281ee72f0b9f6fe7d6f9b85f5eaeb065a204",
+          "rawNodeSha256": "452d51c609555fc5bd7b35b7d800be342f3633714b2320a54223cba4738a2c01",
+          "text": "অতিরিক্ত দায়িত্ব নেওয়া"
+        },
+        {
+          "id": "provider.a92d944a537598a1e3948576",
+          "context": "numberProfiles.en.6.growthAreas.1",
+          "start": 5875,
+          "end": 5884,
+          "source": "control",
+          "sourceSha256": "0fcd568a5cb9bdb4677b69354b11ee415af8f784519cff3da49a26f84eaee7f2",
+          "rawNodeSha256": "8e1f1a0dc7a335f9cd8d474af99d3e4e003f235b3437332ce144999d2ea758e0",
+          "text": "সব নিয়ন্ত্রণে রাখার প্রবণতা"
+        },
+        {
+          "id": "provider.7c22e34fad0932a56f143d9a",
+          "context": "numberProfiles.en.6.guidance",
+          "start": 5887,
+          "end": 5932,
+          "source": "Support others without carrying everything.",
+          "sourceSha256": "ea582f10f4ce4a31f9bccb8d83428cdca32af9454672b4b17d62b017de71dfa1",
+          "rawNodeSha256": "2921032dce8c4f388942335354da725609ecf2b569920c647b8af5b8ebbb0307",
+          "text": "সব দায় নিজের কাঁধে না নিয়েও অন্যদের পাশে থাকুন।"
+        },
+        {
+          "id": "provider.031554b208fa7187c8875928",
+          "context": "numberProfiles.en.7.meaning",
+          "start": 5950,
+          "end": 6000,
+          "source": "Research, intuition, solitude, and inner wisdom.",
+          "sourceSha256": "b06c4c634f79abfe797530d8ccb88896d538c125f73088fbdc777b137b98d86d",
+          "rawNodeSha256": "29409f075643958cdfaba1d98c9c61fe09bec60348d0cf4cebbc465a38767dcd",
+          "text": "গবেষণা, অন্তর্দৃষ্টি, নির্জনতা ও মনের গভীর উপলব্ধি।"
+        },
+        {
+          "id": "provider.6344785f466ce71937aa1877",
+          "context": "numberProfiles.en.7.strengths.0",
+          "start": 6003,
+          "end": 6013,
+          "source": "analysis",
+          "sourceSha256": "f44e85c4b8ea2addc796f8beab6600e801d767ccd26c800dce6d88fdaa5eb4e6",
+          "rawNodeSha256": "bfb86dd898568fbcabbf1a551f062fc68391ff274ea0c10f8c050346001556f0",
+          "text": "বিশ্লেষণের ক্ষমতা"
+        },
+        {
+          "id": "provider.37683c0d7d7cd74fc175dc3e",
+          "context": "numberProfiles.en.7.strengths.1",
+          "start": 6015,
+          "end": 6034,
+          "source": "spiritual insight",
+          "sourceSha256": "240df0a77bb3de2759f9d81d70b5ef4f4b2719045e8c261b342ab7a59782e24d",
+          "rawNodeSha256": "d978a7d05139bfbedfb384c61d12aa9751a0f96f4235ffe83b38a7f8cd27eb76",
+          "text": "আধ্যাত্মিক অন্তর্দৃষ্টি"
+        },
+        {
+          "id": "provider.e51f2b124a4c0deb7c420387",
+          "context": "numberProfiles.en.7.growthAreas.0",
+          "start": 6038,
+          "end": 6049,
+          "source": "isolation",
+          "sourceSha256": "3624d3181d5c4f8abf2f25fa708f5efa04236b79d0deafe9f292b590b2ca0f7e",
+          "rawNodeSha256": "ab1e8569f5d84a66b582a70ec1247663e689ccf4883905ee988b4f30d0877a80",
+          "text": "বিচ্ছিন্নতা"
+        },
+        {
+          "id": "provider.1edd23bbf7bc76dfe069614f",
+          "context": "numberProfiles.en.7.growthAreas.1",
+          "start": 6051,
+          "end": 6065,
+          "source": "overthinking",
+          "sourceSha256": "d9c77371e61522abfea5591764c2a78fec03b84353f287865a5d74b5ac7356ab",
+          "rawNodeSha256": "64e05c595f4176f9a4598489a7578666612797c8825995fc7c5ed5be982b5571",
+          "text": "অতিরিক্ত ভাবনা"
+        },
+        {
+          "id": "provider.2763b53e23fd57e47231c338",
+          "context": "numberProfiles.en.7.guidance",
+          "start": 6068,
+          "end": 6112,
+          "source": "Balance reflection with grounded routines.",
+          "sourceSha256": "4c6370e9d4b77119271aeb97155124ddf204199c4b9d411ac85afc452293b4b7",
+          "rawNodeSha256": "b521211990b6d41b7d5efcda416178f90109ab19cdbc993e4a0fba8f454d1f5f",
+          "text": "আত্মচিন্তার পাশাপাশি দৈনন্দিন কাজকর্মেও নিয়ম বজায় রাখুন।"
+        },
+        {
+          "id": "provider.7fc99854bd15220db2052502",
+          "context": "numberProfiles.en.8.meaning",
+          "start": 6130,
+          "end": 6184,
+          "source": "Power, management, finance, and material discipline.",
+          "sourceSha256": "41cf97a2914e8d43b57e0656268ce5362da4bf4c78bf0ad7a7f2bce01a33f78c",
+          "rawNodeSha256": "900cabac8dcaa49f11050e8670cac0a610c51a725484f2e898eed4117f22cfc6",
+          "text": "ক্ষমতা, ব্যবস্থাপনা, অর্থকারবার ও সম্পদ ব্যবহারে শৃঙ্খলা।"
+        },
+        {
+          "id": "provider.edfdefaabca051f358ae26eb",
+          "context": "numberProfiles.en.8.strengths.0",
+          "start": 6187,
+          "end": 6198,
+          "source": "execution",
+          "sourceSha256": "a402c4336ebfd78227dea06341f394c60ab50d13d841cedf38df329afe4a304e",
+          "rawNodeSha256": "5f17e83816561dbd8d659774e55f931ac528524973c72ac559daac58cd23f74f",
+          "text": "কাজ বাস্তবায়নের দক্ষতা"
+        },
+        {
+          "id": "provider.3a9771be0f76d7753f442fc5",
+          "context": "numberProfiles.en.8.strengths.1",
+          "start": 6200,
+          "end": 6210,
+          "source": "ambition",
+          "sourceSha256": "5ab02ca2432a47c41c763570d8542bb0d7a68d077750b3a94f416abbf779fa8d",
+          "rawNodeSha256": "d491348a30d9709ff85e7cc69d7d4d963a5f35a8c7da650d2d3cd40d41bba385",
+          "text": "উচ্চাকাঙ্ক্ষা"
+        },
+        {
+          "id": "provider.1cd6e4e4c5105ee28ca5b633",
+          "context": "numberProfiles.en.8.growthAreas.0, numberProfiles.en.22.growthAreas.0",
+          "start": 6214,
+          "end": 6224,
+          "source": "pressure",
+          "sourceSha256": "b667446e6eb2552fbe29d98e8f5c3bb7197cad4ab1ec72cf710c406956e71e55",
+          "rawNodeSha256": "4679c884412e52138f85d84fb1654e850aa2cd2ce6af51209c419402142bee06",
+          "text": "চাপ"
+        },
+        {
+          "id": "provider.b39bed703c57a7ccfac029e0",
+          "context": "numberProfiles.en.8.growthAreas.1",
+          "start": 6226,
+          "end": 6242,
+          "source": "work imbalance",
+          "sourceSha256": "15aa6072f7147d6c030d3a50aef7650fac919fe7313782ba12d7e665e597f728",
+          "rawNodeSha256": "9f6f8c5e9b1f1ebced48c17e42acd8cbf6942178d703ab6289a1aac7c32df5bf",
+          "text": "কাজের ভারসাম্যহীনতা"
+        },
+        {
+          "id": "provider.84f1d0db7d2af21d4f773d76",
+          "context": "numberProfiles.en.8.guidance",
+          "start": 6245,
+          "end": 6291,
+          "source": "Use authority ethically and track resources.",
+          "sourceSha256": "cfa323adf74d768737c356719ade856fd11bb17f22622b497651999641945997",
+          "rawNodeSha256": "3e1e2aad714d22b0f5ae87fc4823356675177a185e7ba41ca0ee93ba2decedb1",
+          "text": "ন্যায়সংগতভাবে কর্তৃত্ব প্রয়োগ করুন এবং সম্পদের হিসাব রাখুন।"
+        },
+        {
+          "id": "provider.14331ec153b6175ac79e0871",
+          "context": "numberProfiles.en.9.meaning",
+          "start": 6309,
+          "end": 6360,
+          "source": "Compassion, completion, wisdom, and broad vision.",
+          "sourceSha256": "4e24c733e897694b77556173738a1cdd717d1faa50ccd6179c67341ba80d1eda",
+          "rawNodeSha256": "fb776b1e5482ea82ea56cf08f19d58494ae925cb604cdd321bb937362c72bb70",
+          "text": "সহমর্মিতা, কাজ সম্পূর্ণ করা, প্রজ্ঞা ও বিস্তৃত দৃষ্টিভঙ্গি।"
+        },
+        {
+          "id": "provider.e349a96b5e300b84b872a680",
+          "context": "numberProfiles.en.9.strengths.0",
+          "start": 6363,
+          "end": 6375,
+          "source": "generosity",
+          "sourceSha256": "5b284e5fb60aba4fb16d63cd1a364e6df5e2b943d9dc64b0408ace0e272cd7ce",
+          "rawNodeSha256": "779a99632f9e5a5186684a10b5e803ec5656b14e260b62408cebea8f424e8a63",
+          "text": "উদারতা"
+        },
+        {
+          "id": "provider.07b0c51508f42d8aa3876f94",
+          "context": "numberProfiles.en.9.strengths.1",
+          "start": 6377,
+          "end": 6387,
+          "source": "maturity",
+          "sourceSha256": "ec7314f5a9c2ab6e9aee2a654db4c2fbf05d4f9f3b5cd74a4842ff47e837acfd",
+          "rawNodeSha256": "b72efd03915311b506ad44b7c1b18b1f50b1fdb69562681fff2f63d80e983ba0",
+          "text": "পরিণতিবোধ"
+        },
+        {
+          "id": "provider.ade7e3c06835fb58ec78e83a",
+          "context": "numberProfiles.en.9.growthAreas.0",
+          "start": 6391,
+          "end": 6412,
+          "source": "emotional heaviness",
+          "sourceSha256": "6a2c54081269840f277e2e490c1d4f02ae2767eb0ef81984497a7b05a4a6ec02",
+          "rawNodeSha256": "31f5f0e827d5a49868c02022c204ec2f5c0af1ece9f840297dbb5c9e7f0cc9a0",
+          "text": "মনের ভার"
+        },
+        {
+          "id": "provider.d6d1d0c8b3ef0d0669b1737f",
+          "context": "numberProfiles.en.9.growthAreas.1",
+          "start": 6414,
+          "end": 6426,
+          "source": "attachment",
+          "sourceSha256": "602a5e69c3021bdbd3d25156a02d2cbb467605b8203248eea6af3fb42168d663",
+          "rawNodeSha256": "985045804402479a206d680834ddac5ed7a9e5eb3389849c47f06cc5cf173623",
+          "text": "আসক্তি"
+        },
+        {
+          "id": "provider.9fb81be41684472c0feec091",
+          "context": "numberProfiles.en.9.guidance",
+          "start": 6429,
+          "end": 6476,
+          "source": "Serve with boundaries and release old cycles.",
+          "sourceSha256": "9d74c4f158af4dd9cbec143afd4692c98735f8a0810d0f30fde038dd7305c75a",
+          "rawNodeSha256": "221e6f08daf2b5049ac086e4b55ac85d0017a25e73ca3277f7382afb8def7541",
+          "text": "নিজের সীমা মেনে অন্যের সেবা করুন। পুরোনো চক্র থেকে বেরিয়ে আসুন।"
+        },
+        {
+          "id": "provider.9ac73ccc5093191102fb6f53",
+          "context": "numberProfiles.en.11.meaning",
+          "start": 6495,
+          "end": 6548,
+          "source": "Intuition, inspiration, and heightened sensitivity.",
+          "sourceSha256": "3e7b5d80ed51de8b643c4bf654feaed519171876004036b5023f456ca959da92",
+          "rawNodeSha256": "28147ffb57f28d5c764a70ac4e4a26616e5b1f4a3b2d85f2d5aac010d48664c7",
+          "text": "অন্তর্দৃষ্টি, অনুপ্রেরণা ও তীব্র সংবেদনশীলতা।"
+        },
+        {
+          "id": "provider.738a1b7187078c0bb3ebff1a",
+          "context": "numberProfiles.en.11.strengths.0",
+          "start": 6551,
+          "end": 6559,
+          "source": "vision",
+          "sourceSha256": "5944ae849448011ca08c3785f1de1a54c8a96d6c23f787f9d962b624edd4151d",
+          "rawNodeSha256": "d048bdbbdb4c4b3011b060636328f05f515ac58aae3e708c8ee6b7b6ee191dbb",
+          "text": "দূরদৃষ্টি"
+        },
+        {
+          "id": "provider.063fe84c22b1ce656dc5c049",
+          "context": "numberProfiles.en.11.strengths.1",
+          "start": 6561,
+          "end": 6582,
+          "source": "spiritual awareness",
+          "sourceSha256": "b3789e1bc7fc0436fdd259cebebc145d0362c09a0926e6b3d6b5032d96d35fc1",
+          "rawNodeSha256": "37cea1d5d2a45985fef5a591da6cb728d740c1b5efcee1bfd18c86222480ba35",
+          "text": "আধ্যাত্মিক সচেতনতা"
+        },
+        {
+          "id": "provider.7e88ebd5b7837a20f49cd9ce",
+          "context": "numberProfiles.en.11.growthAreas.0",
+          "start": 6586,
+          "end": 6605,
+          "source": "nervous intensity",
+          "sourceSha256": "b70abd64854df5d03cc308e6d2de06bf3e2df6a2bbda044a42f28aaad58db173",
+          "rawNodeSha256": "4dd1e4c676593a323438457ec7f353864d12fd7956dfbb131ba4371f70362984",
+          "text": "তীব্র স্নায়বিক অস্থিরতা"
+        },
+        {
+          "id": "provider.4590c0213cd4e1f76d809783",
+          "context": "numberProfiles.en.11.growthAreas.1",
+          "start": 6607,
+          "end": 6617,
+          "source": "idealism",
+          "sourceSha256": "c4a60ba31dcd506fa366b3ea60a00da7b5e32ee4e340408bad58d08979318f32",
+          "rawNodeSha256": "c57cd046275d8daa4630607346ea7f0ff2f463c76abc698c772365a87f8aafd8",
+          "text": "আদর্শবাদ"
+        },
+        {
+          "id": "provider.301d07897c72f32f4d1619fb",
+          "context": "numberProfiles.en.11.guidance",
+          "start": 6620,
+          "end": 6673,
+          "source": "Ground inspiration through simple daily discipline.",
+          "sourceSha256": "3cd9a6ca0a956aa5d532466e6caa4a97a25327fa4abd36cccfb2191fed02ce6f",
+          "rawNodeSha256": "96683327485db2107e94d0911b964f0cc8d285baf4b5156d50db98fb1cca226d",
+          "text": "সহজ কিছু কাজ প্রতিদিন নিয়ম করে করুন। এভাবে অনুপ্রেরণাকে বাস্তব রূপ দিন।"
+        },
+        {
+          "id": "provider.84b44a4f414b833515f062cc",
+          "context": "numberProfiles.en.22.meaning",
+          "start": 6692,
+          "end": 6753,
+          "source": "Master building, large vision, and practical manifestation.",
+          "sourceSha256": "3eee04acf0a817a006538de5247c63d5e0387858fd5d54c4db68ca710971893a",
+          "rawNodeSha256": "58022f2d2d53f7f4693ea8d805b56fb599aa1be7b3cfbcf36662c87d0087a5da",
+          "text": "বড় কিছু গড়ার দক্ষতা, সুদূরপ্রসারী ভাবনা ও তাকে বাস্তব রূপ দেওয়ার ক্ষমতা।"
+        },
+        {
+          "id": "provider.b6b88b1eae7b04348a6b576b",
+          "context": "numberProfiles.en.22.strengths.0",
+          "start": 6756,
+          "end": 6763,
+          "source": "scale",
+          "sourceSha256": "f469802a31447f90d6a033d43f18db7ebfbee7cc3c378024bcc0f1573d3feef8",
+          "rawNodeSha256": "58fee802997c811cb417f6088514c2f27a04ce787febc3ee31376d491f20ff0e",
+          "text": "বড় পরিসরে কাজের ক্ষমতা"
+        },
+        {
+          "id": "provider.103828192db258d691b112d5",
+          "context": "numberProfiles.en.22.strengths.1",
+          "start": 6765,
+          "end": 6779,
+          "source": "organization",
+          "sourceSha256": "af3a1bb312bf8430055d0f513e3a27c4c54c776603c80ffc73917abc0094e211",
+          "rawNodeSha256": "5b60b348afa2e91cb1f54e89c7405774714bd18b6d67cc6a75ea608cb8fbb48e",
+          "text": "সংগঠনের দক্ষতা"
+        },
+        {
+          "id": "provider.d8be50098f1eaf680c9173d6",
+          "context": "numberProfiles.en.8.growthAreas.0, numberProfiles.en.22.growthAreas.0",
+          "start": 6783,
+          "end": 6793,
+          "source": "pressure",
+          "sourceSha256": "b667446e6eb2552fbe29d98e8f5c3bb7197cad4ab1ec72cf710c406956e71e55",
+          "rawNodeSha256": "4679c884412e52138f85d84fb1654e850aa2cd2ce6af51209c419402142bee06",
+          "text": "চাপ"
+        },
+        {
+          "id": "provider.c75264011e24ec147d155bb2",
+          "context": "numberProfiles.en.22.growthAreas.1",
+          "start": 6795,
+          "end": 6810,
+          "source": "perfectionism",
+          "sourceSha256": "b7e7dd772a86cd618fdd67ad407d14748f806be3e21264c70874100a3a7fd11e",
+          "rawNodeSha256": "6023725fb20c6ac5c3c05c639eadb874c503aca9954b6376c3ccf1885553a5b5",
+          "text": "নিখুঁত করার অতিরিক্ত তাগিদ"
+        },
+        {
+          "id": "provider.cf76f76fd6d75c8f47b7b091",
+          "context": "numberProfiles.en.22.guidance",
+          "start": 6813,
+          "end": 6852,
+          "source": "Turn big plans into measurable steps.",
+          "sourceSha256": "b79eda3ab30fbb3c20ea3a49de067178ea243c760c29ee550743e6b4cbfba3dd",
+          "rawNodeSha256": "34fb708414b3db612d3e5320b71dd21844c652172d6504064559abe9af6dfe53",
+          "text": "বড় পরিকল্পনাকে ছোট ছোট ধাপে ভাগ করুন, যাতে অগ্রগতি মাপা যায়।"
+        },
+        {
+          "id": "provider.e0f86ba3a2e71a4cfcdb7d12",
+          "context": "numberProfiles.en.33.meaning",
+          "start": 6871,
+          "end": 6918,
+          "source": "Compassionate teaching, healing, and service.",
+          "sourceSha256": "b7c5a4e490740057f6e12cbddc82f3c2477926b97d1e60fc9eee4ac01384cbe5",
+          "rawNodeSha256": "4aa9dbe2b5320eb16d85dbf3b6a82d913c3dabd9ac011a2bf19ba4b7594c46aa",
+          "text": "সহমর্মিতা নিয়ে শেখানো, সেরে উঠতে সহায়তা করা ও অন্যের সেবা।"
+        },
+        {
+          "id": "provider.f02aaa9f255d369ea791ec53",
+          "context": "numberProfiles.en.33.strengths.0",
+          "start": 6921,
+          "end": 6931,
+          "source": "guidance",
+          "sourceSha256": "f8aac527f9c928fcec7b1d67c73839a57741bf86271b16731e01d75bba683c53",
+          "rawNodeSha256": "2181f7dd63a13e48a5f6e722a6e1d8ca8e33aa46e3a26d7b8b7d43cbdc9ece9f",
+          "text": "পথ দেখানো"
+        },
+        {
+          "id": "provider.0cc65574c3a1555ef6827aef",
+          "context": "numberProfiles.en.33.strengths.1",
+          "start": 6933,
+          "end": 6947,
+          "source": "heart wisdom",
+          "sourceSha256": "8e0c69c6b5d11fc0f5dd198f0fa913fe0e8399ad1132d35d34e7e80e3f6f2c5f",
+          "rawNodeSha256": "49f2bc6286e96afb232a189953fb5030b9faf399227e2d6de367f4d3f171dfa8",
+          "text": "হৃদয়ের গভীর উপলব্ধি"
+        },
+        {
+          "id": "provider.14d18361c5880190e84a9a65",
+          "context": "numberProfiles.en.33.growthAreas.0",
+          "start": 6951,
+          "end": 6967,
+          "source": "self-sacrifice",
+          "sourceSha256": "86a546d877ddf9315fa45d446e56deffe6c719a5ca06a960e22e1317825aba3c",
+          "rawNodeSha256": "ebb33ec99c3392ce788094d84833a1933250be71299519c5842d3cf7dcda6638",
+          "text": "আত্মত্যাগ"
+        },
+        {
+          "id": "provider.da70a1de91895c0c839ac47c",
+          "context": "numberProfiles.en.33.growthAreas.1",
+          "start": 6969,
+          "end": 6989,
+          "source": "emotional overload",
+          "sourceSha256": "cca01875ce43aa31403855cd5adeb81793ba50a923b2675d6b6f1da7854b4e19",
+          "rawNodeSha256": "550907b28a2172a9f0bd8897cdf802e4fcea038f38ef4de5cfb03a71f3aee40f",
+          "text": "আবেগের অতিরিক্ত চাপ"
+        },
+        {
+          "id": "provider.3b6b41a487d9776aefe9fc8a",
+          "context": "numberProfiles.en.33.guidance",
+          "start": 6992,
+          "end": 7041,
+          "source": "Serve with care and strong personal boundaries.",
+          "sourceSha256": "68ef1ef3b69e3b77189aa2badd38e84e9056fcbf09d239d100b45800da31a435",
+          "rawNodeSha256": "5af3a304d36ba72123fd8cc44bbc94ac82b07ee4651d01da2a376bb62e7c50a5",
+          "text": "অন্যের সেবা করুন যত্ন নিয়ে, আর নিজের সীমা দৃঢ়ভাবে বজায় রাখুন।"
+        }
+      ]
+    },
+    {
+      "file": "lib/reports/automatic-report-content.ts",
+      "sourceSha256": "843e134b7bfdd123afffbdd2216c6e48ca7d34283f2e61baa0c18a480e5d78ae",
+      "units": [
+        {
+          "id": "provider.f162c9d544f85f6b45e250a1",
+          "context": "BOUNDARY",
+          "start": 1838,
+          "end": 2089,
+          "source": "Calculated by the Naksharix internal Lahiri/whole-sign engine. Not independently ephemeris-certified. Astrology and numerology are traditional reflective frameworks, not scientifically established predictions or a substitute for professional advice.",
+          "sourceSha256": "233a79be21a0e9cbcf6428659b9cfb06b134e2d6552c07effb3226e6df2f235a",
+          "rawNodeSha256": "71d79a8f45686917bf8bb8f154587ade007a8c6f0de749d5f1f6b360f387f9d7",
+          "text": "Naksharix-এর নিজস্ব গণনাব্যবস্থায় লাহিড়ী অয়নাংশ ও পূর্ণরাশি ভাবপদ্ধতি ব্যবহার করে এই গণনা করা হয়েছে। ফলের নির্ভুলতা কোনো স্বাধীন জ্যোতির্বৈজ্ঞানিক পঞ্জিকা দিয়ে প্রত্যয়িত হয়নি। জ্যোতিষ ও সংখ্যাতত্ত্ব আত্মপর্যালোচনার প্রচলিত পদ্ধতি। এগুলি বৈজ্ঞানিকভাবে প্রতিষ্ঠিত পূর্বাভাস দেয় না এবং পেশাদার পরামর্শের বিকল্পও নয়।"
+        }
+      ]
+    },
+    {
+      "file": "lib/reports/editorial-pdf.ts",
+      "sourceSha256": "93d29f581f4e8c84aee2f9699afe4d8eac78cfdf832ddd276c3657f10b9fc40b",
+      "units": [
+        {
+          "id": "provider.e6375a63f48dafb371833ae0",
+          "context": "royal.cover-reference-label",
+          "start": 32134,
+          "end": 32141,
+          "source": "Ref: ",
+          "sourceSha256": "e6e6eaf82d0ae2016efb58ba9cca3656759ed206d5575de0118295d3f6b386e0",
+          "rawNodeSha256": "745a4c28574cca91c846e49f9dd4b2f0d26a3c0686fed35d78e9dd7cd98f3c69",
+          "text": "নথির পরিচিতি: "
+        }
+      ]
+    },
+    {
+      "file": "lib/reports/premium-report-generation-service.ts",
+      "sourceSha256": "fb96042b60514405a84b9d9054c22e8cb0f0c96473970f74166d48871d7c5d57",
+      "units": [
+        {
+          "id": "provider.7c22ea880bb6cbe01f3664a7",
+          "context": "royal.pdf-subject.automated",
+          "start": 8865,
+          "end": 8971,
+          "source": "Personalized calculated astrology and numerology report; independent chart verification remains required",
+          "sourceSha256": "aec19385c64cd63d3d0b83703fe99623e91138873049525e69650e719efb709d",
+          "rawNodeSha256": "b1acca7894a4f62a2bfe3471e6d47f396910eeedc0113acf511dc91b347f1720",
+          "text": "ব্যক্তিগত তথ্যের ভিত্তিতে জ্যোতিষ ও সংখ্যাতত্ত্বের গণনাভিত্তিক প্রতিবেদন। জন্মকুণ্ডলীর স্বতন্ত্র যাচাই এখনও প্রয়োজন।"
+        }
+      ]
+    }
+  ]
+}

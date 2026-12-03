@@ -38,5 +38,11 @@
         "sha256": "2659aa180d5ff84d43892d12e2219deb687de73b88bfed1506f4deaef0724f51"
       }
     ]
+  },
+  "protectedDevelopmentRun": {
+    "branch": "implementation/six-modules-20261203",
+    "corpusSha256": "61ec60152caf37385eea01812441c94ad9d38f60b4b614e7f8cf5c4dd03af952",
+    "selectionSha256": "55df3eebfd4e4107758646ce8d45cd1d83787e0a9f9025f3a3f370fa52b64bb1",
+    "certificateSha256": "b86b0a48c6002f14efbda74588a8da50a096c13b0e74f4d8f0e3e931f54c8115"
   }
 }

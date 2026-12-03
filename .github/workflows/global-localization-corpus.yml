@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - 'feat/global-multilingual-regional-engine-20261201'
+      - 'implementation/six-modules-20261203'
     paths:
       - '.github/localization/continue.json'
   workflow_dispatch:
@@ -14,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare-source:
-    if: github.ref_name == 'feat/global-multilingual-regional-engine-20261201'
+    if: github.ref_name == 'feat/global-multilingual-regional-engine-20261201' || github.ref_name == 'implementation/six-modules-20261203'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -103,10 +104,13 @@ jobs:
           node scripts/plan-localization-scope.mjs --coverage "$RUNNER_TEMP/prepared/recovered/coverage.json" --corpus "$RUNNER_TEMP/prepared/corpus.json" --blocked-model-locales "$blocked" > "$RUNNER_TEMP/prepared/plan.json"
           node -e 'const p=require(process.argv[1]); console.log("standard="+JSON.stringify(p.standardMatrix));console.log("indic="+JSON.stringify(p.indicMatrix));console.log("standard_count="+p.standardJobs);console.log("indic_count="+p.indicJobs);' "$RUNNER_TEMP/prepared/plan.json" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/prepared/plan.json"
+      - name: Prepare public English sources and missing-ID grants only
+        if: github.ref_name == 'implementation/six-modules-20261203'
+        run: python scripts/localization-private-shards.py prepare "$RUNNER_TEMP/prepared" "$RUNNER_TEMP/public-work"
       - uses: actions/upload-artifact@v4
         with:
           name: scoped-source-input-${{ github.sha }}
-          path: ${{ runner.temp }}/prepared
+          path: ${{ runner.temp }}/${{ github.ref_name == 'implementation/six-modules-20261203' && 'public-work' || 'prepared' }}
           retention-days: 14
           if-no-files-found: error
   public-corpus-drafts:
@@ -130,6 +134,7 @@ jobs:
           name: scoped-source-input-${{ github.sha }}
           path: ${{ runner.temp }}/prepared
       - uses: actions/cache@v4
+        if: github.ref_name != 'implementation/six-modules-20261203'
         with:
           path: ${{ runner.temp }}/public-corpus-drafts
           key: global-corpus-draft-bulk-v3-${{ matrix.shard }}-${{ github.sha }}
@@ -155,13 +160,17 @@ jobs:
             --locales "${{ matrix.locales }}" --max-units 4000 \
             --seconds 3600 --per-locale-seconds 1800 --threads 4
       - name: Isolate packs named by this inference receipt
+        if: github.ref_name != 'implementation/six-modules-20261203'
         run: python scripts/export-current-translation-shard.py "$RUNNER_TEMP/public-corpus-drafts" "$RUNNER_TEMP/current-public-drafts"
+      - name: Encrypt development draft checkpoint
+        if: always() && github.ref_name == 'implementation/six-modules-20261203'
+        run: python scripts/localization-private-shards.py seal "$RUNNER_TEMP/prepared" "$RUNNER_TEMP/public-corpus-drafts" "$RUNNER_TEMP/sealed" .github/localization/implementation-61ec6015.crt.pem
       - name: Preserve draft texts and real coverage evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: scoped-corpus-drafts-${{ matrix.shard }}-${{ github.sha }}
-          path: ${{ runner.temp }}/current-public-drafts
+          path: ${{ runner.temp }}/${{ github.ref_name == 'implementation/six-modules-20261203' && 'sealed' || 'current-public-drafts' }}
           retention-days: 14
           if-no-files-found: error
 
@@ -186,6 +195,7 @@ jobs:
           name: scoped-source-input-${{ github.sha }}
           path: ${{ runner.temp }}/prepared
       - uses: actions/cache@v4
+        if: github.ref_name != 'implementation/six-modules-20261203'
         with:
           path: ${{ runner.temp }}/indic-corpus-drafts
           key: indic-scoped-draft-v1-${{ matrix.locale }}-${{ github.sha }}
@@ -207,16 +217,19 @@ jobs:
           INDIC_LOCALE: ${{ matrix.locale }}
         run: |
           python scripts/localization-indic-recovery.py --out "$RUNNER_TEMP/indic-corpus-drafts" --corpus "$RUNNER_TEMP/prepared/corpus.json" --seed-dir "$RUNNER_TEMP/prepared/recovered" --locale "$INDIC_LOCALE" --max-units 4000 --seconds 3600
+      - name: Encrypt development draft checkpoint
+        if: always() && github.ref_name == 'implementation/six-modules-20261203'
+        run: python scripts/localization-private-shards.py seal "$RUNNER_TEMP/prepared" "$RUNNER_TEMP/indic-corpus-drafts" "$RUNNER_TEMP/sealed" .github/localization/implementation-61ec6015.crt.pem
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: scoped-indic-drafts-${{ matrix.locale }}-${{ github.sha }}
-          path: ${{ runner.temp }}/indic-corpus-drafts
+          path: ${{ runner.temp }}/${{ github.ref_name == 'implementation/six-modules-20261203' && 'sealed' || 'indic-corpus-drafts' }}
           retention-days: 14
           if-no-files-found: error
   prepare-review-queue:
     needs: [prepare-source, public-corpus-drafts, indic-corpus-drafts]
-    if: ${{ always() && needs.prepare-source.result == 'success' }}
+    if: ${{ always() && github.ref_name != 'implementation/six-modules-20261203' && needs.prepare-source.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

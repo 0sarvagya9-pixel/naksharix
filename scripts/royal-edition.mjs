@@ -4,6 +4,7 @@ import Module,{createRequire} from "node:module";
 import {pathToFileURL} from "node:url";
 import ts from "typescript";
 import {collectRoyalSources,royalSourceTransform} from "./royal-editions/source.mjs";
+import {loadProviderExtension,providerSourceTransform} from "./royal-editions/provider-extension.mjs";
 import {editionFromCorpus} from "./royal-editions/from-corpus.mjs";
 import {inspectEdition,loadEdition,reconcileEdition} from "./royal-editions/bundle.mjs";
 
@@ -33,6 +34,7 @@ if(command==="catalog"&&args.length===1){
   }else if(command==="render"&&args.length===3){
     const edition=loadEdition(manifest,bundle);
     const request=read(args[1]);
+    const provider=loadProviderExtension(target.code,{term:value=>terms.has(value)?edition.translate(terms.get(value)):value});
     // Stage one fixed calculation input on this host. No DB, order creation,
     // email or live checkout path is involved.
     process.env.ASTROLOGY_PROVIDER="own_engine";
@@ -42,14 +44,19 @@ if(command==="catalog"&&args.length===1){
     Module._load=function(name,...rest){return name==="server-only"?{}:originalLoad.call(this,name,...rest);};
     require.extensions[".ts"]=(mod,file)=>{
       const relative=path.relative(process.cwd(),file),source=modules.get(relative);
+      const providerPoints=provider?.modules.get(relative);
+      const before=[];
+      if(source)before.push(royalSourceTransform(source.points));
+      if(providerPoints)before.push(providerSourceTransform(providerPoints));
       const output=ts.transpileModule(source?.code??fs.readFileSync(file,"utf8"),{
         fileName:file,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true},
-        transformers:source?{before:[royalSourceTransform(source.points)]}:undefined
+        transformers:{before}
       });
       // Pass a scoped resolver into the transformed module. Do not install a
       // translation global in the real app or serialize the request values.
       mod.__royalUnit=edition.translate;
-      mod._compile("const __nxRoyalUnit = module.__royalUnit;\n"+output.outputText,file);
+      mod.__providerUnit=provider?.apply;
+      mod._compile("const __nxRoyalUnit = module.__royalUnit, __nxProviderUnit = module.__providerUnit;\n"+output.outputText,file);
       if(relative==="lib/reports/editorial-display.ts"){
         const fallback=mod.exports.editorialTerm;
         mod.exports.editorialTerm=(value,locale)=>terms.has(value)?edition.translate(terms.get(value)):fallback(value,locale);
@@ -62,12 +69,13 @@ if(command==="catalog"&&args.length===1){
     const assembled=await assembleAutomaticPaidReport({slug:request.slug,birth:request.birth,extra:request.extra,question:request.question??"",language:"en",now});
     const rendered=await generatePremiumReportPdf({
       requestId:"staged-royal-"+request.slug,templateId:request.slug,content:assembled.content,
-      customerName:request.birth.name,reportTitle:"STAGED EDITORIAL PREVIEW | "+assembled.title,status:"ready_for_generation",automatedInputValidated:true,
-      language:"en",editionLocale:target.code,editionFontSamples:edition.fontSamples
+      customerName:request.birth.name,reportTitle:provider?provider.previewTitle("STAGED EDITORIAL PREVIEW | ",assembled.title):"STAGED EDITORIAL PREVIEW | "+assembled.title,status:"ready_for_generation",automatedInputValidated:true,
+      language:"en",editionLocale:target.code,editionFontSamples:[...edition.fontSamples,...(provider?.fontSamples??[])]
     });
     if(!rendered.generated)throw Error(rendered.reason);
     fs.writeFileSync(args[2],rendered.bytes,{flag:"wx"});
     console.log(JSON.stringify({stage:"editorial-bundle-preview",locale:target.code,sku:request.slug,registeredUnits:manifest.units.length,usedUnits:edition.uses.size,
+      providerUnits:provider?.size??0,evaluatedProviderUnits:provider?.uses.size??0,
       bytes:rendered.bytes.length,customerAvailability:false,wholeReportLanguageVerified:false}));
   }else throw Error("Incorrect Royal edition arguments");
 }else throw Error("Usage: royal-edition.mjs catalog OUT | from-corpus CORPUS RECONCILED OUT | missing BUNDLE OUT | check BUNDLE | render BUNDLE REQUEST OUT.pdf");
