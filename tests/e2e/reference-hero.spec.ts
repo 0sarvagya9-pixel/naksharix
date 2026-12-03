@@ -86,6 +86,14 @@ test.describe("Owner-approved NAKSHARIX gallery reference fidelity", () => {
   test("public detail banners use approved navy instead of obsolete burgundy overlay", async ({ page }) => {
     for (const route of ["/kundli", "/reports", "/shop", "/consultation"]) {
       await page.goto(route, { waitUntil: "domcontentloaded" });
+      if (route === "/shop") {
+        const compact = page.getByTestId("shop-context-header");
+        await expect(compact).toBeVisible();
+        await expect(compact.getByRole("heading", {level:1,name:/Naksharix Spiritual Catalogue/i})).toBeVisible();
+        await expect(compact.locator("img")).toHaveCount(1);
+        await expect.poll(async()=>Math.round((await compact.boundingBox())?.height??999)).toBeLessThanOrEqual(120);
+        continue;
+      }
       const banner = page.locator(".nx-ed-inner-banner");
       const shade = banner.locator(".nx-ed-inner-banner-shade");
       await expect(banner).toBeVisible();
@@ -123,7 +131,7 @@ test.describe("Owner-approved NAKSHARIX gallery reference fidelity", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     for (const [route, selector] of [
       ["/reports", "#report-catalogue > div"],
-      ["/shop", ".nx-gallery-shop-grid > div"]
+      ["/shop", '[data-testid="compact-shop-grid"] > article']
     ] as const) {
       await page.goto(route, { waitUntil: "domcontentloaded" });
       const first = page.locator(selector).first();
@@ -147,7 +155,7 @@ test.describe("Owner-approved NAKSHARIX gallery reference fidelity", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     for (const [route, selector] of [
       ["/reports", "#report-catalogue"],
-      ["/shop", ".nx-gallery-shop-grid"]
+      ["/shop", '[data-testid="compact-shop-grid"]']
     ] as const) {
       await page.goto(route, { waitUntil: "domcontentloaded" });
       const grid = page.locator(selector);

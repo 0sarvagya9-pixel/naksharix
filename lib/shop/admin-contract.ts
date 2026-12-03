@@ -1,5 +1,6 @@
 import type {CatalogueText, ShopProduct} from "@/lib/manual-catalogue";
 import {isShippingCountry} from "@/lib/shop/shipping-rules";
+import {validMerchantListing} from "@/lib/shop/merchant-feed.mjs";
 export type ShippingAdminProduct={id:string;name:string;names?:CatalogueText;status:string};
 export type ShippingAdminRate={id:string;country:string;productId:string;postalPrefix:string;shippingPaisePerUnit:number;taxPaisePerUnit:number;maxQuantity:number;carrier:string;evidenceReference:string;dutiesMode:"INCLUDED"|"RECIPIENT_MAY_PAY";expiresAt:string;active:boolean;version:number};
 export type ShippingRateInput=Omit<ShippingAdminRate,'id'|'version'>&{id?:string;expectedVersion:number;confirmed:boolean};
@@ -25,6 +26,7 @@ export function savedShippingRate(value:unknown,input:ShippingRateInput,existing
 export function isAdminShopProduct(value:unknown):value is ShopProduct{
  const p=shopAdminObject(value);if(!p||!text(p.id,1,128)||!text(p.slug,1,101)||!/^[a-z0-9][a-z0-9-]*$/.test(p.slug)||!text(p.category,1,70)||!text(p.purpose,0,100)||!text(p.imageUrl,0,1500)||!['active','inactive'].includes(String(p.status))||typeof p.featured!=='boolean'||!date(p.createdAt)||!date(p.updatedAt)||!['name','shortDescription','longDescription','imageAlt','priceLabel','howToUse','careNote','disclaimer'].every(key=>localized(p[key])))return false;
  if(!Array.isArray(p.tags)||p.tags.length>24||!p.tags.every(tag=>text(tag,0,100))||!(p.unitPricePaise===undefined||p.unitPricePaise===null||integer(p.unitPricePaise,100,1e8))||!(p.imageRights===undefined||rights(p.imageRights))||!(p.imageEvidenceUrl===undefined||text(p.imageEvidenceUrl,0,500)))return false;
+ if(p.merchantListing!==undefined&&!validMerchantListing(p.merchantListing))return false;
  return p.galleryImages===undefined||Array.isArray(p.galleryImages)&&p.galleryImages.length<=8&&p.galleryImages.every(value=>{const image=shopAdminObject(value);return !!image&&text(image.url,1,1500)&&text(image.alt,3,180)&&rights(image.imageRights)&&text(image.evidenceUrl,0,500)&&(image.credit===undefined||text(image.credit,0,260))&&(image.licenseName===undefined||text(image.licenseName,0,110))&&(image.licenseUrl===undefined||text(image.licenseUrl,0,500));});
 }
 export function readAdminShopCatalogue(value:unknown):{products:ShopProduct[];version:number}|null{

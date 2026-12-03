@@ -15,7 +15,7 @@ function load(file) {
   new Function("require", "module", "exports", compiled)(name => {
     const resolved = name.startsWith("@/") ? path.join(root, name.slice(2)) : path.resolve(path.dirname(file), name);
     assert.ok(resolved.startsWith(root + path.sep), "Only application data modules are loaded");
-    return load(resolved + ".ts");
+    return load(resolved.endsWith(".mjs") ? resolved : resolved + ".ts");
   }, compiledModule, compiledModule.exports);
   return compiledModule.exports;
 }

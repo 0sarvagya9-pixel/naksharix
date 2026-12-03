@@ -12,7 +12,7 @@ export function compileSource(file,{baseline,baselineFiles=[]}={}){
  const relative=path.relative(process.cwd(),file).replaceAll(path.sep,"/");
  const source=baseline&&baselineFiles.includes(relative)?execFileSync("git",["show",baseline+":"+relative],{encoding:"utf8"}):readFileSync(file,"utf8");
  if(file.endsWith(".json"))return "module.exports="+source+";";
- return /\.tsx?$/.test(file)?ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText:source;
+ return /\.(?:tsx?|mjs)$/.test(file)?ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText:source;
 }
 /** Bundles actual local source and installed pure-JS packages. External seams must be declared. */
 export function browserModules(entries,external,options={}){

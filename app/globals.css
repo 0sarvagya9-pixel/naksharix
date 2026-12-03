@@ -593,3 +593,12 @@ header.sticky [aria-current="page"] { color: var(--nx-accent) !important; }
 @layer base {
   select, textarea, input { color-scheme: light; }
 }
+
+/* Scoped lightweight perspective/motion; no invented 3D product geometry. */
+.nx-compact-product-card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;transform-style:preserve-3d}
+.nx-shop-gallery-zoom{transition:transform .2s ease}.nx-shop-press{transition:transform .12s ease,background-color .12s ease}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.nx-compact-product-card:hover{box-shadow:0 9px 24px #522a3318;border-color:#cba99e}.nx-compact-product-card a>div>img{transition:transform .18s ease}.nx-compact-product-card:hover a>div>img{transform:perspective(1000px) rotateX(2deg) scale(1.025)}.nx-shop-gallery-zoom:hover{transform:scale(1.025)}.nx-shop-press:active{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){.nx-compact-product-card,.nx-shop-gallery-zoom,.nx-shop-press{transition:none;transform:none}}
+
+body.naksh-page-bg [data-page-kind="shop"] .nx-compact-product-card img{object-fit:contain;}
+@media(prefers-reduced-motion:reduce){.nx-compact-product-card img{transition:none;transform:none;}}
