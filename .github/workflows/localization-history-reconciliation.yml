@@ -48,6 +48,10 @@ jobs:
           const c=require('./.github/localization/history-reconcile.json');
           assert.equal(c.schemaVersion,1);
           assert.equal(c.releaseAuthorized,false);
+          if (c.priorSelectedArtifactId!==undefined) {
+            assert.ok(c.priorArtifactIds.includes(c.priorSelectedArtifactId));
+            assert.match(c.artifactDigests[String(c.priorSelectedArtifactId)],/^[a-f0-9]{64}$/);
+          }
           for(const [type,ids] of [['artifact',c.priorArtifactIds],['run',c.priorRunIds]]) {
             assert.ok(Array.isArray(ids));
             for(const id of ids) { assert.ok(Number.isSafeInteger(id)&&id>0); console.log(type+'\t'+id); }
@@ -76,9 +80,20 @@ jobs:
           test -s "$RUNNER_TEMP/history-input/artifact-ids.txt"
           while read -r id; do
             case "$id" in ''|*[!0-9]*) exit 1;; esac
-            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --jq 'select(.expired == false) | .name' | grep -Ex 'scoped-language-review-evidence-[a-f0-9]+'
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$RUNNER_TEMP/history-input/artifact-$id.json"
+            node - "$RUNNER_TEMP/history-input/artifact-$id.json" "$id" <<'NODE'
+          const assert=require('node:assert/strict');
+          const a=require(process.argv[2]), c=require('./.github/localization/history-reconcile.json');
+          assert.equal(a.id,Number(process.argv[3]));
+          assert.equal(a.expired,false);
+          assert.match(a.name,/^scoped-language-review-evidence-[a-f0-9]{40}$/);
+          assert.match(a.digest,/^sha256:[a-f0-9]{64}$/);
+          if(c.artifactDigests?.[String(a.id)])assert.equal(a.digest,'sha256:'+c.artifactDigests[String(a.id)]);
+          NODE
             mkdir -p "$RUNNER_TEMP/history/$id"
             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/history-input/$id.zip"
+            expected="$(node -p 'require(process.argv[1]).digest.slice(7)' "$RUNNER_TEMP/history-input/artifact-$id.json")"
+            printf '%s  %s\n' "$expected" "$RUNNER_TEMP/history-input/$id.zip" | sha256sum --check --strict
             unzip -tq "$RUNNER_TEMP/history-input/$id.zip"
             unzip -q "$RUNNER_TEMP/history-input/$id.zip" 'scoped-review-memory/*' -d "$RUNNER_TEMP/history/$id"
             test -s "$RUNNER_TEMP/history/$id/scoped-review-memory/coverage.json"
@@ -89,7 +104,14 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/reconcile-scoped-localization.py --self-test
-          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/history-input/corpus.json" --registry "$RUNNER_TEMP/history-input/registry.json" --seed-dir "$RUNNER_TEMP/history-input/authored" --draft-dir "$RUNNER_TEMP/history" --draft-dir lib/localization/draft-corpus --out "$RUNNER_TEMP/scoped-review-memory"
+          python scripts/build-public-translation-review-queue.py --self-test
+          prior_id="$(node -p 'require("./.github/localization/history-reconcile.json").priorSelectedArtifactId || ""')"
+          prior_args=()
+          if [ -n "$prior_id" ]; then
+            case "$prior_id" in ''|*[!0-9]*) exit 1;; esac
+            prior_args=(--prior-selected-dir "$RUNNER_TEMP/history/$prior_id/scoped-review-memory")
+          fi
+          python scripts/reconcile-scoped-localization.py --corpus "$RUNNER_TEMP/history-input/corpus.json" --registry "$RUNNER_TEMP/history-input/registry.json" --seed-dir "$RUNNER_TEMP/history-input/authored" --draft-dir "$RUNNER_TEMP/history" --draft-dir lib/localization/draft-corpus "${prior_args[@]}" --out "$RUNNER_TEMP/scoped-review-memory"
           python scripts/build-public-translation-review-queue.py --corpus "$RUNNER_TEMP/history-input/corpus.json" --registry "$RUNNER_TEMP/history-input/registry.json" --draft-dir "$RUNNER_TEMP/scoped-review-memory" --out "$RUNNER_TEMP/scoped-public-review-queue.json"
           node - "$RUNNER_TEMP/scoped-review-memory/coverage.json" <<'NODE'
           const assert=require('node:assert/strict');

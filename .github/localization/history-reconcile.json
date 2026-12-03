@@ -1,9 +1,15 @@
 {
   "schemaVersion": 1,
   "priorArtifactIds": [
-    15659076524
+    15659076524,
+    15684438049
   ],
   "priorRunIds": [],
   "releaseAuthorized": false,
-  "reason": "Recover the newest successful reconciliation-job artifact from corpus run 46935956248 (78/81 jobs; three unsupported-model shards), SHA256 d6744f9e3086f6bb8fc5fe722743121c4f234ada4bfc8ebbee158cb9d7d33931. Reconcile all exact source-bound entries against the current authored and committed draft packs; preserve held conflicts and rejected variants. History-only recovery: no model inference, no native approval, no publication. Retain the historical 477704-entry local-only receipt until the exact new coverage can be compared; never substitute an older coverage count as closure."
+  "reason": "Preserve exact-corpus previously selected drafts when new valid alternative drafts disagree. Both historical archives must verify SHA-256. All disagreements remain visible, separately counted and blocked from release; no new inference, no native approval. Current authored/editorial decisions and known invalid/collision exclusions remain authoritative.",
+  "priorSelectedArtifactId": 15659076524,
+  "artifactDigests": {
+    "15659076524": "d6744f9e3086f6bb8fc5fe722743121c4f234ada4bfc8ebbee158cb9d7d33931",
+    "15684438049": "f179a51b4fdd988bfd0f88458f9a3274280b2805e2f1330e98bb0d07836b96b1"
+  }
 }

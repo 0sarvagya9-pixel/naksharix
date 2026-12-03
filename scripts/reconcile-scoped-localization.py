@@ -343,7 +343,81 @@ def test_editorial_recovery():
         assert apply_editorial_recovery(locale, units, empty, {}) == (5, 0, 0)
         assert set(empty) == set(IMMUTABLE_DISPLAY_LITERALS)
 
-def merge(corpus,registry,seed_dir,folders,out):
+def load_prior_selection(directory, corpus, codes):
+    """Explicit exact-corpus historical draft selection, not an approval."""
+    if directory is None:
+        return {}
+    root = Path(directory)
+    coverage = mt.read(root / "coverage.json")
+    if (coverage.get("status") != "DRAFT_ONLY" or coverage.get("releaseAuthorized") is not False
+            or coverage.get("nativeReviewPassed") != 0 or coverage.get("sourceUnits") != len(corpus["units"])
+            or coverage.get("inScopeCount") != len(codes)):
+        raise ValueError("Historical selection scope is not the current draft corpus")
+    rows = {row["locale"]: row for row in coverage["coverage"]}
+    if len(rows) != len(coverage["coverage"]) or set(rows) != set(codes):
+        raise ValueError("Historical selection locale ledger mismatch")
+    ids = {u["id"] for u in corpus["units"]}
+    selected = {}
+    for code in codes:
+        pack = mt.read(root / (code + ".json"))
+        entries, missing = pack.get("entries"), pack.get("missingIds")
+        if (pack.get("schemaVersion") != 1 or pack.get("locale") != code
+                or pack.get("releaseAuthorized") is not False
+                or pack.get("corpusSha256") != corpus["corpusSha256"]
+                or not isinstance(entries, dict) or not isinstance(missing, list)
+                or set(entries) & set(missing) or set(entries) | set(missing) != ids
+                or len(missing) != len(set(missing))
+                or len(entries) != rows[code]["draftEntries"] or len(missing) != rows[code]["missing"]
+                or not isinstance(pack.get("conflicts"), dict)):
+            raise ValueError("Historical selection packet mismatch for " + code)
+        selected[code] = entries
+    if sum(len(v) for v in selected.values()) != coverage["draftEntries"]:
+        raise ValueError("Historical selection total mismatch")
+    return selected
+
+
+def retain_prior_drafts(code, units, entries, conflicts, prior):
+    """Retain an exact still-valid prior selection only as a disputed draft.
+
+    Run after editorial adjudication; never overwrite current selections,
+    remove a review dispute, restore known invalid text or cross a source hash.
+    """
+    if code == "en":
+        return 0
+    retained = 0
+    for uid, old in prior.items():
+        unit = units.get(uid)
+        dispute = conflicts.get(uid)
+        if uid in entries or not unit or not isinstance(old, dict) or not isinstance(dispute, dict):
+            continue
+        if (old.get("sourceSha256") != unit["sourceSha256"] or
+                dispute.get("sourceSha256") != unit["sourceSha256"] or
+                dispute.get("classification") == "BIRTH_DATE_TIME_LABEL_COLLISION" or
+                old.get("reviewStatus") != "DRAFT_NATIVE_REVIEW_REQUIRED"):
+            continue
+        value = old.get("text")
+        if not isinstance(value, str) or mt.valid(unit, value, code):
+            continue
+        candidates = dispute.get("candidates", [])
+        if not isinstance(candidates, list) or not any(isinstance(x, str) and unicodedata.normalize("NFC", x) == unicodedata.normalize("NFC", value) for x in candidates):
+            continue
+        row = {"sourceSha256": unit["sourceSha256"], "text": value,
+               "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+               "historicalSelection": "EXACT_CORPUS_PRIOR_DRAFT_RETAINED_WITH_DISPUTE"}
+        if old.get("origin") == PLACEHOLDER_ORIGIN and unit["source"] in mt.CANONICAL and value == unit["source"]:
+            row["origin"] = PLACEHOLDER_ORIGIN
+        elif isinstance(old.get("origins"), list) and PLACEHOLDER_ORIGIN in old["origins"] and unit["source"] in mt.CANONICAL and value == unit["source"]:
+            row["origins"] = origin_labels(candidate_origin(unit, value, old["origins"]))
+        entries[uid] = row
+        # Keep the complete alternative ledger; the explicit conflict remains a
+        # qualification blocker even if only a previously rejected form remains.
+        dispute["existingRetained"] = True
+        dispute["historicalSelectionRetained"] = True
+        retained += 1
+    return retained
+
+
+def merge(corpus,registry,seed_dir,folders,out,prior_selected_dir=None):
     units=corpus["units"]
     if corpus.get("schemaVersion")!=1 or mt.sha_text(json.dumps(units,ensure_ascii=False,separators=(",",":")))!=corpus["corpusSha256"]:
         raise ValueError("Invalid corpus digest")
@@ -353,6 +427,7 @@ def merge(corpus,registry,seed_dir,folders,out):
     codes=[r["code"] for r in registry if r["code"] not in DEFERRED]
     if codes!=corpus.get("targetLocales") or len(set(codes))!=len(codes):
         raise ValueError("Scope mismatch")
+    prior_selected=load_prior_selection(prior_selected_dir,corpus,codes)
     pools={c:{} for c in codes}
     contested={c:set() for c in codes}
     unqualified={c:{} for c in codes}
@@ -481,19 +556,62 @@ def merge(corpus,registry,seed_dir,folders,out):
         bulk_counts = bulk.apply_hinglish_editorial(code, byid, entries, conflicts, mt, BULK_EDITORIAL)
         current_editorial_counts = bulk.apply_current_editorial(code, byid, entries, conflicts, mt, CURRENT_EDITORIAL, corpus['corpusSha256'])
         exact_memory_count = bulk.recover_exact_memory(code, byid, entries, conflicts, mt)
+        historical_retained=retain_prior_drafts(code,byid,entries,conflicts,prior_selected.get(code,{}))
+        quarantine_birth_field_collision(byid,entries,conflicts)
+        historical_retained=sum(row.get("historicalSelection")=="EXACT_CORPUS_PRIOR_DRAFT_RETAINED_WITH_DISPUTE" for row in entries.values())
+        selected_disputed=sum(uid in conflicts for uid in entries)
         seed_count=len(seeded_ids.intersection(entries))
         missing=[u["id"] for u in units if u["id"] not in entries]
+        missing_disputed=sum(uid in conflicts for uid in missing)
         confirmed=sum(row.get("classification")=="CANONICAL_PLACEHOLDER_ONLY" for row in conflicts.values())
         possible=sum(row.get("classification")=="POSSIBLE_CANONICAL_PLACEHOLDER" for row in conflicts.values())
-        coverage.append({"locale":code,"sourceUnits":len(units),"authoredSeeds":seed_count,"recovered":len(entries)-seed_count,"draftEntries":len(entries),"missing":len(missing),"conflicts":len(conflicts),"conflictsRequiringReview":len(conflicts)-confirmed,"confirmedCanonicalPlaceholderConflicts":confirmed,"possibleCanonicalPlaceholderConflicts":possible,"nativeReviewPassed":0,"immutableSourceEntries":immutable_count,"editorialDraftRepairs":editorial_applied,"editorialDisputesResolved":editorial_resolved,"bulkEditorialMissingFilled":bulk_counts["missingFilled"],"bulkEditorialExistingCorrected":bulk_counts["existingCorrected"],"bulkEditorialDisputesAdjudicated":bulk_counts["knownDisputesAdjudicated"],"bulkEditorialUnexaminedHeld":bulk_counts["unexaminedVariantsHeld"],"bulkEditorialRetainedTerms":bulk_counts["retainedDisplayTerms"],"bulkExactMemoryFilled":exact_memory_count,"currentEditorialMissingFilled":current_editorial_counts["missingFilled"],"currentEditorialCorrected":current_editorial_counts["existingCorrected"],"currentEditorialDisputesAdjudicated":current_editorial_counts["knownDisputesAdjudicated"],"currentEditorialUnexaminedHeld":current_editorial_counts["unexaminedVariantsHeld"]})
+        coverage.append({"locale":code,"sourceUnits":len(units),"authoredSeeds":seed_count,"recovered":len(entries)-seed_count,"draftEntries":len(entries),"missing":len(missing),"conflicts":len(conflicts),"conflictsRequiringReview":len(conflicts)-confirmed,"confirmedCanonicalPlaceholderConflicts":confirmed,"possibleCanonicalPlaceholderConflicts":possible,"nativeReviewPassed":0,"historicalSelectedDraftsRetained":historical_retained,"selectedWithUnresolvedConflicts":selected_disputed,"unconflictedDraftEntries":len(entries)-selected_disputed,"missingWithConflicts":missing_disputed,"missingWithoutConflicts":len(missing)-missing_disputed,"immutableSourceEntries":immutable_count,"editorialDraftRepairs":editorial_applied,"editorialDisputesResolved":editorial_resolved,"bulkEditorialMissingFilled":bulk_counts["missingFilled"],"bulkEditorialExistingCorrected":bulk_counts["existingCorrected"],"bulkEditorialDisputesAdjudicated":bulk_counts["knownDisputesAdjudicated"],"bulkEditorialUnexaminedHeld":bulk_counts["unexaminedVariantsHeld"],"bulkEditorialRetainedTerms":bulk_counts["retainedDisplayTerms"],"bulkExactMemoryFilled":exact_memory_count,"currentEditorialMissingFilled":current_editorial_counts["missingFilled"],"currentEditorialCorrected":current_editorial_counts["existingCorrected"],"currentEditorialDisputesAdjudicated":current_editorial_counts["knownDisputesAdjudicated"],"currentEditorialUnexaminedHeld":current_editorial_counts["unexaminedVariantsHeld"]})
         mt.write(out/(code+".json"),{"schemaVersion":1,"locale":code,"corpusSha256":corpus["corpusSha256"],"releaseAuthorized":False,"entries":entries,"missingIds":missing,"conflicts":conflicts})
     result={"status":"DRAFT_ONLY","releaseAuthorized":False,"catalogCount":len(codes)+len(DEFERRED),"inScopeCount":len(codes),"deferredLocales":sorted(DEFERRED),"sourceUnits":len(units),"draftEntries":sum(r["draftEntries"] for r in coverage),"missing":sum(r["missing"] for r in coverage),"conflicts":sum(r["conflicts"] for r in coverage),"rejected":rejects,"nativeReviewPassed":0,"coverage":coverage}
-    for metric in ("conflictsRequiringReview","confirmedCanonicalPlaceholderConflicts","possibleCanonicalPlaceholderConflicts","immutableSourceEntries","editorialDraftRepairs","editorialDisputesResolved","bulkEditorialMissingFilled","bulkEditorialExistingCorrected","bulkEditorialDisputesAdjudicated","bulkEditorialUnexaminedHeld","bulkEditorialRetainedTerms","bulkExactMemoryFilled","currentEditorialMissingFilled","currentEditorialCorrected","currentEditorialDisputesAdjudicated","currentEditorialUnexaminedHeld"):
+    for metric in ("historicalSelectedDraftsRetained","selectedWithUnresolvedConflicts","unconflictedDraftEntries","missingWithConflicts","missingWithoutConflicts","conflictsRequiringReview","confirmedCanonicalPlaceholderConflicts","possibleCanonicalPlaceholderConflicts","immutableSourceEntries","editorialDraftRepairs","editorialDisputesResolved","bulkEditorialMissingFilled","bulkEditorialExistingCorrected","bulkEditorialDisputesAdjudicated","bulkEditorialUnexaminedHeld","bulkEditorialRetainedTerms","bulkExactMemoryFilled","currentEditorialMissingFilled","currentEditorialCorrected","currentEditorialDisputesAdjudicated","currentEditorialUnexaminedHeld"):
         result[metric]=sum(row[metric] for row in coverage)
+    assert result["draftEntries"]==result["unconflictedDraftEntries"]+result["selectedWithUnresolvedConflicts"]
+    assert result["missing"]==result["missingWithConflicts"]+result["missingWithoutConflicts"]
     mt.write(out/"coverage.json",result)
     return result
 
+def test_prior_selection_retention():
+    source="Home"; uid="public.home"; digest=mt.sha_text(source)
+    unit={"id":uid,"source":source,"sourceSha256":digest}
+    units=[unit]
+    corpus={"schemaVersion":1,"units":units,"corpusSha256":mt.sha_text(json.dumps(units,ensure_ascii=False,separators=(",",":"))),"targetLocales":["fr"]}
+    scope=[{"code":"fr"}]
+    with tempfile.TemporaryDirectory() as temp:
+        root=Path(temp)
+        seed,first,second,prior,merged=(root/name for name in ("seed","first","second","prior","merged"))
+        def pack(text):
+            return {"schemaVersion":1,"locale":"fr","corpusSha256":corpus["corpusSha256"],"releaseAuthorized":False,
+                    "entries":{uid:{"sourceSha256":digest,"text":text,"reviewStatus":"DRAFT_NATIVE_REVIEW_REQUIRED"}}}
+        mt.write(first/"fr.json",pack("Accueil"))
+        mt.write(second/"fr.json",pack("Domicile"))
+        base=merge(corpus,scope,seed,[first],prior)
+        assert base["draftEntries"]==1 and base["conflicts"]==0
+        result=merge(corpus,scope,seed,[prior,second],merged,prior)
+        packet=mt.read(merged/"fr.json")
+        assert result["draftEntries"]==result["historicalSelectedDraftsRetained"]==1
+        assert result["selectedWithUnresolvedConflicts"]==1 and result["unconflictedDraftEntries"]==0
+        assert result["conflicts"]==1 and result["nativeReviewPassed"]==0 and result["releaseAuthorized"] is False
+        assert packet["entries"][uid]["text"]=="Accueil" and packet["conflicts"][uid]["existingRetained"] is True
+        assert packet["conflicts"][uid]["candidates"]==["Accueil","Domicile"]
+        # New authored current copy always wins.
+        mt.write(seed/"fr.json",pack("Page d'accueil"))
+        next_result=merge(corpus,scope,seed,[prior,second],merged,prior)
+        assert mt.read(merged/"fr.json")["entries"][uid]["text"]=="Page d'accueil"
+        assert next_result["historicalSelectedDraftsRetained"]==0 and next_result["conflicts"]==1
+        stale=mt.read(prior/"fr.json");stale["corpusSha256"]="stale";mt.write(prior/"fr.json",stale)
+        try: load_prior_selection(prior,corpus,["fr"])
+        except ValueError: pass
+        else: raise AssertionError("Stale prior selection was accepted")
+    print("HISTORICAL_DRAFT_RETENTION_PASS: exact corpus, retained disputes, current seed priority and stale rejection")
+
+
 def self_test():
+    test_prior_selection_retention()
     moon = mt.PDF_MOON_SIGN
     assert moon["sourceSha256"] == mt.sha_text("Moon Sign")
     assert set(moon["ids"]) == {"pdf.kundliClient.moonSign", "pdf.kundliServer.moonSign"}
@@ -645,10 +763,10 @@ def test_placeholder_evidence():
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--self-test",action="store_true")
-    p.add_argument("--corpus");p.add_argument("--registry");p.add_argument("--seed-dir");p.add_argument("--draft-dir",action="append",default=[]);p.add_argument("--out")
+    p.add_argument("--corpus");p.add_argument("--registry");p.add_argument("--seed-dir");p.add_argument("--draft-dir",action="append",default=[]);p.add_argument("--out");p.add_argument("--prior-selected-dir",help="Exact previous reconciled draft corpus; preserve unresolved alternatives")
     a=p.parse_args()
     if a.self_test: self_test();return
     if not all([a.corpus,a.registry,a.seed_dir,a.out]):p.error("Corpus, registry, current seeds and output required")
-    r=merge(mt.read(a.corpus),mt.read(a.registry),a.seed_dir,a.draft_dir,a.out)
+    r=merge(mt.read(a.corpus),mt.read(a.registry),a.seed_dir,a.draft_dir,a.out,a.prior_selected_dir)
     print(json.dumps({k:v for k,v in r.items() if k!="coverage"}))
 if __name__=="__main__": main()

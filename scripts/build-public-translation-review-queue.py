@@ -71,11 +71,11 @@ def build(corpus,registry,folders):
                 choices=mt.source_bound_alternatives(data,u,conflict,corpus["corpusSha256"])
                 if choices is None:
                     stale+=1;continue
+                contested.add((locale,key))
                 for value in choices:
                     if not valid(u["source"],value) or mt.valid(u,value,locale):
                         rejected+=1;continue
                     candidates.setdefault(locale,{}).setdefault(key,set()).add(value)
-                    contested.add((locale,key))
     packs={}
     conflict_packs={}
     for locale,items in sorted(candidates.items()):
