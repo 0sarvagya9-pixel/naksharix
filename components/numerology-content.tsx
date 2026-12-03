@@ -1,5 +1,6 @@
 "use client";
 
+import { calculatorPreviewCopy } from "@/lib/localization/calculator-preview-copy";
 import {isFullRomanNumerologyName, numerologyNameNotice} from "@/lib/numerology/name";
 import {isNumerologyBirthDate, isNumerologyMobile, isNumerologyVehicle} from "@/lib/numerology/input";
 
@@ -217,6 +218,15 @@ const labels: Record<Locale, Record<string, string>> = {
   }
 };
 
+const previewDictionaryKeys = {
+  formTitle: "numerologyFormTitle", fullName: "fullName", dob: "dateOfBirth",
+  calculate: "numerologyCalculate", calculating: "calculating", coreNumbers: "numerologyCoreNumbers",
+  loShu: "numerologyLoShu", missing: "numerologyMissingNumbers", repeated: "numerologyRepeatedNumbers",
+  daily: "numerologyDaily", remedies: "numerologyPracticalRemedies", strengths: "strengths",
+  guidance: "guidance", strong: "strong", present: "present", coreAnchor: "numerologyCoreNumbers",
+  loShuAnchor: "navLoShu", compatibilityAnchor: "compatibility", dailyAnchor: "daily"
+} as const;
+
 type FormState = {
   name: string;
   dateOfBirth: string;
@@ -227,8 +237,17 @@ type FormState = {
 type Errors = Partial<Record<keyof FormState, string>>;
 
 export function NumerologyContent() {
-  const { tr, locale, apiLocale } = useLanguage();
-  const lang = labels[locale];
+  const { tr, locale, apiLocale, preview } = useLanguage();
+  const formCopy = calculatorPreviewCopy(preview?.code)?.numerology;
+  const lang = useMemo(() => {
+    if (!preview) return labels[locale];
+    const selected = { ...labels[locale] };
+    for (const [field, dictionaryKey] of Object.entries(previewDictionaryKeys)) {
+      // Only reuse a dictionary entry while its English source still matches the form.
+      if (tr(dictionaryKey, "en") === labels.en[field]) selected[field] = tr(dictionaryKey);
+    }
+    return { ...selected, ...formCopy };
+  }, [locale, preview, tr, formCopy]);
   const [form, setForm] = useState<FormState>({ name: "", dateOfBirth: "", mobile: "", vehicle: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [report, setReport] = useState<NumerologyReport | null>(null);
@@ -255,7 +274,7 @@ export function NumerologyContent() {
   function validate() {
     const next: Errors = {};
     if (!form.name.trim()) next.name = lang.required;
-    else if (!isFullRomanNumerologyName(form.name)) next.name = numerologyNameNotice(locale);
+    else if (!isFullRomanNumerologyName(form.name)) next.name = formCopy?.romanName ?? numerologyNameNotice(locale);
     if (!form.dateOfBirth) next.dateOfBirth = lang.required;
     else if (!isNumerologyBirthDate(form.dateOfBirth)) next.dateOfBirth = lang.invalidDate;
     if (form.mobile.trim() && !isNumerologyMobile(form.mobile)) next.mobile = lang.invalidMobile;
@@ -358,7 +377,7 @@ export function NumerologyContent() {
               </Field>
             </div>
 
-            {status === "error" ? <p className="mt-4 rounded-xl border border-red-500/40 bg-red-950/35 px-4 py-3 text-sm text-red-100">{lang.error}</p> : null}
+            {status === "error" ? <p role="alert" className="mt-4 rounded-xl border border-red-500/40 bg-red-950/35 px-4 py-3 text-sm text-red-100">{lang.error}</p> : null}
           </form>
 
           {report ? (

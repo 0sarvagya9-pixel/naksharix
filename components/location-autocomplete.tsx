@@ -23,6 +23,7 @@ export type ResolvedLocation = {
 
 type LocationAutocompleteProps = {
   value: string;
+  initialResolvedValue?: string;
   onChange: (value: string) => void;
   onResolvedLocation: (location: ResolvedLocation | null) => void;
   error?: string;
@@ -34,6 +35,7 @@ type LocationAutocompleteProps = {
 
 export function LocationAutocomplete({
   value,
+  initialResolvedValue,
   onChange,
   onResolvedLocation,
   error,
@@ -48,7 +50,7 @@ export function LocationAutocomplete({
   const listId = useId();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const requestId = useRef(0);
-  const selectedValue=useRef<string|null>(null);
+  const selectedValue = useRef<string | null>(initialResolvedValue === value ? value : null);
   const [manual,setManual]=useState(false),[latitude,setLatitude]=useState(""),[longitude,setLongitude]=useState(""),[offset,setOffset]=useState(""),[manualError,setManualError]=useState(false);
   const [suggestions, setSuggestions] = useState<ResolvedLocation[]>([]);
   const [open, setOpen] = useState(false);
