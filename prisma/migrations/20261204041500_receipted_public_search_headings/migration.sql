@@ -1,6 +1,6 @@
 -- Official public page headings, production revision a65288a3a2763817d0aefa68420bae39742b6c05.
--- Capture manifest 93fd148940f0649b49ce30029cfa49dc318f3c7acde9d8509283b194e27bb97c. Per-page hashes identify the checked HTML and rendered DOM.
--- Twenty-nine existing sources matched byte for byte, including their current
+-- Capture manifest 00da0f7e8fedfb373dc54009c4104f6d93b8195035956b06da23bbf0385679bb. Per-page hashes identify the checked HTML and rendered DOM.
+-- All existing sources in this cohort matched byte for byte, including their current
 -- document titles and summaries. Their prior source, document and placement
 -- rows remain intact. A source first observed here is inserted only once.
 BEGIN;
@@ -34,7 +34,6 @@ INSERT INTO heading_page VALUES
   ('/free-calculators/bhakoot-calculator', 'en', 'Bhakoot Calculator | Kundli Matching | Naksharix', 'Check focused Bhakoot score and Moon-sign distance guidance for Kundli matching.', '8a38d79ca51cf4485639fc3f69651becbd9d2239f49886b9629aa34245c22ab8', 'a38d922c6309f49313bc7b19f220036f9435cf41eb7adfc9d828f14181c47e4d', '2026-12-03T22:55:35.843954+00:00', 'ccb8ca07f5ee412fbb78be00bb0ad42f5c3e9fe95d7fe8b738ce16d1eb60f6ac'),
   ('/free-calculators/dasha-calculator', 'en', 'Free Vimshottari Dasha Calculator and Method | Naksharix', 'Explore Vimshottari Mahadasha and Antardasha timelines, the traditional 120-year period sequence, a worked sub-period example, and birth-data limitations.', '43bb178e4e7071e6f79e01f88e15c1df471dd0cc8f1e98b1fcd06d58b850360a', '2e1928783a0f592e926d0d4b8d5f115eb429081097c24749f843b87e8c5678b0', '2026-12-03T22:55:39.796095+00:00', 'ccb8ca07f5ee412fbb78be00bb0ad42f5c3e9fe95d7fe8b738ce16d1eb60f6ac'),
   ('/free-calculators/destiny-number-calculator', 'en', 'Destiny Number Calculator | Bhagyank / Life Path | Naksharix', 'Calculate Destiny Number, Bhagyank, or Life Path number from date of birth.', '4a181cd0e5f43451a05c0096629a74755243579996b444ffe47f1a8d110ea818', 'f632f77f0db62f832d53e52e2329ecf165f6da009db4e3426a57a006b6e89229', '2026-12-03T22:55:39.998567+00:00', 'ccb8ca07f5ee412fbb78be00bb0ad42f5c3e9fe95d7fe8b738ce16d1eb60f6ac'),
-  ('/free-calculators/guna-milan-calculator', 'en', 'Guna Milan Calculator: Eight Kootas Explained | Naksharix', 'Calculate the traditional Ashtakoota compatibility score and understand the eight factors, 36-point maximum, birth-data assumptions and important limitations.', 'f0504dc4553c5570cbeabbd8f7bab87fee984d624a5ac37e9b476e72cccddb59', '24c991c7d4d4977fd6be38c78027438169821edbd4bf615d9f48461e67697662', '2026-12-03T22:55:39.782201+00:00', 'ccb8ca07f5ee412fbb78be00bb0ad42f5c3e9fe95d7fe8b738ce16d1eb60f6ac'),
   ('/free-calculators/lagna-calculator', 'en', 'Free Lagna Calculator | Find Your Ascendant | Naksharix', 'Find your Vedic Lagna or Ascendant from complete birth details with focused personality guidance.', 'befb5a2b0954dfb2b0dbdf35befd58c28f1cd1ea25b6a631f0e6b94a01bf71f6', '15d0d89a3a95ee67a94d9faa5432fe400db9b56e1558c85d7318139bba38b433', '2026-12-03T22:55:39.812353+00:00', 'ccb8ca07f5ee412fbb78be00bb0ad42f5c3e9fe95d7fe8b738ce16d1eb60f6ac'),
   ('/free-calculators/lo-shu-grid-calculator', 'en', 'Lo Shu Grid Calculator - Birth Date Guide | Naksharix', 'Create a Lo Shu grid from your date of birth. See present, missing and repeated digits, a worked example and a clear explanation of this numerology method.', 'a9d42f7a352019e7d78fed6db6ccb2adad8b47ba45935984bd77fa952f23dd83', '4c9b072b1f17a9046f96764a2fd8275b784618fc9925cbe12c8fb5bd4fcba9b8', '2026-12-03T22:55:39.820922+00:00', 'ccb8ca07f5ee412fbb78be00bb0ad42f5c3e9fe95d7fe8b738ce16d1eb60f6ac'),
   ('/free-calculators/manglik-calculator', 'en', 'Free Manglik Calculator | Manglik Dosha Check | Naksharix', 'Check Manglik indication from complete birth details with calm relationship guidance.', '2e1bfab34f8065f1e0182a04172682239e4c91c056e53661380ae17e9e2c25b5', '0295627c31500666e82372962459ef8a3d7809923c724383a990fc45db10551a', '2026-12-03T22:55:39.871579+00:00', 'ccb8ca07f5ee412fbb78be00bb0ad42f5c3e9fe95d7fe8b738ce16d1eb60f6ac'),
@@ -70,7 +69,6 @@ INSERT INTO heading_term VALUES
   ('en', 'free moon sign calculator', '/free-calculators/moon-sign-calculator'),
   ('en', 'free nakshatra calculator', '/free-calculators/nakshatra-calculator'),
   ('en', 'free yoga calculator', '/free-calculators/yoga-calculator'),
-  ('en', 'guna milan calculator', '/free-calculators/guna-milan-calculator'),
   ('en', 'horoscope articles', '/blog/category/horoscope'),
   ('en', 'how a birth nakshatra is determined', '/free-calculators/nakshatra-calculator'),
   ('en', 'how an antardasha fits inside a mahadasha', '/free-calculators/dasha-calculator'),
@@ -144,11 +142,11 @@ DELETE FROM verified_heading_page p WHERE NOT EXISTS (
   SELECT 1 FROM verified_heading_term t WHERE t.path=p.path
 );
 INSERT INTO "PublicSearchSource" (path, "runId", "checkedAt", "pageHash")
-SELECT path, '93fd148940f0649b49ce30029cfa49dc318f3c7acde9d8509283b194e27bb97c', checked, hash FROM verified_heading_page
+SELECT path, '00da0f7e8fedfb373dc54009c4104f6d93b8195035956b06da23bbf0385679bb', checked, hash FROM verified_heading_page
 WHERE prior_run IS NULL ORDER BY path ON CONFLICT (path) DO NOTHING;
 INSERT INTO "PublicSearchDocument" (path, "runId", locale, title, summary, "domHash")
 SELECT p.path, s."runId", p.locale, p.title, p.summary, p.dom FROM verified_heading_page p
-JOIN "PublicSearchSource" s ON s.path=p.path AND s."pageHash"=p.hash AND s."runId"='93fd148940f0649b49ce30029cfa49dc318f3c7acde9d8509283b194e27bb97c'
+JOIN "PublicSearchSource" s ON s.path=p.path AND s."pageHash"=p.hash AND s."runId"='00da0f7e8fedfb373dc54009c4104f6d93b8195035956b06da23bbf0385679bb'
 WHERE p.prior_run IS NULL ORDER BY p.path ON CONFLICT (path) DO NOTHING;
 INSERT INTO "PublicSearchPlacement" (locale, term, path, field)
 SELECT t.locale, t.term, t.path, 'heading' FROM verified_heading_term t

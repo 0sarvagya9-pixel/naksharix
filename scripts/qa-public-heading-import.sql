@@ -15,7 +15,7 @@ BEGIN
   IF EXISTS (SELECT * FROM before_heading_import EXCEPT SELECT * FROM heading_qa_rows)
     OR (SELECT count(*) FROM "PublicSearchSource") <> 116
     OR (SELECT count(*) FROM "PublicSearchDocument") <> 116
-    OR (SELECT count(*) FROM "PublicSearchPlacement") <> 307 THEN
+    OR (SELECT count(*) FROM "PublicSearchPlacement") <> 306 THEN
     RAISE EXCEPTION 'Public heading migration changed an earlier record or missed an eligible placement';
   END IF;
   IF EXISTS (
