@@ -14,7 +14,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
 import { env } from "@/lib/env";
 import { getShopCatalogue } from "@/lib/shop/catalogue-store";
-import { categoryLabel, isPublicShopProduct, isOrderableShopProduct, type ShopProduct } from "@/lib/manual-catalogue";
+import { categoryLabel, earlierConceptImages, isPublicShopProduct, isOrderableShopProduct, type ShopProduct } from "@/lib/manual-catalogue";
 import { seo } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -52,6 +52,7 @@ export default async function ProductDetails({params}:Props) {
   const orderable=isOrderableShopProduct(product);
   const name=product.name[locale]||product.name.en;
   const image=imageFor(product);
+  const earlierConcepts = earlierConceptImages(product);
   const illustrated=!(product.galleryImages?.length) && (image.endsWith("-illustration.svg")||image.endsWith("-placeholder.svg"));
   const canonicalOrigin = canonicalSeoOrigin(env.NEXT_PUBLIC_APP_URL);
   const productUrl = new URL("/shop/" + encodeURIComponent(product.slug), canonicalOrigin).toString();
@@ -74,7 +75,17 @@ export default async function ProductDetails({params}:Props) {
     <div className="mx-auto max-w-[1500px] px-4 py-5 lg:px-8">
       <Link href="/shop" className="inline-flex items-center gap-2 text-sm font-bold text-[#8e3442]"><ArrowLeft size={16}/> {copy.backShop}</Link>
       <div className="mt-4 grid items-start gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <ProductGallery locale={locale} productName={name} initialSrc={image} initialAlt={product.imageAlt[locale]||name} photos={product.galleryImages||[]} mainImageRights={product.imageRights} itemPhotoVerified={Boolean(discoverySchema)} />
+        <div>
+          <ProductGallery locale={locale} productName={name} initialSrc={image} initialAlt={product.imageAlt[locale]||name} photos={product.galleryImages||[]} mainImageRights={product.imageRights} itemPhotoVerified={Boolean(discoverySchema)} />
+          {earlierConcepts.length > 0 && <details className="mt-3 rounded-xl border border-[#d8b372]/35 bg-white px-4 py-3 text-sm text-[#402a2d]">
+            <summary className="cursor-pointer font-semibold">{copy.earlierConcepts}</summary>
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+              {earlierConcepts.map((url, index) => <li key={url}>
+                <a className="text-[#8e3442] underline" href={url}>{copy.showImage}{index + 1}</a>
+              </li>)}
+            </ul>
+          </details>}
+        </div>
         <div className="rounded-2xl border border-[#d8b372]/35 bg-white p-5 text-[#402a2d] md:p-7">
           <p className="text-sm font-bold uppercase tracking-widest text-[#8e3442]">{categoryLabel(product.category,locale)} • {purposeLabel(product.purpose,locale)}</p>
           <h1 className="mt-2 text-2xl font-bold md:text-3xl">{name}</h1>

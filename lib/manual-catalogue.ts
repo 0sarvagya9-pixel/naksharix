@@ -1,3 +1,4 @@
+import { acceptedConceptAssets } from "@/lib/shop/accepted-concept-assets";
 import type { Locale } from "@/lib/i18n";
 import { referencePhotoForProduct } from "@/lib/shop/real-photo-seeds";
 import { marketPriceForSeed, formatSeedPrice } from "@/lib/shop/market-price-seeds";
@@ -733,7 +734,7 @@ const expansionRules:Record<string,[string,string,string,string]>={
   ]
 };
 /** Generated design concepts, never evidence of supplier inventory or stock. */
-export const shopConceptReferenceImages:Record<string,string[]>={
+const legacyConceptGalleries:Record<string,string[]>={
   "nx-lava-stone-bracelet": [
     "/shop/concept-reference/lava-stone-bracelet/01-hero.jpg"
   ],
@@ -770,11 +771,31 @@ export const shopConceptReferenceImages:Record<string,string[]>={
     "/shop/concept-reference/7-chakra-bracelet/02-angle.jpg"
   ]
 };
+export const shopConceptReferenceImages: Record<string, string[]> = {
+  ...legacyConceptGalleries,
+  ...Object.fromEntries(Object.entries(acceptedConceptAssets).map(([slug, assets]) => [slug, assets.map(image => image.url)]))
+};
+
+function conceptPhotos(name: string, urls: string[]): ProductGalleryImage[] {
+  return urls.map((url, index) => ({
+    url,
+    alt: "AI-generated " + name + " design reference " + (index + 1) + "; not actual supplier inventory",
+    imageRights: "OWNED",
+    evidenceUrl: ""
+  }));
+}
+
+export function earlierConceptImages(product: ShopProduct): string[] {
+  const primary = acceptedConceptAssets[product.slug]?.[0]?.url;
+  if (product.status !== "inactive" || product.id !== "nx-exp-" + product.slug.slice(3) ||
+      !primary || product.imageUrl !== primary || product.imageRights || product.merchantListing) return [];
+  return legacyConceptGalleries[product.slug] || [];
+}
 export function hasConceptReferenceImage(product:Pick<ShopProduct,"imageUrl"|"galleryImages">){return [product.imageUrl,...(product.galleryImages||[]).map(photo=>photo.url)].some(url=>url.includes("/shop/concept-reference/"));}
 export const plannedShopProducts:ShopProduct[]=expansionGroups.flatMap(([category,purpose,items])=>items.map(([en,hi,description])=>{
  const slug="nx-"+en.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const rule=expansionRules[category],date="2026-12-02T00:00:00.000Z";
- const references:ProductGalleryImage[]=(shopConceptReferenceImages[slug]||[]).map((url,index)=>({url,alt:"AI-generated "+en+" design reference "+(index+1)+"; not actual supplier inventory",imageRights:"OWNED",evidenceUrl:""}));
+ const references = conceptPhotos(en, shopConceptReferenceImages[slug] || []);
  return {id:"nx-exp-"+slug.slice(3),slug,category,purpose,name:{en,hi,hinglish:en},
  shortDescription:{en:"Planned "+description+".",hi:hi+" — प्रस्तावित उत्पाद।",hinglish:description+" — planned product."},
  longDescription:{en:"Planned catalogue item: "+description+". "+rule[0]+" Supplier specifications, exact photos, final price and availability must be confirmed before sale.",hi:hi+" — प्रस्तावित उत्पाद। "+rule[1]+" बिक्री से पहले वास्तविक फोटो, विक्रेता विवरण, कीमत और उपलब्धता की पुष्टि आवश्यक है।",hinglish:description+". "+rule[0]+" Sale se pehle actual photo, supplier details, final price aur availability verify karein."},
@@ -799,19 +820,22 @@ export function refreshPlannedReferenceGallery(product:ShopProduct):ShopProduct 
   if (!seed || seed.slug !== product.slug || seed.category !== product.category || seed.name.en !== product.name?.en) return product;
   const references = seed.galleryImages || [];
   const saved = product.galleryImages || [];
-  if (!references.length || saved.length >= references.length) return product;
+  if (!references.length) return product;
   if (saved.length === 0) {
     if (product.imageUrl !== "/shop/" + placeholderImageForCategory(seed.category) + ".svg") return product;
   } else {
     if (product.imageUrl !== saved[0].url) return product;
-    // Only accept an exact earlier prefix of the current approved seed gallery;
-    // preserve operator-selected imagery, ordering, descriptions and rights data.
-    if (!saved.every((photo, index) => {
-      const expected = references[index];
+    const matchesPrefix = (gallery: ProductGalleryImage[]) => saved.every((photo, index) => {
+      const expected = gallery[index];
       return expected && photo.url === expected.url && photo.alt === expected.alt &&
         photo.imageRights === expected.imageRights && photo.evidenceUrl === expected.evidenceUrl &&
         !photo.credit && !photo.licenseName && !photo.licenseUrl;
-    })) return product;
+    });
+    if (matchesPrefix(references)) {
+      if (saved.length === references.length) return product;
+    } else if (!matchesPrefix(conceptPhotos(seed.name.en, legacyConceptGalleries[seed.slug] || []))) {
+      return product;
+    }
   }
   return { ...product, imageUrl: references[0].url, galleryImages: references.map(photo => ({ ...photo })) };
 }
