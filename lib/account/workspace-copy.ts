@@ -58,6 +58,8 @@ const words = {
   learningCopy: ["Study introductory Vedic astrology concepts with the available tools.", "उपलब्ध टूल के साथ वैदिक ज्योतिष की शुरुआती अवधारणाएँ सीखें।", "Available tools ke saath Vedic astrology ke introductory concepts seekhein."],
   supportCentre: ["Support Centre", "सहायता केंद्र", "Support centre"],
   savedHistory: ["Saved Kundli History", "सहेजी गई कुंडलियों का इतिहास", "Saved Kundli history"],
+  latestReportRequests: ["Latest requests", "नए अनुरोध", "Nayi requests"],
+  olderReportRequests: ["Older requests", "पुराने अनुरोध", "Purani requests"],
   savedHistoryCopy: ["View your saved generated Kundli records. If none are saved, the history remains empty.", "अपनी बनाई और सहेजी गई कुंडलियाँ देखें। कोई रिकॉर्ड सहेजा न हो तो इतिहास खाली रहता है।", "Apni generated aur saved Kundli records dekhein. Koi record saved nahi ho toh history khaali rehti hai."],
   reportRequests: ["Report Requests", "रिपोर्ट अनुरोध", "Report requests"],
   reportRequestsCopy: ["Your saved report requests and their review status are available in your profile history.", "आपके सहेजे रिपोर्ट अनुरोध और उनकी समीक्षा स्थिति प्रोफ़ाइल इतिहास में उपलब्ध हैं।", "Saved report requests aur unka review status profile history mein available hain."],

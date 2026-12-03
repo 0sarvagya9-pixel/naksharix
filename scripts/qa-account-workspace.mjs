@@ -37,6 +37,30 @@ const {accountWorkspaceCopy,accountRoleLabel,accountReportStatusLabel,accountDat
 const {paymentStatusLabel}=sourceRequire("@/lib/payments/customer-copy");
 const Profile=sourceRequire("@/app/profile/page").default;
 const profileHtml=async()=>renderToStaticMarkup(await Profile());
+const {sourceLoader}=await import("./qa-browser-module-loader.mjs");
+globalThis.React=React;
+const loadReadings=sourceLoader({
+  ...stubs,"server-only":{},"lucide-react":{BookOpen:()=>null},
+  "next/headers":{cookies:async()=>({get:()=>({value:state.locale})})},
+  "@/components/saved-kundli-report-list":{SavedKundliReportList:()=>null}
+});
+const Readings=loadReadings("app/my-readings/page.tsx").default;
+await check("My Readings lists owned requests and uses an owner-scoped cursor",async()=>{
+  state.reports=Array.from({length:25},(_,i)=>({id:"request-"+i,reportSlug:"premium-kundli",planType:"PREMIUM",status:"READY_FOR_DELIVERY",createdAt:new Date("2026-01-01T00:00:00Z")}));
+  state.reads=[];
+  const first=renderToStaticMarkup(await Readings({searchParams:Promise.resolve({})}));
+  assert.equal((first.match(/href="\/report-request\/success\?id=request-/g)??[]).length,24);
+  assert.ok(first.includes('href="/my-readings?after=request-23"'));
+  assert.ok(!first.includes('href="/api/report-requests/'));
+  assert.ok(state.reads.every(({query})=>query.where.userId===state.user.id));
+  state.reads=[];state.reports=[state.reports[24]];
+  const next=renderToStaticMarkup(await Readings({searchParams:Promise.resolve({after:"request-23"})}));
+  assert.deepEqual(state.reads.find(({model})=>model==="reports").query.cursor,{id:"request-23",userId:state.user.id});
+  assert.ok(next.includes('href="/report-request/success?id=request-24"'));
+  state.authorized=false;state.reads=[];
+  await assert.rejects(Readings({searchParams:Promise.resolve({})}),/FORBIDDEN/);
+  assert.deepEqual(state.reads,[]);state.authorized=true;
+});
 const baseReport={id:"downloadable",planType:"PREMIUM",createdAt:new Date("2026-11-28T19:00:00Z"),paymentStatus:"PAID",status:"READY_FOR_DELIVERY",deliveryEmail:"delivery@example.invalid",deliveryStatus:"email_sent",generatedPdfSize:42};
 for(const locale of ["en","hi","hinglish"]){
   state.locale=locale;const copy=accountWorkspaceCopy(locale);
