@@ -1,5 +1,6 @@
 import { EditorialServiceBanner } from "@/components/home/editorial-service-banner";
 import type { Metadata } from "next";
+import { PublicReadingGuide } from "@/components/public-reading-guide";
 import { seo } from "@/lib/seo";
 import { TarotPageContent } from "@/components/tarot-page-content";
 import { RelevantReportDiscovery } from "@/components/relevant-report-discovery";
@@ -16,5 +17,5 @@ export default function TarotPage() {
   headline="A symbolic path to reflection"
   caption="Explore traditional card symbolism and thoughtful questions. This is not a verified prediction or professional advice."
   image="/naksharix/editorial-tarot.svg" imageAlt="Original decorative tarot card illustration"
-  link="/learn" linkLabel="Explore the learning library" /><TarotPageContent /><RelevantReportDiscovery topic="tarot" /></>;
+  link="/learn" linkLabel="Explore the learning library" /><TarotPageContent /><RelevantReportDiscovery topic="tarot" /><PublicReadingGuide topic="tarot" /></>;
 }

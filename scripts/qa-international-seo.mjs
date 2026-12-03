@@ -259,3 +259,32 @@ assert.ok(read("app/api/support/tickets/route.ts").includes("if (!user) return f
   read("app/api/admin/support/route.ts").includes("getAdminApiUser()"),
   "Partner replies must remain within the existing authenticated support desk");
 console.log("PARTNER_PRIVATE_INBOX=PASS;NO_MAILBOX_DEPENDENCY=YES;NO_NEW_PAYMENT=YES");
+
+
+/* First-party demand-informed content: visible SSR guide, not keyword metadata
+ * stuffing or newly indexable draft-language pages. */
+const guideSource=read("components/public-reading-guide.tsx");
+const guideMatch=guideSource.match(/const resources = (\{[\s\S]*?\n\}) as const;/);
+assert.ok(guideMatch,"Missing authored public guide data");
+const demandGuides=JSON.parse(guideMatch[1].replace(/^(\s*)([A-Za-z][\w]*):/gm,'$1"$2":'));
+const guideRoutes={love:"app/weekly-love-horoscope/page.tsx",numerology:"app/numerology/page.tsx",matching:"app/matchmaking/page.tsx",tarot:"app/tarot/page.tsx",reports:"app/reports/page.tsx"};
+const knownPublicGuideDestinations=new Set(["/free-kundli","/hi/free-kundli","/kundli-matching","/hi/kundli-milan","/free-calculators/name-number-calculator","/free-calculators/lo-shu-grid-calculator","/free-calculators/destiny-number-calculator","/free-calculators/guna-milan-calculator","/reports/numerology-lo-shu-report","/learn","/numerology","/blog/personalized-astrology-report-delivery-guide"]);
+for(const [topic,route] of Object.entries(guideRoutes)){
+ assert.ok(read(route).includes('<PublicReadingGuide topic="'+topic+'" />'),"Guide not bound to actual page: "+topic);
+ const variants=demandGuides[topic];
+ assert.deepEqual(Object.keys(variants).sort(),["en","hi","hinglish"]);
+ for(const locale of ["en","hi","hinglish"]){
+  const data=variants[locale];
+  assert.ok(data.heading.length>8&&data.intro.length>40);
+  assert.ok(data.questions.length>=(["love","numerology"].includes(topic)?4:2));
+  assert.equal(new Set(data.questions.map(row=>row[0])).size,data.questions.length);
+  assert.ok(data.questions.every(row=>row.length===2&&row[0].length>8&&row[1].length>35));
+  if(locale==="hi")assert.ok(/\p{Script=Devanagari}/u.test(data.heading)&&data.questions.every(row=>row.every(x=>/\p{Script=Devanagari}/u.test(x))));
+  assert.ok(data.links.every(row=>row.length===2&&knownPublicGuideDestinations.has(row[0])&&row[1].length>5));
+ }
+}
+assert.ok(guideSource.includes("content.questions.map")&&guideSource.includes("content.links.map")&&guideSource.includes("<Link key={href} href={href}"));
+assert.ok(read("app/hi/free-kundli/page.tsx").includes("क्या केवल जन्मतिथि से ऑनलाइन जन्म कुंडली बनाई जा सकती है?"));
+assert.ok(read("app/hi/kundli-milan/page.tsx").includes("क्या केवल नाम से जन्मकुंडली का गुण मिलान किया जा सकता है?"));
+assert.ok(read("lib/growth-pages.ts").includes('href: "/hi/free-kundli"')&&read("lib/growth-pages.ts").includes('href: "/hi/kundli-milan"'));
+console.log("SEARCH_INTENT_GUIDE_QA=PASS;SSR_TOPICS=5;AUTHORED_EDITIONS=3;EXISTING_HINDI_PAGES=2;NO_NEW_INDEXABLE_LOCALES=YES");
