@@ -14,6 +14,19 @@ export function compileSource(file,{baseline,baselineFiles=[]}={}){
  if(file.endsWith(".json"))return "module.exports="+source+";";
  return /\.(?:tsx?|mjs)$/.test(file)?ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText:source;
 }
+/** Follow emitted local imports for browser fixtures that register modules by source filename. */
+export function localBrowserFiles(entry) {
+ const files = new Set();
+ function visit(file) {
+  if (files.has(file)) return;
+  files.add(file);
+  for (const match of compileSource(file).matchAll(/require\(["'](@\/[^"']+|\.[^"']+)["']\)/g)) {
+   visit(resolveSource(match[1], file));
+  }
+ }
+ visit(path.resolve(entry));
+ return [...files].map(file => path.relative(process.cwd(), file).split(path.sep).join("/"));
+}
 /** Bundles actual local source and installed pure-JS packages. External seams must be declared. */
 export function browserModules(entries,external,options={}){
  const modules=new Map(),seams=new Set(external);

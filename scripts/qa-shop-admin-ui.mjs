@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {localBrowserFiles} from './qa-browser-module-loader.mjs';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
@@ -6,7 +7,7 @@ import path from 'node:path';
 const require=createRequire(import.meta.url),ts=require('typescript'),{chromium,expect}=require('@playwright/test');
 const baseline=process.env.SHOP_ADMIN_BASELINE;if(baseline&&!/^[a-f0-9]{7,40}$/.test(baseline))throw Error('Use an immutable baseline');
 const changed=['components/shop/admin-shipping-rates.tsx','components/admin-shop-content.tsx'];
-const files=[...changed,'components/ui/input.tsx','components/language-provider.tsx','lib/i18n.ts','lib/i18n-safe-overrides.ts','lib/shop/admin-copy.ts','lib/shop/admin-contract.ts','lib/admin/fulfilment-copy.ts','lib/manual-catalogue.ts','lib/shop/real-photo-seeds.ts','lib/shop/market-price-seeds.ts','lib/shop/shipping-rules.ts','lib/shop/merchant-feed.mjs'];
+const files=[...changed,'components/ui/input.tsx','components/language-provider.tsx','lib/i18n.ts','lib/i18n-safe-overrides.ts','lib/shop/admin-copy.ts','lib/shop/admin-contract.ts','lib/admin/fulfilment-copy.ts',...localBrowserFiles('lib/manual-catalogue.ts'),'lib/shop/shipping-rules.ts'];
 const modules=files.map(file=>{const source=baseline&&changed.includes(file)?execFileSync('git',['show',baseline+':'+file],{encoding:'utf8'}):readFileSync(file,'utf8');return JSON.stringify('@/'+file.replace(/\.tsx?$/,''))+':function(module,exports,require){'+ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText+'}';}).join(',');
 const authored=field=>({en:'English authored '+field,hi:'हिन्दी लिखित '+field,hinglish:'Hinglish authored '+field});
 const product={id:'5-mukhi-rudraksha',slug:'synthetic-product',category:'rudraksha',purpose:'Peace',name:authored('name'),shortDescription:authored('short'),longDescription:authored('long'),imageUrl:'',imageAlt:authored('alt'),galleryImages:[],priceLabel:authored('price note'),unitPricePaise:123456,status:'active',featured:false,tags:['synthetic'],howToUse:authored('usage'),careNote:authored('care'),disclaimer:authored('disclaimer'),createdAt:'2026-11-26T00:00:00.000Z',updatedAt:'2026-11-26T00:00:00.000Z'};

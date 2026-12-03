@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createRequire} from "node:module";
 import path from "node:path";
+import {localBrowserFiles} from "./qa-browser-module-loader.mjs";
 const require=createRequire(import.meta.url),ts=require("typescript");
 const {chromium}=require("playwright"),{expect}=require("@playwright/test");
 const files=[
@@ -10,7 +11,7 @@ const files=[
  "lib/payments/customer-copy.ts","lib/payments/client-checkout-contract.ts","lib/reports/delivery-copy.ts",
  "lib/digital-packages/business-editions.ts","lib/digital-packages/customer-copy.ts",
  "lib/ui/notification-copy.ts","lib/ui/site-notification.ts","lib/security/csrf.ts","lib/puja/fee-terms.ts","lib/auth/permissions.ts",
- "lib/reports/checkout-catalogue.ts","lib/paid-reports.ts","lib/manual-catalogue.ts","lib/shop/real-photo-seeds.ts","lib/shop/market-price-seeds.ts","lib/shop/accepted-concept-assets.ts","lib/shop/merchant-feed.mjs"
+ "lib/reports/checkout-catalogue.ts","lib/paid-reports.ts",...localBrowserFiles("lib/manual-catalogue.ts")
 ];
 const modules=files.map(file=>{
  const compiled=ts.transpileModule(readFileSync(file,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;

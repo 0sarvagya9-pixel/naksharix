@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import Module,{createRequire} from "node:module";
+import {execFileSync} from "node:child_process";
 import {randomUUID,createHash} from "node:crypto";
 const db=new URL(process.env.DATABASE_URL||"postgresql://invalid/invalid");
 assert.equal(process.env.CI,"true");
@@ -55,8 +56,10 @@ try{
  const {GET:history}=require("@/app/api/payments/history/route");
  const {readPackageDraftAck,readPackageAccount}=require("@/lib/digital-packages/customer-contract");
  const {GET:account}=require("@/app/api/digital-packages/route");
- const migration=fs.readFileSync("prisma/migrations/20261203154500_business_document_locale/migration.sql","utf8");
- const migrateEdition=async()=>{for(const statement of migration.split(";").filter(s=>s.trim()))await prisma.$executeRawUnsafe(statement);};
+ const migration="prisma/migrations/20261203154500_business_document_locale/migration.sql";
+ const migrateEdition=()=>execFileSync(process.execPath,[
+  "node_modules/prisma/build/index.js","db","execute","--file",migration,"--schema","prisma/schema.prisma"
+ ],{stdio:"inherit"});
  for(const [code,tag] of Object.entries({en:"en-IN",hi:"hi-IN",hinglish:"hi-Latn-IN",bn:"bn",mr:"mr",fr:"fr",es:"es"})){
   fixtureAccount=user;
   const local=["en","hi","hinglish"].includes(code);
@@ -70,7 +73,7 @@ try{
   assert.equal(paymentTerms.metadata.documentLocale,code);
   const payment=await prisma.payment.create({data:{userId:user.id,provider:"RAZORPAY",purpose:"DIGITAL_PACKAGE",status:"PAID",amount:100,currency:"INR",providerPaymentId:"pay_edition"+id+code,metadata:{...paymentTerms.metadata,gatewayStatus:"captured"}}});
   await prisma.digitalPackageOrder.update({where:{id:order.id},data:{status:"PAID",paymentId:payment.id,documentLocale:null}});
-  await migrateEdition();
+  migrateEdition();
   assert.equal((await prisma.digitalPackageOrder.findUniqueOrThrow({where:{id:order.id}})).documentLocale,code);
   const itemId=order.items[0].id, claim=await ledger.claimPackageItem(user.id,order.id,itemId);
   assert.equal(claim.kind,"claimed");
@@ -84,7 +87,7 @@ try{
   if(code==="bn"){
    // Simulate a completed order created before edition metadata existed.
    await prisma.digitalPackageOrder.update({where:{id:order.id},data:{documentLocale:null}});
-   await migrateEdition();
+   migrateEdition();
    assert.equal((await prisma.digitalPackageOrder.findUniqueOrThrow({where:{id:order.id}})).documentLocale,null);
   }
   fixtureAccount=other;assert.equal((await getFile()).status,403);
