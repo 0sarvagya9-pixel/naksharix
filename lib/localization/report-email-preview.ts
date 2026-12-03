@@ -23,6 +23,18 @@ export function reportEmailPreview(code: string) {
     if (!row || row[0] !== english[key] || !row[1].trim() || /[\r\n\u0000-\u001f\u007f]/.test(row[1])) return;
     copy[key] = row[1];
   }
+  // The report heading has no field placeholder. Some source-aligned imports appended an editor field name.
+  if (/[\p{Ll}\p{Lo}\p{M}]Name$/u.test(copy.fallbackTitle)) return;
+  const normalized = Object.values(copy).map(value => value.normalize("NFKC").replace(/[\s\p{P}]+/gu, " ").trim().toLowerCase());
+  if (new Set(normalized).size !== normalized.length) return;
+  for (const [key, value] of Object.entries(copy)) {
+    const source = english[key as keyof ReportEmailContent];
+    // Match the case-sensitive, ASCII-boundary token policy of the regional draft importer.
+    const regionalTokens = /\b(?:NAKSHARIX|Naksharix|PDF)\b/g;
+    const actual = value.match(regionalTokens)?.sort().join("|") ?? "";
+    const expected = source.match(regionalTokens)?.sort().join("|") ?? "";
+    if (actual !== expected) return;
+  }
   const sample = renderReportEmail({
     fullName: "Asha",
     reportRequestId: "SAMPLE",

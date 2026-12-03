@@ -43,6 +43,9 @@ try {
   process.env.NAKSHARIX_PRIVATE_LOCALIZATION_PREVIEW_DIR = root;
   process.env.NAKSHARIX_PRIVATE_LOCALIZATION_CORPUS_SHA256 = digest;
   const pairs = Object.fromEntries(Object.entries(reportEmailCopy("en")).filter(([id])=>id!=="version").map(([key,source])=>["email.reportDelivery."+key,[source,"Sample "+key+" <safe>"]]));
+  pairs["email.reportDelivery.button"][1]+=" PDF";
+  pairs["email.reportDelivery.ready"][1]+=" Naksharix PDF";
+  pairs["email.reportDelivery.subject"][1]+=" Naksharix";
   function writeSample(code,entries){
     writeFileSync(path.join(root,code+".json"),JSON.stringify({schemaVersion:1,locale:code,corpusSha256:digest,releaseAuthorized:false,status:"LOCAL_UNREVIEWED_DISPLAY",entries}));
   }
@@ -57,6 +60,22 @@ try {
   assert.equal(reportEmailPreview("it"),undefined);
   writeSample("fr",{...pairs,["email.reportDelivery.subject"]:[pairs["email.reportDelivery.subject"][0],"one\ntwo"]});
   assert.equal(reportEmailPreview("fr"),undefined);
+  for (const [code, field, target] of [
+    ["nl","fallbackTitle","Example headingName"],
+    ["pt","supportLabel","Sample referenceLabel  <safe>"],
+    ["de","ready","Unbranded private PDF available"],
+    ["uk","button","Access your Pdf"],
+    ["sv","subject","Sample Naksharix Naksharix subject"],
+    ["ca","button","Download MyPDFKit"],
+    ["vi","subject","NAKSHARIX"]
+  ]) {
+    const id = "email.reportDelivery." + field;
+    writeSample(code,{...pairs,[id]:[pairs[id][0],target]});
+    assert.equal(reportEmailPreview(code),undefined,field+" malformed preview must stay hidden");
+  }
+  const title = "email.reportDelivery.fallbackTitle";
+  writeSample("nl",{...pairs,[title]:[pairs[title][0],"Ein eigenständiges Wort wie Name"]});
+  assert.ok(reportEmailPreview("nl"),"a standalone title word must not be misclassified as export metadata");
   process.env.VERCEL_ENV = "preview";
   assert.equal(reportEmailPreview("ar"),undefined);
   delete process.env.VERCEL_ENV;
