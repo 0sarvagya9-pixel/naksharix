@@ -94,7 +94,83 @@ def direct_translator(model):
 
     return translate
 
+def infer_isolated(translate, texts, tag, deadline):
+    """Preserve good rows when one model input rejects a batch."""
+    if not texts:
+        return []
+    if time.monotonic() >= deadline:
+        return [(None, "INFERENCE_BUDGET_EXHAUSTED")] * len(texts)
+    try:
+        values = translate(texts, tgt=tag)
+    except (ValueError, RuntimeError) as error:
+        if len(texts) == 1:
+            return [(None, "INFERENCE_REJECTED_" + type(error).__name__)]
+        middle = len(texts) // 2
+        return (infer_isolated(translate, texts[:middle], tag, deadline)
+                + infer_isolated(translate, texts[middle:], tag, deadline))
+    if not isinstance(values, (list, tuple)) or len(values) != len(texts):
+        raise RuntimeError("Indic translation count mismatch")
+    return [(value, None) for value in values]
+
+
+def recover_batch(translate, pending, code, tag, deadline):
+    prompts = [("Zodiac sign: " if unit["id"].startswith("zodiac.") else "")
+               + unit["source"] for unit in pending]
+    successes, failures, retry = {}, {}, []
+    for unit, (value, error) in zip(pending, infer_isolated(translate, prompts, tag, deadline)):
+        reason = error or validated(unit, value, code)
+        if reason:
+            failures[unit["id"]] = reason
+            masked = base.mask_protected(unit["source"]) if reason == "PROTECTED_TOKEN_MISMATCH" else None
+            if masked:
+                retry.append((unit, *masked))
+        else:
+            successes[unit["id"]] = value
+    attempts = repairs = 0
+    if retry and time.monotonic() < deadline:
+        attempts = len(retry)
+        prompts = [("Zodiac sign: " if unit["id"].startswith("zodiac.") else "") + masked
+                   for unit, masked, _ in retry]
+        for (unit, _, tokens), (value, error) in zip(retry, infer_isolated(translate, prompts, tag, deadline)):
+            restored = base.restore_protected(value, tokens) if not error and isinstance(value, str) else None
+            if restored is not None and validated(unit, restored, code) is None:
+                successes[unit["id"]] = restored
+                del failures[unit["id"]]
+                repairs += 1
+    return successes, failures, attempts, repairs
+
+
 def self_test():
+    # Synthetic adapter fixtures, not a native language approval.
+    deadline = time.monotonic() + 10
+    def fragile(texts, *, tgt):
+        if "bad" in texts:
+            raise ValueError("fixture")
+        return ["ठीक" for _ in texts]
+    assert infer_isolated(fragile, ["one", "bad", "three"], "hin_Deva", deadline) == [
+        ("ठीक", None), (None, "INFERENCE_REJECTED_ValueError"), ("ठीक", None)]
+    assert infer_isolated(fragile, ["one"], "hin_Deva", time.monotonic() - 1) == [
+        (None, "INFERENCE_BUDGET_EXHAUSTED")]
+    try:
+        infer_isolated(lambda texts, **kw: [], ["one"], "hin_Deva", deadline)
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("count mismatch was accepted")
+    units = [{"id": "checkout.pay", "source": "Pay {amount} INR"},
+             {"id": "checkout.otp", "source": "Enter OTP"},
+             {"id": "checkout.pdf", "source": "Download PDF"}]
+    def mock(texts, *, tgt):
+        table = {"Pay {amount} INR": "राशि दें", "Enter OTP": "कोड लिखें",
+                 "Download PDF": "PDF डाउनलोड करें",
+                 "Pay ZQX1QXZ ZQX2QXZ": "ZQX1QXZ ZQX2QXZ दें",
+                 "Enter ZQX1QXZ": "ZQX2QXZ लिखें"}
+        return [table[t] for t in texts]
+    successes, failures, attempts, repairs = recover_batch(mock, units, "hi", "hin_Deva", deadline)
+    assert successes == {"checkout.pdf": "PDF डाउनलोड करें", "checkout.pay": "{amount} INR दें"}
+    assert failures == {"checkout.otp": "PROTECTED_TOKEN_MISMATCH"}
+    assert (attempts, repairs) == (2, 1)
+    print("INDIC_BATCH_RECOVERY_PASS: isolation, budget, cardinality and protected-token fixtures")
     assert validated({"source":"Choose your language"}, "ᱟᱹᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱵᱟᱪᱷᱟᱣ ᱢᱮ", "sat") is None
     assert validated({"source":"Choose your language"}, "ᱟᱹᱢᱟᱜ বাংলা", "sat") == "MIXED_OR_WRONG_SCRIPT"
     assert validated({"source":"Choose your language"}, "ꯂꯣꯟ ꯈꯜꯂꯨ", "mni") is None
@@ -190,6 +266,7 @@ def main():
         ])
         entries={k:v for k,v in entries.items() if validated(by_id[k],v["text"],code) is None}
         reused=len(entries)
+        protected_retries=protected_repairs=0
         conflicts=seed.get("conflicts",{}) if seed.get("locale")==code and seed.get("releaseAuthorized") is False else {}
         blocked={uid for uid,row in conflicts.items() if uid in by_id and isinstance(row,dict) and row.get("sourceSha256")==by_id[uid]["sourceSha256"]}
         prior_rejections={row["id"] for row in previous.get("rejected",[]) if isinstance(row,dict) and "id" in row} if previous.get("sourceSha256")==digest else set()
@@ -212,17 +289,16 @@ def main():
                     rejected.append({"id":u["id"],"reason":"SOURCE_TOO_LONG"})
                 else:pending.append(u)
             if pending:
-                # Contextual zodiac phrases remain review drafts, not UI labels.
-                texts=[("Zodiac sign: " if u["id"].startswith("zodiac.") else "")+u["source"] for u in pending]
-                try: results=translate(texts,tgt=tag)
-                except (ValueError,RuntimeError) as e:
-                    rejected.extend({"id":u["id"],"reason":"INFERENCE_REJECTED_"+type(e).__name__} for u in pending)
-                    save();continue
-                if len(results)!=len(pending):raise RuntimeError("Indic translation count mismatch")
-                for u,v in zip(pending,results):
-                    error=validated(u,v,code)
-                    if error:rejected.append({"id":u["id"],"reason":error})
-                    else:entries[u["id"]]={"sourceSha256":u["sourceSha256"],"text":v,"reviewStatus":"MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
+                # A failing row must not discard its valid siblings.
+                successes, failures, attempts, repairs = recover_batch(translate, pending, code, tag, deadline)
+                protected_retries += attempts
+                protected_repairs += repairs
+                for u in pending:
+                    uid=u["id"]
+                    if uid in successes:
+                        entries[uid]={"sourceSha256":u["sourceSha256"],"text":successes[uid],"reviewStatus":"MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"}
+                    else:
+                        rejected.append({"id":uid,"sourceSha256":u["sourceSha256"],"reason":failures[uid]})
             save()
         # Retry only rejected zodiac units, with different contextual prompts.
         # These remain unqualified drafts; never guess missing signs or use a
@@ -258,7 +334,7 @@ def main():
                 del entries[k]
                 rejected.append({"id":k,"reason":"DUPLICATE_ZODIAC_LABEL"})
         save()
-        result={"locale":code,"targetTag":tag,"generated":len(entries),"reused":reused,"rejected":len(rejected),"retryAttempts":retry_attempts,"requestedUnits":len(units),"unresolved":len(units)-len(entries),"status":"DRAFT_ONLY"}
+        result={"locale":code,"targetTag":tag,"generated":len(entries),"reused":reused,"rejected":len(rejected),"retryAttempts":retry_attempts,"protectedRetries":protected_retries,"protectedRepairs":protected_repairs,"requestedUnits":len(units),"unresolved":len(units)-len(entries),"status":"DRAFT_ONLY"}
         receipt["results"].append(result);base.write(out/"receipt.json",receipt)
         print(json.dumps(result,ensure_ascii=False),flush=True)
     receipt["status"]="BOUNDED_RUN_FINISHED"
