@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { kundliGuideLanguages, isIndexableKundliGuideLanguage } from "@/lib/kundli-guide-routes";
 import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
 
+import { publicBrandBinding } from "@/lib/business-integrations/white-label/host-binding";
+
 const protectedPrefixes = ["/ai-membership","/expert-services","/learn/paid-course","/digital-packages","/business-workspace","/dashboard", "/admin", "/astrologer", "/profile", "/my-readings", "/saved-reports"];
 const authJsCookieNames = [
   "authjs.session-token",
@@ -64,6 +66,17 @@ function hasValidCsrf(request: NextRequest) {
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  const binding = publicBrandBinding(request.headers.get("host"));
+  if (binding) {
+    if (pathname !== "/" || !binding.profileId || !["GET", "HEAD"].includes(request.method)) {
+      return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+    }
+    const destination = request.nextUrl.clone();
+    destination.pathname = "/api/partner-site";
+    destination.search = "";
+    return NextResponse.rewrite(destination);
+  }
 
   // These Hindi editorial article routes currently exist only in the regional preview.
   if (/^\/hi\/blog\/[^/]+\/?$/.test(pathname) && !languagePreviewEnabled()) {
@@ -136,6 +149,7 @@ export const config = {
     "/mr/:path*",
     "/bn/:path*",
     "/es/:path*",
-    "/fr/:path*"
+    "/fr/:path*",
+    { source: "/:path*", has: [{ type: "host", value: "(?!(?:www\\.)?naksharix\\.com$).+" }] }
   ]
 };

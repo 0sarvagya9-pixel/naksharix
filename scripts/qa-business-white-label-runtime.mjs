@@ -69,7 +69,37 @@ try{
  await scenario("old-dns-token-cannot-cross-challenge-version",async()=>{assert.notEqual(current.challenge.value,claim.challenge.value);const mismatch=await domains.verifyR31Domain(owner.id,tenantA.id,current.claim.id,current.claim.challengeVersion,async()=>[[claim.challenge.value]]);assert.equal(mismatch.verified,false);});
  current=await domains.rotateR31DomainChallenge(owner.id,tenantA.id,claim.claim.id);
  await scenario("dns-txt-proof-is-single-use-and-hosting-stays-off",async()=>{const result=await domains.verifyR31Domain(owner.id,tenantA.id,current.claim.id,current.claim.challengeVersion,async hostname=>{assert.equal(hostname,current.challenge.recordName);return [[current.challenge.value.slice(0,15),current.challenge.value.slice(15)]];});assert.equal(result.verified,true);assert.equal(result.customHostActive,false);const stored=await prisma.r31DomainClaim.findUniqueOrThrow({where:{id:claim.claim.id}});assert.equal(stored.challengeHash,null);assert.equal(stored.challengeExpiresAt,null);assert.equal((await domains.lookupVerifiedR31Domain("PROOF.example.com."))?.tenantId,tenantA.id);await rejects(()=>domains.verifyR31Domain(owner.id,tenantA.id,current.claim.id,current.claim.challengeVersion,async()=>[[current.challenge.value]]),/fresh/);});
+ const site = require("@/app/api/partner-site/route");
+ const { middleware } = require("@/middleware");
+ const { NextRequest } = require("next/server");
+ const host = "proof.example.com";
+ const publication = async (authority = host) => site.GET(new Request("https://" + authority + "/", { headers: { host: authority } }));
+ await scenario("custom-host-publishes-only-the-explicit-approved-profile", async () => {
+   assert.equal((await publication()).status, 404);
+   process.env.B2B_WHITE_LABEL_PUBLIC_HOSTS = host + "=" + b.brand.id;
+   assert.equal((await publication()).status, 404);
+   process.env.B2B_WHITE_LABEL_PUBLIC_HOSTS = host + "=" + a.brand.id;
+   const result = await publication();
+   assert.equal(result.status, 200);
+   assert.equal(result.headers.get("cache-control"), "private, no-store");
+   const html = await result.text();
+   assert.ok(html.includes(a.brand.displayName));
+   assert.ok(html.includes(contract.R31_ATTRIBUTION));
+   const embeddedLogo = /src="data:image\/png;base64,([A-Za-z0-9+/=]+)"/.exec(html);
+   assert.ok(embeddedLogo);
+   assert.equal(assets.r31Hash(Buffer.from(embeddedLogo[1], "base64")), a.brand.assetHash);
+   assert.ok(!html.includes(a.brand.licenceReference));
+   assert.equal((await publication("naksharix.com")).status, 404);
+   const request = (path, method = "GET") => new NextRequest("https://" + host + path, { method, headers: { host } });
+   assert.equal(new URL(middleware(request("/")).headers.get("x-middleware-rewrite")).pathname, "/api/partner-site");
+   for (const path of ["/dashboard", "/api/auth/session", "/shop", "/_next/image"]) assert.equal(middleware(request(path)).status, 404);
+   assert.equal(middleware(request("/", "POST")).status, 404);
+ });
  await scenario("rotation-immediately-withdraws-verified-lookup",async()=>{current=await domains.rotateR31DomainChallenge(owner.id,tenantA.id,claim.claim.id);assert.equal(await domains.lookupVerifiedR31Domain("proof.example.com"),null);await rejects(()=>domains.rotateR31DomainChallenge(other.id,tenantA.id,claim.claim.id),/contract/);});
+ await scenario("custom-host-withdraws-public-brand-on-proof-rotation", async () => {
+   assert.equal((await publication()).status, 404);
+   delete process.env.B2B_WHITE_LABEL_PUBLIC_HOSTS;
+ });
  await scenario("inflight-dns-rotation-cannot-publish-stale-proof",async()=>{
   let started,release;const ready=new Promise(resolve=>{started=resolve;}),gate=new Promise(resolve=>{release=resolve;});const before=current;
   const verifying=domains.verifyR31Domain(owner.id,tenantA.id,before.claim.id,before.claim.challengeVersion,async()=>{started();await gate;return [[before.challenge.value]];});await ready;
