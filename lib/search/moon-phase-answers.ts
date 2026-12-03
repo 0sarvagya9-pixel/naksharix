@@ -12,7 +12,9 @@ export function moonPhaseAnswers(query: string, requestedLocale: string, preview
   const term = normalizeSearchTerm(query);
   const phase = lunarPhaseIds.find(id => {
     const label = labels[id];
-    return label !== undefined && normalizeSearchTerm(label) === term;
+    if (label !== undefined && normalizeSearchTerm(label) === term) return true;
+    return (locale === "hi" || locale === "en")
+      && normalizeSearchTerm(lunarPhaseGuide[id][locale].heading) === term;
   });
   if (!phase) return [];
   const language = locale === "hi" ? "hi" : "en";

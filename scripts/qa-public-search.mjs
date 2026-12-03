@@ -39,6 +39,9 @@ test("Moon phase names resolve within their own locale and publication scope", (
   }
   for (const locale of ["tcy", "kfa", "grt", "trp"]) assert.deepEqual(moonPhaseAnswers("full moon", locale, true), []);
   assert.deepEqual(moonPhaseAnswers("full moon hotel", "en", true), []);
+  assert.deepEqual(moonPhaseAnswers("कृष्ण पक्ष अर्धचंद्र", "hi", true), []);
+  assert.deepEqual(moonPhaseAnswers("lune croissante", "fr", true), []);
+  assert.equal(moonPhaseAnswers("शुक्ल पक्ष का आधा चाँद", "hi", false)[0]?.heading, "शुक्ल पक्ष का आधा चाँद");
   assert.deepEqual(moonPhaseAnswers(moonPhaseLabels.fr.full, "hi", true), []);
 });
 test("empty/duplicate/bounded query handling", () => {

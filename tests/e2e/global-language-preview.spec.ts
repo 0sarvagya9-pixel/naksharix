@@ -1,4 +1,4 @@
-import { verifyMoonPhaseSearch } from "../../scripts/seo/qa_moon_phase_http.mjs";
+import { verifyMoonPhaseSearch } from "../../scripts/seo/qa_moon_phase_http.cjs";
 import { expect, test, type Page } from "@playwright/test";
 
 test.skip(process.env.GLOBAL_LANGUAGE_PREVIEW!=="true","Separate draft-preview server required");
