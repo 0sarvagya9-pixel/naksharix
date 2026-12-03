@@ -24,7 +24,16 @@ function expected(lon,at){
    for(let j=0;j<9;j++){
     const sub=(idx+j)%9;cumulative+=weights[sub];
     const childEnd=j===8?end:start+Math.round((end-start)*cumulative/120);
-    if(at>=childStart&&at<childEnd)return {major:order[idx],sub:order[sub],majorEnd:end,childEnd,childStart};
+    if(at>=childStart&&at<childEnd){
+     let thirdStart=childStart,thirdWeight=0;
+     for(let k=0;k<9;k++){
+      const third=(sub+k)%9;
+      thirdWeight+=weights[third];
+      const thirdEnd=k===8?childEnd:childStart+Math.round((childEnd-childStart)*thirdWeight/120);
+      if(at<thirdEnd)return {major:order[idx],sub:order[sub],majorEnd:end,childEnd,childStart,third:order[third],thirdStart,thirdEnd};
+      thirdStart=thirdEnd;
+     }
+    }
     childStart=childEnd;
    }
   }
@@ -41,6 +50,13 @@ for(let n=0;n<27;n++)for(const f of [.005,.25,.5,.9,.9999]){
  eq(canonical.current.antardasha?.lord,ref.sub,"canonical sub");
  eq(pub.currentMahadasha?.planet,ref.major,"public major");
  eq(pub.currentAntardasha?.planet,ref.sub,"public sub");
+ const active=pub.currentPratyantar;
+ eq(active?.mahadashaLord,ref.major,"third level major lord");
+ eq(active?.antardashaLord,ref.sub,"third level intermediate lord");
+ eq(active?.lord,ref.third,"third level active lord");
+ ok(Math.abs(time(active.startsAt)-ref.thirdStart)<=2,"third model start, including any prebirth portion");
+ ok(Math.abs(time(active.endsAt)-ref.thirdEnd)<=2,"third model end");
+ assert.deepEqual(active,canonical.current.pratyantar);assertions++;
  ok(Math.abs(time(pub.currentMahadasha.endsAtUtc)-ref.majorEnd)<=2,"exact major boundary");
  ok(Math.abs(time(pub.currentAntardasha.endsAtUtc)-ref.childEnd)<=2,"exact sub boundary");
  eq(time(pub.mahadashas[0].startsAtUtc),base,"customer timeline begins at birth");
@@ -64,6 +80,38 @@ const canonical=precise({moonLongitude:12,birthDateTime:birth,currentDate:birth}
 const transition=time(canonical.current.mahadasha.endsAt);
 eq(legacy(lateMoon,birth,"en",new Date(transition-1)).currentMahadasha.planet,"Ketu","half-open boundary before");
 eq(legacy(lateMoon,birth,"en",new Date(transition)).currentMahadasha.planet,"Venus","half-open boundary at");
+const natal=legacy(lateMoon,birth,"en",birth);
+ok(time(natal.currentPratyantar.startsAt)<base,"preserve complete mathematical period crossing birth");
+for(const boundary of [natal.currentPratyantar.endsAt,natal.currentAntardasha.endsAtUtc,natal.currentMahadasha.endsAtUtc]){
+ const before=legacy(lateMoon,birth,"en",new Date(time(boundary)-1));
+ const at=legacy(lateMoon,birth,"en",new Date(boundary));
+ const after=legacy(lateMoon,birth,"en",new Date(time(boundary)+1));
+ eq(before.currentPratyantar.endsAt,boundary,"third ends at exclusive boundary");
+ eq(at.currentPratyantar.startsAt,boundary,"new third begins at boundary");
+ eq(at.currentPratyantar.mahadashaLord,at.currentMahadasha.planet,"new major parent");
+ eq(at.currentPratyantar.antardashaLord,at.currentAntardasha.planet,"new sub parent");
+ assert.deepEqual(at.currentPratyantar,after.currentPratyantar);assertions++;
+}
+for(const chart of [legacy(lateMoon,birth,"en",new Date(base-1)),legacy(lateMoon,birth,"en",new Date("2300-01-01")),legacy([],birth,"en",birth)]){
+ eq(chart.currentPratyantar,undefined,"no active third before birth, beyond range or without Moon position");
+}
+{
+ require.extensions[".tsx"]=function(m,f){m._compile(ts.transpileModule(fs.readFileSync(f,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText,f)};
+ const {createElement}=require("react"),{renderToStaticMarkup}=require("react-dom/server");
+ const {CurrentPratyantar}=require("@/components/kundli/current-pratyantar");
+ const {translatePlanet}=require("@/lib/kundli/chart-mapping");
+ const row=(payload,language)=>renderToStaticMarkup(createElement(CurrentPratyantar,{period:payload.currentPratyantar,language}));
+ const saved={...natal};delete saved.currentPratyantar;
+ const period=natal.currentPratyantar;
+ for(const language of ["en","hi","hinglish"]){
+  eq(row(saved,language),"","old saved chart has no invented third-level row");
+  const html=row(JSON.parse(JSON.stringify(natal)),language);
+  const chain=[period.mahadashaLord,period.antardashaLord,period.lord].map(lord=>translatePlanet(lord,language)).join(" / ");
+  ok(html.includes(chain),"localized parent and child lords");
+  ok(html.includes('dateTime="'+period.startsAt+'"')&&html.includes('dateTime="'+period.endsAt+'"'),"two exact UTC timestamps");
+ }
+ eq(JSON.stringify(natal).includes("pratyantarDashas"),false,"public chart omits nested arrays");
+}
 console.log("DASHA_TIMELINE_RUNTIME_PASS="+JSON.stringify({cases,assertions,yearDays:365.2425,scope:"independent arithmetic reference for fixed year convention, actual canonical and public functions; no predictive certification"}));
 
 {

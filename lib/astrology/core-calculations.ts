@@ -63,7 +63,7 @@ export function calculateVimshottariDasha(
   if(moonLongitude===undefined||!Number.isFinite(birth.getTime())||!Number.isFinite(currentDate.getTime()))return {
     available:false,method:"Moon nakshatra birth balance",note:dashaMissingNote(locale),mahadashas:[],currentAntardashas:[]
   };
-  const exact=calculateExactDasha({moonLongitude,birthDateTime:birth,currentDate});
+  const exact=calculateExactDasha({moonLongitude,birthDateTime:birth,currentDate,includePratyantar:true});
   // The customer-facing timeline historically begins at birth. Clip elapsed
   // portions but never restart the first remaining major period's sub-cycle.
   const at=birth.getTime(),yearMs=365.2425*86400000;
@@ -83,7 +83,8 @@ export function calculateVimshottariDasha(
   return {
     available:true,method:"Vimshottari dasha from Moon sidereal nakshatra position (365.2425-day year)",
     birthMahadasha:exact.startingMahadashaLord,birthBalanceYears:exact.balanceAtBirthYears,
-    currentMahadasha,currentAntardasha:currentAntardashas.find(contains),mahadashas,currentAntardashas
+    currentMahadasha,currentAntardasha:currentAntardashas.find(contains),
+    currentPratyantar:exact.current.pratyantar ?? undefined,mahadashas,currentAntardashas
   };
 }
 

@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import type React from "react";
 import Link from "next/link";
 import { ArrowLeft, Calculator, CheckCircle2, Loader2, Sparkles } from "lucide-react";
+import { CurrentPratyantar } from "@/components/kundli/current-pratyantar";
 import { LunarBoundaryNotice } from "@/components/kundli/lunar-boundary-notice";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -270,7 +271,14 @@ function PersonFields({ title, prefix, person, errors, labels, set, resolve }: {
 
 function AstroResultView({ kind, result, locale }: { kind: AstroKind; result: AstroResult; locale: Locale }) {
   const l = resultCopy(locale);
-  if (kind === "dasha") return <ResultShell title={l.dashaResult}><MetricGrid items={[[l.currentMahadasha, result.dasha?.currentMahadasha?.planet], [l.currentAntardasha, result.dasha?.currentAntardasha?.planet], [l.dateRange, result.dasha?.currentMahadasha?.period], [l.nakshatra, result.avakhada?.nakshatra]]} /><LunarBoundaryNotice longitude={result.moon?.absoluteLongitude} locale={locale} dashaOnly /><InfoBlock title={l.practicalGuidance} items={guidance(locale, "dasha")} /></ResultShell>;
+  if (kind === "dasha") return (
+    <ResultShell title={l.dashaResult}>
+      <MetricGrid items={[[l.currentMahadasha, result.dasha?.currentMahadasha?.planet], [l.currentAntardasha, result.dasha?.currentAntardasha?.planet], [l.dateRange, result.dasha?.currentMahadasha?.period], [l.nakshatra, result.avakhada?.nakshatra]]} />
+      <CurrentPratyantar period={result.dasha?.currentPratyantar} language={locale} />
+      <LunarBoundaryNotice longitude={result.moon?.absoluteLongitude} locale={locale} dashaOnly />
+      <InfoBlock title={l.practicalGuidance} items={guidance(locale, "dasha")} />
+    </ResultShell>
+  );
   if (kind === "nakshatra") return <ResultShell title={l.nakshatraResult}><MetricGrid items={[[l.nakshatra, `${safe(result.avakhada?.nakshatra)}${result.avakhada?.nakshatraIndex ? ` (${result.avakhada.nakshatraIndex})` : ""}`], [l.pada, result.avakhada?.pada], [l.moonSign, result.avakhada?.moonSign], [l.nakshatraLord, nakshatraLord(result.avakhada?.nakshatra)]]} /><LunarBoundaryNotice longitude={result.moon?.absoluteLongitude} locale={locale} /><InfoBlock title={l.nature} items={[result.nakshatraAnalysis || sentence(locale, "nakshatra"), ...guidance(locale, "nakshatra")]} /></ResultShell>;
   if (kind === "moon-sign") return <ResultShell title={l.moonResult}><MetricGrid items={[[l.moonSign, result.avakhada?.moonSign], [l.rashiLord, signLords[result.avakhada?.moonSign ?? ""]], [l.moonDegree, degree(result.moon?.degree)], [l.nakshatra, result.avakhada?.nakshatra]]} /><InfoBlock title={l.emotionalNature} items={guidance(locale, "moon")} /></ResultShell>;
   if (kind === "lagna") return <ResultShell title={l.lagnaResult}><MetricGrid items={[[l.lagna, result.avakhada?.ascendant], [l.lagnaLord, signLords[result.avakhada?.ascendant ?? ""]], [l.ascDegree, degree(result.calculationMeta?.ascendantLongitude ? result.calculationMeta.ascendantLongitude % 30 : undefined)]]} /><InfoBlock title={l.personalityDirection} items={[result.lagnaAnalysis || sentence(locale, "lagna"), ...guidance(locale, "lagna")]} /></ResultShell>;

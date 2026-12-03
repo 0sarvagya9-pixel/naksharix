@@ -18,6 +18,8 @@ import { usePublicCopy } from "@/components/localized-public-copy";
 import type { Locale } from "@/lib/i18n";
 import { errorClass, scrollToFirstError } from "@/lib/form-validation";
 import { LocationAutocomplete, type ResolvedLocation } from "@/components/location-autocomplete";
+import { CurrentPratyantar } from "@/components/kundli/current-pratyantar";
+import type { VimshottariDashaCalculation } from "@/lib/astrology/types";
 import { KundliReportDashboard } from "@/components/kundli/kundli-report-dashboard";
 import { VimshottariDashaTimeline, type DashaTimelinePeriod } from "@/components/kundli/vimshottari-dasha-timeline";
 import { translateAstroValue, translateSign, type AstroValueCategory } from "@/lib/kundli/chart-mapping";
@@ -41,6 +43,7 @@ type KundliResult = {
     birthBalanceYears?: number;
     currentMahadasha?: DashaTimelinePeriod;
     currentAntardasha?: DashaTimelinePeriod;
+    currentPratyantar?: VimshottariDashaCalculation["currentPratyantar"];
   };
   chalitChart?: {
     available?: boolean;
@@ -482,6 +485,7 @@ function CoreAstrologySections({ result, language, fallback }: { result: KundliR
             <p><strong className="text-[#17181d]">{labels.birthMahadasha}:</strong> {localizedPlanet(dasha.birthMahadasha, language, fallback)}{typeof dasha.birthBalanceYears === "number" ? ` (${dasha.birthBalanceYears.toFixed(2)} ${labels.years})` : ""}</p>
             <p><strong className="text-[#17181d]">{labels.currentMahadasha}:</strong> {formatDashaPeriod(currentMaha, language, fallback)}</p>
             <p><strong className="text-[#17181d]">{labels.currentAntardasha}:</strong> {formatDashaPeriod(currentAntar, language, fallback)}</p>
+            <CurrentPratyantar period={dasha.currentPratyantar} language={language} />
           </div>
         ) : <p>{safeText(dasha?.note, labels.dashaMissing)}</p>}
       </InfoPanel>

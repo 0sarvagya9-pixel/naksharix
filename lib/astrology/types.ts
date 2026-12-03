@@ -1,3 +1,5 @@
+import type { PratyantarDashaPeriod } from "@/lib/astrology/premium-engine/dasha";
+
 export type AstrologyLanguage = "en" | "hi" | "hinglish";
 
 export type AstrologyProviderName = "mock" | "swiss" | "own_engine" | "vedic_rishi" | "prokerala" | "divineapi";
@@ -73,6 +75,8 @@ export type VimshottariDashaCalculation = {
   birthMahadasha?: string;
   currentMahadasha?: DashaPeriod;
   currentAntardasha?: DashaPeriod;
+  // Full model boundaries, including the elapsed part when birth falls inside this period.
+  currentPratyantar?: PratyantarDashaPeriod;
   birthBalanceYears?: number;
   mahadashas: DashaPeriod[];
   currentAntardashas: DashaPeriod[];
