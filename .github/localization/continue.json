@@ -1,10 +1,11 @@
 {
   "schemaVersion": 1,
-  "priorArtifactId": 15686051632,
-  "priorRun": 47035326812,
-  "priorArtifactSha256": "2659aa180d5ff84d43892d12e2219deb687de73b88bfed1506f4deaef0724f51",
-  "priorRevision": "9298b76ad2f608548f7603eb2949f948d95f8e9f",
+  "priorArtifactId": 15690785485,
+  "priorRun": 47036235746,
+  "priorArtifactSha256": "0c80b036be82e7d447759de63d3db7b95bd8700c515b0c3994a8b27a2c9f168e",
+  "priorRevision": "6573c71e1dde93f66714b539510ee2113de1f3c7",
   "retainExactPriorSelection": true,
+  "standardShardSize": 1,
   "blockedModelLocales": [
     "anp",
     "bfy",
@@ -14,6 +15,6 @@
     "kfy",
     "mwr"
   ],
-  "reason": "Resume from SHA-256-verified reconciliation. Keep exact prior draft choices and all disputes; infer only missing non-disputed source units in supported locales. Seven regional locales previously produced no model output in pinned-model attempts; held for alternate qualified model, not deferred or counted as complete. No paid providers or production writes.",
+  "reason": "Continue from the SHA-256-verified final aggregate. Preserve exact selected texts and all disputes; infer only missing non-disputed units. Use one standard locale per runner so slow language pairs have independent bounded runtime. Seven exact model-tag gaps remain held for a commercially usable qualified route. No paid providers or production writes.",
   "releaseAuthorized": false
 }
