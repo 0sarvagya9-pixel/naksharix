@@ -17,3 +17,12 @@ export function computeBirthNumber(input: string): { dayNumber: number; lifePath
   const lifePath = digitalRoot(input.replace(/-/g, ""));
   return dayNumber && lifePath ? { dayNumber, lifePath } : null;
 }
+
+export function normalizeBirthDateDigits(input: string, format: Intl.NumberFormat): string {
+  const digits = new Map<string, string>();
+  for (let digit = 0; digit <= 9; digit++) {
+    digits.set(format.format(digit), String(digit));
+    digits.set(String.fromCharCode(0x0966 + digit), String(digit));
+  }
+  return Array.from(input, character => digits.get(character) ?? character).join("");
+}

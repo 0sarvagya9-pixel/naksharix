@@ -38,7 +38,7 @@ const timings=(p:Panchang):ReadonlyArray<[string,string|null]>=>[
 ];
 
 export function PanchangScreen(){
-  const { text, locale: appLocale } = useAppLanguage();
+  const { text, formatLocale, direction } = useAppLanguage();
   const [index,setIndex]=useState(0);
   const [date,setDate]=useState(todayIndia);
   const [state,setState]=useState<{loading:boolean;data:Panchang|null;error:string}>({loading:true,data:null,error:""});
@@ -73,13 +73,13 @@ export function PanchangScreen(){
     </View>
     <View style={styles.dateBar}>
       <Pressable accessibilityRole="button" accessibilityLabel={text("Previous day")}
-        onPress={()=>setDate(d=>moveDate(d,-1))} style={styles.dayControl}><Text style={styles.dayGlyph}>‹</Text></Pressable>
+        onPress={()=>setDate(d=>moveDate(d,-1))} style={styles.dayControl}><Text style={styles.dayGlyph}>{direction === "rtl" ? "›" : "‹"}</Text></Pressable>
       <Pressable onPress={()=>setDate(todayIndia())} accessibilityRole="button" style={{flex:1,alignItems:"center"}}>
-        <Text style={styles.dateMain}>{new Intl.DateTimeFormat(appLocale === "hi" ? "hi-IN" : "en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium" }).format(new Date(date+"T12:00:00Z"))}</Text>
+        <Text style={styles.dateMain}>{new Intl.DateTimeFormat(formatLocale, { timeZone: "Asia/Kolkata", dateStyle: "medium" }).format(new Date(date+"T12:00:00Z"))}</Text>
         <Text style={styles.dateHint}>{text("Tap to return to today (IST)")}</Text>
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel={text("Next day")}
-        onPress={()=>setDate(d=>moveDate(d,1))} style={styles.dayControl}><Text style={styles.dayGlyph}>›</Text></Pressable>
+        onPress={()=>setDate(d=>moveDate(d,1))} style={styles.dayControl}><Text style={styles.dayGlyph}>{direction === "rtl" ? "‹" : "›"}</Text></Pressable>
     </View>
     {state.loading?<View style={styles.loading}><ActivityIndicator color={colors.burgundy} size="large"/>
       <Text style={S.cardText}>{text("Calculating local solar and lunar details...")}</Text></View>:

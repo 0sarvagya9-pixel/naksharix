@@ -3,7 +3,7 @@ import { AppState, Platform } from "react-native";
 import * as SecureStore from "expo-secure-store";
 import { accountExplore } from "./account-explore-copy";
 import { mobileWords } from "./mobile-copy";
-import { loadRegionalPreview, regionalPreviewRequest } from "./regional-preview";
+import { loadRegionalPreview, mobileLanguageDisplay, regionalPreviewRequest, type RegionalPreview } from "./regional-preview";
 
 import { mobileRequest, onMobileSessionChange, savedAccessToken } from "../auth/mobile-session";
 import { AppLanguageSync, type AppLocale, type PreferenceState } from "./language-sync";
@@ -28,7 +28,8 @@ const preferencePath="/api/mobile/account?view=ui-language";
 const Context = createContext({
   locale:"en" as AppLocale, connected:false, status:"device" as PreferenceState,
   setLocale:(_next:AppLocale)=>{}, refreshAccountLanguage:async()=>{}, useAccountLanguage:async()=>{},
-  text:(english:string)=>english
+  regional:undefined as RegionalPreview | undefined, selectedLanguage:"en", selectRegional:()=>{},
+  formatLocale:"en-IN", direction:"ltr" as "ltr" | "rtl", text:(english:string)=>english
 });
 
 export function AppLanguageProvider({ children }: {children: ReactNode}) {
@@ -47,7 +48,8 @@ export function AppLanguageProvider({ children }: {children: ReactNode}) {
     read:async token=>(await mobileRequest<{locale:unknown}>(preferencePath,{token})).locale,
     write:async(token,value)=>(await mobileRequest<{locale:unknown}>(preferencePath,{method:"PATCH",token,body:{preferredUiLocale:value}})).locale
   }));
-  const [regional, setRegional] = useState<ReadonlyMap<string, string>>(() => new Map());
+  const [regional, setRegional] = useState<RegionalPreview>();
+  const [previewEnabled, setPreviewEnabled] = useState(true);
   useEffect(() => {
     if (!regionalRequest) return;
     const controller = new AbortController();
@@ -64,11 +66,14 @@ export function AppLanguageProvider({ children }: {children: ReactNode}) {
     const wake=AppState.addEventListener("change",state=>{if(state==="active")void sync.refresh();});
     return ()=>{wake.remove();stop();};
   },[sync]);
+  const active = previewEnabled ? regional : undefined;
   const value=useMemo(()=>({
-    ...snapshot,setLocale:sync.select,refreshAccountLanguage:sync.refresh,useAccountLanguage:sync.useAccountDefault,
-    text:(english:string)=>regionalRequest ? regional.get(english) ?? english
-      : strings.get(english)?.[snapshot.locale==="hi"?1:snapshot.locale==="hinglish"?2:0]??english
-  }),[snapshot,sync,regional]);
+    ...snapshot, regional, ...mobileLanguageDisplay(snapshot.locale, active, strings),
+    selectRegional: () => setPreviewEnabled(true),
+    setLocale: (locale: AppLocale) => { setPreviewEnabled(false); return sync.select(locale); },
+    refreshAccountLanguage: sync.refresh,
+    useAccountLanguage: () => { setPreviewEnabled(false); return sync.useAccountDefault(); }
+  }),[snapshot,sync,regional,active]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 
