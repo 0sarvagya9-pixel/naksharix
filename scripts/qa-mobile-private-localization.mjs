@@ -9,7 +9,8 @@ import { sourceLoader } from "./qa-browser-module-loader.mjs";
 
 const load = sourceLoader({ "server-only": {}, "@/lib/global-languages.mjs": registry });
 const { GET } = load("app/api/mobile/localization-preview/route.ts");
-const { regionalPreviewRequest, loadRegionalPreview } = load("mobile-app/src/ui/regional-preview.ts");
+const { regionalPreviewRequest, loadRegionalPreview, mobileLanguageDisplay } = load("mobile-app/src/ui/regional-preview.ts");
+const { computeBirthNumber, normalizeBirthDateDigits } = load("mobile-app/src/native/numerology.ts");
 const { mobileWords } = load("mobile-app/src/ui/mobile-copy.ts");
 const { accountExplore } = load("mobile-app/src/ui/account-explore-copy.ts");
 const known = new Map([...Object.values(accountExplore), ...Object.values(mobileWords)].map(row => [row[0], row]));
@@ -58,7 +59,9 @@ try {
     assert.equal(regionalPreviewRequest(true, code, origin), undefined);
   assert.equal(regionalPreviewRequest(false, "fr", origin), undefined);
   const result = await loadRegionalPreview(req, new AbortController().signal, known);
-  assert.deepEqual([...result.entries()].sort(), [[shellText, "Libellé mobile"], [accountText, "Compte mobile"]].sort());
+  assert.equal(result.nativeName, registry.findLanguage("fr").nativeName);
+  assert.equal(result.direction, "ltr");
+  assert.deepEqual([...result.entries.entries()].sort(), [[shellText, "Libellé mobile"], [accountText, "Compte mobile"]].sort());
   assert.equal(received.method, "GET");
   assert.equal(received.url, "/api/mobile/localization-preview?locale=fr");
   for (const header of ["authorization", "cookie", "referer"]) assert.equal(received.headers[header], undefined);
@@ -71,8 +74,33 @@ try {
   for (const suffix of ["?locale=fr&locale=es", "?locale=fr&extra=yes", "?locale=hi", "?locale=tcy", "?locale=zz", "?locale=../fr", "?locale=de"]) {
     assert.equal((await fetch(origin + "/api/mobile/localization-preview" + suffix)).status, 404);
   }
+  const rtl = "ar";
+  await writeFile(path.join(dir, rtl + ".json"), JSON.stringify({ ...pack, locale: rtl,
+    entries: { ["mobile.shell." + shellId]: [shellText, "نموذج"] } }));
+  const rtlRequest = regionalPreviewRequest(true, rtl, origin);
+  const rtlResult = await loadRegionalPreview(rtlRequest, new AbortController().signal, known);
+  const arabic = mobileLanguageDisplay("hi", rtlResult, known);
+  assert.equal(arabic.selectedLanguage, rtl);
+  assert.equal(arabic.direction, "rtl");
+  assert.equal(arabic.formatLocale, "ar");
+  assert.equal(arabic.text(shellText), "نموذج");
+  assert.equal(arabic.text(sharedText), sharedText);
+  const restored = mobileLanguageDisplay("hi", undefined, known);
+  assert.equal(restored.selectedLanguage, "hi");
+  assert.equal(restored.direction, "ltr");
+  assert.equal(restored.formatLocale, "hi-IN");
+  assert.equal(restored.text(shellText), known.get(shellText)[1]);
+  assert.equal(mobileLanguageDisplay("hinglish", undefined, known).text(shellText), known.get(shellText)[2]);
+  const bengali = new Intl.NumberFormat("bn", { useGrouping: false });
+  for (const birthDate of ["১৯৯৫-০৮-১২", "१९९५-०८-१२", "1995-08-12"]) {
+    assert.deepEqual(computeBirthNumber(normalizeBirthDateDigits(birthDate, bengali)), { dayNumber: 3, lifePath: 8 });
+  }
+  assert.equal(computeBirthNumber(normalizeBirthDateDigits("১৯৯৫-০২-৩১", bengali)), null);
+  await writeFile(path.join(dir, "es.json"), JSON.stringify({ ...pack, locale: "es", entries: { [accountKey("Retired")]: ["Retired", "X"] } }));
+  assert.equal(await loadRegionalPreview(regionalPreviewRequest(true, "es", origin), new AbortController().signal, known), undefined);
   process.env.VERCEL_ENV = "preview";
   assert.equal((await fetch(req.url)).status, 404);
+  assert.equal(await loadRegionalPreview(req, new AbortController().signal, known), undefined);
   delete process.env.VERCEL_ENV;
   process.env.NODE_ENV = "production";
   assert.equal((await fetch(req.url)).status, 404);

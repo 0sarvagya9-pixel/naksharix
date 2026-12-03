@@ -1,3 +1,5 @@
+import type { AppLocale } from "./language-sync";
+
 const codePattern = /^[a-z]{2,3}(?:-[A-Za-z]{2,8})?$/;
 const localHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
@@ -11,19 +13,39 @@ export function regionalPreviewRequest(development: boolean, code?: string, orig
   } catch { return; }
 }
 
+export type RegionalPreview = {
+  locale: string; nativeName: string; direction: "ltr" | "rtl"; entries: ReadonlyMap<string, string>;
+};
+
 export async function loadRegionalPreview(request: { code: string; url: string }, signal: AbortSignal,
-                                         known: ReadonlyMap<string, unknown>): Promise<Map<string, string>> {
+                                         known: ReadonlyMap<string, unknown>): Promise<RegionalPreview | undefined> {
   const response = await fetch(request.url, {
     method: "GET", headers: { Accept: "application/json" }, credentials: "omit", redirect: "error",
     referrerPolicy: "no-referrer", cache: "no-store", signal
   });
-  if (!response.ok) return new Map();
+  if (!response.ok) return;
   const data = await response.json();
-  if (!data || data.locale !== request.code || !data.entries || typeof data.entries !== "object" ||
-      Array.isArray(data.entries) || Object.keys(data.entries).length > known.size) return new Map();
+  if (!data || data.locale !== request.code || (data.direction !== "ltr" && data.direction !== "rtl")
+      || typeof data.nativeName !== "string" || !data.nativeName.trim() || data.nativeName.length > 100
+      || !data.entries || typeof data.entries !== "object" ||
+      Array.isArray(data.entries) || Object.keys(data.entries).length > known.size) return;
   const entries = new Map<string, string>();
   for (const [english, text] of Object.entries(data.entries)) {
     if (known.has(english) && typeof text === "string" && text.trim() && text.length <= 2048) entries.set(english, text);
   }
-  return entries;
+  if (entries.size) return { locale: request.code, nativeName: data.nativeName, direction: data.direction, entries };
+}
+
+export function mobileLanguageDisplay(locale: AppLocale, active: RegionalPreview | undefined,
+                                      strings: ReadonlyMap<string, readonly [string, string, string]>) {
+  const index = locale === "hi" ? 1 : locale === "hinglish" ? 2 : 0;
+  const formatLocale = active
+    ? Intl.DateTimeFormat.supportedLocalesOf([active.locale])[0] ?? "en-IN"
+    : locale === "hi" ? "hi-IN" : "en-IN";
+  return {
+    selectedLanguage: active?.locale ?? locale,
+    direction: active?.direction ?? "ltr",
+    formatLocale,
+    text: (english: string) => active ? active.entries.get(english) ?? english : strings.get(english)?.[index] ?? english
+  };
 }

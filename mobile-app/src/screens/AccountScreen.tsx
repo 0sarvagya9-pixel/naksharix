@@ -36,11 +36,13 @@ function open(path:string,text:(key:string)=>string){
   Linking.openURL(webUrl(path)).catch(()=>Alert.alert(text("Link unavailable"),text("Try again with a network connection.")));
 }
 function dateLabel(row:RecordRow,locale:string){
-  const d=new Date(row.scheduledAt||row.preferredDate||row.createdAt||"");
-  return Number.isNaN(d.getTime())?"":d.toLocaleDateString(locale==="hi"?"hi-IN":"en-IN",{year:"numeric",month:"short",day:"numeric"});
+  const value=row.scheduledAt||row.preferredDate||row.createdAt||"";
+  const d=new Date(value);
+  return Number.isNaN(d.getTime())?"":d.toLocaleDateString(locale,{year:"numeric",month:"short",day:"numeric",
+    timeZone:/^\d{4}-\d{2}-\d{2}$/.test(value)?"UTC":undefined});
 }
 export function AccountScreen(){
-  const {locale: appLocale,text}=useAppLanguage();
+  const {formatLocale,text}=useAppLanguage();
   const mounted=useRef(true),tokenRef=useRef<string|null>(null);
   const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false);
   const [account,setAccount]=useState<Account|null>(null),[pair,setPair]=useState<Pair|null>(null);
@@ -200,12 +202,14 @@ export function AccountScreen(){
             {text(item.title)} ({account.history[item.key].length+(older[item.key]?.length||0)})
           </Text></Pressable>)}</View>
         {records.length===0?<Text style={S.cardText}>{text("No records saved under this account yet.")}</Text>:
-          records.map(row=><View key={row.id} style={styles.historyItem}>
+          records.map(row=>{
+            const date = dateLabel(row,formatLocale);
+            return <View key={row.id} style={styles.historyItem}>
             <Text style={S.cardTitle}>{row.name||row.title||row.reportSlug||row.topicId||row.purpose||(row.zodiac?row.zodiac+" "+(row.period||text("horoscope")):"")||row.spread||text("Saved record")}</Text>
             <Text style={S.cardText}>{text(row.status||row.paymentStatus||row.deliveryStatus||"Saved")}
-              {dateLabel(row,appLocale)?" · "+dateLabel(row,appLocale):""}{row.lifePathNumber!==undefined?" · "+text("Life path")+" "+row.lifePathNumber:""}</Text>
+              {date?" · "+date:""}{row.lifePathNumber!==undefined?" · "+text("Life path")+" "+row.lifePathNumber.toLocaleString(formatLocale):""}</Text>
             {row.trackingReference?<Text style={S.cardText}>{text("Tracking:")} {row.trackingReference}</Text>:null}
-          </View>)}
+          </View>;})}
         {account.history[section].length===30&&nextPage[section]!==null?
           <Pressable style={S.mutedButton} disabled={busy} onPress={loadOlder}>
             <Text style={S.mutedButtonText}>{text(busy?"Loading...":"Load older history")}</Text></Pressable>:null}

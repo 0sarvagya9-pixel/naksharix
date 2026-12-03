@@ -34,7 +34,8 @@ export function GET(request: Request) {
   const params = [...url.searchParams.entries()];
   if (params.length !== 1 || params[0][0] !== "locale") return unavailable();
   const code = params[0][1];
-  if (!/^[a-z]{2,3}(?:-[A-Za-z]{2,8})?$/.test(code) || findLanguage(code)?.code !== code ||
+  const language = findLanguage(code);
+  if (!/^[a-z]{2,3}(?:-[A-Za-z]{2,8})?$/.test(code) || !language || language.code !== code ||
       existingLocale(code) || isDeferredLanguage(code)) return unavailable();
   const rows = privatePreviewRows(code);
   if (!rows) return unavailable();
@@ -49,5 +50,5 @@ export function GET(request: Request) {
     translations.set(english, previous === undefined || previous === row[1] ? row[1] : null);
   }
   const entries = Object.fromEntries([...translations].filter(([, value]) => value !== null));
-  return Response.json({ locale: code, entries }, { headers });
+  return Response.json({ locale: code, nativeName: language.nativeName, direction: language.direction, entries }, { headers });
 }

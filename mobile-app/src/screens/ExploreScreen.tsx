@@ -19,7 +19,7 @@ const tabs:ReadonlyArray<{id:Mode,label:string,icon:string}>=[
 ];
 function priceLabel(value:number|null,locale:string,text:(key:string)=>string){
   if(typeof value!=="number"||!Number.isFinite(value)||value<100)return text("Price not published");
-  return text("Listed ₹")+(value/100).toLocaleString(locale==="hi"?"hi-IN":"en-IN",{maximumFractionDigits:2});
+  return text("Listed ₹")+(value/100).toLocaleString(locale,{maximumFractionDigits:2});
 }
 function openWebsite(path:string,text:(key:string)=>string){
   try{
@@ -28,7 +28,7 @@ function openWebsite(path:string,text:(key:string)=>string){
 }
 function todayIST(){return new Date(Date.now()+330*60000).toISOString().slice(0,10);}
 export function ExploreScreen(){
-  const {locale: appLocale,text}=useAppLanguage();
+  const {locale: appLocale,formatLocale,text}=useAppLanguage();
   const [mode,setMode]=useState<Mode>("shop");
   const [search,setSearch]=useState("");
   const [catalog,setCatalog]=useState<MobileCatalogue|null>(null);
@@ -120,7 +120,7 @@ export function ExploreScreen(){
         <Text style={S.cardText}>{item.subtitle}</Text>
         {appLocale!=="en"&&(item.descriptionLocale==="en"||item.titleLocale==="en")?<Text style={styles.note}>{text("Original catalogue wording in English")}</Text>:null}
         <View style={styles.itemFoot}>
-          <Text style={styles.price}>{priceLabel(item.pricePaise,appLocale,text)}</Text>
+          <Text style={styles.price}>{priceLabel(item.pricePaise,formatLocale,text)}</Text>
           {mode!=="reports"?<Pressable accessibilityRole="link" accessibilityLabel={text("View")+" "+item.title}
             style={styles.detailButton} onPress={()=>openWebsite(item.path,text)}>
             <Text style={styles.detailText}>{text("View details ↗")}</Text>
