@@ -11,10 +11,16 @@ import argparse
 import hashlib
 import json
 import re
+import runpy
 import sys
 import time
 import unicodedata
 from pathlib import Path
+
+# This validator is also imported by file path from independent worker scripts.
+punctuation_replaces_prose = runpy.run_path(
+    str(Path(__file__).with_name("localization_text_quality.py"))
+)["punctuation_replaces_prose"]
 
 REPO = "cstr/madlad400-3b-ct2-int8"
 REVISION = "724392861bbe8d3d43fc0407ca1e4975f80a3e57"
@@ -198,6 +204,8 @@ BROWSER_BRAND_TOKEN = re.compile(r"\b(?:vendor|brand)(?:Short|Full)Name\b")
 
 
 def quality_exclusion(unit, result, locale):
+    if punctuation_replaces_prose(unit["source"], result):
+        return "PUNCTUATION_INSTEAD_OF_TEXT"
     # Compare cycles, rather than word counts, since a translated label may
     # contain a different number of words. Numeric sequences stay under the
     # existing protected-token check. This gate also runs on imported seeds.
@@ -334,6 +342,11 @@ def load_units(core, zodiac, corpus=None):
     return units
 
 def self_test():
+    for placeholder in (".", "…", ". . .", ".:: .::"):
+        assert valid({"source": "Your draft is saved."}, placeholder, "rw") == "PUNCTUATION_INSTEAD_OF_TEXT"
+    assert quality_exclusion({"source": "Enter your name"}, "Ingiza izina.", "rw") is None
+    assert quality_exclusion({"source": "..."}, "…", "rw") is None
+    assert quality_exclusion({"source": "Choose your rating"}, "4", "rw") is None
     unit = {"source": "Your PDF costs 500 INR"}
     assert valid(unit, "PDF की कीमत 500 INR है", "hi") is None
     assert valid(unit, "PDF की कीमत 50 INR है", "hi") == "PROTECTED_TOKEN_MISMATCH"

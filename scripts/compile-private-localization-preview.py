@@ -3,9 +3,14 @@ import argparse
 import hashlib
 import json
 import os
+import runpy
 from pathlib import Path
 import tempfile
 import zipfile
+
+punctuation_replaces_prose = runpy.run_path(
+    str(Path(__file__).with_name("localization_text_quality.py"))
+)["punctuation_replaces_prose"]
 
 
 def digest(data):
@@ -64,6 +69,8 @@ def compile_preview(source, target, free_chat_drafts=None):
                     raise ValueError("Source changed: " + uid)
                 if row["text"].strip() == unit["source"].strip() or not row["text"].strip():
                     continue
+                if punctuation_replaces_prose(unit["source"], row["text"]):
+                    continue
                 rows[uid] = [unit["source"], row["text"]]
             # These independently authored alternatives belong only to this local preview.
             # A changed English notice invalidates the editorial draft for that key.
@@ -72,7 +79,9 @@ def compile_preview(source, target, free_chat_drafts=None):
                 unit = eligible.get(uid)
                 if uid not in free_chat_status or unit is None or editorial_digests.get(key) != unit["sourceSha256"]:
                     continue
-                if not isinstance(draft, str) or not draft.strip() or draft.strip().casefold() == unit["source"].strip().casefold():
+                if (not isinstance(draft, str) or not draft.strip()
+                        or draft.strip().casefold() == unit["source"].strip().casefold()
+                        or punctuation_replaces_prose(unit["source"], draft)):
                     raise ValueError("Invalid local free-chat draft: " + code + "/" + key)
                 if uid in rows:
                     replaced += 1
