@@ -4,6 +4,7 @@ import { indexableKundliGuideLanguages, kundliEducation, kundliGuidePath } from 
 import { seasonalCopy } from "@/lib/seo-seasonal-copy";
 import { seasonalPaths } from "@/lib/seo-seasonal";
 import { panchangQuestions } from "@/lib/astrology/panchang-questions";
+import { kumbhScheduleAnswers } from "./kumbh-schedule";
 import { answerAnchor } from "./answer-anchor";
 import { normalizeSearchTerm } from "./public-search";
 
@@ -61,7 +62,8 @@ for (const entry of indexedPassages) {
 }
 
 export function searchAnswerPassages(query: string) {
-  return (byTerm.get(normalizeSearchTerm(query)) ?? []).map(passage => ({
+  const exact = (byTerm.get(normalizeSearchTerm(query)) ?? []).map(passage => ({
     ...passage, href: passage.path + "#" + answerAnchor(passage.heading),
   }));
+  return [...exact, ...kumbhScheduleAnswers(query)];
 }

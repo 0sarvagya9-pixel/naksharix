@@ -67,6 +67,10 @@ export const festivalHindi: Readonly<Record<string,string>> = {
   "Devutthana Ekadashi": "देवउठनी एकादशी",
   "Tulsi Vivah": "तुलसी विवाह"
 };
+export function seasonalDateLabel(date: string, locale: "en" | "hi") {
+  return new Intl.DateTimeFormat(locale === "hi" ? "hi-IN" : "en-IN",{timeZone:"UTC",day:"numeric",month:"long",year:"numeric"}).format(new Date(date+"T12:00:00Z"));
+}
+
 export const kumbhGuideDates = [
   {
     "date": "2026-10-31",

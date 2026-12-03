@@ -72,6 +72,30 @@ test("calendar year matches only while it still has listed events in the rolling
     assert.ok(!searchPublicEntries(after, query, "en").some(entry => entry.href === "/puja-calendar"));
   }
 });
+const { kumbhScheduleAnswers } = load(path.join(root, "lib/search/kumbh-schedule.ts"));
+const { kumbhGuideDates: schedule, seasonalPaths } = load(path.join(root, "lib/seo-seasonal.ts"));
+test("each published schedule event links to its own date and language", () => {
+  for (const row of schedule) for (const locale of ["en", "hi"]) {
+    const place = locale === "hi" ? row.placeHi : row.placeEn;
+    const heading = row[locale].split(" — ")[0];
+    const query = [row.date.slice(0, 4), heading, place].join(" ");
+    const [hit, ...other] = kumbhScheduleAnswers(query);
+    assert.equal(other.length, 0);
+    assert.equal(hit?.href, seasonalPaths.kumbh[locale] + "#kumbh-" + row.date);
+    assert.equal(hit.heading, row[locale]);
+    assert.ok(hit.answer.includes(place));
+  }
+});
+test("Hindi schedule lookup accepts Devanagari years and alternate dash punctuation", () => {
+  assert.equal(kumbhScheduleAnswers("नाशिक-त्र्यंबकेश्वर कुंभ मेला २०२६ ध्वजारोहण")[0]?.href, "/hi/kumbh-mela-2027#kumbh-2026-10-31");
+  assert.equal(kumbhScheduleAnswers("नाशिक-त्र्यंबकेश्वर कुंभ मेला २०२७ ध्वजारोहण").length, 0);
+});
+test("an unrelated venue, wrong year or inconsistent bathing site cannot select an event", () => {
+  for (const query of ["Prayagraj Kumbh Mela 2027 Third Amrut Snan", "नाशिक कुंभ मेला 2035 नगर प्रदक्षिणा",
+    "Kushavarta Tirth Third Amrut Snan Nashik", "कुशावर्त तीर्थ तृतीय अमृत स्नान नाशिक"]) {
+    assert.deepEqual(kumbhScheduleAnswers(query), []);
+  }
+});
 test("empty inventory still offers public tools/reports/articles", () => {
   const available = publicSearchCatalogue([]);
   assert.ok(searchPublicEntries(available, "kundli", "en").length > 0);
