@@ -4,7 +4,14 @@ const read=(p)=>readFileSync(p,"utf8");
 const keys=["kundli","consultation","reports","learning","panchang","puja","tarot"];
 for(const k of keys)assert.ok(existsSync("public/naksharix/editorial-"+k+".svg"),"MISSING_RELEVANT_ART="+k);
 for(const p of ["app/horoscope/page.tsx","app/tarot/page.tsx","app/matchmaking/page.tsx","app/puja-calendar/page.tsx","app/free-calculators/page.tsx","app/consultation/page.tsx","app/reports/page.tsx","app/learn/page.tsx","app/shop/page.tsx","app/puja-enquiry/page.tsx","app/kundli/page.tsx","app/numerology/page.tsx","app/blog/page.tsx","app/astrologers/page.tsx"]){
-  const s=read(p);
+  const route=read(p);
+  let s=route;
+  if(p==="app/tarot/page.tsx"){
+    assert.ok(route.includes('from "@/components/tarot-spread-guide"') && route.includes('<TarotServiceHeader />'),"TAROT_HEADER_MISSING");
+    const header=read("components/tarot-spread-guide.tsx");
+    assert.ok(header.includes('image="/naksharix/editorial-tarot.svg"'),"TAROT_HERO_ART_MISSING");
+    s+=header;
+  }
   assert.ok((p === "app/puja-enquiry/page.tsx" && s.includes('redirect("/pujas")')) ||
     s.includes("editorial-")||s.includes("rudraksha-mala-illustration.svg")||
     s.includes("commons.wikimedia.org/wiki/Special:FilePath")||s.includes("upload.wikimedia.org"),
