@@ -1533,7 +1533,17 @@ model PublicSearchSource {
   document   PublicSearchDocument?
 }
 
+model PublicSearchApplicationRun {
+  id        String @id
+  receipt   String
+  revision  String
+  inventory String
+  checkedAt DateTime @db.Timestamptz(6)
+}
+
 model PublicSearchPlacement {
+  applicationReceipt  String?
+  applicationPageHash String?
   locale String
   term   String
   path   String

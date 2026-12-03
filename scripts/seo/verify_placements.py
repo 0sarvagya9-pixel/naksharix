@@ -122,7 +122,7 @@ def block_text(parser):
     return {k: [normal_form(x) for x in v if x.strip()] for k, v in parser.blocks.items()}
 
 
-def inspect(origin, path, rules, directory):
+def inspect(origin, path, rules, directory, canonical_origin=LIVE):
     result = {"path": path}
     if rules is None or not robot_allows(path, rules):
         return {**result, "error": "robots_unavailable_or_disallowed"}, {}
@@ -135,7 +135,7 @@ def inspect(origin, path, rules, directory):
         result.update(canonicals=parser.canonicals, htmlLang=parser.lang)
         if status != 200 or dest != origin + path:
             result["error"] = "redirect_or_non_200"
-        elif parser.canonicals != [LIVE + path] and not (path == "/" and parser.canonicals == [LIVE]):
+        elif parser.canonicals != [canonical_origin + path] and not (path == "/" and parser.canonicals == [canonical_origin]):
             result["error"] = "canonical_mismatch"
         elif not headers.get_content_type() == "text/html":
             result["error"] = "not_html"
@@ -175,11 +175,14 @@ def fields_for(term, fields):
             if any(" " + norm + " " in " " + block + " " for block in blocks)]
 
 
-def verify(database, inventory, origin):
+def verify(database, inventory, origin, local_canonical=False):
     origin = origin.rstrip("/")
     if origin != LIVE and (urlsplit(origin).hostname not in {"localhost", "127.0.0.1", "::1"}
                            or urlsplit(origin).scheme not in {"http", "https"}):
         raise ValueError("Use the canonical public origin or an isolated local server")
+    if local_canonical and urlsplit(origin).hostname not in {"localhost", "127.0.0.1", "::1"}:
+        raise ValueError("A local canonical is restricted to a loopback readback")
+    canonical_origin = origin if local_canonical else LIVE
     with sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True) as db:
         source = db.execute("SELECT baseline_commit FROM inventory WHERE id=?", (inventory,)).fetchone()
         if not source:
@@ -196,7 +199,7 @@ def verify(database, inventory, origin):
     with TemporaryDirectory(prefix="naksharix-seo-") as temp:
         directory = Path(temp)
         with ThreadPoolExecutor(max_workers=4) as pool:
-            pages = dict(zip(paths, pool.map(lambda p: inspect(origin, p, rules, directory), paths), strict=True))
+            pages = dict(zip(paths, pool.map(lambda p: inspect(origin, p, rules, directory, canonical_origin), paths), strict=True))
         if any(directory.glob("*.html")):
             subprocess.run(["node", str(Path(__file__).with_name("render_placement_pages.mjs")), temp], check=True)
         for path, (receipt, _) in list(pages.items()):
@@ -280,9 +283,10 @@ if __name__ == "__main__":
     parser.add_argument("coverage", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--origin", default=LIVE)
+    parser.add_argument("--local-canonical", action="store_true", help="Verify the exact loopback canonical for a local development build")
     parser.add_argument("--record", action="store_true", help="Store this immutable readback in the private SQLite inventory")
     args = parser.parse_args()
-    summary = verify(args.database, json.loads(args.coverage.read_text())["inventory"], args.origin)
+    summary = verify(args.database, json.loads(args.coverage.read_text())["inventory"], args.origin, args.local_canonical)
     if args.record:
         summary["receiptId"] = record_snapshot(args.database, summary)
     args.output.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
