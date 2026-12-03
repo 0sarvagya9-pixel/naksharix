@@ -39,7 +39,8 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [loading, messages]);
 
-  const notice = status ? aiChatNoticeMessage(status,locale,preview?.code,previewEnabled,preview?.privateChatNotices) : undefined;
+  const activeNotice = status?.kind === "consentRequired" ? {...status,paid} : status;
+  const notice = activeNotice ? aiChatNoticeMessage(activeNotice,locale,preview?.code,previewEnabled,preview?.privateChatNotices) : undefined;
   const consentStatus = aiChatConsentStatus(consent,paid,locale,preview?.code,previewEnabled,preview?.privateChatNotices);
 
   async function submit(event?: FormEvent<HTMLFormElement>) {
@@ -47,7 +48,7 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
     const content = input.trim();
     if (!content || inflight.current) return;
     if (!consent) {
-      setStatus({kind:"consentRequired",paid:false});
+      setStatus({kind:"consentRequired",paid});
       return;
     }
 
@@ -196,7 +197,7 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
               </div>
 
               <form onSubmit={submit} className="border-t border-[#263957] p-4 sm:p-5">
-                {preview?<p className="mb-2 text-xs nx-muted-copy">Free preview response language: <span lang={preview.code} dir={preview.direction}>{preview.nativeName}</span>. Model language quality is not independently verified. Paid responses retain the existing supported language.</p>:null}
+                {preview?<p lang="en" dir="ltr" className="mb-2 text-xs nx-muted-copy">Free preview response language: <span lang={preview.code} dir={preview.direction}>{preview.nativeName}</span>. Model language quality is not independently verified. Paid responses retain the existing supported language.</p>:null}
                 {charts.length > 0 && <label className="mb-3 block text-sm nx-copy">
                   {labels.chart}
                   <select className="mt-1 block w-full rounded-md border p-2 nx-subtle-surface" value={chartId}
@@ -208,6 +209,7 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
                 <label htmlFor="ai-astrologer-message" className="sr-only">{labels.inputLabel}</label>
                 <textarea
                   id="ai-astrologer-message"
+                  dir="auto"
                   value={input}
                   onChange={(event) => setInput(event.target.value.slice(0, 2000))}
                   onKeyDown={handleKeyDown}
@@ -229,7 +231,7 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
                   {labels.consent}
                 </label> : null}
                 {status?.kind==="signedOut"?<Link className="mt-3 inline-block font-semibold underline" href="/login?redirectTo=%2Fai-astrologer">{recoveryCopy.signIn}</Link>:null}
-                {status?.paid?<Link className="mt-3 inline-block font-semibold underline" href="/dashboard">{recoveryCopy.history}</Link>:null}
+                {status?.paid && status.kind !== "consentRequired"?<Link className="mt-3 inline-block font-semibold underline" href="/dashboard">{recoveryCopy.history}</Link>:null}
                 {notice ? <p lang={notice.lang} dir="auto" className="mt-3 rounded-lg border border-amber-300/25 nx-subtle-surface px-3 py-2 text-sm font-semibold nx-copy" role="alert">{notice.text}</p> : null}
               </form>
             </CardContent>

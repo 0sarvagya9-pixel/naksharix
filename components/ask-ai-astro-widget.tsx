@@ -311,11 +311,11 @@ export function AskAiAstroWidget() {
               <input ref={fileRef} type="file" accept=".txt,text/plain" onChange={selectAttachment} className={styles.fileInput} tabIndex={-1} aria-label={labels.attach} />
               <button type="button" className={styles.attach} aria-label={labels.attach} title={labels.attach} onClick={() => fileRef.current?.click()} disabled={loading}><Paperclip size={19} aria-hidden="true" /></button>
               {/* Explicit bg- marker opts out of the legacy global white-input override. */}
-              <textarea className={styles.composerInput + " bg-astro-composer"} ref={inputRef} aria-label={labels.placeholder} placeholder={labels.placeholder} value={input} maxLength={2000} rows={1} disabled={loading} onKeyDown={keyDown} onChange={event => { setInput(event.target.value); setNotice(null); setAttachmentError(null); }} />
+              <textarea dir="auto" className={styles.composerInput + " bg-astro-composer"} ref={inputRef} aria-label={labels.placeholder} placeholder={labels.placeholder} value={input} maxLength={2000} rows={1} disabled={loading} onKeyDown={keyDown} onChange={event => { setInput(event.target.value); setNotice(null); setAttachmentError(null); }} />
               <button className={styles.send} type="submit" aria-label={labels.send} aria-describedby="nx-astro-processing" disabled={loading || availability !== "ready" || !input.trim()}>{loading ? <Loader2 size={19} aria-hidden="true" /> : <Send size={19} aria-hidden="true" />}</button>
             </div>
             <p className={styles.processingNotice} id="nx-astro-processing">{labels.processing}</p>
-            {preview?<p className={styles.processingNotice}>Free preview response language: <span lang={preview.code} dir={preview.direction}>{preview.nativeName}</span>. Model language quality is not independently verified.</p>:null}
+            {preview?<p lang="en" dir="ltr" className={styles.processingNotice}>Free preview response language: <span lang={preview.code} dir={preview.direction}>{preview.nativeName}</span>. Model language quality is not independently verified.</p>:null}
             {attachmentError && <p role="alert" className={styles.error}>{labels[attachmentError]}</p>}
             {noticeMessage && <p role="alert" lang={noticeMessage.lang} dir="auto" className={styles.error}>{noticeMessage.text}</p>}
             <div className={styles.footer}><ShieldCheck size={15} aria-hidden="true" /><span>{labels.safety} <Link href="/privacy-policy">{labels.privacy}</Link> · <Link href="/ai-astrologer">{labels.full}</Link></span></div>
