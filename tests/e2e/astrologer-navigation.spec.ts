@@ -107,16 +107,17 @@ test.describe("role-aware navigation and readable profile menu", () => {
 
 test("signed-out desktop header finishes account lookup and keeps login access", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  // Observe the real request completion. Reading its response in the test
+  // Observe the real request completion. Reading its body before this event
   // would conceal an unread error body in the application.
   const finished = page.waitForEvent("requestfinished", {
     predicate: request => new URL(request.url()).pathname === "/api/auth/me",
     timeout: 10_000
   });
-  await Promise.all([
+  const [request] = await Promise.all([
     finished,
     page.goto(new URL("/blog/lagna-vs-rashi", baseURL).toString(), { waitUntil: "domcontentloaded" })
   ]);
+  expect((await request.response())?.status()).toBe(401);
   await expect(page.locator(".nx-gallery-account a[href='/login']")).toBeVisible();
   await expect(page.getByRole("button", { name: /Account menu for/ })).toHaveCount(0);
 });
@@ -127,18 +128,20 @@ test("signed-out mobile drawer finishes its account lookup and keeps sign in", a
     predicate: request => new URL(request.url()).pathname === "/api/auth/me",
     timeout: 10_000
   });
-  await Promise.all([
+  const [initialRequest] = await Promise.all([
     initialLookup,
     page.goto(new URL("/blog/lagna-vs-rashi", baseURL).toString(), { waitUntil: "domcontentloaded" })
   ]);
+  expect((await initialRequest.response())?.status()).toBe(401);
   const drawerLookup = page.waitForEvent("requestfinished", {
     predicate: request => new URL(request.url()).pathname === "/api/auth/me",
     timeout: 10_000
   });
-  await Promise.all([
+  const [drawerRequest] = await Promise.all([
     drawerLookup,
     page.getByRole("button", { name: "Open navigation menu", exact: true }).click()
   ]);
+  expect((await drawerRequest.response())?.status()).toBe(401);
   const dialog = page.getByRole("dialog", { name: "Navigation menu", exact: true });
   await expect(dialog.getByRole("link", { name: "Sign in", exact: true })).toHaveAttribute("href", "/login");
   await expect(dialog.getByRole("link", { name: "Astrologer Dashboard", exact: true })).toHaveCount(0);

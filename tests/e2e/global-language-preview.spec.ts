@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type Request } from "@playwright/test";
 
 test.skip(process.env.GLOBAL_LANGUAGE_PREVIEW!=="true","Separate draft-preview server required");
 async function menu(page:Page, name="Choose your language"){
@@ -180,47 +180,78 @@ test("core public copy switches immediately while its server refresh is delayed"
  let release!:()=>void;
  const gate=new Promise<void>(resolve=>{release=resolve;});
  let refreshes=0;
- await page.route("**/*_rsc*",async route=>{
-  // Hold refreshes and language navigations, without holding unrelated link prefetches.
-  if(route.request().headers()["next-router-prefetch"]){await route.continue();return;}
-  refreshes++;
-  const responseFinished=route.request().response().then(response=>response?.finished()).catch(()=>undefined);
-  await gate;
-  await route.continue().catch(()=>{/* superseded refresh is canceled */});
-  await responseFinished;
- });
+ const pendingRequests=new Set<Request>();
+ const bufferedResponses:Array<{path:string;locale:string|undefined}>=[];
+ const onRequestTerminal=(request:Request)=>{pendingRequests.delete(request);};
+ page.on("requestfinished",onRequestTerminal);
+ page.on("requestfailed",onRequestTerminal);
  try{
-  const english=await menu(page);
-  await english.getByRole("searchbox",{name:"Search languages"}).fill("Hinglish");
-  await english.locator('[data-language-option="hinglish"]').click();
-  await expect.poll(()=>refreshes).toBeGreaterThan(0);
-  await expect(page.locator("#nx-a-services")).toHaveText("Hamari mukhya services");
-  await expect(page.locator("html")).toHaveAttribute("lang","hi-Latn");
-  const hinglishTrigger=page.locator("[data-language-trigger]").filter({visible:true}).first();
-  await hinglishTrigger.click();
-  const hinglish=page.getByRole("dialog");
-  await hinglish.getByRole("searchbox",{name:"Search languages"}).fill("Hindi");
-  await hinglish.locator('[data-language-option="hi"]').click();
-  await expect(page.locator("#nx-a-services")).toHaveText("हमारी प्रमुख सेवाएँ");
-  await expect(page.locator("html")).toHaveAttribute("lang","hi");
-  const hindi=await menu(page,"भाषा");
-  await hindi.getByRole("searchbox",{name:"Search languages"}).fill("English");
-  await hindi.locator('[data-language-option="en"]').click();
+  await page.route("**/*_rsc*",async route=>{
+   const request=route.request();
+   // Hold real refresh/navigation responses, without holding unrelated prefetches.
+   if(request.headers()["next-router-prefetch"]){await route.continue();return;}
+   // Track by Request identity before any await: concurrent RSC URLs can match.
+   pendingRequests.add(request);
+   refreshes++;
+   const headers=await request.allHeaders();
+   const locale=headers.cookie?.match(/(?:^|;\s*)naksharix-language=([^;]+)/)?.[1];
+   // Preserve the outgoing cookie/router state and buffer the actual server body.
+   // Browser Response.finished() can remain pending after a superseded request fails.
+   const response=await route.fetch({headers,timeout:10000,maxRedirects:0,maxRetries:0});
+   try{
+    const body=await response.body();
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("text/x-component");
+    expect(response.headers()["set-cookie"]).toBeUndefined();
+    expect(body.length).toBeGreaterThan(0);
+    bufferedResponses.push({path:new URL(request.url()).pathname,locale});
+    await gate;
+    await route.fulfill({response,body});
+   }finally{await response.dispose();}
+  });
+  try{
+   const english=await menu(page);
+   await english.getByRole("searchbox",{name:"Search languages"}).fill("Hinglish");
+   await english.locator('[data-language-option="hinglish"]').click();
+   await expect.poll(()=>refreshes).toBeGreaterThan(0);
+   await expect(page.locator("#nx-a-services")).toHaveText("Hamari mukhya services");
+   await expect(page.locator("html")).toHaveAttribute("lang","hi-Latn");
+   const hinglishTrigger=page.locator("[data-language-trigger]").filter({visible:true}).first();
+   await hinglishTrigger.click();
+   const hinglish=page.getByRole("dialog");
+   await hinglish.getByRole("searchbox",{name:"Search languages"}).fill("Hindi");
+   await hinglish.locator('[data-language-option="hi"]').click();
+   await expect(page.locator("#nx-a-services")).toHaveText("हमारी प्रमुख सेवाएँ");
+   await expect(page.locator("html")).toHaveAttribute("lang","hi");
+   const hindi=await menu(page,"भाषा");
+   await hindi.getByRole("searchbox",{name:"Search languages"}).fill("English");
+   await hindi.locator('[data-language-option="en"]').click();
+   await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
+   await expect(page.locator("html")).toHaveAttribute("lang","en");
+   await expect.poll(()=>({
+    hinglish:bufferedResponses.some(response=>response.path==="/"&&response.locale==="hinglish"),
+    hindi:bufferedResponses.some(response=>response.path==="/hi"&&response.locale==="hi"),
+    english:bufferedResponses.some(response=>response.path==="/"&&response.locale==="en"),
+   })).toEqual({hinglish:true,hindi:true,english:true});
+  }finally{release();}
+  // Drain real fulfillment callbacks, then accept either completion or cancellation
+  // of each browser request before checking the final choice. Reloading earlier can
+  // conceal (or trigger) a hard navigation to a stale locale.
+  await page.unrouteAll({behavior:"wait"});
+  await expect.poll(()=>pendingRequests.size).toBe(0);
+  await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+  await expect(page).toHaveURL(new URL("/",baseURL??"http://127.0.0.1:3000").href);
+  await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
+  expect((await context.cookies()).find(cookie=>cookie.name==="naksharix-language")?.value).toBe("en");
+  await page.reload();
+  await expect(page).toHaveURL(new URL("/",baseURL??"http://127.0.0.1:3000").href);
   await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
   await expect(page.locator("html")).toHaveAttribute("lang","en");
- }finally{release();}
- // Let every delayed response finish and React commit it before checking the
- // final choice. Reloading with an older navigation still in flight can abort
- // its RSC fetch and conceal (or trigger) a hard navigation to the stale locale.
- await page.unrouteAll({behavior:"wait"});
- await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
- await expect(page).toHaveURL(new URL("/",baseURL??"http://127.0.0.1:3000").href);
- await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
- expect((await context.cookies()).find(cookie=>cookie.name==="naksharix-language")?.value).toBe("en");
- await page.reload();
- await expect(page).toHaveURL(new URL("/",baseURL??"http://127.0.0.1:3000").href);
- await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
- await expect(page.locator("html")).toHaveAttribute("lang","en");
+ }finally{
+  release();
+  page.off("requestfinished",onRequestTerminal);
+  page.off("requestfailed",onRequestTerminal);
+ }
 });
 
 test("regional shop preview keeps searchable planned products unavailable for purchase",async({page,context,baseURL})=>{
