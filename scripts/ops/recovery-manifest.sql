@@ -27,8 +27,12 @@ WITH namespaces AS (
     WHERE c.relkind IN ('r','p','v','m','f') AND a.attnum>0 AND NOT a.attisdropped
   UNION ALL SELECT jsonb_build_array('index',i.nspname,i.relname,pg_get_indexdef(i.oid),ix.indisvalid,ix.indisready)
     FROM relations i JOIN pg_index ix ON ix.indexrelid=i.oid
+  -- CHECK expressions created with BETWEEN can acquire a different associative
+  -- AND tree when pg_restore reparses them. PostgreSQL's own precedence-aware
+  -- rendering suppresses unnecessary parentheses for this comparison only;
+  -- pg_dump continues to retain its normal definitions in the archive.
   UNION ALL SELECT jsonb_build_array('constraint',n.nspname,c.relname,k.conname,k.contype,
-    pg_get_constraintdef(k.oid),k.convalidated)
+    pg_get_constraintdef(k.oid,k.contype='c'),k.convalidated)
     FROM namespaces n JOIN pg_constraint k ON k.connamespace=n.oid LEFT JOIN pg_class c ON c.oid=k.conrelid
   UNION ALL SELECT jsonb_build_array('trigger',c.nspname,c.relname,t.tgname,t.tgenabled,pg_get_triggerdef(t.oid))
     FROM relations c JOIN pg_trigger t ON t.tgrelid=c.oid WHERE NOT t.tgisinternal
