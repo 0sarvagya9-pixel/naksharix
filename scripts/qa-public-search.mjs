@@ -82,6 +82,15 @@ test("the authored Hinglish Panchang heading retrieves its public calendar", () 
   assert.equal(typeof heading, "string");
   assert.equal(searchPublicEntries(entries, heading, "hinglish")[0]?.href, "/panchang");
 });
+test("the published matching caption names its real calculator without changing price qualifiers", () => {
+  const pageSource = fs.readFileSync(path.join(root, "app/matchmaking/page.tsx"), "utf8");
+  const caption = pageSource.match(/caption="([^"]+)"/)?.[1];
+  const name = caption?.match(/^(.+?) compares two birth charts\./)?.[1];
+  assert.ok(name, "The existing public caption supplies the calculator name");
+  assert.equal(searchPublicEntries(entries, name, "en")[0]?.href, "/matchmaking");
+  assert.equal(searchPublicEntries(entries, "online " + name, "en")[0]?.href, "/matchmaking");
+  assert.ok(!searchPublicEntries(entries, "free " + name, "en").some(entry => entry.href === "/matchmaking"));
+});
 test("inactive products are excluded and public identifiers are unique", () => {
   const unavailable = publicSearchCatalogue(shopProducts.map(product => ({ ...product, status: "inactive" })));
   assert.equal(unavailable.filter(entry => entry.category === "product").length, 0);
