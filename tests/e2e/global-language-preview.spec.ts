@@ -181,7 +181,7 @@ test("core public copy switches immediately while its server refresh is delayed"
  const gate=new Promise<void>(resolve=>{release=resolve;});
  let refreshes=0;
  const pendingRequests=new Set<Request>();
- const bufferedResponses:Array<{path:string;locale:string|undefined}>=[];
+ const bufferedResponses:Array<{path:string;locale:string|undefined;cookieSource:"request-header"|"browser-cookie-jar-snapshot"}>=[];
  const onRequestTerminal=(request:Request)=>{pendingRequests.delete(request);};
  page.on("requestfinished",onRequestTerminal);
  page.on("requestfailed",onRequestTerminal);
@@ -193,9 +193,13 @@ test("core public copy switches immediately while its server refresh is delayed"
    // Track by Request identity before any await: concurrent RSC URLs can match.
    pendingRequests.add(request);
    refreshes++;
-   const headers=await request.allHeaders();
-   const locale=headers.cookie?.match(/(?:^|;\s*)naksharix-language=([^;]+)/)?.[1];
-   // Preserve the outgoing cookie/router state and buffer the actual server body.
+   // WebKit can omit Cookie from intercepted provisional headers. Snapshot the
+   // actual URL-scoped jar immediately; each choice stays fixed until buffered.
+   const [headers,cookies]=await Promise.all([request.allHeaders(),context.cookies(request.url())]);
+   const cookieSource=headers.cookie===undefined?"browser-cookie-jar-snapshot":"request-header";
+   if(headers.cookie===undefined) headers.cookie=cookies.map(cookie=>`${cookie.name}=${cookie.value}`).join("; ");
+   const locale=headers.cookie.match(/(?:^|;\s*)naksharix-language=([^;]+)/)?.[1];
+   // Preserve router headers and the observed cookie source; buffer the real body.
    // Browser Response.finished() can remain pending after a superseded request fails.
    const response=await route.fetch({headers,timeout:10000,maxRedirects:0,maxRetries:0});
    try{
@@ -204,7 +208,7 @@ test("core public copy switches immediately while its server refresh is delayed"
     expect(response.headers()["content-type"]).toContain("text/x-component");
     expect(response.headers()["set-cookie"]).toBeUndefined();
     expect(body.length).toBeGreaterThan(0);
-    bufferedResponses.push({path:new URL(request.url()).pathname,locale});
+    bufferedResponses.push({path:new URL(request.url()).pathname,locale,cookieSource});
     await gate;
     await route.fulfill({response,body});
    }finally{await response.dispose();}
@@ -216,6 +220,7 @@ test("core public copy switches immediately while its server refresh is delayed"
    await expect.poll(()=>refreshes).toBeGreaterThan(0);
    await expect(page.locator("#nx-a-services")).toHaveText("Hamari mukhya services");
    await expect(page.locator("html")).toHaveAttribute("lang","hi-Latn");
+   await expect.poll(()=>bufferedResponses.some(response=>response.path==="/"&&response.locale==="hinglish")).toBe(true);
    const hinglishTrigger=page.locator("[data-language-trigger]").filter({visible:true}).first();
    await hinglishTrigger.click();
    const hinglish=page.getByRole("dialog");
@@ -223,6 +228,7 @@ test("core public copy switches immediately while its server refresh is delayed"
    await hinglish.locator('[data-language-option="hi"]').click();
    await expect(page.locator("#nx-a-services")).toHaveText("हमारी प्रमुख सेवाएँ");
    await expect(page.locator("html")).toHaveAttribute("lang","hi");
+   await expect.poll(()=>bufferedResponses.some(response=>response.path==="/hi"&&response.locale==="hi")).toBe(true);
    const hindi=await menu(page,"भाषा");
    await hindi.getByRole("searchbox",{name:"Search languages"}).fill("English");
    await hindi.locator('[data-language-option="en"]').click();
