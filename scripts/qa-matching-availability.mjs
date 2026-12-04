@@ -58,10 +58,10 @@ const overrides={"server-only":{},"@/components/language-provider":{useLanguage:
     "@/components/location-autocomplete":{LocationAutocomplete:()=>null},"@/lib/security/csrf":{secureFetch:()=>{throw Error("UNEXPECTED_NETWORK");}}};
 const localLoad=sourceLoader(overrides);
 function view(file){
-  const module={exports:{}},absolute=path.resolve(file);
+  const viewModule={exports:{}},absolute=path.resolve(file);
   const localRequire=name=>Object.hasOwn(overrides,name)?overrides[name]:(name.startsWith("@/")||name.startsWith("."))?localLoad(resolveSource(name,absolute)):require(name);
-  new Function("require","module","exports",compileSource(absolute)+"\nexports.CheckedMatchResultView=MatchResultView;")(localRequire,module,module.exports);
-  return module.exports.CheckedMatchResultView;
+  new Function("require","module","exports",compileSource(absolute)+"\nexports.CheckedMatchResultView=MatchResultView;")(localRequire,viewModule,viewModule.exports);
+  return viewModule.exports.CheckedMatchResultView;
 }
 const MainView=paidMode?null:view("components/matchmaking-form.tsx"),FocusedView=paidMode?null:view("components/focused-calculator-content.tsx");
 
