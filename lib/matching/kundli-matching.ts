@@ -1,3 +1,4 @@
+import { MATCHING_METHOD_ID, bindCalculationContract } from "@/lib/astrology/calculation-contract";
 import type { AshtakootFactor, AstrologyBirthInput, AstrologyLanguage, BirthChartData, MatchingDoshaStatus, KundliMatchReport } from "@/lib/astrology/types";
 
 type KootStatus = "good" | "average" | "concern";
@@ -165,10 +166,10 @@ export function buildPremiumCompatibilityReport(
   ];
   const limitationNotes = missingNotes.length ? missingNotes : [labels.calculationBasisNote];
 
-  return {
+  return bindCalculationContract({
     reportId: `match_${Date.now()}`,
     reportHash,
-    matchingMode: "naksharix_ashtakoot_27_nakshatra_v3",
+    matchingMode: MATCHING_METHOD_ID,
     brideProfile: { ...brideChart.profile, birthPlace: bride.birthPlace },
     groomProfile: { ...groomChart.profile, birthPlace: groom.birthPlace },
     brideChart,
@@ -209,7 +210,7 @@ export function buildPremiumCompatibilityReport(
       downloadAvailable: false,
       note: labels.reportReadyNote
     }
-  };
+  }, "matching");
 }
 
 export function validateAshtakootFactors(factors: Array<Pick<MatchingAshtakootFactor, "koot" | "score" | "maxScore">>) {

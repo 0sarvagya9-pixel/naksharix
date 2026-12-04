@@ -1,3 +1,4 @@
+import { bindCalculationContract } from "@/lib/astrology/calculation-contract";
 import type { KundliGuideLanguage } from "./kundli-guide-routes";
 
 const englishGuideTitle = "What Is a Kundli? Birth Chart, Lagna, Rashi and Dasha Guide";
@@ -233,6 +234,7 @@ export const kundliEducation = {
     "caution": "N'utilisez pas l'astrologie pour remplacer les conseils médicaux, juridiques ou financiers ni votre propre jugement."
   }
 } as const satisfies Record<KundliGuideLanguage, unknown>;
+bindCalculationContract(kundliEducation, "education");
 
 // New English explanations have no translated counterparts. Keep the six
 // aligned editorial editions intact and share this supplement with the page,

@@ -1,3 +1,4 @@
+import { bindCalculationContract } from "@/lib/astrology/calculation-contract";
 import "server-only";
 
 import { env } from "@/lib/env";
@@ -155,7 +156,7 @@ const swissProvider: AstrologyProvider = {
 
 function calculateEnrichedOwnChart(input: AstrologyBirthInput) {
   const normalized = normalizeBirthInput(input);
-  return enrichBirthChartWithCoreCalculations(calculateOwnEngineBirthChart(normalized), normalized);
+  return bindCalculationContract(enrichBirthChartWithCoreCalculations(calculateOwnEngineBirthChart(normalized), normalized), "public_birth_chart");
 }
 
 const ownEngineProvider: AstrologyProvider = {

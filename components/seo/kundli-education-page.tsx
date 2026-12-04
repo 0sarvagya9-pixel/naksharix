@@ -1,3 +1,4 @@
+import { calculationContractFor } from "@/lib/astrology/calculation-contract";
 import { answerAnchor } from "@/lib/search/answer-anchor";
 import Link from "next/link";
 import { Section } from "@/components/section";
@@ -26,7 +27,7 @@ export function KundliEducationPage({ locale }: { locale: KundliGuideLanguage })
     <div className="star-field">
       <JsonLd id={"kundli-education-"+locale} data={schema} />
       <Section>
-        <article className="mx-auto max-w-5xl" lang={locale}>
+        <article className="mx-auto max-w-5xl" lang={locale} data-calculation-contract={calculationContractFor(kundliEducation)?.version}>
           <nav aria-label={locale === "hi" ? "भाषा" : "Language versions"} className="mb-8 flex flex-wrap gap-2">
             {navigationLanguages.map((code) => (
               <a key={code} href={kundliGuidePath(code)} hrefLang={code}

@@ -1,3 +1,4 @@
+import { calculationContractHeaders } from "@/lib/astrology/calculation-contract";
 import { NextRequest } from "next/server";
 import { matchingRequestSchema } from "@/lib/matching/request-schema";
 import { fail, handleApiError, ok, validateJson } from "@/lib/api";
@@ -38,7 +39,7 @@ export async function POST(request: NextRequest) {
       return { ...report, aiSummary };
     });
 
-    return ok({ report: cached.value, cacheStatus: cached.cacheStatus, meta: { provider: providerName } });
+    return ok({ report: cached.value, cacheStatus: cached.cacheStatus, meta: { provider: providerName } }, { headers: calculationContractHeaders(cached.value) });
   } catch (error) {
     logMatchStep("failure", { category: error instanceof AstrologyProviderUnavailableError ? "provider_unavailable" : "calculation_failed" });
     if (error instanceof AstrologyProviderUnavailableError) return fail(translatedApiMessage(readLanguageFromRequest(request), "serviceUnavailable"), 503);

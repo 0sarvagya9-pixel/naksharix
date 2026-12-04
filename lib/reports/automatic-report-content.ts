@@ -1,3 +1,4 @@
+import { bindCalculationContract } from "@/lib/astrology/calculation-contract";
 import "server-only";
 import { buildReportBinding } from "./report-quality";
 import { LUNAR_FRAME_VERSION } from "@/lib/astrology/own-engine/lahiri-moon";
@@ -83,7 +84,7 @@ export async function assembleAutomaticPaidReport(input:{
     const asOf = input.now ?? new Date();
     const built = buildDateNameReport(input.slug,checked.birth,checked.extra,input.question,input.language,asOf);
     built.content.metadata.binding = buildReportBinding({...input, birth:checked.birth, extra:checked.extra}, built.content.sections, asOf, input.slug==="name-correction-report"?"date-name-pythagorean-chaldean-calendar-v1":"date-name-pythagorean-calendar-v1");
-    return built;
+    return bindCalculationContract(built, "premium_report");
   }
   const checked=checkAutomaticInputs(input.slug,input.birth,input.extra);
   if(!checked.ok)throw new Error("REPORT_INPUT_INCOMPLETE");
@@ -355,5 +356,5 @@ export async function assembleAutomaticPaidReport(input:{
   });
   section("trust",["Important notes and support","महत्वपूर्ण सूचना और सहायता","Important notes aur support"],tr(l,[BOUNDARY,"यह रिपोर्ट नक्षरिक्ष की आंतरिक लाहिड़ी गणना और पारंपरिक नियमों पर आधारित आत्मचिंतन सामग्री है। बाहरी स्वतंत्र प्रमाणीकरण नहीं हुआ है। यह पेशेवर सलाह या निश्चित भविष्यवाणी नहीं है।","Yeh Naksharix internal Lahiri calculation aur traditional rules par based reflection report hai. Independent certification nahi hai; yeh professional advice ya guaranteed prediction nahi."]),["Care: care@naksharix.com | www.naksharix.com"]);
   if(sections.length<5||sections.some(s=>s.data==null))throw new Error("REPORT_CONTENT_INCOMPLETE");
-  return {title:report.name[l],content:{sections,metadata:{binding:buildReportBinding({...input,birth:checked.birth,extra:checked.extra},sections,now,includesTransits ? "naksharix-own-lahiri-moon-v2-transit-noon-v3" : "naksharix-own-lahiri-moon-v2-whole-sign-v1"),reportCompleteness:"partial_internal",verified:false,premiumComplete:false,providerVerifiedSections:sections.filter(s=>s.status==="provider_verified").map(s=>s.key),unavailableSections:[],limitations:[BOUNDARY]}}};
+  return bindCalculationContract({title:report.name[l],content:{sections,metadata:{binding:buildReportBinding({...input,birth:checked.birth,extra:checked.extra},sections,now,includesTransits ? "naksharix-own-lahiri-moon-v2-transit-noon-v3" : "naksharix-own-lahiri-moon-v2-whole-sign-v1"),reportCompleteness:"partial_internal",verified:false,premiumComplete:false,providerVerifiedSections:sections.filter(s=>s.status==="provider_verified").map(s=>s.key),unavailableSections:[],limitations:[BOUNDARY]}}}, "premium_report");
 }
