@@ -47,6 +47,11 @@ jobs:
       - name: Strict native TypeScript check
         working-directory: mobile-app
         run: npm run qa:native
+      - name: Audit the installed mobile dependency tree
+        working-directory: mobile-app
+        run: |
+          npm audit --audit-level=high
+          npm audit --omit=dev --audit-level=high
       - name: Expo SDK project health
         working-directory: mobile-app
         run: CI=1 npx --yes expo-doctor
@@ -107,6 +112,9 @@ jobs:
       - name: Install native dependencies
         working-directory: mobile-app
         run: npm ci --no-audit --no-fund
+      - name: Adapt locked Expo CLI to the secure tar input API
+        working-directory: mobile-app
+        run: node scripts/expo-tar8-compat.cjs
       - name: Generate Expo Android native project
         working-directory: mobile-app
         run: npx expo prebuild --platform android --clean --no-install
