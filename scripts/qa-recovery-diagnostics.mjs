@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, writeFileSync, rmSync, statSync, symlinkSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, statSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -78,12 +78,13 @@ function readReceipt(directory, env = environment(directory)) {
   const receipt = JSON.parse(body);
   assert.deepEqual(Object.keys(receipt).sort(), [
     'schemaVersion', 'kind', 'isBackup', 'isRestoreAcceptanceReceipt', 'sourceCommit',
-    'workflowRunId', 'workflowRunAttempt', 'restore', 'stepOutcomes',
+    'workflowRunId', 'workflowRunAttempt', 'restore', 'manifestComparison', 'stepOutcomes',
   ].sort());
   assert.equal(receipt.kind, 'data-free-recovery-diagnostic');
   assert.equal(receipt.isBackup, false);
   assert.equal(receipt.isRestoreAcceptanceReceipt, false);
   assert.deepEqual(Object.keys(receipt.restore).sort(), ['phase', 'exitCode', 'metadata'].sort());
+  assert.deepEqual(Object.keys(receipt.manifestComparison).sort(), ['status', 'sections'].sort());
   assert.deepEqual(Object.keys(receipt.stepOutcomes).sort(), [
     'sourceGuard', 'checkout', 'ageInstall', 'identity', 'export', 'restore',
     'ciphertextUpload', 'successEvidence', 'cleanup',
@@ -158,6 +159,49 @@ fixture('unapproved identity and outcomes never become arbitrary output', direct
 fixture('cleanup failure is retained', directory => {
   const receipt = readReceipt(directory, environment(directory, { RECOVERY_CLEANUP: 'failure' }));
   assert.equal(receipt.stepOutcomes.cleanup, 'failure');
+});
+
+const sections = ['schema', 'relation', 'column', 'index', 'constraint', 'trigger',
+  'routine', 'enum', 'policy', 'sequence', 'view', 'row'];
+const privateDigest = 'e'.repeat(64);
+function sectionProof(directory, changed = []) {
+  const proof = path.join(directory, 'recovery-proof');
+  mkdirSync(proof);
+  for (const side of ['source', 'restored']) writeFileSync(path.join(proof, side + '.sha256.sections'),
+    sections.map(section => section + '\t' + (side === 'restored' && changed.includes(section) ? 'f'.repeat(64) : privateDigest)).join('\n') + '\n');
+  return proof;
+}
+for (const changed of [[], ['row'], ['index', 'routine']]) fixture('static section comparison: ' + changed.join(','), directory => {
+  sectionProof(directory, changed);
+  const receipt = readReceipt(directory);
+  assert.deepEqual(receipt.manifestComparison, {status: 'compared', sections: Object.fromEntries(sections.map(section =>
+    [section, changed.includes(section) ? 'mismatch' : 'match']))});
+  const body = readFileSync(path.join(directory, 'naksharix-recovery-diagnostic.json'), 'utf8');
+  assert(!body.includes(privateDigest) && !body.includes('f'.repeat(64)), 'Aggregate digests never leave the private proof directory');
+});
+fixture('missing section metadata stays unavailable', directory => {
+  assert.deepEqual(readReceipt(directory).manifestComparison, {status:'unavailable',sections:null});
+});
+for (const [label, content] of [
+  ['private text', privateMarker],
+  ['unknown category', sections.map(section => (section === 'row' ? privateMarker : section) + '\t' + privateDigest).join('\n')],
+  ['oversized metadata', privateMarker.repeat(100)],
+  ['duplicate category', sections.map(section => (section === 'row' ? 'schema' : section) + '\t' + privateDigest).join('\n')],
+]) fixture('reject section ' + label, directory => {
+  const proof = sectionProof(directory);
+  writeFileSync(path.join(proof, 'restored.sha256.sections'), content);
+  assert.deepEqual(readReceipt(directory).manifestComparison, {status:'unavailable',sections:null});
+});
+fixture('section metadata symlink is not followed', directory => {
+  const proof = sectionProof(directory), target = path.join(proof, 'restored.sha256.sections');
+  rmSync(target);
+  symlinkSync(path.join(proof, 'source.sha256.sections'), target);
+  assert.deepEqual(readReceipt(directory).manifestComparison, {status:'unavailable',sections:null});
+});
+fixture('private proof directory symlink is not followed', directory => {
+  const proof = path.join(directory, 'recovery-proof'), target = path.join(directory, 'other-proof');
+  mkdirSync(target);symlinkSync(target, proof);
+  assert.deepEqual(readReceipt(directory).manifestComparison, {status:'unavailable',sections:null});
 });
 
 assert.match(step(writerName), /^        if: always\(\)$/m);

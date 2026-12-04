@@ -14,7 +14,7 @@ printf 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY; SELECT pg_export_snapsh
 IFS= read -r snapshot <&"${source_reader[0]}"
 [[ "$snapshot" =~ ^[0-9A-Fa-f]+-[0-9A-Fa-f]+-[0-9]+$ ]]
 psql "${psql_args[@]}" -v source_snapshot="$snapshot" -f "$script_dir/recovery-manifest.sql" |
-  sha256sum | cut -d' ' -f1 > "$proof_dir/source.sha256"
+  bash "$script_dir/fingerprint-recovery-manifest.sh" "$proof_dir/source.sha256"
 pg_dump --dbname="$BACKUP_DATABASE_URL" --format=custom --no-owner --no-privileges --snapshot="$snapshot"
 printf 'ROLLBACK;\n\\q\n' >&"${source_reader[1]}"
 wait "$snapshot_pid"
