@@ -158,7 +158,8 @@ export async function assembleAutomaticPaidReport(input:{
       const other=asBirth(checked.extra.partner,l),otherChart=await provider.getBirthChart(other) as BirthChartData;
       if(otherChart.calculationMeta?.provider!=="own_engine"||otherChart.planetPositions.length!==9)throw new Error("REPORT_PARTNER_CHART_INVALID");
       const match=buildPremiumCompatibilityReport(birth,other,chart,otherChart,l,"private-paid-report");
-      if(match.gunaMilan.ashtakoot.length!==8||match.gunaMilan.ashtakoot.some(f=>f.available===false))throw new Error("REPORT_MATCH_FACTORS_INCOMPLETE");
+      if(!match.gunaMilan.available||typeof match.gunaMilan.totalScore!=="number"||!Number.isFinite(match.gunaMilan.totalScore)||match.gunaMilan.ashtakoot.length!==8||match.gunaMilan.ashtakoot.some(f=>f.available!==true||typeof f.score!=="number"||!Number.isFinite(f.score)))throw new Error("REPORT_MATCH_FACTORS_INCOMPLETE");
+      if(!match.manglikComparison.available)throw new Error("REPORT_MATCH_MANGLIK_INCOMPLETE");
       section("partner",["Second person's birth chart","दूसरे व्यक्ति की जन्म कुंडली","Second person ki birth chart"],{name:other.name,birth:otherChart.birthDetails,moon:otherChart.avakhada,positions:otherChart.planetPositions.map(compactPlanet),houses:otherChart.charts.lagna,primaryHouses:chart.charts.lagna});
       // The paid intake specifies Person 1 and Person 2. Preserve the matching engine's slot order.
       const orderedFactors=match.gunaMilan.ashtakoot.map(factor=>{
