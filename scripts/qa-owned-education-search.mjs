@@ -82,3 +82,5 @@ assert.ok(guide.related.some(link => link.href === "https://science.nasa.gov/svs
 assert.ok(guide.related.some(link => link.href === "https://www.astrosage.com/free/kaalsarp-yog.asp"));
 assert.ok(guide.sections.some(part => part.heading === "What a result does not tell you"));
 console.log("OWNED_EDUCATION_SEARCH=PASS;SPECIFIC_VISIBLE_ANSWERS=7;NODAL_EXAMPLES=4;LANGUAGE_HOLDS=PRESERVED;HTTP_READBACK=SEPARATE");
+
+await import("./qa-matching-guide-answers.mjs");

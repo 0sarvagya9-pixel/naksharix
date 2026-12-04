@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
-import {authoredSentence, captureBlogParagraphs, captureCustomerFunction, captureKundliGuide, decodeJsxText, localeBranches, selectedLocale} from "./localization-authored-context.mjs";
+import {authoredSentence, captureBlogParagraphs, captureCustomerFunction, captureKundliGuide, captureEnglishKundliFaqSupplement, captureEnglishMatchingGuideQuestions, decodeJsxText, localeBranches, selectedLocale} from "./localization-authored-context.mjs";
 import {collectRoyalSources} from "./royal-editions/source.mjs";
 import {captureAuthoritativeTables} from "./localization-authoritative-tables.mjs";
 import { languageRegistry, inScopeLanguageRegistry, deferredLanguageCodes } from "../lib/global-languages.mjs";
@@ -99,7 +99,7 @@ const allowedPublicFiles=[
  "app/about/page.tsx","app/learn/page.tsx","app/faq/page.tsx",
  "app/privacy-policy/page.tsx","app/terms-and-conditions/page.tsx","app/refund-policy/page.tsx",
  "app/reports/page.tsx","app/shop/page.tsx","app/horoscope/page.tsx","app/panchang/page.tsx",
- "lib/kundli-education.ts","lib/blog-content.ts",
+ "lib/kundli-education.ts","lib/blog-content.ts","lib/growth-pages.ts",
  "app/kundli/page.tsx","components/kundli-form.tsx","components/reports-content.tsx",
  "components/shop-coming-soon-content.tsx","app/cart/page.tsx","components/shop/cart-page-client.tsx",
  "components/ask-ai-astro-widget.tsx","components/ai-astrologer-chat.tsx","app/free-calculators/page.tsx",
@@ -135,6 +135,16 @@ for(const file of allowedPublicFiles){
    return id;
  }
  function visit(node){
+   if(file==="lib/growth-pages.ts"){
+     if(ts.isVariableDeclaration(node)&&node.name.getText(tree)==="matchingGuideQuestions"){
+       count+=captureEnglishMatchingGuideQuestions(tree,node,add);
+     }else ts.forEachChild(node,visit);
+     return;
+   }
+   if(file==="lib/kundli-education.ts"&&ts.isVariableDeclaration(node)&&node.name.getText(tree)==="englishKundliGuideFaqSupplement"){
+     count+=captureEnglishKundliFaqSupplement(tree,node,add);
+     return;
+   }
    if(file==="lib/blog-content.ts"&&ts.isVariableDeclaration(node)&&node.name.getText(tree)==="blogPosts")count+=captureBlogParagraphs(tree,node,add);
    if(ts.isFunctionDeclaration(node)){
      const added=captureCustomerFunction(tree,node,localeCodes,add,extractionEvidence);

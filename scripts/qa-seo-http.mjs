@@ -29,6 +29,33 @@ function hrefMatches(tag, path) {
 
 
 const hindiArticleSlugs=["kundli-matching-score","tarot-reflection"];
+// Structured data must be available to HTML-only readers and describe the
+// same public directory links visible in the server-rendered page.
+{
+ const response=await fetch(base+"/astrology");
+ assert.equal(response.status,200,"Astrology directory unavailable");
+ const html=await response.text();
+ const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+   .filter(([,attributes])=>/\bid="astrology-services-schema"/.test(attributes)&&/\btype="application\/ld\+json"/.test(attributes));
+ assert.equal(scripts.length,1,"Astrology ItemList must be present once in the initial HTML");
+ const data=JSON.parse(scripts[0][2]);
+ assert.equal(data["@context"],"https://schema.org");
+ assert.equal(data["@type"],"ItemList");
+ const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"");
+ const expected=[
+  ["Astrology","/astrology"],["Horoscope","/horoscope"],
+  ["Kundli","/kundli"],["Numerology","/numerology"],
+  ["Tarot Reading","/tarot"],["Panchang","/panchang"]
+ ];
+ assert.deepEqual(data.itemListElement,expected.map(([name,path],index)=>({
+  "@type":"ListItem",position:index+1,name,url:absolute(path)
+ })),"Astrology ItemList must match the six existing public directory destinations");
+ for(const [name,path] of expected){
+  assert.ok(visible.includes('href="'+path+'"'),"Structured destination is not visible: "+path);
+  assert.ok(new RegExp("<h2\\b[^>]*>"+name+"<\\/h2>").test(visible),"Structured name is not visible: "+name);
+ }
+ console.log("ASTROLOGY_DIRECTORY_SSR_SCHEMA=PASS;PUBLIC_DESTINATIONS=6;INITIAL_HTML=YES");
+}
 for(const slug of hindiArticleSlugs){
  const path="/hi/blog/"+slug,response=await fetch(base+path);
  assert.equal(response.status,draftGuidePreview?200:404,"Hindi editorial route release gate: "+path);

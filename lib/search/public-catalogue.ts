@@ -29,7 +29,7 @@ export const publicSearchTools: PublicSearchEntry[] = [
 // These public guides answer navigational questions even when the term-placement DB is offline.
 export const publicSearchGuides: PublicSearchEntry[] = [
   {
-    entityId: canonicalEntityId("page", "learn"), href: "/learn", category: "article", keywords: [],
+    entityId: canonicalEntityId("page", "learn"), href: "/learn", category: "article", keywords: ["Hindu astrology"],
     title: text("Learn Vedic astrology", "वैदिक ज्योतिष सीखें", "Vedic jyotish seekhein"),
     description: text("Start with free lessons on birth charts, Panchang, Nakshatras and Dashas.",
       "जन्म कुंडली, पंचांग, नक्षत्र और दशा पर शुरुआती पाठ पढ़ें।", "Kundli, Panchang, Nakshatra aur Dasha ke shuruaati lessons padhein."),

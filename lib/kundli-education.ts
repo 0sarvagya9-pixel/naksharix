@@ -233,4 +233,25 @@ export const kundliEducation = {
     "caution": "N'utilisez pas l'astrologie pour remplacer les conseils médicaux, juridiques ou financiers ni votre propre jugement."
   }
 } as const satisfies Record<KundliGuideLanguage, unknown>;
+
+// New English explanations have no translated counterparts. Keep the six
+// aligned editorial editions intact and share this supplement with the page,
+// search passages and the English-source corpus exporter.
+export const englishKundliGuideFaqSupplement = [
+  [
+    "What does horoscope mean in a birth-chart guide?",
+    "A horoscope can mean an individual's natal chart or a general forecast for a sign. In this guide, Kundli means the natal chart calculated for a person's birth date, local time and place. A daily or weekly sign horoscope describes a broad group and does not recreate that person's ascendant, houses or Dasha. Use a Kundli to understand the individual chart's structure, and read a sign horoscope as a separate, general interpretation."
+  ],
+  [
+    "Why do Vedic astrology readings start with a Kundli?",
+    "In traditional Vedic astrology, a Kundli provides a shared starting record of the birth inputs, planetary positions, signs and houses. A reader uses that record when discussing the ascendant, Moon sign and Dasha, instead of treating a single sign as the whole chart. Start by checking the date, local time, birthplace and calculation settings, then read the main chart terms together. This traditional use of a chart does not make its interpretations certain."
+  ]
+] as const;
+
+export function kundliGuideFaq(locale: KundliGuideLanguage) {
+  return locale === "en"
+    ? [...englishKundliGuideFaqSupplement, ...kundliEducation.en.faq]
+    : kundliEducation[locale].faq;
+}
+
 export { kundliGuideLanguages, kundliGuidePath, indexableKundliGuideLanguages, isIndexableKundliGuideLanguage, type KundliGuideLanguage } from "./kundli-guide-routes";

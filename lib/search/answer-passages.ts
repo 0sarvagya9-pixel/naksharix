@@ -1,12 +1,15 @@
 import { blogPosts, chartTermExamples } from "@/lib/blog-content";
 import { growthPages } from "@/lib/growth-pages";
-import { indexableKundliGuideLanguages, kundliEducation, kundliGuidePath } from "@/lib/kundli-education";
+import { indexableKundliGuideLanguages, kundliEducation, kundliGuideFaq, kundliGuidePath } from "@/lib/kundli-education";
 import { seasonalCopy } from "@/lib/seo-seasonal-copy";
 import { seasonalPaths } from "@/lib/seo-seasonal";
 import { panchangQuestions } from "@/lib/astrology/panchang-questions";
 import { yogaReference } from "@/lib/astrology/yoga-reference";
 import { ashtakootaReference } from "@/lib/matching/ashtakoota-reference";
 import { kumbhScheduleAnswers } from "./kumbh-schedule";
+import { matchingGuideAnswers } from "./matching-guide-answers";
+import { kundliGuideAnswers } from "./kundli-guide-answers";
+import { reportGuideAnswers } from "./report-guide-answers";
 import { answerAnchor } from "./answer-anchor";
 import { normalizeSearchTerm } from "./public-search";
 
@@ -33,7 +36,7 @@ function collectPassages() {
   }
   for (const locale of indexableKundliGuideLanguages) {
     const guide = kundliEducation[locale];
-    for (const [heading, body] of [...guide.sections, ...guide.faq]) {
+    for (const [heading, body] of [...guide.sections, ...kundliGuideFaq(locale)]) {
       record(kundliGuidePath(locale), locale, heading, body, "lib/kundli-education.ts");
     }
   }
@@ -84,5 +87,5 @@ export function searchAnswerPassages(query: string) {
   const exact = (byTerm.get(normalized) ?? byTerm.get(heading) ?? []).map(passage => ({
     ...passage, href: passage.path + "#" + answerAnchor(passage.heading),
   }));
-  return [...exact, ...kumbhScheduleAnswers(query)];
+  return [...exact, ...kumbhScheduleAnswers(query), ...matchingGuideAnswers(query), ...kundliGuideAnswers(query), ...reportGuideAnswers(query)];
 }

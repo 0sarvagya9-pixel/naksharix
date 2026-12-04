@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { EducationalAd } from "@/components/adsense/educational-ad";
 import { env } from "@/lib/env";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
-import { kundliEducation, kundliGuideLanguages, kundliGuidePath, indexableKundliGuideLanguages, isIndexableKundliGuideLanguage, type KundliGuideLanguage } from "@/lib/kundli-education";
+import { kundliEducation, kundliGuideFaq, kundliGuideLanguages, kundliGuidePath, indexableKundliGuideLanguages, isIndexableKundliGuideLanguage, type KundliGuideLanguage } from "@/lib/kundli-education";
 
 export function KundliEducationPage({ locale }: { locale: KundliGuideLanguage }) {
   const page = kundliEducation[locale];
@@ -58,7 +58,7 @@ export function KundliEducationPage({ locale }: { locale: KundliGuideLanguage })
           <section className="mt-12">
             <h2 className="text-2xl font-bold">{locale === "hi" ? "जन्म कुंडली से जुड़े सामान्य सवाल" : "FAQ"}</h2>
             <div className="mt-5 grid gap-4">
-              {page.faq.map(([question, answer]) => (
+              {kundliGuideFaq(locale).map(([question, answer]) => (
                 <div id={answerAnchor(question)} key={question} className="rounded-lg border border-[#D4AF37]/20 bg-[#061D3C]/70 p-5">
                   <h3 className="font-semibold">{question}</h3>
                   <p className="mt-2 text-sm leading-7 naksh-muted-text">{answer}</p>

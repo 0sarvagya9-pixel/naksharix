@@ -76,7 +76,7 @@ export default function FreeKundliHindiPage() {
           </div>
         </section>
         <OptionalReportNextStep reportSlug="premium-kundli" locale="hi" />
-        <SeoInternalLinks title="कुंडली और ज्योतिष के अन्य उपयोगी पेज" inverseText />
+        <SeoInternalLinks title="कुंडली और ज्योतिष के अन्य उपयोगी पेज" locale="hi" inverseText />
       </Section>
     </div>
   );

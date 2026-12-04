@@ -74,6 +74,50 @@ export function captureKundliGuide(tree, node, editions, add, addSeed, evidence)
   }
 }
 
+// An explicitly English supplement is independent of the parallel editions.
+// It contributes source units only: no inferred translation seeds or editorial
+// counterparts, and no relaxation of captureKundliGuide's alignment checks.
+export function captureEnglishKundliFaqSupplement(tree, declaration, add) {
+  let rows = declaration.initializer;
+  while (ts.isAsExpression(rows) || ts.isSatisfiesExpression(rows) || ts.isParenthesizedExpression(rows)) rows = rows.expression;
+  if (!ts.isArrayLiteralExpression(rows) || !rows.elements.length) throw Error("Missing English Kundli FAQ supplement");
+  let count = 0;
+  for (const [index, row] of rows.elements.entries()) {
+    if (!ts.isArrayLiteralExpression(row) || row.elements.length !== 2) throw Error("Invalid English Kundli FAQ pair: " + index);
+    for (const [part, entry] of row.elements.entries()) {
+      if (!ts.isStringLiteral(entry) || !entry.text.trim()) throw Error("Missing English Kundli FAQ text: " + index + "." + part);
+      const slot = `${index}.${part}`;
+      add("guide.kundli.englishSupplement.faq." + slot, entry.text,
+        tree.fileName + "#englishKundliGuideFaqSupplement." + slot);
+      count++;
+    }
+  }
+  return count;
+}
+
+// The matching guide's named English explanations are shared by its visible
+// FAQ and search answers. Capture those exact fields without inventing native
+// counterparts or treating the other growth-page objects as translated copy.
+export function captureEnglishMatchingGuideQuestions(tree, declaration, add) {
+  let questions = declaration.initializer;
+  while (ts.isAsExpression(questions) || ts.isSatisfiesExpression(questions) || ts.isParenthesizedExpression(questions)) questions = questions.expression;
+  if (!ts.isObjectLiteralExpression(questions) || !questions.properties.length) throw Error("Missing English matching guide questions");
+  let count = 0;
+  for (const property of questions.properties) {
+    if (!ts.isPropertyAssignment(property) || !(ts.isIdentifier(property.name) || ts.isStringLiteral(property.name)) || !/^[a-zA-Z][a-zA-Z0-9]*$/.test(property.name.text) || !ts.isObjectLiteralExpression(property.initializer)) throw Error("Invalid English matching guide question");
+    const fields = props(property.initializer);
+    if (property.initializer.properties.length !== 2 || fields.size !== 2 || !fields.has("question") || !fields.has("answer")) throw Error("Invalid English matching guide pair: " + property.name.text);
+    for (const key of ["question", "answer"]) {
+      const entry = fields.get(key).initializer;
+      if (!ts.isStringLiteral(entry) || !entry.text.trim()) throw Error("Missing English matching guide text: " + property.name.text + "." + key);
+      const slot = property.name.text + "." + key;
+      add("guide.matching.faq." + slot, entry.text, tree.fileName + "#matchingGuideQuestions." + slot);
+      count++;
+    }
+  }
+  return count;
+}
+
 const sentences = new Set(["p", "dd", "dt", "li", "h1", "h2", "h3", "h4"]);
 const transparent = new Set(["strong", "em", "b", "i", "span", "a", "Link"]);
 const linkTags = new Set(["a", "Link"]);
