@@ -1,7 +1,7 @@
 name: NAKSHARIX Independent Encrypted PostgreSQL Recovery
 
 # Backup runs on GitHub's isolated Ubuntu runner, NOT Vercel Sandbox.
-# Only ciphertext is retained. An offline owner-controlled age recipient is
+# Only ciphertext and data-free diagnostics are retained. An offline owner-controlled age recipient is
 # mandatory. A second, temporary age recipient permits an actual decrypt +
 # pg_restore drill before the artifact is accepted.
 on:
@@ -29,6 +29,7 @@ jobs:
       BACKUP_AGE_RECIPIENT: age1avd5935xphjzsqec79h5fae3sqen2w8nnwzgnwdqmxga56h3mcjsd09atm
     steps:
       - name: Fail closed if protected source or offline recipient is missing
+        id: source_guard
         shell: bash
         env:
           BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
@@ -58,12 +59,14 @@ jobs:
           NODE
 
       - name: Check out the recovery verifier from this workflow revision
+        id: verifier_checkout
         uses: actions/checkout@v4
         with:
           persist-credentials: false
           sparse-checkout: scripts/ops
 
       - name: Install age encryption utility
+        id: age_install
         shell: bash
         run: |
           set -euo pipefail
@@ -72,6 +75,7 @@ jobs:
           age --version
 
       - name: Create one-run-only restoration identity
+        id: restore_identity
         shell: bash
         run: |
           set -euo pipefail
@@ -83,6 +87,7 @@ jobs:
           echo "INDEPENDENT_RESTORE_IDENTITY=EPHEMERAL"
 
       - name: Stream read-only PostgreSQL 17 dump into TWO-recipient age ciphertext
+        id: encrypted_export
         shell: bash
         env:
           BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
@@ -108,9 +113,21 @@ jobs:
           echo "PRODUCTION_READ_ONLY_EXPORT=PASS;CIPHERTEXT_ONLY=YES"
 
       - name: Restore encrypted archive into disposable isolated PostgreSQL 17
+        id: isolated_restore
         shell: bash
         run: |
           set -euo pipefail
+          umask 077
+          # This file contains only a static phase and an exit code. It never
+          # captures command text, stdout, SQL, row digests or connection values.
+          recovery_phase=restore_start
+          recovery_diagnostic_file="$RUNNER_TEMP/naksharix-recovery-restore-phase"
+          record_recovery_phase() {
+            recovery_phase=$1
+            printf '%s\n' "$recovery_phase" > "$recovery_diagnostic_file"
+          }
+          trap 'recovery_exit=$?; printf "%s\n%s\n" "$recovery_phase" "$recovery_exit" > "$recovery_diagnostic_file" || true; exit "$recovery_exit"' EXIT
+          record_recovery_phase container_start
           docker run -d --name naksharix-recovery-proof \
             --env POSTGRES_HOST_AUTH_METHOD=trust \
             --volume "$PWD/scripts/ops:/proof:ro" postgres:17-alpine >/dev/null
@@ -118,6 +135,7 @@ jobs:
           # server during initialization, then stops it before starting the
           # final TCP postmaster. A socket-only pg_isready can pass too early.
           # Wait for a real SQL round-trip over the FINAL TCP listener.
+          record_recovery_phase postgres_ready
           ready=0
           for attempt in $(seq 1 45); do
             if docker exec naksharix-recovery-proof pg_isready -h 127.0.0.1 -U postgres -q && \
@@ -132,10 +150,12 @@ jobs:
             exit 1
           fi
           # No dump or decrypted rows are written to a runner artifact or workspace.
+          record_recovery_phase decrypt_restore
           age --decrypt --identity "$RUNNER_TEMP/naksharix-restore-verifier.agekey" \
             encrypted-backup/naksharix.dump.age |
             docker exec -i naksharix-recovery-proof pg_restore \
               -h 127.0.0.1 -U postgres -d postgres --no-owner --no-privileges --exit-on-error
+          record_recovery_phase public_minima
           restored="$(docker exec naksharix-recovery-proof psql -h 127.0.0.1 -U postgres -d postgres \
             -At -F ',' -c "SELECT
               (SELECT count(*) FROM pg_tables WHERE schemaname='public'),
@@ -150,26 +170,32 @@ jobs:
           fi
           # Historical minima remain in force. Qualify all application schemas, objects
           # and row values against the exact source snapshot used by this dump.
+          record_recovery_phase restored_manifest
           docker exec -i naksharix-recovery-proof psql -X -qAt -v ON_ERROR_STOP=1 \
             -h 127.0.0.1 -U postgres -d postgres < scripts/ops/recovery-manifest.sql |
             sha256sum | cut -d' ' -f1 > "$RUNNER_TEMP/recovery-proof/restored.sha256"
+          record_recovery_phase snapshot_parity
           cmp --silent "$RUNNER_TEMP/recovery-proof/source.sha256" "$RUNNER_TEMP/recovery-proof/restored.sha256"
           # Sequence values are not MVCC snapshots. Compare them to the sequence
           # SET entries from the exact verified ciphertext, including is_called.
           for phase in index compare; do
+            record_recovery_phase "sequence_$phase"
             age --decrypt --identity "$RUNNER_TEMP/naksharix-restore-verifier.agekey" \
               encrypted-backup/naksharix.dump.age |
               docker exec -i -e PGHOST=127.0.0.1 -e PGUSER=postgres -e PGDATABASE=postgres \
                 naksharix-recovery-proof bash /proof/verify-restored-sequences.sh "$phase" /tmp
           done
+          record_recovery_phase marketing_presence
           marketing=$(docker exec naksharix-recovery-proof psql -X -qAt -h 127.0.0.1 -U postgres \
             -d postgres -c "SELECT count(*) FROM pg_tables WHERE schemaname='nx_marketing'")
           test "$marketing" -gt 0
           echo "ALL_SCHEMA_AND_ROW_DIGEST_MATCH=YES;MARKETING_TABLES=$marketing"
           echo "RESTORE_FROM_ENCRYPTED_ARCHIVE=PASS;SCHEMA_COUNTS=$tables/$indexes/$foreign_keys"
           echo "NAKSHARIX_VERIFIED_RESTORE=YES" >> "$GITHUB_ENV"
+          record_recovery_phase restore_verified
 
       - name: Upload only verified ciphertext to GitHub artifact storage
+        id: ciphertext_upload
         if: env.NAKSHARIX_VERIFIED_RESTORE == 'YES'
         uses: actions/upload-artifact@v4
         with:
@@ -179,6 +205,7 @@ jobs:
           if-no-files-found: error
 
       - name: Record evidence without revealing any customer data
+        id: success_evidence
         if: env.NAKSHARIX_VERIFIED_RESTORE == 'YES'
         shell: bash
         run: |
@@ -196,6 +223,7 @@ jobs:
           echo "INDEPENDENT_ENCRYPTED_BACKUP_AND_RESTORE=PASS"
 
       - name: Destroy isolated restore and temporary private key
+        id: restore_cleanup
         if: always()
         shell: bash
         run: |
@@ -205,3 +233,83 @@ jobs:
               rm -f "$RUNNER_TEMP/naksharix-restore-verifier.agekey"
           fi
           echo "EPHEMERAL_VERIFICATION_KEY_CLEANUP=PASS"
+
+      - name: Record allowlisted recovery diagnostics after cleanup
+        id: recovery_diagnostic
+        if: always()
+        shell: bash
+        env:
+          RECOVERY_SOURCE_GUARD: ${{ steps.source_guard.outcome }}
+          RECOVERY_CHECKOUT: ${{ steps.verifier_checkout.outcome }}
+          RECOVERY_AGE_INSTALL: ${{ steps.age_install.outcome }}
+          RECOVERY_IDENTITY: ${{ steps.restore_identity.outcome }}
+          RECOVERY_EXPORT: ${{ steps.encrypted_export.outcome }}
+          RECOVERY_RESTORE: ${{ steps.isolated_restore.outcome }}
+          RECOVERY_CIPHERTEXT_UPLOAD: ${{ steps.ciphertext_upload.outcome }}
+          RECOVERY_SUCCESS_EVIDENCE: ${{ steps.success_evidence.outcome }}
+          RECOVERY_CLEANUP: ${{ steps.restore_cleanup.outcome }}
+        run: |
+          set -euo pipefail
+          umask 077
+          # Self-contained so missing secrets or a failed checkout also produce
+          # a diagnostic. No arbitrary files, logs or environment are serialized.
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const outcomes = new Set(['success', 'failure', 'cancelled', 'skipped']);
+          const stepOutcomes = Object.fromEntries([
+            ['sourceGuard', 'RECOVERY_SOURCE_GUARD'],
+            ['checkout', 'RECOVERY_CHECKOUT'],
+            ['ageInstall', 'RECOVERY_AGE_INSTALL'],
+            ['identity', 'RECOVERY_IDENTITY'],
+            ['export', 'RECOVERY_EXPORT'],
+            ['restore', 'RECOVERY_RESTORE'],
+            ['ciphertextUpload', 'RECOVERY_CIPHERTEXT_UPLOAD'],
+            ['successEvidence', 'RECOVERY_SUCCESS_EVIDENCE'],
+            ['cleanup', 'RECOVERY_CLEANUP'],
+          ].map(([name, variable]) => [name, outcomes.has(process.env[variable]) ? process.env[variable] : 'unknown']));
+          const phases = new Set([
+            'restore_start', 'container_start', 'postgres_ready', 'decrypt_restore',
+            'public_minima', 'restored_manifest', 'snapshot_parity',
+            'sequence_index', 'sequence_compare', 'marketing_presence', 'restore_verified',
+          ]);
+          let restore = { phase: 'unavailable', exitCode: null, metadata: 'missing_or_invalid' };
+          const phaseFile = path.join(process.env.RUNNER_TEMP, 'naksharix-recovery-restore-phase');
+          try {
+            const stat = fs.lstatSync(phaseFile);
+            if (stat.isFile() && !stat.isSymbolicLink() && stat.size <= 128) {
+              const parts = fs.readFileSync(phaseFile, 'utf8').trimEnd().split('\n');
+              if (parts.length <= 2 && phases.has(parts[0])) {
+                const exit = parts[1];
+                if (exit === undefined) restore = { phase: parts[0], exitCode: null, metadata: 'started_without_exit' };
+                else if (/^(?:0|[1-9][0-9]{0,2})$/.test(exit) && Number(exit) <= 255) {
+                  restore = { phase: parts[0], exitCode: Number(exit), metadata: 'exit_observed' };
+                }
+              }
+            }
+          } catch { /* Missing or unreadable metadata is explicit, never replaced by a success claim. */ }
+          const decimal = value => /^[1-9][0-9]{0,19}$/.test(value || '') ? value : null;
+          const receipt = {
+            schemaVersion: 1,
+            kind: 'data-free-recovery-diagnostic',
+            isBackup: false,
+            isRestoreAcceptanceReceipt: false,
+            sourceCommit: /^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA || '') ? process.env.GITHUB_SHA : null,
+            workflowRunId: decimal(process.env.GITHUB_RUN_ID),
+            workflowRunAttempt: decimal(process.env.GITHUB_RUN_ATTEMPT),
+            restore,
+            stepOutcomes,
+          };
+          fs.writeFileSync(path.join(process.env.RUNNER_TEMP, 'naksharix-recovery-diagnostic.json'),
+            JSON.stringify(receipt, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
+          console.log('RECOVERY_DATA_FREE_DIAGNOSTIC=RECORDED;BACKUP_ACCEPTANCE=UNCHANGED');
+          NODE
+
+      - name: Retain only the data-free diagnostic JSON
+        if: always() && steps.recovery_diagnostic.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: naksharix-recovery-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/naksharix-recovery-diagnostic.json
+          retention-days: 7
+          if-no-files-found: error
