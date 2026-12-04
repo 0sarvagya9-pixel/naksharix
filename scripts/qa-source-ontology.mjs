@@ -6,10 +6,12 @@ import {pathToFileURL} from "node:url";
 import {gunzipSync} from "node:zlib";
 import {sourceLoader} from "./qa-browser-module-loader.mjs";
 import {sourceReferenceConcepts} from "./knowledge/seo-reference-concepts.mjs";
+import {subjectFamilyIds} from "./knowledge/seo-subject-family-concepts.mjs";
+import {additionalEditorialConcepts} from "./knowledge/seo-editorial-concepts.mjs";
 
 const phaseKeys = ["new-moon", "waxing-crescent", "first-quarter", "waxing-gibbous",
   "full-moon", "waning-gibbous", "last-quarter", "waning-crescent"];
-const additions = [...phaseKeys.map(key => "lunar-phase:" + key), "page:ai-astrologer"];
+const additions = [...phaseKeys.map(key => "lunar-phase:" + key), "page:ai-astrologer", ...subjectFamilyIds];
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 
 export function assertSourceOntology(document, registry = false) {
@@ -17,7 +19,9 @@ export function assertSourceOntology(document, registry = false) {
   const topics = new Map(rows.map(row => [row.id, row]));
   assert.equal(topics.size, rows.length, "Duplicate canonical identity");
   const baseline = JSON.parse(gunzipSync(readFileSync("fixtures/knowledge/pr168-source-topics-v1.json.gz")));
-  const expected = [...baseline.topics.map(row => row.id), ...additions].sort();
+  const load = sourceLoader(), read = file => readFileSync(file, "utf8");
+  const editorial = additionalEditorialConcepts({load, read, establishedIds: new Set(baseline.topics.map(row => row.id))});
+  const expected = [...baseline.topics.map(row => row.id), ...additions, ...editorial.map(row => row.id)].sort();
   if (registry) assert(expected.every(id => topics.has(id)), "Established source concept omitted");
   else assert.deepEqual([...topics.keys()].sort(), expected, "Source concept set changed");
   const sourceHashes = registry
@@ -26,9 +30,10 @@ export function assertSourceOntology(document, registry = false) {
   const pin = file => assert.equal(sourceHashes[file], sha(readFileSync(file)), "Unpinned current source: " + file);
   ["scripts/knowledge/seo-reference-concepts.mjs", "lib/seo-lunar-phases.ts",
     "lib/search/answer-anchor.ts", "components/seo/seasonal-guides.tsx",
-    "app/ai-astrologer/page.tsx", "lib/ai/feature-status.ts"].forEach(pin);
+    "app/ai-astrologer/page.tsx", "lib/ai/feature-status.ts",
+    "scripts/knowledge/seo-subject-family-concepts.mjs", "docs/seo-subject-family-sources.json"].forEach(pin);
 
-  const load = sourceLoader(), {lunarPhaseGuide, lunarPhaseIds} = load("lib/seo-lunar-phases.ts");
+  const {lunarPhaseGuide, lunarPhaseIds} = load("lib/seo-lunar-phases.ts");
   const {answerAnchor} = load("lib/search/answer-anchor.ts");
   for (const [index, key] of phaseKeys.entries()) {
     const row = topics.get("lunar-phase:" + key);
@@ -58,6 +63,34 @@ export function assertSourceOntology(document, registry = false) {
     gate: "isAiAstrologerReady", indexability: "runtime_gated", guidance: "runtime_gated", environmentEvaluated: false});
   if (registry) assert.equal(ai.status, "held");
   else assert(document.candidates.every(row => !additions.includes(row.topic)), "Concept reconciliation generated phrases");
+
+  for (const id of subjectFamilyIds) {
+    const family = topics.get(id);
+    assert.equal(family.availability, "reference");
+    assert.deepEqual(family.targets, {}, "A broad subject acquired a publication target");
+    assert.deepEqual(family.attributes.admission, {relationship: "subject-family", keywordGeneration: false,
+      nativeApproval: false, usagePromotion: false, runtimePublication: false});
+    assert(family.attributes.definition.trim() && family.attributes.relationScope.trim());
+    assert(family.attributes.notEquivalentTo.every(target => topics.has(target)), "Unknown distinct subject");
+    assert(family.attributes.relatedExistingIds.every(target => topics.has(target)), "Unknown related subject");
+    if (registry) {
+      assert.equal(family.route, null, "Subject-only identity has an application destination");
+      assert(!document.edges.some(edge => edge.from === id && edge.relation === "same-as"), "Broad topic collapsed into a subtype");
+    }
+  }
+
+  for (const entry of editorial) {
+    const actual = topics.get(entry.id);
+    assert.equal(registry ? actual.semanticType : actual.kind, "education");
+    assert.equal(registry ? actual.labels.en : actual.label, entry.label);
+    assert.equal(actual.availability, "indexed_source");
+    assert.deepEqual(actual.targets, entry.targets, "Article acquired an unauthored locale");
+    if (registry) {
+      assert.equal(actual.route, entry.targets.en);
+      assert(document.edges.some(edge => edge.from === entry.id && edge.to === "page:blog" && edge.relation === "parent"));
+      [entry.evidence, ...entry.sourceDependencies].forEach(pin);
+    } else assert.equal(actual.parent, "page:blog");
+  }
 
   if (registry) {
     const {publicSearchCatalogue, publicSearchGuides} = load("lib/search/public-catalogue.ts");
@@ -91,12 +124,13 @@ export function assertSourceOntology(document, registry = false) {
   }
 
   // The adapter must fail closed when the consumer or publication gate drifts.
-  const read = file => readFileSync(file, "utf8");
   assert.throws(() => sourceReferenceConcepts({load: file => file === "lib/seo-lunar-phases.ts"
     ? {lunarPhaseGuide, lunarPhaseIds: [...lunarPhaseIds].reverse()} : load(file), read}), /Lunar phase identities/);
   assert.throws(() => sourceReferenceConcepts({load, read: file => file === "app/ai-astrologer/page.tsx"
     ? read(file).replace("robots: { index: ready, follow: true }", "robots: { index: true, follow: true }") : read(file)}), /AI publication gate/);
-  return {establishedConceptIds: expected.length, additiveConceptIds: additions,
+  assert.throws(() => sourceReferenceConcepts({load, read: file => file === "docs/seo-subject-family-sources.json"
+    ? read(file).replace('"usagePromotion": false', '"usagePromotion": true') : read(file)}), /Subject-family admission boundary/);
+  return {establishedConceptIds: expected.length, additiveConceptIds: additions, authoredArticleIds: editorial.map(row => row.id),
     phraseGeneration: false, nativeApproval: false, providerOrEnvironmentRead: false};
 }
 

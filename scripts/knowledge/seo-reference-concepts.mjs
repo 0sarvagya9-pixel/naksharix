@@ -2,6 +2,7 @@
  * This exports no keywords, grants no language approval and never evaluates an
  * environment-dependent publication or provider gate. */
 import assert from "node:assert/strict";
+import {sourceSubjectFamilyConcepts} from "./seo-subject-family-concepts.mjs";
 
 const phaseDefinitions = [
   ["new", "new-moon", "New Moon", "🌑"],
@@ -61,5 +62,5 @@ export function sourceReferenceConcepts({load, read}) {
         indexability: "runtime_gated", guidance: "runtime_gated", environmentEvaluated: false}},
     sourceDependencies: [aiGate], registryStatus: "held",
   });
-  return concepts;
+  return [...concepts, ...sourceSubjectFamilyConcepts({read})];
 }

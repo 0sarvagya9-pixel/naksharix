@@ -7,6 +7,7 @@ import ts from "typescript";
 import {gunzipSync} from "node:zlib";
 import {sourceLoader} from "./qa-browser-module-loader.mjs";
 import {sourceReferenceConcepts} from "./knowledge/seo-reference-concepts.mjs";
+import {additionalEditorialConcepts} from "./knowledge/seo-editorial-concepts.mjs";
 
 const output=process.argv[2];
 if(!output) throw Error("Expected output JSON path");
@@ -29,7 +30,6 @@ function add(kind,key,name,origin,data,{status="active",owner=kind,review="sourc
   return entityId;
 }
 function relate(from,to,relation){edges.push({from,to,relation});}
-const slug=text=>text.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function syntax(path){
   return ts.createSourceFile(path,local(path),ts.ScriptTarget.Latest,true,path.endsWith("tsx")?ts.ScriptKind.TSX:ts.ScriptKind.TS);
 }
@@ -60,13 +60,16 @@ for(const topic of snapshot.topics){
 // The frozen source snapshot predates these already established concepts.
 // Keep their IDs, separate physical phases from tithis, and retain AI gates.
 source("scripts/knowledge/seo-reference-concepts.mjs");
-for(const topic of sourceReferenceConcepts({load,read:local})){
+source("scripts/knowledge/seo-editorial-concepts.mjs");
+const additiveConcepts=[...sourceReferenceConcepts({load,read:local}),
+  ...additionalEditorialConcepts({load,read:local,establishedIds:new Set(entities.keys())})];
+for(const topic of additiveConcepts){
   const [kind,...parts]=topic.id.split(":"),key=parts.join(":");
   const dependencySources=[topic.evidence,...topic.sourceDependencies].map(path=>{
     source(path);return {source:path,sha256:sources.get(path).sha256};
   });
   const eid=add(kind,key,topic.label,source(topic.evidence),{topic,dependencySources},
-    {status:topic.registryStatus,owner:"source-ontology"});
+    {status:topic.registryStatus,owner:"source-ontology",route:topic.targets.en??null});
   Object.assign(entities.get(eid),{semanticType:topic.kind,availability:topic.availability,
     targets:topic.targets,attributes:topic.attributes,dependencies:dependencySources});
   if(topic.parent)relate(eid,topic.parent,"parent");

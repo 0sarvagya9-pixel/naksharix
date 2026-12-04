@@ -132,6 +132,13 @@ export const blogPosts = [
     "body": "A tarot reading can help you name a concern and consider options. It does not replace evidence, consent or professional advice.",
     "sections": [
       {
+        "heading": "Decision making",
+        "paragraphs": [
+          "Write the decision in one sentence, list the options you can actually choose, and separate known facts from assumptions. For each option, note one benefit, one cost and one piece of information you still need. A card can suggest a question for this worksheet; it cannot supply missing evidence about a person or an event.",
+          "For example, when preparing for a job interview, a useful next step is to practise an answer, check the role requirements or ask about the interview format. Choose the action using the real situation, then set a date to review what happened. Do not treat an encouraging card as confirmation that an offer is guaranteed."
+        ]
+      },
+      {
         "heading": "Begin with a question you can influence",
         "paragraphs": [
           "Compare 'Will I definitely get the job?' with 'Which preparation step can I control before the interview?' The second question leads to an action you can take whether or not you use cards.",
@@ -429,6 +436,20 @@ export const blogPosts = [
     "body": "An online Puja request is not evidence that a priest has been assigned or a ceremony completed. Check the displayed fee, submit accurate preferences, and follow the confirmed service status.",
     "sections": [
       {
+        "heading": "Puja booking",
+        "paragraphs": [
+          "First check the current availability notice on the Puja page: a guide or calendar does not override a pause on new bookings or payments. When requests are available, distinguish the request you submitted, the arrangements the coordinator confirmed, and the later ceremony record. A reference number or payment receipt alone does not establish that a particular priest, venue or time has been reserved.",
+          "Before relying on a booking, compare the confirmed ceremony name, date, local time, location and total fee with what you requested. If the account still shows a pending request, ask the responsible support contact which arrangement remains unconfirmed. A public festival calendar helps with planning but does not supply that confirmation."
+        ]
+      },
+      {
+        "heading": "Ceremony coordination",
+        "paragraphs": [
+          "Prepare one confirmation note containing the ceremony, the person responsible for the next update, the agreed date and time zone, the location or remote format, and the materials each party will provide. Also record whether any photographs, live participation, prasad or delivery are included. Leave an item marked unconfirmed when no one has agreed to it.",
+          "Use that note when an arrangement changes: identify the changed item, who confirmed the replacement and when you received the update. Keep family names and Sankalp details in the private request channel. This practical handover avoids assuming that the calendar, the customer and the person conducting the ceremony all have the same information."
+        ]
+      },
+      {
         "heading": "Browse the ceremony before choosing a date",
         "paragraphs": [
           "Start by reading the ceremony description and any published service price. Similar names may cover different traditions, offerings, recitation lengths and local arrangements; a listing is not a universal contract for items or temple participation.",
@@ -495,6 +516,13 @@ export const blogPosts = [
     ],
     "body": "A spiritual product page should help a buyer identify the exact item and practical delivery terms. Symbolic claims are not proof of material authenticity or guaranteed effects.",
     "sections": [
+      {
+        "heading": "Buyer checklist",
+        "paragraphs": [
+          "Before placing an order, make a short comparison record: the exact item and selected variant, quantity, stated dimensions and materials, the photographs you relied on, the final total and the published delivery and return terms. If an important detail is missing, ask the seller to clarify it before you pay. Save the confirmed description with the order reference.",
+          "For a mala, for example, compare the stated bead count and size with the item you receive; for a metal accessory, compare the stated material and dimensions. A devotional name or a dramatic benefit claim cannot substitute for these product details. Keep delivery and product questions together so that any discrepancy can be explained using the actual order."
+        ]
+      },
       {
         "heading": "Checklist before buying any Rudraksha online",
         "paragraphs": [
@@ -575,6 +603,13 @@ export const blogPosts = [
     "body": "Start with the report description and check which details it requires. A birth-chart report uses the date, time and birthplace you submit. Your report history shows the request status and provides the private download when the PDF is ready. Check the selected offering for any human review.",
     "sections": [
       {
+        "heading": "PDF Kundli",
+        "paragraphs": [
+          "A PDF Kundli is a document containing a birth chart and the explanations included in the selected report. Check the name, birth date, recorded local time, birthplace and calculation convention before interpreting it. A downloaded file is a snapshot: changing an account detail does not rewrite a copy you already saved. Ask support how a correction and replacement report are handled if an input is wrong.",
+          "Use the report's stated contents to distinguish a full birth-chart document from a short sample or a sign-level horoscope. Before sharing a PDF, check that you have the person's permission and that the recipient is correct. Keep the download link and personal chart details private; a report reference is enough to begin a support enquiry."
+        ]
+      },
+      {
         "heading": "How personalized astrology reports work",
         "paragraphs": [
           "Before ordering a personalized astrology report, check which question it covers. A Kundli report explains one birth chart, while a compatibility report compares two. The description lists what your chosen report includes.",
@@ -627,6 +662,58 @@ export const blogPosts = [
         "href": "/support",
         "label": "Get account support"
       }
+    ]
+  },
+  {
+    "slug": "kaal-sarp-dosha-rule",
+    "title": "Kaal Sarp Dosha: The Chart Rule and Its Limits",
+    "description": "Understand the Rahu–Ketu containment rule, the planetary data it needs, boundary cases and what a Kaal Sarp result cannot establish.",
+    "category": "kundli",
+    "tags": ["Kaal Sarp Dosha", "Rahu", "Ketu", "Birth Chart"],
+    "body": "Kaal Sarp is an astrological name for a pattern of planetary positions relative to Rahu and Ketu. A calculation can describe that geometry; it does not establish a person's fate, the cause of a problem or the need to purchase a remedy.",
+    "sections": [
+      {
+        "heading": "Kaal Sarp Dosha",
+        "paragraphs": [
+          "In a commonly used Kaal Sarp rule, the seven traditional bodies—Sun, Moon, Mars, Mercury, Jupiter, Venus and Saturn—lie together within one half of the zodiac bounded by Rahu and Ketu. Rahu and Ketu name the ascending and descending lunar nodes. The nodes are points where the Moon's orbit crosses the ecliptic, not two additional physical planets.",
+          "This guide explains the limited containment test used by Naksharix. It does not claim that every astrological school uses the same boundary rules or interpretation. A positive result is a statement about the entered positions under one convention, not proof of misfortune or a prediction of an individual event."
+        ]
+      },
+      {
+        "heading": "What information does the check need?",
+        "paragraphs": [
+          "The test needs valid zodiac longitudes for all seven named bodies and both nodes. Naksharix checks that the required entries are present and unique, that the stated signs and degrees agree, and that Rahu and Ketu are opposite within the calculation tolerance. Incomplete or inconsistent positions produce an unavailable assessment rather than a positive or negative finding.",
+          "When comparing chart services, use the same birth date, local birth time and birthplace, then check the stated calculation settings. Keep uncertainty in the original birth information visible. If a chart service does not supply the required positions, the assessment remains unavailable; this does not mean that the pattern was found or ruled out."
+        ]
+      },
+      {
+        "heading": "Reading a containment and boundary example",
+        "paragraphs": [
+          "Imagine Rahu at 30 degrees and Ketu at 210 degrees. If the seven other longitudes are 40, 60, 80, 100, 120, 150 and 190 degrees, all are inside the same node-to-node half-circle. Moving one of them to 250 degrees puts bodies on both sides, so this particular complete-containment test fails.",
+          "Naksharix's geometric rule includes the endpoints and separately records a body exactly on a node as a boundary case. For example, replacing 40 degrees with 30 degrees in the first list preserves containment but creates that boundary condition. Another convention can treat this case differently, so a bare yes/no label should not replace the positions and method."
+        ]
+      },
+      {
+        "heading": "What a result does not tell you",
+        "paragraphs": [
+          "The containment result does not measure health, character, relationship quality, financial prospects or a level of danger. It cannot establish that a ceremony, gemstone or paid report is required. No outcome guarantee follows from the rule, and this guide does not assign a classical textual authority or independent scientific verification to it.",
+          "Start by understanding the chart inputs and the stated limitations. You can read the free Kundli guide and use the public chart tools without buying a report. If you compare an optional paid report, review its actual contents and fee separately from any traditional interpretation."
+        ]
+      },
+      {
+        "heading": "Sources and scope",
+        "paragraphs": [
+          "NASA's Moon Essentials: Orbit explains the astronomy of the ascending and descending nodes. AstroSage's own Kaal Sarp calculator page documents one conventional seven-body rule and the importance of degrees. The links below support those specific definitions; this guide does not adopt claims about causes of illness, promised outcomes or remedies from an astrology provider.",
+          "The implementation explanation and numerical example above follow Naksharix's complete-data, closed-arc containment rule. The example uses illustrative longitudes, not a real person's chart. It describes how the rule behaves and is not an assessment of a reader."
+        ]
+      }
+    ],
+    "related": [
+      { "href": "/learn/kundli-explained", "label": "Understand a Kundli and its inputs" },
+      { "href": "/kundli", "label": "Explore the free birth-chart tool" },
+      { "href": "/transits#lunar-node-rahu", "label": "Read the lunar-node reference" },
+      { "href": "https://science.nasa.gov/svs/moon-essentials-orbit/", "label": "NASA: Moon Essentials — Orbit and nodes" },
+      { "href": "https://www.astrosage.com/free/kaalsarp-yog.asp", "label": "AstroSage: its conventional Kaal Sarp rule" }
     ]
   }
 ] as const satisfies readonly EditorialPost[];

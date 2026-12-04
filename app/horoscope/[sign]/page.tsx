@@ -5,7 +5,7 @@ import { BookOpen, Briefcase, CalendarDays, Heart, Leaf, Shield, Sunrise, Trendi
 import { Button } from "@/components/ui/button";
 import { RoyalZodiacMedallion } from "@/components/horoscope/royal-zodiac-medallion";
 import { Section } from "@/components/section";
-import { getZodiacSign, zodiacSigns } from "@/lib/zodiac";
+import { getZodiacSign, zodiacIntroduction, zodiacSigns } from "@/lib/zodiac";
 import { seo } from "@/lib/seo";
 
 type PageProps = {
@@ -79,7 +79,7 @@ export default async function ZodiacDetailPage({ params }: PageProps) {
             <h1><span>{sign.name}</span> Horoscope</h1>
             <p className="nx-horoscope-sign-meta">{sign.element} Sign <span aria-hidden="true">·</span> {meta.modality} <span aria-hidden="true">·</span> Ruled by {meta.ruler}</p>
             <p className="nx-horoscope-intro">
-              {sign.name} is centered on {sign.focus}. Reflect on your current alignment below, and verify details with a personalized chart.
+              {zodiacIntroduction(sign)}
             </p>
           </div>
         </div>
