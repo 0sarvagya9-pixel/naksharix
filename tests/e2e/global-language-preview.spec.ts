@@ -227,14 +227,17 @@ test("Each attested Moon phase label reaches its published calendar explanation"
   console.log(stdout.trim());
 });
 
-test("site search uses the saved preview language before the browser suggestion", async ({ page, context, baseURL }) => {
-  await context.setExtraHTTPHeaders({ "Accept-Language": "en" });
-  await context.addCookies([{ name: "naksharix-preview-language", value: "az", url: baseURL! }]);
-  await page.goto("/search?" + new URLSearchParams({ q: "oğlaq bürcü" }));
-  await expect(page.locator("[data-search-results] a").first()).toHaveAttribute("href", "/horoscope/capricorn");
+test.describe("Bengali browser search", () => {
+  test.use({ locale: "bn-BD" });
 
-  await context.addCookies([{ name: "naksharix-preview-language", value: "unknown", url: baseURL! }]);
-  await context.setExtraHTTPHeaders({ "Accept-Language": "bn" });
-  await page.goto("/search?" + new URLSearchParams({ q: "মিথুনরাশি" }));
-  await expect(page.locator("[data-search-results] a").first()).toHaveAttribute("href", "/horoscope/gemini");
+  test("site search uses the saved preview language before the browser suggestion", async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: "naksharix-preview-language", value: "az", url: baseURL! }]);
+    await page.goto("/search?" + new URLSearchParams({ q: "oğlaq bürcü" }));
+    expect(await page.evaluate(() => navigator.language)).toBe("bn-BD");
+    await expect(page.locator("[data-search-results] a").first()).toHaveAttribute("href", "/horoscope/capricorn");
+
+    await context.addCookies([{ name: "naksharix-preview-language", value: "unknown", url: baseURL! }]);
+    await page.goto("/search?" + new URLSearchParams({ q: "মিথুনরাশি" }));
+    await expect(page.locator("[data-search-results] a").first()).toHaveAttribute("href", "/horoscope/gemini");
+  });
 });
