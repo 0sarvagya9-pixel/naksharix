@@ -126,7 +126,7 @@
     "prepare:royal-zodiac": "node scripts/prepare-royal-zodiac-hd.mjs",
     "qa:merchant-feed": "node scripts/qa-merchant-feed.mjs",
     "qa:shop-expansion": "node scripts/qa-shop-expansion.mjs",
-    "qa:matching-availability": "node --max-old-space-size=192 scripts/qa-matching-preservation.mjs && node --max-old-space-size=160 scripts/qa-matching-availability.mjs && node --max-old-space-size=160 scripts/qa-matching-availability.mjs --paid"
+    "qa:matching-availability": "node --max-old-space-size=192 scripts/qa-matching-preservation.mjs && node --max-old-space-size=160 scripts/qa-matching-availability.mjs && node --max-old-space-size=160 scripts/qa-matching-availability.mjs --paid && node --max-old-space-size=384 scripts/qa-matching-paid-binding.mjs"
   },
   "dependencies": {
     "@auth/prisma-adapter": "2.11.3",

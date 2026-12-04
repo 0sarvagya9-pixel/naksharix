@@ -178,7 +178,10 @@ export async function assembleAutomaticPaidReport(input:{
         }
         return factor;
       });
-      section("guna",["Ashtakoot / 36-point Guna Milan","अष्टकूट / 36 गुण मिलान","Ashtakoot / 36-point Guna Milan"],{...match.gunaMilan,ashtakoot:orderedFactors},["Traditional compatibility scoring is not a prediction of marriage success."]);
+      // Completeness is required above. Preserve the established paid-content
+      // shape so complete reports retain their existing content/QC bindings.
+      const {totalScore,maxScore,percentage,verdict}=match.gunaMilan;
+      section("guna",["Ashtakoot / 36-point Guna Milan","अष्टकूट / 36 गुण मिलान","Ashtakoot / 36-point Guna Milan"],{totalScore,maxScore,percentage,verdict,ashtakoot:orderedFactors},["Traditional compatibility scoring is not a prediction of marriage success."]);
       const asksForScore=/score|points|how many|total|kitne|कितने|अंक|कुल|स्कोर/i.test(question);
       if(asksForScore&&/\bgunas?\b|\bgunn?\b|ashtak(?:oot|ut)|गुण|अष्टकूट/i.test(question)){
         const {totalScore,maxScore}=match.gunaMilan;
@@ -190,7 +193,8 @@ export async function assembleAutomaticPaidReport(input:{
           `In dono janm kundliyon ke aath kooton ka yog ${score} hai. Ashtakoot taalika mein har koot ke mile ank jodkar yog jaanch sakte hain. Yeh paramparik milan hai. Rishte ka faisla lene se pehle apni priority par aapas mein baat karein.`
         ]);
       }
-      section("match-dosha",["Manglik, Nadi and Bhakoot context","मांगलिक, नाड़ी और भकूट संदर्भ","Manglik, Nadi aur Bhakoot context"],match.doshaAnalysis);
+      const boundFactorDosha=({present,severity,summary,remedies}:typeof match.doshaAnalysis.nadiDosh)=>({present,severity,summary,remedies});
+      section("match-dosha",["Manglik, Nadi and Bhakoot context","मांगलिक, नाड़ी और भकूट संदर्भ","Manglik, Nadi aur Bhakoot context"],{...match.doshaAnalysis,nadiDosh:boundFactorDosha(match.doshaAnalysis.nadiDosh),bhakootDosh:boundFactorDosha(match.doshaAnalysis.bhakootDosh)});
       section("compatibility-guidance",["Relationship discussion guide","संबंध संवाद मार्गदर्शिका","Relationship discussion guide"],{moon:match.moonCompatibility,nakshatra:match.nakshatraCompatibility,practicalGuidance:match.practicalGuidance,limitations:match.limitationNotes});
       break;}
     case "career-report":

@@ -172,7 +172,11 @@ mutatePaid=value=>{delete value.doshaAnalysis.manglik.marsHouseFromVenus;};
 await assert.rejects(()=>assembleAutomaticPaidReport(paidInput),/REPORT_MATCH_MANGLIK_INCOMPLETE/);paidRefusals++;
 mutatePaid=()=>{};
 const paid=await assembleAutomaticPaidReport(paidInput);
-assert.equal(paid.content.sections.find(s=>s.key==="guna").data.available,true);
+const paidGuna=paid.content.sections.find(s=>s.key==="guna").data;
+assert.equal(Object.hasOwn(paidGuna,"available"),false,"Complete paid content preserves its established QC-bound shape.");
+assert.equal(paidGuna.maxScore,36);
+assert.equal(paidGuna.ashtakoot.length,8);
+assert.ok(Number.isFinite(paidGuna.totalScore)&&paidGuna.ashtakoot.every(f=>f.available===true&&Number.isFinite(f.score)));
 }
 
 assert.match(matchCacheKey("synthetic-a","synthetic-b","en"),/^match:v2:/,"Old cached unavailable reports cannot bypass the new contract.");
