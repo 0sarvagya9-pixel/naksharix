@@ -105,6 +105,45 @@ test.describe("role-aware navigation and readable profile menu", () => {
 });
 
 
+test("signed-out desktop header finishes account lookup and keeps login access", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  // Observe the real request completion. Reading its response in the test
+  // would conceal an unread error body in the application.
+  const finished = page.waitForEvent("requestfinished", {
+    predicate: request => new URL(request.url()).pathname === "/api/auth/me",
+    timeout: 10_000
+  });
+  await Promise.all([
+    finished,
+    page.goto(new URL("/blog/lagna-vs-rashi", baseURL).toString(), { waitUntil: "domcontentloaded" })
+  ]);
+  await expect(page.locator(".nx-gallery-account a[href='/login']")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Account menu for/ })).toHaveCount(0);
+});
+
+test("signed-out mobile drawer finishes its account lookup and keeps sign in", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const initialLookup = page.waitForEvent("requestfinished", {
+    predicate: request => new URL(request.url()).pathname === "/api/auth/me",
+    timeout: 10_000
+  });
+  await Promise.all([
+    initialLookup,
+    page.goto(new URL("/blog/lagna-vs-rashi", baseURL).toString(), { waitUntil: "domcontentloaded" })
+  ]);
+  const drawerLookup = page.waitForEvent("requestfinished", {
+    predicate: request => new URL(request.url()).pathname === "/api/auth/me",
+    timeout: 10_000
+  });
+  await Promise.all([
+    drawerLookup,
+    page.getByRole("button", { name: "Open navigation menu", exact: true }).click()
+  ]);
+  const dialog = page.getByRole("dialog", { name: "Navigation menu", exact: true });
+  await expect(dialog.getByRole("link", { name: "Sign in", exact: true })).toHaveAttribute("href", "/login");
+  await expect(dialog.getByRole("link", { name: "Astrologer Dashboard", exact: true })).toHaveCount(0);
+});
+
 test("public recruitment and legacy onboarding preserve verified signup without exposing the private portal", async ({ page }) => {
   await page.goto(new URL("/join-astrologer", baseURL).toString(), { waitUntil: "domcontentloaded" });
   await expect(page).toHaveURL(/\/join-astrologer\/?$/);
