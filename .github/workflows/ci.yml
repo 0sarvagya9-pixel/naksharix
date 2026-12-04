@@ -218,6 +218,8 @@ jobs:
           path: ${{ runner.temp }}/authored-content-inventory.json
           retention-days: 14
           if-no-files-found: error
+      - name: Fetch immutable matching preservation baseline
+        run: git fetch --no-tags --depth=1 origin 38464f97456db526454a4d80cce711d2c464d83d
       - name: Run complete QA suite
         env:
           REPORT_VISUAL_QA_DIR: ${{ runner.temp }}/report-visual-qa

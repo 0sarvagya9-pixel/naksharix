@@ -14,7 +14,7 @@ import { LocationAutocomplete, type ResolvedLocation } from "@/components/locati
 
 type PersonKey = "bride" | "groom";
 type VisiblePerson = { name: string; gender: string; birthDate: string; birthTime: string; birthPlace: string };
-type DisplayFactor = { name?: string; koot?: string; kootKey?: string; ruleKey?: string; brideKey?: string; groomKey?: string; details?: Record<string, string | number | boolean | undefined>; score?: number; max?: number; maxScore?: number; meaning?: string; result?: string; brideValue?: string; groomValue?: string; explanation?: string; basis?: string; status?: string };
+type DisplayFactor = { name?: string; koot?: string; kootKey?: string; ruleKey?: string; brideKey?: string; groomKey?: string; details?: Record<string, string | number | boolean | undefined>; score?: number | null; max?: number; maxScore?: number; meaning?: string; result?: string; brideValue?: string; groomValue?: string; explanation?: string; basis?: string; status?: string; available?: boolean };
 type MatchResult = {
   brideProfile?: { name?: string; gender?: string; birthPlace?: string };
   groomProfile?: { name?: string; gender?: string; birthPlace?: string };
@@ -24,7 +24,7 @@ type MatchResult = {
   guna?: number;
   maxGuna?: number;
   matchPercentage?: number;
-  manglikCompatible?: boolean;
+  manglikCompatible?: boolean | null;
   marriagePrediction?: string;
   relationshipAnalysis?: string;
   emotionalCompatibility?: string;
@@ -32,9 +32,9 @@ type MatchResult = {
   marriageRecommendation?: string;
   remedies?: string;
   factors?: DisplayFactor[];
-  gunaMilan?: { totalScore?: number; maxScore?: number; percentage?: number; verdict?: string; ashtakoot?: DisplayFactor[] };
-  doshaAnalysis?: { manglikCompatibility?: string; nadiDosh?: { present?: boolean; summary?: string }; bhakootDosh?: { present?: boolean; summary?: string }; remedies?: string[] };
-  compatibility?: { emotional?: number; mental?: number; physical?: number; financial?: number; family?: number; longTerm?: number };
+  gunaMilan?: { available?: boolean; totalScore?: number | null; maxScore?: number; percentage?: number | null; verdict?: string; ashtakoot?: DisplayFactor[] };
+  doshaAnalysis?: { manglikCompatibility?: string; nadiDosh?: { present?: boolean | null; available?: boolean; summary?: string }; bhakootDosh?: { present?: boolean | null; available?: boolean; summary?: string }; remedies?: string[] };
+  compatibility?: { emotional?: number | null; mental?: number | null; physical?: number | null; financial?: number | null; family?: number | null; longTerm?: number | null };
   limitationNotes?: string[];
   strengths?: string[];
   concerns?: string[];
@@ -42,7 +42,7 @@ type MatchResult = {
   moonCompatibility?: string;
   nakshatraCompatibility?: string;
   calculationBasis?: { bride?: Record<string, string | number | undefined>; groom?: Record<string, string | number | undefined> };
-  manglikComparison?: { brideStatus?: string; groomStatus?: string; brideBasis?: string; groomBasis?: string; compatible?: boolean; note?: string };
+  manglikComparison?: { available?: boolean; brideStatus?: string; groomStatus?: string; brideBasis?: string; groomBasis?: string; compatible?: boolean | null; note?: string };
   reportReady?: { title?: string; sections?: string[]; downloadAvailable?: boolean; note?: string };
   aiSummary?: string;
   disclaimer?: string;
@@ -192,10 +192,16 @@ function PersonPanel({ title, personKey, value, onChange, onResolvedLocation, er
 function MatchResultView({ result }: { result: MatchResult }) {
   const { tr, apiLocale } = useLanguage();
   const factors = result.gunaMilan?.ashtakoot ?? result.factors ?? [];
-  const guidance = marriageGuidance(result.gunaMilan?.totalScore ?? result.guna ?? 0, result.gunaMilan?.percentage ?? result.matchPercentage ?? 0, factors, result.manglikComparison?.compatible ?? true, apiLocale);
-  const improvements = matchingSuggestions(factors, result.manglikComparison?.compatible ?? true, apiLocale);
-  const strengths = matchingStrengths(factors, result.gunaMilan?.totalScore ?? result.guna ?? 0, result.manglikComparison?.compatible ?? true, apiLocale);
-  const concerns = matchingConcerns(factors, result.gunaMilan?.totalScore ?? result.guna ?? 0, result.manglikComparison?.compatible ?? true, apiLocale);
+  const factorsAvailable = result.gunaMilan?.available !== false && factors.length === 8 && factors.every(factorAvailable);
+  const score = factorsAvailable ? finiteScore(result.gunaMilan ? result.gunaMilan.totalScore : result.guna) : null;
+  const percentage = factorsAvailable ? finiteScore(result.gunaMilan ? result.gunaMilan.percentage : result.matchPercentage) : null;
+  const comparison = result.manglikComparison;
+  const manglikOk = comparison ? comparison.available !== false && typeof comparison.compatible === "boolean" ? comparison.compatible : null
+    : typeof result.manglikCompatible === "boolean" ? result.manglikCompatible : null;
+  const guidance = marriageGuidance(score, percentage, factors, manglikOk, apiLocale);
+  const improvements = matchingSuggestions(factors, manglikOk, apiLocale);
+  const strengths = matchingStrengths(factors, score, manglikOk, apiLocale);
+  const concerns = matchingConcerns(factors, score, manglikOk, apiLocale);
   return (
     <Card className="overflow-visible">
       <CardHeader
@@ -209,10 +215,10 @@ function MatchResultView({ result }: { result: MatchResult }) {
       </CardHeader>
       <CardContent className="space-y-6 p-4 sm:p-6">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <ScoreCard icon={<Sparkles />} label={tr("totalGuna")} value={`${result.gunaMilan?.totalScore ?? result.guna ?? 0} / ${result.gunaMilan?.maxScore ?? result.maxGuna ?? 36}`} />
-          <ScoreCard icon={<CalendarHeart />} label={tr("matchPercent")} value={`${result.gunaMilan?.percentage ?? result.matchPercentage ?? 0}%`} />
-          <ScoreCard icon={<ShieldCheck />} label={tr("manglikStatus")} value={result.manglikComparison?.compatible ? tr("balanced") : tr("reviewNeeded")} />
-          <ScoreCard icon={<HeartHandshake />} label={tr("overallGuidance")} value={guidanceLabel(result.gunaMilan?.totalScore ?? result.guna ?? 0, apiLocale)} />
+          <ScoreCard icon={<Sparkles />} label={tr("totalGuna")} value={score === null ? tr("notAvailable") : `${score} / ${result.gunaMilan?.maxScore ?? result.maxGuna ?? 36}`} />
+          <ScoreCard icon={<CalendarHeart />} label={tr("matchPercent")} value={percentage === null ? tr("notAvailable") : `${percentage}%`} />
+          <ScoreCard icon={<ShieldCheck />} label={tr("manglikStatus")} value={manglikOk === null ? tr("notAvailable") : manglikOk ? tr("balanced") : tr("reviewNeeded")} />
+          <ScoreCard icon={<HeartHandshake />} label={tr("overallGuidance")} value={score === null || manglikOk === null ? tr("notAvailable") : guidanceLabel(score, apiLocale)} />
         </div>
         <p
           className="rounded-xl p-4 text-sm leading-6 text-[#c98924]"
@@ -233,7 +239,7 @@ function MatchResultView({ result }: { result: MatchResult }) {
           <InsightCard title={tr("emotionalCompatibility")} icon={<HeartHandshake className="h-4 w-4" />} text={result.emotionalCompatibility ?? result.relationshipAnalysis ?? scoreLine(apiLocale, tr("emotionalCompatibility"), result.compatibility?.emotional)} />
           <InsightCard title={tr("mentalCompatibility")} icon={<Sparkles className="h-4 w-4" />} text={scoreLine(apiLocale, tr("mentalCompatibility"), result.compatibility?.mental)} />
           <InsightCard title={tr("physicalCompatibility")} icon={<ShieldCheck className="h-4 w-4" />} text={scoreLine(apiLocale, tr("physicalCompatibility"), result.compatibility?.physical)} />
-          <InsightCard title={tr("careerFinanceCompatibility")} icon={<WalletCards className="h-4 w-4" />} text={compatibilityLine(apiLocale, result.compatibility?.financial ?? 0, result.compatibility?.mental ?? 0)} />
+          <InsightCard title={tr("careerFinanceCompatibility")} icon={<WalletCards className="h-4 w-4" />} text={compatibilityLine(apiLocale, result.compatibility?.financial, result.compatibility?.mental)} />
           <InsightCard title={tr("familyMarriageStability")} icon={<CalendarHeart className="h-4 w-4" />} text={scoreLine(apiLocale, tr("familyMarriageStability"), result.compatibility?.family ?? result.compatibility?.longTerm)} />
           <InsightCard title={tr("manglikAnalysis")} icon={<ShieldCheck className="h-4 w-4" />} text={manglikLine(result, tr("notAvailable"), apiLocale)} />
           <InsightCard title={matchingUi(apiLocale).marriageSuitabilityGuidance} icon={<CalendarHeart className="h-4 w-4" />} text={guidance.summary} />
@@ -275,7 +281,7 @@ function MatchResultView({ result }: { result: MatchResult }) {
                   <p className="notranslate font-semibold text-[#17181d]" translate="no">{localizeKootName(factor, apiLocale, tr("notAvailable"))}</p>
                   <span className={`rounded-full border px-2 py-1 text-[11px] ${statusPillClass(factor.status)}`}>{localizeStatus(factor.status, apiLocale, safeText(factor.result, tr("notAvailable")))}</span>
                 </div>
-                <p className="mt-2 font-cinzel text-2xl font-black text-[#c98924]">{factor.score ?? 0} / {getFactorMax(factor)}</p>
+                <p className="mt-2 font-cinzel text-2xl font-black text-[#c98924]">{factorAvailable(factor) ? `${factor.score} / ${getFactorMax(factor)}` : tr("notAvailable")}</p>
                 <div className="mt-3 grid gap-2 text-xs leading-5 text-[#525866]">
                   <p><span className="text-[#17181d] font-semibold">{tr("brideDetails")}:</span> {localizeFactorValue(factor, "bride", apiLocale, tr("notAvailable"))}</p>
                   <p><span className="text-[#17181d] font-semibold">{tr("groomDetails")}:</span> {localizeFactorValue(factor, "groom", apiLocale, tr("notAvailable"))}</p>
@@ -344,6 +350,20 @@ function getFactorMax(factor: { max?: number; maxScore?: number }) {
   return factor.maxScore ?? factor.max ?? 0;
 }
 
+function finiteScore(value: unknown) {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function factorAvailable(factor: DisplayFactor): factor is DisplayFactor & {score: number} {
+  return factor.available !== false && finiteScore(factor.score) !== null;
+}
+
+function incompleteMatching(language: "en" | "hi" | "hinglish") {
+  if (language === "hi") return "आवश्यक कुंडली डेटा अधूरा है; पूर्ण मिलान का निष्कर्ष उपलब्ध नहीं है।";
+  if (language === "hinglish") return "Zaroori chart data adhoora hai; poore milan ka nateeja available nahi hai.";
+  return "Required chart data is incomplete; an overall matching conclusion is not available.";
+}
+
 function toFriendlyError(message: string | undefined, fallback: string) {
   if (!message || /server|unexpected|database|prisma|validation/i.test(message)) return fallback;
   return message;
@@ -361,14 +381,15 @@ function chartSummaryLabels(language: "en" | "hi" | "hinglish") {
   return { lagna: "Lagna", rashi: "Rashi", nakshatra: "Nakshatra" };
 }
 
-function compatibilityLine(language: "en" | "hi" | "hinglish", financial: number, mental: number) {
+function compatibilityLine(language: "en" | "hi" | "hinglish", financial?: number | null, mental?: number | null) {
+  if (finiteScore(financial) === null || finiteScore(mental) === null) return undefined;
   if (language === "hi") return `वित्तीय अनुकूलता: ${financial}%. मानसिक अनुकूलता: ${mental}%.`;
   if (language === "hinglish") return `Financial compatibility: ${financial}%. Mental compatibility: ${mental}%.`;
   return `Financial compatibility: ${financial}%. Mental compatibility: ${mental}%.`;
 }
 
-function scoreLine(language: "en" | "hi" | "hinglish", label: string, value?: number) {
-  if (typeof value !== "number") return undefined;
+function scoreLine(language: "en" | "hi" | "hinglish", label: string, value?: number | null) {
+  if (finiteScore(value) === null) return undefined;
   if (language === "hi") return `${label}: ${value}%.`;
   return `${label}: ${value}%.`;
 }
@@ -392,7 +413,7 @@ function manglikLine(result: MatchResult, fallback: string, language: "en" | "hi
   const labels = manglikLabels(language);
   if (comparison) {
     const parts = [
-      comparison.compatible ? `${labels.status}: ${labels.balanced}` : `${labels.status}: ${labels.review}`,
+      `${labels.status}: ${comparison.available === false || typeof comparison.compatible !== "boolean" ? fallback : comparison.compatible ? labels.balanced : labels.review}`,
       comparison.brideStatus ? `${labels.bride}: ${comparison.brideStatus}` : null,
       comparison.groomStatus ? `${labels.groom}: ${comparison.groomStatus}` : null,
       comparison.note ? `${labels.note}: ${comparison.note}` : null
@@ -433,6 +454,7 @@ function guidanceLabel(score: number, language: "en" | "hi" | "hinglish") {
 }
 
 function statusPillClass(status?: string) {
+  if (status === "unavailable") return "border-[#64748b]/30 bg-[#64748b]/10 text-[#64748b]";
   if (status === "good") return "border-[#00f5a0]/30 bg-[#00f5a0]/10 text-[#00f5a0]";
   if (status === "average") return "border-[#fbc02d]/30 bg-[#fbc02d]/10 text-[#fbc02d]";
   return "border-[#ea580c]/35 bg-[#ea580c]/10 text-[#f3d382]";
@@ -507,9 +529,9 @@ function localizeKootName(factor: DisplayFactor, language: "en" | "hi" | "hingli
 
 function localizeStatus(status: string | undefined, language: "en" | "hi" | "hinglish", fallback: string) {
   const map = {
-    en: { good: "Good", average: "Average", concern: "Concern" },
-    hi: { good: "अच्छा", average: "औसत", concern: "चिंता" },
-    hinglish: { good: "Good", average: "Average", concern: "Concern" }
+    en: { good: "Good", average: "Average", concern: "Concern", unavailable: "Not available" },
+    hi: { good: "अच्छा", average: "औसत", concern: "चिंता", unavailable: "उपलब्ध नहीं" },
+    hinglish: { good: "Good", average: "Average", concern: "Concern", unavailable: "Available nahi hai" }
   } as const;
   return status ? map[language][status as keyof typeof map.en] ?? fallback : fallback;
 }
@@ -539,6 +561,7 @@ function localizeFactorValue(factor: DisplayFactor, side: "bride" | "groom", lan
 }
 
 function localizeMatchingExplanation(factor: DisplayFactor, language: "en" | "hi" | "hinglish", fallback: string) {
+  if (!factorAvailable(factor)) return safeText(factor.explanation ?? factor.meaning, fallback);
   const status = localizeStatus(factor.status, language, fallback);
   const d = factor.details ?? {};
   if (factor.kootKey === "tara") {
@@ -580,14 +603,19 @@ function localizeKootBasis(factor: DisplayFactor, language: "en" | "hi" | "hingl
 }
 
 function calculationBasisNotes(result: MatchResult, language: "en" | "hi" | "hinglish") {
-  const missing = (result.limitationNotes ?? []).filter((item) => /missing|not available|available nahi|उपलब्ध|आवश्यक/i.test(item));
+  const missing = (result.limitationNotes ?? []).filter((item) => /missing|not available|available nahi|not sufficient|enough nahi|उपलब्ध|आवश्यक|पर्याप्त/i.test(item));
   if (missing.length) return missing;
   if (language === "hi") return ["यह अष्टकूट स्कोर चंद्र राशि, नक्षत्र, गण, नाड़ी, योनि, राशि स्वामी, वर्ण, वश्य, तारा दूरी और भकूट राशि-दूरी नियमों के आधार पर निकाला गया है।"];
   if (language === "hinglish") return ["Ye Ashtakoot score Moon sign, Nakshatra, Gana, Nadi, Yoni, Rashi lord, Varna, Vashya, Tara distance aur Bhakoot sign-distance rules ke basis par calculate hua hai."];
   return ["This Ashtakoot score uses Moon sign, Nakshatra, Gana, Nadi, Yoni, Rashi lord, Varna, Vashya, Tara distance, and Bhakoot sign-distance rules."];
 }
 
-function marriageGuidance(score: number, percentage: number, factors: DisplayFactor[], manglikOk: boolean, language: "en" | "hi" | "hinglish") {
+function marriageGuidance(score: number | null, percentage: number | null, factors: DisplayFactor[], manglikOk: boolean | null, language: "en" | "hi" | "hinglish") {
+  if (score === null || percentage === null || manglikOk === null) return {
+    summary: incompleteMatching(language), recommendation: incompleteMatching(language),
+    supportive: matchingStrengths(factors, score, manglikOk, language),
+    cautions: matchingConcerns(factors, score, manglikOk, language), steps: basePracticalSteps(language)
+  };
   const nadi = factorScore(factors, "nadi");
   const bhakoot = factorScore(factors, "bhakoot");
   const good = score >= 24;
@@ -607,10 +635,10 @@ function marriageGuidance(score: number, percentage: number, factors: DisplayFac
   };
 }
 
-function matchingSuggestions(factors: DisplayFactor[], manglikOk: boolean, language: "en" | "hi" | "hinglish") {
-  const weak = factors.filter((factor) => (factor.score ?? 0) < getFactorMax(factor) * 0.72);
+function matchingSuggestions(factors: DisplayFactor[], manglikOk: boolean | null, language: "en" | "hi" | "hinglish") {
+  const weak = factors.filter((factor) => factorAvailable(factor) && factor.score < getFactorMax(factor) * 0.72);
   const suggestions = weak.map((factor) => suggestionForKoot(factor.kootKey, language)).filter(Boolean) as string[];
-  if (!manglikOk) suggestions.push(language === "hi" ? "मंगल/मांगलिक संतुलन और cancellation योग को योग्य ज्योतिषी से शांतिपूर्वक समीक्षा कराएं।" : language === "hinglish" ? "Mars/Manglik balance aur cancellation yog ko qualified astrologer se calmly review karayein." : "Review Mars/Manglik balance and cancellation factors calmly with a qualified astrologer.");
+  if (manglikOk === false) suggestions.push(language === "hi" ? "मंगल/मांगलिक संतुलन और cancellation योग को योग्य ज्योतिषी से शांतिपूर्वक समीक्षा कराएं।" : language === "hinglish" ? "Mars/Manglik balance aur cancellation yog ko qualified astrologer se calmly review karayein." : "Review Mars/Manglik balance and cancellation factors calmly with a qualified astrologer.");
   return Array.from(new Set(suggestions)).slice(0, 6);
 }
 
@@ -630,20 +658,20 @@ function suggestionForKoot(kootKey: string | undefined, language: "en" | "hi" | 
   return language === "hi" ? item[1] : language === "hinglish" ? item[2] : item[0];
 }
 
-function matchingStrengths(factors: DisplayFactor[], score: number, manglikOk: boolean, language: "en" | "hi" | "hinglish") {
+function matchingStrengths(factors: DisplayFactor[], score: number | null, manglikOk: boolean | null, language: "en" | "hi" | "hinglish") {
   const items: string[] = [];
-  if (score >= 24) items.push(language === "hi" ? "कुल गुण मिलान सहायक श्रेणी में है।" : language === "hinglish" ? "Total Guna supportive range me hai." : "Total Guna score is in a supportive range.");
-  factors.filter((factor) => factor.status === "good").slice(0, 3).forEach((factor) => items.push(language === "hi" ? `${localizeKootName(factor, language, "")} मजबूत संकेत देता है।` : `${localizeKootName(factor, language, "")} is a supportive indicator.`));
+  if (score !== null && score >= 24) items.push(language === "hi" ? "कुल गुण मिलान सहायक श्रेणी में है।" : language === "hinglish" ? "Total Guna supportive range me hai." : "Total Guna score is in a supportive range.");
+  factors.filter((factor) => factorAvailable(factor) && factor.status === "good").slice(0, 3).forEach((factor) => items.push(language === "hi" ? `${localizeKootName(factor, language, "")} मजबूत संकेत देता है।` : `${localizeKootName(factor, language, "")} is a supportive indicator.`));
   if (manglikOk) items.push(language === "hi" ? "मांगलिक स्थिति संतुलित दिखती है।" : language === "hinglish" ? "Manglik status balanced dikhta hai." : "Manglik status looks balanced.");
   return items.length ? items : [language === "hi" ? "स्पष्ट संवाद संबंध की मुख्य ताकत बन सकता है।" : language === "hinglish" ? "Clear communication relation ki strength ban sakti hai." : "Clear communication can become a main strength."];
 }
 
-function matchingConcerns(factors: DisplayFactor[], score: number, manglikOk: boolean, language: "en" | "hi" | "hinglish") {
+function matchingConcerns(factors: DisplayFactor[], score: number | null, manglikOk: boolean | null, language: "en" | "hi" | "hinglish") {
   const items: string[] = [];
-  if (score < 18) items.push(language === "hi" ? "कुल गुण 18 से कम हैं; विस्तृत समीक्षा जरूरी है।" : language === "hinglish" ? "Total guna 18 se kam hai; detailed review zaroori hai." : "Total guna is below 18; detailed review is important.");
-  else if (score < 24) items.push(language === "hi" ? "कुल गुण औसत हैं; सावधानी और संवाद उपयोगी हैं।" : language === "hinglish" ? "Total guna average hai; caution aur communication helpful hain." : "Total guna is average; caution and communication matter.");
-  factors.filter((factor) => factor.status === "concern").slice(0, 3).forEach((factor) => items.push(language === "hi" ? `${localizeKootName(factor, language, "")} में सावधानी संकेत है।` : `${localizeKootName(factor, language, "")} needs review.`));
-  if (!manglikOk) items.push(language === "hi" ? "मांगलिक स्तर अलग हैं; शांतिपूर्वक पूर्ण कुंडली समीक्षा करें।" : language === "hinglish" ? "Manglik levels different hain; calmly full kundli review karein." : "Manglik levels differ; review the full chart calmly.");
+  if (score !== null && score < 18) items.push(language === "hi" ? "कुल गुण 18 से कम हैं; विस्तृत समीक्षा जरूरी है।" : language === "hinglish" ? "Total guna 18 se kam hai; detailed review zaroori hai." : "Total guna is below 18; detailed review is important.");
+  else if (score !== null && score < 24) items.push(language === "hi" ? "कुल गुण औसत हैं; सावधानी और संवाद उपयोगी हैं।" : language === "hinglish" ? "Total guna average hai; caution aur communication helpful hain." : "Total guna is average; caution and communication matter.");
+  factors.filter((factor) => factorAvailable(factor) && factor.status === "concern").slice(0, 3).forEach((factor) => items.push(language === "hi" ? `${localizeKootName(factor, language, "")} में सावधानी संकेत है।` : `${localizeKootName(factor, language, "")} needs review.`));
+  if (manglikOk === false) items.push(language === "hi" ? "मांगलिक स्तर अलग हैं; शांतिपूर्वक पूर्ण कुंडली समीक्षा करें।" : language === "hinglish" ? "Manglik levels different hain; calmly full kundli review karein." : "Manglik levels differ; review the full chart calmly.");
   items.push(language === "hi" ? "कुंडली मिलान मार्गदर्शन है, विवाह परिणाम की गारंटी नहीं।" : language === "hinglish" ? "Kundli matching guidance hai, marriage outcome ki guarantee nahi." : "Kundli matching is guidance, not a guarantee of marriage outcome.");
   return items;
 }
@@ -655,7 +683,8 @@ function basePracticalSteps(language: "en" | "hi" | "hinglish") {
 }
 
 function factorScore(factors: DisplayFactor[], key: string) {
-  return factors.find((factor) => factor.kootKey === key)?.score ?? 0;
+  const factor = factors.find((factor) => factor.kootKey === key);
+  return factor && factorAvailable(factor) ? factor.score : null;
 }
 
 function localizeBasisValue(key: string, value: string | number | undefined, language: "en" | "hi" | "hinglish", fallback: string) {

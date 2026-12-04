@@ -158,7 +158,8 @@ export async function assembleAutomaticPaidReport(input:{
       const other=asBirth(checked.extra.partner,l),otherChart=await provider.getBirthChart(other) as BirthChartData;
       if(otherChart.calculationMeta?.provider!=="own_engine"||otherChart.planetPositions.length!==9)throw new Error("REPORT_PARTNER_CHART_INVALID");
       const match=buildPremiumCompatibilityReport(birth,other,chart,otherChart,l,"private-paid-report");
-      if(match.gunaMilan.ashtakoot.length!==8||match.gunaMilan.ashtakoot.some(f=>f.available===false))throw new Error("REPORT_MATCH_FACTORS_INCOMPLETE");
+      if(!match.gunaMilan.available||typeof match.gunaMilan.totalScore!=="number"||!Number.isFinite(match.gunaMilan.totalScore)||match.gunaMilan.ashtakoot.length!==8||match.gunaMilan.ashtakoot.some(f=>f.available!==true||typeof f.score!=="number"||!Number.isFinite(f.score)))throw new Error("REPORT_MATCH_FACTORS_INCOMPLETE");
+      if(!match.manglikComparison.available)throw new Error("REPORT_MATCH_MANGLIK_INCOMPLETE");
       section("partner",["Second person's birth chart","दूसरे व्यक्ति की जन्म कुंडली","Second person ki birth chart"],{name:other.name,birth:otherChart.birthDetails,moon:otherChart.avakhada,positions:otherChart.planetPositions.map(compactPlanet),houses:otherChart.charts.lagna,primaryHouses:chart.charts.lagna});
       // The paid intake specifies Person 1 and Person 2. Preserve the matching engine's slot order.
       const orderedFactors=match.gunaMilan.ashtakoot.map(factor=>{
@@ -177,7 +178,10 @@ export async function assembleAutomaticPaidReport(input:{
         }
         return factor;
       });
-      section("guna",["Ashtakoot / 36-point Guna Milan","अष्टकूट / 36 गुण मिलान","Ashtakoot / 36-point Guna Milan"],{...match.gunaMilan,ashtakoot:orderedFactors},["Traditional compatibility scoring is not a prediction of marriage success."]);
+      // Completeness is required above. Preserve the established paid-content
+      // shape so complete reports retain their existing content/QC bindings.
+      const {totalScore,maxScore,percentage,verdict}=match.gunaMilan;
+      section("guna",["Ashtakoot / 36-point Guna Milan","अष्टकूट / 36 गुण मिलान","Ashtakoot / 36-point Guna Milan"],{totalScore,maxScore,percentage,verdict,ashtakoot:orderedFactors},["Traditional compatibility scoring is not a prediction of marriage success."]);
       const asksForScore=/score|points|how many|total|kitne|कितने|अंक|कुल|स्कोर/i.test(question);
       if(asksForScore&&/\bgunas?\b|\bgunn?\b|ashtak(?:oot|ut)|गुण|अष्टकूट/i.test(question)){
         const {totalScore,maxScore}=match.gunaMilan;
@@ -189,7 +193,8 @@ export async function assembleAutomaticPaidReport(input:{
           `In dono janm kundliyon ke aath kooton ka yog ${score} hai. Ashtakoot taalika mein har koot ke mile ank jodkar yog jaanch sakte hain. Yeh paramparik milan hai. Rishte ka faisla lene se pehle apni priority par aapas mein baat karein.`
         ]);
       }
-      section("match-dosha",["Manglik, Nadi and Bhakoot context","मांगलिक, नाड़ी और भकूट संदर्भ","Manglik, Nadi aur Bhakoot context"],match.doshaAnalysis);
+      const boundFactorDosha=({present,severity,summary,remedies}:typeof match.doshaAnalysis.nadiDosh)=>({present,severity,summary,remedies});
+      section("match-dosha",["Manglik, Nadi and Bhakoot context","मांगलिक, नाड़ी और भकूट संदर्भ","Manglik, Nadi aur Bhakoot context"],{...match.doshaAnalysis,nadiDosh:boundFactorDosha(match.doshaAnalysis.nadiDosh),bhakootDosh:boundFactorDosha(match.doshaAnalysis.bhakootDosh)});
       section("compatibility-guidance",["Relationship discussion guide","संबंध संवाद मार्गदर्शिका","Relationship discussion guide"],{moon:match.moonCompatibility,nakshatra:match.nakshatraCompatibility,practicalGuidance:match.practicalGuidance,limitations:match.limitationNotes});
       break;}
     case "career-report":

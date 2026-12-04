@@ -12,6 +12,19 @@ async function menu(page:Page, name="Choose your language"){
   return page.getByRole("dialog",{name,exact:true});
 }
 
+async function drainRouteHandlers(handlers:Promise<void>[]){
+ const failures:unknown[]=[];
+ let drained=0;
+ while(drained<handlers.length){
+  const batch=handlers.slice(drained);
+  drained=handlers.length;
+  // Keep completed/rejected callbacks and include callbacks added while draining.
+  const results=await Promise.allSettled(batch);
+  for(const result of results) if(result.status==="rejected") failures.push(result.reason);
+ }
+ if(failures.length) throw new AggregateError(failures,"Delayed refresh route handler failed");
+}
+
 test.describe("Tamil browser locale",()=>{
  test.use({locale:"ta-IN"});
  test("Tamil regional preview is rendered in the actual header and home, with manual Arabic override",async({page,context})=>{
@@ -180,13 +193,15 @@ test("core public copy switches immediately while its server refresh is delayed"
  let release!:()=>void;
  const gate=new Promise<void>(resolve=>{release=resolve;});
  let refreshes=0;
+ const routeHandlers:Promise<void>[]=[];
  const pendingRequests=new Set<Request>();
  const bufferedResponses:Array<{path:string;locale:string|undefined;cookieSource:"request-header"|"browser-cookie-jar-snapshot"}>=[];
  const onRequestTerminal=(request:Request)=>{pendingRequests.delete(request);};
  page.on("requestfinished",onRequestTerminal);
  page.on("requestfailed",onRequestTerminal);
  try{
-  await page.route("**/*_rsc*",async route=>{
+  await page.route("**/*_rsc*",route=>{
+   const handler=(async()=>{
    const request=route.request();
    // Hold real refresh/navigation responses, without holding unrelated prefetches.
    if(request.headers()["next-router-prefetch"]){await route.continue();return;}
@@ -212,6 +227,10 @@ test("core public copy switches immediately while its server refresh is delayed"
     await gate;
     await route.fulfill({response,body});
    }finally{await response.dispose();}
+   })();
+   // Register synchronously, before this route callback yields to Playwright.
+   routeHandlers.push(handler);
+   return handler;
   });
   try{
    const english=await menu(page);
@@ -239,11 +258,17 @@ test("core public copy switches immediately while its server refresh is delayed"
     hindi:bufferedResponses.some(response=>response.path==="/hi"&&response.locale==="hi"),
     english:bufferedResponses.some(response=>response.path==="/"&&response.locale==="en"),
    })).toEqual({hinglish:true,hindi:true,english:true});
-  }finally{release();}
-  // Drain real fulfillment callbacks, then accept either completion or cancellation
+  }finally{
+   release();
+   // In Playwright 1.54.1, unrouteAll clears the handler list before waiting.
+   // A completing callback can then remove server interception for other routes.
+   // Finish all callbacks while routing is installed; never suppress their errors.
+   try{await drainRouteHandlers(routeHandlers);}
+   finally{await page.unrouteAll({behavior:"wait"});}
+  }
+  // After real fulfillment callbacks finish, accept either completion or cancellation
   // of each browser request before checking the final choice. Reloading earlier can
   // conceal (or trigger) a hard navigation to a stale locale.
-  await page.unrouteAll({behavior:"wait"});
   await expect.poll(()=>pendingRequests.size).toBe(0);
   await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   await expect(page).toHaveURL(new URL("/",baseURL??"http://127.0.0.1:3000").href);

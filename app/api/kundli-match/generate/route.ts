@@ -30,6 +30,9 @@ export async function POST(request: NextRequest) {
         provider.getBirthChart(groom) as Promise<BirthChartData>
       ]);
       const report = buildPremiumCompatibilityReport(bride, groom, brideChart, groomChart, language, cacheKey);
+      // Do not replace explicit unavailable results with a generated diagnosis
+      // or the complete-report fallback when required chart evidence is absent.
+      if (!report.gunaMilan.available || !report.manglikComparison.available) return report;
       const prompt = buildKundliMatchPrompt(report, language);
       const aiSummary = await completeAstrologyPrompt(prompt.system, prompt.user, matchFallback(language));
       return { ...report, aiSummary };
