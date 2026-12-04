@@ -1,4 +1,5 @@
 import { karanaFromElongation, tithis, yogas } from "@/lib/astrology/own-engine/panchang-lunar";
+import { RevealDetailsFragment } from "@/components/reveal-details-fragment";
 
 export type PanchangCycle = "tithi" | "yoga" | "karana";
 
@@ -53,7 +54,7 @@ function CycleTable({ cycle, title, description, columns, rows }: {
         {columns.map(column => <th key={column} scope="col" className="border-b border-[#ddc7a9] p-2">{column}</th>)}
       </tr></thead>
       <tbody>{rows.map(row => (
-        <tr key={row.name} id={panchangCycleAnchor(cycle, row.name)} className="scroll-mt-24 border-b border-[#eee2d3] target:bg-amber-100">
+        <tr key={row.name} id={panchangCycleAnchor(cycle, row.name)} tabIndex={-1} className="scroll-mt-24 border-b border-[#eee2d3] target:bg-amber-100">
           <th scope="row" className="p-2 font-medium">{row.name}</th>
           {row.cells.map((cell, index) => <td key={columns[index + 1]} className="p-2 tabular-nums">{cell}</td>)}
         </tr>
@@ -64,6 +65,7 @@ function CycleTable({ cycle, title, description, columns, rows }: {
 
 export function PanchangCycleReference() {
   return <section lang="en" dir="ltr" aria-labelledby="panchang-cycle-guide" className="mt-8 rounded-3xl border border-[#ddc7a9] bg-white/70 p-5 md:p-8">
+    <RevealDetailsFragment idPrefix="panchang-" />
     <h2 id="panchang-cycle-guide" className="font-cinzel text-2xl font-bold">Reading the lunar cycles</h2>
     <p className="mt-3 max-w-3xl leading-7 text-[#525866]">
       Select a Tithi, Yoga or Karana in the Lunar Details card to find its position in the cycle.

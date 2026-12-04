@@ -173,6 +173,57 @@ test("Hinglish public copy appears across homepage, Kundli and reports in previe
  await expect(page.getByText("Teen reports tak compare karein",{exact:true})).toBeVisible();
 });
 
+test("core public copy switches immediately while its server refresh is delayed",async({page,context,baseURL})=>{
+ await context.addCookies([{name:"naksharix-language",value:"en",url:baseURL??"http://127.0.0.1:3000"}]);
+ await page.goto("/");
+ await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
+ let release!:()=>void;
+ const gate=new Promise<void>(resolve=>{release=resolve;});
+ let refreshes=0;
+ await page.route("**/*_rsc*",async route=>{
+  refreshes++;
+  await gate;
+  await route.continue().catch(()=>{/* superseded refresh is canceled */});
+ });
+ try{
+  const english=await menu(page);
+  await english.getByRole("searchbox",{name:"Search languages"}).fill("Hinglish");
+  await english.locator('[data-language-option="hinglish"]').click();
+  await expect.poll(()=>refreshes).toBeGreaterThan(0);
+  await expect(page.locator("#nx-a-services")).toHaveText("Hamari mukhya services");
+  await expect(page.locator("html")).toHaveAttribute("lang","hi-Latn");
+  const hinglishTrigger=page.locator("[data-language-trigger]").filter({visible:true}).first();
+  await hinglishTrigger.click();
+  const hinglish=page.getByRole("dialog");
+  await hinglish.getByRole("searchbox",{name:"Search languages"}).fill("Hindi");
+  await hinglish.locator('[data-language-option="hi"]').click();
+  await expect(page.locator("#nx-a-services")).toHaveText("हमारी प्रमुख सेवाएँ");
+  await expect(page.locator("html")).toHaveAttribute("lang","hi");
+  const hindi=await menu(page,"भाषा");
+  await hindi.getByRole("searchbox",{name:"Search languages"}).fill("English");
+  await hindi.locator('[data-language-option="en"]').click();
+  await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
+  await expect(page.locator("html")).toHaveAttribute("lang","en");
+ }finally{release();}
+ await page.reload();
+ await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
+});
+
+test("regional shop preview keeps searchable planned products unavailable for purchase",async({page,context,baseURL})=>{
+ await context.addCookies([{name:"naksharix-preview-language",value:"ar",url:baseURL??"http://127.0.0.1:3000"}]);
+ await page.goto("/shop");
+ await expect(page.locator("[data-shop-ready]")).toHaveAttribute("data-shop-ready","true");
+ const search=page.getByPlaceholder("البحث عن المنتجات...");
+ await expect(search).toBeEnabled();
+ await expect(page.getByText(/Draft translation preview:/)).toContainText("العربية");
+ await search.fill("Rose Quartz Bracelet");
+ const planned=page.getByTestId("compact-shop-grid").locator('article[data-product-id="nx-exp-rose-quartz-bracelet"]');
+ await expect(planned).toBeVisible();
+ // The planned card exposes only its save button, with no purchase control.
+ await expect(planned.getByRole("button")).toHaveCount(1);
+ await expect(planned.getByRole("link").last()).toHaveAttribute("href","/shop/nx-rose-quartz-bracelet");
+});
+
 test("Spanish AI Astro preview uses actual authored interface and prompts",async({page,context})=>{
  const url=process.env.PLAYWRIGHT_BASE_URL??"http://127.0.0.1:3000";
  await context.addCookies([{name:"naksharix-preview-language",value:"es",url}]);
@@ -240,4 +291,79 @@ test.describe("Bengali browser search", () => {
     await page.goto("/search?" + new URLSearchParams({ q: "মিথুনরাশি" }));
     await expect(page.locator("[data-search-results] a").first()).toHaveAttribute("href", "/horoscope/gemini");
   });
+});
+
+test("a source Tithi name opens and focuses its exact Panchang row", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "naksharix-preview-language", value: "es", url: baseURL! }]);
+  await page.goto("/search?" + new URLSearchParams({ q: "Amavasha" }));
+  const result = page.locator('[data-search-results] a[href="/panchang#panchang-tithi-amavasya"]');
+  await expect(result.locator('[lang="es"]')).toHaveText("Amavasha");
+  await expect(result).toContainText("348°–360°");
+  await result.click();
+  const row = page.locator("#panchang-tithi-amavasya");
+  await expect(row).toBeVisible();
+  await expect(row).toBeFocused();
+  await expect(row).toBeInViewport();
+  await expect(row).toContainText("348°–360°");
+  await expect(row.locator("xpath=ancestor::details")).toHaveAttribute("open", "");
+});
+
+test("every qualified source title resolves through the compiled preview", async ({}, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium-desktop", "The HTTP response is shared by all browser engines");
+  test.setTimeout(240_000);
+  const base = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3011";
+  const { stdout } = await promisify(execFile)(process.execPath, ["scripts/seo/qa_source_title_http.mjs", base],
+    { timeout: 230_000 });
+  console.log(stdout.trim());
+  const aliases = await promisify(execFile)(process.execPath, ["scripts/seo/qa_redirect_source_http.mjs", base],
+    { timeout: 60_000 });
+  console.log(aliases.stdout.trim());
+});
+
+test("a Spanish Tarot alias opens the same Spanish card interpretation", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "naksharix-preview-language", value: "es", url: baseURL! }]);
+  await page.goto("/search?" + new URLSearchParams({ q: "tarot El Hierofante reversed" }));
+  const result = page.locator('[data-search-results] a[href="/tarot#tarot-card-the-hierophant"]');
+  await expect(result).toHaveAttribute("lang", "es");
+  await expect(result.locator('p[lang="es"]')).toHaveText("El Hierofante");
+  const summary = await result.locator("h3").innerText();
+  const searchText = await result.innerText();
+  await result.click();
+  const card = page.locator("#tarot-card-the-hierophant");
+  await expect(card).toBeFocused();
+  await expect(card).toBeInViewport();
+  await expect(card.locator("xpath=ancestor::details/summary")).toHaveText(summary);
+  const reversed = await card.locator("dd").last().innerText();
+  expect(searchText).toContain(reversed);
+});
+
+test("a French Tarot source title respects the saved Hindi reading language", async ({ page, context, baseURL }) => {
+  await context.addCookies([
+    { name: "naksharix-language", value: "hi", url: baseURL! },
+    { name: "naksharix-preview-language", value: "fr", url: baseURL! },
+  ]);
+  await page.goto("/search?" + new URLSearchParams({ q: "tarot L'Amoureux reversed" }));
+  const result = page.locator('[data-search-results] a[href="/tarot#tarot-card-the-lovers"]');
+  await expect(result).toHaveAttribute("lang", "hi");
+  await expect(result.locator('p[lang="fr"]')).toHaveText("L'Amoureux");
+  const summary = await result.locator("h3").innerText();
+  const searchText = await result.innerText();
+  await result.click();
+  const card = page.locator("#tarot-card-the-lovers");
+  await expect(card).toBeFocused();
+  await expect(card).toBeInViewport();
+  await expect(card.locator("xpath=ancestor::details/summary")).toHaveText(summary);
+  expect(searchText).toContain(await card.locator("dd").last().innerText());
+  expect((await context.cookies()).find(cookie => cookie.name === "naksharix-language")?.value).toBe("hi");
+});
+
+test("a source lunar-node name selects its explanation without inferring a prediction", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "naksharix-preview-language", value: "fr", url: baseURL! }]);
+  await page.goto("/search?" + new URLSearchParams({ q: "Râhu" }));
+  const result = page.locator('[data-search-results] a[href="/transits#lunar-node-rahu"]');
+  await expect(result.locator('[lang="fr"]')).toHaveText("Râhu");
+  await result.click();
+  const reference = page.locator("#lunar-node-rahu");
+  await expect(reference).toBeVisible();
+  await expect(reference).toContainText("ascending");
 });

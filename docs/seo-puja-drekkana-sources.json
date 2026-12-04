@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-04",
+  "scope": "18 literal Puja titles and 2 literal Drekkana titles, exact educational lookup only",
+  "counts": {
+    "pujaTitles": 18,
+    "drekkanaTitles": 2,
+    "total": 20,
+    "locales": 17
+  },
+  "rights": {
+    "titleData": "Wikidata structured data, CC0-1.0; only literal public titles are redistributed.",
+    "editorialText": "Original concise English paraphrases; primary source PDFs/pages are linked, not bundled in the public app.",
+    "privacy": "No private search query, personal corpus observation or customer record is included."
+  },
+  "admission": "The label equals the same entity's same-language article title in the exact pinned revision. Separate primary-source review establishes the topic and content scope.",
+  "limits": [
+    "Non-core title lookup remains preview-gated. English answer language is explicit.",
+    "Kali Puja is not mapped to a Delhi Diwali date; no particular regional date is supplied.",
+    "Rudrabhishek descriptions do not activate booking or lift noindex gates.",
+    "Drekkana describes a named own/fifth/ninth convention. Broad decan terms are not aliases.",
+    "Personalized Varga public output remains disabled in the existing engine.",
+    "Public source identity is not a claim of native review, indexation, ranking or a corpus usage-stage change.",
+    "Janmashtami and Holi conflicting raw aliases are independently adjudicated in the separate festival provenance manifest."
+  ],
+  "primarySourceReview": [
+    {
+      "topic": "puja:kali-puja",
+      "supports": "Ministry of Tourism: Kali worship, autumn Amavasya, West Bengal context and described festival practices.",
+      "source": "kali-incredibleindia",
+      "datePolicy": "The source's old 2024 event date is not reused."
+    },
+    {
+      "topic": "puja:rudrabhishek",
+      "supports": "TTD's actual 1 March 2022 Dhyanaramam ceremony and TTD's 2015 book pp30–31: ritual bathing and Rudram/Chamakam recitation in Shiva worship.",
+      "sources": [
+        "rudrabhishekam-ttd",
+        "sanctorum-ttd-2015"
+      ],
+      "datePolicy": "Historical example only, not a future service schedule."
+    },
+    {
+      "topic": "varga:d3",
+      "supports": "Brihat Jataka I.11–12, Aiyar1905 printed pp9–10/PDF53–54; sign itself, fifth, ninth; explicit alternate school; Leo example.",
+      "source": "brihat-jataka-1905",
+      "inspection": "PDF53 visually inspected, PDF54 text inspected; no predictive claim imported."
+    },
+    {
+      "topic": "varga:d3",
+      "supports": "Dehkhoda entry دریکان points to دریگان; that entry quotes Biruni's Indian own/fifth/ninth rule and distinction from other faces.",
+      "sources": [
+        "dehkhoda-drekan",
+        "dehkhoda-darigan"
+      ],
+      "admission": "Persian label selects an English Indian-method explanation only, inside preview gate."
+    },
+    {
+      "topic": "varga:d3",
+      "supports": "Primary text of William Lilly, Christian Astrology I.XVIII, p103: first ten degrees of Taurus assigned to Mercury as a face. The Indian first Drekkana uses Taurus's own ruler Venus. This corroborates non-equivalence of methods.",
+      "source": "lilly-essential-dignities",
+      "claimType": "Explicit comparison of the two source conventions."
+    }
+  ],
+  "sources": [
+    {
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q3349216.json?revision=2498957955",
+      "status": 200,
+      "sha256": "5a8b458fdecc266f6d638bb2e656044fa485758282315a1fd33a5430ff74ba7a",
+      "bytes": 14262,
+      "retrievedAt": "2026-12-04T03:28:57.967400+00:00",
+      "license": "CC0-1.0"
+    },
+    {
+      "entity": "Q138545175",
+      "revision": 2526542974,
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q138545175.json?revision=2526542974",
+      "status": 200,
+      "sha256": "9cb103f567643499fe2acd9a0e751340a2e8da0de69324ebbea39ce3bc67602b",
+      "bytes": 1145,
+      "retrievedAt": "2026-12-04T03:28:41.869612+00:00",
+      "license": "CC0-1.0"
+    },
+    {
+      "entity": "Q17002353",
+      "revision": 2538452572,
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q17002353.json?revision=2538452572",
+      "status": 200,
+      "sha256": "7ff8554c432a80b3d0e6bf0fbd235ca6d3d4133da2e0325d8e690fc894f974db",
+      "bytes": 1293,
+      "retrievedAt": "2026-12-04T03:28:41.870795+00:00",
+      "license": "CC0-1.0"
+    }
+  ],
+  "primaryReceipts": [
+    {
+      "name": "kali-incredibleindia",
+      "url": "https://www.incredibleindia.gov.in/en/festivals-and-events/kali-puja",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 530167,
+      "sha256": "0f4ab5fe6b64237d0b2032db763607ad140a20442b06b784424184ca31dede9f",
+      "retrievedAt": "2026-12-04T03:37:32.528571+00:00"
+    },
+    {
+      "name": "rudrabhishekam-ttd",
+      "url": "https://news.tirumala.org/mahaanyasa-purvaka-ekadasa-rudrabhishekam-held-at-dhyanaramam/",
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 96801,
+      "sha256": "51989df1ba88848689d6e125530a687d72373a0d485c1a5c698a959305293adf",
+      "retrievedAt": "2026-12-04T03:37:35.527059+00:00"
+    },
+    {
+      "name": "brihat-jataka-1905",
+      "url": "https://www.wilbourhall.org/pdfs/brihatjataka00varaiala.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 25869114,
+      "sha256": "12456f57a6f3cbfa25b966b6c708052b55821b6a6d644a2790236c6a5c889d7a",
+      "retrievedAt": "2026-12-04T03:37:47.966682+00:00"
+    },
+    {
+      "name": "dehkhoda-darigan",
+      "url": "https://vajehyab.com/dehkhoda/%D8%AF%D8%B1%DB%8C%DA%AF%D8%A7%D9%86",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 27108,
+      "sha256": "02ab3f0db8de65880146b964e2c0d7748e6d7b58158701ff338ff2c9b65306e8",
+      "retrievedAt": "2026-12-04T03:37:30.592280+00:00"
+    },
+    {
+      "name": "dehkhoda-drekan",
+      "url": "https://vajehyab.com/dehkhoda/%D8%AF%D8%B1%DB%8C%DA%A9%D8%A7%D9%86",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 21820,
+      "sha256": "3ec3478986a8c61cdcde91e207db3d96b33df781abb19180c9c278724d5b825c",
+      "retrievedAt": "2026-12-04T03:37:30.468895+00:00"
+    },
+    {
+      "name": "sanctorum-ttd-2015",
+      "url": "https://ebooks.tirumala.org/downloads/sanctorum_of_lord_venkateswara.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 5800837,
+      "sha256": "87e04d6a708296220b64a156b2439e8f51f2f2af253236ec55a23697ac262efb",
+      "retrievedAt": "2026-12-04T03:40:35.446199+00:00"
+    },
+    {
+      "name": "lilly-essential-dignities",
+      "url": "https://www.renaissanceastrology.com/essentialdignities.html",
+      "status": 200,
+      "contentType": "text/html",
+      "bytes": 12815,
+      "sha256": "1c6ddcded12ece5af0005b88ddc3f5625a2a0e2dcda3e360677bc241d3c7020e",
+      "retrievedAt": "2026-12-04T03:44:01.303104+00:00"
+    },
+    {
+      "name": "janmashtami-kerala-english",
+      "url": "https://www.keralatourism.org/1000festivals/assets/uploads/pdf/1507716309-0.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytes": 942862,
+      "sha256": "ceb55a174b77c6b4e7d99cca42d5482c6d32c145e518406ce271a48904b27a28",
+      "retrievedAt": "2026-12-04T03:44:01.477688+00:00"
+    },
+    {
+      "name": "holi-incredibleindia",
+      "url": "https://www.incredibleindia.gov.in/en/festivals-and-events/holi",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 481270,
+      "sha256": "94f1075b856d1210b6a720a2d68e1888e16acd3736006ec7f8b8c84a748a9567",
+      "retrievedAt": "2026-12-04T03:44:00.182903+00:00"
+    }
+  ],
+  "bindings": [
+    {
+      "locale": "as",
+      "sourceTitle": "কালী-পূজা",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "কালী-পূজা",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "bn",
+      "sourceTitle": "কালীপূজা",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "কালীপূজা",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "fa",
+      "sourceTitle": "کالی پوجا",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "کالی پوجا",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "fr",
+      "sourceTitle": "Kali Puja",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "Kali Puja",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "hi",
+      "sourceTitle": "काली पूजा",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "काली पूजा",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": false,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "hr",
+      "sourceTitle": "Kali Puja",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "Kali Puja",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "id",
+      "sourceTitle": "Kali Puja",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "Kali Puja",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "it",
+      "sourceTitle": "Kālī Pūjā",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "Kālī Pūjā",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "jv",
+      "sourceTitle": "Kali Puja",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "Kali Puja",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "kn",
+      "sourceTitle": "ಕಾಳಿ ಪೂಜೆ",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "ಕಾಳಿ ಪೂಜೆ",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "ks",
+      "sourceTitle": "کٲلی پوٗزا",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "کٲلی پوٗزا",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "mai",
+      "sourceTitle": "काली पूजा",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "काली पूजा",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "or",
+      "sourceTitle": "କାଳୀ ପୂଜା",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "କାଳୀ ପୂଜା",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "pa",
+      "sourceTitle": "ਕਾਲੀ ਪੂਜਾ",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "ਕਾਲੀ ਪੂਜਾ",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "ta",
+      "sourceTitle": "காளி பூஜை",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "காளி பூஜை",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "uk",
+      "sourceTitle": "Калі-Пуджа",
+      "topic": "puja:kali-puja",
+      "entity": "Q3349216",
+      "revision": 2498957955,
+      "articleTitle": "Калі-Пуджа",
+      "target": "/puja-calendar#puja-kali-puja",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "as",
+      "sourceTitle": "ৰুদ্ৰাভিষেক",
+      "topic": "puja:rudrabhishek",
+      "entity": "Q138545175",
+      "revision": 2526542974,
+      "articleTitle": "ৰুদ্ৰাভিষেক",
+      "target": "/puja-calendar#puja-rudrabhishek",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "en",
+      "sourceTitle": "Rudrabhisheka",
+      "topic": "puja:rudrabhishek",
+      "entity": "Q138545175",
+      "revision": 2526542974,
+      "articleTitle": "Rudrabhisheka",
+      "target": "/puja-calendar#puja-rudrabhishek",
+      "answerLocale": "en",
+      "adapter": "pujaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": false,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "en",
+      "sourceTitle": "Drekkana",
+      "topic": "varga:d3",
+      "entity": "Q17002353",
+      "revision": 2538452572,
+      "articleTitle": "Drekkana",
+      "target": "/learn#drekkana-d3",
+      "answerLocale": "en",
+      "adapter": "drekkanaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": false,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    },
+    {
+      "locale": "fa",
+      "sourceTitle": "دریکان",
+      "topic": "varga:d3",
+      "entity": "Q17002353",
+      "revision": 2538452572,
+      "articleTitle": "دریکان",
+      "target": "/learn#drekkana-d3",
+      "answerLocale": "en",
+      "adapter": "drekkanaSourceAnswers",
+      "match": "exact_normalized_title",
+      "requiresLocalePreview": true,
+      "limits": "Educational identity/method only; no event-date substitution, service activation or personalized chart output."
+    }
+  ]
+}

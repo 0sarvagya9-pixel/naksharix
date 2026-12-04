@@ -4,7 +4,8 @@ import Link from "next/link";
 import {ResilientShopPhoto} from "@/components/shop/resilient-shop-photo";
 import {Search,Heart,SlidersHorizontal,ShoppingBag} from "lucide-react";
 import {AddToCartButton} from "@/components/shop/quote-cart-controls";
-import { createPublicCopy, translateDisplayRecord } from "@/lib/localization/public-copy";
+import { usePublicCopy } from "@/components/localized-public-copy";
+import { translateDisplayRecord } from "@/lib/localization/public-copy-formatter";
 import {useLanguage} from "@/components/language-provider";
 import {purposeLabel,storefrontCopy} from "@/lib/shop/storefront-copy";
 import {categoryLabel,shopCategories,isPublicShopProduct,isOrderableShopProduct,type ShopProduct} from "@/lib/manual-catalogue";
@@ -12,7 +13,7 @@ const SAVED_KEY="naksharix-shop-saved-v1",PAGE_SIZE=24;
 const money=(paise:number)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(paise/100);
 export function ShopComingSoonContent({initialProducts}:{initialProducts:ShopProduct[]}){
  const { locale, preview, previewEnabled } = useLanguage();
- const { tx } = useMemo(() => createPublicCopy(locale, preview, previewEnabled), [locale, preview, previewEnabled]);
+ const { tx } = usePublicCopy();
  const draftDisplay = Boolean(previewEnabled && preview);
  const labels = draftDisplay ? translateDisplayRecord(shopLabels("en"), tx) : shopLabels(locale);
  const label = draftDisplay ? translateDisplayRecord(storefrontCopy.en, tx) : storefrontCopy[locale];

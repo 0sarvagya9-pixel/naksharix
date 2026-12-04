@@ -171,6 +171,8 @@ jobs:
           node scripts/qa-preview-ui-dictionary.mjs
           node scripts/qa-scoped-ui-review-runtime.mjs
           node scripts/qa-p0-localization.mjs
+      - name: Verify source-backed reference answers and renderer preservation
+        run: npm run qa:public-search
       - name: Verify source-backed multilingual SEO inventory
         run: |
           python3 scripts/seo/qa_keyword_inventory.py

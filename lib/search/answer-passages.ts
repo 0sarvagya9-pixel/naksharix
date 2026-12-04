@@ -4,6 +4,8 @@ import { indexableKundliGuideLanguages, kundliEducation, kundliGuidePath } from 
 import { seasonalCopy } from "@/lib/seo-seasonal-copy";
 import { seasonalPaths } from "@/lib/seo-seasonal";
 import { panchangQuestions } from "@/lib/astrology/panchang-questions";
+import { yogaReference } from "@/lib/astrology/yoga-reference";
+import { ashtakootaReference } from "@/lib/matching/ashtakoota-reference";
 import { kumbhScheduleAnswers } from "./kumbh-schedule";
 import { answerAnchor } from "./answer-anchor";
 import { normalizeSearchTerm } from "./public-search";
@@ -44,6 +46,12 @@ function collectPassages() {
   }
   for (const { heading, answer } of panchangQuestions) {
     record("/panchang", "en", heading, answer, "app/panchang/page.tsx");
+  }
+  for (const { heading, answer } of yogaReference) {
+    record("/free-calculators/yoga-calculator", "en", heading, answer, "lib/astrology/yoga-reference.ts");
+  }
+  for (const { heading, answer } of ashtakootaReference) {
+    record("/kundli-matching", "en", heading, answer, "lib/matching/ashtakoota-reference.ts");
   }
   return passages;
 }

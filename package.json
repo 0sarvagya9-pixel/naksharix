@@ -111,7 +111,7 @@
     "qa:authjs-login-quota": "node scripts/qa-authjs-login-quota.mjs",
     "qa:dual-session-logout": "node scripts/qa-dual-session-logout.mjs",
     "qa:registration-json-contract": "node scripts/qa-registration-json-contract.mjs",
-    "qa:public-search": "node scripts/qa-public-search.mjs && node scripts/qa-tarot-card-search.mjs",
+    "qa:public-search": "node scripts/qa-public-search.mjs && node scripts/qa-tarot-card-search.mjs && node scripts/qa-source-title-search.mjs && node scripts/qa-puja-drekkana-search.mjs && node scripts/qa-redirect-source-search.mjs && node scripts/qa-astro-wave-raster.mjs",
     "qa:account-workspace": "node scripts/qa-account-workspace.mjs",
     "qa:diagnostic-email-locales": "node scripts/qa-diagnostic-email-locales.mjs",
     "qa:business-billing-contract": "node scripts/qa-business-billing-contract.mjs",

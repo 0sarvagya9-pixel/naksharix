@@ -14,6 +14,16 @@ import { resolveCoreLanguagePreview } from "@/lib/localization/preview";
 import { languagePreviewEnabled } from "@/lib/localization/preview-availability";
 import { moonPhaseAnswers } from "@/lib/search/moon-phase-answers";
 import { tarotCardAnswers } from "@/lib/search/tarot-card-answers";
+import { tarotSourceAnswers } from "@/lib/search/tarot-source-answers";
+import { festivalSourceAnswers } from "@/lib/search/festival-source-answers";
+import { tithiSourceAnswers } from "@/lib/search/tithi-source-answers";
+import { lunarNodeSourceAnswers } from "@/lib/search/lunar-node-source-answers";
+import { nakshatraSourceAnswers } from "@/lib/search/nakshatra-source-answers";
+import { pujaSourceAnswers } from "@/lib/search/puja-source-answers";
+import { drekkanaSourceAnswers } from "@/lib/search/drekkana-source-answers";
+import { adjudicatedFestivalAnswers } from "@/lib/search/adjudicated-festival-answers";
+import { sourceReferenceAnswers } from "@/lib/search/source-reference-answers";
+import { redirectSourceAnswers } from "@/lib/search/redirect-source-answers";
 import { festivalAnswers } from "@/lib/search/festival-answers";
 import { zodiacSearchPath } from "@/lib/search/zodiac-lookup";
 import { translatedSearchPreview } from "@/lib/search/preview-answers";
@@ -42,9 +52,18 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     enabled: previewEnabled, dedicated: false, hasPreference, suggested,
     savedPreview: cookieStore.get("naksharix-preview-language")?.value,
   });
-  const searchLanguage = preview?.code ?? suggested;
+  const searchLanguage = previewEnabled ? preview?.code ?? suggested : locale;
   const localAnswers = [...tarotCardAnswers(query, locale, preview?.code), ...searchAnswerPassages(query), ...matchingInputAnswers(query, locale),
-    ...moonPhaseAnswers(query, searchLanguage, previewEnabled), ...festivalAnswers(query, searchLanguage, previewEnabled)];
+    ...moonPhaseAnswers(query, searchLanguage, previewEnabled), ...festivalAnswers(query, searchLanguage, previewEnabled),
+    ...tarotSourceAnswers(query, searchLanguage, previewEnabled, locale, preview?.code), ...festivalSourceAnswers(query, searchLanguage, previewEnabled),
+    ...sourceReferenceAnswers(tithiSourceAnswers, query, searchLanguage, previewEnabled),
+    ...sourceReferenceAnswers(lunarNodeSourceAnswers, query, searchLanguage, previewEnabled),
+    ...sourceReferenceAnswers(nakshatraSourceAnswers, query, searchLanguage, previewEnabled),
+    ...sourceReferenceAnswers(pujaSourceAnswers, query, searchLanguage, previewEnabled),
+    ...sourceReferenceAnswers(drekkanaSourceAnswers, query, searchLanguage, previewEnabled),
+    ...adjudicatedFestivalAnswers(query, searchLanguage, previewEnabled),
+    ...redirectSourceAnswers(query, searchLanguage, previewEnabled, locale, preview?.code)]
+    .filter((answer, index, all) => all.findIndex(other => other.href === answer.href) === index);
   const [catalogue, placements, translated] = query ? await Promise.all([
     getShopCatalogue().catch(() => ({ products: [], storageReady: false })),
     verifiedSearchDocuments(query, locale),
@@ -87,7 +106,10 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           {passages.map(passage => (
             <Link key={passage.href} href={passage.href} lang={passage.locale}>
               <Card className="glass h-full transition hover:border-[#D4AF37]/55">
-                <CardHeader><CardTitle className="font-cinzel">{passage.heading}</CardTitle></CardHeader>
+                <CardHeader><CardTitle className="font-cinzel">{passage.heading}</CardTitle>
+                  {"sourceTitle" in passage && typeof passage.sourceTitle === "string" && "sourceLocale" in passage && typeof passage.sourceLocale === "string"
+                    ? <p lang={passage.sourceLocale} dir="auto" className="text-sm">{passage.sourceTitle}</p> : null}
+                </CardHeader>
                 <CardContent className="text-sm naksh-muted-text">{passage.answer}</CardContent>
               </Card>
             </Link>

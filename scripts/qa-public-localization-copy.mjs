@@ -57,7 +57,8 @@ else{
  assert.equal(reviewed.sourceFileSha256,crypto.createHash("sha256").update(fs.readFileSync("lib/localization/public-copy.json")).digest("hex"));
  for(const receipt of reviewed.receipts)assert.match(receipt.receiptSha256,/^[a-f0-9]{64}$/);
 }
-const copyBoundary=read("lib/localization/public-copy.ts");
+const copyBoundary=read("lib/localization/public-copy-formatter.ts");
+assert.ok(read("lib/localization/public-copy.ts").includes('import "server-only"'));
 assert.ok(copyBoundary.includes("activePreview&&Object.hasOwn(reviewedPacks,active)"));
 console.log(JSON.stringify({result:"PUBLIC_REVIEW_STRUCTURE_PASS",reviewedEntries:reviewedCount,releaseAuthorized:false}));
 assert.ok(copyBoundary.includes("const activePreview=previewEnabled?preview:undefined"));

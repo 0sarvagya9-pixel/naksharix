@@ -76,3 +76,42 @@ test("a festival date link opens its month and focuses the observance", async ({
   await expect(heading).toBeFocused();
   await expect(heading).toBeInViewport();
 });
+
+test("named Yoga and Guna factors open the same explanation shown in search", async ({ page }) => {
+  for (const [heading, path] of [["Bhadra Yoga", "/free-calculators/yoga-calculator"], ["Tara in Guna Milan", "/kundli-matching"]]) {
+    await page.goto(`/search?q=${encodeURIComponent(heading)}`);
+    const result = page.locator("[data-search-results] a").first();
+    const href = await result.getAttribute("href");
+    expect(href?.startsWith(path + "#answer-")).toBeTruthy();
+    await expect(result).toContainText(heading === "Bhadra Yoga" ? "Gemini or Virgo" : "1.5 points");
+    await result.click();
+    const target = page.locator(`[id="${href!.split("#")[1]}"]`);
+    await expect(target.getByRole("heading", { name: heading, exact: true })).toBeVisible();
+    await expect(target).toBeInViewport();
+    await expect(target).toContainText(heading === "Bhadra Yoga" ? "not a measurement of intelligence" : "combined maximum of 3");
+  }
+});
+
+test.describe("French browser with the published English fallback", () => {
+  test.use({ locale: "fr-FR" });
+  test("English reference search works while unreleased source names stay gated", async ({ page }) => {
+    test.skip(process.env.GLOBAL_LANGUAGE_PREVIEW === "true", "This case verifies the normal published locale gate");
+    await page.goto("/search?" + new URLSearchParams({ q: "Drekkana" }));
+    expect(await page.evaluate(() => navigator.language)).toBe("fr-FR");
+    await expect(page.locator('[data-search-results] a[href="/learn#drekkana-d3"]')).toBeVisible();
+    await page.goto("/search?" + new URLSearchParams({ q: "Râhu" }));
+    await expect(page.locator('[data-search-results] a[href="/transits#lunar-node-rahu"]')).toHaveCount(0);
+  });
+});
+
+test("Hinglish readers can open English reference names without switching the interface", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "naksharix-language", value: "hinglish", url: baseURL! }]);
+  for (const [query, href] of [["Drekkana", "/learn#drekkana-d3"], ["Dvadashi", "/panchang#panchang-tithi-dwadashi"],
+    ["Rahu", "/transits#lunar-node-rahu"], ["Rudrabhisheka", "/puja-calendar#puja-rudrabhishek"]]) {
+    await page.goto("/search?" + new URLSearchParams({ q: query }));
+    const result = page.locator(`[data-search-results] a[href="${href}"]`);
+    await expect(result).toBeVisible();
+    await expect(result).toHaveAttribute("lang", "en");
+    expect((await context.cookies()).find(cookie => cookie.name === "naksharix-language")?.value).toBe("hinglish");
+  }
+});
