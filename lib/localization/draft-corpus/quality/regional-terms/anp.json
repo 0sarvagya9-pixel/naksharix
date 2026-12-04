@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "locale": "anp",
-  "corpusSha256": "2d91c96fca052ea2501977ab5c16e061bb2b5e76bd4cecefb3d747b445d388d8",
-  "sourceCommit": "9d0f73b5cb00335aba4381b044f59607adc2a08e",
+  "corpusSha256": "f91732a26eff24aa2093f317658b0c8202f41fa63226025b0ca55da35d5972f1",
+  "sourceCommit": "d0a6e98f8d7ef192ad70bccccc07ca8a2cabb3e8",
   "method": "Source-bound lexical candidates, checked against named target-language field records or direct native spellings",
   "nativeReviewPassed": 0,
   "releaseAuthorized": false,
