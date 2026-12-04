@@ -5,6 +5,7 @@ import path from "node:path";
 import Module, {createRequire} from "node:module";
 import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
+import {sourceLoader} from "./qa-browser-module-loader.mjs";
 
 // Behavioral preservation only. The historical implementation is not an
 // independent astrology reference, and this gate never qualifies its rules.
@@ -14,6 +15,7 @@ const SOURCE_PATH = "lib/matching/kundli-matching.ts";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const ts = require("typescript");
+const loadActualSource = sourceLoader();
 const sha256 = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
 const git = args => execFileSync("git", args, {cwd: root, maxBuffer: 2 * 1024 * 1024, timeout: 15_000});
 let historicalBytes;
@@ -36,6 +38,12 @@ function loadMatching(bytes, label) {
   const loaded = new Module(filename);
   loaded.filename = filename;
   loaded.paths = Module._nodeModulePaths(path.dirname(filename));
+  // Load the actual shared contract dependency introduced by the current
+  // implementation; retain the immutable historical oracle and all assertions.
+  const nativeRequire = loaded.require.bind(loaded);
+  loaded.require = request => request === "@/lib/astrology/calculation-contract"
+    ? loadActualSource(path.join(root, "lib/astrology/calculation-contract.ts"))
+    : nativeRequire(request);
   loaded._compile(compiled.outputText, filename);
   assert.equal(typeof loaded.exports.buildPremiumCompatibilityReport, "function");
   return loaded.exports.buildPremiumCompatibilityReport;
