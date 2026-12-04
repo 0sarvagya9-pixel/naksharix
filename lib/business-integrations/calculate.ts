@@ -1,3 +1,4 @@
+import { bindCalculationContract } from "@/lib/astrology/calculation-contract";
 import "server-only";
 import {calculateInternalChart} from "@/lib/astrology/premium-engine/chart";
 import {calculatePremiumPanchang} from "@/lib/astrology/premium-engine/panchang";
@@ -16,7 +17,7 @@ export async function calculateBusinessResult(input:BusinessCalculation,brand:st
  const chart=calculateInternalChart({...asBirth(input.birth,"Subject"),ayanamsa:"lahiri",houseSystem:"whole_sign"});
  if(chart.planets.length!==9||chart.planets.some(p=>typeof p.absoluteLongitude!=="number"||!Number.isFinite(p.absoluteLongitude)))throw Error("CHART_UNAVAILABLE");
  if(input.scope==="chart-pdf")return renderPartnerChartPdf(chart,brand);
- return {ascendant:chart.ascendant,moon:chart.moon,nakshatra:chart.nakshatra,planets:chart.planets,houses:chart.houses,ayanamsa:chart.ayanamsa,calculation:chart.metadata,disclaimer};
+ return bindCalculationContract({ascendant:chart.ascendant,moon:chart.moon,nakshatra:chart.nakshatra,planets:chart.planets,houses:chart.houses,ayanamsa:chart.ayanamsa,calculation:chart.metadata,disclaimer}, "business_api");
  }
  if(input.scope==="matching"){
  if(getActiveAstrologyProviderName()!=="own_engine")throw Error("MATCHING_PROVIDER_UNAVAILABLE");
@@ -28,9 +29,9 @@ export async function calculateBusinessResult(input:BusinessCalculation,brand:st
  const factors=report.gunaMilan.ashtakoot;
  const verifiedFactors=qualifyBusinessMatchingFactors(factors,report.gunaMilan.totalScore);
  if(!verifiedFactors||!validateAshtakootFactors(verifiedFactors).ok)throw Error("MATCHING_INCOMPLETE");
- return {score:report.gunaMilan.totalScore,maximum:36,factors:verifiedFactors.map(f=>({name:f.koot,score:f.score,maximum:f.maxScore})),method:report.matchingMode,disclaimer:disclaimer+" A traditional score must not determine whether two people should marry."};
+ return bindCalculationContract({score:report.gunaMilan.totalScore,maximum:36,factors:verifiedFactors.map(f=>({name:f.koot,score:f.score,maximum:f.maxScore})),method:report.matchingMode,disclaimer:disclaimer+" A traditional score must not determine whether two people should marry."}, "business_api");
  }
  const p=calculatePremiumPanchang({date:input.location.date,latitude:input.location.latitude,longitude:input.location.longitude,timezone:input.location.offsetMinutes/60,place:"Supplied coordinates"});
  const result={date:p.date,timezone:p.timezone,tithi:p.tithi,paksha:p.paksha,nakshatra:p.nakshatra,nakshatraPada:p.nakshatraPada,sunrise:p.sunrise,sunset:p.sunset,moonrise:p.moonrise,moonset:p.moonset,yoga:p.yoga,karana:p.karana,rahuKaal:p.rahuKaal,abhijitMuhurat:p.abhijitMuhurat,calculation:p.metadata,disclaimer};
- return input.scope==="panchang-widget"?{...result,html:renderPanchangWidget({brand,date:p.date,tithi:p.tithi,nakshatra:p.nakshatra,sunrise:p.sunrise,sunset:p.sunset})}:result;
+ return bindCalculationContract(input.scope==="panchang-widget"?{...result,html:renderPanchangWidget({brand,date:p.date,tithi:p.tithi,nakshatra:p.nakshatra,sunrise:p.sunrise,sunset:p.sunset})}:result, "business_api");
 }

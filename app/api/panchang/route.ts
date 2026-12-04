@@ -1,3 +1,4 @@
+import { calculationContractHeaders } from "@/lib/astrology/calculation-contract";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { birthCoordinatesShape } from "@/lib/validations/birth-input";
@@ -38,7 +39,7 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    return ok({ panchang });
+    return ok({ panchang }, { headers: calculationContractHeaders(panchang) });
   } catch (error) {
     return handleApiError(error);
   }

@@ -3,15 +3,16 @@ import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/jwt";
 import { ok, fail, handleApiError, validateJson } from "@/lib/api";
 import { prisma } from "@/lib/db";
-import { birthDetailsSchema } from "@/lib/validations/astrology";
-import { resolveBestKundli } from "@/lib/astrology/providers";
+import { calculateLegacyKundli, legacyKundliSchema } from "@/lib/kundli/legacy-adapter";
+import { AstrologyProviderUnavailableError } from "@/lib/astrology/provider";
+import { calculationContractHeaders } from "@/lib/astrology/calculation-contract";
 import { interpretKundli } from "@/lib/ai/gemini";
 
 export async function POST(request: NextRequest) {
   try {
     const user = await getCurrentUser();
-    const body = await validateJson(request, birthDetailsSchema);
-    const kundli = await resolveBestKundli(body);
+    const body = await validateJson(request, legacyKundliSchema);
+    const kundli = await calculateLegacyKundli(body);
     const interpretation = await interpretKundli({
       name: body.name,
       planetPositions: kundli.planetPositions,
@@ -21,7 +22,7 @@ export async function POST(request: NextRequest) {
       manglik: kundli.manglik
     });
     if (!user) {
-      return ok({ kundli: { ...body, ...kundli, interpretation, saved: false } });
+      return ok({ kundli: { ...body, ...kundli, interpretation, saved: false } }, { headers: calculationContractHeaders(kundli) });
     }
 
     const saved = await prisma.kundli.create({
@@ -46,8 +47,9 @@ export async function POST(request: NextRequest) {
         manglik: kundli.manglik
       }
     });
-    return ok({ kundli: { ...saved, interpretation, saved: true } });
+    return ok({ kundli: { ...saved, interpretation, saved: true } }, { headers: calculationContractHeaders(kundli) });
   } catch (error) {
+    if (error instanceof AstrologyProviderUnavailableError) return fail(error.message, 503);
     return handleApiError(error);
   }
 }

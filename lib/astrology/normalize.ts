@@ -1,3 +1,4 @@
+import { forwardCalculationContract } from "@/lib/astrology/calculation-contract";
 import { normalizeBirthCoordinates } from "@/lib/astrology/birth-coordinates";
 import type { AstrologyBirthInput, BirthChartData, KundliReport } from "@/lib/astrology/types";
 import { enrichBirthChartWithCoreCalculations } from "@/lib/astrology/core-calculations";
@@ -18,7 +19,7 @@ export function buildKundliReport(input: AstrologyBirthInput, chart: BirthChartD
   const language = input.language ?? input.locale ?? "en";
   const enrichedChart = enrichBirthChartWithCoreCalculations(chart, input);
   const copy = kundliReportCopy(language, enrichedChart);
-  return {
+  return forwardCalculationContract(chart, {
     reportId: `kundli_${Date.now()}`,
     ...enrichedChart,
     nakshatraAnalysis: copy.nakshatraAnalysis,
@@ -35,7 +36,7 @@ export function buildKundliReport(input: AstrologyBirthInput, chart: BirthChartD
     generatedAt: new Date().toISOString(),
     profile: { name: input.name, gender: input.gender },
     birthDetails: chart.birthDetails
-  };
+  });
 }
 
 function kundliReportCopy(language: AstrologyBirthInput["language"], chart: BirthChartData) {
