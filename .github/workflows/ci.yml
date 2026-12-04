@@ -276,6 +276,19 @@ jobs:
           node -e 'const u = new URL(process.env.DATABASE_URL || ""); if (process.env.CI !== "true" || u.hostname !== "localhost" || u.port !== "5432" || u.pathname !== "/naksharix") { process.exit(1); }'
           npx prisma db push --skip-generate
           node scripts/qa-align-disposable-feature-schema.mjs
+      - name: Verify canonical registry migration, consumer IDs and rollback
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run qa:entity-registry | tee "$RUNNER_TEMP/stage1-entity-registry.log"
+      - name: Preserve canonical registry verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage1-entity-registry-${{ github.sha }}
+          path: ${{ runner.temp }}/stage1-entity-registry.log
+          retention-days: 14
+          if-no-files-found: warn
       - name: Verify concurrent identity and order reservations, capture and refund replay
         run: node scripts/qa-stage1-identity-order-runtime.mjs
       - name: Qualify preflight admission for all fifteen priced reports and private-input boundaries
@@ -641,7 +654,7 @@ jobs:
           NAVIGATION_EXIT=$?
           NAKSHARIX_REGISTRATION_BROWSER_BASE_URL="$PLAYWRIGHT_BASE_URL" node scripts/qa-registration-continuation-browser.mjs > registration-continuation.log 2>&1
           REGISTRATION_EXIT=$?
-          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts --workers=1 > browser-qa.log 2>&1
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts --workers=1 --output=test-results/production > browser-qa.log 2>&1
           BROWSER_EXIT=$?
           cat navigation-accessibility.log registration-continuation.log browser-qa.log
           if [ "$NAVIGATION_EXIT" -ne 0 ] || [ "$REGISTRATION_EXIT" -ne 0 ] || [ "$BROWSER_EXIT" -ne 0 ]; then exit 1; fi
@@ -665,7 +678,7 @@ jobs:
             sleep 1
           done
           if [ "$READY" -ne 1 ]; then cat /tmp/naksharix-global-preview-server.log; exit 1; fi
-          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts global-language-preview.spec.ts --workers=1
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts global-language-preview.spec.ts --workers=1 --output=test-results/preview
       - name: Upload browser QA evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -712,5 +725,6 @@ jobs:
             deferred-controls-routes.log
             browser-qa.log
             /tmp/naksharix-browser-server.log
-            test-results
+            test-results/production
+            test-results/preview
           if-no-files-found: warn

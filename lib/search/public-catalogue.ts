@@ -29,29 +29,29 @@ export const publicSearchTools: PublicSearchEntry[] = [
 // These public guides answer navigational questions even when the term-placement DB is offline.
 export const publicSearchGuides: PublicSearchEntry[] = [
   {
-    href: "/learn", category: "article", keywords: [],
+    entityId: canonicalEntityId("page", "learn"), href: "/learn", category: "article", keywords: [],
     title: text("Learn Vedic astrology", "वैदिक ज्योतिष सीखें", "Vedic jyotish seekhein"),
     description: text("Start with free lessons on birth charts, Panchang, Nakshatras and Dashas.",
       "जन्म कुंडली, पंचांग, नक्षत्र और दशा पर शुरुआती पाठ पढ़ें।", "Kundli, Panchang, Nakshatra aur Dasha ke shuruaati lessons padhein."),
   },
   {
-    href: "/weekly-horoscope", category: "article", keywords: [],
+    entityId: canonicalEntityId("page", "weekly-horoscope"), href: "/weekly-horoscope", category: "article", keywords: [],
     title: text("Weekly horoscope", "साप्ताहिक राशिफल", "Weekly rashifal"),
     description: text("Read the weekly astrology guide for your sign.", "अपनी राशि के लिए सप्ताह का राशिफल पढ़ें।", "Apni rashi ka weekly horoscope padhein."),
   },
   {
-    href: "/yearly-horoscope", category: "article", keywords: [],
+    entityId: canonicalEntityId("page", "yearly-horoscope"), href: "/yearly-horoscope", category: "article", keywords: [],
     title: text("Yearly horoscope", "वार्षिक राशिफल", "Yearly rashifal"),
     description: text("Explore the annual astrology guide for each sign.", "हर राशि के लिए इस वर्ष का मार्गदर्शन पढ़ें।", "Har rashi ke liye is saal ka guide padhein."),
   },
   {
-    href: "/hi/grahan-2027", category: "article", keywords: [],
+    entityId: canonicalEntityId("page", "grahan-2027"), href: "/hi/grahan-2027", category: "article", keywords: [],
     title: text("2027 eclipses in India (Hindi)", "भारत में 2027 के ग्रहण", "Bharat mein 2027 ke grahan"),
     description: text("Read the Hindi guide to the lunar and solar eclipses visible from India.",
       "भारत से दिखाई देने वाले चंद्र और सूर्य ग्रहण की तिथियाँ जानें।", "Bharat se dikhne wale Chandra aur Surya Grahan ki dates Hindi mein padhein."),
   },
   {
-    href: "/hi/free-kundli", category: "article",
+    entityId: canonicalEntityId("page", "free-kundli"), href: "/hi/free-kundli", category: "article",
     title: text("Free Janam Kundli in Hindi", "हिंदी में नि:शुल्क जन्म कुंडली", "Hindi mein free janam kundli"),
     description: text("Learn what you can read by date of birth alone and when a recorded birth time and place are needed for a Hindi birth chart.",
       "जन्म तारीख से क्या पढ़ सकते हैं और लग्न व भाव के लिए जन्म समय और स्थान क्यों चाहिए, जानें।",
@@ -59,28 +59,28 @@ export const publicSearchGuides: PublicSearchEntry[] = [
     keywords: ["Kundali in Hindi", "जन्म कुंडली हिंदी में नि:शुल्क", "फ्री जन्म कुंडली", "free online Janam Kundli in Hindi reading"],
   },
   {
-    href: "/kundli-matching", category: "article",
+    entityId: canonicalEntityId("page", "kundli-matching"), href: "/kundli-matching", category: "article",
     title: text("Guna Milan and the 36-point score", "गुण मिलान और 36 अंकों का अर्थ", "Gun Milan score ka matlab"),
     description: text("Read how two birth charts are compared and what the Kundali matching score means for a marriage discussion.",
       "दो जन्म कुंडलियों की तुलना और गुण मिलान के अंकों का अर्थ समझें।", "Samjhein do kundliyon ka milan aur har koot ka score."),
     keywords: ["Guna Milan", "gun milan", "kundli gun milan", "kundali gun milan", "गुण मिलान"],
   },
   {
-    href: "/weekly-love-horoscope", category: "article",
+    entityId: canonicalEntityId("page", "weekly-love-horoscope"), href: "/weekly-love-horoscope", category: "article",
     title: text("Weekly love horoscope", "साप्ताहिक प्रेम राशिफल", "Weekly love rashifal"),
     description: text("Read this week’s relationship themes for a sign, including reflection questions for singles.",
       "अपनी राशि के लिए इस सप्ताह के संबंधों से जुड़े चिंतन के विषय पढ़ें।", "Is hafte apni rashi ki relationship themes padhein."),
     keywords: ["weekly love forecast", "love horoscope this week", "weekly love horoscope for singles"],
   },
   {
-    href: "/puja-calendar", category: "article",
+    entityId: canonicalEntityId("page", "puja-calendar"), href: "/puja-calendar", category: "article",
     title: text("Upcoming Puja calendar", "आगामी पूजा की तिथियाँ", "Aane wali puja ki dates"),
     description: text("Find the next listed puja date and its calendar source. Local festival observance may differ by city.",
       "सूची में अगली पूजा की तिथि और उसका पंचांग संदर्भ देखें।", "Agli listed pooja ki date aur uska calendar source dekhein."),
     keywords: ["next puja", "next pooja", "upcoming pujas", "hindu puja list", "puja dates"],
   },
   {
-    href: "/kumbh-mela-2027", category: "article",
+    entityId: canonicalEntityId("page", "kumbh-mela-2027"), href: "/kumbh-mela-2027", category: "article",
     title: text("Nashik and Trimbakeshwar Kumbh Mela 2027", "नाशिक और त्र्यंबकेश्वर कुंभ मेला 2027", "Nashik Kumbh Mela 2027"),
     description: text("Check the next Amrut Snan dates for each place against the official Maharashtra calendar.",
       "दोनों स्थानों की अमृत स्नान की तिथियाँ और महाराष्ट्र का आधिकारिक कैलेंडर देखें।", "Dono sthanon ki Amrut Snan dates aur official calendar dekhein."),
@@ -96,14 +96,14 @@ export function publicSearchCatalogue(products: readonly ShopProduct[], now: Dat
       ? { ...guide, keywords: [...(guide.keywords ?? []), ...calendarYears] }
       : guide),
     ...nakshatraDirectory.map(({ slug, name, hindi, aliases }) => ({
-      href: `/nakshatra/${slug}`, category: "article" as const,
+      entityId: canonicalEntityId("nakshatra", slug), href: `/nakshatra/${slug}`, category: "article" as const,
       title: text(`${name} Nakshatra`, `${hindi} नक्षत्र`, `${name} Nakshatra`),
       description: text("Look up the four pada boundaries and the starting Dasha lord.",
         "चारों चरणों की सीमाएँ और पहली दशा का स्वामी देखें।", "Chaar padas ki boundaries aur pehli Dasha ka swami dekhein."),
       keywords: aliases,
     })),
     ...zodiacSigns.map(({ slug, name }) => ({
-      href: `/horoscope/${slug}`, category: "article" as const,
+      entityId: canonicalEntityId("rashi", slug), href: `/horoscope/${slug}`, category: "article" as const,
       title: text(`${name} horoscope`, `${zodiacHomeCopy.hi.signs[slug]} राशिफल`, `${zodiacHomeCopy.hinglish.signs[slug]} rashifal`),
       description: text(`Read the daily horoscope for ${name} and explore this week’s theme.`,
         `${zodiacHomeCopy.hi.signs[slug]} राशि का दैनिक राशिफल और इस सप्ताह का विषय पढ़ें।`,

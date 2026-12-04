@@ -6,6 +6,7 @@ import {readFileSync, writeFileSync} from "node:fs";
 import ts from "typescript";
 import {gunzipSync} from "node:zlib";
 import {sourceLoader} from "./qa-browser-module-loader.mjs";
+import {sourceReferenceConcepts} from "./knowledge/seo-reference-concepts.mjs";
 
 const output=process.argv[2];
 if(!output) throw Error("Expected output JSON path");
@@ -55,6 +56,20 @@ for(const topic of snapshot.topics){
   if(topic.attributes)entity.attributes=topic.attributes;
   if(topic.parent)relate(eid,topic.parent,"parent");
   if(kind==="page"&&topic.targets.en)pageByUrl.set(topic.targets.en,eid);
+}
+// The frozen source snapshot predates these already established concepts.
+// Keep their IDs, separate physical phases from tithis, and retain AI gates.
+source("scripts/knowledge/seo-reference-concepts.mjs");
+for(const topic of sourceReferenceConcepts({load,read:local})){
+  const [kind,...parts]=topic.id.split(":"),key=parts.join(":");
+  const dependencySources=[topic.evidence,...topic.sourceDependencies].map(path=>{
+    source(path);return {source:path,sha256:sources.get(path).sha256};
+  });
+  const eid=add(kind,key,topic.label,source(topic.evidence),{topic,dependencySources},
+    {status:topic.registryStatus,owner:"source-ontology"});
+  Object.assign(entities.get(eid),{semanticType:topic.kind,availability:topic.availability,
+    targets:topic.targets,attributes:topic.attributes,dependencies:dependencySources});
+  if(topic.parent)relate(eid,topic.parent,"parent");
 }
 function attach(eid,origin,payload,values={}){
   const e=entities.get(eid);assert(e,"Missing source entity "+eid);
