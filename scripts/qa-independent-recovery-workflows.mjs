@@ -63,3 +63,5 @@ assert.match(watch,/x\.workflow_run\?\.id===Number\(id\)/);
 assert.match(watch,/steps\.primary\.outcome != 'success' && steps\.independent\.outcome != 'success'/);
 assert.match(watch,/Vercel Sandbox primary remains separately quota-blocked; no Vercel receipt is claimed/);
 console.log("NAKSHARIX_INDEPENDENT_ENCRYPTED_RECOVERY_WORKFLOW_CONTRACT=PASS;NO_LIVE_BACKUP_CLAIM=YES");
+await import('./qa-recovery-diagnostics.mjs');
+await import('./qa-recovery-manifest-sections.mjs');
