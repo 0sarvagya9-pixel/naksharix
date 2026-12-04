@@ -6,6 +6,7 @@ on:
       - "mobile-app/**"
       - "app/api/mobile/**"
       - "scripts/qa-mobile-*.mjs"
+      - "scripts/qa-android-artifact.py"
       - ".github/workflows/android-native-build.yml"
   push:
     branches: [complete-production-polish]
@@ -13,6 +14,7 @@ on:
       - "mobile-app/**"
       - "app/api/mobile/**"
       - "scripts/qa-mobile-*.mjs"
+      - "scripts/qa-android-artifact.py"
       - ".github/workflows/android-native-build.yml"
   workflow_dispatch:
 
@@ -27,12 +29,20 @@ jobs:
   native-source-and-hermes:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    env:
+      EXPO_NO_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
+      - name: Use the native project's declared npm version
+        run: |
+          npm install --global npm@10.9.3 --no-audit --no-fund
+          test "npm@$(npm --version)" = "$(node -p 'require("./mobile-app/package.json").packageManager')"
       - name: Install repository QA dependencies
         run: npm ci --no-audit --no-fund
       - name: Validate private data boundaries and mobile contracts
@@ -41,12 +51,34 @@ jobs:
           node scripts/qa-mobile-native.mjs
           node scripts/qa-mobile-native-v2.mjs
           node scripts/qa-mobile-account-sync.mjs
+          python scripts/qa-android-artifact.py --self-test
       - name: Install native app dependencies
         working-directory: mobile-app
         run: npm ci --no-audit --no-fund
       - name: Strict native TypeScript check
         working-directory: mobile-app
         run: npm run qa:native
+      - name: Audit the exact mobile dependency tree
+        working-directory: mobile-app
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/android-security"
+          set +e
+          npm audit --audit-level=high --json > "$RUNNER_TEMP/android-security/mobile-full-audit.json"
+          full_status=$?
+          npm audit --omit=dev --audit-level=high --json > "$RUNNER_TEMP/android-security/mobile-production-audit.json"
+          production_status=$?
+          set -e
+          git rev-parse HEAD > "$RUNNER_TEMP/android-security/source-commit.txt"
+          test "$full_status" -eq 0 && test "$production_status" -eq 0
+      - name: Preserve exact-source mobile dependency audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: naksharix-android-v2-dependency-audit
+          path: ${{ runner.temp }}/android-security/
+          retention-days: 14
+          if-no-files-found: error
       - name: Expo SDK project health
         working-directory: mobile-app
         run: CI=1 npx --yes expo-doctor
@@ -71,14 +103,21 @@ jobs:
     timeout-minutes: 45
     env:
       CI: "1"
+      EXPO_NO_TELEMETRY: "1"
       EXPO_PUBLIC_API_URL: https://www.naksharix.com
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: mobile-app/package-lock.json
+      - name: Use the native project's declared npm version
+        run: |
+          npm install --global npm@10.9.3 --no-audit --no-fund
+          test "npm@$(npm --version)" = "$(node -p 'require("./mobile-app/package.json").packageManager')"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -120,6 +159,28 @@ jobs:
           ./gradlew --no-daemon :app:assembleRelease -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g"
           test -s app/build/outputs/apk/release/app-release.apk
           sha256sum app/build/outputs/apk/release/app-release.apk
+      - name: Verify actual APK identity, permissions and internal signature
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk_analyzer="$(find "$ANDROID_HOME/cmdline-tools" -type f -name apkanalyzer | sort | tail -n 1)"
+          test -n "$apk_analyzer" && test -x "$apk_analyzer"
+          python scripts/qa-android-artifact.py \
+            --apk mobile-app/android/app/build/outputs/apk/release/app-release.apk \
+            --apkanalyzer "$apk_analyzer" \
+            --apksigner "$ANDROID_HOME/build-tools/36.0.0/apksigner" \
+            --expected-source "$EXPECTED_SOURCE_SHA" \
+            --output "$RUNNER_TEMP/android-artifact-evidence"
+      - name: Preserve compiled APK security evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: naksharix-android-v2-artifact-security
+          path: ${{ runner.temp }}/android-artifact-evidence/
+          retention-days: 14
+          if-no-files-found: error
       # The Expo prebuild template signs this internal testing APK with its DEBUG key.
       # Never distribute as a Play Store signed production artifact.
       - uses: actions/upload-artifact@v4
