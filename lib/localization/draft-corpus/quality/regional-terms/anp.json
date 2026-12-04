@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "locale": "anp",
-  "corpusSha256": "dac37b5d00ba9270fe69b0ae7bda608d1aef52bf61d21b865065c762311b1461",
-  "sourceCommit": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "corpusSha256": "2d91c96fca052ea2501977ab5c16e061bb2b5e76bd4cecefb3d747b445d388d8",
+  "sourceCommit": "9d0f73b5cb00335aba4381b044f59607adc2a08e",
   "method": "Source-bound lexical candidates, checked against named target-language field records or direct native spellings",
   "nativeReviewPassed": 0,
   "releaseAuthorized": false,
@@ -27,6 +27,21 @@
         "locator": "Annex word list, item 127, Year",
         "transcribedForm": "bərəs",
         "scope": "Angika field form observed at multiple survey points, rendered in Devanagari for verification."
+      }
+    },
+    "mobile.shell.today": {
+      "sourceSha256": "2b065c7c9ce466e5ebcad757987d5d660ee4c9ea708bc62c43444b53334738ba",
+      "text": "आय",
+      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+      "sourceEvidence": {
+        "reference": "https://huggingface.co/datasets/PRX007/angika-hindi-parallel-lexicon/blob/df707180a58b6c2d2480ca9fe34537f31a221163/data/angika-hindi-adverbs-avayay.jsonl",
+        "revision": "df707180a58b6c2d2480ca9fe34537f31a221163",
+        "sourceFileSha256": "53d24eb74eba8b8bd1b471589c49884fb8b5ee343410e2c7465c42ba97a86e41",
+        "sourceRecordSha256": "377d6542f3370514c9bb1e3dcad8b09c0a6fbb0551a56d993843a32cc651e4f1",
+        "locator": "JSONL line 24; publisher English comment: Today",
+        "license": "CC-BY-4.0",
+        "attribution": "PRX007, Angika-Hindi Parallel Lexicon, revision df707180a58b6c2d2480ca9fe34537f31a221163",
+        "scope": "Exact source-attested whole-word candidate for Today; no sentence composition, general translation or native approval."
       }
     }
   }

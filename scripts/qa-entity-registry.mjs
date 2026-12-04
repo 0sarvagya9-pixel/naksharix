@@ -7,6 +7,7 @@ import {PrismaClient} from "@prisma/client";
 import {installRegistry} from "./sync-entity-registry.mjs";
 import {sourceLoader} from "./qa-browser-module-loader.mjs";
 import {assertSourceOntology} from "./qa-source-ontology.mjs";
+import {registryQualificationChecks} from "./qa-registry-source-qualification.mjs";
 
 const tmp=mkdtempSync(path.join(tmpdir(),"nx-entities-"));
 const build=file=>execFileSync(process.execPath,["scripts/build-entity-registry.mjs",file]);
@@ -21,6 +22,7 @@ try{
   assert.deepEqual(bytes,readFileSync(repeat));
   const inventory=JSON.parse(bytes), byKind=kind=>inventory.entities.filter(e=>e.kind===kind);
   assertSourceOntology(inventory,true);
+  const sourceQualification=registryQualificationChecks(inventory);
   assert.equal(byKind("product").length,112);
   assert.equal(byKind("product").filter(p=>p.status==="planned").length,100);
   assert.equal(byKind("report").length,15);assert.equal(byKind("graha").length,9);assert.equal(byKind("rashi").length,12);
@@ -64,6 +66,6 @@ try{
   const after=await db.$queryRaw`SELECT count(*)::int AS n FROM pg_tables WHERE schemaname='public'`;
   assert.equal(after[0].n,before[0].n+3);
   const [{version}]=await db.$queryRaw`SELECT version()`;
-  console.log(JSON.stringify({result:"PASS",postgres:version,existingTables:before[0].n,addedTables:3,entities:v1.entities,edges:v1.edges,revision:v1.revision,
+  console.log(JSON.stringify({result:"PASS",postgres:version,existingTables:before[0].n,addedTables:3,entities:v1.entities,edges:v1.edges,revision:v1.revision,sourceQualification,
     checks:["deterministic-build","complete-established-concept-ids","current-reference-source-pins","physical-phase-identity","held-ai-publication-gate","112-products","100-planned","15-reports","grahas-nakshatras-bhavas-zodiac-karanas","search-consumer","DDL-rollback","migration-replay","concurrent-idempotency","payload-roundtrip","foreign-key-rejection","failed-import-rollback","previous-revision-readable","schema-compatible"]}));
 }finally{await db.$disconnect();rmSync(tmp,{recursive:true,force:true});}

@@ -8,16 +8,17 @@ import {gunzipSync} from "node:zlib";
 import {sourceLoader} from "./qa-browser-module-loader.mjs";
 import {sourceReferenceConcepts} from "./knowledge/seo-reference-concepts.mjs";
 import {additionalEditorialConcepts} from "./knowledge/seo-editorial-concepts.mjs";
+import {currentSourceInventory} from "./knowledge/current-source-inventory.mjs";
 
 const output=process.argv[2];
 if(!output) throw Error("Expected output JSON path");
 const load=sourceLoader(), {canonicalEntityId:id}=load("lib/knowledge/entity-id.ts");
-const sources=new Map(), entities=new Map(), edges=[];
+const sources=new Map(), entities=new Map(), edges=[], consumers=[];
 const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v;
 const sha=v=>createHash("sha256").update(v).digest("hex");
 const local=path=>readFileSync(path,"utf8");
 function source(path){
-  if(!sources.has(path))sources.set(path,{path,revision:null,sha256:sha(local(path))});
+  if(!sources.has(path))sources.set(path,{path,revision:null,sha256:sha(readFileSync(path))});
   return path;
 }
 function add(kind,key,name,origin,data,{status="active",owner=kind,review="source-indexed",aliases=[],route=null}={}){
@@ -40,17 +41,34 @@ function arrayLiteral(path,name){
   throw Error("Source array missing: "+path+"#"+name);
 }
 const snapshot=JSON.parse(gunzipSync(readFileSync("fixtures/knowledge/pr168-source-topics-v1.json.gz")));
+source("fixtures/knowledge/pr168-source-topics-v1.json.gz");
+// The immutable snapshot protects established IDs. Current owners supply current
+// semantics, gates and provenance; a historical language or noindex value must
+// not silently survive a legitimate source change.
+const currentInventory=currentSourceInventory();
+const currentTopics=new Map(currentInventory.topics.map(topic=>[topic.id,topic]));
+assert.equal(currentTopics.size,currentInventory.topics.length,"Duplicate current source identity");
+for(const [path,digest] of Object.entries(currentInventory.sourceDigests)){
+  assert.equal(sha(local(path)),digest,"Current ontology source changed during build: "+path);
+  source(path);
+}
+source("scripts/knowledge/current-source-inventory.mjs");
+source("scripts/build-entity-registry.mjs");
 const pageByUrl=new Map();
 for(const [path,sha256] of Object.entries(snapshot.sourceDigests)){
   sources.set(snapshot.commit+":"+path,{path,revision:snapshot.commit,sha256});
 }
-for(const topic of snapshot.topics){
+for(const historical of snapshot.topics){
+  const topic=currentTopics.get(historical.id);
+  assert(topic,"Established source identity removed: "+historical.id);
+  assert.equal(topic.kind,historical.kind,"Established semantic kind changed: "+topic.id);
   const [kind,...parts]=topic.id.split(":"), key=parts.join(":");
   const status=["held","private"].includes(topic.availability)?"held":"active";
-  const labels={en:topic.label,...snapshot.canonicalLabels[topic.id]};
-  const eid=add(kind,key,labels,snapshot.commit+":"+topic.evidence,topic,{status,owner:"source-ontology",route:topic.targets.en??null});
+  const labels={...snapshot.canonicalLabels[topic.id],en:topic.label};
+  const eid=add(kind,key,labels,source(topic.evidence),topic,{status,owner:"source-ontology",route:topic.targets.en??null});
   assert.equal(eid,topic.id,"Existing source ID changed");
   const entity=entities.get(eid);
+  entity.historicalSource=snapshot.commit+":"+historical.evidence;
   entity.semanticType=topic.kind;entity.availability=topic.availability;
   entity.targets=topic.targets;
   if(topic.attributes)entity.attributes=topic.attributes;
@@ -63,6 +81,8 @@ source("scripts/knowledge/seo-reference-concepts.mjs");
 source("scripts/knowledge/seo-editorial-concepts.mjs");
 const additiveConcepts=[...sourceReferenceConcepts({load,read:local}),
   ...additionalEditorialConcepts({load,read:local,establishedIds:new Set(entities.keys())})];
+assert.deepEqual([...currentTopics.keys()].sort(),[...snapshot.topics.map(topic=>topic.id),...additiveConcepts.map(topic=>topic.id)].sort(),
+  "Current concept additions need explicit source admission");
 for(const topic of additiveConcepts){
   const [kind,...parts]=topic.id.split(":"),key=parts.join(":");
   const dependencySources=[topic.evidence,...topic.sourceDependencies].map(path=>{
@@ -85,6 +105,7 @@ function attach(eid,origin,payload,values={}){
 }
 const catalogue="lib/manual-catalogue.ts", current=load(catalogue);
 const frozenShop=JSON.parse(gunzipSync(readFileSync("fixtures/knowledge/pr170-planned-products-v1.json.gz")));
+source("fixtures/knowledge/pr170-planned-products-v1.json.gz");
 for(const [path,sha256] of Object.entries(frozenShop.digests)){
   sources.set(frozenShop.commit+":"+path,{path,revision:frozenShop.commit,sha256});
 }
@@ -142,10 +163,19 @@ for(const item of arrayLiteral(calc,"calculators")){
   const eid=pageByUrl.get(href);
   if(eid)attach(eid,source(calc),item.getText(),{owner:"calculators",aliases:[key],labels:{en,hi,hinglish}});
   else add("calculator",key,{en,hi,hinglish},source(calc),item.getText(),{owner:"calculators",route:href});
+  consumers.push({consumer:"calculator-catalogue",source:calc,key,entityId:eid??id("calculator",key),route:href});
 }
 const search="lib/search/public-catalogue.ts";
 for(const t of load(search).publicSearchTools){
   if(!pageByUrl.has(t.href)&&![...entities.values()].some(e=>e.route===t.href))add("public-tool",t.href,t.title,source(search),t,{owner:"site",route:t.href});
+  const expected=pageByUrl.get(t.href)??[...entities.values()].find(e=>e.route===t.href)?.id;
+  assert.equal(t.entityId,expected,"Public tool must reuse its canonical identity: "+t.href);
+}
+// Bind real catalogue consumers; availability and current-year keywords still
+// belong to their existing runtime gates, not this identity-only projection.
+for(const entry of load(search).publicSearchCatalogue(current.shopProducts)){
+  assert(entities.has(entry.entityId),"Unresolved public search consumer: "+entry.href);
+  consumers.push({consumer:"public-search",source:source(search),key:entry.href,entityId:entry.entityId,route:entry.href});
 }
 const hrs="lib/horoscope/constants.ts",h=load(hrs);
 for(const [key,v] of Object.entries(h.horoscopePageConfig)){
@@ -161,9 +191,11 @@ for(const v of lexicon.entries){
   const existingId={rahu:"graha:rahu",ketu:"graha:ketu",manglik:"dosha:manglik"}[v.id];
   if(existingId){
     attach(existingId,source(terms),v,{terminology:{key:v.id,version:lexicon.schemaVersion,review:"native-and-domain-review-pending"}});
+    consumers.push({consumer:"localization-terminology",source:terms,key:v.id,entityId:existingId});
     continue;
   }
-  add("term",v.id,{en:v.canonical,"und-Deva":v.devanagari},source(terms),v,{owner:"terminology",review:"native-and-domain-review-pending"});
+  const term=add("term",v.id,{en:v.canonical,"und-Deva":v.devanagari},source(terms),v,{owner:"terminology",review:"native-and-domain-review-pending"});
+  consumers.push({consumer:"localization-terminology",source:terms,key:v.id,entityId:term});
 }
 const free="lib/learning/lessons.ts",course="lib/learning/paid-course-contract.ts";
 for(const k of load(free).FREE_LESSON_IDS)add("free-lesson",k,k,source(free),k,{owner:"learning"});
@@ -191,7 +223,8 @@ const document={
   languageTags:{en:"en-Latn",hi:"hi-Deva",hinglish:"hi-Latn","und-Deva":"und-Deva"},
   translationDependency:["entity.id","entity.sourceHash","targetLocale","targetScript","reviewStatus"],
   sources:Object.fromEntries([...sources].sort(([a],[b])=>order(a,b))),
-  entities:[...entities.values()].sort((a,b)=>order(a.id,b.id)),edges:edges.sort((a,b)=>order(JSON.stringify(a),JSON.stringify(b)))
+  entities:[...entities.values()].sort((a,b)=>order(a.id,b.id)),edges:edges.sort((a,b)=>order(JSON.stringify(a),JSON.stringify(b))),
+  consumers:consumers.sort((a,b)=>order(JSON.stringify(a),JSON.stringify(b)))
 };
 writeFileSync(output,JSON.stringify(document,null,2)+"\n");
 console.log(JSON.stringify({entities:entities.size,edges:edges.length,sources:sources.size,output}));

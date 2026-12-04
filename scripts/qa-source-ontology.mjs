@@ -8,6 +8,8 @@ import {sourceLoader} from "./qa-browser-module-loader.mjs";
 import {sourceReferenceConcepts} from "./knowledge/seo-reference-concepts.mjs";
 import {subjectFamilyIds} from "./knowledge/seo-subject-family-concepts.mjs";
 import {additionalEditorialConcepts} from "./knowledge/seo-editorial-concepts.mjs";
+import {currentSourceInventory} from "./knowledge/current-source-inventory.mjs";
+import {qualifyEntityRegistry} from "./knowledge/qualify-entity-registry.mjs";
 
 const phaseKeys = ["new-moon", "waxing-crescent", "first-quarter", "waxing-gibbous",
   "full-moon", "waning-gibbous", "last-quarter", "waning-crescent"];
@@ -15,6 +17,7 @@ const additions = [...phaseKeys.map(key => "lunar-phase:" + key), "page:ai-astro
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 
 export function assertSourceOntology(document, registry = false) {
+  const sourceQualification = registry ? qualifyEntityRegistry(document, currentSourceInventory()) : null;
   const rows = registry ? document.entities : document.topics;
   const topics = new Map(rows.map(row => [row.id, row]));
   assert.equal(topics.size, rows.length, "Duplicate canonical identity");
@@ -130,7 +133,7 @@ export function assertSourceOntology(document, registry = false) {
     ? read(file).replace("robots: { index: ready, follow: true }", "robots: { index: true, follow: true }") : read(file)}), /AI publication gate/);
   assert.throws(() => sourceReferenceConcepts({load, read: file => file === "docs/seo-subject-family-sources.json"
     ? read(file).replace('"usagePromotion": false', '"usagePromotion": true') : read(file)}), /Subject-family admission boundary/);
-  return {establishedConceptIds: expected.length, additiveConceptIds: additions, authoredArticleIds: editorial.map(row => row.id),
+  return {establishedConceptIds: expected.length, additiveConceptIds: additions, authoredArticleIds: editorial.map(row => row.id), sourceQualification,
     phraseGeneration: false, nativeApproval: false, providerOrEnvironmentRead: false};
 }
 
