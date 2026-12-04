@@ -181,9 +181,13 @@ test("core public copy switches immediately while its server refresh is delayed"
  const gate=new Promise<void>(resolve=>{release=resolve;});
  let refreshes=0;
  await page.route("**/*_rsc*",async route=>{
+  // Hold refreshes and language navigations, without holding unrelated link prefetches.
+  if(route.request().headers()["next-router-prefetch"]){await route.continue();return;}
   refreshes++;
+  const responseFinished=route.request().response().then(response=>response?.finished()).catch(()=>undefined);
   await gate;
   await route.continue().catch(()=>{/* superseded refresh is canceled */});
+  await responseFinished;
  });
  try{
   const english=await menu(page);
@@ -205,8 +209,18 @@ test("core public copy switches immediately while its server refresh is delayed"
   await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
   await expect(page.locator("html")).toHaveAttribute("lang","en");
  }finally{release();}
- await page.reload();
+ // Let every delayed response finish and React commit it before checking the
+ // final choice. Reloading with an older navigation still in flight can abort
+ // its RSC fetch and conceal (or trigger) a hard navigation to the stale locale.
+ await page.unrouteAll({behavior:"wait"});
+ await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+ await expect(page).toHaveURL(new URL("/",baseURL??"http://127.0.0.1:3000").href);
  await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
+ expect((await context.cookies()).find(cookie=>cookie.name==="naksharix-language")?.value).toBe("en");
+ await page.reload();
+ await expect(page).toHaveURL(new URL("/",baseURL??"http://127.0.0.1:3000").href);
+ await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
+ await expect(page.locator("html")).toHaveAttribute("lang","en");
 });
 
 test("regional shop preview keeps searchable planned products unavailable for purchase",async({page,context,baseURL})=>{

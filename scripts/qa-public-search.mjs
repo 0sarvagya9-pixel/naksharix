@@ -76,6 +76,12 @@ test("multiple terms all match and localized exact title ranks first", () => {
   assert.equal(searchPublicEntries(entries, "निःशुल्क कुंडली", "hi")[0].href, "/kundli");
   assert.equal(searchPublicEntries(entries, "kundli zzzz-no-match-9274", "en").length, 0);
 });
+test("the authored Hinglish Panchang heading retrieves its public calendar", () => {
+  const publicCopy = JSON.parse(fs.readFileSync(path.join(root, "lib/localization/public-copy.json"), "utf8"));
+  const heading = publicCopy.packs.hinglish["Today's Panchang"];
+  assert.equal(typeof heading, "string");
+  assert.equal(searchPublicEntries(entries, heading, "hinglish")[0]?.href, "/panchang");
+});
 test("inactive products are excluded and public identifiers are unique", () => {
   const unavailable = publicSearchCatalogue(shopProducts.map(product => ({ ...product, status: "inactive" })));
   assert.equal(unavailable.filter(entry => entry.category === "product").length, 0);
