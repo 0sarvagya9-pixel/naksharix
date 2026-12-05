@@ -1,0 +1,235 @@
+name: S1-10 human-reference grounded translation evaluation
+on:
+  push:
+    branches:
+      - qa/s1-10-isolated-indus-20261205
+    paths:
+      - .github/workflows/s1-10-grounded-reference.yml
+permissions:
+  contents: read
+concurrency:
+  group: s1-10-grounded-reference-20261205
+  cancel-in-progress: false
+jobs:
+  grounded-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      OMP_NUM_THREADS: '4'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - run: mkdir -p evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU-only diagnostic dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          CMAKE_ARGS="-DGGML_NATIVE=ON" CMAKE_BUILD_PARALLEL_LEVEL=4 python -m pip install --disable-pip-version-check llama-cpp-python==0.3.16 huggingface_hub==0.34.4 sacrebleu==2.5.1 2>&1 | tee evidence/install.log
+          python -m pip freeze > evidence/environment.txt
+      - name: Reference-grounded tests and exact protected-span handling
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/evaluate.py" <<'PY'
+          import hashlib,json,os,pathlib,re,time,unicodedata,collections
+          from huggingface_hub import HfApi,hf_hub_download
+          from llama_cpp import Llama
+          from sacrebleu.metrics import CHRF
+          E=pathlib.Path("evidence")
+          API=HfApi()
+          DATA="google/smol"
+          DATA_REV="fdaff3a"
+          MODEL="fzhnk/qwen3-4b-instruct-2507-gguf"
+          MODEL_REV="9dd09a101cf5d79ffbebec7993b88bf7dfe61278"
+          FILE="qwen3-4b-instruct-2507-q4_K_M.gguf"
+          WEIGHT_SHA="85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9"
+          LANG={"anp":"Angika (अंगिका)","bfy":"Bagheli (बघेली)","bgc":"Haryanvi (हरियाणवी)","bns":"Bundeli (बुंदेली)","bra":"Braj Bhasha (ब्रजभाषा)","kfy":"Kumaoni (कुमाऊँनी)","mwr":"Marwari (मारवाड़ी)"}
+          CASES=[
+            ("P01","The report for {{name}} is ready."),
+            ("P02","The report for {{name}} is not ready."),
+            ("P03","The price is INR 625. Do not pay twice."),
+            ("P04","A refund of INR 275 has not been completed."),
+            ("P05","The ascendant (Lagna) and Moon sign (Chandra Rashi) are distinct."),
+            ("P06","Your booking is on 2027-01-19. Your reference is {{order_id}}.")
+          ]
+          SPANS=re.compile(r"\{\{[A-Za-z_][A-Za-z_0-9]*\}\}|INR \d+|\d{4}-\d{2}-\d{2}|\d+/\d+|(?<!\w)\d+(?!\w)")
+          SLOT=re.compile(r"\[\[P(\d+)\]\]")
+          def sha(s): return hashlib.sha256(s.encode("utf-8")).hexdigest()
+          def norm(s): return " ".join(unicodedata.normalize("NFC",s).split())
+          def write(name,data): (E/name).write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf-8")
+          def filehash(path):
+              with path.open("rb") as f: return hashlib.file_digest(f,"sha256").hexdigest()
+          def devletters(s): return sum("\u0900"<=c<="\u097f" and c.isalpha() for c in s)
+          def license_id(info): return str(info.card_data.get("license","") if info.card_data else "")
+          def protect(source):
+              vals=[]
+              if SLOT.search(source): raise ValueError("SOURCE_SLOT_COLLISION")
+              def f(m):
+                  vals.append(m.group(0))
+                  return "[[P%d]]"%(len(vals)-1)
+              return SPANS.sub(f,source),vals
+          def restore(out,vals):
+              ids=[int(i) for i in SLOT.findall(out)]
+              if sorted(ids)!=list(range(len(vals))):
+                  return None,"SLOT_MISSING_DUPLICATE_OR_UNKNOWN"
+              if SPANS.search(SLOT.sub("",out)):
+                  return None,"UNEXPECTED_LITERAL_NUMERIC_OR_PLACEHOLDER"
+              if "[[" in SLOT.sub("",out) or "]]" in SLOT.sub("",out):
+                  return None,"MALFORMED_SLOT"
+              return SLOT.sub(lambda m:vals[int(m.group(1))],out),None
+          def selftest():
+              s="Report {{name}} costs INR 625 on 2027-01-19."
+              masked,vals=protect(s)
+              assert vals==["{{name}}","INR 625","2027-01-19"]
+              assert restore("[[P2]] को [[P0]] की कीमत [[P1]] है।",vals)[1] is None
+              assert restore("[[P0]] [[P0]] [[P2]]",vals)[0] is None
+              assert restore("[[P0]] [[P1]] [[P3]]",vals)[0] is None
+              assert restore("[[P0]] [[P1]] [[P2]] 99",vals)[0] is None
+              assert restore("सही",[])[0]=="सही"
+              assert restore("सही [[P0]]",[])[0] is None
+          selftest()
+          # Exact-language source files only. Never alias a neighboring language.
+          dinfo=API.dataset_info(DATA,revision=DATA_REV,files_metadata=True,token=False)
+          assert dinfo.sha.startswith(DATA_REV),"DATA_REVISION_CHANGED"
+          assert license_id(dinfo)=="cc-by-4.0","DATA_LICENSE_NOT_CONFIRMED"
+          siblings={s.rfilename:s for s in dinfo.siblings}
+          inventory={}
+          documents={}
+          lexicon={}
+          def check_file(name):
+              meta=siblings[name]
+              path=pathlib.Path(hf_hub_download(DATA,name,repo_type="dataset",revision=dinfo.sha,token=False))
+              raw=path.read_bytes()
+              if meta.lfs:
+                  assert hashlib.sha256(raw).hexdigest()==meta.lfs.sha256
+              else:
+                  assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==meta.blob_id
+              return path,hashlib.sha256(raw).hexdigest()
+          def pair(record,code):
+              for a,b in [("source","target"),("src","tgt"),("source_text","target_text"),("input","output"),("english",code),("en",code),("text_en","text_"+code)]:
+                  if a in record and b in record: return record[a],record[b]
+              for key in ("translation","translations","text"):
+                  t=record.get(key)
+                  if isinstance(t,dict) and "en" in t and code in t: return t["en"],t[code]
+              return None
+          for code in LANG:
+              name=next((n for n in [f"smoldoc/en_{code}.jsonl",f"smolsent/en_{code}.jsonl",f"gatitos/en_{code}.jsonl"] if n in siblings),None)
+              if not name:
+                  inventory[code]={"status":"NO_EXACT_LANGUAGE_FILE_AT_PINNED_REVISION"}
+                  continue
+              path,checksum=check_file(name)
+              raw=[json.loads(line) for line in path.read_text("utf-8").splitlines() if line.strip()]
+              pairs=[]
+              skipped=0
+              for rec in raw:
+                  p=pair(rec,code)
+                  if p is None: skipped+=1; continue
+                  a,b=p
+                  if isinstance(a,str) and isinstance(b,str):
+                      items=[(a,b)]
+                  elif isinstance(a,list) and isinstance(b,list) and len(a)==len(b) and all(isinstance(x,str) for x in a+b):
+                      items=list(zip(a,b))
+                  else:
+                      skipped+=1;continue
+                  docid=sha(json.dumps(rec,ensure_ascii=False,sort_keys=True))
+                  for source,target in items:
+                      if not source.strip() or devletters(target)==0 or norm(source)==norm(target):continue
+                      pairs.append({"source":source,"target":target,"doc":docid,"source_sha256":sha(source),"target_sha256":sha(target)})
+              inventory[code]={"status":"PARSED_REFERENCE_DATA" if pairs else "NO_SUPPORTED_PAIR_SCHEMA","file":name,"file_sha256":checksum,"raw_records":len(raw),"parsed_pairs":len(pairs),"unparsed_records":skipped,"first_record_keys":sorted(raw[0]) if raw else [],"license":"cc-by-4.0"}
+              # Preserve source-disjoint reference groups; no held-out document may appear in examples.
+              if name.startswith("gatitos/"): lexicon[code]=pairs
+              else: documents[code]=pairs
+          write("source_inventory.json",{"dataset":DATA,"revision":dinfo.sha,"license":license_id(dinfo),"attribution":"Caswell et al., SMOL; Jones et al., GATITOS; https://huggingface.co/datasets/google/smol","languages":inventory,"native_project_approvals":0})
+          print("REFERENCE_INVENTORY",json.dumps(inventory,ensure_ascii=False),flush=True)
+          mi=API.model_info(MODEL,revision=MODEL_REV,files_metadata=True,token=False)
+          assert mi.sha==MODEL_REV and license_id(mi)=="apache-2.0"
+          weight=pathlib.Path(hf_hub_download(MODEL,FILE,revision=MODEL_REV,token=False))
+          assert filehash(weight)==WEIGHT_SHA
+          llm=Llama(model_path=str(weight),n_ctx=2048,n_threads=min(4,os.cpu_count() or 1),n_gpu_layers=0,seed=42,verbose=False,chat_format="chatml")
+          rows=[]
+          def run(prompt,source,code,method,refs,masked=False,ref_target=None,case=None):
+              text=source
+              vals=[]
+              if masked: text,vals=protect(source)
+              body=prompt+"\nSOURCE:\n"+text
+              t=time.monotonic()
+              answer=llm.create_chat_completion(messages=[{"role":"user","content":body}],max_tokens=144,temperature=0.0,top_p=1.0,seed=42)["choices"][0]
+              raw=answer["message"]["content"].strip()
+              out,err=restore(raw,vals) if masked else (raw,None)
+              flags=[]
+              if err: flags.append(err)
+              if out is None: out=""
+              if not out.strip() or norm(out)=="UNAVAILABLE": flags.append("NO_TRANSLATION")
+              if devletters(out)==0: flags.append("NO_DEVANAGARI")
+              if norm(source)==norm(out):flags.append("SOURCE_ECHO")
+              if answer["finish_reason"]=="length":flags.append("TRUNCATED")
+              if sorted(SPANS.findall(source))!=sorted(SPANS.findall(out)): flags.append("PROTECTED_SPAN_MISMATCH")
+              if re.search(r"<think>|SOURCE:|TRANSLATION:|Return only|केवल अनुवाद|दिए गए वाक्य",out,re.I): flags.append("INSTRUCTION_ECHO")
+              row={"locale":code,"case":case,"method":method,"source":source,"source_sha256":sha(source),"reference_documents":sorted(set(x["doc"] for x in refs)),"reference_source_hashes":[x["source_sha256"] for x in refs],"raw":raw,"output":out,"output_sha256":sha(out),"flags":flags,"elapsed_s":round(time.monotonic()-t,3),"native_approval":False,"runtime_admitted":False}
+              if ref_target is not None:
+                  row["human_reference"]=ref_target
+                  row["human_reference_sha256"]=sha(ref_target)
+                  row["chrF"]=CHRF().sentence_score(out,[ref_target]).score
+              rows.append(row)
+              with (E/"outputs.jsonl").open("a",encoding="utf-8") as f:f.write(json.dumps(row,ensure_ascii=False)+"\n")
+              print("DONE",code,case,method,flags,row.get("chrF"),flush=True)
+              return row
+          def base_prompt(code):
+              return f"Translate English into natural contemporary {LANG[code]}, ISO code {code}, in Devanagari. Use that exact regional variety, not standard Hindi or another regional language. Return just the translated text. If you cannot translate accurately, return UNAVAILABLE."
+          def grounding(code,refs):
+              examples="\n".join(json.dumps({"English":x["source"],"Target":x["target"]},ensure_ascii=False) for x in refs)
+              return base_prompt(code)+"\nThese public human-translated examples illustrate the requested language. Do not copy unrelated content. Preserve the source meaning and negation.\n"+examples
+          try:
+              for code in LANG:
+                  pool=documents.get(code,[])
+                  # A document-ID hash partitions actual reference data; choose only bounded short sentences.
+                  examples=[x for x in pool if int(x["doc"][:8],16)%5!=0 and 3<=len(x["source"].split())<=15 and len(x["target"])<180]
+                  held=[x for x in pool if int(x["doc"][:8],16)%5==0 and 5<=len(x["source"].split())<=15 and len(x["target"])<200]
+                  example_sources={norm(x["source"]) for x in examples}
+                  held=[x for x in held if norm(x["source"]) not in example_sources]
+                  refs=[]
+                  for x in sorted(examples,key=lambda x:x["source_sha256"]):
+                      if all(x["doc"]!=v["doc"] for v in refs):refs.append(x)
+                      if len(refs)==4:break
+                  if code in lexicon and not refs:
+                      # Lexical examples are explicitly not sentence-level reference evidence.
+                      terms={"report","price","payment","time","date","name","money","not","ready","day","moon"}
+                      refs=[x for x in lexicon[code] if norm(x["source"]).lower() in terms][:8]
+                  chosen=[]
+                  for x in sorted(held,key=lambda x:x["source_sha256"]):
+                      if all(x["doc"]!=v["doc"] for v in chosen+refs):chosen.append(x)
+                      if len(chosen)==3:break
+                  if refs and chosen and code in documents:
+                      for i,x in enumerate(chosen):
+                          run(base_prompt(code),x["source"],code,"zero_shot",[],ref_target=x["target"],case=f"REF{i}")
+                          run(grounding(code,refs),x["source"],code,"reference_grounded",refs,ref_target=x["target"],case=f"REF{i}")
+                  # New product cases are not native-reviewed; mask/unmask is strictly lossless or refuses.
+                  prompt=grounding(code,refs) if refs else base_prompt(code)
+                  prompt+="\nCopy every [[P0]], [[P1]], etc. exactly once; never translate or alter their characters. Do not introduce new numeric values or placeholders."
+                  for cid,source in CASES:
+                      run(prompt,source,code,"grounded_slot" if refs else "slot_only_no_reference",refs,masked=True,case=cid)
+          finally:
+              summary={"dataset_revision":dinfo.sha,"model_revision":MODEL_REV,"model_sha256":WEIGHT_SHA,"rows":len(rows),"per_locale":{},"native_project_approvals":0,"runtime_admissions":0,"status":"DIAGNOSTIC_ONLY_NATIVE_ACCEPTANCE_NOT_ESTABLISHED"}
+              for c in LANG:
+                  subset=[r for r in rows if r["locale"]==c]
+                  perf={}
+                  for m in ["zero_shot","reference_grounded"]:
+                      scores=[r["chrF"] for r in subset if r["method"]==m and "chrF" in r]
+                      perf[m]={"n":len(scores),"mean_chrF":round(sum(scores)/len(scores),2) if scores else None}
+                  summary["per_locale"][c]={"rows":len(subset),"unflagged":sum(not r["flags"] for r in subset),"reference_status":inventory.get(c,{}),"reference_metrics":perf,"native_approval":False}
+              write("summary.json",summary)
+              print(json.dumps(summary,ensure_ascii=False),flush=True)
+          PY
+          timeout --signal=INT --kill-after=15s 22m python -u "$RUNNER_TEMP/evaluate.py" 2>&1 | tee evidence/inference.log
+      - name: Preserve actual outputs and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s1-10-grounded-reference-evidence
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: warn
