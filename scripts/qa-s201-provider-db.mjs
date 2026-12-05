@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { PrismaClient } from "@prisma/client";
-import { NextRequest } from "next/server";
+import { createRequire } from "node:module";
+const { NextRequest } = createRequire(import.meta.url)("next/server");
 import { sourceLoader } from "./qa-browser-module-loader.mjs";
 
 // This suite exercises the actual HTTP handlers with real isolated PostgreSQL
