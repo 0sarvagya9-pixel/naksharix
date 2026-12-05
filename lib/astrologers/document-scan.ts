@@ -29,7 +29,7 @@ export async function runClamScan(bytes: Uint8Array, fixtureDatabase?: string): 
       };
       const child = spawn("clamscan", args, {
         stdio: ["pipe", "ignore", "ignore"],
-        env: { PATH: process.env.PATH || "/usr/bin:/bin", LANG: "C" },
+        env: { NODE_ENV: process.env.NODE_ENV, PATH: process.env.PATH || "/usr/bin:/bin", LANG: "C" },
         windowsHide: true
       });
       const timer = setTimeout(() => { child.kill("SIGKILL"); finish("unavailable"); }, 20000);
