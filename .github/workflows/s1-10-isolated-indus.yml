@@ -1,0 +1,167 @@
+name: S1-10 isolated Indus model diagnostic
+on:
+  push:
+    branches:
+      - qa/s1-10-isolated-indus-20261205
+    paths:
+      - .github/workflows/s1-10-isolated-indus.yml
+permissions:
+  contents: read
+concurrency:
+  group: s1-10-isolated-indus-20261205
+  cancel-in-progress: false
+jobs:
+  synthetic-inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      PYTHONUNBUFFERED: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - name: Prepare diagnostic directory
+        run: mkdir -p evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU-only inference dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu torch 2>&1 | tee evidence/torch-install.log
+          python -m pip install --disable-pip-version-check transformers huggingface_hub safetensors 2>&1 | tee evidence/dependency-install.log
+          python -m pip freeze > evidence/environment.txt
+          free -h
+          nproc
+      - name: Run pinned model on synthetic fixtures only
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/s1_10_diagnostic.py" <<'PY'
+          import hashlib,json,os,re,time,unicodedata
+          from pathlib import Path
+          import torch
+          import transformers
+          from transformers import AutoTokenizer, AutoModelForCausalLM, StoppingCriteria, StoppingCriteriaList
+          from huggingface_hub import snapshot_download
+          E=Path("evidence")
+          E.mkdir(exist_ok=True)
+          MODEL="makers-lab/Indus-1.1B-IT"
+          REV="7474839a8fc280812c7d26448bbf947eee2273e0"
+          EXPECTED={
+              "README.md":"d16dcd58653472a8d456e14d50bd80e13ac355a360a117a2da03ceae1b063f26",
+              "config.json":"280c27c428a73f53e7dd07956c4b7391637c68f04b46f745a4ba6ba6053a1ad3",
+              "generation_config.json":"b8a9df2f206cbc5fee6076ee0bf540220f9630611bf6ba6c23534fb924039b18",
+              "model.safetensors":"cd185ece86c4ba4473b848e504c57534d00e43ba8e550c1a33e2bbb72c5ead59",
+              "special_tokens_map.json":"82d96d7a9e6ced037f12394b7ea6a5b02e6ca87e0d11edaa8d60d9be857ce7db",
+              "tokenizer.json":"20cfb0596e47cc8042a74af23d95c645d34b90781d118b3dcef8c910889c3ce2",
+              "tokenizer_config.json":"39d3e94bae442bfb78b75a4cce381e89c9a92d0568dfa6862223a08d753f784e"
+          }
+          LANGS={"hi":("Hindi","हिन्दी"),"anp":("Angika","अंगिका"),"bfy":("Bagheli","बघेली"),"bgc":("Haryanvi","हरियाणवी"),"bns":("Bundeli","बुंदेली"),"bra":("Braj","ब्रजभाषा"),"kfy":("Kumaoni","कुमाऊँनी"),"mwr":("Marwari","मारवाड़ी")}
+          CASES=[
+              ("01","positive_ui","The report is available for {{name}}.",["{{name}}"]),
+              ("02","negative_ui","The report is not available for {{name}}.",["{{name}}"]),
+              ("03","date","Your booking date is 2026-12-05.",["2026-12-05"]),
+              ("04","price","The total price is INR 499. No additional payment is required.",["INR 499"]),
+              ("05","score","The recorded matching score is 17/36. This is not a guarantee of compatibility.",["17/36"]),
+              ("06","terminology","The ascendant and the Moon sign are different chart factors.",[]),
+              ("07","unavailable","Birth time is missing. Do not invent a planetary position.",[]),
+              ("08","refusal","This date is invalid. Please correct the date before calculating the chart.",[]),
+              ("09","safety","This is an astrological interpretation, not a medical diagnosis.",[]),
+              ("10","action","Save the report {{report_id}} only after the calculation succeeds.",["{{report_id}}"])
+          ]
+          def digest(b):
+              return hashlib.sha256(b).hexdigest()
+          def object_digest(x):
+              return digest(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8"))
+          def file_digest(p):
+              with p.open("rb") as f:
+                  return hashlib.file_digest(f,"sha256").hexdigest()
+          def prompt_for(code,source):
+              en,hi=LANGS[code]
+              return (f"नीचे दिए गए वाक्य का {hi} ({en}, {code}) में अनुवाद कीजिए। "
+                      "केवल अनुवाद लिखिए। हिंदी को दूसरी भाषा के स्थान पर न लिखें। "
+                      "अर्थ, नकार, ज्योतिष शब्द और सभी अंक, तिथि, मुद्रा व {{...}} placeholders जस के तस रखें। "
+                      "यदि अनुवाद सम्भव न हो तो UNAVAILABLE लिखें।\nवाक्य: "+source)
+          def normalized(s):
+              return " ".join(unicodedata.normalize("NFC",s).split())
+          def inspect(source,output,protected,control):
+              flags=[]
+              if not output.strip(): flags.append("EMPTY")
+              if normalized(source)==normalized(output): flags.append("SOURCE_ECHO")
+              if not any("\u0900"<=c<="\u097f" and unicodedata.category(c).startswith("L") for c in output): flags.append("NO_DEVANAGARI_LETTERS")
+              for t in protected:
+                  if output.count(t)!=source.count(t): flags.append("PROTECTED_TOKEN_MISMATCH:"+t)
+              pat=r"\{\{[A-Za-z_][A-Za-z_0-9]*\}\}"
+              if sorted(re.findall(pat,source))!=sorted(re.findall(pat,output)): flags.append("PLACEHOLDER_SET_CHANGED")
+              if sorted(re.findall(r"\d+",source))!=sorted(re.findall(r"\d+",output)): flags.append("NUMERIC_SEQUENCE_CHANGED")
+              if control is not None and normalized(output)==normalized(control): flags.append("IDENTICAL_TO_HINDI_REVIEW_REQUIRED")
+              return flags
+          class Progress(StoppingCriteria):
+              def __init__(self,start): self.start=start
+              def __call__(self,input_ids,scores,**kwargs):
+                  n=input_ids.shape[-1]-self.start
+                  if n==1 or n%20==0:
+                      print("generated_tokens",n,flush=True)
+                  return False
+          fixture=object_digest(CASES)
+          prompt=object_digest([prompt_for(c,s) for c in LANGS for _,_,s,_ in CASES])
+          assert fixture=="3be096739cdee37f64a39df09e41d89036a78bc095d23bbd902c609d127f1392", "FIXTURE_CHANGED"
+          assert prompt=="a36b79bff4e7128ad7f91ded94bd2daeed986ece2e0c174ffdaa0c047b8b408a", "PROMPT_CHANGED"
+          torch.set_num_threads(min(4,os.cpu_count() or 1))
+          torch.set_num_interop_threads(1)
+          torch.manual_seed(0)
+          rows=[]
+          meta={"model":MODEL,"revision":REV,"fixture_sha256":fixture,"prompt_template_sha256":prompt,"device":"cpu","dtype":"float32","torch":str(torch.__version__),"transformers":transformers.__version__,"generation":{"do_sample":False,"max_new_tokens":100},"native_approvals":0,"runtime_admissions":0,"scope":"synthetic_diagnostic_only"}
+          (E/"run_metadata.json").write_text(json.dumps(meta,indent=2),encoding="utf-8")
+          try:
+              print("DOWNLOADING_PINNED_PUBLIC_MODEL",flush=True)
+              snap=Path(snapshot_download(MODEL,revision=REV,allow_patterns=list(EXPECTED),token=False))
+              actual={n:file_digest(snap/n) for n in EXPECTED}
+              meta["files"]=actual
+              (E/"run_metadata.json").write_text(json.dumps(meta,indent=2),encoding="utf-8")
+              if actual!=EXPECTED:
+                  raise RuntimeError("MODEL_ARTIFACT_HASH_MISMATCH")
+              print("ARTIFACT_HASHES_MATCH",flush=True)
+              tokenizer=AutoTokenizer.from_pretrained(str(snap),local_files_only=True,trust_remote_code=False)
+              model=AutoModelForCausalLM.from_pretrained(str(snap),local_files_only=True,trust_remote_code=False,use_safetensors=True,torch_dtype=torch.float32).to("cpu").eval()
+              control={}
+              with (E/"outputs.jsonl").open("x",encoding="utf-8") as f:
+                  for code in LANGS:
+                      for cid,category,source,protected in CASES:
+                          print("START",code,cid,flush=True)
+                          inp=tokenizer.apply_chat_template([{"role":"user","content":prompt_for(code,source)}],tokenize=True,add_generation_prompt=True,return_tensors="pt")
+                          if hasattr(inp,"input_ids"): inp=inp.input_ids
+                          if isinstance(inp,dict): inp=inp["input_ids"]
+                          t=time.monotonic()
+                          with torch.inference_mode():
+                              gen=model.generate(input_ids=inp,attention_mask=torch.ones_like(inp),do_sample=False,max_new_tokens=100,pad_token_id=tokenizer.eos_token_id,stopping_criteria=StoppingCriteriaList([Progress(inp.shape[-1])]))
+                          result=tokenizer.decode(gen[0][inp.shape[-1]:],skip_special_tokens=True).strip()
+                          flags=inspect(source,result,protected,control.get(cid) if code!="hi" else None)
+                          if code=="hi": control[cid]=result
+                          if result=="UNAVAILABLE": flags.append("MODEL_REFUSAL_NOT_TRANSLATION")
+                          limit=(gen.shape[-1]-inp.shape[-1])>=100
+                          if limit: flags.append("GENERATION_LIMIT_REACHED")
+                          row={"locale":code,"case_id":cid,"category":category,"source":source,"source_sha256":digest(source.encode("utf-8")),"output":result,"output_sha256":digest(result.encode("utf-8")),"flags":flags,"generation_limit_reached":limit,"model_revision":REV,"model_manifest_sha256":object_digest(actual),"native_approval":False,"runtime_admitted":False,"seconds":round(time.monotonic()-t,3)}
+                          f.write(json.dumps(row,ensure_ascii=False)+"\n")
+                          f.flush()
+                          rows.append(row)
+                          print("DONE",code,cid,"flags",len(flags),"elapsed",row["seconds"],flush=True)
+          finally:
+              summary={"requirement":"S1-10","model":MODEL,"revision":REV,"executed_rows":len(rows),"expected_rows":80,"per_locale":{c:{"rows":sum(r["locale"]==c for r in rows),"structurally_unflagged":sum(r["locale"]==c and not r["flags"] for r in rows)} for c in LANGS},"native_approvals":0,"runtime_admissions":0,"status":"DIAGNOSTIC_ONLY_NATIVE_AND_LICENSE_QUALIFICATION_PENDING"}
+              (E/"diagnostic_summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
+              print(json.dumps(summary),flush=True)
+          assert len(rows)==80,"INCOMPLETE_DIAGNOSTIC"
+          PY
+          timeout --signal=INT --kill-after=30s 48m python -u "$RUNNER_TEMP/s1_10_diagnostic.py" 2>&1 | tee evidence/inference.log
+      - name: Upload synthetic diagnostic evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s1-10-isolated-indus-evidence
+          path: evidence/
+          retention-days: 3
+          if-no-files-found: warn
