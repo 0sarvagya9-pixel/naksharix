@@ -677,10 +677,12 @@ jobs:
           fi
           node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/initial-content.config.ts --workers=1 --output=test-results/initial-content > initial-content-qa.log 2>&1
           INITIAL_CONTENT_EXIT=$?
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/approved-locale-seo.config.ts --workers=1 --output=test-results/approved-locales > approved-locales-qa.log 2>&1
+          APPROVED_LOCALES_EXIT=$?
           ROYAL_QA_OUTPUT_DIR=artifacts/royal-artwork-current node scripts/qa-royal-artwork-current.mjs > royal-artwork-current.log 2>&1
           ROYAL_ARTWORK_EXIT=$?
-          cat initial-content-qa.log royal-artwork-current.log
-          if [ "$INITIAL_CONTENT_EXIT" -ne 0 ] || [ "$ROYAL_ARTWORK_EXIT" -ne 0 ]; then exit 1; fi
+          cat initial-content-qa.log approved-locales-qa.log royal-artwork-current.log
+          if [ "$INITIAL_CONTENT_EXIT" -ne 0 ] || [ "$APPROVED_LOCALES_EXIT" -ne 0 ] || [ "$ROYAL_ARTWORK_EXIT" -ne 0 ]; then exit 1; fi
           node scripts/qa-navigation-accessibility.mjs > navigation-accessibility.log 2>&1
           NAVIGATION_EXIT=$?
           NAKSHARIX_REGISTRATION_BROWSER_BASE_URL="$PLAYWRIGHT_BASE_URL" node scripts/qa-registration-continuation-browser.mjs > registration-continuation.log 2>&1
@@ -700,6 +702,9 @@ jobs:
             royal-artwork-current.log
             artifacts/royal-artwork-current
             test-results/initial-content
+            approved-locales-qa.log
+            test-results/approved-locales
+            test-results/approved-locales-results.json
           retention-days: 1
           if-no-files-found: warn
       - name: Run actual draft-language preview browser acceptance
