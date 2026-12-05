@@ -1,0 +1,212 @@
+name: Stage12 encrypted missing-source continuation
+on:
+  push:
+    branches: ['work/stage12-translation-wave-20261205']
+    paths: ['.github/localization/stage12-wave-02.json']
+permissions:
+  contents: read
+concurrency:
+  group: stage12-missing-source-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref_name == 'work/stage12-translation-wave-20261205' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      priority: ${{ steps.prepare.outputs.priority }}
+      priority_count: ${{ steps.prepare.outputs.priority_count }}
+      remaining: ${{ steps.prepare.outputs.remaining }}
+      remaining_count: ${{ steps.prepare.outputs.remaining_count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify the current source and immutable missing-only grants
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          npm ci --ignore-scripts
+          mkdir -p "$RUNNER_TEMP/stage12-source"
+          node scripts/build-localization-corpus.mjs --out "$RUNNER_TEMP/stage12-source/corpus.json"
+          node --input-type=module -e 'import { inScopeLanguageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(inScopeLanguageRegistry));' > "$RUNNER_TEMP/stage12-source/registry.json"
+          python scripts/localization-stage12-wave.py prepare \
+            --corpus "$RUNNER_TEMP/stage12-source/corpus.json" \
+            --registry "$RUNNER_TEMP/stage12-source/registry.json" \
+            --out "$RUNNER_TEMP/stage12-public-source"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage12-public-source-${{ github.sha }}
+          path: ${{ runner.temp }}/stage12-public-source
+          retention-days: 14
+          if-no-files-found: error
+  priority:
+    needs: prepare
+    if: needs.prepare.outputs.priority_count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.timeoutMinutes }}
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.prepare.outputs.priority) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        id: source
+        with:
+          name: stage12-public-source-${{ github.sha }}
+          path: ${{ runner.temp }}/stage12-public-source
+      - name: Reuse only immutable public model data
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/stage12-public-models
+          key: stage12-public-model-${{ runner.os }}-${{ matrix.engine }}-${{ matrix.engine == 'madlad' && '724392861bbe8d3d43fc0407ca1e4975f80a3e57' || 'abf8512c45febe9cc9fbb30ee781bb3be4f18956' }}
+      - name: Install the existing checksum-bound CPU adapter
+        shell: bash
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          if [ "$ENGINE" = madlad ]; then
+            python -m pip install --disable-pip-version-check --only-binary=:all: ctranslate2==4.6.0 tokenizers==0.21.2 huggingface-hub==0.34.4
+          elif [ "$ENGINE" = indic ]; then
+            python -m pip install --disable-pip-version-check --only-binary=:all: ctranslate2==4.6.0 sentencepiece==0.2.1 sacremoses==0.1.1 regex==2025.11.3 huggingface-hub==0.34.4
+            python -m pip download --only-binary=:all: --no-deps bhashantar==0.1.1 -d "$RUNNER_TEMP/indic-wheel"
+            echo "5c192b66a2a354470f31c7757e53806bd5d709f3553f01245fedbc4b34e89f67  $RUNNER_TEMP/indic-wheel/bhashantar-0.1.1-py3-none-any.whl" | sha256sum --check --strict
+            python -m pip install --no-deps "$RUNNER_TEMP/indic-wheel/bhashantar-0.1.1-py3-none-any.whl"
+          else
+            exit 1
+          fi
+      - name: Run the granted locale within its explicit budget
+        shell: bash
+        env:
+          HF_HOME: ${{ runner.temp }}/stage12-public-models
+          TARGET_LOCALE: ${{ matrix.locale }}
+          SOURCE_PHASE: ${{ matrix.phase }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python scripts/localization-stage12-wave.py run \
+            --public "$RUNNER_TEMP/stage12-public-source" \
+            --locale "$TARGET_LOCALE" --phase "$SOURCE_PHASE" \
+            --work "$RUNNER_TEMP/stage12-private-worker"
+      - name: Encrypt validated complete or partial targets and preserve pending source indexes
+        id: seal
+        if: always() && steps.source.outcome == 'success'
+        shell: bash
+        env:
+          TARGET_LOCALE: ${{ matrix.locale }}
+          SOURCE_PHASE: ${{ matrix.phase }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python scripts/localization-stage12-wave.py seal \
+            --public "$RUNNER_TEMP/stage12-public-source" \
+            --locale "$TARGET_LOCALE" --phase "$SOURCE_PHASE" \
+            --work "$RUNNER_TEMP/stage12-private-worker" \
+            --out "$RUNNER_TEMP/stage12-sealed"
+      - name: Upload ciphertext and source-only checkpoint counts
+        if: always() && steps.seal.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage12-wave-${{ matrix.phase }}-${{ matrix.locale }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/stage12-sealed/drafts.cms
+            ${{ runner.temp }}/stage12-sealed/sanitized-receipt.json
+          retention-days: 14
+          if-no-files-found: error
+          include-hidden-files: false
+  remaining:
+    needs: [prepare, priority]
+    if: always() && needs.prepare.result == 'success' && needs.prepare.outputs.remaining_count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.timeoutMinutes }}
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.prepare.outputs.remaining) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        id: source
+        with:
+          name: stage12-public-source-${{ github.sha }}
+          path: ${{ runner.temp }}/stage12-public-source
+      - name: Reuse only immutable public model data
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/stage12-public-models
+          key: stage12-public-model-${{ runner.os }}-${{ matrix.engine }}-${{ matrix.engine == 'madlad' && '724392861bbe8d3d43fc0407ca1e4975f80a3e57' || 'abf8512c45febe9cc9fbb30ee781bb3be4f18956' }}
+      - name: Install the existing checksum-bound CPU adapter
+        shell: bash
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          if [ "$ENGINE" = madlad ]; then
+            python -m pip install --disable-pip-version-check --only-binary=:all: ctranslate2==4.6.0 tokenizers==0.21.2 huggingface-hub==0.34.4
+          elif [ "$ENGINE" = indic ]; then
+            python -m pip install --disable-pip-version-check --only-binary=:all: ctranslate2==4.6.0 sentencepiece==0.2.1 sacremoses==0.1.1 regex==2025.11.3 huggingface-hub==0.34.4
+            python -m pip download --only-binary=:all: --no-deps bhashantar==0.1.1 -d "$RUNNER_TEMP/indic-wheel"
+            echo "5c192b66a2a354470f31c7757e53806bd5d709f3553f01245fedbc4b34e89f67  $RUNNER_TEMP/indic-wheel/bhashantar-0.1.1-py3-none-any.whl" | sha256sum --check --strict
+            python -m pip install --no-deps "$RUNNER_TEMP/indic-wheel/bhashantar-0.1.1-py3-none-any.whl"
+          else
+            exit 1
+          fi
+      - name: Run the granted locale within its explicit budget
+        shell: bash
+        env:
+          HF_HOME: ${{ runner.temp }}/stage12-public-models
+          TARGET_LOCALE: ${{ matrix.locale }}
+          SOURCE_PHASE: ${{ matrix.phase }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python scripts/localization-stage12-wave.py run \
+            --public "$RUNNER_TEMP/stage12-public-source" \
+            --locale "$TARGET_LOCALE" --phase "$SOURCE_PHASE" \
+            --work "$RUNNER_TEMP/stage12-private-worker"
+      - name: Encrypt validated complete or partial targets and preserve pending source indexes
+        id: seal
+        if: always() && steps.source.outcome == 'success'
+        shell: bash
+        env:
+          TARGET_LOCALE: ${{ matrix.locale }}
+          SOURCE_PHASE: ${{ matrix.phase }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python scripts/localization-stage12-wave.py seal \
+            --public "$RUNNER_TEMP/stage12-public-source" \
+            --locale "$TARGET_LOCALE" --phase "$SOURCE_PHASE" \
+            --work "$RUNNER_TEMP/stage12-private-worker" \
+            --out "$RUNNER_TEMP/stage12-sealed"
+      - name: Upload ciphertext and source-only checkpoint counts
+        if: always() && steps.seal.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage12-wave-${{ matrix.phase }}-${{ matrix.locale }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/stage12-sealed/drafts.cms
+            ${{ runner.temp }}/stage12-sealed/sanitized-receipt.json
+          retention-days: 14
+          if-no-files-found: error
+          include-hidden-files: false
