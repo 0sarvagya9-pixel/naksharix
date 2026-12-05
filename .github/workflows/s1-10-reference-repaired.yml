@@ -1,0 +1,339 @@
+name: S1-10 corrected exact-language reference qualification
+on:
+  push:
+    branches:
+      - qa/s1-10-isolated-indus-20261205
+    paths:
+      - .github/workflows/s1-10-reference-repaired.yml
+permissions:
+  contents: read
+concurrency:
+  group: s1-10-reference-repaired-20261205
+  cancel-in-progress: false
+jobs:
+  grounded-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      OMP_NUM_THREADS: '4'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - run: mkdir -p evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU-only diagnostic dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          CMAKE_ARGS="-DGGML_NATIVE=ON" CMAKE_BUILD_PARALLEL_LEVEL=4 python -m pip install --disable-pip-version-check llama-cpp-python==0.3.16 huggingface_hub==0.34.4 sacrebleu==2.5.1 2>&1 | tee evidence/install.log
+          python -m pip freeze > evidence/environment.txt
+      - name: Reference-grounded tests and exact protected-span handling
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/evaluate.py" <<'PY'
+          import hashlib,json,os,pathlib,re,time,unicodedata,collections
+          from huggingface_hub import HfApi,hf_hub_download
+          from llama_cpp import Llama
+          from sacrebleu.metrics import CHRF
+          E=pathlib.Path("evidence")
+          API=HfApi()
+          DATA="google/smol"
+          DATA_REV="fdaff3a1a019f89fa30a562a85d7c1d3e9150444"
+          MODEL="fzhnk/qwen3-4b-instruct-2507-gguf"
+          MODEL_REV="9dd09a101cf5d79ffbebec7993b88bf7dfe61278"
+          FILE="qwen3-4b-instruct-2507-q4_K_M.gguf"
+          WEIGHT_SHA="85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9"
+          LANG={"anp":"Angika (अंगिका)","bfy":"Bagheli (बघेली)","bgc":"Haryanvi (हरियाणवी)","bns":"Bundeli (बुंदेली)","bra":"Braj Bhasha (ब्रजभाषा)","kfy":"Kumaoni (कुमाऊँनी)","mwr":"Marwari (मारवाड़ी)"}
+          CASES=[
+            ("P01","The report for {{name}} is ready."),
+            ("P02","The report for {{name}} is not ready."),
+            ("P03","The price is INR 625. Do not pay twice."),
+            ("P04","A refund of INR 275 has not been completed."),
+            ("P05","The ascendant (Lagna) and Moon sign (Chandra Rashi) are distinct."),
+            ("P06","Your booking is on 2027-01-19. Your reference is {{order_id}}.")
+          ]
+          SPANS=re.compile(r"\{\{[A-Za-z_][A-Za-z_0-9]*\}\}|INR \d+|\d{4}-\d{2}-\d{2}|\d+/\d+|(?<!\w)\d+(?!\w)")
+          SLOT=re.compile(r"\[\[P(\d+)\]\]")
+          def sha(s): return hashlib.sha256(s.encode("utf-8")).hexdigest()
+          def norm(s): return " ".join(unicodedata.normalize("NFC",s).split())
+          def write(name,data): (E/name).write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf-8")
+          def filehash(path):
+              with path.open("rb") as f: return hashlib.file_digest(f,"sha256").hexdigest()
+          def devletters(s): return sum("\u0900"<=c<="\u097f" and c.isalpha() for c in s)
+          def license_id(info): return str(info.card_data.get("license","") if info.card_data else "")
+          def protect(source):
+              vals=[]
+              if SLOT.search(source): raise ValueError("SOURCE_SLOT_COLLISION")
+              def f(m):
+                  vals.append(m.group(0))
+                  return "[[P%d]]"%(len(vals)-1)
+              return SPANS.sub(f,source),vals
+          def restore(out,vals):
+              ids=[int(i) for i in SLOT.findall(out)]
+              if sorted(ids)!=list(range(len(vals))):
+                  return None,"SLOT_MISSING_DUPLICATE_OR_UNKNOWN"
+              if SPANS.search(SLOT.sub("",out)):
+                  return None,"UNEXPECTED_LITERAL_NUMERIC_OR_PLACEHOLDER"
+              if "[[" in SLOT.sub("",out) or "]]" in SLOT.sub("",out):
+                  return None,"MALFORMED_SLOT"
+              return SLOT.sub(lambda m:vals[int(m.group(1))],out),None
+          def selftest():
+              s="Report {{name}} costs INR 625 on 2027-01-19."
+              masked,vals=protect(s)
+              assert vals==["{{name}}","INR 625","2027-01-19"]
+              assert restore("[[P2]] को [[P0]] की कीमत [[P1]] है।",vals)[1] is None
+              assert restore("[[P0]] [[P0]] [[P2]]",vals)[0] is None
+              assert restore("[[P0]] [[P1]] [[P3]]",vals)[0] is None
+              assert restore("[[P0]] [[P1]] [[P2]] 99",vals)[0] is None
+              assert restore("सही",[])[0]=="सही"
+              assert restore("सही [[P0]]",[])[0] is None
+          selftest()
+          # Exact-language source files only. Never alias a neighboring language.
+          dinfo=API.dataset_info(DATA,revision=DATA_REV,files_metadata=True,token=False)
+          assert dinfo.sha==DATA_REV,"DATA_REVISION_CHANGED"
+          assert license_id(dinfo)=="cc-by-4.0","DATA_LICENSE_NOT_CONFIRMED"
+          siblings={s.rfilename:s for s in dinfo.siblings}
+          inventory={}
+          documents={}
+          lexicon={}
+          def check_file(name):
+              meta=siblings[name]
+              path=pathlib.Path(hf_hub_download(DATA,name,repo_type="dataset",revision=dinfo.sha,token=False))
+              raw=path.read_bytes()
+              if meta.lfs:
+                  assert hashlib.sha256(raw).hexdigest()==meta.lfs.sha256
+              else:
+                  assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==meta.blob_id
+              return path,hashlib.sha256(raw).hexdigest()
+          def exact_pairs(record,code,kind):
+              if record.get("sl")!="en" or record.get("tl")!=code:
+                  return [],"LANGUAGE_ID_MISMATCH"
+              if kind=="smoldoc":
+                  a,b=record.get("srcs"),record.get("trgs")
+                  if not isinstance(a,list) or not isinstance(b,list) or len(a)!=len(b) or not all(isinstance(x,str) for x in a+b):
+                      return [],"MALFORMED_ALIGNED_DOCUMENT"
+                  return list(zip(a,b)),None
+              if kind=="smolsent":
+                  a,b=record.get("src"),record.get("trg")
+                  if not isinstance(a,str) or not isinstance(b,str):
+                      return [],"MALFORMED_SENTENCE"
+                  return [(a,b)],None
+              if kind=="gatitos":
+                  a,b=record.get("src"),record.get("trgs")
+                  if not isinstance(a,str) or not isinstance(b,list) or not b or not all(isinstance(x,str) for x in b):
+                      return [],"MALFORMED_LEXICON"
+                  return [(a,t) for t in b],None
+              return [],"UNKNOWN_SCHEMA"
+          def parser_tests():
+              base={"sl":"en","tl":"bfy"}
+              assert exact_pairs(dict(base,srcs=["A","B"],trgs=["अ","ब"]),"bfy","smoldoc")==([("A","अ"),("B","ब")],None)
+              assert exact_pairs(dict(base,srcs=["A","B"],trgs=["अ"]),"bfy","smoldoc")[1]=="MALFORMED_ALIGNED_DOCUMENT"
+              assert exact_pairs(dict(base,srcs=["A",1],trgs=["अ","ब"]),"bfy","smoldoc")[1]=="MALFORMED_ALIGNED_DOCUMENT"
+              assert exact_pairs(dict(base,src="A",trg="अ"),"bfy","smolsent")==([("A","अ")],None)
+              assert exact_pairs(dict(base,src="A",trgs=["अ","ब"]),"bfy","gatitos")==([("A","अ"),("A","ब")],None)
+              assert exact_pairs(dict(base,src="A",trgs="अ"),"bfy","gatitos")[1]=="MALFORMED_LEXICON"
+              assert exact_pairs(dict(base,src="A",trg="अ"),"bra","smolsent")[1]=="LANGUAGE_ID_MISMATCH"
+              assert exact_pairs({"src":"A","trg":"अ"},"bfy","smolsent")[1]=="LANGUAGE_ID_MISMATCH"
+              assert exact_pairs(dict(base,src="A",trg="अ"),"bfy","unknown")[1]=="UNKNOWN_SCHEMA"
+              print("EXACT_LANGUAGE_SCHEMA_UNIT_TESTS=9/9",flush=True)
+          parser_tests()
+          for code in LANG:
+              name=next((n for n in [f"smoldoc/en_{code}.jsonl",f"smolsent/en_{code}.jsonl",f"gatitos/en_{code}.jsonl"] if n in siblings),None)
+              if not name:
+                  inventory[code]={"status":"NO_EXACT_LANGUAGE_FILE_AT_PINNED_REVISION"}
+                  continue
+              path,checksum=check_file(name)
+              kind=name.split("/")[0]
+              raw=[json.loads(line) for line in path.read_text("utf-8").splitlines() if line.strip()]
+              pairs=[]
+              invalid=collections.Counter()
+              accepted_records=0
+              filtered_pairs=0
+              seen=set()
+              for rec in raw:
+                  items,err=exact_pairs(rec,code,kind)
+                  if err: invalid[err]+=1; continue
+                  accepted_records+=1
+                  docid=sha(json.dumps({"file":name,"id":rec.get("id",rec.get("src",rec.get("srcs")))},ensure_ascii=False,sort_keys=True))
+                  for source,target in items:
+                      if not source.strip() or devletters(target)==0 or norm(source)==norm(target):
+                          filtered_pairs+=1; continue
+                      key=(norm(source),norm(target))
+                      if key in seen: filtered_pairs+=1; continue
+                      seen.add(key)
+                      pairs.append({"source":source,"target":target,"doc":docid,"source_sha256":sha(source),"target_sha256":sha(target),"source_original":rec.get("is_src_orig",rec.get("is_source_orig"))})
+              inventory[code]={"status":"PARSED_REFERENCE_DATA" if pairs else "NO_USABLE_PAIRS","file":name,"file_sha256":checksum,"raw_records":len(raw),"schema_valid_records":accepted_records,"parsed_pairs":len(pairs),"filtered_pairs":filtered_pairs,"invalid_records":dict(invalid),"license":"cc-by-4.0","kind":kind}
+              assert accepted_records+sum(invalid.values())==len(raw)
+              assert not invalid,"SMOL_SCHEMA_OR_LANGUAGE_MISMATCH:"+code
+              assert pairs,"EMPTY_EXACT_LANGUAGE_CORPUS:"+code
+              if kind=="gatitos": lexicon[code]=pairs
+              else: documents[code]=pairs
+          for code in ("bfy","bns","bra","kfy"):
+              assert len(documents.get(code,[]))>=100,"EXPECTED_SENTENCE_CORPUS_MISSING:"+code
+          assert len(lexicon.get("mwr",[]))>=100,"EXPECTED_MARWARI_LEXICON_MISSING"
+          # FLORES-IN is a separate benchmark. Its reference targets are never included in prompts.
+          # The provider's CC BY-SA 4.0 license and canary benchmark restriction are preserved.
+          BENCH="google/IndicGenBench_flores_in"
+          benchmark={}
+          try:
+              bi=API.dataset_info(BENCH,revision="f865043",files_metadata=True,token=False)
+              assert bi.sha.startswith("f865043") and license_id(bi)=="cc-by-sa-4.0"
+              bs={x.rfilename:x for x in bi.siblings}
+              for code in ("bgc","mwr"):
+                  n=f"flores_en_{code}_test.json"
+                  assert n in bs,"BENCHMARK_FILE_MISSING"
+                  meta=bs[n]
+                  p=pathlib.Path(hf_hub_download(BENCH,n,repo_type="dataset",revision=bi.sha,token=False))
+                  raw=p.read_bytes()
+                  if meta.lfs: assert hashlib.sha256(raw).hexdigest()==meta.lfs.sha256
+                  else: assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==meta.blob_id
+                  obj=json.loads(raw)
+                  assert "canary" in obj and isinstance(obj["examples"],list)
+                  rows=[]
+                  for v in obj["examples"]:
+                      assert v.get("lang")==code and v.get("translation_direction")=="enxx"
+                      a,b=v.get("source"),v.get("target")
+                      if isinstance(a,str) and isinstance(b,str) and 5<=len(a.split())<=25 and devletters(b)>0:
+                          rows.append({"source":a,"target":b,"doc":sha(a),"source_sha256":sha(a),"target_sha256":sha(b)})
+                  assert len(rows)>=10,"INSUFFICIENT_BENCHMARK_ROWS"
+                  benchmark[code]=sorted(rows,key=lambda x:x["source_sha256"])[:8]
+                  inventory.setdefault(code,{})["held_out_benchmark"]={"dataset":BENCH,"revision":bi.sha,"file":n,"file_sha256":hashlib.sha256(raw).hexdigest(),"license":"cc-by-sa-4.0","usable_rows":len(rows),"selected_rows":8,"usage":"evaluation only; reference targets never enter model prompts"}
+          except Exception as e:
+              write("benchmark_blocker.json",{"dataset":BENCH,"error_type":type(e).__name__,"error":str(e)[:300]})
+              print("BENCHMARK_SOURCE_BLOCKED",type(e).__name__,flush=True)
+          # Angika lexicon: open metadata and files checked but provenance is not independently qualified.
+          # Keep this candidate separate from professional human-reference counts.
+          ANG="PRX007/angika-hindi-parallel-lexicon"
+          angika=[]
+          try:
+              ai=API.dataset_info(ANG,revision="df70718",files_metadata=True,token=False)
+              assert ai.sha.startswith("df70718") and license_id(ai)=="cc-by-4.0"
+              file_receipts=[]
+              for meta in ai.siblings:
+                  n=meta.rfilename
+                  if not n.startswith("data/") or not n.endswith(".jsonl"):continue
+                  p=pathlib.Path(hf_hub_download(ANG,n,repo_type="dataset",revision=ai.sha,token=False))
+                  raw=p.read_bytes()
+                  if meta.lfs: assert hashlib.sha256(raw).hexdigest()==meta.lfs.sha256
+                  else: assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==meta.blob_id
+                  file_receipts.append({"file":n,"sha256":hashlib.sha256(raw).hexdigest()})
+                  for line in raw.decode("utf-8").splitlines():
+                      if not line.strip():continue
+                      rec=json.loads(line)
+                      a,b=rec.get("hindi"),rec.get("angika")
+                      if isinstance(a,str) and isinstance(b,str) and 0<devletters(a) and 0<devletters(b) and len(a)<60 and len(b)<120 and norm(a)!=norm(b):
+                          angika.append({"source":a,"target":b,"doc":sha(n+"|"+a),"source_sha256":sha(a),"target_sha256":sha(b)})
+              inventory.setdefault("anp",{})["community_lexicon"]={"dataset":ANG,"revision":ai.sha,"license":"cc-by-4.0","candidate_rows":len(angika),"files":file_receipts,"provenance":"community source; native qualifications not established; diagnostic only"}
+          except Exception as e:
+              write("angika_source_blocker.json",{"dataset":ANG,"error_type":type(e).__name__,"error":str(e)[:300]})
+          write("source_inventory.json",{"dataset":DATA,"revision":dinfo.sha,"license":license_id(dinfo),"attribution":"Caswell et al., SMOL; Jones et al., GATITOS; https://huggingface.co/datasets/google/smol ; Singh et al., IndicGenBench; https://huggingface.co/datasets/google/IndicGenBench_flores_in ; PRX007 Angika-Hindi Parallel Lexicon, https://huggingface.co/datasets/PRX007/angika-hindi-parallel-lexicon","languages":inventory,"native_project_approvals":0})
+          print("REFERENCE_INVENTORY",json.dumps(inventory,ensure_ascii=False),flush=True)
+          mi=API.model_info(MODEL,revision=MODEL_REV,files_metadata=True,token=False)
+          assert mi.sha==MODEL_REV and license_id(mi)=="apache-2.0"
+          weight=pathlib.Path(hf_hub_download(MODEL,FILE,revision=MODEL_REV,token=False))
+          assert filehash(weight)==WEIGHT_SHA
+          llm=Llama(model_path=str(weight),n_ctx=4096,n_threads=min(4,os.cpu_count() or 1),n_gpu_layers=0,seed=42,verbose=False,chat_format="chatml")
+          rows=[]
+          def run(prompt,source,code,method,refs,masked=False,ref_target=None,case=None):
+              text=source
+              vals=[]
+              if masked: text,vals=protect(source)
+              body=prompt+"\nSOURCE:\n"+text
+              t=time.monotonic()
+              answer=llm.create_chat_completion(messages=[{"role":"user","content":body}],max_tokens=144,temperature=0.0,top_p=1.0,seed=42)["choices"][0]
+              raw=answer["message"]["content"].strip()
+              out,err=restore(raw,vals) if masked else (raw,None)
+              flags=[]
+              if err: flags.append(err)
+              if out is None: out=""
+              if not out.strip() or norm(out)=="UNAVAILABLE": flags.append("NO_TRANSLATION")
+              if devletters(out)==0: flags.append("NO_DEVANAGARI")
+              if norm(source)==norm(out):flags.append("SOURCE_ECHO")
+              if answer["finish_reason"]=="length":flags.append("TRUNCATED")
+              if sorted(SPANS.findall(source))!=sorted(SPANS.findall(out)): flags.append("PROTECTED_SPAN_MISMATCH")
+              if re.search(r"<think>|SOURCE:|TRANSLATION:|Return only|केवल अनुवाद|दिए गए वाक्य",out,re.I): flags.append("INSTRUCTION_ECHO")
+              row={"locale":code,"case":case,"method":method,"source":source,"source_sha256":sha(source),"reference_documents":sorted(set(x["doc"] for x in refs)),"reference_source_hashes":[x["source_sha256"] for x in refs],"raw":raw,"output":out,"output_sha256":sha(out),"flags":flags,"elapsed_s":round(time.monotonic()-t,3),"native_approval":False,"runtime_admitted":False}
+              if ref_target is not None:
+                  row["human_reference"]=ref_target
+                  row["human_reference_sha256"]=sha(ref_target)
+                  row["chrF"]=CHRF().sentence_score(out,[ref_target]).score
+              rows.append(row)
+              with (E/"outputs.jsonl").open("a",encoding="utf-8") as f:f.write(json.dumps(row,ensure_ascii=False)+"\n")
+              print("DONE",code,case,method,flags,row.get("chrF"),flush=True)
+              return row
+          def base_prompt(code):
+              return f"Translate English into natural contemporary {LANG[code]}, ISO code {code}, in Devanagari. Use that exact regional variety, not standard Hindi or another regional language. Return just the translated text. If you cannot translate accurately, return UNAVAILABLE."
+          def grounding(code,refs):
+              examples="\n".join(json.dumps({"English":x["source"],"Target":x["target"]},ensure_ascii=False) for x in refs)
+              return base_prompt(code)+"\nThese public human-translated examples illustrate the requested language. Do not copy unrelated content. Preserve the source meaning and negation.\n"+examples
+          try:
+              for code in LANG:
+                  pool=documents.get(code,[])
+                  examples=[x for x in pool if x.get("source_original") is True and int(x["doc"][:8],16)%5!=0 and 3<=len(x["source"].split())<=15 and len(x["target"])<180]
+                  held=[x for x in pool if int(x["doc"][:8],16)%5==0 and 5<=len(x["source"].split())<=15 and len(x["target"])<200]
+                  example_sources={norm(x["source"]) for x in examples}
+                  held=[x for x in held if norm(x["source"]) not in example_sources]
+                  refs=[]
+                  for x in sorted(examples,key=lambda x:x["source_sha256"]):
+                      if all(x["doc"]!=v["doc"] for v in refs):refs.append(x)
+                      if len(refs)==4:break
+                  if code in lexicon and not refs:
+                      terms={"report","price","payment","time","date","name","money","not","ready","day","moon","book","year","month","number","cost","pay","again"}
+                      refs=[x for x in lexicon[code] if norm(x["source"]).lower() in terms]
+                      refs=list({norm(x["source"]):x for x in refs}.values())[:8]
+                  chosen=[]
+                  for x in sorted(held,key=lambda x:x["source_sha256"]):
+                      if all(x["doc"]!=v["doc"] for v in chosen+refs):chosen.append(x)
+                      if len(chosen)==5:break
+                  if code in documents:
+                      assert len(refs)==4 and len(chosen)==5,"INSUFFICIENT_DISJOINT_REFERENCES:"+code
+                      for i,x in enumerate(chosen):
+                          run(base_prompt(code),x["source"],code,"zero_shot",[],ref_target=x["target"],case=f"REF{i}")
+                          run(grounding(code,refs),x["source"],code,"reference_grounded",refs,ref_target=x["target"],case=f"REF{i}")
+                  if code in benchmark:
+                      for i,x in enumerate(benchmark[code]):
+                          run(base_prompt(code),x["source"],code,"flores_evaluation_only",[],ref_target=x["target"],case=f"FLORES{i}")
+                  # Cross-language community lexical context is not an independent native reference.
+                  candidate_refs=[]
+                  if code=="anp" and angika:
+                      terms={"नहीं","फिर","आज","कल","कब","समय","दिन","पहले","बाद","करना","होना"}
+                      candidate_refs=list({norm(x["source"]):x for x in angika if norm(x["source"]) in terms}.values())[:8]
+                  for cid,source in CASES:
+                      prompt=grounding(code,refs) if refs else base_prompt(code)
+                      active_refs=refs
+                      method="grounded_slot" if refs else "corrected_slot_no_reference"
+                      if candidate_refs:
+                          prompt+="\nUnverified Hindi-to-Angika lexical hints (diagnostic only, do not output Hindi):\n"+"\n".join(json.dumps({"Hindi":x["source"],"Angika":x["target"]},ensure_ascii=False) for x in candidate_refs)
+                          active_refs=candidate_refs
+                          method="community_lexicon_slot"
+                      _,vals=protect(source)
+                      if vals:
+                          prompt+="\nCopy the following exact placeholders once each, unchanged: "+", ".join("[[P%d]]"%i for i in range(len(vals)))+". Do not add new numeric values or placeholders."
+                      else:
+                          prompt+="\nThe source has no protected placeholders. Do not generate any placeholders, numeric values or unrelated text."
+                      run(prompt,source,code,method,active_refs,masked=True,case=cid)
+          finally:
+              summary={"dataset_revision":dinfo.sha,"model_revision":MODEL_REV,"model_sha256":WEIGHT_SHA,"rows":len(rows),"per_locale":{},"native_project_approvals":0,"runtime_admissions":0,"status":"DIAGNOSTIC_ONLY_NATIVE_ACCEPTANCE_NOT_ESTABLISHED"}
+              for c in LANG:
+                  subset=[r for r in rows if r["locale"]==c]
+                  perf={}
+                  for m in ["zero_shot","reference_grounded","flores_evaluation_only"]:
+                      scores=[r["chrF"] for r in subset if r["method"]==m and "chrF" in r]
+                      perf[m]={"n":len(scores),"mean_chrF":round(sum(scores)/len(scores),2) if scores else None}
+                  summary["per_locale"][c]={"rows":len(subset),"unflagged":sum(not r["flags"] for r in subset),"reference_status":inventory.get(c,{}),"reference_metrics":perf,"native_approval":False}
+              write("summary.json",summary)
+              print(json.dumps(summary,ensure_ascii=False),flush=True)
+          PY
+          timeout --signal=INT --kill-after=15s 22m python -u "$RUNNER_TEMP/evaluate.py" 2>&1 | tee evidence/inference.log
+      - name: Preserve actual outputs and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s1-10-reference-repaired-evidence
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: warn
