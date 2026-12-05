@@ -234,6 +234,18 @@ jobs:
           FINAL_EXIT=$?
           cat quality-qa.log
           if [ "$QA_EXIT" -ne 0 ] || [ "$FINAL_EXIT" -ne 0 ]; then exit 1; fi
+      - name: Qualify Stage 1 and 2 continuation without changing the frozen calculation package
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            node scripts/qa-legacy-appointments.mjs
+            node scripts/qa-puja-partner-amendment.mjs
+            node scripts/qa-localization-seo-source.mjs
+            python3 scripts/qa-localization-blog-reanchor.py
+            node scripts/qa-numerology-discovery.mjs
+            node scripts/qa-shop-concept-continuation.mjs
+          } 2>&1 | tee -a quality-qa.log
       - name: Upload complete QA log
         if: always()
         uses: actions/upload-artifact@v4
