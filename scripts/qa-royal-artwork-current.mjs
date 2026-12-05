@@ -18,7 +18,8 @@ assert(['127.0.0.1','localhost','[::1]'].includes(target.hostname),'Royal QA req
 assert(!target.username&&!target.password,'No credentials in the QA URL');
 const executable=process.env.REVIEW_CHROMIUM||undefined;
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
-const git=(...args)=>cp.execFileSync('git',args,{cwd:repo}).toString().trim();
+// CI switches HOME for Firefox; trust only this known checkout for read-only identity commands.
+const git=(...args)=>cp.execFileSync('git',['-c',`safe.directory=${repo}`,...args],{cwd:repo}).toString().trim();
 const signs=['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
 const title=s=>s[0].toUpperCase()+s.slice(1);
 const lum=rgb=>rgb.slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);

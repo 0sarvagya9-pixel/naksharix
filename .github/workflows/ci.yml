@@ -5,6 +5,10 @@ on:
     branches: [main, complete-production-polish]
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   offline-language-drafts:
     if: github.event_name == 'pull_request' && github.head_ref == 'feat/global-multilingual-regional-engine-20261201'
