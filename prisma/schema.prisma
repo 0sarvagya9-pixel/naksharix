@@ -1585,6 +1585,9 @@ model ProviderCredentialDocument {
   bytes               Bytes
   sha256              String
   sizeBytes           Int
+  consentVersion      String
+  submittedById       String
+  consentedAt         DateTime
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
   astrologerProfile   AstrologerProfile? @relation(fields: [astrologerProfileId], references: [id], onDelete: Cascade)

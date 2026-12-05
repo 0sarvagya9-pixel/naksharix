@@ -47,8 +47,8 @@ function revision(request: Request) {
   const date = new Date(value);
   return Number.isFinite(date.getTime()) && date.toISOString() === value ? date : null;
 }
-function metadata(document: { sha256: string; sizeBytes: number; updatedAt: Date } | null, providerRevision: Date) {
-  return { document, providerRevision: providerRevision.toISOString() };
+function metadata(scope: Scope, document: { sha256: string; sizeBytes: number; updatedAt: Date } | null, providerRevision: Date) {
+  return { kind: scope.kind, targetId: scope.id, document, providerRevision: providerRevision.toISOString() };
 }
 function errorResponse(error: unknown) {
   if (error instanceof ProviderDocumentError) return fail(error.message, error.status);
@@ -65,7 +65,7 @@ export async function GET(request: Request) {
     if (!parent) return fail("Not found", 404);
     if (new URL(request.url).searchParams.get("download") !== "1") {
       const document = await prisma.providerCredentialDocument.findUnique({ where: whereFor(scope), select: docSelect });
-      return ok(metadata(document, parent.updatedAt));
+      return ok(metadata(scope, document, parent.updatedAt));
     }
     const document = await prisma.providerCredentialDocument.findUnique({ where: whereFor(scope),
       select: { ...docSelect, bytes: true } });
@@ -128,7 +128,7 @@ async function mutate(request: Request, action: "upload" | "remove") {
         await tx.providerCredentialDocument.delete({ where: whereFor(scope) });
       } else {
         if (!bytes || !hash) throw Error("Validated certificate unavailable");
-        const content = { bytes, sha256: hash, sizeBytes: bytes.byteLength, updatedAt };
+        const content = { bytes, sha256: hash, sizeBytes: bytes.byteLength, updatedAt, consentVersion: PROVIDER_DOCUMENT_CONSENT, submittedById: actor.id, consentedAt: updatedAt };
         document = await tx.providerCredentialDocument.upsert({
           where: whereFor(scope),
           create: { ...content, ...(scope.kind === "astrologer" ? { astrologerProfileId: scope.id } : { pujaPartnerId: scope.id }) },
@@ -140,7 +140,7 @@ async function mutate(request: Request, action: "upload" | "remove") {
         targetType: scope.kind === "pandit" ? "PujaPartner" : "AstrologerProfile", targetId: scope.id,
         metadata: { sha256: hash, previousSha256: existing?.sha256 ?? null, sizeBytes: bytes?.byteLength ?? null }
       } });
-      return { kind: "saved", data: metadata(document, updatedAt) } as const;
+      return { kind: "saved", data: metadata(scope, document, updatedAt) } as const;
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
     if (result.kind === "missing") return fail("Not found", 404);
     if (result.kind === "conflict") return fail("Provider changed. Refresh before saving.", 409);

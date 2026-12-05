@@ -1,0 +1,82 @@
+name: S2-01 private certificate migration and QA
+on:
+  push:
+    branches: [fix/s2-01-provider-review-20261205]
+    paths:
+      - .github/workflows/s201-private-certificate-qa.yml
+      - scripts/qa-s201-document-upload-db.mjs
+      - app/api/provider-credential-document/**
+      - prisma/migrations/20261205170000_provider_credential_documents/**
+      - components/provider-credential-document.tsx
+  pull_request:
+    branches: [development/seo-completion-20261204]
+    paths:
+      - .github/workflows/s201-private-certificate-qa.yml
+      - scripts/qa-s201-document-upload-db.mjs
+      - app/api/provider-credential-document/**
+      - prisma/migrations/20261205170000_provider_credential_documents/**
+      - components/provider-credential-document.tsx
+permissions:
+  contents: read
+jobs:
+  private-document:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: naksharix_s201_documents
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/naksharix_s201_documents?schema=public
+      S201_DISPOSABLE_DB: "1"
+      JWT_SECRET: ci-secret-ci-secret-ci-secret-ci-secret
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      ASTROLOGY_PROVIDER: own_engine
+      AI_ASTROLOGER_ENABLED: "false"
+      EMAIL_PROVIDER: disabled
+      PUJA_BOOKINGS_ENABLED: "false"
+      PUJA_PAYMENTS_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Apply actual additive migration to disposable prior schema
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence-s201-document
+          git show 9604767202bbbbf241d9157e69ec1e2101a93f28:prisma/schema.prisma > "$RUNNER_TEMP/s201-before-documents.prisma"
+          npx prisma db push --schema "$RUNNER_TEMP/s201-before-documents.prisma" --skip-generate 2>&1 | tee evidence-s201-document/old-schema.log
+          npx prisma db execute --schema prisma/schema.prisma --file prisma/migrations/20261205170000_provider_credential_documents/migration.sql 2>&1 | tee evidence-s201-document/migration.log
+          npx prisma generate
+          npx prisma validate
+      - name: Actual isolated document workflow and static checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/qa-s201-document-upload-db.mjs 2>&1 | tee evidence-s201-document/private-document.log
+          node scripts/qa-csrf-coverage.mjs 2>&1 | tee evidence-s201-document/csrf.log
+          npm run typecheck 2>&1 | tee evidence-s201-document/typecheck.log
+          git rev-parse HEAD > evidence-s201-document/head.txt
+      - name: Preserve test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s201-private-document-evidence
+          path: evidence-s201-document/
+          retention-days: 7

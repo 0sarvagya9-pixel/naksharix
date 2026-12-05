@@ -7,3 +7,5 @@ Existing product contract: professional account signup/profile, HTTPS credential
 Candidate changes: profile and credential admin decisions require the inspected profile revision, compare-and-swap update, monotonic revision and atomic audit. Approval refuses an unverified/nonprofessional account. Reviewed documents and marketplace approval remain distinct. No provider, payment, notification, production flag or release change.
 
 The new isolated PostgreSQL suite uses actual application route handlers, synthetic authenticated identities and isolated OTP/email transport boundaries. Its results and existing maintained route regressions must be inspected before declaring any engineering acceptance. Never count test records as real verified providers.
+
+The current attachment is source-bound to exactly one provider. Current-record replacement/removal does not imply erasure from retained backups; before real intake, require operational privacy/retention and malware-safe handling acceptance. Upload attestation records actor, consent version and timestamp; this is not proof of genuine provider consent or identity.
