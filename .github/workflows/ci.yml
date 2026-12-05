@@ -98,6 +98,8 @@ jobs:
           if [ "$FREE_OPS_EXIT" -ne 0 ] || [ "$THREE_PHASE_EXIT" -ne 0 ] || [ "$PHASE1_EXIT" -ne 0 ] || [ "$CSRF_EXIT" -ne 0 ] || [ "$I18N_EXIT" -ne 0 ] || [ "$SEO_EXIT" -ne 0 ] || [ "$ADSENSE_EXIT" -ne 0 ] || [ "$ADS_LAUNCH_EXIT" -ne 0 ] || [ "$CONTENT_EXIT" -ne 0 ] || [ "$ORGANIC_SALES_EXIT" -ne 0 ] || [ "$HYGIENE_EXIT" -ne 0 ] || [ "$RELEASE_STATE_EXIT" -ne 0 ] || [ "$FINAL_EXIT" -ne 0 ]; then
             exit 1
           fi
+      - name: Preserve route loading boundaries and initial content
+        run: node scripts/qa-route-loading-boundaries.mjs
       - name: Test global locale registry and location/manual precedence
         run: node scripts/qa-global-languages.mjs
       - name: Validate actual core translation packs
@@ -249,6 +251,7 @@ jobs:
             node scripts/qa-puja-partner-amendment.mjs
             node scripts/qa-localization-seo-source.mjs
             node scripts/qa-localization-continuation-source.mjs
+          node scripts/qa-localization-customer-source.mjs
             node scripts/qa-localization-jsx-source.mjs
             python3 scripts/qa-localization-blog-reanchor.py
             node scripts/qa-numerology-discovery.mjs
@@ -672,6 +675,12 @@ jobs:
             cat /tmp/naksharix-browser-server.log > browser-qa.log
             exit 1
           fi
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/initial-content.config.ts --workers=1 --output=test-results/initial-content > initial-content-qa.log 2>&1
+          INITIAL_CONTENT_EXIT=$?
+          ROYAL_QA_OUTPUT_DIR=artifacts/royal-artwork-current node scripts/qa-royal-artwork-current.mjs > royal-artwork-current.log 2>&1
+          ROYAL_ARTWORK_EXIT=$?
+          cat initial-content-qa.log royal-artwork-current.log
+          if [ "$INITIAL_CONTENT_EXIT" -ne 0 ] || [ "$ROYAL_ARTWORK_EXIT" -ne 0 ]; then exit 1; fi
           node scripts/qa-navigation-accessibility.mjs > navigation-accessibility.log 2>&1
           NAVIGATION_EXIT=$?
           NAKSHARIX_REGISTRATION_BROWSER_BASE_URL="$PLAYWRIGHT_BASE_URL" node scripts/qa-registration-continuation-browser.mjs > registration-continuation.log 2>&1
@@ -680,6 +689,19 @@ jobs:
           BROWSER_EXIT=$?
           cat navigation-accessibility.log registration-continuation.log browser-qa.log
           if [ "$NAVIGATION_EXIT" -ne 0 ] || [ "$REGISTRATION_EXIT" -ne 0 ] || [ "$BROWSER_EXIT" -ne 0 ]; then exit 1; fi
+      - name: Preserve initial-content and independent Royal acceptance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: initial-content-and-royal-acceptance-${{ github.sha }}
+          path: |
+            initial-content-qa.log
+            initial-content-results.json
+            royal-artwork-current.log
+            artifacts/royal-artwork-current
+            test-results/initial-content
+          retention-days: 1
+          if-no-files-found: warn
       - name: Run actual draft-language preview browser acceptance
         if: ${{ !cancelled() && steps.browser_build.outcome == 'success' }}
         env:
