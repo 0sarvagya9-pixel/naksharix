@@ -32,9 +32,21 @@ report.sourcePins=staticReview.sourcePins.map(p=>({file:p.file,sha256:sha(fs.rea
 for(const p of report.sourcePins) assert.equal(p.sha256,staticReview.sourcePins.find(x=>x.file===p.file).sha256,'Royal source changed before review');
 
 async function themeReady(page, theme, exercise=false) {
-  const toggle=page.getByRole('button',{name:'Toggle dark and light mode',exact:true}).first();
+  const menu=page.getByRole('dialog',{name:'Navigation menu',exact:true});
+  let toggle=page.getByRole('button',{name:'Toggle dark and light mode',exact:true});
+  let openedMenu=false;
+  // The compact header exposes its theme control inside the actual drawer.
+  // Exercise that public interaction before measuring the unobscured page.
+  if(!await toggle.isVisible()) {
+    await page.locator('[data-menu-ready="true"]').first().waitFor({state:'attached'});
+    await page.getByRole('button',{name:'Open navigation menu',exact:true}).click();
+    await menu.waitFor({state:'visible'});
+    toggle=menu.getByRole('button',{name:'Toggle dark and light mode',exact:true});
+    openedMenu=true;
+  }
   await toggle.waitFor({state:'visible'});
-  await page.waitForFunction(()=>Array.from(document.querySelectorAll('button[aria-label="Toggle dark and light mode"]')).some(b=>!b.disabled),{},{timeout:15000});
+  assert.equal(await toggle.count(),1,'Exactly one accessible theme control');
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('button[aria-label="Toggle dark and light mode"]')).some(b=>!b.disabled&&b.getClientRects().length&&getComputedStyle(b).visibility==='visible'),{},{timeout:15000});
   if(exercise){
     const start=await page.locator('html').evaluate(e=>e.classList.contains('dark'));
     await toggle.click(); await page.waitForFunction(d=>document.documentElement.classList.contains('dark')===d,!start);
@@ -44,8 +56,35 @@ async function themeReady(page, theme, exercise=false) {
   if(dark!==(theme==='dark')) await toggle.click();
   await page.waitForFunction(d=>document.documentElement.classList.contains('dark')===d,theme==='dark');
   assert.equal(await page.evaluate(()=>localStorage.getItem('naksharix-theme')),theme);
+  if(openedMenu) {
+    await menu.getByRole('button',{name:'Close navigation menu',exact:true}).click();
+    await menu.waitFor({state:'hidden'});
+  }
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  return {controlSurface:openedMenu?'mobile-navigation-dialog':'desktop-header',roundTripExercised:exercise,requestedTheme:theme,drawerClosedBeforeMeasurement:openedMenu};
+}
+
+async function readablePosition(page, locator) {
+  // Preserve the approved fixed AI launcher. A real scroll must expose each
+  // required target without the launcher or another element intercepting it.
+  await locator.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  const observation=await locator.evaluate(el=>{
+    const box=r=>({left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height});
+    const r=el.getBoundingClientRect(),launcher=document.querySelector('[data-testid="ask-ai-astro-launcher"]'),l=launcher?.getBoundingClientRect();
+    const samples=[.25,.5,.75].map(f=>{
+      const x=r.left+r.width*f,y=r.top+r.height*.5,hit=document.elementFromPoint(x,y);
+      return {x,y,targetReceivesHit:!!hit&&(hit===el||el.contains(hit))};
+    });
+    return {text:el.textContent.trim(),target:box(r),launcher:l?box(l):null,viewport:{width:innerWidth,height:innerHeight},
+      launcherOverlap:!!l&&r.left<l.right&&r.right>l.left&&r.top<l.bottom&&r.bottom>l.top,samples};
+  });
+  const r=observation.target,v=observation.viewport;
+  assert.ok(r.width>0&&r.height>0&&r.left>=-1&&r.top>=-1&&r.right<=v.width+1&&r.bottom<=v.height+1,'Required target can be scrolled fully into view: '+observation.text);
+  assert.equal(observation.launcherOverlap,false,'Fixed launcher must not obscure the scrolled target: '+observation.text);
+  assert.ok(observation.samples.every(s=>s.targetReceivesHit),'Required scrolled target must receive actual browser hit tests: '+observation.text);
+  return observation;
 }
 
 async function grid(page, selector) {
@@ -56,6 +95,7 @@ async function grid(page, selector) {
     const tile=tiles.nth(i), image=tile.locator('img');
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(async img=>{if(!img.complete)await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(Error('image failed'));});await img.decode()});
+    const readable=await readablePosition(page,tile);
     const record=await tile.evaluate(el=>{
       const img=el.querySelector('img'),label=el.querySelector('.nx-royal-zodiac-label'),box=el.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(label);
       const lines=Array.from(r.getClientRects()).filter(b=>b.width&&b.height);
@@ -65,7 +105,7 @@ async function grid(page, selector) {
     assert.equal(record.src,'/zodiac-signs/royal-v2/'+signs[i]+'.webp');assert.deepEqual(record.natural,[352,352]);
     assert.equal(record.alt,'');assert.equal(record.decorative,'true');assert.equal(record.background,'none');assert.equal(record.labelLines,1);assert.equal(record.labelInsideTile,true);
     assert.ok(record.rendered[0]>=30&&352/record.rendered[0]>=2-1e-9);
-    rows.push(record);
+    rows.push({...record,readable});
   }
   // A real keyboard-focused tile retains an explicit focus indication.
   const first=tiles.first();await first.focus();await page.keyboard.press('Tab');
@@ -77,6 +117,9 @@ async function grid(page, selector) {
 }
 
 async function solidContrast(page, selector) {
+  const readable=[];
+  const targets=page.locator(selector);
+  for(let i=0;i<await targets.count();i++) readable.push(await readablePosition(page,targets.nth(i)));
   const rows=await page.locator(selector).evaluateAll(nodes=>nodes.map(el=>{
     const parse=s=>(s.match(/[\d.]+/g)||[]).map(Number);
     const fg=parse(getComputedStyle(el).color); let bg;
@@ -84,14 +127,15 @@ async function solidContrast(page, selector) {
     if(!bg)throw Error('No solid background');
     return {text:el.textContent.trim(),foreground:fg,background:bg,fontSize:getComputedStyle(el).fontSize};
   }));
-  for(const r of rows){r.ratio=ratio(r.foreground,r.background);r.required=4.5;}
+  for(const [i,r] of rows.entries()){r.ratio=ratio(r.foreground,r.background);r.required=4.5;r.readable=readable[i];}
   const failure=rows.find(r=>r.ratio<r.required);
   if(failure){report.failedMeasurement={url:page.url(),kind:'solid-background-contrast',rows};await screenshot(page,'main','failed-solid-contrast');throw Error('Contrast '+failure.ratio+' '+failure.text);}
   return rows;
 }
 
 async function rasterHeroContrast(page) {
-  const hero=page.locator('.nx-horoscope-hero');await hero.scrollIntoViewIfNeeded();
+  const hero=page.locator('.nx-horoscope-hero');
+  const readable=await readablePosition(page,hero);
   const measures=await hero.evaluate(el=>{
     const root=el.getBoundingClientRect(),walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const rows=[];let n;
     while(n=walker.nextNode()) {
@@ -121,12 +165,14 @@ async function rasterHeroContrast(page) {
   }
   const failure=measures.rows.find(r=>r.minimumRatio<r.required);
   if(failure){report.failedMeasurement={url:page.url(),kind:'hero-raster-contrast',rows:measures.rows};fs.writeFileSync(path.join(out,'failed-hero-background.png'),bytes);await screenshot(page,'.nx-horoscope-hero','failed-hero-contrast');throw Error('Hero raster contrast '+failure.minimumRatio+' required '+failure.required+' '+failure.text);}
-  return {method:'Conservative minimum over all pixels behind actual text line boxes, with foreground text hidden temporarily for background capture. Temple image/gradient remains rendered. Browser fixture DOM restored after capture.',rows:measures.rows};
+  return {method:'Conservative minimum over all pixels behind actual text line boxes, with foreground text hidden temporarily for background capture. Temple image/gradient remains rendered. Browser fixture DOM restored after capture.',readable,rows:measures.rows};
 }
 
 async function screenshot(page,selector,name) {
-  const p=path.join(out,name+'.png');await page.locator(selector).screenshot({path:p,animations:'disabled'});
-  const m=await sharp(p).metadata();report.screenshots.push({file:p,sha256:sha(fs.readFileSync(p)),width:m.width,height:m.height});
+  const p=path.join(out,name+'.png');
+  if(selector)await page.locator(selector).screenshot({path:p,animations:'disabled'});
+  else await page.screenshot({path:p,animations:'disabled',fullPage:false});
+  const m=await sharp(p).metadata();report.screenshots.push({file:p,sha256:sha(fs.readFileSync(p)),width:m.width,height:m.height,capture:selector?'element':'actual-viewport'});
 }
 async function checkAssets(context) {
   for(const r of [...staticReview.assets,{path:staticReview.temple.file,sha256:staticReview.temple.sha256}]) {
@@ -149,12 +195,16 @@ async function main() {
         if(device.name==='desktop'&&theme==='light')for(const sign of signs)if(!['gemini','virgo'].includes(sign))routes.push('/horoscope/'+sign);
         for(const route of routes) {
           const response=await page.goto(base+route,{waitUntil:'load'});assert.equal(response.status(),200,route);
-          await themeReady(page,theme,route==='/'&&theme==='light');
-          const entry={device,theme,route,status:response.status(),hydratedTheme:await page.evaluate(()=>({dark:document.documentElement.classList.contains('dark'),stored:localStorage.getItem('naksharix-theme')}))};
+          const themeInteraction=await themeReady(page,theme,route==='/'&&theme==='light');
+          const entry={device,theme,route,status:response.status(),themeInteraction,hydratedTheme:await page.evaluate(()=>({dark:document.documentElement.classList.contains('dark'),stored:localStorage.getItem('naksharix-theme')}))};
           if(route==='/'||route==='/horoscope') {
             const selector=route==='/'?'.nx-ed-zodiac-grid':'.nx-royal-hub-grid';
             entry.grid=await grid(page,selector);
             entry.contrast=await solidContrast(page,selector+' .nx-royal-zodiac-label,'+selector+' .nx-royal-zodiac-element,'+selector+' .nx-royal-zodiac-action');
+            if(route==='/horoscope') {
+              entry.piscesReadable=await readablePosition(page,page.locator(selector+' a.nx-royal-zodiac-tile').last());
+              await screenshot(page,null,device.name+'-'+theme+'-pisces-unobscured');
+            }
             await screenshot(page,route==='/'?'.nx-ed-cosmos-split':'.nx-royal-hub-grid',device.name+'-'+theme+(route==='/'?'-home':'-hub'));
           } else {
             const sign=route.split('/').pop();
@@ -165,7 +215,12 @@ async function main() {
             assert.equal(entry.hero.sign,sign);assert.equal(entry.hero.src,'/zodiac-signs/royal-v2/'+sign+'.webp');assert.deepEqual(entry.hero.natural,[352,352]);assert.ok(352/entry.hero.rendered>=2-1e-9);
             assert.equal(await page.locator('.nx-horo-card').count(),7);
             entry.contrast=await solidContrast(page,'.nx-horo-card h2,.nx-horo-card p,.nx-horo-card a,.nx-horo-guide h2,.nx-horo-guide p,.nx-horoscope-disclaimer p');
-            if(sign==='gemini') {entry.heroRasterContrast=await rasterHeroContrast(page);await screenshot(page,'.nx-horoscope-detail',device.name+'-'+theme+'-gemini');}
+            if(sign==='gemini') {
+              entry.heroRasterContrast=await rasterHeroContrast(page);
+              entry.spiritualReadable=await readablePosition(page,page.locator('.nx-horo-card').filter({has:page.getByRole('heading',{name:'Spiritual Guidance',exact:true})}));
+              await screenshot(page,null,device.name+'-'+theme+'-spiritual-unobscured');
+              await screenshot(page,'.nx-horoscope-detail',device.name+'-'+theme+'-gemini');
+            }
           }
           entry.overflow=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));
           assert.ok(entry.overflow.scroll<=entry.overflow.viewport+1,route+' horizontal overflow');
@@ -181,6 +236,7 @@ async function main() {
   finally {
     await browser.close();report.finishedUTC=new Date().toISOString();
     report.standard='https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html';
+    report.fixedWidgetReadingRule='The approved fixed AI launcher remains present and is never hidden or altered by this review. Large element captures can include its normal viewport overlay. Each required tile, solid-text target and sampled hero separately passes a real-scroll rectangle and browser hit-test check at an unobscured viewport position; actual viewport images also record Pisces and Spiritual Guidance.';
     fs.writeFileSync(path.join(out,'review.json'),JSON.stringify(report,null,2)+'\n');
     console.log(JSON.stringify({status:report.status,runs:report.viewportRuns.length,screenshots:report.screenshots.length,errors:report.pageErrors.length,output:path.join(out,'review.json'),sha256:sha(fs.readFileSync(path.join(out,'review.json')))}));
   }
