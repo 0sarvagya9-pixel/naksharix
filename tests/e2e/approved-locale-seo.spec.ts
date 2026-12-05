@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { expect, test } from "@playwright/test";
 import { publishedSeoPairs } from "../../lib/seo-localization";
 import { indexableKundliGuideLanguages, kundliGuidePath } from "../../lib/kundli-guide-routes";
@@ -17,9 +20,19 @@ const approvedClusters = [
   { en: "/yearly-horoscope-2027", hi: "/hi/yearly-horoscope-2027" },
   { en: "/learn/kundli-explained", hi: "/hi/learn/kundli-explained" }
 ] as const;
-const approvedRoutes = approvedClusters.flatMap(cluster =>
+type ApprovedRoute = { locale: "en" | "hi"; path: string; cluster: { en: string; hi: string } | null };
+const approvedRoutes: ApprovedRoute[] = approvedClusters.flatMap(cluster =>
   (["en", "hi"] as const).map(locale => ({ locale, path: cluster[locale], cluster }))
 );
+// This existing Hindi guide intentionally is not a translation of the English
+// forecast (see hindiNavigationHref in main-nav). Preserve its own admission
+// and metadata source, without inventing a reciprocal counterpart.
+const standaloneSource = {
+  path: "app/hi/aaj-ka-rashifal/page.tsx",
+  sha256: "11d6588d8dba046d2c34e854f07af521eb038cb12dbf47555c3847a201c844e7"
+};
+const standaloneRoutes: ApprovedRoute[] = [{ locale: "hi", path: "/hi/aaj-ka-rashifal", cluster: null }];
+const monitoredRoutes = [...approvedRoutes, ...standaloneRoutes];
 const heldDrafts = [
   "/mr/learn/kundli-explained", "/bn/learn/kundli-explained",
   "/es/learn/kundli-explained", "/fr/learn/kundli-explained",
@@ -34,14 +47,21 @@ test.beforeAll(async ({ request, baseURL }) => {
     { en: kundliGuidePath("en"), hi: kundliGuidePath("hi") }
   ], "Bind the 18-route inventory to the actual source approval registries").toEqual(approvedClusters);
   expect(new Set(approvedRoutes.map(row => row.path)).size).toBe(18);
+  expect(createHash("sha256").update(readFileSync(resolve(__dirname, "../..", standaloneSource.path))).digest("hex"),
+    "Bind the admitted standalone guide and its metadata to the reviewed authored source").toBe(standaloneSource.sha256);
+  expect(new Set(monitoredRoutes.map(row => row.path)).size).toBe(19);
   const origin = canonicalSeoOrigin(process.env.NEXT_PUBLIC_APP_URL ?? baseURL!);
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.status()).toBe(200);
   const xml = await sitemap.text();
   const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  for (const row of approvedRoutes) {
+  for (const row of monitoredRoutes) {
     expect(locations, `${row.path} must be discoverable in the real sitemap`).toContain(new URL(row.path, origin).href);
   }
+  const legacyHoroscope = await request.get("/hi/daily-horoscope", { maxRedirects: 0 });
+  expect(legacyHoroscope.status(), "The existing Hindi alias redirects to its admitted standalone guide").toBe(308);
+  expect(new URL(legacyHoroscope.headers()["location"], baseURL).href).toBe(new URL("/hi/aaj-ka-rashifal", baseURL).href);
+  expect(locations, "A redirect alias is not a twentieth canonical page").not.toContain(new URL("/hi/daily-horoscope", origin).href);
   for (const path of heldDrafts) {
     expect(locations, `${path} remains excluded from the public sitemap`).not.toContain(new URL(path, origin).href);
     const response = await request.get(path, { maxRedirects: 0 });
@@ -50,16 +70,16 @@ test.beforeAll(async ({ request, baseURL }) => {
   }
 });
 
-for (const row of approvedRoutes) {
-  test(`approved locale ${row.locale} ${row.path}: crawl, reciprocal metadata and 390px navigation`, async ({ page, context, baseURL }, testInfo) => {
+for (const row of monitoredRoutes) {
+  test(`${row.cluster ? "approved" : "standalone"} locale ${row.locale} ${row.path}: crawl, ${row.cluster ? "reciprocal" : "standalone"} metadata and 390px navigation`, async ({ page, context, baseURL }, testInfo) => {
     test.setTimeout(60_000);
     const origin = canonicalSeoOrigin(process.env.NEXT_PUBLIC_APP_URL ?? baseURL!);
     const canonical = new URL(row.path, origin).href;
-    const expectedAlternates = [
+    const expectedAlternates = row.cluster ? [
       { language: "en", href: new URL(row.cluster.en, origin).href },
       { language: "hi", href: new URL(row.cluster.hi, origin).href },
       { language: "x-default", href: new URL(row.cluster.en, origin).href }
-    ];
+    ] : [];
     await page.setViewportSize({ width: 390, height: 844 });
     // An English saved preference must not relabel a dedicated Hindi URL.
     await context.addCookies([{ name: "naksharix-language", value: "en", url: baseURL! }]);
@@ -166,8 +186,9 @@ for (const row of approvedRoutes) {
     await expect(menu).toBeHidden();
     await expect(trigger).toBeFocused();
     await testInfo.attach("approved-route-mobile-evidence.json", {
-      body: JSON.stringify({ route: row.path, locale: row.locale, cluster: row.cluster, canonicalOrigin: origin, server, layout, navigation,
-        scope: "Candidate runtime: approved reciprocal routes, metadata and 390px navigation; not Google indexing, production deployment or whole-site accessibility." }, null, 2),
+      body: JSON.stringify({ route: row.path, locale: row.locale, cluster: row.cluster, standaloneSource: row.cluster ? undefined : standaloneSource,
+        canonicalOrigin: origin, server, layout, navigation,
+        scope: "Candidate runtime: 18 approved reciprocal URLs plus one admitted standalone Hindi guide, metadata and 390px navigation; not Google indexing, production deployment or whole-site accessibility." }, null, 2),
       contentType: "application/json"
     });
   });
