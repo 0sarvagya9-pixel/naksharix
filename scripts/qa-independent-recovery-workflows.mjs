@@ -11,13 +11,14 @@ assert.doesNotMatch(backup,/^  push:/m,"Workflow edits must not trigger immediat
 assert.match(backup,/schedule:\s*\n\s+- cron: '43 4 \* \* \*'/);
 assert.match(backup,/workflow_dispatch:/);
 assert.match(backup,/BACKUP_DATABASE_URL: \$\{\{ secrets\.BACKUP_DATABASE_URL \}\}/);
-const ownerChosenRecipient="age1avd5935xphjzsqec79h5fae3sqen2w8nnwzgnwdqmxga56h3mcjsd09atm";
-assert.equal((backup.match(/BACKUP_AGE_RECIPIENT: age1[0-9a-z]+/g)||[]).length,1,
-  "Exactly one owner-selected public recipient must be pinned in this workflow.");
-assert.ok(backup.includes("BACKUP_AGE_RECIPIENT: "+ownerChosenRecipient),
-  "Must preserve owner's explicitly selected existing age public recipient.");
-assert.ok(!backup.includes("vars.BACKUP_AGE_RECIPIENT"),
-  "No separate repository variable should be needed for the owner-selected recipient.");
+// New owner-approved rotation: no exposed identity may be a default.
+assert.equal((backup.match(/BACKUP_AGE_RECIPIENT: \$\{\{ vars\.BACKUP_AGE_RECIPIENT \}\}/g)||[]).length,1);
+assert.doesNotMatch(backup,/BACKUP_AGE_RECIPIENT: age1[0-9a-z]+/);
+assert.match(backup,/BACKUP_OFFLINE_RECIPIENT=INVALID_OR_RETIRED/);
+assert.match(backup,/OWNER_RECIPIENT_SHA256=/);
+assert.match(backup,/OWNER_RECIPIENT_ENCRYPTION_PREFLIGHT=PASS/);
+assert.ok(backup.indexOf('OWNER_RECIPIENT_ENCRYPTION_PREFLIGHT=PASS') < backup.indexOf('docker run --rm --network host'));
+await import('./qa-backup-owner-recipient.mjs');
 assert.ok(backup.includes("Missing BACKUP_DATABASE_URL repository secret or owner public recipient"),
   "Missing protected database secret must fail closed before export.");
 assert.ok(!backup.includes("AGE-SECRET-KEY-"),
