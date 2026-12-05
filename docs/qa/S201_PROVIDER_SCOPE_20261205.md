@@ -1,0 +1,9 @@
+# S2-01 engineering scope and external service boundary
+
+Owner-approved adjustment, 2026-12-05: A23, A24 and A27 retain their original full service acceptance; actual practitioner recruitment, identity/qualification/consent evidence and real availability are business-operation prerequisites when providers exist. They do not by themselves block software engineering acceptance. No genuine practitioner is created or verified by QA.
+
+Existing product contract: professional account signup/profile, HTTPS credential-reference submission, admin professional-document review separately from marketplace profile approval, admin-managed Pandit registry with topic-specific evidence, and owned availability/booking workflow. Pending/rejected records are not proof of service capacity. Physical/private document file upload is **not** implemented by the reference-only routes; do not claim it as passed. Direct file upload and its privacy/retention acceptance remain an engineering gap, not a business-operation waiver. Pandit self-service signup is not inferred from admin registration. Do not silently change the existing onboarding model.
+
+Candidate changes: profile and credential admin decisions require the inspected profile revision, compare-and-swap update, monotonic revision and atomic audit. Approval refuses an unverified/nonprofessional account. Reviewed documents and marketplace approval remain distinct. No provider, payment, notification, production flag or release change.
+
+The new isolated PostgreSQL suite uses actual application route handlers, synthetic authenticated identities and isolated OTP/email transport boundaries. Its results and existing maintained route regressions must be inspected before declaring any engineering acceptance. Never count test records as real verified providers.
