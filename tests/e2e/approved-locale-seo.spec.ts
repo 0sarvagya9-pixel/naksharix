@@ -75,9 +75,11 @@ for (const row of approvedRoutes) {
       const document = new DOMParser().parseFromString(html, "text/html");
       return {
         language: document.documentElement.lang,
-        canonical: [...document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')].map(link => link.getAttribute("href")),
+        // Absolute origin URLs with an empty path and with '/' identify the
+        // same resource. Parse both sides without relaxing path/query/host.
+        canonical: [...document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')].map(link => new URL(link.getAttribute("href") ?? "").href),
         alternates: [...document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')]
-          .map(link => ({ language: link.hreflang, href: link.getAttribute("href") }))
+          .map(link => ({ language: link.hreflang, href: new URL(link.getAttribute("href") ?? "").href }))
           .sort((a, b) => a.language.localeCompare(b.language)),
         robots: [...document.querySelectorAll<HTMLMetaElement>('meta[name="robots"],meta[name="googlebot"]')].map(meta => meta.content),
         title: document.title.trim(),
