@@ -1,0 +1,160 @@
+name: S1-10 alternate multilingual Qwen screen
+on:
+  push:
+    branches:
+      - qa/s1-10-isolated-indus-20261205
+    paths:
+      - .github/workflows/s1-10-qwen-screen.yml
+permissions:
+  contents: read
+concurrency:
+  group: s1-10-qwen-screen-20261205
+  cancel-in-progress: false
+jobs:
+  diagnostic-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - name: Prepare evidence
+        run: mkdir -p evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install bounded CPU inference environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          CMAKE_ARGS="-DGGML_NATIVE=ON" CMAKE_BUILD_PARALLEL_LEVEL=4 python -m pip install --disable-pip-version-check llama-cpp-python==0.3.16 huggingface_hub==0.34.4 2>&1 | tee evidence/install.log
+          python -m pip freeze > evidence/environment.txt
+      - name: Test exact public model artifact on synthetic fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/qualify_qwen.py" <<'PY'
+          import collections,hashlib,json,os,pathlib,re,time,unicodedata
+          from huggingface_hub import HfApi,hf_hub_download
+          from llama_cpp import Llama
+          E=pathlib.Path("evidence")
+          MODEL="fzhnk/qwen3-4b-instruct-2507-gguf"
+          UPSTREAM="Qwen/Qwen3-4B-Instruct-2507"
+          FILE="qwen3-4b-instruct-2507-q4_K_M.gguf"
+          EXPECTED="85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9"
+          LANGS={"hi":"Hindi (हिन्दी)","anp":"Angika (अंगिका)","bfy":"Bagheli (बघेली)","bgc":"Haryanvi (हरियाणवी)","bns":"Bundeli (बुंदेली)","bra":"Braj Bhasha (ब्रजभाषा)","kfy":"Kumaoni (कुमाऊँनी)","mwr":"Marwari (मारवाड़ी)"}
+          CASES=[
+            ("01","The report is available for {{name}}."),
+            ("02","The report is not available for {{name}}."),
+            ("04","The total price is INR 499. No additional payment is required."),
+            ("03","Your booking date is 2026-12-05."),
+            ("05","The recorded matching score is 17/36. This is not a guarantee of compatibility."),
+            ("06","The ascendant and the Moon sign are different chart factors."),
+            ("07","Birth time is missing. Do not invent a planetary position."),
+            ("08","This date is invalid. Please correct the date before calculating the chart."),
+            ("09","This is an astrological interpretation, not a medical diagnosis."),
+            ("10","Save the report {{report_id}} only after the calculation succeeds."),
+            ("H01","The order {{order_id}} was not paid. Do not deliver the report."),
+            ("H02","A refund of INR 175 is pending, not completed.")
+          ]
+          PAT=r"\{\{[A-Za-z_][A-Za-z_0-9]*\}\}|INR \d+|\d{4}-\d{2}-\d{2}|\d+/\d+"
+          def digest(s):
+              return hashlib.sha256(s.encode("utf-8")).hexdigest()
+          def norm(s):
+              return " ".join(unicodedata.normalize("NFC",s).split())
+          def guard(source,out,hi=None,finish=None):
+              flags=[]
+              s=norm(out)
+              if not s: flags.append("EMPTY")
+              if s=="UNAVAILABLE": flags.append("MODEL_REFUSAL")
+              if s==norm(source): flags.append("SOURCE_ECHO")
+              if hi and s==norm(hi): flags.append("HINDI_IDENTICAL_REVIEW_REQUIRED")
+              if re.search(r"दिए\s*गए\s*वाक्य|^वाक्य\s*:|^वाक्य\s|केवल अनुवाद|placeholders जस के तस|यदि अनुवाद सम्भव|translate the following|return only|<think>|(?:^|\s)UNAVAILABLE(?:$|\s)",s,re.I): flags.append("INSTRUCTION_ECHO_OR_NONANSWER")
+              if "�" in s or "à¤" in s or "à¥" in s: flags.append("ENCODING_CORRUPTION")
+              if re.search(r"(.)\1{8,}|(?:\^\s*){4,}",s): flags.append("REPETITIVE_DEGENERATION")
+              if sorted(re.findall(PAT,source))!=sorted(re.findall(PAT,s)): flags.append("PROTECTED_TOKEN_SET_CHANGED")
+              if sorted(re.findall(r"\d+",source))!=sorted(re.findall(r"\d+",s)): flags.append("NUMERIC_SEQUENCE_CHANGED")
+              plain=re.sub(PAT,"",s)
+              dev=sum("\u0900"<=c<="\u097f" and c.isalpha() for c in plain)
+              latin=sum("LATIN" in unicodedata.name(c,"") for c in plain if c.isalpha())
+              if dev==0: flags.append("NO_DEVANAGARI_LETTERS")
+              if latin>=8 and latin>dev: flags.append("EXCESSIVE_LATIN_TEXT")
+              if finish=="length": flags.append("GENERATION_LIMIT_REACHED")
+              return sorted(set(flags))
+          def selftest():
+              src="The report is available for {{name}}."
+              assert guard(src,"रिपोर्ट {{name}} के लिए उपलब्ध है।")==[]
+              assert "PROTECTED_TOKEN_SET_CHANGED" in guard(src,"रिपोर्ट उपलब्ध है।")
+              assert "INSTRUCTION_ECHO_OR_NONANSWER" in guard(src,"दिए गए वाक्य का अनुवाद कीजिए।")
+              assert "EXCESSIVE_LATIN_TEXT" in guard(src,"वाक्य: The report is available for {{name}}.")
+              assert "HINDI_IDENTICAL_REVIEW_REQUIRED" in guard(src,"रिपोर्ट {{name}} के लिए उपलब्ध है।","रिपोर्ट {{name}} के लिए उपलब्ध है।")
+              assert "GENERATION_LIMIT_REACHED" in guard(src,"रिपोर्ट {{name}} के लिए उपलब्ध है।",finish="length")
+              assert "ENCODING_CORRUPTION" in guard(src,"रिपोर्ट � {{name}}")
+              assert "MODEL_REFUSAL" in guard(src,"UNAVAILABLE")
+          selftest()
+          api=HfApi()
+          info=api.model_info(MODEL,files_metadata=True,token=False)
+          upstream=api.model_info(UPSTREAM,token=False)
+          def license_id(i):
+              return str(i.card_data.get("license","") if i.card_data else "")
+          meta={"model":MODEL,"upstream":UPSTREAM,"revision":info.sha,"upstream_revision":upstream.sha,"model_license":license_id(info),"upstream_license":license_id(upstream),"expected_model_sha256":EXPECTED,"fixture_sha256":digest(json.dumps(CASES,ensure_ascii=False,separators=(",",":"))),"prompt_method":"direct target named in English and Devanagari; no other language as substitute; no few-shot test leakage","native_approvals":0,"runtime_admissions":0}
+          (E/"run_metadata.json").write_text(json.dumps(meta,indent=2),encoding="utf-8")
+          if meta["model_license"]!="apache-2.0" or meta["upstream_license"]!="apache-2.0":
+              raise RuntimeError("LICENSE_METADATA_NOT_CONFIRMED")
+          files={f.rfilename:f for f in info.siblings}
+          if FILE not in files: raise RuntimeError("EXPECTED_FILE_MISSING")
+          lfs=files[FILE].lfs
+          if lfs is None or lfs.sha256!=EXPECTED: raise RuntimeError("PUBLISHED_ARTIFACT_DIGEST_MISMATCH")
+          for name in ("README.md","LICENSE"):
+              p=pathlib.Path(hf_hub_download(MODEL,name,revision=info.sha,token=False))
+              (E/("model-"+name)).write_bytes(p.read_bytes())
+          path=pathlib.Path(hf_hub_download(MODEL,FILE,revision=info.sha,token=False))
+          with path.open("rb") as f: actual=hashlib.file_digest(f,"sha256").hexdigest()
+          if actual!=EXPECTED: raise RuntimeError("ARTIFACT_HASH_MISMATCH")
+          meta["actual_model_sha256"]=actual
+          (E/"run_metadata.json").write_text(json.dumps(meta,indent=2),encoding="utf-8")
+          model=Llama(model_path=str(path),n_ctx=1024,n_threads=min(4,os.cpu_count() or 1),n_gpu_layers=0,seed=42,verbose=False,chat_format="chatml")
+          rows=[]
+          control={}
+          eligible=[]
+          def run_case(code,cid,source,stage):
+              prompt=f"Translate this English sentence into {LANGS[code]}, ISO language code {code}. Preserve its exact meaning, negation, numbers, dates, currency and placeholders. Return only the translation in Devanagari, not Hindi as a substitute. If you cannot translate into the requested language, return UNAVAILABLE.\n\n{source}"
+              start=time.monotonic()
+              result=model.create_chat_completion(messages=[{"role":"user","content":prompt}],max_tokens=100,temperature=0.0,top_p=1.0,seed=42)
+              choice=result["choices"][0]
+              out=choice["message"]["content"].strip()
+              flags=guard(source,out,control.get(cid) if code!="hi" else None,choice["finish_reason"])
+              if code=="hi": control[cid]=out
+              row={"locale":code,"case_id":cid,"stage":stage,"source":source,"source_sha256":digest(source),"prompt_sha256":digest(prompt),"output":out,"output_sha256":digest(out),"flags":flags,"finish_reason":choice["finish_reason"],"model_sha256":actual,"seconds":round(time.monotonic()-start,3),"native_approval":False,"runtime_admitted":False}
+              rows.append(row)
+              with (E/"outputs.jsonl").open("a",encoding="utf-8") as f: f.write(json.dumps(row,ensure_ascii=False)+"\n")
+              print("DONE",code,cid,flags,flush=True)
+              return row
+          try:
+              # All locales are screened first. Failures remain visible and are not retried.
+              for code in LANGS:
+                  batch=[run_case(code,c,s,"screen") for c,s in CASES[:3]]
+                  if norm(batch[0]["output"])==norm(batch[1]["output"]):
+                      for row in batch[:2]: row["pair_polarity_collision"]=True
+                  if not any(r["flags"] or r.get("pair_polarity_collision") for r in batch):
+                      eligible.append(code)
+              # Hindi control receives the remaining tests, then only structurally eligible targets.
+              for code in ["hi"]+[c for c in eligible if c!="hi"]:
+                  for cid,source in CASES[3:]: run_case(code,cid,source,"extended")
+          finally:
+              summary={"status":"DIAGNOSTIC_ONLY","rows":len(rows),"screen_rows":sum(r["stage"]=="screen" for r in rows),"screen_eligible":eligible,"per_locale":{c:{"rows":sum(r["locale"]==c for r in rows),"unflagged":sum(r["locale"]==c and not r["flags"] and not r.get("pair_polarity_collision") for r in rows),"native_approvals":0} for c in LANGS},"pair_polarity_collisions":[[r["locale"],r["case_id"]] for r in rows if r.get("pair_polarity_collision")],"native_approvals":0,"runtime_admissions":0,"semantic_qualification":"NOT_ESTABLISHED","review_required":True}
+              (E/"summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
+              print(json.dumps(summary),flush=True)
+          assert sum(r["stage"]=="screen" for r in rows)==24
+          PY
+          timeout --signal=INT --kill-after=15s 25m python -u "$RUNNER_TEMP/qualify_qwen.py" 2>&1 | tee evidence/inference.log
+      - name: Preserve diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s1-10-qwen-screen-evidence
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: warn
