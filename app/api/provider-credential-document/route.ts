@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth/jwt";
 import { prisma } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
 import { credentialState } from "@/lib/astrologers/credentials";
+import { providerDocumentIntakeEnabled, scanProviderPdf } from "@/lib/astrologers/document-scan";
 import { nextProviderReviewRevision } from "@/lib/astrologers/review-revision";
 import { documentSha256, ProviderDocumentError, PROVIDER_DOCUMENT_CONSENT, readProviderPdf } from "@/lib/astrologers/private-document";
 
@@ -48,7 +49,7 @@ function revision(request: Request) {
   return Number.isFinite(date.getTime()) && date.toISOString() === value ? date : null;
 }
 function metadata(scope: Scope, document: { sha256: string; sizeBytes: number; updatedAt: Date } | null, providerRevision: Date) {
-  return { kind: scope.kind, targetId: scope.id, document, providerRevision: providerRevision.toISOString() };
+  return { kind: scope.kind, targetId: scope.id, document, providerRevision: providerRevision.toISOString(), intakeEnabled: providerDocumentIntakeEnabled() };
 }
 function errorResponse(error: unknown) {
   if (error instanceof ProviderDocumentError) return fail(error.message, error.status);
@@ -97,11 +98,15 @@ async function mutate(request: Request, action: "upload" | "remove") {
     if (parent.updatedAt.getTime() !== expected.getTime()) return fail("Provider changed. Refresh before saving.", 409);
     let bytes: Uint8Array<ArrayBuffer> | null = null;
     if (action === "upload") {
+      if (!providerDocumentIntakeEnabled()) return fail("Private certificate intake is not available.", 503);
       if (request.headers.get("x-provider-document-consent") !== PROVIDER_DOCUMENT_CONSENT)
         return fail("Certificate-sharing consent is required.", 422);
       const limit = await rateLimit("provider-certificate:" + actor.id, 5, 86400);
       if (!limit.allowed) return fail("Too many certificate submissions. Try later.", 429);
       bytes = await readProviderPdf(request);
+      const verdict = await scanProviderPdf(bytes);
+      if (verdict === "infected") return fail("Certificate was rejected by security screening.", 422);
+      if (verdict !== "clean") return fail("Certificate security screening is unavailable. Nothing was saved.", 503);
     }
     const hash = bytes ? documentSha256(bytes) : null;
     const result = await prisma.$transaction(async tx => {
@@ -128,7 +133,7 @@ async function mutate(request: Request, action: "upload" | "remove") {
         await tx.providerCredentialDocument.delete({ where: whereFor(scope) });
       } else {
         if (!bytes || !hash) throw Error("Validated certificate unavailable");
-        const content = { bytes, sha256: hash, sizeBytes: bytes.byteLength, updatedAt, consentVersion: PROVIDER_DOCUMENT_CONSENT, submittedById: actor.id, consentedAt: updatedAt };
+        const content = { bytes, sha256: hash, sizeBytes: bytes.byteLength, updatedAt, consentVersion: PROVIDER_DOCUMENT_CONSENT, submittedById: actor.id, consentedAt: updatedAt, scanEngine: "ClamAV", scannedAt: updatedAt };
         document = await tx.providerCredentialDocument.upsert({
           where: whereFor(scope),
           create: { ...content, ...(scope.kind === "astrologer" ? { astrologerProfileId: scope.id } : { pujaPartnerId: scope.id }) },

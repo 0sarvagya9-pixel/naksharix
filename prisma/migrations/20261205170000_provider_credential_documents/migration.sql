@@ -8,6 +8,8 @@ CREATE TABLE "ProviderCredentialDocument" (
   "consentVersion" TEXT NOT NULL,
   "submittedById" TEXT NOT NULL,
   "consentedAt" TIMESTAMP(3) NOT NULL,
+  "scanEngine" TEXT NOT NULL,
+  "scannedAt" TIMESTAMP(3) NOT NULL,
   "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
   "updatedAt" TIMESTAMP(3) NOT NULL,
   CONSTRAINT "ProviderCredentialDocument_pkey" PRIMARY KEY ("id"),

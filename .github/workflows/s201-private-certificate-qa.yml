@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 4
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -65,10 +65,15 @@ jobs:
           npx prisma db execute --schema prisma/schema.prisma --file prisma/migrations/20261205170000_provider_credential_documents/migration.sql 2>&1 | tee evidence-s201-document/migration.log
           npx prisma generate
           npx prisma validate
+      - name: Install local ClamAV engine for synthetic signature test
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clamav
       - name: Actual isolated document workflow and static checks
         shell: bash
         run: |
           set -euo pipefail
+          node scripts/qa-s201-document-scanner.mjs 2>&1 | tee evidence-s201-document/scanner.log
           node scripts/qa-s201-document-upload-db.mjs 2>&1 | tee evidence-s201-document/private-document.log
           node scripts/qa-csrf-coverage.mjs 2>&1 | tee evidence-s201-document/csrf.log
           npm run typecheck 2>&1 | tee evidence-s201-document/typecheck.log

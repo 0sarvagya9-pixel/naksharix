@@ -7,8 +7,8 @@ const {NextRequest}=createRequire(import.meta.url)("next/server");
 assert.equal(process.env.DATABASE_URL,"postgresql://postgres:postgres@127.0.0.1:5432/naksharix_s201_documents?schema=public");
 assert.equal(process.env.S201_DISPOSABLE_DB,"1");
 const prisma=new PrismaClient();
-let actor=null,limited=false;
-const load=sourceLoader({"server-only":{},"@/lib/db":{prisma},"@/lib/auth/jwt":{getCurrentUser:async()=>actor},"@/lib/rate-limit":{rateLimit:async()=>({allowed:!limited})},"@/lib/monitoring/logger":{logger:{error(){},warn(){},info(){}}}});
+let actor=null,limited=false,scanEnabled=true,scanResult="clean",scanCalls=0;
+const load=sourceLoader({"server-only":{},"@/lib/astrologers/document-scan":{providerDocumentIntakeEnabled:()=>scanEnabled,scanProviderPdf:async()=>{scanCalls++;return scanResult;}},"@/lib/db":{prisma},"@/lib/auth/jwt":{getCurrentUser:async()=>actor},"@/lib/rate-limit":{rateLimit:async()=>({allowed:!limited})},"@/lib/monitoring/logger":{logger:{error(){},warn(){},info(){}}}});
 const route=load("app/api/provider-credential-document/route.ts");
 const pub=load("app/api/puja/partners/route.ts");
 const results=[];
@@ -39,7 +39,7 @@ async function meta(kind,id){return (await (await call(kind,id,"GET",200)).json(
 async function check(name,fn){await fn();results.push(name);console.log("PASS "+name);}
 const profileRow=()=>prisma.astrologerProfile.findUniqueOrThrow({where:{id:profile.id}});
 const partnerRow=()=>prisma.pujaPartner.findUniqueOrThrow({where:{id:partner.id}});
-const ar=(await prisma.$queryRawUnsafe("SELECT current_database() AS name"))[0];assert.equal(ar.name,"naksharix_s201_documents");
+const ar=(await prisma.$queryRaw`SELECT current_database() AS name`)[0];assert.equal(ar.name,"naksharix_s201_documents");
 try{
  owner=await prisma.user.create({data:{email:"certificate-owner@example.invalid",name:"Synthetic certificate owner",role:"ASTROLOGER",emailVerified:now,emailVerifiedAt:now}});
  other=await prisma.user.create({data:{email:"certificate-other@example.invalid",name:"Synthetic other",role:"ASTROLOGER",emailVerified:now}});
@@ -47,9 +47,9 @@ try{
  profile=await prisma.astrologerProfile.create({data:{userId:owner.id,displayName:"Synthetic professional",status:"APPROVED",approvedAt:now,certificates:{evidence:{credentialName:"Synthetic certificate",issuer:"Synthetic issuer",issuedYear:2025,referenceUrl:"https://example.invalid/reference"},reviewStatus:"DOCUMENTS_REVIEWED",reviewedAt:now.toISOString(),reviewedBy:admin.id}}});
  partner=await prisma.pujaPartner.create({data:{name:"Synthetic Pandit",region:"Synthetic region",traditions:["ganesh-puja"],evidenceUrl:"https://example.invalid/partner",reviewStatus:"VERIFIED",reviewedAt:now,reviewedById:admin.id,reviewNote:"Synthetic review"}});
  await check("actual migration installed three integrity checks",async()=>{
-  const rows=await prisma.$queryRawUnsafe("SELECT conname FROM pg_constraint WHERE conrelid = '\"ProviderCredentialDocument\"'::regclass AND contype='c'");
+  const rows=await prisma.$queryRaw`SELECT conname FROM pg_constraint WHERE conrelid = '"ProviderCredentialDocument"'::regclass AND contype='c'`;
   assert.equal(rows.length,3);
-  const values={bytes:a,sha256:hash(a),sizeBytes:a.length,consentVersion:consent,submittedById:owner.id,consentedAt:now};
+  const values={bytes:a,sha256:hash(a),sizeBytes:a.length,consentVersion:consent,submittedById:owner.id,consentedAt:now,scanEngine:"ClamAV",scannedAt:now};
   await assert.rejects(()=>prisma.providerCredentialDocument.create({data:values}));
   await assert.rejects(()=>prisma.providerCredentialDocument.create({data:{...values,astrologerProfileId:profile.id,pujaPartnerId:partner.id}}));
   await assert.rejects(()=>prisma.providerCredentialDocument.create({data:{...values,astrologerProfileId:profile.id,sizeBytes:1}}));
@@ -72,6 +72,15 @@ try{
   assert.equal(await prisma.providerCredentialDocument.count(),0);
   assert.equal((await profileRow()).status,"APPROVED");
  });
+ await check("disabled intake or rejected scan never persists a document",async()=>{
+  const revision=(await meta("astrologer",profile.id)).providerRevision,n=scanCalls;
+  scanEnabled=false;assert.equal((await meta("astrologer",profile.id)).intakeEnabled,false);
+  await call("astrologer",profile.id,"POST",503,{revision});assert.equal(scanCalls,n);
+  scanEnabled=true;scanResult="infected";await call("astrologer",profile.id,"POST",422,{revision});
+  scanResult="unavailable";await call("astrologer",profile.id,"POST",503,{revision});
+  scanResult="clean";assert.equal(scanCalls,n+2);
+  assert.equal(await prisma.providerCredentialDocument.count(),0);assert.equal((await profileRow()).status,"APPROVED");
+ });
  let firstRevision;
  await check("owner upload saves exact PDF, consent receipt and resets reviews",async()=>{
   firstRevision=(await meta("astrologer",profile.id)).providerRevision;
@@ -79,7 +88,7 @@ try{
   assert.equal(d.recorded,true);assert.equal(d.document.sha256,hash(a));assert.equal(d.document.sizeBytes,a.length);assert.equal(d.targetId,profile.id);
   assert.equal("bytes" in d.document,false);assert.ok(Date.parse(d.providerRevision)>Date.parse(firstRevision));
   const saved=await prisma.providerCredentialDocument.findUniqueOrThrow({where:{astrologerProfileId:profile.id}});
-  assert.equal(saved.consentVersion,consent);assert.equal(saved.submittedById,owner.id);assert.equal(hash(saved.bytes),hash(a));
+  assert.equal(saved.consentVersion,consent);assert.equal(saved.submittedById,owner.id);assert.equal(saved.scanEngine,"ClamAV");assert.ok(saved.scannedAt instanceof Date);assert.equal(hash(saved.bytes),hash(a));
   const p=await profileRow();assert.equal(p.status,"PENDING_REVIEW");assert.equal(p.approvedAt,null);assert.equal(p.certificates.reviewStatus,"PENDING");assert.equal(p.certificates.evidence.referenceUrl,"https://example.invalid/reference");
  });
  await check("owner and admin download only as private attachment",async()=>{
@@ -126,5 +135,5 @@ try{
   assert.equal((await partnerRow()).reviewStatus,"PENDING");assert.equal(await prisma.providerCredentialDocument.count(),0);
   assert.equal(await prisma.adminActionLog.count({where:{targetId:partner.id,action:"PROVIDER_CERTIFICATE_REMOVED"}}),1);
  });
- console.log("S201_PRIVATE_CERTIFICATE_QA="+JSON.stringify({status:"PASS",cases:results.length,results,scope:"Actual private PDF handlers, real disposable PostgreSQL, original schema plus new SQL migration; synthetic identities and documents only. No browser, real provider onboarding, production storage, malware scanning or real identity verification."}));
+ console.log("S201_PRIVATE_CERTIFICATE_QA="+JSON.stringify({status:"PASS",cases:results.length,results,scope:"Actual private PDF handlers, real disposable PostgreSQL, original schema plus new SQL migration; synthetic identities and documents only. No browser, real provider onboarding, production storage or real identity verification. The scan verdict is an explicit isolated seam; actual ClamAV engine integration is separately exercised."}));
 }finally{await prisma.$disconnect();}
