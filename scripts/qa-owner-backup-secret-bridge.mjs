@@ -55,7 +55,10 @@ assert.ok(!/postgres(?:ql)?:\/\/[^"'\n]{4,}@/.test(script), "Never embed a produ
 assert.ok(!script.includes("--body $connection"), "Never place database secret in process arguments");
 assert.ok(!script.includes("Write-Host $connection"), "Never print database URL");
 assert.ok(backup.includes("secrets.BACKUP_DATABASE_URL"));
-assert.ok(backup.includes("BACKUP_AGE_RECIPIENT: age1"));
+// Rotation now consumes a public repository variable; database credentials remain secrets.
+assert.ok(backup.includes("BACKUP_AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}"));
+assert.ok(backup.includes("BACKUP_OFFLINE_RECIPIENT=INVALID_OR_RETIRED"));
+assert.doesNotMatch(backup,/BACKUP_AGE_RECIPIENT: age1[0-9a-z]+/);
 assert.ok(script.includes("$uri.Host -ne $expectedHost") && script.includes("$uri.UserInfo"));
 assert.ok(script.includes("workflow run $workflow --repo $Repository --ref main"));
 console.log("NAKSHARIX_OWNER_LOCAL_SECRET_BRIDGE_CONTRACT=PASS;NO_EMBEDDED_DATABASE_SECRET=YES");
