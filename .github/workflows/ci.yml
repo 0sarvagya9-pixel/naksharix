@@ -110,7 +110,10 @@ jobs:
           python scripts/compile-public-review-packs.py --self-test
           python scripts/compile-scoped-ui-reviews.py --self-test
       - name: Preserve exact-source Indic draft reuse and private admission
-        run: python3 scripts/test_localization_indic_exact_reuse.py
+        run: |
+          python3 scripts/test_localization_indic_exact_reuse.py
+          python3 scripts/test_localization_decimal_tokens.py
+          python3 scripts/test_localization_numeric_semantics.py
       - name: Validate authored public localization and preserved values
         run: node scripts/qa-public-localization-copy.mjs
       - name: Verify checkout preview copy and payment invariants
@@ -246,6 +249,7 @@ jobs:
             node scripts/qa-puja-partner-amendment.mjs
             node scripts/qa-localization-seo-source.mjs
             node scripts/qa-localization-continuation-source.mjs
+            node scripts/qa-localization-jsx-source.mjs
             python3 scripts/qa-localization-blog-reanchor.py
             node scripts/qa-numerology-discovery.mjs
             node scripts/qa-shop-concept-continuation.mjs

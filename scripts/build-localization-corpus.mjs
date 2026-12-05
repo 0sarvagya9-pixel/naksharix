@@ -9,6 +9,7 @@ import {collectRoyalSources} from "./royal-editions/source.mjs";
 import {captureAuthoritativeTables} from "./localization-authoritative-tables.mjs";
 import {captureSeoGrowthSources,captureNumerologyReadingSources} from "./localization-seo-source.mjs";
 import {captureContinuationSources} from "./localization-continuation-source.mjs";
+import {captureReviewedJsxSources} from "./localization-jsx-source.mjs";
 import { languageRegistry, inScopeLanguageRegistry, deferredLanguageCodes } from "../lib/global-languages.mjs";
 const require=createRequire(import.meta.url);
 const ts=require("typescript");
@@ -278,6 +279,8 @@ for(const row of extractionEvidence.sentenceContexts){
 // Their contextual alternatives cannot replace/remove previously selected seeds.
 read("scripts/localization-continuation-source.mjs");
 extractionEvidence.continuationSources=captureContinuationSources(read,add,addSeed);
+read("scripts/localization-jsx-source.mjs");
+extractionEvidence.reviewedJsxSources=captureReviewedJsxSources(read,add);
 const sorted=[...units.values()].sort((a,b)=>a.id.localeCompare(b.id));
 const corpus={schemaVersion:1,scope:"public authored dictionary and explicitly selected public text candidates; not customer content or complete source coverage",
  sourceHashes,royalEditorial:{fingerprint:royal.manifest.fingerprint,bindings:royalBindings},extractionEvidence,extractionEvidenceSha256:hash(JSON.stringify(extractionEvidence)),corpusSha256:hash(JSON.stringify(sorted)),units:sorted,candidateFiles,authoritativeTableUnits:authoritativeTables.length,
