@@ -34,6 +34,8 @@ export async function verifyContinuationAssets(index, publicRoot) {
   for (const [slug, records] of Object.entries(index)) {
     assert.match(slug, /^nx-[a-z0-9-]+$/);
     assert.deepEqual(records.map(r => r.view), conceptViews, "Existing continuation views changed");
+    assert.ok(records[0].conceptScope === undefined || records[0].conceptScope === "closed packaging only", "Unknown concept scope");
+    assert.ok(records.every(record => record.conceptScope === records[0].conceptScope), "Mixed concept scopes in one set");
     for (const record of records) {
       assert.ok(record.url.startsWith("/shop/concept-reference/" + slug.slice(3) + "/") && !record.url.includes(".."));
       assert.equal(record.classification, "AI_GENERATED_PRODUCT_CONCEPT");
@@ -69,6 +71,7 @@ export async function importConcepts(manifestFiles, { dryRun = true } = {}) {
     assert.equal(manifest.schemaVersion, 1); assert.equal(manifest.classification, "AI_GENERATED_PRODUCT_CONCEPT");
     assert.equal(manifest.generationTool, "image_gen.imagegen");
     assert.equal(manifest.supplierVerified, false); assert.equal(manifest.commercialEligible, false);
+    assert.ok(manifest.conceptScope === undefined || manifest.conceptScope === "closed packaging only", "Unknown concept scope");
     assert.equal(manifest.review?.status, "ACCEPTED_AS_CONCEPT", "Unreviewed set cannot be imported");
     assert.match(manifest.slug, /^nx-[a-z0-9-]+$/); assert.equal(manifest.productId, "nx-exp-" + manifest.slug.slice(3));
     assert.ok(!acceptedConceptAssets[manifest.slug], "Original accepted set cannot be replaced");
@@ -81,6 +84,7 @@ export async function importConcepts(manifestFiles, { dryRun = true } = {}) {
     const review = JSON.parse(reviewBytes);
     assert.equal(review.productId, product.id); assert.equal(review.acceptedAsConcept, true);
     assert.equal(review.views.length, 5);
+    assert.equal(review.conceptScope === "closed packaging only", manifest.conceptScope === "closed packaging only", "Review and manifest concept scopes differ");
     const entries = [];
     for (const view of manifest.views) {
       const owner = product.slug + "/" + view.view;
@@ -99,7 +103,7 @@ export async function importConcepts(manifestFiles, { dryRun = true } = {}) {
       const webpSha256 = sha(converted.data);
       assert.ok(!derivativeOwners.has(webpSha256) || derivativeOwners.get(webpSha256) === owner, "Duplicate gallery derivative"); derivativeOwners.set(webpSha256, owner);
       const url = "/shop/concept-reference/" + product.slug.slice(3) + "/native-" + view.view + "-" + webpSha256.slice(0, 16) + ".webp";
-      entries.push({ view: view.view, url, nativeSha256, nativeWidth: meta.width, nativeHeight: meta.height, webpSha256, webpWidth: converted.info.width, webpHeight: converted.info.height, reviewSha256: manifest.review.sha256, classification: "AI_GENERATED_PRODUCT_CONCEPT", generationTool: "image_gen.imagegen" });
+      entries.push({ view: view.view, url, nativeSha256, nativeWidth: meta.width, nativeHeight: meta.height, webpSha256, webpWidth: converted.info.width, webpHeight: converted.info.height, reviewSha256: manifest.review.sha256, classification: "AI_GENERATED_PRODUCT_CONCEPT", generationTool: "image_gen.imagegen", ...(manifest.conceptScope ? { conceptScope: manifest.conceptScope } : {}) });
       const target = path.join(root, "public", url);
       try { assert.equal(sha(await fs.readFile(target)), webpSha256, "Conflicting immutable asset at " + url); }
       catch (error) { if (error.code !== "ENOENT") throw error; staged.set(target, converted.data); }

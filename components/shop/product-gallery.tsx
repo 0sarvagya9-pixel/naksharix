@@ -7,8 +7,8 @@ import { storefrontCopy } from "@/lib/shop/storefront-copy";
 type GalleryProps={locale?:Locale;productName?:string;initialSrc:string;initialAlt:string;photos:ProductGalleryImage[];mainImageRights?:"OWNED"|"LICENSED"|"SUPPLIER_AUTHORIZED";itemPhotoVerified?:boolean};
 export function ProductGallery({locale="en",initialSrc,initialAlt,productName=initialAlt,photos,mainImageRights,itemPhotoVerified=false}:GalleryProps){
  const copy=storefrontCopy[locale];
- const entries=photos.length ? photos.slice(0,8).map((photo,index)=>({src:photo.url,alt:photo.url.includes("/shop/concept-reference/")?copy.conceptAlt+productName+" ("+(index+1)+")":photo.alt,credit:photo.credit||"",licenseName:photo.licenseName||"",licenseUrl:photo.licenseUrl||"",source:photo.evidenceUrl,imageRights:photo.imageRights})) :
- [{src:initialSrc,alt:initialAlt,credit:"",licenseName:"",licenseUrl:"",source:"",imageRights:mainImageRights}];
+ const entries=photos.length ? photos.slice(0,8).map((photo,index)=>({src:photo.url,alt:photo.conceptScope==="closed packaging only"?copy.packagingConceptAlt+productName+" ("+(index+1)+")":photo.url.includes("/shop/concept-reference/")?copy.conceptAlt+productName+" ("+(index+1)+")":photo.alt,credit:photo.credit||"",licenseName:photo.licenseName||"",licenseUrl:photo.licenseUrl||"",source:photo.evidenceUrl,imageRights:photo.imageRights,conceptScope:photo.conceptScope})) :
+ [{src:initialSrc,alt:initialAlt,credit:"",licenseName:"",licenseUrl:"",source:"",imageRights:mainImageRights,conceptScope:undefined}];
  const [active,setActive]=useState(0),[zoom,setZoom]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null);
  useEffect(()=>{const node=dialog.current;if(zoom&&!node?.open)node?.showModal();else if(!zoom&&node?.open)node.close();},[zoom]);
@@ -30,6 +30,6 @@ export function ProductGallery({locale="en",initialSrc,initialAlt,productName=in
        <ResilientShopPhoto locale={locale} src={entry.src} alt={entry.alt} width={200} height={160} className="aspect-[4/3] w-full rounded-lg object-cover"/>
      </button>)}
    </div>:null}
-   <p className="mt-3 px-1 text-xs leading-5 text-[#584550]">{concept?copy.conceptNote:itemPhotoVerified?copy.sellerPhotoNote:copy.galleryReference}</p>
+   <p className="mt-3 px-1 text-xs leading-5 text-[#584550]">{chosen.conceptScope==="closed packaging only"?copy.packagingConceptNote:concept?copy.conceptNote:itemPhotoVerified?copy.sellerPhotoNote:copy.galleryReference}</p>
  </div>
 }
