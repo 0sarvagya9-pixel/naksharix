@@ -152,11 +152,16 @@ def reanchor(previous_corpus, current_corpus, source_dir, output_dir, previous_r
                 or sum(row["draftEntries"] for row in source_rows.values()) != ledger.get("draftEntries")):
             raise ValueError("Historical draft selection ledger mismatch")
     total_drafts = total_conflicts = 0
+    locale_files = {locale + ".json": locale for locale in locales}
     for path in sorted(source_dir.glob("*.json")):
-        data = load(path)
-        locale = data.get("locale")
-        if locale not in locales or path.name != locale + ".json":
+        # A selection also carries coverage, manifests and array-shaped audit
+        # metadata. Read only exact in-scope locale filenames as draft packs.
+        locale = locale_files.get(path.name)
+        if locale is None:
             continue
+        data = load(path)
+        if not isinstance(data, dict) or data.get("locale") != locale:
+            raise ValueError("Unexpected draft memory identity for " + locale)
         if data.get("schemaVersion") != 1 or data.get("releaseAuthorized") is not False or data.get("corpusSha256") != old_digest:
             raise ValueError("Unexpected draft memory provenance for " + locale)
         if selection_ledger:
@@ -246,6 +251,9 @@ def self_test():
                   "coverage": [{"locale": "fr", "draftEntries": 5, "missing": 0}]}
         (source / "coverage.json").write_text(json.dumps(ledger), encoding="utf-8")
         (source / "fr.json").write_text(json.dumps(draft), encoding="utf-8")
+        (source / "wave-sanitized-metadata.json").write_text("[]", encoding="utf-8")
+        (source / "another-metadata.json").write_text('{"locale":"fr"}', encoding="utf-8")
+        (source / "unrelated-metadata.json").write_text("not a locale pack", encoding="utf-8")
         r = reanchor(original, changed, source, target, selection_ledger=True)
         rows = load(target / "fr.json")
         assert r["shiftedSourceUnits"] == r["shiftedDraftRows"] == r["shiftedConflictRows"] == 1
@@ -254,11 +262,19 @@ def self_test():
         assert load(target / "coverage.json")["coverage"] == [{"locale": "fr", "draftEntries": 1, "missing": 3}]
         assert rows["conflicts"]["authored.id6"]["sourceSha256"] == digest("Home")
         assert rows["corpusSha256"] == changed["corpusSha256"] and rows["releaseAuthorized"] is False
+        for malformed in ([], None, {**draft, "locale": "es"}):
+            (source / "fr.json").write_text(json.dumps(malformed), encoding="utf-8")
+            try:
+                reanchor(original, changed, source, Path(temp) / "refused", selection_ledger=True)
+            except ValueError as error:
+                assert str(error) == "Unexpected draft memory identity for fr"
+            else:
+                raise AssertionError("Malformed or mismatched named locale pack was accepted")
     old_contexts = {"authored.id4": ("Action", "reports route"), "authored.id5": ("Action", "checkout route")}
     new_contexts = {"authored.id9": ("Action", "checkout route")}
     anchors = source_map(checked_index(original), checked_index(changed), old_contexts, new_contexts)
     assert anchors.get("authored.id5") == "authored.id9" and "authored.id4" not in anchors
-    print("LOCALIZATION_REANCHOR_PASS (source hashes, moved lines, changed text, changed file, ambiguous duplicate, exact context)")
+    print("LOCALIZATION_REANCHOR_PASS (source hashes, moved lines, changed text, changed file, ambiguous duplicate, exact context, metadata isolation, named-locale identity)")
 
 
 if __name__ == "__main__":

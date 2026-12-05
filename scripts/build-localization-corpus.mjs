@@ -8,6 +8,7 @@ import {authoredSentence, captureBlogParagraphs, captureCustomerFunction, captur
 import {collectRoyalSources} from "./royal-editions/source.mjs";
 import {captureAuthoritativeTables} from "./localization-authoritative-tables.mjs";
 import {captureSeoGrowthSources,captureNumerologyReadingSources} from "./localization-seo-source.mjs";
+import {captureContinuationSources} from "./localization-continuation-source.mjs";
 import { languageRegistry, inScopeLanguageRegistry, deferredLanguageCodes } from "../lib/global-languages.mjs";
 const require=createRequire(import.meta.url);
 const ts=require("typescript");
@@ -273,6 +274,10 @@ for(const row of extractionEvidence.sentenceContexts){
  // and expose the enclosing sentence rather than treating either as full coverage.
  row.retainedFragmentIds=[...new Set(row.fragments.flatMap(source=>bySource.get(source)??[]))].filter(id=>id!==row.id);
 }
+// Append new authored containers after the existing exact-text seed propagation.
+// Their contextual alternatives cannot replace/remove previously selected seeds.
+read("scripts/localization-continuation-source.mjs");
+extractionEvidence.continuationSources=captureContinuationSources(read,add,addSeed);
 const sorted=[...units.values()].sort((a,b)=>a.id.localeCompare(b.id));
 const corpus={schemaVersion:1,scope:"public authored dictionary and explicitly selected public text candidates; not customer content or complete source coverage",
  sourceHashes,royalEditorial:{fingerprint:royal.manifest.fingerprint,bindings:royalBindings},extractionEvidence,extractionEvidenceSha256:hash(JSON.stringify(extractionEvidence)),corpusSha256:hash(JSON.stringify(sorted)),units:sorted,candidateFiles,authoritativeTableUnits:authoritativeTables.length,
