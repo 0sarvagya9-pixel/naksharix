@@ -726,11 +726,11 @@ try {
       }, userCookie);
       assert.equal(privateRequest.status, 503, "Puja enquiries must stay paused even for unreviewed partners");
       const blockedReview = await post(endpoint, {
-        partnerId, decision: "VERIFIED", note: "Users cannot verify providers."
+        partnerId, decision: "VERIFIED", expectedUpdatedAt: info.data.partner.updatedAt, note: "Users cannot verify providers."
       }, userCookie, "PATCH");
       assert.equal(blockedReview.status, 404);
       const reviewed = await post(endpoint, {
-        partnerId, decision: "VERIFIED",
+        partnerId, decision: "VERIFIED", expectedUpdatedAt: info.data.partner.updatedAt,
         note: "Disposable fixture: manual review only, not a real vendor."
       }, adminCookie, "PATCH");
       assert.equal(reviewed.status, 200, await reviewed.text());
@@ -739,6 +739,34 @@ try {
       assert.equal(publicAfter.status, 200);
       assert.ok(afterData.data.partners.some((x) => x.id === partnerId));
       assert.ok(!JSON.stringify(afterData).includes("evidenceUrl"), "private review evidence leaked");
+      const loadedPartner = await prisma.pujaPartner.findUniqueOrThrow({ where: { id: partnerId } });
+      const amended = await post(endpoint, {
+        action: "UPDATE_DETAILS", partnerId, expectedUpdatedAt: loadedPartner.updatedAt.toISOString(),
+        name: loadedPartner.name, region: "Amended fixture region", traditions: loadedPartner.traditions,
+        evidenceUrl: loadedPartner.evidenceUrl, note: "Disposable fixture dossier amendment."
+      }, adminCookie, "PATCH");
+      const amendedData = await amended.json();
+      assert.equal(amended.status, 200, JSON.stringify(amendedData));
+      assert.equal(amendedData.data.partner.id, partnerId);
+      assert.equal(amendedData.data.partner.reviewStatus, "PENDING");
+      const staleReview = await post(endpoint, {
+        partnerId, decision: "VERIFIED", expectedUpdatedAt: loadedPartner.updatedAt.toISOString(),
+        note: "Old screen must not approve amended facts."
+      }, adminCookie, "PATCH");
+      assert.equal(staleReview.status, 409);
+      const pausedPartners = await (await req("/api/puja/partners")).json();
+      assert.ok(!pausedPartners.data.partners.some((x) => x.id === partnerId));
+      const reviewedAgain = await post(endpoint, {
+        partnerId, decision: "VERIFIED", expectedUpdatedAt: amendedData.data.partner.updatedAt,
+        note: "Disposable fixture: independently reviewed amended facts."
+      }, adminCookie, "PATCH");
+      assert.equal(reviewedAgain.status, 200, await reviewedAgain.text());
+      const staleAmendment = await post(endpoint, {
+        action: "UPDATE_DETAILS", partnerId, expectedUpdatedAt: amendedData.data.partner.updatedAt,
+        name: loadedPartner.name, region: "Stale fixture draft", traditions: loadedPartner.traditions,
+        evidenceUrl: loadedPartner.evidenceUrl, note: "Old draft must not replace reviewed facts."
+      }, adminCookie, "PATCH");
+      assert.equal(staleAmendment.status, 409);
       const enquiry = await post("/api/guidance-enquiries", {
         kind: "PUJA_ENQUIRY", topic: "SPIRITUAL_PRACTICE", partnerId,
         message: "I am looking for the traditional meaning of a Ganesh Puja ceremony."
@@ -746,6 +774,7 @@ try {
       assert.equal(enquiry.status, 503, "New Puja enquiries remain paused even for verified partners");
       const suspended = await post(endpoint, {
         partnerId, decision: "SUSPENDED",
+        expectedUpdatedAt: (await prisma.pujaPartner.findUniqueOrThrow({ where: { id: partnerId } })).updatedAt.toISOString(),
         note: "Disable the test partner from the public catalogue."
       }, adminCookie, "PATCH");
       assert.equal(suspended.status, 200, await suspended.text());

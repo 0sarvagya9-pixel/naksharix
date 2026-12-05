@@ -1,4 +1,5 @@
 import { acceptedConceptAssets } from "@/lib/shop/accepted-concept-assets";
+import { continuationConceptAssets } from "@/lib/shop/continuation-concept-assets";
 import type { Locale } from "@/lib/i18n";
 import { referencePhotoForProduct } from "@/lib/shop/real-photo-seeds";
 import { marketPriceForSeed, formatSeedPrice } from "@/lib/shop/market-price-seeds";
@@ -773,6 +774,7 @@ const legacyConceptGalleries:Record<string,string[]>={
 };
 export const shopConceptReferenceImages: Record<string, string[]> = {
   ...legacyConceptGalleries,
+  ...Object.fromEntries(Object.entries(continuationConceptAssets).map(([slug, assets]) => [slug, assets.map(image => image.url)])),
   ...Object.fromEntries(Object.entries(acceptedConceptAssets).map(([slug, assets]) => [slug, assets.map(image => image.url)]))
 };
 

@@ -7,6 +7,7 @@ import { createRequire } from "node:module";
 import {authoredSentence, captureBlogParagraphs, captureCustomerFunction, captureKundliGuide, captureEnglishKundliFaqSupplement, captureEnglishMatchingGuideQuestions, decodeJsxText, localeBranches, selectedLocale} from "./localization-authored-context.mjs";
 import {collectRoyalSources} from "./royal-editions/source.mjs";
 import {captureAuthoritativeTables} from "./localization-authoritative-tables.mjs";
+import {captureSeoGrowthSources,captureNumerologyReadingSources} from "./localization-seo-source.mjs";
 import { languageRegistry, inScopeLanguageRegistry, deferredLanguageCodes } from "../lib/global-languages.mjs";
 const require=createRequire(import.meta.url);
 const ts=require("typescript");
@@ -110,7 +111,7 @@ const allowedPublicFiles=[
 const candidateFiles=[];
 const extractionEvidence={editorialCounterparts:[],languageNames:[],localeContainers:[],sentenceContexts:[],unresolvedJsx:[],unusedCustomerFields:[],localeGuardBranches:[],supersededPublicKeys:[]};
 const localeCodes=new Set(languageRegistry.map(entry=>entry.code));
-for(const file of ["scripts/build-localization-corpus.mjs","scripts/localization-authored-context.mjs","scripts/localization-authoritative-tables.mjs"])read(file);
+for(const file of ["scripts/build-localization-corpus.mjs","scripts/localization-authored-context.mjs","scripts/localization-authoritative-tables.mjs","scripts/localization-seo-source.mjs"])read(file);
 // Reuse the recorded unit when non-text markup moves its source byte offset.
 const authoredIdBindings=JSON.parse(read("scripts/localization-authored-id-bindings.json"));
 const zodiacNavigationLabels=new Map();
@@ -210,6 +211,10 @@ for(const file of allowedPublicFiles){
  }
  visit(tree);candidateFiles.push({file,count});
 }
+// The matching supplement keeps its historical IDs. Collect the other actual
+// growth-page consumers once, including their complete FAQ answers and metadata.
+extractionEvidence.seoGrowthSources=captureSeoGrowthSources(read,add);
+extractionEvidence.numerologyReadingSources=captureNumerologyReadingSources(read,add);
 // Bind staged Royal IDs to source records consumed by the existing translation jobs.
 // Prefer the same authored text in the same module. Case-sensitive terms and
 // parameterized expressions retain their separate interpretation context.

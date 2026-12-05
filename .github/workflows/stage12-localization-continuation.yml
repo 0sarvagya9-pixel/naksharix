@@ -1,0 +1,91 @@
+name: Stage12 encrypted localization pilot
+
+on:
+  pull_request:
+    # A later source or image push must not regenerate this same private grant.
+    types: [opened]
+    paths:
+      - '.github/workflows/stage12-localization-continuation.yml'
+      - '.github/localization/stage12-20261205-pilot.json'
+      - '.github/localization/stage12-20261205.crt.pem'
+      - 'scripts/localization-stage12-pilot.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage12-numerology-es-fr-20261205
+  cancel-in-progress: false
+
+jobs:
+  public-source-private-drafts:
+    # One job loads the model once. No old locale jobs or release gates change.
+    if: >-
+      github.run_attempt == 1 &&
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.head.ref == 'feat/stage12-completion-20261205') ||
+       (github.event_name == 'workflow_dispatch' &&
+        github.ref_name == 'feat/stage12-completion-20261205'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reconstruct and pin only the frozen public English source grant
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          npm ci --ignore-scripts
+          mkdir -p "$RUNNER_TEMP/stage12-source"
+          node scripts/build-localization-corpus.mjs --out "$RUNNER_TEMP/stage12-source/corpus.json"
+          node --input-type=module -e 'import { inScopeLanguageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(inScopeLanguageRegistry));' > "$RUNNER_TEMP/stage12-source/registry.json"
+          python scripts/localization-stage12-pilot.py prepare \
+            --corpus "$RUNNER_TEMP/stage12-source/corpus.json" \
+            --registry "$RUNNER_TEMP/stage12-source/registry.json" \
+            --out "$RUNNER_TEMP/stage12-prepared"
+      - name: Install the existing pinned free CPU runtime
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: ctranslate2==4.6.0 tokenizers==0.21.2 huggingface-hub==0.34.4
+      - name: Generate at most eight new draft units in each of Spanish and French
+        id: inference
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python scripts/localization-stage12-pilot.py run \
+            --prepared "$RUNNER_TEMP/stage12-prepared" \
+            --work "$RUNNER_TEMP/stage12-private-work"
+      - name: Verify and encrypt the actual completed or partial checkpoint
+        id: seal
+        if: always() && steps.prepare.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python scripts/localization-stage12-pilot.py seal \
+            --prepared "$RUNNER_TEMP/stage12-prepared" \
+            --work "$RUNNER_TEMP/stage12-private-work" \
+            --out "$RUNNER_TEMP/stage12-sealed"
+      - name: Preserve only authenticated ciphertext and sanitized counts
+        if: always() && steps.seal.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage12-private-numerology-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/stage12-sealed/drafts.cms
+            ${{ runner.temp }}/stage12-sealed/sanitized-receipt.json
+          retention-days: 14
+          if-no-files-found: error
+          include-hidden-files: false
