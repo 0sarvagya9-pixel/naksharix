@@ -23,10 +23,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      # Owner explicitly chose the existing age identity. This is a PUBLIC key.
-      # Its private identity was uploaded in a chat, so confidentiality cannot
-      # be guaranteed; strong recommendation is to rotate before real exports.
-      BACKUP_AGE_RECIPIENT: age1avd5935xphjzsqec79h5fae3sqen2w8nnwzgnwdqmxga56h3mcjsd09atm
+      # Owner sets the NEW PUBLIC recipient only after local key/offline-copy proof.
+      # No default or old-recipient fallback. The private owner identity never enters CI.
+      BACKUP_AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
     steps:
       - name: Fail closed if protected source or offline recipient is missing
         id: source_guard
@@ -42,7 +41,9 @@ jobs:
             exit 1
           fi
           node <<'NODE'
-          const url = new URL(process.env.BACKUP_DATABASE_URL);
+          let url;
+          try { url = new URL(process.env.BACKUP_DATABASE_URL); }
+          catch { console.error('BACKUP_SOURCE_DIRECT_TLS_HOST_GUARD=FAIL'); process.exit(1); }
           if (!['postgres:', 'postgresql:'].includes(url.protocol) ||
               url.hostname !== process.env.EXPECTED_SOURCE_HOST ||
               url.hostname.includes('-pooler.') ||
@@ -51,10 +52,25 @@ jobs:
             console.error('BACKUP_SOURCE_DIRECT_TLS_HOST_GUARD=FAIL');
             process.exit(1);
           }
-          if (!/^age1[02-9ac-hj-np-z]{50,70}$/.test(process.env.BACKUP_AGE_RECIPIENT)) {
-            console.error('BACKUP_OFFLINE_RECIPIENT=INVALID');
+          function validOwnerRecipient(value) {
+            const old = 'age1avd5935xphjzsqec79h5fae3sqen2w8nnwzgnwdqmxga56h3mcjsd09atm';
+            const alphabet = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l';
+            if (typeof value !== 'string' || value === old || !/^age1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{58}$/.test(value)) return false;
+            const data = [...value.slice(4)].map(c => alphabet.indexOf(c));
+            if ((data[51] & 15) !== 0) return false;
+            let chk = 1;
+            for (const v of [3,3,3,0,1,7,5,...data]) {
+              const top = chk >>> 25;
+              chk = (((chk & 0x1ffffff) << 5) ^ v) >>> 0;
+              for (let i=0;i<5;i++) if ((top >>> i)&1) chk = (chk ^ [0x3b6a57b2,0x26508e6d,0x1ea119fa,0x3d4233dd,0x2a1462b3][i]) >>> 0;
+            }
+            return chk === 1;
+          }
+          if (!validOwnerRecipient(process.env.BACKUP_AGE_RECIPIENT)) {
+            console.error('BACKUP_OFFLINE_RECIPIENT=INVALID_OR_RETIRED');
             process.exit(1);
           }
+          console.log('OWNER_RECIPIENT_SHA256='+require('node:crypto').createHash('sha256').update(process.env.BACKUP_AGE_RECIPIENT,'utf8').digest('hex'));
           console.log('BACKUP_SOURCE_DIRECT_TLS_HOST_GUARD=PASS;OWNER_RECIPIENT_CONFIGURED=YES');
           NODE
 
@@ -73,6 +89,10 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -qq -y age
           age --version
+          # Validate the configured public encryption target using only synthetic bytes.
+          # A failure stops the job before the production export step.
+          printf '%s' 'naksharix-public-recipient-preflight-v1' | age -r "$BACKUP_AGE_RECIPIENT" >/dev/null
+          echo 'OWNER_RECIPIENT_ENCRYPTION_PREFLIGHT=PASS'
 
       - name: Create one-run-only restoration identity
         id: restore_identity

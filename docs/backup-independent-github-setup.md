@@ -73,21 +73,29 @@ transactions.
 
 ## Owner-only protected configuration (do NOT put secrets in chat)
 
-**1. Owner's currently selected age recipient**
+**1. Owner-local replacement age recipient — required before merge**
 
-The owner explicitly chose to continue using the existing age identity generated on
-their Windows machine. Only the **public recipient** is pinned in the workflow.
-No GitHub Repository Variable is needed for BACKUP_AGE_RECIPIENT.
+The former public recipient is retired for new backups. Keep the old private
+identity offline for recovery of archives previously encrypted to it. Do not
+delete old archives or their recovery key simply because rotation is approved.
 
-**Security risk:** The corresponding private-key file was uploaded to a chat.
-Its access control list on Windows has been tightened, but that does not undo the
-past upload. Copies of encrypted customer-data backups could potentially be
-decrypted by anyone who obtained the private key. This setup is NOT
-confidentiality-verified. Generate a new offline identity before handling
-sensitive production backups if maximum protection is required. The optional
-local rotation script is in scripts/ops/rotate-owner-age-key.ps1 and will require
-updating GitHub Actions to read a new public recipient from a repository
-variable. Never upload a private age key or paste it into logs.
+Create a new identity on the trusted owner Windows PC and verify a second
+offline copy, decryption round trips, and refusal of the old identity on a
+synthetic fixture. Never send either private key to GitHub, chat, or CI.
+Set only the new public recipient in the Actions repository variable:
+
+    gh variable set BACKUP_AGE_RECIPIENT --repo 0sarvagya9-pixel/naksharix --body "<new public age recipient>"
+
+Read the public variable back with gh variable get before merging this candidate.
+The scheduled workflow rejects an empty, malformed, checksum-invalid or retired
+recipient and verifies synthetic encryption before exporting any customer data.
+No fallback to the old recipient is provided.
+
+Do not merge until owner-local preparation and public variable readback are
+verified. A fresh successful manual or scheduled backup/isolated restore on
+the merged revision, including the matching public-recipient SHA256 and
+artifact evidence, is required for rotation acceptance. Owner-local round-trip
+verification is distinct from the CI verifier's ephemeral restoration.
 
 **2. Set protected database access in GitHub**
 
