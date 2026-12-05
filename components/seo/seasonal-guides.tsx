@@ -8,6 +8,9 @@ import { env } from "@/lib/env";
 import { nextTwoYearsPujaCalendar } from "@/lib/puja/observances";
 import { KUMBH_2027_PROMOTION_END } from "@/lib/puja/service-catalogue";
 import { seasonalDateLabel, seasonalSources, seasonalPaths, festivalHindi, kumbhGuideDates, indiaEclipseDates, SEASONAL_REVIEW_DATE } from "@/lib/seo-seasonal";
+import { lunarPhaseGuide, lunarPhaseIds } from "@/lib/seo-lunar-phases";
+import { FestivalCalendarDates } from "@/components/seo/festival-calendar-dates";
+import { FestivalObservanceGuide } from "@/components/seo/festival-observance-guide";
 import { seasonalCopy } from "@/lib/seo-seasonal-copy";
 type Locale = "en" | "hi";
 type Guide = keyof typeof seasonalPaths;
@@ -56,11 +59,25 @@ export function SeasonalGuide({guide,locale}:{guide:Guide;locale:Locale}) {
         {calendar?<section className={panel}>
           <h2 className="text-2xl font-bold text-[#70283d]">{hi?"आगामी त्योहार और व्रत":"Upcoming festivals and vrat dates"}</h2>
           <p className="mt-3 text-sm leading-7">{hi?"यह चयनित संदर्भ तिथियों की सूची है, संपूर्ण क्षेत्रीय पंचांग नहीं।":"Selected reference dates, not a comprehensive regional calendar."}</p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{calendar.events.slice(0,24).map(e=><article key={e.id} className="rounded-xl border border-[#e8d5bb] bg-white p-4"><h3 className="font-semibold text-[#70283d]">{hi?(festivalHindi[e.name]??e.name):e.name}</h3><time dateTime={e.date} className="mt-2 block">{seasonalDateLabel(e.date,locale)}</time><a href={e.sourceUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>{hi?"तिथि का स्रोत":"Date source"}</a></article>)}</div>
-          {!calendar.events.length?<p>{hi?"नई जाँची गई तिथियाँ उपलब्ध होने पर प्रकाशित होंगी।":"Further dates will be added after review."}</p>:null}
-          <Link href="/puja-calendar" className="mt-5 inline-flex rounded-xl bg-[#76263b] px-5 py-3 font-bold text-white">{hi?"पूरा दो वर्षीय पूजा कैलेंडर":"Full two-year Puja calendar"}</Link>
+          <FestivalCalendarDates events={calendar.events} locale={locale} />
+          <Link href="/puja-calendar" className="mt-5 inline-flex rounded-xl bg-[#76263b] px-5 py-3 font-bold text-white">{hi?"विस्तृत पूजा कैलेंडर (अंग्रेज़ी)":"Full two-year Puja calendar"}</Link>
         </section>:null}
         {guide==="eclipses"?<section className={panel}><h2 className="text-2xl font-bold text-[#70283d]">{hi?"भारत में 2027 के दृश्य ग्रहण":"2027 eclipses visible from India"}</h2><div className="mt-4 grid gap-4 sm:grid-cols-2">{indiaEclipseDates.map(e=><article key={e.date} className="rounded-xl border border-[#e8d5bb] bg-white p-4"><h3 className="font-semibold">{hi?e.hi:e.en}</h3><time dateTime={e.date} className="mt-2 block">{seasonalDateLabel(e.date,locale)}</time><a href={e.source} target="_blank" rel="noopener noreferrer" className={linkClass}>{hi?"स्थानीय दृश्यता और समय":"Local visibility and timing"}</a></article>)}</div></section>:null}
+        {calendar && <FestivalObservanceGuide locale={locale} events={calendar.events} />}
+        {guide === "festivals" && <section className={panel}>
+          <h2 className="text-2xl font-bold text-[#70283d]">{hi ? "चंद्र कलाएँ और पंचांग की तिथियाँ" : "Moon phases in the Hindu calendar"}</h2>
+          {lunarPhaseIds.map(id => {
+            const { heading, answer } = lunarPhaseGuide[id][locale];
+            return <div key={id} className="mt-5">
+              <h3 id={answerAnchor(heading)} className="font-semibold">{heading}</h3>
+              <p className="mt-2 leading-8">{answer}</p>
+            </div>;
+          })}
+          <div className="mt-4 flex flex-wrap gap-4">
+            <Link className={linkClass} href="/panchang">{hi ? "अपने शहर का पंचांग देखें" : "Check your city's Panchang"}</Link>
+            <a className={linkClass} href="https://science.nasa.gov/moon/moon-phases/">{hi ? "नासा की चंद्र कला मार्गदर्शिका (अंग्रेज़ी)" : "NASA guide to Moon phases"}</a>
+          </div>
+        </section>}
         {data.sections.map(([heading,body,href])=><section id={answerAnchor(heading)} key={heading} className={panel}><h2 className="font-cinzel text-xl font-bold text-[#70283d] sm:text-2xl">{heading}</h2><p className="mt-3 leading-8">{body}</p>{href.startsWith("https://")?<a href={href} target="_blank" rel="noopener noreferrer" className={"mt-3 inline-block "+linkClass}>{hi?"संदर्भ स्रोत":"Reference source"}</a>:href==="/pujas"&&Date.now()>=Date.parse(KUMBH_2027_PROMOTION_END)?null:<Link href={href} className={"mt-3 inline-block "+linkClass}>{href==="/pujas"?(hi?"वर्तमान पूजा अनुरोध उपलब्धता देखें":"Check current Puja request availability"):(hi?"संबंधित जानकारी":"Related information")}</Link>}</section>)}
       </div>
       <div className="mt-7"><ReferenceCalendarExport events={exportEvents} locale={locale} kind={guide==="eclipses"?"eclipses":guide}/></div>

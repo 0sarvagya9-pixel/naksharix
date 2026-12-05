@@ -78,7 +78,7 @@ export default function KundliMilanHindiPage() {
           </p>
         </section>
         <OptionalReportNextStep reportSlug="couple-kundli" locale="hi" />
-        <SeoInternalLinks title="कुंडली और विवाह से जुड़े पेज" />
+        <SeoInternalLinks title="कुंडली और विवाह से जुड़े पेज" locale="hi" />
       </Section>
     </div>
   );

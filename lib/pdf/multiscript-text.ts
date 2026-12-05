@@ -54,7 +54,8 @@ const reportFontkit = {
   }
 };
 
-const fontRoot = (...segments: string[]) => path.join(process.cwd(), ...segments);
+// Keep file tracing scoped to the registered regional fonts during production builds.
+const regionalFont = (filename: string) => path.join(process.cwd(), "assets", "report-fonts", filename);
 
 // Keep only registered assets eligible for loading. Each PDF embeds subsets of
 // the faces actually used by its text. Font objects/identity stay document-local.
@@ -67,12 +68,13 @@ export async function createMultiscriptText(pdf: PDFDocument, textSamples: strin
     const shape=reportFontkit.create(bytes);
     return {pdf:await pdf.embedFont(bytes,{subset:true}),shape,coverage:new Set(shape.characterSet)};
   };
-  const fontSource = (family:string, script:string, weight:number) =>
-    fontRoot("node_modules","@fontsource", family, "files", family+"-"+script+"-"+weight+"-normal.woff");
   const [body,bold,title,devBody,devBold,devTitle] = await Promise.all([
-    load(fontSource("noto-sans","latin",400)), load(fontSource("noto-sans","latin",700)),
-    load(fontSource("noto-serif","latin",700)),load(fontRoot("public","fonts","NotoSansDevanagari-Regular.ttf")),
-    load(fontRoot("public","fonts","NotoSansDevanagari-Bold.ttf")),load(fontSource("noto-serif-devanagari","devanagari",700))
+    load(path.join(process.cwd(), "node_modules/@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff")),
+    load(path.join(process.cwd(), "node_modules/@fontsource/noto-sans/files/noto-sans-latin-700-normal.woff")),
+    load(path.join(process.cwd(), "node_modules/@fontsource/noto-serif/files/noto-serif-latin-700-normal.woff")),
+    load(path.join(process.cwd(), "public/fonts/NotoSansDevanagari-Regular.ttf")),
+    load(path.join(process.cwd(), "public/fonts/NotoSansDevanagari-Bold.ttf")),
+    load(path.join(process.cwd(), "node_modules/@fontsource/noto-serif-devanagari/files/noto-serif-devanagari-devanagari-700-normal.woff"))
   ]);
   const latin: Family={body,bold,title}, deva: Family={body:devBody,bold:devBold,title:devTitle};
   const families=new Map<string,Family>();
@@ -87,8 +89,8 @@ export async function createMultiscriptText(pdf: PDFDocument, textSamples: strin
   const cjkVariant=cjkRegion?"NaksharixCJKText"+cjkRegion:undefined;
   if(cjkVariant&&needed.has("NaksharixCJKText"))needed.add(cjkVariant);
   await Promise.all([...needed].map(async name=>{
-    const regular=await load(fontRoot("assets","report-fonts",name+"-Regular.woff"));
-    const heavy=name.startsWith("NaksharixCJKText")?regular:await load(fontRoot("assets","report-fonts",name+"-Bold.woff"));
+    const regular=await load(regionalFont(name+"-Regular.woff"));
+    const heavy=name.startsWith("NaksharixCJKText")?regular:await load(regionalFont(name+"-Bold.woff"));
     families.set(name,{body:regular,bold:heavy,title:heavy});
   }));
 

@@ -49,12 +49,19 @@ export async function DELETE(request:Request){
  const body=await validateJson(request,revoke);
  if(!await pushSchemaReady())return fail("Device registry unavailable. Revocation could not be confirmed.",503);
  const config=pushConfiguration();
- if("all" in body){await prisma.webPushSubscription.deleteMany({where:{userId:user.id}});}
- else{
+ let endpointDigest:string|undefined;
+ if(!("all" in body)){
   const endpoint=allowedPushEndpoint(body.endpoint);if(!endpoint)return fail("Invalid device endpoint.",422);
   if(!config)return fail("Use revoke all devices while push configuration is unavailable.",409);
-  await prisma.webPushSubscription.deleteMany({where:{userId:user.id,endpointDigest:pushDigest(config,endpoint)}});
+  endpointDigest=pushDigest(config,endpoint);
  }
- return ok({revoked:true,registeredDevices:await prisma.webPushSubscription.count({where:{userId:user.id}})});
+ const registeredDevices=await prisma.$transaction(async tx=>{
+  // Use registration's account lock so an earlier uncommitted subscription
+  // cannot survive a later confirmed withdrawal. Keep the receipt atomic.
+  await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${user.id}),hashtext('naksharix-push-user-v1'))::text`;
+  await tx.webPushSubscription.deleteMany({where:{userId:user.id,...(endpointDigest?{endpointDigest}:{})}});
+  return tx.webPushSubscription.count({where:{userId:user.id}});
+ });
+ return ok({revoked:true,registeredDevices});
  }catch(e){return handleApiError(e);}
 }

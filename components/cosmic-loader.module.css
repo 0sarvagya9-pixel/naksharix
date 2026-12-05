@@ -1,0 +1,23 @@
+/* A short streamed placeholder puts the footer in the first viewport, then
+   moves it away when an article arrives. Reserve that viewport from first paint. */
+.viewport {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.orbit {
+  animation: orbit 8s linear infinite;
+}
+
+.reverse {
+  animation-duration: 12s;
+  animation-direction: reverse;
+}
+
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit { animation: none; }
+}

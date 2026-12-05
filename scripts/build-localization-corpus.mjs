@@ -4,9 +4,12 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
-import {authoredSentence, captureBlogParagraphs, captureCustomerFunction, captureKundliGuide, decodeJsxText, localeBranches, selectedLocale} from "./localization-authored-context.mjs";
+import {authoredSentence, captureBlogParagraphs, captureCustomerFunction, captureKundliGuide, captureEnglishKundliFaqSupplement, captureEnglishMatchingGuideQuestions, decodeJsxText, localeBranches, selectedLocale} from "./localization-authored-context.mjs";
 import {collectRoyalSources} from "./royal-editions/source.mjs";
 import {captureAuthoritativeTables} from "./localization-authoritative-tables.mjs";
+import {captureSeoGrowthSources,captureNumerologyReadingSources} from "./localization-seo-source.mjs";
+import {captureContinuationSources} from "./localization-continuation-source.mjs";
+import {captureReviewedJsxSources} from "./localization-jsx-source.mjs";
 import { languageRegistry, inScopeLanguageRegistry, deferredLanguageCodes } from "../lib/global-languages.mjs";
 const require=createRequire(import.meta.url);
 const ts=require("typescript");
@@ -99,7 +102,7 @@ const allowedPublicFiles=[
  "app/about/page.tsx","app/learn/page.tsx","app/faq/page.tsx",
  "app/privacy-policy/page.tsx","app/terms-and-conditions/page.tsx","app/refund-policy/page.tsx",
  "app/reports/page.tsx","app/shop/page.tsx","app/horoscope/page.tsx","app/panchang/page.tsx",
- "lib/kundli-education.ts","lib/blog-content.ts",
+ "lib/kundli-education.ts","lib/blog-content.ts","lib/growth-pages.ts",
  "app/kundli/page.tsx","components/kundli-form.tsx","components/reports-content.tsx",
  "components/shop-coming-soon-content.tsx","app/cart/page.tsx","components/shop/cart-page-client.tsx",
  "components/ask-ai-astro-widget.tsx","components/ai-astrologer-chat.tsx","app/free-calculators/page.tsx",
@@ -110,7 +113,7 @@ const allowedPublicFiles=[
 const candidateFiles=[];
 const extractionEvidence={editorialCounterparts:[],languageNames:[],localeContainers:[],sentenceContexts:[],unresolvedJsx:[],unusedCustomerFields:[],localeGuardBranches:[],supersededPublicKeys:[]};
 const localeCodes=new Set(languageRegistry.map(entry=>entry.code));
-for(const file of ["scripts/build-localization-corpus.mjs","scripts/localization-authored-context.mjs","scripts/localization-authoritative-tables.mjs"])read(file);
+for(const file of ["scripts/build-localization-corpus.mjs","scripts/localization-authored-context.mjs","scripts/localization-authoritative-tables.mjs","scripts/localization-seo-source.mjs"])read(file);
 // Reuse the recorded unit when non-text markup moves its source byte offset.
 const authoredIdBindings=JSON.parse(read("scripts/localization-authored-id-bindings.json"));
 const zodiacNavigationLabels=new Map();
@@ -135,6 +138,16 @@ for(const file of allowedPublicFiles){
    return id;
  }
  function visit(node){
+   if(file==="lib/growth-pages.ts"){
+     if(ts.isVariableDeclaration(node)&&node.name.getText(tree)==="matchingGuideQuestions"){
+       count+=captureEnglishMatchingGuideQuestions(tree,node,add);
+     }else ts.forEachChild(node,visit);
+     return;
+   }
+   if(file==="lib/kundli-education.ts"&&ts.isVariableDeclaration(node)&&node.name.getText(tree)==="englishKundliGuideFaqSupplement"){
+     count+=captureEnglishKundliFaqSupplement(tree,node,add);
+     return;
+   }
    if(file==="lib/blog-content.ts"&&ts.isVariableDeclaration(node)&&node.name.getText(tree)==="blogPosts")count+=captureBlogParagraphs(tree,node,add);
    if(ts.isFunctionDeclaration(node)){
      const added=captureCustomerFunction(tree,node,localeCodes,add,extractionEvidence);
@@ -200,6 +213,10 @@ for(const file of allowedPublicFiles){
  }
  visit(tree);candidateFiles.push({file,count});
 }
+// The matching supplement keeps its historical IDs. Collect the other actual
+// growth-page consumers once, including their complete FAQ answers and metadata.
+extractionEvidence.seoGrowthSources=captureSeoGrowthSources(read,add);
+extractionEvidence.numerologyReadingSources=captureNumerologyReadingSources(read,add);
 // Bind staged Royal IDs to source records consumed by the existing translation jobs.
 // Prefer the same authored text in the same module. Case-sensitive terms and
 // parameterized expressions retain their separate interpretation context.
@@ -258,6 +275,12 @@ for(const row of extractionEvidence.sentenceContexts){
  // and expose the enclosing sentence rather than treating either as full coverage.
  row.retainedFragmentIds=[...new Set(row.fragments.flatMap(source=>bySource.get(source)??[]))].filter(id=>id!==row.id);
 }
+// Append new authored containers after the existing exact-text seed propagation.
+// Their contextual alternatives cannot replace/remove previously selected seeds.
+read("scripts/localization-continuation-source.mjs");
+extractionEvidence.continuationSources=captureContinuationSources(read,add,addSeed);
+read("scripts/localization-jsx-source.mjs");
+extractionEvidence.reviewedJsxSources=captureReviewedJsxSources(read,add);
 const sorted=[...units.values()].sort((a,b)=>a.id.localeCompare(b.id));
 const corpus={schemaVersion:1,scope:"public authored dictionary and explicitly selected public text candidates; not customer content or complete source coverage",
  sourceHashes,royalEditorial:{fingerprint:royal.manifest.fingerprint,bindings:royalBindings},extractionEvidence,extractionEvidenceSha256:hash(JSON.stringify(extractionEvidence)),corpusSha256:hash(JSON.stringify(sorted)),units:sorted,candidateFiles,authoritativeTableUnits:authoritativeTables.length,

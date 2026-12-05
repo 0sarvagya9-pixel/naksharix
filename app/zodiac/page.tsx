@@ -17,7 +17,7 @@ export default function ZodiacPage() {
   return (
     <div className="star-field">
       <Section>
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-accent-copy">Zodiac SEO Hub</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-accent-copy">Zodiac sign guides</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black">Explore Zodiac Signs</h1>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {zodiacSigns.map((sign) => (

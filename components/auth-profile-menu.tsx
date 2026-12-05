@@ -41,7 +41,11 @@ export function AuthProfileMenu({ showGalleryLabel = false }: { showGalleryLabel
     let mounted = true;
     fetch("/api/auth/me", { cache: "no-store" })
       .then(async (response) => {
-        if (!response.ok) return null;
+        if (!response.ok) {
+          // Complete anonymous lookups even when their error body is unused.
+          await response.arrayBuffer();
+          return null;
+        }
         const json = await response.json();
         return json.data?.user ?? null;
       })

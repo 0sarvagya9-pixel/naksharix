@@ -109,5 +109,13 @@ const Panchang = load("app/panchang/page.tsx").default;
 const panchangHtml = renderToStaticMarkup(await Panchang({searchParams: Promise.resolve({date: "2025-01-01", city: "delhi"})}));
 assert.ok(panchangHtml.includes("When the lunar factors change") && panchangHtml.includes("2025-01-02 02:24"));
 assert.equal((panchangHtml.match(/<time /g) ?? []).length, 4);
+const referenceIds = [...panchangHtml.matchAll(/<tr[^>]+id="(panchang-(?:tithi|yoga|karana)-[^"]+)"/g)].map(match => match[1]);
+assert.equal(referenceIds.length, 54);
+assert.equal(new Set(referenceIds).size, 54);
+for (const row of ["tithi-dwitiya", "yoga-vyaghata", "karana-balava"]) {
+  assert.ok(referenceIds.includes("panchang-" + row));
+  assert.ok(panchangHtml.includes('href="#panchang-' + row + '"'));
+}
+
 console.log("MUHURAT_RUNTIME_PASS", JSON.stringify({publishedLocalEdges: referenceEdges.length, maxEdgeErrorMinutes, natalIntervals: windows.length, transitionChecks, maxTransitionErrorSeconds,
   polarCases: 2, dstNight: true, renderedEndpointTimes: 32}));

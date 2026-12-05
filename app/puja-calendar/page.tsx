@@ -10,6 +10,7 @@ import { nextTwoYearsPujaCalendar } from "@/lib/puja/observances";
 import { pujaEditorialImage } from "@/lib/puja/editorial-photos";
 import { getPujaRequestState as getPujaLaunchState } from "@/lib/puja/request-readiness";
 import { KumbhEventCards } from "@/components/puja/kumbh-event-promotion";
+import { PujaEducationalReference } from "@/components/seo/puja-reference";
 
 export const dynamic = "force-dynamic";
 
@@ -114,6 +115,7 @@ export default async function PujaCalendarPage() {
           <p className="mt-8 rounded-xl border border-[#dec59c] bg-[#fff6e8] p-4 text-sm text-[#674539]">
             Additional festival dates will appear as they become available.
           </p>}
+        <PujaEducationalReference />
       </Section>
     </div>
   );

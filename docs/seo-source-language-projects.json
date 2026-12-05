@@ -1,0 +1,53 @@
+{
+  "reviewDate": "2026-12-04",
+  "scope": "Explicit mapping from application locale to Wikidata label locale and Wikipedia project. An exact source article title is still required; no source names, spellings or scripts are converted.",
+  "sources": [
+    {
+      "url": "https://meta.wikimedia.org/w/index.php?oldid=31237169&title=List_of_Wikipedias",
+      "observed": "The project list identifies bh as Bhojpuri, officially coded bho, and nb redirects to the Norwegian Bokmal project no."
+    },
+    {
+      "url": "https://www.mediawiki.org/w/index.php?oldid=8727838&title=Language_converter",
+      "observed": "The Chinese project uses zh; zh-Hans/zh-hans and zh-Hant/zh-hant identify distinct Simplified and Traditional script variants."
+    }
+  ],
+  "mappings": [
+    {
+      "locale": "bho",
+      "sourceLabelLocale": "bho",
+      "sourceSite": "bhwiki",
+      "primarySource": "https://meta.wikimedia.org/w/index.php?oldid=31237169&title=List_of_Wikipedias",
+      "variantExactAttestationRequired": false
+    },
+    {
+      "locale": "nb",
+      "sourceLabelLocale": "nb",
+      "sourceSite": "nowiki",
+      "primarySource": "https://meta.wikimedia.org/w/index.php?oldid=31237169&title=List_of_Wikipedias",
+      "variantExactAttestationRequired": false
+    },
+    {
+      "locale": "zh-Hans",
+      "sourceLabelLocale": "zh-hans",
+      "sourceSite": "zhwiki",
+      "primarySource": "https://www.mediawiki.org/w/index.php?oldid=8727838&title=Language_converter",
+      "variantExactAttestationRequired": true
+    },
+    {
+      "locale": "zh-Hant",
+      "sourceLabelLocale": "zh-hant",
+      "sourceSite": "zhwiki",
+      "primarySource": "https://www.mediawiki.org/w/index.php?oldid=8727838&title=Language_converter",
+      "variantExactAttestationRequired": true
+    }
+  ],
+  "acceptedCounts": {
+    "bho": 29,
+    "nb": 7,
+    "zh-Hans": 2,
+    "zh-Hant": 11
+  },
+  "sourceNamesPreserved": true,
+  "syntheticTranslationOrScriptConversion": false,
+  "nativeAcceptanceAsserted": false
+}

@@ -145,13 +145,28 @@ try {
    for(const name of names)assert.ok(tarotDeck.some(key=>cards[key][display].name===name));
    await expect(page.locator('div[aria-hidden="false"] h3').first()).toHaveAttribute("lang",lang);
    await expect(page.getByText(tarotNotes[display].extra,{exact:true})).toHaveCount(0);
+   const cardLink=page.locator('div[aria-hidden="false"] h3 a').first();
+   const href=await cardLink.getAttribute("href");
+   const target=page.locator(href);
+   await cardLink.click();
+   await expect(target).toBeVisible();
+   assert.equal(await target.locator("xpath=..").locator("summary").textContent(),names[0]);
+   assert.deepEqual(await target.locator("dt").allTextContents(),[label("upright"),label("reversed")]);
    await box.fill("Changed question");await expect(reveal).toBeDisabled();
    browserCases+=6;
   }
-  await page.locator("summary").click();
-  await expect(page.locator("details li")).toHaveCount(22);
-  await expect(page.locator("details li").first()).toHaveText(cards[tarotDeck[0]][display].name);
-  browserCases+=2;
+  const entries=page.locator('details:has(dl[id^="tarot-card-"])');
+  await expect(entries).toHaveCount(tarotDeck.length);
+  for(const [index,name] of tarotDeck.entries()){
+   const entry=entries.nth(index), reference=cards[name][display];
+   await expect(entry.locator("summary")).toHaveText(reference.name);
+   assert.deepEqual(await entry.locator("dd").allTextContents(),[reference.upright,reference.reversed]);
+  }
+  const summary=entries.first().locator("summary");
+  const wasOpen=await entries.first().evaluate(el=>el.open);
+  await summary.focus();await summary.press("Enter");
+  await expect.poll(()=>entries.first().evaluate(el=>el.open)).toBe(!wasOpen);
+  browserCases+=tarotDeck.length+1;
  }
  assert.deepEqual(errors,[]);
  console.log("TAROT_BROWSER_PASS "+JSON.stringify({browserCases,flows:5,spreads:3,requests,network:"isolated Chromium transport / actual local route"}));

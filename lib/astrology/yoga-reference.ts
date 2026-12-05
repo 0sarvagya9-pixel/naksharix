@@ -1,0 +1,12 @@
+/** Describes the eight basic checks in core-calculations.ts. These are rule
+ * explanations, not evidence that a particular person's chart contains a Yoga. */
+export const yogaReference = [
+  { heading: "Budh Aditya Yoga", answer: "The basic check looks for the Sun and Mercury in the same sign or the same house. A shared placement is the starting condition. The wider chart, planetary strength and calculation conventions still matter when interpreting it." },
+  { heading: "Gaja Kesari Yoga", answer: "The basic check places Jupiter in a Kendra from the Moon: the first, fourth, seventh or tenth sign counted from the Moon's sign. Count the Moon's own sign as one. This geometric relationship alone does not establish a person's abilities or future." },
+  { heading: "Chandra Mangal Yoga", answer: "The basic check looks for the Moon and Mars in the same sign or house, or for Mars in a Kendra from the Moon's sign. The result records that relationship. It does not promise wealth, business success or a particular event." },
+  { heading: "Ruchaka Yoga", answer: "The basic check places Mars in house 1, 4, 7 or 10, while Mars occupies Aries, Scorpio or Capricorn. Both the house and sign conditions must hold. Accurate birth time is important because it affects the ascendant and house placements." },
+  { heading: "Bhadra Yoga", answer: "The basic check places Mercury in house 1, 4, 7 or 10, while Mercury occupies Gemini or Virgo. Both conditions must hold. A matching rule is a traditional chart indicator; it is not a measurement of intelligence or professional ability." },
+  { heading: "Hamsa Yoga", answer: "The basic check places Jupiter in house 1, 4, 7 or 10, while Jupiter occupies Sagittarius, Pisces or Cancer. Read the sign and house together. The indicator requires context from the rest of the chart and does not guarantee an outcome." },
+  { heading: "Malavya Yoga", answer: "The basic check places Venus in house 1, 4, 7 or 10, while Venus occupies Taurus, Libra or Pisces. Both conditions are required. Interpretations belong to an astrological tradition; a detected pattern does not guarantee comfort, wealth or relationship success." },
+  { heading: "Shasha Yoga", answer: "The basic check places Saturn in house 1, 4, 7 or 10, while Saturn occupies Capricorn, Aquarius or Libra. Both conditions are required. Read the result with the rest of the chart rather than using this one pattern to predict a life event." },
+] as const;

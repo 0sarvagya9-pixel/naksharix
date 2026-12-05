@@ -9,7 +9,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { RazorpayCheckoutButton } from "@/components/razorpay-checkout-button";
 import { Section } from "@/components/section";
 import { useLanguage } from "@/components/language-provider";
-import {createPublicCopy,translateDisplayRecord} from "@/lib/localization/public-copy";
+import {usePublicCopy} from "@/components/localized-public-copy";
+import {translateDisplayRecord} from "@/lib/localization/public-copy-formatter";
 import { manualReports } from "@/lib/manual-catalogue";
 import { getManualReportCheckout } from "@/lib/reports/checkout-catalogue";
 
@@ -20,7 +21,7 @@ import {reportSurfaceCopy} from "@/lib/reports/public-intake";
 export function ReportsContent({manualOfferings,automaticDelivery=false}:{automaticDelivery?:boolean;manualOfferings:Record<string,{pricePaise:number;deliveryDays:number|null;note:string}>}) {
   const { locale,preview,previewEnabled } = useLanguage();
   const draftDisplay=Boolean(preview)||(previewEnabled&&locale==="hinglish");
-  const {tx}=createPublicCopy(locale,preview,previewEnabled);
+  const {tx}=usePublicCopy();
   const baseLocale=draftDisplay?"en":locale;
   const [comparisonHydrated,setComparisonHydrated]=useState(false);
   useEffect(()=>setComparisonHydrated(true),[]);

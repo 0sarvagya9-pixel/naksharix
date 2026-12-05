@@ -12,6 +12,7 @@ const LIGHT: ReadonlyArray<readonly number[]> = [
 const DARK: ReadonlyArray<readonly number[]> = [
   [.98,.72,.35], [.85,.42,.59], [.69,.53,.92], [.40,.68,.89]
 ];
+const PEARL = [1, .94, .86] as const;
 type Quad = { a: number; b: number; c: number; d: number; z: number };
 type RibbonMesh = { length: number; across: number; vertices: Float32Array; quads: Quad[]; triangles: Float32Array };
 
@@ -39,6 +40,7 @@ export function updateRibbonMesh(mesh: RibbonMesh, seconds: number, dark: boolea
   const {vertices,quads,length,across}=mesh;
   const palette=dark?DARK:LIGHT;
   const phase=seconds*.78; // Continuous time; never jump at a phase wrap.
+  const pitch=.16+.055*Math.sin(phase),pitchCos=Math.cos(pitch),pitchSin=Math.sin(pitch);
   const row=(across+1)*STRIDE;
   const strandStride=(length+1)*row;
   for(let strand=0;strand<STRANDS;strand++){
@@ -51,44 +53,47 @@ export function updateRibbonMesh(mesh: RibbonMesh, seconds: number, dark: boolea
       const width=(.34+.045*Math.sin(angle+.8))*taper+.018;
       const centerY=.40*taper*Math.sin(angle);
       const centerZ=.39*taper*Math.cos(angle);
+      const angleSin=Math.sin(angle),twistCos=Math.cos(twist),twistSin=Math.sin(twist);
       for(let j=0;j<=across;j++){
         const v=j/across*2-1, n=offset+i*row+j*STRIDE;
         const bend=.075*(1-v*v)*taper;
-        const x=(u-.5)*3.82+.085*v*taper*Math.sin(angle);
-        const y=centerY+v*width*Math.cos(twist)+bend*Math.sin(twist);
-        const z=centerZ+v*width*Math.sin(twist)-bend*Math.cos(twist);
+        const x=(u-.5)*3.82+.085*v*taper*angleSin;
+        const y=centerY+v*width*twistCos+bend*twistSin;
+        const z=centerZ+v*width*twistSin-bend*twistCos;
         // A gentle camera pitch and orbit makes the true depth visible.
-        const pitch=.16+.055*Math.sin(phase);
         vertices[n]=x;
-        vertices[n+1]=y*Math.cos(pitch)-z*Math.sin(pitch);
-        vertices[n+2]=y*Math.sin(pitch)+z*Math.cos(pitch);
+        vertices[n+1]=y*pitchCos-z*pitchSin;
+        vertices[n+2]=y*pitchSin+z*pitchCos;
       }
     }
     // Central differences yield surface normals and double-sided silk lighting.
-    for(let i=0;i<=length;i++) for(let j=0;j<=across;j++){
-      const n=offset+i*row+j*STRIDE;
-      const prev=offset+Math.max(0,i-1)*row+j*STRIDE;
-      const next=offset+Math.min(length,i+1)*row+j*STRIDE;
-      const left=offset+i*row+Math.max(0,j-1)*STRIDE;
-      const right=offset+i*row+Math.min(across,j+1)*STRIDE;
-      const ux=vertices[next]-vertices[prev],uy=vertices[next+1]-vertices[prev+1],uz=vertices[next+2]-vertices[prev+2];
-      const vx=vertices[right]-vertices[left],vy=vertices[right+1]-vertices[left+1],vz=vertices[right+2]-vertices[left+2];
-      let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
-      const len=Math.hypot(nx,ny,nz)||1,sign=nz<0?-1:1;
-      nx=nx/len*sign;ny=ny/len*sign;nz=nz/len*sign;
-      const v=j/across*2-1,u=i/length;
-      const diffuse=clamp(.23*nx+.77*ny+.59*nz);
-      const gloss=Math.pow(clamp(.12*nx+.42*ny+.90*nz),15);
-      const edge=Math.pow(Math.abs(v),7);
+    for(let i=0;i<=length;i++) {
+      const u=i/length;
       const shimmer=.5+.5*Math.sin(TAU*u*1.5+phase+strand*.7);
-      const highlight=clamp(.12+.29*diffuse+.43*gloss+.24*edge+.10*shimmer);
-      for(let k=0;k<3;k++){
-        const base=palette[strand][k]*(.78+.22*diffuse);
-        const pearl=[1,.94,.86][k];
-        vertices[n+3+k]=clamp(base*(1-highlight)+pearl*highlight);
-      }
       const tip=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.24);
-      vertices[n+6]=clamp((.60+.17*diffuse+.13*edge)*tip);
+      for(let j=0;j<=across;j++){
+        const n=offset+i*row+j*STRIDE;
+        const prev=offset+Math.max(0,i-1)*row+j*STRIDE;
+        const next=offset+Math.min(length,i+1)*row+j*STRIDE;
+        const left=offset+i*row+Math.max(0,j-1)*STRIDE;
+        const right=offset+i*row+Math.min(across,j+1)*STRIDE;
+        const ux=vertices[next]-vertices[prev],uy=vertices[next+1]-vertices[prev+1],uz=vertices[next+2]-vertices[prev+2];
+        const vx=vertices[right]-vertices[left],vy=vertices[right+1]-vertices[left+1],vz=vertices[right+2]-vertices[left+2];
+        let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+        const len=Math.hypot(nx,ny,nz)||1,sign=nz<0?-1:1;
+        nx=nx/len*sign;ny=ny/len*sign;nz=nz/len*sign;
+        const v=j/across*2-1;
+        const diffuse=clamp(.23*nx+.77*ny+.59*nz);
+        const gloss=Math.pow(clamp(.12*nx+.42*ny+.90*nz),15);
+        const edge=Math.pow(Math.abs(v),7);
+        const highlight=clamp(.12+.29*diffuse+.43*gloss+.24*edge+.10*shimmer);
+        for(let k=0;k<3;k++){
+          const base=palette[strand][k]*(.78+.22*diffuse);
+          const pearl=PEARL[k];
+          vertices[n+3+k]=clamp(base*(1-highlight)+pearl*highlight);
+        }
+        vertices[n+6]=clamp((.60+.17*diffuse+.13*edge)*tip);
+      }
     }
   }
   // Back-to-front ordering by actual world-space depth, not static layer index.
@@ -153,14 +158,6 @@ function compactRasterizer(ctx: CanvasRenderingContext2D) {
   let pixels = new Float32Array(0);
   let projected = new Float32Array(0);
   let image: ImageData | undefined;
-  function inside(x:number,y:number,ax:number,ay:number,bx:number,by:number,cx:number,cy:number){
-    const area=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
-    if(Math.abs(area)<1e-8)return false;
-    const ab=(bx-ax)*(y-ay)-(by-ay)*(x-ax);
-    const bc=(cx-bx)*(y-by)-(cy-by)*(x-bx);
-    const ca=(ax-cx)*(y-cy)-(ay-cy)*(x-cx);
-    return area>0?ab>=0&&bc>=0&&ca>=0:ab<=0&&bc<=0&&ca<=0;
-  }
   return (mesh:RibbonMesh,w:number,h:number)=>{
     if(w!==width||h!==height||!image){
       width=w;height=h;pixels=new Float32Array(w*h*SS*SS*4);image=ctx.createImageData(w,h);
@@ -168,6 +165,7 @@ function compactRasterizer(ctx: CanvasRenderingContext2D) {
     if(projected.length!==mesh.vertices.length/STRIDE*2)projected=new Float32Array(mesh.vertices.length/STRIDE*2);
     pixels.fill(0);
     const v=mesh.vertices,rw=w*SS,rh=h*SS,s=Math.min(w/4.30,h/1.70)*SS;
+    let left=rw,right=0,top=rh,bottom=0;
     for(let n=0;n<v.length;n+=STRIDE){
       const i=n/STRIDE*2,p=CAMERA/(CAMERA-v[n+2]);
       projected[i]=rw/2+v[n]*s*p;projected[i+1]=rh/2-v[n+1]*s*p;
@@ -181,16 +179,34 @@ function compactRasterizer(ctx: CanvasRenderingContext2D) {
       const average=(k:number)=>(v[a+k]+v[b+k]+v[c+k]+v[d+k])*.25;
       const alpha=average(6),inv=1-alpha,red=average(3)*alpha,green=average(4)*alpha,blue=average(5)*alpha;
       if(alpha<=0)continue;
-      for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
-        const px=x+.5,py=y+.5;
-        if(!inside(px,py,ax,ay,bx,by,cx,cy)&&!inside(px,py,ax,ay,cx,cy,dx,dy))continue;
-        const i=(y*rw+x)*4;
-        pixels[i]=red+pixels[i]*inv;pixels[i+1]=green+pixels[i+1]*inv;
-        pixels[i+2]=blue+pixels[i+2]*inv;pixels[i+3]=alpha+pixels[i+3]*inv;
+      left=Math.min(left,x0);right=Math.max(right,x1);top=Math.min(top,y0);bottom=Math.max(bottom,y1);
+      // The two triangle areas and edge vectors do not vary per sample. Keep
+      // the original winding/coverage rules, without recomputing their geometry
+      // thousands of times for every frame of the closed mobile launcher.
+      const abx=bx-ax,aby=by-ay,bcx=cx-bx,bcy=cy-by,cax=ax-cx,cay=ay-cy;
+      const acx=cx-ax,acy=cy-ay,cdx=dx-cx,cdy=dy-cy,dax=ax-dx,day=ay-dy;
+      const abc=abx*(cy-ay)-aby*(cx-ax),acd=acx*(dy-ay)-acy*(dx-ax);
+      const validAbc=Math.abs(abc)>=1e-8,validAcd=Math.abs(acd)>=1e-8;
+      // Advancing one sample changes each edge function by its fixed Y delta.
+      for(let y=y0;y<=y1;y++){
+        const py=y+.5,px=x0+.5;
+        let ab=abx*(py-ay)-aby*(px-ax),bc=bcx*(py-by)-bcy*(px-bx),ca=cax*(py-cy)-cay*(px-cx);
+        let ac=acx*(py-ay)-acy*(px-ax),cd=cdx*(py-cy)-cdy*(px-cx),da=dax*(py-dy)-day*(px-dx);
+        for(let x=x0;x<=x1;x++,ab-=aby,bc-=bcy,ca-=cay,ac-=acy,cd-=cdy,da-=day){
+          const inAbc=validAbc&&(abc>0?ab>=0&&bc>=0&&ca>=0:ab<=0&&bc<=0&&ca<=0);
+          if(!inAbc&&(!validAcd||!(acd>0?ac>=0&&cd>=0&&da>=0:ac<=0&&cd<=0&&da<=0)))continue;
+          const i=(y*rw+x)*4;
+          pixels[i]=red+pixels[i]*inv;pixels[i+1]=green+pixels[i+1]*inv;
+          pixels[i+2]=blue+pixels[i+2]*inv;pixels[i+3]=alpha+pixels[i+3]*inv;
+        }
       }
     }
     const out=image.data;
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    // Clear the previous frame, then unpremultiply only the mesh's bounds.
+    // Pixels outside this rectangle are transparent, including after a resize.
+    out.fill(0);
+    const x0=Math.floor(left/SS),x1=Math.floor(right/SS),y0=Math.floor(top/SS),y1=Math.floor(bottom/SS);
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
       const a=(y*SS*rw+x*SS)*4,b=a+4,c=a+rw*4,d=c+4,i=(y*w+x)*4;
       const alpha=pixels[a+3]+pixels[b+3]+pixels[c+3]+pixels[d+3];
       out[i+3]=alpha*255/4;

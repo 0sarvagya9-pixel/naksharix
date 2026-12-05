@@ -7,6 +7,7 @@ import { safeTranslation } from "@/lib/i18n-safe-overrides";
 import type { RegionalRecommendation } from "@/lib/global-languages.mjs";
 import { secureFetch } from "@/lib/security/csrf";
 import type { LanguagePreview } from "@/lib/localization/preview";
+import type { PublicCopyPacks } from "@/lib/localization/public-copy-formatter";
 
 type LanguageContextValue = {
   locale: Locale;
@@ -22,6 +23,7 @@ type LanguageContextValue = {
   previewManualPreference: boolean;
   previewEnabled: boolean;
   previewCodes: readonly string[];
+  publicCopyPacks?: PublicCopyPacks;
   setPreviewLocale: (code: string) => void;
 };
 
@@ -40,7 +42,7 @@ export function resolveUiTranslation(locale:Locale,key:TranslationKey,referenceL
   return safeTranslation(locale, key, t(locale, key));
 }
 
-export function LanguageProvider({ children, initialLocale = "en", routeLocale, documentLanguage = "en", recommendation, mayBeSignedIn=false, previewEnabled=false, previewCodes=[], preview, previewManualPreference=false, previewDictionary, previewRequiredMessage }: { children: React.ReactNode; initialLocale?: Locale; routeLocale?: Locale; documentLanguage?: string; recommendation?: RegionalRecommendation; mayBeSignedIn?: boolean; previewEnabled?: boolean; previewCodes?: readonly string[]; preview?: LanguagePreview; previewManualPreference?: boolean; previewDictionary?: Readonly<Record<string,string>>; previewRequiredMessage?: string }) {
+export function LanguageProvider({ children, initialLocale = "en", routeLocale, documentLanguage = "en", recommendation, mayBeSignedIn=false, previewEnabled=false, previewCodes=[], preview, previewManualPreference=false, previewDictionary, previewRequiredMessage, publicCopyPacks }: { children: React.ReactNode; initialLocale?: Locale; routeLocale?: Locale; documentLanguage?: string; recommendation?: RegionalRecommendation; mayBeSignedIn?: boolean; previewEnabled?: boolean; previewCodes?: readonly string[]; preview?: LanguagePreview; previewManualPreference?: boolean; previewDictionary?: Readonly<Record<string,string>>; previewRequiredMessage?: string; publicCopyPacks?: PublicCopyPacks }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const localeRef = useRef<Locale>(initialLocale);
   const [hasManualPreference, setHasManualPreference] = useState(Boolean(recommendation?.hasPreference));
@@ -185,8 +187,9 @@ export function LanguageProvider({ children, initialLocale = "en", routeLocale, 
     previewManualPreference,
     previewEnabled,
     previewCodes,
+    publicCopyPacks: previewEnabled ? publicCopyPacks : undefined,
     setPreviewLocale
-  }), [locale,router,updateLocale,recommendation,hasManualPreference,preferenceSync,resetLocale,saveAccountPreference,preview,previewManualPreference,previewEnabled,previewCodes,setPreviewLocale,clearPreview,previewDictionary,previewRequiredMessage]);
+  }), [locale,router,updateLocale,recommendation,hasManualPreference,preferenceSync,resetLocale,saveAccountPreference,preview,previewManualPreference,previewEnabled,previewCodes,setPreviewLocale,clearPreview,previewDictionary,previewRequiredMessage,publicCopyPacks]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

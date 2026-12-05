@@ -10,6 +10,7 @@ import { referencePhotoForProduct } from "@/lib/shop/real-photo-seeds";
  */
 export function eligibleProductImage(product: ShopProduct, canonicalOrigin: string): string | null {
   const preferred = product.galleryImages?.[0];
+  if (preferred?.conceptScope === "closed packaging only") return null;
   const image = preferred?.url || product.imageUrl;
   const samePrimaryPhoto = !preferred || (preferred.url === product.imageUrl
     && (!preferred.imageRights || preferred.imageRights === product.imageRights));

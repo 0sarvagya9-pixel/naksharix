@@ -3,7 +3,8 @@ import { isAiAstrologerReady } from "@/lib/ai/feature-status";
 import { env } from "@/lib/env";
 import { blogCategories, blogPosts } from "@/lib/blog-content";
 import { growthPages } from "@/lib/growth-pages";
-import { manualReports, shopProducts } from "@/lib/manual-catalogue";
+import { isOrderableShopProduct, manualReports } from "@/lib/manual-catalogue";
+import { getShopCatalogue } from "@/lib/shop/catalogue-store";
 import { zodiacSigns } from "@/lib/zodiac";
 import { publishedSeoAlternates } from "@/lib/seo-localization";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
@@ -96,7 +97,11 @@ type SitemapFrequency = NonNullable<MetadataRoute.Sitemap[number]["changeFrequen
 type SitemapEntry = { route: string; priority: number; frequency: SitemapFrequency };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const puja = await getPujaLaunchState();
+  const [puja, catalogue] = await Promise.all([
+    getPujaLaunchState(),
+    getShopCatalogue().catch(() => null)
+  ]);
+  const shopProducts = catalogue?.storageReady ? catalogue.products.filter(isOrderableShopProduct) : [];
   const publicRoutes = isAiAstrologerReady() ? [...staticRoutes, "/ai-astrologer"] : staticRoutes;
   const routes: SitemapEntry[] = [
     ...indexableKundliGuideLanguages.map((language): SitemapEntry => ({ route: kundliGuidePath(language), priority: 0.81, frequency: "monthly" })),
@@ -116,7 +121,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Repetitive Nakshatra stubs remain useful directory destinations but are
     // excluded from search pending independently authored, specific guides.
     ...manualReports.map((report): SitemapEntry => ({ route: `/reports/${report.slug}`, priority: 0.78, frequency: "weekly" })),
-    ...shopProducts.map((p): SitemapEntry => ({ route: `/shop/${p.slug}`, priority: 0.7, frequency: "monthly" })),
+    ...shopProducts.map((product): SitemapEntry => ({ route: `/shop/${encodeURIComponent(product.slug)}`, priority: 0.7, frequency: "monthly" })),
     // Former thin SEO landing aliases redirect permanently to actual tools and
     // must not be advertised as separate canonical documents.
     ...blogCategories.map((category): SitemapEntry => ({ route: `/blog/category/${category.slug}`, priority: 0.76, frequency: "weekly" })),
