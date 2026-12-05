@@ -106,6 +106,7 @@ export function assertSourceOntology(document, registry = false) {
       ["/hi/free-kundli", "page:free-kundli"], ["/kundli-matching", "page:kundli-matching"],
       ["/weekly-love-horoscope", "page:weekly-love-horoscope"], ["/puja-calendar", "page:puja-calendar"],
       ["/kumbh-mela-2027", "page:kumbh-mela-2027"],
+      ["/numerology-monthly-horoscope", "page:numerology-monthly-horoscope"],
     ]);
     assert.deepEqual(publicSearchGuides.map(row => row.href).sort(), [...pageBindings.keys()].sort());
     for (const guide of publicSearchGuides) {

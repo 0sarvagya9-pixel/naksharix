@@ -5,6 +5,7 @@ import { nakshatraDirectory } from "@/lib/nakshatra/directory";
 import { nextTwoYearsPujaCalendar } from "@/lib/puja/observances";
 import { zodiacSigns } from "@/lib/zodiac";
 import { zodiacHomeCopy } from "@/lib/zodiac-home-copy";
+import { horoscopePageConfig } from "@/lib/horoscope/constants";
 import type { PublicSearchEntry, SearchText } from "./public-search";
 
 const text = (en: string, hi: string, hinglish = en): SearchText => ({ en, hi, hinglish });
@@ -28,6 +29,17 @@ export const publicSearchTools: PublicSearchEntry[] = [
 
 // These public guides answer navigational questions even when the term-placement DB is offline.
 export const publicSearchGuides: PublicSearchEntry[] = [
+  {
+    entityId: canonicalEntityId("page", "numerology-monthly-horoscope"),
+    href: horoscopePageConfig["numerology-monthly"].path,
+    category: "article",
+    title: horoscopePageConfig["numerology-monthly"].titles,
+    description: {
+      ...horoscopePageConfig["numerology-monthly"].subtitles,
+      en: horoscopePageConfig["numerology-monthly"].metadata.description,
+    },
+    keywords: horoscopePageConfig["numerology-monthly"].metadata.keywords,
+  },
   {
     entityId: canonicalEntityId("page", "learn"), href: "/learn", category: "article", keywords: ["Hindu astrology"],
     title: text("Learn Vedic astrology", "वैदिक ज्योतिष सीखें", "Vedic jyotish seekhein"),
