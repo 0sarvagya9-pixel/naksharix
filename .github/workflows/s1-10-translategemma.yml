@@ -1,0 +1,189 @@
+name: S1-10 specialized translation comparison
+on:
+  push:
+    branches:
+      - qa/s1-10-isolated-indus-20261205
+    paths:
+      - .github/workflows/s1-10-translategemma.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: s1-10-translategemma-20261205
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      OMP_NUM_THREADS: '4'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover exact earlier reference evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15934073634/zip" > "$RUNNER_TEMP/prior.zip"
+          printf '%s  %s\n' 908a36f9a9ac9aebd9a93488608a8ffac75fc3fb8cb729b9bf94e965b3b2a5d2 "$RUNNER_TEMP/prior.zip" | sha256sum --check --status
+          echo PRIOR_DIAGNOSTIC_ARTIFACT_SHA256=PASS
+      - name: Install isolated CPU inference dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          CMAKE_ARGS="-DGGML_NATIVE=ON" CMAKE_BUILD_PARALLEL_LEVEL=4 python -m pip install --disable-pip-version-check llama-cpp-python==0.3.16 huggingface_hub==0.34.4 sacrebleu==2.5.1 2>&1 | tee evidence/install.log
+          python -m pip freeze > evidence/environment.txt
+      - name: Evaluate translation specialized candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/compare.py" <<'PY'
+          import hashlib,json,os,pathlib,re,time,unicodedata,zipfile
+          from huggingface_hub import HfApi,hf_hub_download
+          from llama_cpp import Llama
+          from sacrebleu.metrics import CHRF
+          E=pathlib.Path("evidence")
+          REPO="Menterium/translategemma-4b-it-GGUF"
+          FILE="translategemma-4b-it-Q4_K_M.gguf"
+          SHA="e7d9523174272fca61264b339f06d10c6115426267bb0f752b0124084e487b8e"
+          UPSTREAM="google/translategemma-4b-it"
+          LANGS={"anp":"Angika","bfy":"Bagheli","bgc":"Haryanvi","bns":"Bundeli","bra":"Braj","kfy":"Kumaoni","mwr":"Marwadi"}
+          DOCUMENTED={"bfy","bns","bra","kfy","mwr"}
+          PAT=re.compile(r"\{\{[A-Za-z_][A-Za-z_0-9]*\}\}|INR \d+|\d{4}-\d{2}-\d{2}|\d+/\d+|(?<!\w)\d+(?!\w)")
+          SLOTS=re.compile(r"\[\[P(\d+)\]\]")
+          def sha(s):return hashlib.sha256(s.encode("utf-8")).hexdigest()
+          def norm(s):return " ".join(unicodedata.normalize("NFC",s).split())
+          def write(n,o):(E/n).write_text(json.dumps(o,ensure_ascii=False,indent=2),encoding="utf-8")
+          def digest(p):
+              with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+          def mask(s):
+              if SLOTS.search(s):raise ValueError("SLOT_COLLISION")
+              v=[]
+              def f(m):v.append(m.group(0));return "[[P%d]]"%(len(v)-1)
+              return PAT.sub(f,s),v
+          def unmask(s,vals):
+              if sorted(map(int,SLOTS.findall(s)))!=list(range(len(vals))):return "",["SLOT_MISSING_DUPLICATE_OR_UNKNOWN"]
+              rest=SLOTS.sub("",s)
+              if PAT.search(rest) or "[[" in rest or "]]" in rest:return "",["UNEXPECTED_TOKEN_OR_NUMBER"]
+              return SLOTS.sub(lambda m:vals[int(m.group(1))],s),[]
+          def flags(src,out,finish):
+              f=[]
+              if not out.strip():f.append("EMPTY_OR_REFUSAL")
+              if norm(src)==norm(out):f.append("SOURCE_ECHO")
+              if "�" in out:f.append("ENCODING_CORRUPTION")
+              if not any("\u0900"<=c<="\u097f" and c.isalpha() for c in out):f.append("NO_DEVANAGARI")
+              if sorted(PAT.findall(src))!=sorted(PAT.findall(out)):f.append("PROTECTED_SPAN_MISMATCH")
+              if re.search(r"<(?:start_of_turn|end_of_turn|think)>|^translation:|^अनुवाद\s*:|return only|please translate",out,re.I):f.append("INSTRUCTION_ECHO")
+              if finish=="length":f.append("TRUNCATED")
+              return f
+          def tests():
+              s="Pay INR 625 on 2027-01-19, {{order_id}}."
+              m,v=mask(s)
+              assert v==["INR 625","2027-01-19","{{order_id}}"]
+              assert unmask("[[P2]] [[P0]] [[P1]]",v)[0]=="{{order_id}} INR 625 2027-01-19"
+              assert unmask("[[P0]] [[P1]] [[P1]]",v)[1]
+              assert unmask("[[P0]] [[P1]] [[P2]] 4",v)[1]
+              assert unmask("ठीक है",[])[0]=="ठीक है"
+              assert unmask("[[P0]]",[])[1]
+              assert "PROTECTED_SPAN_MISMATCH" in flags(s,"ठीक है","stop")
+              assert "SOURCE_ECHO" in flags("English","English","stop")
+              assert "TRUNCATED" in flags("English","ठीक है","length")
+              print("DIAGNOSTIC_CONTRACT_TESTS=9/9",flush=True)
+          tests()
+          prior=pathlib.Path(os.environ["RUNNER_TEMP"])/"prior.zip"
+          assert digest(prior)=="908a36f9a9ac9aebd9a93488608a8ffac75fc3fb8cb729b9bf94e965b3b2a5d2"
+          with zipfile.ZipFile(prior) as z:
+              assert z.testzip() is None
+              old=[json.loads(s) for s in z.read("outputs.jsonl").splitlines()]
+              inventory=json.loads(z.read("source_inventory.json"))
+          assert len(old)==98
+          for row in old:
+              assert sha(row["source"])==row["source_sha256"]
+              assert sha(row["output"])==row["output_sha256"]
+              if "human_reference" in row:assert sha(row["human_reference"])==row["human_reference_sha256"]
+          chosen={}
+          for r in old:
+              if r["method"]=="zero_shot":continue
+              key=(r["locale"],r["case"])
+              if key in chosen:raise ValueError("DUPLICATE_CASE")
+              chosen[key]=r
+          assert len(chosen)==78
+          api=HfApi()
+          info=api.model_info(REPO,files_metadata=True,token=False)
+          assert info.sha and len(info.sha)==40
+          assert info.card_data and info.card_data.get("license")=="gemma"
+          if info.gated:raise RuntimeError("MODEL_ACCESS_REQUIRES_OWNER_AUTHORIZATION")
+          files={x.rfilename:x for x in info.siblings}
+          assert FILE in files and files[FILE].lfs and files[FILE].lfs.sha256==SHA
+          meta={"model":REPO,"revision":info.sha,"upstream":UPSTREAM,"expected_sha256":SHA,"license":"gemma","license_url":"https://ai.google.dev/gemma/terms","prohibited_use_policy":"https://ai.google.dev/gemma/prohibited_use_policy","documented_training_languages":sorted(DOCUMENTED),"exploratory_languages":sorted(set(LANGS)-DOCUMENTED),"source_run":47523809235,"source_artifact":15934073634,"evaluation_scope":"fixed comparison; native review required","native_approvals":0,"runtime_admissions":0}
+          write("model_receipt.json",meta)
+          for n in ("README.md","NOTICE","GEMMA_TERMS_OF_USE.txt"):
+              if n in files:
+                  p=pathlib.Path(hf_hub_download(REPO,n,revision=info.sha,token=False))
+                  (E/("model-"+n)).write_bytes(p.read_bytes())
+          weight=pathlib.Path(hf_hub_download(REPO,FILE,revision=info.sha,token=False))
+          assert digest(weight)==SHA
+          meta["actual_sha256"]=SHA
+          write("model_receipt.json",meta)
+          llm=Llama(model_path=str(weight),n_ctx=2048,n_threads=min(4,os.cpu_count() or 1),n_gpu_layers=0,seed=42,verbose=False)
+          rows=[]
+          metric=CHRF()
+          def run(code,case,r):
+              source=r["source"]
+              text=source
+              vals=[]
+              if case.startswith("P"):text,vals=mask(source)
+              name=LANGS[code]
+              prompt=(f"<start_of_turn>user\nYou are a professional English (en) to {name} ({code}) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to {name} grammar, vocabulary, and cultural sensitivities.\n"
+                      f"Produce only the {name} translation, without any additional explanations or commentary. Please translate the following English text into {name}:\n\n\n{text}<end_of_turn>\n<start_of_turn>model\n")
+              toks=llm.tokenize(prompt.encode("utf-8"),add_bos=True,special=True)
+              if len(toks)>1700:raise RuntimeError("PROMPT_EXCEEDS_BUDGET")
+              t=time.monotonic()
+              ans=llm.create_completion(prompt=toks,max_tokens=160,temperature=0.0,top_p=1.0,repeat_penalty=1.1,stop=["<end_of_turn>","<start_of_turn>"])["choices"][0]
+              raw=ans["text"].strip()
+              output,f=unmask(raw,vals) if case.startswith("P") else (raw,[])
+              f+=flags(source,output,ans["finish_reason"])
+              row={"locale":code,"case":case,"source":source,"source_sha256":sha(source),"output":output,"output_sha256":sha(output),"prompt_sha256":sha(prompt),"raw":raw,"flags":sorted(set(f)),"baseline_output_sha256":r["output_sha256"],"documented_training_language":code in DOCUMENTED,"native_approval":False,"runtime_admitted":False,"elapsed_s":round(time.monotonic()-t,3)}
+              if "human_reference" in r:
+                  ref=r["human_reference"]
+                  row["reference_sha256"]=sha(ref)
+                  row["candidate_chrF"]=metric.sentence_score(output,[ref]).score
+                  row["baseline_chrF"]=metric.sentence_score(r["output"],[ref]).score
+              rows.append(row)
+              with (E/"outputs.jsonl").open("a",encoding="utf-8") as f:f.write(json.dumps(row,ensure_ascii=False)+"\n")
+              print("DONE",code,case,row["flags"],row.get("candidate_chrF"),flush=True)
+          try:
+              for key,r in chosen.items():
+                  if key[1].startswith("P"):run(*key,r)
+              for key,r in chosen.items():
+                  if not key[1].startswith("P"):run(*key,r)
+          finally:
+              summary={"rows":len(rows),"expected_rows":78,"per_locale":{},"native_approvals":0,"runtime_admissions":0,"status":"DIAGNOSTIC_ONLY_NOT_NATIVE_ACCEPTED"}
+              for c in LANGS:
+                  rr=[r for r in rows if r["locale"]==c]
+                  scores=[r for r in rr if "candidate_chrF" in r]
+                  prod=[r for r in rr if r["case"].startswith("P")]
+                  summary["per_locale"][c]={"rows":len(rr),"structurally_unflagged":sum(not r["flags"] for r in rr),"product_rows":len(prod),"product_unflagged":sum(not r["flags"] for r in prod),"comparison_rows":len(scores),"candidate_mean_chrF":round(sum(r["candidate_chrF"] for r in scores)/len(scores),2) if scores else None,"baseline_mean_chrF":round(sum(r["baseline_chrF"] for r in scores)/len(scores),2) if scores else None,"native_approved":False}
+                  packet=[{**r,"review":{"reviewer_id":None,"qualification_evidence":None,"exact_locale":None,"meaning":None,"polarity":None,"terminology":None,"tokens":None,"no_added_claims":None,"decision":"UNREVIEWED","reviewed_at":None}} for r in prod]
+                  write("native-review-"+c+".json",{"locale":c,"status":"UNREVIEWED","model_receipt":meta,"rows":packet})
+              write("summary.json",summary)
+              write("reference_attribution.json",inventory)
+              print(json.dumps(summary,ensure_ascii=False),flush=True)
+          assert len(rows)==78
+          PY
+          timeout --signal=INT --kill-after=15s 26m python -u "$RUNNER_TEMP/compare.py" 2>&1 | tee evidence/inference.log
+      - name: Retain actual diagnostic and unreviewed packets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s1-10-translategemma-comparison
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: warn
