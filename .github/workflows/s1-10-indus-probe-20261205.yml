@@ -16,7 +16,6 @@ jobs:
     env:
       HF_HUB_DISABLE_TELEMETRY: '1'
       HF_HUB_DISABLE_XET: '1'
-      HF_HOME: ${{ runner.temp }}/indus-evaluation-hf
       TOKENIZERS_PARALLELISM: 'false'
       PYTHONUNBUFFERED: '1'
     steps:
@@ -44,6 +43,7 @@ jobs:
           set -euo pipefail
           umask 077
           mkdir -m 700 "$RUNNER_TEMP/indus-private"
+          export HF_HOME="$RUNNER_TEMP/indus-evaluation-hf"
           # Never emit unreviewed model text or exception payloads into public logs.
           python scripts/qualify-indus-regional-candidate.py run --out "$RUNNER_TEMP/indus-private/report.json" >"$RUNNER_TEMP/indus-private/worker.log" 2>&1 || { echo "INDUS_PROBE_EXECUTION_FAILED;PRIVATE_LOG_NOT_PUBLISHED"; exit 1; }
           echo "INDUS_PROBE_BOUNDED_WORKER_FINISHED;NOT_NATIVE_APPROVAL"
