@@ -10,6 +10,7 @@ import {captureAuthoritativeTables} from "./localization-authoritative-tables.mj
 import {captureSeoGrowthSources,captureNumerologyReadingSources} from "./localization-seo-source.mjs";
 import {captureContinuationSources} from "./localization-continuation-source.mjs";
 import {captureReviewedJsxSources} from "./localization-jsx-source.mjs";
+import {captureCustomerSources} from "./localization-customer-source.mjs";
 import { languageRegistry, inScopeLanguageRegistry, deferredLanguageCodes } from "../lib/global-languages.mjs";
 const require=createRequire(import.meta.url);
 const ts=require("typescript");
@@ -281,6 +282,10 @@ read("scripts/localization-continuation-source.mjs");
 extractionEvidence.continuationSources=captureContinuationSources(read,add,addSeed);
 read("scripts/localization-jsx-source.mjs");
 extractionEvidence.reviewedJsxSources=captureReviewedJsxSources(read,add);
+read("scripts/localization-static-source.mjs");
+read("scripts/localization-customer-source.mjs");
+read("scripts/localization-result-source.mjs");
+extractionEvidence.customerSources=captureCustomerSources(read,add,addSeed);
 const sorted=[...units.values()].sort((a,b)=>a.id.localeCompare(b.id));
 const corpus={schemaVersion:1,scope:"public authored dictionary and explicitly selected public text candidates; not customer content or complete source coverage",
  sourceHashes,royalEditorial:{fingerprint:royal.manifest.fingerprint,bindings:royalBindings},extractionEvidence,extractionEvidenceSha256:hash(JSON.stringify(extractionEvidence)),corpusSha256:hash(JSON.stringify(sorted)),units:sorted,candidateFiles,authoritativeTableUnits:authoritativeTables.length,
