@@ -179,6 +179,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Verify actual SKU photo and commercial readiness metadata
+        run: node scripts/qa-stage2-sku-photo-qualification.mjs
       - name: Exercise reviewed public copy in the actual runtime
         run: |
           node scripts/qa-public-review-runtime.mjs
