@@ -62,11 +62,11 @@
     },
     "@expo/fingerprint": {
       "glob": "14.0.6",
-      "minimatch": "11.0.9"
+      "minimatch": "11.0.10"
     },
     "@expo/cli": {
       "glob": "14.0.6",
-      "minimatch": "11.0.9",
+      "minimatch": "11.0.10",
       "tar": "8.0.2",
       "ws": "8.23.1"
     },
