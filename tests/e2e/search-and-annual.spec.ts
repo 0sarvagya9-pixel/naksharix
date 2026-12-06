@@ -86,6 +86,13 @@ test("a festival date link opens its month and focuses the observance", async ({
 // Exercise the exact pre-hydration race, not a relaxed focus assertion.
 for (const route of ["/festival-calendar", "/hi/festival-calendar"]) {
   test(`festival fragment survives initial router URL replacement: ${route}`, async ({ page }) => {
+    // Native fragment reveal may focus a heading while React is still blocked.
+    // Observe the actual component effect, not just the browser's focus state.
+    await page.addInitScript(() => {
+      window.addEventListener("naksharix:festival-fragment-hydrated", () => {
+        (window as Window & { __nxFestivalHydrated?: boolean }).__nxFestivalHydrated = true;
+      });
+    });
     await page.emulateMedia({ reducedMotion: "reduce" });
     let release!: () => void;
     const held = new Promise<void>(resolve => { release = resolve; });
@@ -113,6 +120,9 @@ for (const route of ["/festival-calendar", "/hi/festival-calendar"]) {
       });
       expect(result).toBe("#" + id);
       release();
+      await expect.poll(() => page.evaluate(() =>
+        (window as Window & { __nxFestivalHydrated?: boolean }).__nxFestivalHydrated === true
+      ), { timeout: 15000 }).toBe(true);
       const heading = page.locator("#" + id);
       await expect(heading).toBeFocused();
       await expect(heading).toBeInViewport();
