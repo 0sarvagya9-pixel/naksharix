@@ -77,7 +77,7 @@ test("a festival date link opens its month and focuses the observance", async ({
   await expect(heading).toBeInViewport();
   await expect(heading.locator("xpath=ancestor::details[1]")).toHaveAttribute("open", "");
   // Force a full document entry to the same selected fragment.
-  await page.goto("/festival-calendar");
+  await page.goto("/about");
   await page.goto("/festival-calendar#" + id);
   await expect(heading).toBeFocused();
   await expect(heading).toBeInViewport();
@@ -89,7 +89,9 @@ for (const route of ["/festival-calendar", "/hi/festival-calendar"]) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     let release!: () => void;
     const held = new Promise<void>(resolve => { release = resolve; });
-    await page.route("**/_next/static/chunks/**/*.js", async request => {
+    let heldScripts = 0;
+    await page.route(/\/_next\/static\/chunks\/.*\.js(?:\?.*)?$/, async request => {
+      heldScripts++;
       await held;
       await request.continue();
     });
@@ -97,14 +99,18 @@ for (const route of ["/festival-calendar", "/hi/festival-calendar"]) {
       await page.goto(route, { waitUntil: "commit" });
       const hidden = page.locator("details:not([open]) h3[id^=observance-]").first();
       await hidden.waitFor({ state: "attached" });
+      await expect.poll(() => heldScripts).toBeGreaterThan(0);
       const id = await hidden.getAttribute("id");
       expect(id).toBeTruthy();
-      const result = await page.evaluate(id => {
-        window.location.hash = id!;
-        // Reproduce the same-route canonicalization of a pre-fragment URL.
+      await page.evaluate(id => { window.location.hash = id!; }, id);
+      await expect.poll(() => page.evaluate(() => location.hash)).toBe("#" + id);
+      // Exercise the real same-document popstate order as well as the initial
+      // App Router URL replacement while the JS chunks remain withheld.
+      const result = await page.evaluate(() => {
+        window.dispatchEvent(new PopStateEvent("popstate", { state: history.state }));
         history.replaceState({ ...history.state, __NA: true }, "", location.pathname + location.search);
         return location.hash;
-      }, id);
+      });
       expect(result).toBe("#" + id);
       release();
       const heading = page.locator("#" + id);

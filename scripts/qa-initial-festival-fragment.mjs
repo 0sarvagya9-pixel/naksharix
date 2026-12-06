@@ -39,7 +39,18 @@ for(const [path,hash,state,target,dest] of [
   const f=fixture(path,target);f.location.hash=hash;
   f.history.replaceState(state,"",dest);eq(f.location.href,new URL(dest,"https://example.test").href);
 }
-for(const event of ["popstate","pagehide","naksharix:festival-fragment-hydrated"]){
+// Same-document hash assignment is allowed to dispatch popstate synchronously.
+{
+ const f=fixture();f.location.hash=id;
+ f.window.dispatchEvent(new Event("popstate"));
+ f.history.replaceState({__NA:true},"","/festival-calendar");eq(f.location.hash,"#"+id);
+ // Real back navigation to no hash must not resurrect the old selection.
+ f.location.hash="";f.window.dispatchEvent(new Event("popstate"));
+ f.history.replaceState({__NA:true},"","/festival-calendar");eq(f.location.hash,"");
+ // Back/forward to another route/query terminates the initial guard.
+ f.location.href="https://example.test/festival-calendar?other=1";f.window.dispatchEvent(new Event("popstate"));eq(f.history.replaceState,f.original);
+}
+for(const event of ["pagehide","naksharix:festival-fragment-hydrated"]){
  const f=fixture();f.location.hash=id;f.window.dispatchEvent(new Event(event));
  f.history.replaceState({__NA:true},"","/festival-calendar");eq(f.location.hash,"");
 }
