@@ -83,6 +83,41 @@ test("a festival date link opens its month and focuses the observance", async ({
   await expect(heading).toBeInViewport();
 });
 
+// Exercise the exact pre-hydration race, not a relaxed focus assertion.
+for (const route of ["/festival-calendar", "/hi/festival-calendar"]) {
+  test(`festival fragment survives initial router URL replacement: ${route}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    let release!: () => void;
+    const held = new Promise<void>(resolve => { release = resolve; });
+    await page.route("**/_next/static/chunks/**/*.js", async request => {
+      await held;
+      await request.continue();
+    });
+    try {
+      await page.goto(route, { waitUntil: "commit" });
+      const hidden = page.locator("details:not([open]) h3[id^=observance-]").first();
+      await hidden.waitFor({ state: "attached" });
+      const id = await hidden.getAttribute("id");
+      expect(id).toBeTruthy();
+      const result = await page.evaluate(id => {
+        window.location.hash = id!;
+        // Reproduce the same-route canonicalization of a pre-fragment URL.
+        history.replaceState({ ...history.state, __NA: true }, "", location.pathname + location.search);
+        return location.hash;
+      }, id);
+      expect(result).toBe("#" + id);
+      release();
+      const heading = page.locator("#" + id);
+      await expect(heading).toBeFocused();
+      await expect(heading).toBeInViewport();
+      await expect(heading.locator("xpath=ancestor::details[1]")).toHaveAttribute("open", "");
+      // Once hydration has completed, clearing a fragment is not intercepted.
+      await page.evaluate(() => history.replaceState(history.state, "", location.pathname + location.search));
+      await expect.poll(() => page.evaluate(() => location.hash)).toBe("");
+    } finally { release(); }
+  });
+}
+
 test("named Yoga and Guna factors open the same explanation shown in search", async ({ page }) => {
   for (const [heading, path] of [["Bhadra Yoga", "/free-calculators/yoga-calculator"], ["Tara in Guna Milan", "/kundli-matching"]]) {
     await page.goto(`/search?q=${encodeURIComponent(heading)}`);
