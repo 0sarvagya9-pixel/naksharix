@@ -1,0 +1,94 @@
+name: Stage 2 exact calculator contrast regression
+on:
+  push:
+    branches: [qa/stage2-calculator-contrast-20261206-v1]
+    paths: [.github/workflows/stage2-calculator-contrast-20261206-v1.yml]
+permissions:
+  contents: read
+concurrency:
+  group: stage2-calculator-contrast-20261206-v1
+  cancel-in-progress: false
+jobs:
+  exact-calculator-contrast:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    container:
+      image: mcr.microsoft.com/playwright:v1.54.1-noble
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: naksharix
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d naksharix"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/naksharix?schema=public
+      JWT_SECRET: browser-ci-secret-browser-ci-secret-browser-ci-secret
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3000
+      ASTROLOGY_PROVIDER: own_engine
+      AI_ASTROLOGER_ENABLED: "false"
+      AI_REPORT_GENERATOR_ENABLED: "false"
+      ALLOW_AI_DIAGNOSTICS: "false"
+      SUBSCRIPTIONS_ENABLED: "false"
+      EMAIL_PROVIDER: disabled
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e445946f7702302cf7545c92d10ed3b7d207ae83
+          persist-credentials: false
+      - name: Verify exact candidate source and unchanged regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "e445946f7702302cf7545c92d10ed3b7d207ae83"
+          test "$(git rev-parse HEAD:app/approved-gallery-inner.css)" = "13d2834b6002872df189f508fcb3239a8c584952"
+          test "$(git rev-parse HEAD:tests/e2e/readable-surfaces.spec.ts)" = "4451afb83e5c37b4f3a90e9d8b3ce72f7b9f1b58"
+          node -e 'const u=new URL(process.env.DATABASE_URL); if(u.hostname!=="postgres"||u.pathname!=="/naksharix")process.exit(1)'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: bash scripts/install-browser-qa-tools.sh
+      - name: Prepare the disposable database and real application
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx prisma generate
+          npx prisma db push --skip-generate
+          node scripts/qa-align-disposable-feature-schema.mjs
+          npm run build
+      - name: Execute the six real cross-browser hydration contrast tests
+        shell: bash
+        env:
+          HOME: /root
+          PLAYWRIGHT_JSON_OUTPUT_NAME: /tmp/stage2-contrast.json
+        run: |
+          set -euo pipefail
+          npm run start -- -p 3000 >/tmp/stage2-contrast-server.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          READY=0
+          for attempt in {1..60}; do
+            if curl -fsS http://127.0.0.1:3000/api/health >/dev/null; then READY=1; break; fi
+            sleep 1
+          done
+          test "$READY" -eq 1
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts readable-surfaces.spec.ts --grep 'Guna Milan submit keeps contrast before and through hydration' --workers=1 --reporter=line,json --output=/tmp/stage2-contrast-results
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          const report=require('/tmp/stage2-contrast.json');
+          assert.equal(report.stats.expected,6);
+          assert.equal(report.stats.unexpected,0);
+          assert.equal(report.stats.skipped,0);
+          assert.equal(report.stats.flaky,0);
+          console.log('STAGE2_CALCULATOR_CONTRAST_EXACT_SOURCE_PASS',JSON.stringify({source:'e445946f7702302cf7545c92d10ed3b7d207ae83',expected:6,failed:0,skipped:0,flaky:0,scope:'rendered hydration contrast only'}));
+          NODE
