@@ -22,7 +22,13 @@ export function BecomeAstrologerButton() {
   useEffect(() => {
     let mounted = true;
     fetch("/api/auth/me", { cache: "no-store" })
-      .then((response) => response.ok ? response.json() : null)
+      .then(async (response) => {
+        if (!response.ok) {
+          await response.arrayBuffer();
+          return null;
+        }
+        return response.json();
+      })
       .then((json) => {
         const user = json?.data?.user as CurrentUser | undefined;
         if (mounted) setAllowed(Boolean(user && user.role === "USER" && user.effectiveRole === "USER" && !user.isAdminLogin));

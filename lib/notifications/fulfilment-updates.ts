@@ -6,6 +6,7 @@ import { env } from "@/lib/env";
 import { normalizeLocale, type Locale } from "@/lib/i18n";
 import { fulfilmentStatusEmail, isNotifiableFulfilmentStatus as canNotify, type FulfilmentKind } from "@/lib/notifications/fulfilment-email-copy";
 import {notifyAccountUpdate} from "@/lib/notifications/web-push";
+import {missingPujaCoordinationEvidence} from "@/lib/puja/customer-notices";
 
 export type FulfilmentNotice = {
   outcome: "provider_accepted" | "unavailable" | "recipient_missing" | "failed" | "not_needed";
@@ -26,9 +27,24 @@ export async function notifyCustomerOfFulfilmentChange(input: {
 }): Promise<FulfilmentNotice> {
   if (input.status === input.oldStatus) return { outcome: "not_needed" };
   if (!isNotifiableFulfilmentStatus(input.kind,input.status)) return { outcome: "not_needed" };
+  // Never resend a legacy, unsupported confirmation or stale Puja status.
+  // Check the actual owned record before any email or push side effect.
+  let scheduledAt: Date | null = null;
+  let pujaCurrent = false;
+  if (input.kind === "puja") {
+    const booking = await prisma.pujaBookingRequest.findFirst({
+      where: {id:input.reference,userId:input.userId,status:input.status},
+      select: {id:true,partnerId:true,scheduledAt:true}
+    }).catch(()=>null);
+    if (!booking || missingPujaCoordinationEvidence({status:input.status,partnerId:booking.partnerId,scheduledAt:booking.scheduledAt})) {
+      return {outcome:"unavailable"};
+    }
+    scheduledAt=booking.scheduledAt;
+    pujaCurrent=true;
+  }
   // The caller persists actual fulfilment state first. Reconfirm ownership/status before generic push.
   if(env.WEB_PUSH_ENABLED==="true"){
-    const current=input.kind==="puja"?await prisma.pujaBookingRequest.findFirst({where:{id:input.reference,userId:input.userId,status:input.status},select:{id:true}}).catch(()=>null):await prisma.shopOrder.findFirst({where:{id:input.reference,userId:input.userId,status:input.status},select:{id:true}}).catch(()=>null);
+    const current=input.kind==="puja"?pujaCurrent:await prisma.shopOrder.findFirst({where:{id:input.reference,userId:input.userId,status:input.status},select:{id:true}}).catch(()=>null);
     if(current)await notifyAccountUpdate({userId:input.userId,kind:input.kind,reference:input.reference,status:input.status});
   }
   let email: string | undefined;
@@ -42,14 +58,6 @@ export async function notifyCustomerOfFulfilmentChange(input: {
     return { outcome: "failed" };
   }
   if (!email) return { outcome: "recipient_missing" };
-  let scheduledAt: Date | null = null;
-  if (input.kind === "puja") {
-    const booking = await prisma.pujaBookingRequest.findFirst({
-      where: {id:input.reference,userId:input.userId},
-      select: {scheduledAt:true,topicId:true}
-    }).catch(() => null);
-    scheduledAt = booking?.scheduledAt ?? null;
-  }
   const trackingPath = input.kind === "shop" ? "/orders" : "/puja-bookings";
   try {
     const message = fulfilmentStatusEmail({locale,kind:input.kind,reference:input.reference,status:input.status,

@@ -42,6 +42,7 @@ const envSchema = z.object({
   WEB_PUSH_ENDPOINT_KEY: z.string().optional(),
   ALLOW_AI_DIAGNOSTICS: z.enum(["true", "false"]).default("false"),
   SUBSCRIPTIONS_ENABLED: z.enum(["true", "false"]).default("false"),
+  PROVIDER_DOCUMENT_INTAKE_ENABLED: z.enum(["true", "false"]).default("false"),
   PUJA_BOOKINGS_ENABLED: z.enum(["true", "false"]).default("false"),
   PUJA_REQUEST_INTAKE_ENABLED: z.enum(["true", "false"]).default("false"),
   PUJA_PAYMENTS_ENABLED: z.enum(["true", "false"]).default("false"),

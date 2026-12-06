@@ -1,43 +1,22 @@
-import { NextRequest } from "next/server";
-import { z } from "zod";
-import { fail, handleApiError, ok, validateJson } from "@/lib/api";
-import { featuredAstrologers } from "@/lib/astrologers";
+import { fail, handleApiError } from "@/lib/api";
 import { getCurrentUser } from "@/lib/auth/jwt";
-import { prisma } from "@/lib/db";
 
-const schema = z.object({
-  astrologerId: z.string(),
-  mode: z.enum(["CHAT", "AUDIO", "VIDEO"]),
-  scheduledAt: z.coerce.date(),
-  durationMins: z.number().min(10).max(120),
-  notes: z.string().max(500).optional()
-});
+export const dynamic = "force-dynamic";
 
-export async function POST(request: NextRequest) {
+/** The legacy payload has no approved profile/availability-slot identity.
+ * Keep its URL explicit for old clients, but never invent a booking or bypass
+ * the current consultation route's practitioner, fee and conflict checks.
+ */
+export async function POST() {
   try {
     const user = await getCurrentUser();
     if (!user) return fail("Unauthenticated", 401);
-    const body = await validateJson(request, schema);
-    if (body.scheduledAt < new Date()) return fail("Please choose a future appointment time", 422);
-
-    const demoAstrologer = featuredAstrologers.find((astrologer) => astrologer.id === body.astrologerId);
-    if (demoAstrologer) {
-      return ok(
-        {
-          appointment: {
-            id: `demo-${Date.now()}`,
-            ...body,
-            userId: user.id,
-            astrologer: demoAstrologer,
-            status: "REQUESTED"
-          }
-        },
-        { status: 201 }
-      );
-    }
-
-    const appointment = await prisma.appointment.create({ data: { ...body, userId: user.id } });
-    return ok({ appointment }, { status: 201 });
+    return fail("This booking route has been retired. Choose a practitioner and a current availability slot from the consultation directory.", 410, {
+      code: "LEGACY_APPOINTMENTS_RETIRED",
+      bookingPath: "/astrologers",
+      bookingApiPath: "/api/consultation-bookings",
+      appointmentCreated: false
+    });
   } catch (error) {
     return handleApiError(error);
   }

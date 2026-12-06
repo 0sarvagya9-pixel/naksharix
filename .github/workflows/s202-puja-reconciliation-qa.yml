@@ -1,0 +1,44 @@
+name: S2-02 legacy Puja evidence safeguards
+on:
+  push:
+    branches: [fix/s2-02-legacy-puja-evidence-20261206, fix/s2-02-payment-history-scope-20261206]
+  pull_request:
+    branches: [development/seo-completion-20261204]
+    paths:
+      - app/puja-bookings/**
+      - lib/puja/customer-notices.ts
+      - lib/notifications/fulfilment-updates.ts
+      - scripts/qa-fulfilment-locale-email.mjs
+      - scripts/qa-s202-payment-history.mjs
+permissions:
+  contents: read
+jobs:
+  isolated-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Verify existing and legacy notification boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence-s202
+          node scripts/qa-fulfilment-locale-email.mjs | tee evidence-s202/notice.log
+          node scripts/qa-admin-fulfilment-contracts.mjs | tee evidence-s202/admin.log
+          node scripts/qa-puja-coming-soon.mjs | tee evidence-s202/launch.log
+          node scripts/qa-s202-payment-history.mjs | tee evidence-s202/payment-history.log
+          npm run typecheck | tee evidence-s202/typecheck.log
+          git rev-parse HEAD > evidence-s202/head.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s202-legacy-evidence-qa
+          path: evidence-s202/
+          retention-days: 7

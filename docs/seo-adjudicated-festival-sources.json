@@ -1,0 +1,111 @@
+{
+  "scope": "Two conflicting public source aliases, separately adjudicated to undated English educational references. No raw source association is deleted and no native publication or runtime application acceptance is implied.",
+  "rows": [
+    {
+      "family": "festival",
+      "locale": "ml",
+      "label": "ജന്മാഷ്ടമി",
+      "normalized": "ജന്മാഷ്ടമി",
+      "topic": "festival:krishna-janmashtami-puja",
+      "target": "janmashtami",
+      "href": "/puja-calendar#puja-janmashtami",
+      "license": "CC0-1.0",
+      "admission": "independent_primary_semantic_adjudication",
+      "selectedSource": {
+        "topic": "festival:krishna-janmashtami-puja",
+        "entity": "Q430574",
+        "revision": 2571502946,
+        "entitySource": "https://www.wikidata.org/wiki/Special:EntityData/Q430574.json?revision=2571502946",
+        "entitySha256": "2c7e2bd8a09554d6cb5d14f7467ce620850bafcf25f924bd3722b9582b39dce9",
+        "kind": "alias",
+        "articleTitle": "ശ്രീകൃഷ്ണ ജന്മാഷ്ടമി",
+        "articleUrl": "https://ml.wikipedia.org/wiki/%E0%B4%B6%E0%B5%8D%E0%B4%B0%E0%B5%80%E0%B4%95%E0%B5%83%E0%B4%B7%E0%B5%8D%E0%B4%A3_%E0%B4%9C%E0%B4%A8%E0%B5%8D%E0%B4%AE%E0%B4%BE%E0%B4%B7%E0%B5%8D%E0%B4%9F%E0%B4%AE%E0%B4%BF",
+        "license": "CC0-1.0"
+      },
+      "conflictingSourcesPreserved": [
+        {
+          "topic": "nakshatra:rohini",
+          "entity": "Q3238710",
+          "revision": 2541520782,
+          "entitySource": "https://www.wikidata.org/wiki/Special:EntityData/Q3238710.json?revision=2541520782",
+          "entitySha256": "468f41f22c1e0cb597a46a6a89f92638b477645ee61e6c10926f56f14461d048",
+          "kind": "alias",
+          "articleTitle": "രോഹിണി (നക്ഷത്രം)",
+          "articleUrl": "https://ml.wikipedia.org/wiki/%E0%B4%B0%E0%B5%8B%E0%B4%B9%E0%B4%BF%E0%B4%A3%E0%B4%BF_(%E0%B4%A8%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82)",
+          "license": "CC0-1.0"
+        }
+      ],
+      "primaryCorroboration": [
+        {
+          "url": "https://www.keralatourism.org/responsible-tourism/documents/vaikom-resource-directories/Maravanthuruth.pdf#page=74",
+          "publisher": "Department of Tourism, Government of Kerala",
+          "retrieval": "HTTP 200; PDF page 74 rendered and visually inspected",
+          "sha256": "e69f0ffab5f667f18bb092de4fc1282d830ad9dd9c81436db72a62eb0b218ce2",
+          "observation": "The named Sreekrishna temple lists Janmashtami as its main festival."
+        }
+      ],
+      "reason": "Independent primary festival context supports Janmashtami. The Rohini star association is retained as conflicting raw evidence and is not used as the lookup destination. No Kerala festival date is inferred.",
+      "nativeAcceptance": false,
+      "applicationUseReceiptRequired": true
+    },
+    {
+      "family": "festival",
+      "locale": "sa",
+      "label": "होली",
+      "normalized": "होली",
+      "topic": "festival:holi",
+      "target": "holi",
+      "href": "/puja-calendar#puja-holi",
+      "license": "CC0-1.0",
+      "admission": "independent_primary_semantic_adjudication",
+      "selectedSource": {
+        "topic": "festival:holi",
+        "entity": "Q10259",
+        "revision": 2575054315,
+        "entitySource": "https://www.wikidata.org/wiki/Special:EntityData/Q10259.json?revision=2575054315",
+        "entitySha256": "35559d59c1c1ba63c9b21d6879701c6834b435f59138a7bf4fc3eaf83d5cdb88",
+        "kind": "alias",
+        "articleTitle": "होलीपर्व",
+        "articleUrl": "https://sa.wikipedia.org/wiki/%E0%A4%B9%E0%A5%8B%E0%A4%B2%E0%A5%80%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%B5",
+        "license": "CC0-1.0"
+      },
+      "conflictingSourcesPreserved": [
+        {
+          "topic": "festival:guru-purnima-puja",
+          "entity": "Q2044380",
+          "revision": 2538940782,
+          "entitySource": "https://www.wikidata.org/wiki/Special:EntityData/Q2044380.json?revision=2538940782",
+          "entitySha256": "0e6b9f29d09be917b5c712c7b92100862bcd41a52e7f6280fff2bfacd2ca4e5a",
+          "kind": "alias",
+          "articleTitle": "व्यासपूर्णिमा",
+          "articleUrl": "https://sa.wikipedia.org/wiki/%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B8%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A3%E0%A4%BF%E0%A4%AE%E0%A4%BE",
+          "license": "CC0-1.0"
+        }
+      ],
+      "primaryCorroboration": [
+        {
+          "url": "https://sanskrit.nic.in/DigitalBook/R/Ratinathjha.pdf#page=141",
+          "publisher": "Central Sanskrit University digital books",
+          "retrieval": "Primary-source passage returned by web search; direct PDF endpoint returned HTTP 503",
+          "shortObservedTitle": "होलीोत्सवः",
+          "observation": "The Sanskrit festival poem corroborates the Holi name in a festival context; full PDF download is not asserted."
+        },
+        {
+          "url": "https://sanskrit.ac.in/syllabus/academic_calendar_new.php",
+          "publisher": "Central Sanskrit University",
+          "retrieval": "Primary page opened through web retrieval",
+          "observation": "The university lists Holi and Guru Purnima as separate named occasions. Its holiday dates are not used by this lookup."
+        },
+        {
+          "url": "https://www.incredibleindia.gov.in/en/festivals-and-events/holi",
+          "publisher": "Ministry of Tourism, Government of India",
+          "retrieval": "Primary page opened through web retrieval",
+          "observation": "General Holi festival identity; no date copied into this lookup."
+        }
+      ],
+      "reason": "The source alias is semantically selected for Holi, whose same-language article title is होलीपर्व. The competing Guru Purnima entity has title व्यासपूर्णिमा. Independent primary festival references corroborate the distinction; no native editorial acceptance is asserted.",
+      "nativeAcceptance": false,
+      "applicationUseReceiptRequired": true
+    }
+  ]
+}

@@ -71,6 +71,7 @@ for(const [code,key,text] of [["anp","navHome","मुख्य पृष्ठ"
  cases+=2;
 }
 const {createPublicCopy}=load("lib/localization/public-copy.ts",{
+ "server-only":{},"@/lib/localization/public-copy-formatter":load("lib/localization/public-copy-formatter.ts"),
  "@/lib/localization/public-copy.json":publicCopy,"@/lib/localization/public-copy-expansion.json":curated,
  "@/lib/localization/public-copy-reviewed.json":reviewed
 });

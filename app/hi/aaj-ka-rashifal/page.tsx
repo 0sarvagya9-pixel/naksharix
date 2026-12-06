@@ -49,7 +49,7 @@ export default function AajKaRashifalPage() {
           <Button asChild><Link href="/horoscope/all-signs/today">सभी राशियों का राशिफल</Link></Button>
           <Button variant="outline" asChild><Link href="/hi/free-kundli">फ्री कुंडली</Link></Button>
         </div>
-        <SeoInternalLinks title="राशिफल और ज्योतिष से जुड़े उपयोगी पेज" />
+        <SeoInternalLinks title="राशिफल और ज्योतिष से जुड़े उपयोगी पेज" locale="hi" />
       </Section>
     </div>
   );

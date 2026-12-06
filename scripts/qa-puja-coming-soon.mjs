@@ -60,7 +60,8 @@ assert.ok(pay.includes('if (body.purpose === "PUJA_BOOKING" && !(await getPujaLa
   "Payment must fail closed before Razorpay without a future verified Pandit schedule");
 assert.ok(history.includes("prisma.payment.findMany") &&
   history.includes("prisma.pujaBookingRequest.findMany") &&
-  history.includes("const canCheckout = release.enabled") &&
+  history.includes("const canCheckout = !needsCoordinationReview && release.enabled") &&
+  history.includes("missingPujaCoordinationEvidence(row)") &&
   history.includes('row.status === "SCHEDULED"') &&
   history.includes("!paymentSettled") &&
   history.includes("RazorpayCheckoutButton"),

@@ -5,6 +5,10 @@ on:
     branches: [main, complete-production-polish]
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   offline-language-drafts:
     if: github.event_name == 'pull_request' && github.head_ref == 'feat/global-multilingual-regional-engine-20261201'
@@ -78,6 +82,8 @@ jobs:
           FREE_OPS_EXIT=$?
           node scripts/qa-i18n-safety.mjs >> static-audit.log 2>&1
           I18N_EXIT=$?
+          node scripts/qa-initial-festival-fragment.mjs >> static-audit.log 2>&1
+          FRAGMENT_EXIT=$?
           node scripts/qa-international-seo.mjs >> static-audit.log 2>&1
           SEO_EXIT=$?
           node scripts/qa-adsense-ownership.mjs >> static-audit.log 2>&1
@@ -95,9 +101,11 @@ jobs:
           node scripts/qa-final-code-closure.mjs >> static-audit.log 2>&1
           FINAL_EXIT=$?
           cat static-audit.log
-          if [ "$FREE_OPS_EXIT" -ne 0 ] || [ "$THREE_PHASE_EXIT" -ne 0 ] || [ "$PHASE1_EXIT" -ne 0 ] || [ "$CSRF_EXIT" -ne 0 ] || [ "$I18N_EXIT" -ne 0 ] || [ "$SEO_EXIT" -ne 0 ] || [ "$ADSENSE_EXIT" -ne 0 ] || [ "$ADS_LAUNCH_EXIT" -ne 0 ] || [ "$CONTENT_EXIT" -ne 0 ] || [ "$ORGANIC_SALES_EXIT" -ne 0 ] || [ "$HYGIENE_EXIT" -ne 0 ] || [ "$RELEASE_STATE_EXIT" -ne 0 ] || [ "$FINAL_EXIT" -ne 0 ]; then
+          if [ "$FRAGMENT_EXIT" -ne 0 ] || [ "$FREE_OPS_EXIT" -ne 0 ] || [ "$THREE_PHASE_EXIT" -ne 0 ] || [ "$PHASE1_EXIT" -ne 0 ] || [ "$CSRF_EXIT" -ne 0 ] || [ "$I18N_EXIT" -ne 0 ] || [ "$SEO_EXIT" -ne 0 ] || [ "$ADSENSE_EXIT" -ne 0 ] || [ "$ADS_LAUNCH_EXIT" -ne 0 ] || [ "$CONTENT_EXIT" -ne 0 ] || [ "$ORGANIC_SALES_EXIT" -ne 0 ] || [ "$HYGIENE_EXIT" -ne 0 ] || [ "$RELEASE_STATE_EXIT" -ne 0 ] || [ "$FINAL_EXIT" -ne 0 ]; then
             exit 1
           fi
+      - name: Preserve route loading boundaries and initial content
+        run: node scripts/qa-route-loading-boundaries.mjs
       - name: Test global locale registry and location/manual precedence
         run: node scripts/qa-global-languages.mjs
       - name: Validate actual core translation packs
@@ -106,8 +114,14 @@ jobs:
         run: |
           node scripts/plan-localization-scope.mjs
           python scripts/reconcile-scoped-localization.py --self-test
+          python scripts/reanchor-localization-memory.py --self-test
           python scripts/compile-public-review-packs.py --self-test
           python scripts/compile-scoped-ui-reviews.py --self-test
+      - name: Preserve exact-source Indic draft reuse and private admission
+        run: |
+          python3 scripts/test_localization_indic_exact_reuse.py
+          python3 scripts/test_localization_decimal_tokens.py
+          python3 scripts/test_localization_numeric_semantics.py
       - name: Validate authored public localization and preserved values
         run: node scripts/qa-public-localization-copy.mjs
       - name: Verify checkout preview copy and payment invariants
@@ -165,12 +179,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Verify actual SKU photo and commercial readiness metadata
+        run: node scripts/qa-stage2-sku-photo-qualification.mjs
       - name: Exercise reviewed public copy in the actual runtime
         run: |
           node scripts/qa-public-review-runtime.mjs
           node scripts/qa-preview-ui-dictionary.mjs
           node scripts/qa-scoped-ui-review-runtime.mjs
           node scripts/qa-p0-localization.mjs
+      - name: Verify source-backed reference answers and renderer preservation
+        run: npm run qa:public-search
       - name: Verify source-backed multilingual SEO inventory
         run: |
           python3 scripts/seo/qa_keyword_inventory.py
@@ -216,6 +234,8 @@ jobs:
           path: ${{ runner.temp }}/authored-content-inventory.json
           retention-days: 14
           if-no-files-found: error
+      - name: Fetch immutable matching preservation baseline
+        run: git fetch --no-tags --depth=1 origin 38464f97456db526454a4d80cce711d2c464d83d
       - name: Run complete QA suite
         env:
           REPORT_VISUAL_QA_DIR: ${{ runner.temp }}/report-visual-qa
@@ -230,6 +250,21 @@ jobs:
           FINAL_EXIT=$?
           cat quality-qa.log
           if [ "$QA_EXIT" -ne 0 ] || [ "$FINAL_EXIT" -ne 0 ]; then exit 1; fi
+      - name: Qualify Stage 1 and 2 continuation without changing the frozen calculation package
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            node scripts/qa-legacy-appointments.mjs
+            node scripts/qa-puja-partner-amendment.mjs
+            node scripts/qa-localization-seo-source.mjs
+            node scripts/qa-localization-continuation-source.mjs
+          node scripts/qa-localization-customer-source.mjs
+            node scripts/qa-localization-jsx-source.mjs
+            python3 scripts/qa-localization-blog-reanchor.py
+            node scripts/qa-numerology-discovery.mjs
+            node scripts/qa-shop-concept-continuation.mjs
+          } 2>&1 | tee -a quality-qa.log
       - name: Upload complete QA log
         if: always()
         uses: actions/upload-artifact@v4
@@ -274,6 +309,19 @@ jobs:
           node -e 'const u = new URL(process.env.DATABASE_URL || ""); if (process.env.CI !== "true" || u.hostname !== "localhost" || u.port !== "5432" || u.pathname !== "/naksharix") { process.exit(1); }'
           npx prisma db push --skip-generate
           node scripts/qa-align-disposable-feature-schema.mjs
+      - name: Verify canonical registry migration, consumer IDs and rollback
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run qa:entity-registry | tee "$RUNNER_TEMP/stage1-entity-registry.log"
+      - name: Preserve canonical registry verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage1-entity-registry-${{ github.sha }}
+          path: ${{ runner.temp }}/stage1-entity-registry.log
+          retention-days: 14
+          if-no-files-found: warn
       - name: Verify concurrent identity and order reservations, capture and refund replay
         run: node scripts/qa-stage1-identity-order-runtime.mjs
       - name: Qualify preflight admission for all fifteen priced reports and private-input boundaries
@@ -488,7 +536,9 @@ jobs:
 
   browser-audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    # Preserve the entire serial three-browser suite after the cancelled run.
+    # Stream live test evidence so interruptions remain diagnosable.
+    timeout-minutes: 75
     # Playwright image provides matched Chromium, Firefox and WebKit binaries.
     # Keep all three project browsers and avoid flaky multi-browser downloads.
     container:
@@ -503,7 +553,7 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd pg_isready
+          --health-cmd "pg_isready -U postgres -d naksharix"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -635,14 +685,46 @@ jobs:
             cat /tmp/naksharix-browser-server.log > browser-qa.log
             exit 1
           fi
+          # Fail fast on the previously intermittent fragment lifecycle before
+          # spending a full release run; this is additional, not a replacement.
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts search-and-annual.spec.ts --grep 'festival (date link|fragment survives)' --workers=1 --repeat-each=3 --output=test-results/fragment-preflight > fragment-preflight.log 2>&1
+          FRAGMENT_PREFLIGHT_EXIT=$?
+          cat fragment-preflight.log
+          if [ "$FRAGMENT_PREFLIGHT_EXIT" -ne 0 ]; then exit 1; fi
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/initial-content.config.ts --workers=1 --output=test-results/initial-content > initial-content-qa.log 2>&1
+          INITIAL_CONTENT_EXIT=$?
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/approved-locale-seo.config.ts --workers=1 --output=test-results/approved-locales > approved-locales-qa.log 2>&1
+          APPROVED_LOCALES_EXIT=$?
+          ROYAL_QA_OUTPUT_DIR=artifacts/royal-artwork-current node scripts/qa-royal-artwork-current.mjs > royal-artwork-current.log 2>&1
+          ROYAL_ARTWORK_EXIT=$?
+          cat initial-content-qa.log approved-locales-qa.log royal-artwork-current.log
+          if [ "$INITIAL_CONTENT_EXIT" -ne 0 ] || [ "$APPROVED_LOCALES_EXIT" -ne 0 ] || [ "$ROYAL_ARTWORK_EXIT" -ne 0 ]; then exit 1; fi
           node scripts/qa-navigation-accessibility.mjs > navigation-accessibility.log 2>&1
           NAVIGATION_EXIT=$?
           NAKSHARIX_REGISTRATION_BROWSER_BASE_URL="$PLAYWRIGHT_BASE_URL" node scripts/qa-registration-continuation-browser.mjs > registration-continuation.log 2>&1
           REGISTRATION_EXIT=$?
-          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts --workers=1 > browser-qa.log 2>&1
-          BROWSER_EXIT=$?
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts --workers=1 --output=test-results/production 2>&1 | tee browser-qa.log
+          BROWSER_EXIT=${PIPESTATUS[0]}
           cat navigation-accessibility.log registration-continuation.log browser-qa.log
           if [ "$NAVIGATION_EXIT" -ne 0 ] || [ "$REGISTRATION_EXIT" -ne 0 ] || [ "$BROWSER_EXIT" -ne 0 ]; then exit 1; fi
+      - name: Preserve initial-content and independent Royal acceptance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: initial-content-and-royal-acceptance-${{ github.sha }}
+          path: |
+            fragment-preflight.log
+            test-results/fragment-preflight
+            initial-content-qa.log
+            initial-content-results.json
+            royal-artwork-current.log
+            artifacts/royal-artwork-current
+            test-results/initial-content
+            approved-locales-qa.log
+            test-results/approved-locales
+            test-results/approved-locales-results.json
+          retention-days: 1
+          if-no-files-found: warn
       - name: Run actual draft-language preview browser acceptance
         if: ${{ !cancelled() && steps.browser_build.outcome == 'success' }}
         env:
@@ -663,7 +745,7 @@ jobs:
             sleep 1
           done
           if [ "$READY" -ne 1 ]; then cat /tmp/naksharix-global-preview-server.log; exit 1; fi
-          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts global-language-preview.spec.ts --workers=1
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts global-language-preview.spec.ts --workers=1 --output=test-results/preview
       - name: Upload browser QA evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -710,5 +792,6 @@ jobs:
             deferred-controls-routes.log
             browser-qa.log
             /tmp/naksharix-browser-server.log
-            test-results
+            test-results/production
+            test-results/preview
           if-no-files-found: warn

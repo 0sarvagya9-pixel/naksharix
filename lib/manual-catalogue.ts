@@ -1,4 +1,5 @@
 import { acceptedConceptAssets } from "@/lib/shop/accepted-concept-assets";
+import { continuationConceptAssets } from "@/lib/shop/continuation-concept-assets";
 import type { Locale } from "@/lib/i18n";
 import { referencePhotoForProduct } from "@/lib/shop/real-photo-seeds";
 import { marketPriceForSeed, formatSeedPrice } from "@/lib/shop/market-price-seeds";
@@ -6,7 +7,7 @@ import { validMerchantListing } from "@/lib/shop/merchant-feed.mjs";
 
 export type CatalogueText = Record<Locale, string>;
 export type ProductStatus = "active" | "inactive";
-export type ProductGalleryImage = { url: string; alt: string; imageRights: "OWNED" | "LICENSED" | "SUPPLIER_AUTHORIZED"; evidenceUrl: string; credit?:string; licenseName?:string; licenseUrl?:string; };
+export type ProductGalleryImage = { url: string; alt: string; imageRights: "OWNED" | "LICENSED" | "SUPPLIER_AUTHORIZED"; evidenceUrl: string; credit?:string; licenseName?:string; licenseUrl?:string; conceptScope?: "closed packaging only"; };
 export type MerchantListing = { confirmed: true; identifiers: "assigned" | "none"; brand?: string; mpn?: string; gtin?: string };
 export type ShopProduct = {
   /** Administrator attests an exact, new, currently orderable physical item. */
@@ -773,16 +774,23 @@ const legacyConceptGalleries:Record<string,string[]>={
 };
 export const shopConceptReferenceImages: Record<string, string[]> = {
   ...legacyConceptGalleries,
+  ...Object.fromEntries(Object.entries(continuationConceptAssets).map(([slug, assets]) => [slug, assets.map(image => image.url)])),
   ...Object.fromEntries(Object.entries(acceptedConceptAssets).map(([slug, assets]) => [slug, assets.map(image => image.url)]))
 };
 
+const conceptScopesByUrl = new Map(Object.values(continuationConceptAssets).flat().map(asset => [asset.url, asset.conceptScope]));
 function conceptPhotos(name: string, urls: string[]): ProductGalleryImage[] {
-  return urls.map((url, index) => ({
+  return urls.map((url, index) => {
+    const conceptScope = conceptScopesByUrl.get(url);
+    return {
     url,
-    alt: "AI-generated " + name + " design reference " + (index + 1) + "; not actual supplier inventory",
+    alt: conceptScope === "closed packaging only"
+      ? "AI-generated closed packaging concept for " + name + "; contents not shown; not actual supplier inventory"
+      : "AI-generated " + name + " design reference " + (index + 1) + "; not actual supplier inventory",
     imageRights: "OWNED",
-    evidenceUrl: ""
-  }));
+    evidenceUrl: "",
+    ...(conceptScope ? { conceptScope } : {})
+  }; });
 }
 
 export function earlierConceptImages(product: ShopProduct): string[] {
@@ -791,7 +799,7 @@ export function earlierConceptImages(product: ShopProduct): string[] {
       !primary || product.imageUrl !== primary || product.imageRights || product.merchantListing) return [];
   return legacyConceptGalleries[product.slug] || [];
 }
-export function hasConceptReferenceImage(product:Pick<ShopProduct,"imageUrl"|"galleryImages">){return [product.imageUrl,...(product.galleryImages||[]).map(photo=>photo.url)].some(url=>url.includes("/shop/concept-reference/"));}
+export function hasConceptReferenceImage(product:Pick<ShopProduct,"imageUrl"|"galleryImages">){return (product.galleryImages||[]).some(photo=>photo.conceptScope==="closed packaging only")||[product.imageUrl,...(product.galleryImages||[]).map(photo=>photo.url)].some(url=>url.includes("/shop/concept-reference/"));}
 export const plannedShopProducts:ShopProduct[]=expansionGroups.flatMap(([category,purpose,items])=>items.map(([en,hi,description])=>{
  const slug="nx-"+en.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const rule=expansionRules[category],date="2026-12-02T00:00:00.000Z";
@@ -828,7 +836,7 @@ export function refreshPlannedReferenceGallery(product:ShopProduct):ShopProduct 
     const matchesPrefix = (gallery: ProductGalleryImage[]) => saved.every((photo, index) => {
       const expected = gallery[index];
       return expected && photo.url === expected.url && photo.alt === expected.alt &&
-        photo.imageRights === expected.imageRights && photo.evidenceUrl === expected.evidenceUrl &&
+        photo.imageRights === expected.imageRights && photo.evidenceUrl === expected.evidenceUrl && photo.conceptScope === expected.conceptScope &&
         !photo.credit && !photo.licenseName && !photo.licenseUrl;
     });
     if (matchesPrefix(references)) {
@@ -988,7 +996,8 @@ function normalizeShopProduct(item: unknown): ShopProduct | null {
           evidenceUrl: safeString(image.evidenceUrl),
           credit: safeString(image.credit) || undefined,
           licenseName: safeString(image.licenseName) || undefined,
-          licenseUrl: safeString(image.licenseUrl) || undefined
+          licenseUrl: safeString(image.licenseUrl) || undefined,
+          ...(image.conceptScope === "closed packaging only" ? { conceptScope: image.conceptScope } : {})
         }))
       : [],
     priceLabel: priceLabel.en ? priceLabel : text("Price on request"),

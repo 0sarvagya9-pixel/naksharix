@@ -3,7 +3,7 @@ import {env} from "@/lib/env";
 import {fail,ok,handleApiError} from "@/lib/api";
 import {sharedRateLimitResponse} from "@/lib/security/rate-limit";
 import {claimPackageItem,completePackageItem,releasePackageItem} from "@/lib/digital-packages/ledger";
-import {renderPackageItem} from "@/lib/digital-packages/render";
+import {renderBoundPackageItem} from "@/lib/digital-packages/render";
 export const runtime="nodejs";
 export const maxDuration=120;
 type Params=Promise<{orderId:string;itemId:string}>;
@@ -18,8 +18,8 @@ export async function POST(_request:Request,{params}:{params:Params}){
  if(claim.kind==="ready")return ok({ready:true});
  if(claim.kind!=="claimed")return fail(claim.kind==="denied"?"Verified package ownership is required.":claim.kind==="busy"?"A package document is already being generated.":"Document needs support review. Do not pay again.",claim.kind==="denied"?403:409);
  try{
-  const bytes=await renderPackageItem(claim.item,claim.createdAt);
-  const saved=await completePackageItem(user.id,orderId,itemId,claim.leaseToken,bytes);
+  const {bytes,receipt}=await renderBoundPackageItem(claim.item,claim.createdAt);
+  const saved=await completePackageItem(user.id,orderId,itemId,claim.leaseToken,bytes,receipt);
   if(!saved){await releasePackageItem(user.id,orderId,itemId,claim.leaseToken).catch(()=>{});return fail("Entitlement or generation state changed. Refresh your package.",409);}
   return ok({ready:true});
  }catch{await releasePackageItem(user.id,orderId,itemId,claim.leaseToken).catch(()=>{});return fail("Document generation needs a retry or support review. No further payment is required.",503);}

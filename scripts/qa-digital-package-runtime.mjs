@@ -30,7 +30,8 @@ Module._resolveFilename=function(name,...args){return oldResolve.call(this,name.
 Module._load=function(name,...args){if(name==="@/lib/auth/jwt")return {getCurrentUser:async()=>fixtureAccount};if(name==="server-only")return {};if(name==="razorpay")return class{constructor(){}};if(name==="@/lib/email/email-service")return {getEmailReadiness:()=>({emailEnabled:true}),sendEmail:async()=>{throw Error("DIRECT_EMAIL_FORBIDDEN_IN_QA");}};return oldLoad.call(this,name,...args);};
 require.extensions[".ts"]=function(module,file){module._compile(ts.transpileModule(fs.readFileSync(file,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,file);};
 const {prisma}=require("@/lib/db"),ledger=require("@/lib/digital-packages/ledger"),{packageDraftSchema,preparePackageItems}=require("@/lib/digital-packages/input"),{packageDefinitions,PACKAGE_TERMS_VERSION}=require("@/lib/digital-packages/catalogue");
-const {renderPackageItem}=require("@/lib/digital-packages/render"),{PDFDocument}=require("pdf-lib");
+const {renderPackageItem,renderBoundPackageItem}=require("@/lib/digital-packages/render"),{PDFDocument}=require("pdf-lib");
+const {verifyPackageRenderReceipt,packageRenderReceipt}=require("@/lib/digital-packages/render-receipt");
 const {readPaidCourse,assessPaidCourse}=require("@/lib/learning/paid-course"),{courseModules}=require("@/lib/learning/paid-course-contract");
 const reminder=require("@/lib/calendar/reminder-ledger"),reference=require("@/lib/calendar/reminder-contract");
 const id=randomUUID().replaceAll("-",""),userIds=[],receiptIds=[];
@@ -38,7 +39,7 @@ const subject=(name,date,time,latitude,longitude,birthPlace)=>({birth:{name,gend
 const subjects=[subject("Synthetic Asha","1992-05-18","08:15",28.6139,77.209,"Delhi, India"),subject("Synthetic Ravi","1991-11-23","17:20",19.076,72.8777,"Mumbai, India"),subject("Synthetic Mira","1985-01-10","10:30",22.7196,75.8577,"Indore, India")];
 const draft=def=>packageDraftSchema.parse({clientIntent:randomUUID(),productKey:def.key,version:"v1",pricePaise:10000,termsVersion:PACKAGE_TERMS_VERSION,accepted:true,language:"en",subjects:subjects.slice(0,def.subjects),names:def.key==="business-name-numerology"?["Fixture Alpha","Fixture Beta"]:[],question:def.subjects?"Synthetic QA reflection.":""});
 const ceremony={date:"2027-02-15",place:"नई दिल्ली",latitude:28.6139,longitude:77.209,timezone:"Asia/Kolkata"};
-const proof=[];let docs=0;
+const proof=[];let docs=0,bindingRejections=0;
 try{
  const user=await prisma.user.create({data:{email:"package-"+id+"@example.invalid",name:"Synthetic Package QA",emailVerified:new Date()}});
  userIds.push(user.id);
@@ -77,11 +78,13 @@ try{
   assert.equal((await prisma.digitalPackageOrder.findUniqueOrThrow({where:{id:order.id}})).documentLocale,code);
   const itemId=order.items[0].id, claim=await ledger.claimPackageItem(user.id,order.id,itemId);
   assert.equal(claim.kind,"claimed");
-  const bytes=await renderPackageItem(claim.item,claim.createdAt);
+  const {bytes,receipt}=await renderBoundPackageItem(claim.item,claim.createdAt);
   const wrong=await PDFDocument.load(bytes);
   wrong.setLanguage(code==="hi"?"en-IN":"hi-IN");
-  await assert.rejects(ledger.completePackageItem(user.id,order.id,itemId,claim.leaseToken,Buffer.from(await wrong.save())),/EDITION_MISMATCH/);
-  assert.equal(await ledger.completePackageItem(user.id,order.id,itemId,claim.leaseToken,bytes),true);
+  const wrongBytes=Buffer.from(await wrong.save());
+  // Deliberately attest a wrong edition in this isolated test to retain the independent edition guard.
+  await assert.rejects(ledger.completePackageItem(user.id,order.id,itemId,claim.leaseToken,wrongBytes,packageRenderReceipt(claim.item,claim.createdAt,wrongBytes)),/EDITION_MISMATCH/);
+  assert.equal(await ledger.completePackageItem(user.id,order.id,itemId,claim.leaseToken,bytes,receipt),true);
   assert.equal((await prisma.digitalPackageItem.findUniqueOrThrow({where:{id:itemId}})).privateInput,null);
   const getFile=()=>download(new Request("http://localhost/download"),{params:Promise.resolve({orderId:order.id,itemId})});
   if(code==="bn"){
@@ -118,12 +121,13 @@ try{
    await prisma.digitalPackageOrder.update({where:{id:order.id},data:{status:"PAID",paymentId:payment.id}});
    const claim=await ledger.claimPackageItem(user.id,order.id,itemId);
    assert.equal(claim.kind,"claimed");
-   const bytes=await renderPackageItem(claim.item,claim.createdAt),pdf=await PDFDocument.load(bytes);
+   const {bytes,receipt}=await renderBoundPackageItem(claim.item,claim.createdAt),pdf=await PDFDocument.load(bytes);
    assert.equal(pdf.catalog.get(require("pdf-lib").PDFName.of("Lang")).decodeText(),tag);
    assert.equal(pdf.getPageCount(),8);
    pdf.setLanguage("en-IN");
-   await assert.rejects(ledger.completePackageItem(user.id,order.id,itemId,claim.leaseToken,Buffer.from(await pdf.save())),/EDITION_MISMATCH/);
-   assert.equal(await ledger.completePackageItem(user.id,order.id,itemId,claim.leaseToken,bytes),true);
+   const wrongBytes=Buffer.from(await pdf.save());
+   await assert.rejects(ledger.completePackageItem(user.id,order.id,itemId,claim.leaseToken,wrongBytes,packageRenderReceipt(claim.item,claim.createdAt,wrongBytes)),/EDITION_MISMATCH/);
+   assert.equal(await ledger.completePackageItem(user.id,order.id,itemId,claim.leaseToken,bytes,receipt),true);
    assert.equal((await prisma.digitalPackageItem.findUniqueOrThrow({where:{id:itemId}})).privateInput,null);
    assert.equal(await ledger.loadPackageItemForDownload(other.id,order.id,itemId),null);
    assert.equal((await ledger.loadPackageItemForDownload(user.id,order.id,itemId)).language,tag);
@@ -183,6 +187,7 @@ try{
   const metadata={digitalPackageId:order.id,digitalPackageKey:def.key,digitalPackageVersion:"v1",digitalPackagePricePaise:10000,digitalPackageTermsVersion:PACKAGE_TERMS_VERSION,gatewayStatus:"captured"};
   const payment=await prisma.payment.create({data:{userId:user.id,provider:"RAZORPAY",purpose:"DIGITAL_PACKAGE",status:"PAID",amount:100,currency:"INR",providerPaymentId:"pay_QA"+id+docs,metadata}});
   await prisma.digitalPackageOrder.update({where:{id:order.id},data:{status:"PAID",paymentId:payment.id}});
+  let previousBound=null;
   for(const item of order.items){
    assert.equal((await ledger.claimPackageItem(other.id,order.id,item.id)).kind,"denied");
    assert.equal(await ledger.loadPackageItemForDownload(user.id,order.id,item.id),null);
@@ -196,10 +201,22 @@ try{
     const previousPdf=await PDFDocument.load(await renderPackageItem(previous,claim.createdAt));
     assert.ok(previousPdf.getPageCount()>1,"historical paid full-birth envelope still renders the name/date report");
    }
-   const bytes=await renderPackageItem(claim.item,claim.createdAt);
+   const {bytes,receipt}=await renderBoundPackageItem(claim.item,claim.createdAt);
    const pdf=await PDFDocument.load(bytes);assert.ok(pdf.getPageCount()>=1);assert.ok(pdf.getTitle());
-   assert.equal(await ledger.completePackageItem(user.id,order.id,item.id,randomUUID(),bytes),false);
-   assert.equal(await ledger.completePackageItem(user.id,order.id,item.id,claim.leaseToken,bytes),true);
+   assert.equal(verifyPackageRenderReceipt(claim.item,claim.createdAt,bytes,receipt),true);
+   assert.equal(verifyPackageRenderReceipt({...claim.item,kind:"different-kind"},claim.createdAt,bytes,receipt),false);
+   assert.equal(verifyPackageRenderReceipt(claim.item,new Date(claim.createdAt.getTime()+1000),bytes,receipt),false);
+   assert.equal(verifyPackageRenderReceipt({...claim.item,privateInput:{changed:true}},claim.createdAt,bytes,receipt),false);
+   assert.equal(await ledger.completePackageItem(user.id,order.id,item.id,randomUUID(),bytes,receipt),false);
+   await assert.rejects(ledger.completePackageItem(user.id,order.id,item.id,claim.leaseToken,bytes,""),/BINDING_MISMATCH/);bindingRejections++;
+   await assert.rejects(ledger.completePackageItem(user.id,order.id,item.id,claim.leaseToken,Buffer.concat([bytes,Buffer.from("\n% altered fixture\n")]),receipt),/BINDING_MISMATCH/);bindingRejections++;
+   if(previousBound){
+    await assert.rejects(ledger.completePackageItem(user.id,order.id,item.id,claim.leaseToken,previousBound.bytes,previousBound.receipt),/BINDING_MISMATCH/);bindingRejections++;
+   }
+   const uncommitted=await prisma.digitalPackageItem.findUniqueOrThrow({where:{id:item.id}});
+   assert.equal(uncommitted.status,"GENERATING");assert.ok(uncommitted.privateInput);assert.equal(uncommitted.pdfBytes,null);
+   assert.equal(await ledger.completePackageItem(user.id,order.id,item.id,claim.leaseToken,bytes,receipt),true);
+   previousBound={bytes,receipt};
    const row=await prisma.digitalPackageItem.findUniqueOrThrow({where:{id:item.id}});
    assert.equal(row.privateInput,null);assert.equal(row.pdfChecksum,createHash("sha256").update(bytes).digest("hex"));assert.equal(row.attempts,1);
    const file=await ledger.loadPackageItemForDownload(user.id,order.id,item.id);
@@ -322,6 +339,8 @@ try{
  assert.equal((await page(first.nextBefore)).status,404);assert.equal((await page("bad/reference")).status,422);
  console.log("DIGITAL_PACKAGE_OWNER_PAGINATION_PASS "+JSON.stringify({orders:32,pages:2,tiedTimestamps:true,wrongOwnerRejected:true}));
  assert.equal(docs,14);
+ assert.equal(bindingRejections,35);
+ console.log("DIGITAL_PACKAGE_DOCUMENT_BINDING_PASS "+JSON.stringify({bindingRejections,actualDocuments:docs,privacyPreserved:true,legacyDownloadsUnchanged:true}));
  console.log("DIGITAL_PACKAGE_DATABASE_RUNTIME_PASS "+JSON.stringify({products:proof.length,documents:docs,courseModules:7,proof,scope:"disposable PostgreSQL and isolated internal renderer; synthetic paid ledger; no actual merchant transaction"}));
 }finally{
  await prisma.auditLog.deleteMany({where:{id:{in:receiptIds}}});

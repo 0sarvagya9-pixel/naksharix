@@ -11,7 +11,7 @@ import { useLanguage } from "@/components/language-provider";
 import { errorClass, isBlank, scrollToFirstError } from "@/lib/form-validation";
 import { publicTarotSpreads } from "@/lib/astrology/tarot-spreads";
 
-import { cardReflection, parseTarotReading, tarotDisplayLocale, tarotLang, tarotNotes, tarotSpanishLabels,
+import { cardReflection, tarotCardAnchor, parseTarotReading, tarotDisplayLocale, tarotLang, tarotNotes, tarotSpanishLabels,
   type TarotCard, type TarotDisplayLocale, type TarotReading } from "@/lib/astrology/tarot-reading";
 
 type ErrorKind = "required" | "limited" | "failed";
@@ -188,7 +188,11 @@ function TarotCardView({ position, card, display, revealed, index }: { position:
       </div>
       <div aria-hidden={!revealed} className="-mt-40 [backface-visibility:hidden] [transform:rotateY(180deg)]">
         <p className="text-xs uppercase tracking-[0.22em] text-[#f2c56b]">{position}</p>
-        <h3 lang={lang} className="mt-6 font-cinzel text-xl font-black text-[#fffaf0]">{entry?.name ?? label("mysticCard")}</h3>
+        <h3 lang={lang} className="mt-6 font-cinzel text-xl font-black text-[#fffaf0]">{
+          revealed && card && entry
+            ? <a href={"#" + tarotCardAnchor(card.name)} className="underline underline-offset-4">{entry.name}</a>
+            : entry?.name ?? label("mysticCard")
+        }</h3>
         {entry && entry.name !== card?.name ? <p lang="en" className="mt-1 text-xs text-white/75">{card?.name}</p> : null}
         <p className="mt-2 text-xs text-[rgba(255,255,255,0.65)]">{card?.reversed ? label("reversed") : label("upright")}</p>
         {entry ? <p lang={lang} className="mt-3 text-sm leading-6 text-[#fffaf0]">{entry.text}</p> : null}
