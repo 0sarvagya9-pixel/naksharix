@@ -14,6 +14,7 @@ import {getPackageDefinition,packagePriceOffers,packagePriceMatches,PACKAGE_TERM
 import {preparePackageItems,type PackageDraft} from "@/lib/digital-packages/input";
 import {reminderServiceReady} from "@/lib/calendar/reminder-readiness";
 import {referenceReminderSalesWindowOpen} from "@/lib/calendar/reminder-contract";
+import {verifyPackageRenderReceipt} from "./render-receipt";
 export const packageOrderSelect={id:true,productKey:true,productVersion:true,documentLocale:true,pricePaise:true,status:true,expiresAt:true,createdAt:true,items:{select:{id:true,kind:true,position:true,status:true,attempts:true,pdfSize:true},orderBy:{position:"asc" as const}}} satisfies Prisma.DigitalPackageOrderSelect;
 export async function packageSchemaReady(){
  try{const [row]=await prisma.$queryRaw<{ready:boolean}[]>`SELECT to_regclass('public."DigitalPackageOrder"') IS NOT NULL AND to_regclass('public."DigitalPackageItem"') IS NOT NULL AND EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='DigitalPackageOrder' AND column_name='documentLocale') AND EXISTS(SELECT 1 FROM pg_enum e JOIN pg_type t ON t.oid=e.enumtypid WHERE t.typname='PaymentPurpose' AND e.enumlabel='DIGITAL_PACKAGE') AS ready`;return row?.ready===true;}catch{return false;}
@@ -118,15 +119,18 @@ async function packagePdfLocale(bytes: Buffer) {
  return businessDocumentLocaleForTag(entry.decodeText());
 }
 
-export async function completePackageItem(userId:string,orderId:string,itemId:string,leaseToken:string,bytes:Buffer){
+export async function completePackageItem(userId:string,orderId:string,itemId:string,leaseToken:string,bytes:Buffer,receipt:string){
  if(bytes.length<100||bytes.length>8*1024*1024||bytes.subarray(0,5).toString("ascii")!=="%PDF-")throw Error("PACKAGE_PDF_INVALID");
  const checksum=createHash("sha256").update(bytes).digest("hex");
  return prisma.$transaction(async tx=>{
   await lockPackage(tx,orderId);
   const order=await tx.digitalPackageOrder.findFirst({where:{id:orderId,userId},include:{payment:true}});
   if(!order||!await hasUnrefundedPackageEntitlement(tx,order,order.payment))return false;
-  const item=await tx.digitalPackageItem.findFirst({where:{id:itemId,orderId},select:{position:true,kind:true}});
+  const item=await tx.digitalPackageItem.findFirst({where:{id:itemId,orderId,status:"GENERATING",leaseToken,leaseUntil:{gt:new Date()}},select:{id:true,position:true,kind:true,privateInput:true}});
   if(!item||getPackageDefinition(order.productKey)?.kinds[item.position]!==item.kind)return false;
+  // Validate before parsing or storing. Another valid PDF is not proof that
+  // the current item, private input and purchase instant produced these bytes.
+  if(!verifyPackageRenderReceipt(item,order.createdAt,bytes,receipt))throw Error("PACKAGE_DOCUMENT_BINDING_MISMATCH");
   if(item.kind==="study-workbook" && await packagePdfLocale(bytes)!==(order.documentLocale??"en"))throw Error("PACKAGE_DOCUMENT_EDITION_MISMATCH");
   if(item.kind==="business-name"&&isBusinessDocumentLocale(order.documentLocale)&&
     await packagePdfLocale(bytes)!==order.documentLocale)throw Error("PACKAGE_DOCUMENT_EDITION_MISMATCH");
