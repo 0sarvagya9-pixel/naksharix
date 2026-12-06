@@ -84,6 +84,8 @@ jobs:
           I18N_EXIT=$?
           node scripts/qa-initial-festival-fragment.mjs >> static-audit.log 2>&1
           FRAGMENT_EXIT=$?
+          node scripts/qa-stage2-sku-photo-qualification.mjs >> static-audit.log 2>&1
+          SKU_PHOTO_EXIT=$?
           node scripts/qa-international-seo.mjs >> static-audit.log 2>&1
           SEO_EXIT=$?
           node scripts/qa-adsense-ownership.mjs >> static-audit.log 2>&1
@@ -101,7 +103,7 @@ jobs:
           node scripts/qa-final-code-closure.mjs >> static-audit.log 2>&1
           FINAL_EXIT=$?
           cat static-audit.log
-          if [ "$FRAGMENT_EXIT" -ne 0 ] || [ "$FREE_OPS_EXIT" -ne 0 ] || [ "$THREE_PHASE_EXIT" -ne 0 ] || [ "$PHASE1_EXIT" -ne 0 ] || [ "$CSRF_EXIT" -ne 0 ] || [ "$I18N_EXIT" -ne 0 ] || [ "$SEO_EXIT" -ne 0 ] || [ "$ADSENSE_EXIT" -ne 0 ] || [ "$ADS_LAUNCH_EXIT" -ne 0 ] || [ "$CONTENT_EXIT" -ne 0 ] || [ "$ORGANIC_SALES_EXIT" -ne 0 ] || [ "$HYGIENE_EXIT" -ne 0 ] || [ "$RELEASE_STATE_EXIT" -ne 0 ] || [ "$FINAL_EXIT" -ne 0 ]; then
+          if [ "$SKU_PHOTO_EXIT" -ne 0 ] || [ "$FRAGMENT_EXIT" -ne 0 ] || [ "$FREE_OPS_EXIT" -ne 0 ] || [ "$THREE_PHASE_EXIT" -ne 0 ] || [ "$PHASE1_EXIT" -ne 0 ] || [ "$CSRF_EXIT" -ne 0 ] || [ "$I18N_EXIT" -ne 0 ] || [ "$SEO_EXIT" -ne 0 ] || [ "$ADSENSE_EXIT" -ne 0 ] || [ "$ADS_LAUNCH_EXIT" -ne 0 ] || [ "$CONTENT_EXIT" -ne 0 ] || [ "$ORGANIC_SALES_EXIT" -ne 0 ] || [ "$HYGIENE_EXIT" -ne 0 ] || [ "$RELEASE_STATE_EXIT" -ne 0 ] || [ "$FINAL_EXIT" -ne 0 ]; then
             exit 1
           fi
       - name: Preserve route loading boundaries and initial content
