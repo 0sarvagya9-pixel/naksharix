@@ -1,7 +1,7 @@
 name: S2-02 legacy Puja evidence safeguards
 on:
   push:
-    branches: [fix/s2-02-legacy-puja-evidence-20261206]
+    branches: [fix/s2-02-legacy-puja-evidence-20261206, fix/s2-02-payment-history-scope-20261206]
   pull_request:
     branches: [development/seo-completion-20261204]
     paths:
@@ -9,6 +9,7 @@ on:
       - lib/puja/customer-notices.ts
       - lib/notifications/fulfilment-updates.ts
       - scripts/qa-fulfilment-locale-email.mjs
+      - scripts/qa-s202-payment-history.mjs
 permissions:
   contents: read
 jobs:
@@ -32,6 +33,7 @@ jobs:
           node scripts/qa-fulfilment-locale-email.mjs | tee evidence-s202/notice.log
           node scripts/qa-admin-fulfilment-contracts.mjs | tee evidence-s202/admin.log
           node scripts/qa-puja-coming-soon.mjs | tee evidence-s202/launch.log
+          node scripts/qa-s202-payment-history.mjs | tee evidence-s202/payment-history.log
           npm run typecheck | tee evidence-s202/typecheck.log
           git rev-parse HEAD > evidence-s202/head.txt
       - uses: actions/upload-artifact@v4

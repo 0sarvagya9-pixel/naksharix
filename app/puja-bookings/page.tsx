@@ -16,14 +16,21 @@ export default async function MyPujas(){
    <p className="mt-5">Please sign in to access your private Puja bookings.</p>
    <Link className="mt-3 inline-block text-[#8c3044] underline" href="/login">Sign in</Link></div>;
  let rows:Awaited<ReturnType<typeof prisma.pujaBookingRequest.findMany>>=[];
- let payments:Awaited<ReturnType<typeof prisma.payment.findMany>>=[];
+ let payments:Pick<Awaited<ReturnType<typeof prisma.payment.findMany>>[number],"status"|"createdAt"|"metadata">[]=[];
+ let paymentHistoryVerified=false;
  let missing=false;
  const release=await getPujaLaunchState();
  const intake=await getPujaRequestState();
  try{
    rows=await prisma.pujaBookingRequest.findMany({where:{userId:user.id},orderBy:{createdAt:"desc"},take:50});
-   payments=await prisma.payment.findMany({where:{userId:user.id,purpose:"PUJA_BOOKING"},
-     orderBy:{createdAt:"desc"},take:100});
+   // Never use an account-wide recent-payment cap for a specific historical booking.
+   // Scope to the displayed request IDs and retain older settlements.
+   payments=rows.length?await prisma.payment.findMany({
+     where:{userId:user.id,purpose:"PUJA_BOOKING",OR:rows.map(row=>({metadata:{path:["pujaBookingId"],equals:row.id}}))},
+     select:{status:true,createdAt:true,metadata:true},
+     orderBy:[{createdAt:"desc"},{id:"desc"}]
+   }):[];
+   paymentHistoryVerified=true;
  }
  catch(e){if(e instanceof Prisma.PrismaClientKnownRequestError&&e.code==="P2021")missing=true;else throw e}
  const partnerIds = [...new Set(rows.map(row=>row.partnerId).filter((id):id is string=>Boolean(id)))];
@@ -56,8 +63,10 @@ export default async function MyPujas(){
         const meta=pay.metadata;
         return !!meta&&typeof meta==="object"&&!Array.isArray(meta)&&meta.pujaBookingId===row.id;
       });
-      const payment=bookingPayments[0];
-      const paymentSettled=bookingPayments.some(pay=>["PAID","REFUNDED","ADMIN_BYPASS","FREE"].includes(pay.status));
+      const settledStatuses=["PAID","REFUNDED","ADMIN_BYPASS","FREE"];
+      const paymentSettled=bookingPayments.some(pay=>settledStatuses.includes(pay.status));
+      // A newer failed/pending attempt must not obscure a historical settlement.
+      const payment=bookingPayments.find(pay=>settledStatuses.includes(pay.status))??bookingPayments[0];
       const partner = row.partnerId ? partnersById.get(row.partnerId) : null;
       const validatedPartner = partner ? partnerSupportsTopic(partner,row.topicId) : false;
       const currentOffer = release.offers[row.topicId];
@@ -65,13 +74,15 @@ export default async function MyPujas(){
       const eventPaymentAllowed=!event||(kumbhEventVisible(event)&&!!row.scheduledAt&&kumbhEventScheduleMatches(event,row.scheduledAt)&&row.city===event.city);
       const pendingOld = payment?.status==="PENDING" &&
         Date.now() - new Date(payment.createdAt).getTime() > 86400_000;
-      const canCheckout = !needsCoordinationReview && release.enabled && currentOffer?.pricePaise===row.quotedPricePaise &&
+      const canCheckout = !needsCoordinationReview && release.enabled && paymentHistoryVerified && currentOffer?.pricePaise===row.quotedPricePaise &&
         row.quotedPricePaise === 110000 && row.status === "SCHEDULED" &&
         Boolean(row.scheduledAt && row.scheduledAt.getTime() > Date.now()) && validatedPartner &&
         !paymentSettled && !pendingOld && eventPaymentAllowed;
       return <div className="mt-4 rounded-xl border border-[#e8cbaa] bg-[#fff8ed] p-4">
-        <p className="text-sm font-semibold">Razorpay payment: {payment?.status||"NOT CHARGED"}</p>
-        {!paymentSettled && !canCheckout?<p className="mt-2 text-xs">{pendingOld
+        <p className="text-sm font-semibold">Razorpay payment: {paymentHistoryVerified?(payment?.status||"NOT CHARGED"):"History unavailable — contact support"}</p>
+        {!paymentSettled && !canCheckout?<p className="mt-2 text-xs">{!paymentHistoryVerified
+          ? "Payment history could not be verified. Please contact support before paying again."
+          : pendingOld
           ? "A previous payment attempt needs reconciliation. Please check payment history or contact support; do not pay twice."
           : release.enabled
             ? "Payment unlocks only after a verified Pandit accepts and the future ceremony time is confirmed."
