@@ -1,0 +1,56 @@
+name: S2-17 versioned source freeze and delta acceptance
+on:
+  push:
+    branches: [qa/stage2-source-freeze-20261206]
+    paths: [.github/workflows/stage2-source-freeze-qa.yml]
+permissions:
+  contents: read
+jobs:
+  source-freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify frozen parent and exact reviewed QA-only additions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'ed7658dce844863a40668130129c49b68400dc6d'
+          test "$(git rev-parse HEAD^^{tree})" = '23014fb2c0f46e005df4c5a3ea06ce15208fff9e'
+          git diff --name-only HEAD^ HEAD | sort >/tmp/freeze-delta-files
+          printf '%s\n' 'scripts/verify-stage2-source-freeze.py' 'docs/stage2-source-freeze-20261206.json' '.github/workflows/stage2-source-freeze-qa.yml' | sort | diff - /tmp/freeze-delta-files
+          printf '%s  %s\n' 'ffb74d866ca7254416ffd5605d484faa216e6a0348ab7e236f36a30af392ae66' 'scripts/verify-stage2-source-freeze.py' | sha256sum -c -
+          printf '%s  %s\n' 'f59be868ad1ec317b55dbf5969fdb58ac15d46eea0055c9baaa4eec1079e856b' 'docs/stage2-source-freeze-20261206.json' | sha256sum -c -
+      - name: Reconstruct the accepted authored source corpus
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          mkdir -p evidence-source-freeze
+          node scripts/build-localization-corpus.mjs --out evidence-source-freeze/corpus.json
+      - name: Check exact source files, source units, seeds, Royal bindings and fail-closed source deltas
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/verify-stage2-source-freeze.py verify --corpus evidence-source-freeze/corpus.json --manifest docs/stage2-source-freeze-20261206.json --source-root . --out evidence-source-freeze/verify.json
+          python scripts/verify-stage2-source-freeze.py self-test --corpus evidence-source-freeze/corpus.json --manifest docs/stage2-source-freeze-20261206.json --out evidence-source-freeze/self-test.json
+          python scripts/verify-stage2-source-freeze.py delta --corpus evidence-source-freeze/corpus.json --next-corpus evidence-source-freeze/corpus.json --manifest docs/stage2-source-freeze-20261206.json --out evidence-source-freeze/delta.json
+          cp docs/stage2-source-freeze-20261206.json evidence-source-freeze/source-freeze.json
+          git rev-parse HEAD > evidence-source-freeze/qa-head.txt
+          git rev-parse HEAD^{tree} > evidence-source-freeze/qa-tree.txt
+          (cd evidence-source-freeze && sha256sum corpus.json verify.json self-test.json delta.json source-freeze.json qa-head.txt qa-tree.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage2-exact-source-freeze-evidence
+          path: evidence-source-freeze/
+          retention-days: 7
+          if-no-files-found: error
