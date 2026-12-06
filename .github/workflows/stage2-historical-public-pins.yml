@@ -1,0 +1,34 @@
+name: Export exact historical public source pins
+on:
+  push:
+    branches: [qa/stage2-exact-historical-public-pins-20261206]
+    paths: [.github/workflows/stage2-historical-public-pins.yml]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 05666c4410172b70a476034c2e02d087b565548a
+          persist-credentials: false
+      - name: Verify and export only three public historical files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p stage2-public-pins
+          test "$(git rev-parse HEAD)" = "05666c4410172b70a476034c2e02d087b565548a"
+          printf '%s  %s\n' '3b8747ec7ecd73b52eac67537707449cf1b4b7a217d484c9e1c95674031328c7' '.github/localization/source-completion-20261205-v1.json' | sha256sum -c -
+          cp '.github/localization/source-completion-20261205-v1.json' 'stage2-public-pins/policy.json'
+          printf '%s  %s\n' '65ec3cebcbe5b485840d7264df4cf9cd48c855323b335a12c45f4cc5aada6bed' '.github/localization/stage12-20261205.crt.pem' | sha256sum -c -
+          cp '.github/localization/stage12-20261205.crt.pem' 'stage2-public-pins/recipient-public.crt.pem'
+          printf '%s  %s\n' 'ee59a46518b1843992895f412e6593385ae504f7ef27bb2ec73c3f69543e577f' '.github/workflows/source-completion-20261205-v1.yml' | sha256sum -c -
+          cp '.github/workflows/source-completion-20261205-v1.yml' 'stage2-public-pins/original-workflow.yml'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage2-exact-historical-public-pins
+          path: stage2-public-pins/
+          retention-days: 1
+          if-no-files-found: error
