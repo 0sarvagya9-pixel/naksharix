@@ -228,7 +228,15 @@ try {
     assert.ok(!(await view.text()).includes("QA Astrologer"));
   });
   await check("admin approves profile and public listing includes it", async () => {
-    const res = await post("/api/admin/astrologers/review", { profileId: astroProfileId, action: "APPROVE" }, adminCookie);
+    const pending = await prisma.astrologerProfile.findUniqueOrThrow({ where: { id: astroProfileId } });
+    // New approval contract is bound to the inspected revision and refuses an
+    // unverified professional account. Preserve that gate in the HTTP test.
+    const decision = { profileId: astroProfileId, action: "APPROVE", expectedUpdatedAt: pending.updatedAt.toISOString() };
+    const unverified = await post("/api/admin/astrologers/review", decision, adminCookie);
+    assert.equal(unverified.status, 422, await unverified.text());
+    await prisma.user.update({ where: { id: astroId }, data: { emailVerified: new Date(), emailVerifiedAt: new Date() } });
+    const fresh = await prisma.astrologerProfile.findUniqueOrThrow({ where: { id: astroProfileId } });
+    const res = await post("/api/admin/astrologers/review", { ...decision, expectedUpdatedAt: fresh.updatedAt.toISOString() }, adminCookie);
     const body = await res.json();
     assert.equal(res.status, 200, JSON.stringify(body));
     assert.equal(body.data.profile.status, "APPROVED");
@@ -275,7 +283,7 @@ try {
     const submitted = await post(credentials, evidence, astroCookie);
     assert.equal(submitted.status, 200, await submitted.text());
     const stored = await prisma.astrologerProfile.findUniqueOrThrow({
-      where: { id: astroProfileId }, select: { certificates: true }
+      where: { id: astroProfileId }, select: { certificates: true, updatedAt: true }
     });
     assert.equal(stored.certificates.reviewStatus, "PENDING");
     const selfReview = await post(reviewApi, {
@@ -285,7 +293,7 @@ try {
     assert.equal(selfReview.status, 404);
     const staffReview = await post(reviewApi, {
       profileId: astroProfileId, decision: "DOCUMENTS_REVIEWED",
-      note: "Reviewed public credential evidence manually in disposable CI fixture."
+      note: "Reviewed public credential evidence manually in disposable CI fixture.", expectedUpdatedAt: stored.updatedAt.toISOString()
     }, adminCookie);
     assert.equal(staffReview.status, 200, await staffReview.text());
     const publicAfter = await req("/astrologers/" + astroProfileId);

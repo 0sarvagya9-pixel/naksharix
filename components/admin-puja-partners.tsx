@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef, useCallback, type FormEvent } from "react";
 import { secureFetch } from "@/lib/security/csrf";
 import { Button } from "@/components/ui/button";
+import { ProviderCredentialDocument } from "@/components/provider-credential-document";
 import { Input } from "@/components/ui/input";
 import { allPujaTopics, findKumbhEvent, kumbhEventVisible } from "@/lib/puja/service-catalogue";
 
@@ -125,6 +126,7 @@ export function AdminPujaPartners() {
             {safeEvidenceLink(partner.evidenceUrl) ? <a target="_blank" rel="noopener noreferrer"
               href={safeEvidenceLink(partner.evidenceUrl)!} className="text-[#FFD700] underline">{copy.viewEvidence}</a> :
               <p className="text-xs naksh-muted-text">{copy.noEvidence}</p>}
+            <ProviderCredentialDocument kind="pandit" id={partner.id}/>
             <div className="flex flex-wrap gap-2">
               <Button type="button" size="sm" variant="outline" disabled={busy||!ready||!partner.updatedAt}
                 onClick={()=>editPartner(partner)}>{copy.editPartner}</Button>
