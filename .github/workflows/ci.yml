@@ -82,6 +82,8 @@ jobs:
           FREE_OPS_EXIT=$?
           node scripts/qa-i18n-safety.mjs >> static-audit.log 2>&1
           I18N_EXIT=$?
+          node scripts/qa-initial-festival-fragment.mjs >> static-audit.log 2>&1
+          FRAGMENT_EXIT=$?
           node scripts/qa-international-seo.mjs >> static-audit.log 2>&1
           SEO_EXIT=$?
           node scripts/qa-adsense-ownership.mjs >> static-audit.log 2>&1
@@ -99,7 +101,7 @@ jobs:
           node scripts/qa-final-code-closure.mjs >> static-audit.log 2>&1
           FINAL_EXIT=$?
           cat static-audit.log
-          if [ "$FREE_OPS_EXIT" -ne 0 ] || [ "$THREE_PHASE_EXIT" -ne 0 ] || [ "$PHASE1_EXIT" -ne 0 ] || [ "$CSRF_EXIT" -ne 0 ] || [ "$I18N_EXIT" -ne 0 ] || [ "$SEO_EXIT" -ne 0 ] || [ "$ADSENSE_EXIT" -ne 0 ] || [ "$ADS_LAUNCH_EXIT" -ne 0 ] || [ "$CONTENT_EXIT" -ne 0 ] || [ "$ORGANIC_SALES_EXIT" -ne 0 ] || [ "$HYGIENE_EXIT" -ne 0 ] || [ "$RELEASE_STATE_EXIT" -ne 0 ] || [ "$FINAL_EXIT" -ne 0 ]; then
+          if [ "$FRAGMENT_EXIT" -ne 0 ] || [ "$FREE_OPS_EXIT" -ne 0 ] || [ "$THREE_PHASE_EXIT" -ne 0 ] || [ "$PHASE1_EXIT" -ne 0 ] || [ "$CSRF_EXIT" -ne 0 ] || [ "$I18N_EXIT" -ne 0 ] || [ "$SEO_EXIT" -ne 0 ] || [ "$ADSENSE_EXIT" -ne 0 ] || [ "$ADS_LAUNCH_EXIT" -ne 0 ] || [ "$CONTENT_EXIT" -ne 0 ] || [ "$ORGANIC_SALES_EXIT" -ne 0 ] || [ "$HYGIENE_EXIT" -ne 0 ] || [ "$RELEASE_STATE_EXIT" -ne 0 ] || [ "$FINAL_EXIT" -ne 0 ]; then
             exit 1
           fi
       - name: Preserve route loading boundaries and initial content
@@ -679,6 +681,12 @@ jobs:
             cat /tmp/naksharix-browser-server.log > browser-qa.log
             exit 1
           fi
+          # Fail fast on the previously intermittent fragment lifecycle before
+          # spending a full release run; this is additional, not a replacement.
+          node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts search-and-annual.spec.ts --grep 'festival (date link|fragment survives)' --workers=1 --repeat-each=3 --output=test-results/fragment-preflight > fragment-preflight.log 2>&1
+          FRAGMENT_PREFLIGHT_EXIT=$?
+          cat fragment-preflight.log
+          if [ "$FRAGMENT_PREFLIGHT_EXIT" -ne 0 ]; then exit 1; fi
           node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/initial-content.config.ts --workers=1 --output=test-results/initial-content > initial-content-qa.log 2>&1
           INITIAL_CONTENT_EXIT=$?
           node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/approved-locale-seo.config.ts --workers=1 --output=test-results/approved-locales > approved-locales-qa.log 2>&1
@@ -701,6 +709,8 @@ jobs:
         with:
           name: initial-content-and-royal-acceptance-${{ github.sha }}
           path: |
+            fragment-preflight.log
+            test-results/fragment-preflight
             initial-content-qa.log
             initial-content-results.json
             royal-artwork-current.log

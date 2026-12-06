@@ -77,11 +77,62 @@ test("a festival date link opens its month and focuses the observance", async ({
   await expect(heading).toBeInViewport();
   await expect(heading.locator("xpath=ancestor::details[1]")).toHaveAttribute("open", "");
   // Force a full document entry to the same selected fragment.
-  await page.goto("/festival-calendar");
+  await page.goto("/about");
   await page.goto("/festival-calendar#" + id);
   await expect(heading).toBeFocused();
   await expect(heading).toBeInViewport();
 });
+
+// Exercise the exact pre-hydration race, not a relaxed focus assertion.
+for (const route of ["/festival-calendar", "/hi/festival-calendar"]) {
+  test(`festival fragment survives initial router URL replacement: ${route}`, async ({ page }) => {
+    // Native fragment reveal may focus a heading while React is still blocked.
+    // Observe the actual component effect, not just the browser's focus state.
+    await page.addInitScript(() => {
+      window.addEventListener("naksharix:festival-fragment-hydrated", () => {
+        (window as Window & { __nxFestivalHydrated?: boolean }).__nxFestivalHydrated = true;
+      });
+    });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    let release!: () => void;
+    const held = new Promise<void>(resolve => { release = resolve; });
+    let heldScripts = 0;
+    await page.route(/\/_next\/static\/chunks\/.*\.js(?:\?.*)?$/, async request => {
+      heldScripts++;
+      await held;
+      await request.continue();
+    });
+    try {
+      await page.goto(route, { waitUntil: "commit" });
+      const hidden = page.locator("details:not([open]) h3[id^=observance-]").first();
+      await hidden.waitFor({ state: "attached" });
+      await expect.poll(() => heldScripts).toBeGreaterThan(0);
+      const id = await hidden.getAttribute("id");
+      expect(id).toBeTruthy();
+      await page.evaluate(id => { window.location.hash = id!; }, id);
+      await expect.poll(() => page.evaluate(() => location.hash)).toBe("#" + id);
+      // Exercise the real same-document popstate order as well as the initial
+      // App Router URL replacement while the JS chunks remain withheld.
+      const result = await page.evaluate(() => {
+        window.dispatchEvent(new PopStateEvent("popstate", { state: history.state }));
+        history.replaceState({ ...history.state, __NA: true }, "", location.pathname + location.search);
+        return location.hash;
+      });
+      expect(result).toBe("#" + id);
+      release();
+      await expect.poll(() => page.evaluate(() =>
+        (window as Window & { __nxFestivalHydrated?: boolean }).__nxFestivalHydrated === true
+      ), { timeout: 15000 }).toBe(true);
+      const heading = page.locator("#" + id);
+      await expect(heading).toBeFocused();
+      await expect(heading).toBeInViewport();
+      await expect(heading.locator("xpath=ancestor::details[1]")).toHaveAttribute("open", "");
+      // Once hydration has completed, clearing a fragment is not intercepted.
+      await page.evaluate(() => history.replaceState(history.state, "", location.pathname + location.search));
+      await expect.poll(() => page.evaluate(() => location.hash)).toBe("");
+    } finally { release(); }
+  });
+}
 
 test("named Yoga and Guna factors open the same explanation shown in search", async ({ page }) => {
   for (const [heading, path] of [["Bhadra Yoga", "/free-calculators/yoga-calculator"], ["Tara in Guna Milan", "/kundli-matching"]]) {

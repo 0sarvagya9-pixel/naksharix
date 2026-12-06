@@ -66,6 +66,8 @@ export function RevealDetailsFragment({ idPrefix }: { idPrefix: string }) {
     window.addEventListener("hashchange", reveal);
     window.addEventListener("pointerdown", cancel, true);
     window.addEventListener("keydown", cancel, true);
+    // The parser bootstrap can stop once this route has attached its listener.
+    if (idPrefix === "observance-") window.dispatchEvent(new Event("naksharix:festival-fragment-hydrated"));
     reveal();
     return () => {
       cancel();
