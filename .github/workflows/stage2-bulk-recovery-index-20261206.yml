@@ -1,0 +1,51 @@
+name: Stage 2 bulk run complete recovery index
+on:
+  push:
+    branches: [qa/stage2-bulk-recovery-index-20261206]
+    paths: [.github/workflows/stage2-bulk-recovery-index-20261206.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  enumerate-verified-shards:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0913f579c85d0ada91d6b059894b269237939256
+          persist-credentials: false
+      - name: Enumerate exact existing workflow jobs without starting inference
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, urllib.request, hashlib
+          from pathlib import Path
+          repo = '0sarvagya9-pixel/naksharix'
+          run = 47666090736
+          head = '0913f579c85d0ada91d6b059894b269237939256'
+          raw = Path('.github/localization/stage2-bulk-residual-20261206-v1.json').read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == 'd967de4ec876e321fdda7671ba8214d4fa6e3548a866bd256d9a9701b6d95421'
+          policy = json.loads(raw)
+          expected = {'prepare'} | {'completion-' + name for name in policy['grantMasks']}
+          assert len(expected) == 137
+          def get(path):
+              req = urllib.request.Request('https://api.github.com/repos/' + repo + path, headers={'Authorization':'Bearer ' + os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with urllib.request.urlopen(req, timeout=30) as r: return json.load(r)
+          run_row = get('/actions/runs/' + str(run))
+          assert run_row['head_sha'] == head and run_row['head_branch'] == 'work/stage2-bulk-residual-20261206-v1' and run_row['run_attempt'] == 1
+          rows = []
+          for page in range(1,4):
+              response = get('/actions/runs/' + str(run) + '/jobs?filter=latest&per_page=100&page=' + str(page))
+              assert response['total_count'] == 137
+              rows.extend(response['jobs'])
+              if len(rows) == 137: break
+          assert len(rows)==137 and len({r['id'] for r in rows})==137 and {r['name'] for r in rows}==expected
+          assert all(r['run_id']==run and r['head_sha']==head for r in rows)
+          result = {'runId':run,'head':head,'runStatus':run_row['status'],'runConclusion':run_row['conclusion'],'jobs':[{'id':r['id'],'phase':r['name'],'status':r['status'],'conclusion':r['conclusion']} for r in sorted(rows,key=lambda r:r['name'])]}
+          print('STAGE2_BULK_VERIFIED_JOB_INDEX '+json.dumps(result,separators=(',',':')),flush=True)
+          PY
