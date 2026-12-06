@@ -48,6 +48,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = "e445946f7702302cf7545c92d10ed3b7d207ae83"
           test "$(git rev-parse HEAD:app/approved-gallery-inner.css)" = "13d2834b6002872df189f508fcb3239a8c584952"
           test "$(git rev-parse HEAD:tests/e2e/readable-surfaces.spec.ts)" = "4451afb83e5c37b4f3a90e9d8b3ce72f7b9f1b58"
