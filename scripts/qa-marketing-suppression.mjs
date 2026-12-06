@@ -35,7 +35,26 @@ assert.deepEqual(reconcileMarketingConsent([row("a")],{...captured,count:2,conta
 assert.equal(reconcileMarketingConsent([],{...captured,count:1,contacts:[contact("a")]}).providerOnlyAddresses,1);
 assert.throws(()=>reconcileMarketingConsent([],{...captured,count:55}));
 assert.throws(()=>reconcileMarketingConsent([],{...captured,capturedAt:"bad"}));
-console.log("PASS 18 offline marketing consent and suppression scenarios; aggregate output only.");
+const only = reconcileMarketingConsent([], {...captured,count:7,contacts:[
+  contact("provider-listed"), contact("provider-unsubscribed",{listUnsubscribed:[27]}),
+  contact("provider-blacklisted",{emailBlacklisted:true}), contact("provider-unknown",{listUnsubscribed:undefined}),
+  contact("provider-dupe"), contact("provider-dupe"), {email:"not-an-address"}
+]});
+assert.deepEqual(only.providerOnlyStates,{listed:1,suppressed:2,unknown:1,duplicate:1});
+assert.equal(only.providerOnlyAddresses,5);
+assert.equal(only.providerOnlySuppressionReview,3);
+assert.equal(only.invalidProviderRows,1);
+assert.equal(only.unresolvedProviderReview,4);
+assert.equal(only.providerStateUnknownRows,2);
+assert.equal(only.sendAuthorized,false);
+assert.ok(!JSON.stringify(only).includes("@"));
+const mixed = reconcileMarketingConsent([row("withdrawn",{revokedAt:earlier})],{...captured,count:2,contacts:[contact("withdrawn"),contact("provider-only")]});
+assert.equal(mixed.providerSuppressionReview,1);
+assert.equal(mixed.providerOnlySuppressionReview,1);
+assert.equal(mixed.unresolvedProviderReview,2);
+assert.deepEqual(mixed.matchedBySelectedInterest,{});
+assert.equal(mixed.sendAuthorized,false);
+console.log("PASS 20 offline marketing consent and suppression scenarios; provider-only contacts, duplicates, invalid addresses and unknown states accounted for; aggregate output only.");
 
 if (process.argv.includes("--database")) {
   const url=new URL(process.env.DATABASE_URL??"");
