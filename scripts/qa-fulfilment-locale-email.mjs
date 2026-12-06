@@ -3,11 +3,11 @@ import {readFileSync,existsSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import path from 'node:path';
 const require=createRequire(import.meta.url),ts=require('typescript'),root=process.cwd(),cache=new Map();
-let locale='en',recipient='synthetic@example.invalid',provider='accepted',lookupFails=false,bookingFails=false,mail=[],userLookups=[],bookingLookups=[],push=[];
+let locale='en',recipient='synthetic@example.invalid',provider='accepted',lookupFails=false,bookingFails=false,bookingPartner='synthetic-pandit',bookingSchedule=new Date('2026-11-26T23:30:00Z'),bookingMissing=false,mail=[],userLookups=[],bookingLookups=[],push=[];
 const when=new Date('2026-11-26T23:30:00Z'),env={NEXT_PUBLIC_APP_URL:'https://www.naksharix.com',WEB_PUSH_ENABLED:'false'};
 const expectedUser='synthetic-customer',reference='synthetic-record';
-function reset(){recipient='synthetic@example.invalid';provider='accepted';lookupFails=false;bookingFails=false;mail=[];userLookups=[];bookingLookups=[];push=[];env.WEB_PUSH_ENABLED='false';}
-const prisma={user:{findUnique:async query=>{userLookups.push(query);assert.equal(query.where.id,expectedUser);assert.deepEqual(query.select,{email:true,locale:true});if(lookupFails)throw Error('Synthetic unavailable lookup');return {email:recipient,locale};}},pujaBookingRequest:{findFirst:async query=>{bookingLookups.push(query);assert.equal(query.where.id,reference);assert.equal(query.where.userId,expectedUser);if(bookingFails)throw Error('Synthetic unavailable schedule');return query.select.scheduledAt?{scheduledAt:when,topicId:'synthetic-topic'}:{id:reference};}},shopOrder:{findFirst:async query=>{assert.equal(query.where.id,reference);assert.equal(query.where.userId,expectedUser);return {id:reference};}}};
+function reset(){recipient='synthetic@example.invalid';provider='accepted';lookupFails=false;bookingFails=false;bookingPartner='synthetic-pandit';bookingSchedule=when;bookingMissing=false;mail=[];userLookups=[];bookingLookups=[];push=[];env.WEB_PUSH_ENABLED='false';}
+const prisma={user:{findUnique:async query=>{userLookups.push(query);assert.equal(query.where.id,expectedUser);assert.deepEqual(query.select,{email:true,locale:true});if(lookupFails)throw Error('Synthetic unavailable lookup');return {email:recipient,locale};}},pujaBookingRequest:{findFirst:async query=>{bookingLookups.push(query);assert.equal(query.where.id,reference);assert.equal(query.where.userId,expectedUser);if(bookingFails)throw Error('Synthetic unavailable schedule');assert.ok(query.where.status);if(bookingMissing)return null;return {id:reference,scheduledAt:bookingSchedule,partnerId:bookingPartner};}},shopOrder:{findFirst:async query=>{assert.equal(query.where.id,reference);assert.equal(query.where.userId,expectedUser);return {id:reference};}}};
 const overrides={'server-only':{},'@/lib/db':{prisma},'@/lib/env':{env},'@/lib/email/email-service':{sendEmail:async input=>{mail.push(input);if(provider==='throw')throw Error('Synthetic provider exception');return provider==='accepted'?{sent:true}:provider==='unavailable'?{sent:false,missing:['synthetic-configuration']}:{sent:false,missing:[]};}},'@/lib/monitoring/logger':{logger:{info(){},warn(){}}},'@/lib/notifications/web-push':{notifyAccountUpdate:async input=>{push.push(input);}}};
 function resolve(name,file){const base=name.startsWith('@/')?path.join(root,name.slice(2)):path.resolve(path.dirname(file),name);const found=['','.ts','.tsx','.js'].map(ext=>base+ext).find(existsSync);if(!found)throw Error('Cannot resolve '+name);return found;}
 function load(file){if(cache.has(file))return cache.get(file).exports;const loaded={exports:{}};cache.set(file,loaded);const local=name=>Object.hasOwn(overrides,name)?overrides[name]:name.startsWith('@/')||name.startsWith('.')?load(resolve(name,file)):require(name);const code=ts.transpileModule(readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;new Function('require','module','exports',code)(local,loaded,loaded.exports);return loaded.exports;}
@@ -30,5 +30,22 @@ for(const kind of ['shop','puja']){
  reset();assert.equal(actual.isNotifiableFulfilmentStatus(kind,'UNKNOWN'),false);assert.deepEqual(await actual.notifyCustomerOfFulfilmentChange(input(kind,'UNKNOWN')),{outcome:'not_needed'});assert.equal(mail.length,0);assert.equal(userLookups.length,0);cases++;
  reset();env.WEB_PUSH_ENABLED='true';await actual.notifyCustomerOfFulfilmentChange(input(kind,'CONFIRMED'));assert.deepEqual(push,[{userId:expectedUser,kind,reference,status:'CONFIRMED'}]);cases++;
 }
-reset();bookingFails=true;locale='hi';assert.deepEqual(await actual.notifyCustomerOfFulfilmentChange(input('puja','SCHEDULED')),{outcome:'provider_accepted'});assert.ok(!mail[0].text.includes('पूजा की दर्ज तारीख और समय'));assert.ok(mail[0].text.includes('भुगतान से पहले'));cases++;
+reset();bookingFails=true;locale='hi';assert.deepEqual(await actual.notifyCustomerOfFulfilmentChange(input('puja','SCHEDULED')),{outcome:'unavailable'});assert.equal(mail.length,0);assert.equal(push.length,0);cases++;
+for(const status of ['CONFIRMED','SCHEDULED','IN_PROGRESS','COMPLETED']){
+ reset();bookingPartner=null;env.WEB_PUSH_ENABLED='true';assert.deepEqual(await actual.notifyCustomerOfFulfilmentChange(input('puja',status)),{outcome:'unavailable'});assert.equal(mail.length,0);assert.equal(push.length,0);assert.equal(userLookups.length,0);cases++;
+}
+for(const status of ['SCHEDULED','IN_PROGRESS','COMPLETED']){
+ reset();bookingSchedule=null;assert.deepEqual(await actual.notifyCustomerOfFulfilmentChange(input('puja',status)),{outcome:'unavailable'});assert.equal(mail.length,0);cases++;
+}
+reset();bookingMissing=true;env.WEB_PUSH_ENABLED='true';assert.deepEqual(await actual.notifyCustomerOfFulfilmentChange(input('puja','CONFIRMED')),{outcome:'unavailable'});assert.equal(mail.length,0);assert.equal(push.length,0);cases++;
+reset();bookingSchedule=null;assert.deepEqual(await actual.notifyCustomerOfFulfilmentChange(input('puja','CONFIRMED')),{outcome:'provider_accepted'});assert.equal(mail.length,1);cases++;
+const notices=load(path.join(root,'lib/puja/customer-notices.ts'));
+for(const status of ['REQUESTED','CANCELED','REJECTED']){assert.equal(notices.missingPujaCoordinationEvidence({status,partnerId:null,scheduledAt:null}),false);cases++;}
+assert.equal(notices.missingPujaCoordinationEvidence({status:'CONFIRMED',partnerId:'synthetic-pandit',scheduledAt:null}),false);cases++;
+assert.equal(notices.missingPujaCoordinationEvidence({status:'COMPLETED',partnerId:'synthetic-pandit',scheduledAt:new Date('invalid')}),true);cases++;
+for(const lang of ['en','hi','hinglish']){assert.ok(notices.PUJA_COORDINATION_REVIEW_NOTICE[lang].length>40);cases++;}
+const customer=readFileSync(path.join(root,'app/puja-bookings/page.tsx'),'utf8');
+assert.ok(customer.includes('needsCoordinationReview?PUJA_COORDINATION_REVIEW_NOTICE:pujaStatusNotice(row.status)'));
+assert.ok(customer.includes('const canCheckout = !needsCoordinationReview'));
+assert.ok(customer.includes('!needsCoordinationReview&&row.status==="COMPLETED"'));cases++;
 console.log('FULFILMENT_SAVED_LOCALE_EMAIL_PASS '+JSON.stringify({cases,locales:3,knownStatuses:11,scope:'actual fulfilment notification worker, saved-user locale selector, status templates and fixed private account links; intercepted database and email/push transports; no genuine message, inbox proof or native-language approval'}));

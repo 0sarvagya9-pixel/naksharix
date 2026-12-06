@@ -37,3 +37,17 @@ export type PujaStatus = keyof typeof PUJA_STATUS_NOTICES;
 export function pujaStatusNotice(status: string) {
   return PUJA_STATUS_NOTICES[status as PujaStatus] ?? null;
 }
+
+/** Stored historical status is not independent evidence of service. Do not
+ * rewrite historical payments or service rows merely to normalize display.
+ */
+export function missingPujaCoordinationEvidence(row:{status:string;partnerId:string|null;scheduledAt:Date|null}):boolean {
+  if (!["CONFIRMED","SCHEDULED","IN_PROGRESS","COMPLETED"].includes(row.status)) return false;
+  if (!row.partnerId?.trim()) return true;
+  return row.status!=="CONFIRMED" && (!row.scheduledAt || !Number.isFinite(row.scheduledAt.getTime()));
+}
+export const PUJA_COORDINATION_REVIEW_NOTICE = {
+  en:"Our team needs to review the coordination evidence for this request. A stored status or payment does not confirm that a ceremony was scheduled or completed. Please contact support and do not pay again.",
+  hi:"टीम को इस पूजा अनुरोध के समन्वय प्रमाण की समीक्षा करनी है। दर्ज स्थिति या भुगतान से पूजा का समय तय होना या पूजा पूरी होना सिद्ध नहीं होता। सहायता से संपर्क करें और दोबारा भुगतान न करें।",
+  hinglish:"Team ko is Puja request ke coordination evidence ki review karni hai. Stored status ya payment se Puja schedule ya complete hona confirm nahi hota. Support se contact karein aur dobara payment na karein."
+} as const;
