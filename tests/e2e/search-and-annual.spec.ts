@@ -76,7 +76,8 @@ test("a festival date link opens its month and focuses the observance", async ({
   await expect(heading).toBeFocused();
   await expect(heading).toBeInViewport();
   await expect(heading.locator("xpath=ancestor::details[1]")).toHaveAttribute("open", "");
-  // Direct entry must also reveal and focus the fragment; no manual click.
+  // Force a full document entry to the same selected fragment.
+  await page.goto("/festival-calendar");
   await page.goto("/festival-calendar#" + id);
   await expect(heading).toBeFocused();
   await expect(heading).toBeInViewport();
@@ -93,6 +94,7 @@ test("named Yoga and Guna factors open the same explanation shown in search", as
     const target = page.locator(`[id="${href!.split("#")[1]}"]`);
     await expect(target.getByRole("heading", { name: heading, exact: true })).toBeVisible();
     await expect(target).toBeInViewport();
+    await expect(target).toBeFocused();
     await expect(target).toContainText(heading === "Bhadra Yoga" ? "not a measurement of intelligence" : "combined maximum of 3");
   }
 });
