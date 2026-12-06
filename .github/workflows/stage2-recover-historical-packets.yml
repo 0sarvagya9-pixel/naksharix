@@ -1,0 +1,31 @@
+name: Recover prior Stage 2 encrypted log checkpoints
+on:
+  push:
+    branches: [qa/stage2-recover-47493902566]
+    paths: [.github/workflows/stage2-recover-historical-packets.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Retrieve existing encrypted packets without inference
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python scripts/recover-stage2-historical-packets.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-stage2-encrypted-recovery-47493902566
+          path: stage2-recovery/
+          retention-days: 1
+          if-no-files-found: error
