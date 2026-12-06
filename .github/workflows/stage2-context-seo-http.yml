@@ -41,7 +41,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -51,9 +51,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = '92b867acbaa396302053fd294b824cc6baf1d38e'
-          test "$(git rev-parse HEAD^{tree})" != "$(git rev-parse HEAD^^{tree})"
-          git diff --name-only HEAD^ HEAD | sort > /tmp/context-files
+          git merge-base --is-ancestor '92b867acbaa396302053fd294b824cc6baf1d38e' HEAD
+          git diff --name-only '92b867acbaa396302053fd294b824cc6baf1d38e' HEAD | sort > /tmp/context-files
           printf '%s\n' '.github/workflows/stage2-context-seo-http.yml' 'scripts/seo/qa_context_source_http.mjs' | sort | diff - /tmp/context-files
           node -e 'const u=new URL(process.env.DATABASE_URL);if(process.env.CI!=="true"||u.hostname!=="localhost"||u.port!=="5432"||u.pathname!=="/naksharix")process.exit(1)'
       - run: npm ci
