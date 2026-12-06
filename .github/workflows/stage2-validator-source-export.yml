@@ -1,0 +1,39 @@
+name: Private localization checkpoint validator source export
+on:
+  push:
+    branches: [qa/stage2-private-localization-source-bundle-20261206]
+    paths: [.github/workflows/stage2-validator-source-export.yml]
+permissions:
+  contents: read
+jobs:
+  source-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3939016b391a1311e4209cebb7a63484fc68d568
+          persist-credentials: false
+      - name: Verify exact public validator bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p validator-source-export
+          git rev-parse HEAD | grep -Fx '3939016b391a1311e4209cebb7a63484fc68d568'
+          printf '%s  %s\n' 'c93f9eef4cfe5dba6ebc0d02adca848800f4dc146bcd39bd62cd54517e320ff4' 'scripts/localization-offline-mt.py' | sha256sum -c -
+          cp --parents 'scripts/localization-offline-mt.py' validator-source-export/
+          printf '%s  %s\n' '22553784ce6639cffa10c5a7e8c8930bc3dfc8b5b8ba15c68c5ec01e2c851fa2' 'scripts/localization_text_quality.py' | sha256sum -c -
+          cp --parents 'scripts/localization_text_quality.py' validator-source-export/
+          printf '%s  %s\n' '650525f17cc61b90b1dab3c4e59c00d99956e8b58fb6a63d8878f168220fce9d' 'scripts/localization-rejected-variants.json' | sha256sum -c -
+          cp --parents 'scripts/localization-rejected-variants.json' validator-source-export/
+          printf '%s  %s\n' 'bbadc4d5c4edd5cf8615f659937bd7df63b42263cd66fa8ab381e4d7b7f88d15' 'scripts/localization-pdf-moon-sign.json' | sha256sum -c -
+          cp --parents 'scripts/localization-pdf-moon-sign.json' validator-source-export/
+          printf '%s  %s\n' '3f5f78b02033688b20731d31a333851cb06307bed7811cf37f49ec96acc14085' 'lib/localization/draft-corpus/quality/hinglish-shared-spellings.json' | sha256sum -c -
+          cp --parents 'lib/localization/draft-corpus/quality/hinglish-shared-spellings.json' validator-source-export/
+          git rev-parse HEAD > validator-source-export/source-head.txt
+          (cd validator-source-export && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage2-exact-public-validator-source
+          path: validator-source-export/
+          retention-days: 1
