@@ -36,8 +36,8 @@ jobs:
           assert sha(raw)=='d967de4ec876e321fdda7671ba8214d4fa6e3548a866bd256d9a9701b6d95421'
           policy=json.loads(raw)
           expected={'prepare'}|{'completion-'+p for p in policy['grantMasks']}
-          previous=set('af-000 am-000 ar-000 as-000 awa-000 az-000 be-000 bg-000 bho-000 bn-000 bo-000 bo-001 brx-000 bs-000 ca-000 ceb-000 ckb-000 co-000 cs-000 cy-000 da-000 de-000 doi-000 dv-000 dz-000 el-000 es-000 et-000 eu-000 fa-000 fi-000 fil-000 fj-000 fo-000 fr-000 ga-000 gbm-000 gl-000 gn-000 gu-000 ha-000 he-000 hne-000 hr-000 ht-000 hu-000 hy-000 id-000 ig-000 is-000 it-000 ja-000 jv-000 ka-000 kha-000 kk-000 km-000 kn-000 ko-000 kok-000 ks-000 ky-000 lb-000 ln-001 lo-000 lt-000 lus-000 lus-001 lv-000 mag-000 mai-000 mg-000 mi-000 mk-000 ml-000 mn-000 mni-000 mr-000 ms-000 mt-000 my-000 nb-000 ne-000 nl-000 nn-000 oc-000 or-000 pa-000 pl-000 pt-000'.split())
-          assert len(previous)==90 and previous<=set(policy['grantMasks'])
+          previous=set('af-000 am-000 ar-000 as-000 awa-000 az-000 be-000 bg-000 bho-000 bn-000 bo-000 bo-001 brx-000 bs-000 ca-000 ceb-000 ckb-000 co-000 cs-000 cy-000 da-000 de-000 doi-000 dv-000 dz-000 el-000 es-000 et-000 eu-000 fa-000 fi-000 fil-000 fj-000 fo-000 fr-000 ga-000 gbm-000 gl-000 gn-000 gu-000 ha-000 he-000 hne-000 hr-000 ht-000 hu-000 hy-000 id-000 ig-000 is-000 it-000 ja-000 jv-000 ka-000 kha-000 kk-000 km-000 kn-000 ko-000 kok-000 ks-000 ky-000 lb-000 ln-000 ln-001 lo-000 lt-000 lus-000 lus-001 lv-000 mag-000 mai-000 mg-000 mi-000 mk-000 ml-000 mn-000 mni-000 mr-000 ms-000 mt-000 my-000 nb-000 ne-000 nl-000 nn-000 oc-000 or-000 pa-000 pl-000 prs-000 ps-000 pt-000 ro-000 ru-000 rw-000 sa-000 sat-000 sd-000 si-000 sk-000 sl-000 sm-000 so-000 sq-000 sr-000 st-000 sv-000 ta-000 te-000'.split())
+          assert len(previous)==110 and previous<=set(policy['grantMasks'])
           # The GitHub job-log endpoint returns a short-lived signed download URL.
           # Do not forward the bearer credential to a different origin.
           from urllib.error import HTTPError
@@ -72,7 +72,7 @@ jobs:
           assert len(jobs)==137 and len({j['id'] for j in jobs})==137 and {j['name'] for j in jobs}==expected
           assert all(j['run_id']==run and j['head_sha']==head for j in jobs)
           targets=sorted((j for j in jobs if j['name'].startswith('completion-') and j['name'][11:] not in previous and j['status']=='completed' and j['conclusion']=='success'),key=lambda j:j['name'])
-          print('COLLECTOR_SNAPSHOT '+json.dumps({'runId':run,'sourceHead':head,'status':meta['status'],'total':136,'previous':90,'eligible':len(targets),'jobs':[{'id':j['id'],'phase':j['name'],'status':j['status'],'conclusion':j['conclusion']} for j in sorted(jobs,key=lambda j:j['name'])]},separators=(',',':')),flush=True)
+          print('COLLECTOR_SNAPSHOT '+json.dumps({'runId':run,'sourceHead':head,'status':meta['status'],'total':136,'previous':110,'eligible':len(targets),'jobs':[{'id':j['id'],'phase':j['name'],'status':j['status'],'conclusion':j['conclusion']} for j in sorted(jobs,key=lambda j:j['name'])]},separators=(',',':')),flush=True)
           def collect(j):
               phase=j['name'][11:]
               try:
