@@ -1,8 +1,10 @@
 name: Stage 2 bounded Indic private draft continuation
 on:
   push:
-    branches: [work/stage2-indic-draft-wave-20261206]
-    paths: ['.github/workflows/stage2-indic-draft-wave.yml']
+    branches:
+      - 'work/stage2-indic-draft-wave-20261206'
+    paths:
+      - '.github/workflows/stage2-indic-draft-wave.yml'
 permissions:
   contents: read
 concurrency:
@@ -10,15 +12,20 @@ concurrency:
   cancel-in-progress: false
 jobs:
   private-drafts:
-    if: github.run_attempt == 1 && github.event.repository.private == false && github.repository == '0sarvagya9-pixel/naksharix'
+    if: github.ref_name == 'work/stage2-indic-draft-wave-20261206' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 50
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix:
-        locale: [bn, mr, te, ta, gu, kn, ml, pa]
+        locale: ['bn', 'mr', 'te', 'ta', 'gu', 'kn', 'ml', 'pa']
     steps:
+      - name: Confirm the authorized public free-runner boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -c 'import json,os; r=json.load(open(os.environ["GITHUB_EVENT_PATH"]))["repository"]; assert r["full_name"]=="0sarvagya9-pixel/naksharix" and r["private"] is False and os.environ["GITHUB_RUN_ATTEMPT"]=="1"'
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
