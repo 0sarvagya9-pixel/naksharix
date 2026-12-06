@@ -1,0 +1,86 @@
+name: Stage 2 contextual SEO compiled HTTP qualification
+on:
+  push:
+    branches: [qa/stage2-context-seo-http-20261206]
+    paths: [.github/workflows/stage2-context-seo-http.yml]
+permissions:
+  contents: read
+jobs:
+  context-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: naksharix
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/naksharix?schema=public
+      JWT_SECRET: ci-secret-ci-secret-ci-secret-ci-secret
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3011
+      ASTROLOGY_PROVIDER: own_engine
+      AI_ASTROLOGER_ENABLED: "false"
+      AI_REPORT_GENERATOR_ENABLED: "false"
+      ALLOW_AI_DIAGNOSTICS: "false"
+      SUBSCRIPTIONS_ENABLED: "false"
+      EMAIL_PROVIDER: disabled
+      GLOBAL_LANGUAGE_PREVIEW: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify accepted source and isolated QA delta
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '92b867acbaa396302053fd294b824cc6baf1d38e'
+          test "$(git rev-parse HEAD^{tree})" != "$(git rev-parse HEAD^^{tree})"
+          git diff --name-only HEAD^ HEAD | sort > /tmp/context-files
+          printf '%s\n' '.github/workflows/stage2-context-seo-http.yml' 'scripts/seo/qa_context_source_http.mjs' | sort | diff - /tmp/context-files
+          node -e 'const u=new URL(process.env.DATABASE_URL);if(process.env.CI!=="true"||u.hostname!=="localhost"||u.port!=="5432"||u.pathname!=="/naksharix")process.exit(1)'
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npx prisma db push --skip-generate
+      - run: node scripts/qa-align-disposable-feature-schema.mjs
+      - run: node scripts/qa-context-source-search.mjs
+      - run: npm run build
+      - name: Verify all exact contextual queries and real destination content via HTTP
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start -- -p 3011 >/tmp/context-seo-server.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          READY=0
+          for n in {1..60}; do
+            if curl -fsS http://127.0.0.1:3011/api/health >/dev/null; then READY=1; break; fi
+            if ! kill -0 "$PID" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [ "$READY" -ne 1 ]; then cat /tmp/context-seo-server.log; exit 1; fi
+          node scripts/seo/qa_context_source_http.mjs http://127.0.0.1:3011 context-seo-http.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-context-seo-http-evidence
+          path: context-seo-http.json
+          retention-days: 7
+          if-no-files-found: warn
