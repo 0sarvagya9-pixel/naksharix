@@ -1,0 +1,41 @@
+name: S2-08 exact all-report method and personalization acceptance
+on:
+  push:
+    branches: [qa/stage2-all-report-method-binding-20261206]
+    paths: [.github/workflows/stage2-report-method-binding.yml]
+permissions:
+  contents: read
+jobs:
+  report-method:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Preserve exact reviewed application and only add QA
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'aa31c095f4c6fafcc44af81625df3371207ed15c'
+          test "$(git rev-parse HEAD^^{tree})" = 'bf2782d0635422e5b3b95cc6ca6f20a359e8c8f9'
+          git diff --name-only HEAD^ HEAD | sort >/tmp/s2-method-files
+          printf '%s\n' 'scripts/qa-stage2-all-report-method-binding.mjs' '.github/workflows/stage2-report-method-binding.yml' | sort | diff - /tmp/s2-method-files
+      - run: npm ci
+      - name: Exercise all 135 actual report assembler outputs and binding refusals
+        shell: bash
+        run: |
+          set -euo pipefail
+          S2_REPORT_METHOD_EVIDENCE=report-method-evidence.json node scripts/qa-stage2-all-report-method-binding.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-all-report-method-evidence
+          path: report-method-evidence.json
+          retention-days: 7
+          if-no-files-found: error
