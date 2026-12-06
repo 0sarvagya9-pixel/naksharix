@@ -107,7 +107,8 @@ for(const [index,profile] of profiles.entries())for(const language of ["en","hi"
       equal(data.utcBirthInstant,independentUtc,"Independent civil-to-UTC arithmetic");
       equal(data.latitude,birth.latitude,"Latitude retained");
       equal(data.longitude,birth.longitude,"Longitude retained");
-      equal(data.utcOffsetAtBirth,birth.timezone,"Birth offset retained");
+      equal(data.utcOffsetAtBirth,String(birth.timezone),"Exact serialized offset");
+      equal(Number(data.utcOffsetAtBirth),birth.timezone,"Numerical birth offset retained");
       equal(data.ayanamsa,"Lahiri","Declared frame");
       equal(data.houseSystem,"Whole sign","Declared houses");
       for(const field of ["ascendant","moonSign","sunSign","nakshatra"]){ok(typeof data[field]==="string"&&data[field].length>0,"Calculated birth fact "+field);}

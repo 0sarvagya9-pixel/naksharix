@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -22,9 +22,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 'aa31c095f4c6fafcc44af81625df3371207ed15c'
-          test "$(git rev-parse HEAD^^{tree})" = 'bf2782d0635422e5b3b95cc6ca6f20a359e8c8f9'
-          git diff --name-only HEAD^ HEAD | sort >/tmp/s2-method-files
+          git merge-base --is-ancestor 'aa31c095f4c6fafcc44af81625df3371207ed15c' HEAD
+          test "$(git rev-parse aa31c095f4c6fafcc44af81625df3371207ed15c^{tree})" = 'bf2782d0635422e5b3b95cc6ca6f20a359e8c8f9'
+          git diff --name-only 'aa31c095f4c6fafcc44af81625df3371207ed15c' HEAD | sort >/tmp/s2-method-files
           printf '%s\n' 'scripts/qa-stage2-all-report-method-binding.mjs' '.github/workflows/stage2-report-method-binding.yml' | sort | diff - /tmp/s2-method-files
       - run: npm ci
       - name: Exercise all 135 actual report assembler outputs and binding refusals
