@@ -64,7 +64,7 @@ assert.ok(myShop.includes('order.status==="DELIVERED"') &&
   myPuja.includes("Pandit confirmation pending") &&
   myPuja.includes("pujaStatusNotice(row.status)") &&
   myPuja.includes('timeZone:"Asia/Kolkata"') &&
-  myPuja.includes("const canCheckout = release.enabled"),
+  myPuja.includes("const canCheckout = !needsCoordinationReview && release.enabled"),
   "Customer tracking must disclose unassigned Pandit, bilingual status, IST and conditional paid checkout");
 assert.ok(reportDeliver.includes('deliveryStatus === "email_sent"') &&
   reportDeliver.includes("Already recorded as sent; no duplicate email attempted") &&

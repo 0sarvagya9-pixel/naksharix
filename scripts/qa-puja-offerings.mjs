@@ -60,7 +60,7 @@ assert.ok(gatewayWebhook.includes('event.event === "refund.processed"')&&
   gatewayWebhook.includes("verifyRazorpayWebhookSignature")&&
   sharedRefund.includes('original.purpose === "PUJA_BOOKING"')&&
   sharedRefund.includes('status: "REFUNDED"'),"PUJA_REFUND_WEBHOOK_GUARD_MISSING");
-assert.ok(bookingPage.includes("const canCheckout = release.enabled") &&
+assert.ok(bookingPage.includes("const canCheckout = !needsCoordinationReview && release.enabled") &&
   bookingPage.includes('row.status === "SCHEDULED"') &&
   bookingPage.includes("const validatedPartner = partner ? partnerSupportsTopic(partner,row.topicId)") &&
   bookingPage.includes("currentOffer?.pricePaise===row.quotedPricePaise") &&

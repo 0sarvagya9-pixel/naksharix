@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/jwt";
 import { findPujaTopic, findKumbhEvent, kumbhEventVisible, kumbhEventScheduleMatches } from "@/lib/puja/service-catalogue";
 import { getPujaLaunchState, partnerSupportsTopic } from "@/lib/puja/launch-readiness";
-import { pujaStatusNotice } from "@/lib/puja/customer-notices";
+import { pujaStatusNotice, missingPujaCoordinationEvidence, PUJA_COORDINATION_REVIEW_NOTICE } from "@/lib/puja/customer-notices";
 import { getPujaRequestState } from "@/lib/puja/request-readiness";
 import { RazorpayCheckoutButton } from "@/components/razorpay-checkout-button";
 export const dynamic="force-dynamic";
@@ -39,18 +39,18 @@ export default async function MyPujas(){
     : "New Puja bookings and payments are currently paused."}</p>
    {missing?<p className="mt-7 rounded-xl border p-5">Puja booking service will become available after the reviewed database migration.</p>:null}
    {!missing&&!rows.length?<div className="mt-8 rounded-xl border bg-white p-7">No Puja requests yet. <Link href="/pujas" className="font-bold text-[#792a3c] underline">{intake.enabled?"Browse Puja date requests":"Puja services coming soon"}</Link></div>:null}
-   <div className="mt-8 grid gap-5">{rows.map(row=><article key={row.id} className="rounded-2xl border border-[#e8cbaa] bg-white p-6">
+   <div className="mt-8 grid gap-5">{rows.map(row=>{const needsCoordinationReview=missingPujaCoordinationEvidence(row);const notice=needsCoordinationReview?PUJA_COORDINATION_REVIEW_NOTICE:pujaStatusNotice(row.status);return <article key={row.id} className="rounded-2xl border border-[#e8cbaa] bg-white p-6">
     <p className="text-xs font-bold tracking-wide text-[#8f3947]">#{row.id}</p>
     <h2 className="mt-2 font-cinzel text-xl font-bold">{findPujaTopic(row.topicId)?.name||row.topicId}</h2>
-    <p className="mt-3 font-bold">Request status: {row.status}</p>
-    {pujaStatusNotice(row.status)?<div className="mt-3 rounded-xl border border-[#e8cbaa] bg-[#fff9ef] p-3 text-sm leading-7">
-      <p>{pujaStatusNotice(row.status)?.hi}</p>
-      <p className="mt-1 text-[#6c555f]">{pujaStatusNotice(row.status)?.en}</p>
+    <p className="mt-3 font-bold">Request status: {needsCoordinationReview?"Coordination review required":row.status}</p>
+    {notice?<div className="mt-3 rounded-xl border border-[#e8cbaa] bg-[#fff9ef] p-3 text-sm leading-7">
+      <p>{notice.hi}</p>
+      <p className="mt-1 text-[#6c555f]">{notice.en}</p>
     </div>:null}
     <p className="mt-2 text-sm">Preferred date: {row.preferredDate.toLocaleDateString("en-IN")} · City: {row.city}</p>
     <p className="mt-2 text-sm">Platform coordination fee at request: ₹{(row.quotedPricePaise/100).toFixed(2)}</p>
-    <p className="mt-2 text-sm">Confirmed ceremony: {row.scheduledAt?row.scheduledAt.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",timeZoneName:"short"}):"Not yet scheduled"}</p>
-    <p className="mt-2 text-sm">Pandit assignment: {row.partnerId && row.status !== "REQUESTED"?"Assigned — check status for confirmation":"Pandit confirmation pending"}</p>
+    <p className="mt-2 text-sm">Confirmed ceremony: {!needsCoordinationReview&&row.scheduledAt?row.scheduledAt.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",timeZoneName:"short"}):"Not yet scheduled"}</p>
+    <p className="mt-2 text-sm">Pandit assignment: {!needsCoordinationReview&&row.partnerId && row.status !== "REQUESTED"?"Assigned — check status for confirmation":"Pandit confirmation pending"}</p>
     {(()=>{
       const bookingPayments=payments.filter(pay=>{
         const meta=pay.metadata;
@@ -65,7 +65,7 @@ export default async function MyPujas(){
       const eventPaymentAllowed=!event||(kumbhEventVisible(event)&&!!row.scheduledAt&&kumbhEventScheduleMatches(event,row.scheduledAt)&&row.city===event.city);
       const pendingOld = payment?.status==="PENDING" &&
         Date.now() - new Date(payment.createdAt).getTime() > 86400_000;
-      const canCheckout = release.enabled && currentOffer?.pricePaise===row.quotedPricePaise &&
+      const canCheckout = !needsCoordinationReview && release.enabled && currentOffer?.pricePaise===row.quotedPricePaise &&
         row.quotedPricePaise === 110000 && row.status === "SCHEDULED" &&
         Boolean(row.scheduledAt && row.scheduledAt.getTime() > Date.now()) && validatedPartner &&
         !paymentSettled && !pendingOld && eventPaymentAllowed;
@@ -85,8 +85,8 @@ export default async function MyPujas(){
         {paymentSettled?<p className="mt-2 text-xs">Payment history is recorded; another checkout will not be opened for this booking.</p>:null}
       </div>;
     })()}
-    {row.status==="COMPLETED"&&row.evidenceUrl?<a href={row.evidenceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-bold text-[#7c2a3d] underline">View completion evidence</a>:null}
-   </article>)}</div>
+    {!needsCoordinationReview&&row.status==="COMPLETED"&&row.evidenceUrl?<a href={row.evidenceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-bold text-[#7c2a3d] underline">View completion evidence</a>:null}
+   </article>})}</div>
   </div>
  </div>;
 }
