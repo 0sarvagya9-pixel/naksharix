@@ -1,0 +1,115 @@
+name: Stage 2 contextual consolidated encrypted result collector
+on:
+  push:
+    branches: [qa/stage2-contextual-encrypted-collector-20261206]
+    paths: [.github/workflows/stage2-contextual-encrypted-collector-20261206.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: stage2-contextual-encrypted-collector
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a2bbce54c851473167daad2ddfadff1ae0501e7
+          persist-credentials: false
+      - name: Recover all completed, not previously imported, encrypted packets in one pass
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, urllib.request, hashlib, base64, re, concurrent.futures
+          from pathlib import Path
+          repo='0sarvagya9-pixel/naksharix'
+          run=47678802640
+          head='3a2bbce54c851473167daad2ddfadff1ae0501e7'
+          sha=lambda b: hashlib.sha256(b).hexdigest()
+          raw=Path('.github/localization/stage2-contextual-canonical-20261206-v1.json').read_bytes()
+          assert sha(raw)=='6cbf3d91b3ed104179091956097e4e361fdbc83c1cc7870c9820f5cf17ef06db'
+          policy=json.loads(raw)
+          expected={'prepare'}|{'completion-'+p for p in policy['grantMasks']}
+          previous=set()
+          assert len(previous)==0 and previous<=set(policy['grantMasks'])
+          # The GitHub job-log endpoint returns a short-lived signed download URL.
+          # Do not forward the bearer credential to a different origin.
+          from urllib.error import HTTPError
+          from urllib.parse import urlsplit
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path,maxbytes=4000000):
+              req=urllib.request.Request('https://api.github.com/repos/'+repo+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              try:
+                  with opener.open(req,timeout=40) as r:
+                      data=r.read(maxbytes+1)
+              except HTTPError as ex:
+                  if ex.code not in (301,302,303,307,308): raise
+                  location=ex.headers.get('Location','')
+                  u=urlsplit(location)
+                  host=(u.hostname or '').lower()
+                  assert u.scheme=='https' and not u.username and not u.password and (host.endswith('.blob.core.windows.net') or host.endswith('.actions.githubusercontent.com') or host.endswith('.githubusercontent.com') or host.endswith('.blob.storage.azure.net'))
+                  # Signed URL authorizes this download; no auth header, no URL logging.
+                  with opener.open(urllib.request.Request(location,headers={'Accept':'application/octet-stream'}),timeout=40) as r:
+                      data=r.read(maxbytes+1)
+              assert len(data)<=maxbytes
+              return data
+          meta=json.loads(get('/actions/runs/'+str(run)))
+          assert meta['head_sha']==head and meta['head_branch']=='work/stage2-contextual-canonical-20261206-v1' and meta['run_attempt']==1
+          jobs=[]
+          for page in (1,2):
+              x=json.loads(get('/actions/runs/'+str(run)+'/jobs?filter=latest&per_page=100&page='+str(page)))
+              assert x['total_count']==130
+              jobs.extend(x['jobs'])
+          assert len(jobs)==130 and len({j['id'] for j in jobs})==130 and {j['name'] for j in jobs}==expected
+          assert all(j['run_id']==run and j['head_sha']==head for j in jobs)
+          targets=sorted((j for j in jobs if j['name'].startswith('completion-') and j['name'][11:] not in previous and j['status']=='completed' and j['conclusion']=='success'),key=lambda j:j['name'])
+          print('COLLECTOR_SNAPSHOT '+json.dumps({'runId':run,'sourceHead':head,'status':meta['status'],'total':129,'previous':0,'eligible':len(targets),'jobs':[{'id':j['id'],'phase':j['name'],'status':j['status'],'conclusion':j['conclusion']} for j in sorted(jobs,key=lambda j:j['name'])]},separators=(',',':')),flush=True)
+          def collect(j):
+              phase=j['name'][11:]
+              try:
+                  log=get('/actions/jobs/'+str(j['id'])+'/logs',4000000).decode('utf-8','replace')
+                  lines=[m.group(1) for s in log.splitlines() if (m:=re.search(r'(?:^|Z )((?:NAKSHARIX_CHECKPOINT_PACKET_V1_(?:BEGIN|CHUNK|END)) [A-Za-z0-9+/=_\- ]+)$',s))]
+                  assert len(lines)>=2
+                  start=lines[0].split()
+                  assert start[0]=='NAKSHARIX_CHECKPOINT_PACKET_V1_BEGIN'
+                  mraw=base64.b64decode(start[2],validate=True)
+                  m=json.loads(mraw)
+                  mid=sha(mraw)
+                  assert start[1]==mid
+                  for k,v in {'repository':repo,'runId':run,'runAttempt':1,'headCommit':head,'jobId':j['id'],'jobName':j['name'],'shard':phase,'policySha256':sha(raw),'scopeSha256':policy['scopeSha256'],'sourceCorpusSha256':policy['sourceCorpusSha256'],'recipientCertificateSha256':policy['recipient']['sha256']}.items():
+                      assert m[k]==v
+                  count=m['chunkCount']; assert count==len(lines)-2
+                  chunks=[]
+                  for i,line in enumerate(lines[1:-1]):
+                      a=line.split()
+                      assert len(a)==4 and a[:3]==['NAKSHARIX_CHECKPOINT_PACKET_V1_CHUNK',mid,f'{i}/{count}']
+                      assert 0<len(a[3])<=4096
+                      chunks.append(a[3])
+                  ct=base64.b64decode(''.join(chunks),validate=True)
+                  assert len(ct)==m['ciphertextBytes'] and sha(ct)==m['ciphertextSha256'] and lines[-1].split()==['NAKSHARIX_CHECKPOINT_PACKET_V1_END',mid,sha(ct)]
+                  rec=m['sanitizedReceipt']
+                  assert rec['nativeReviewPassed']==0 and rec['runtimeAdmissions']==0 and rec['paidProviderCalls']==0 and rec['releaseAuthorized'] is False and rec['targetTextLogged'] is False
+                  return {'id':j['id'],'phase':phase,'lines':lines},None
+              except Exception as ex:
+                  return None,{'id':j['id'],'phase':phase,'errorType':type(ex).__name__,'httpCode':ex.code if isinstance(ex,HTTPError) else None}
+          packets=[];failures=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              for packet,failure in pool.map(collect,targets):
+                  if packet: packets.append(packet)
+                  else: failures.append(failure)
+          # Only already encrypted, authenticated-structure records are emitted.
+          # No artifact storage, source changes, new inference, private key, or paid calls.
+          for packet in packets:
+              for line in packet['lines']: print(line,flush=True)
+          print('COLLECTOR_RESULT '+json.dumps({'runId':run,'sourceHead':head,'eligible':len(targets),'collected':len(packets),'packetIds':[p['id'] for p in packets],'failures':failures},separators=(',',':')),flush=True)
+          assert len(packets)+len(failures)==len(targets)
+          PY
