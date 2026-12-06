@@ -1,0 +1,105 @@
+name: Stage 2 exact admitted Panchang search and HTTP
+on:
+  push:
+    branches: [qa/stage2-dated-panchang-admission-20261206]
+    paths: [.github/workflows/stage2-dated-panchang-admission-20261206.yml]
+permissions:
+  contents: read
+concurrency:
+  group: stage2-dated-panchang-admission-20261206
+  cancel-in-progress: false
+jobs:
+  source-and-admission:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4e68e2ce0086ca015202ba8d400e83d7f1c152d8
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Recalculate every date and verify admitted and held keys
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:lib/search/dated-panchang.ts)" = "d35b41e61491be7b79a700cc71f72977e209d85a"
+          test "$(git rev-parse HEAD:scripts/qa-dated-panchang-search.mjs)" = "8a0c6b84c2199444afc348f2f0d4d4239c198a89"
+          test "$(git rev-parse HEAD:scripts/qa-dated-panchang-http.mjs)" = "d16e16e876e1ad44cef77414050c11e9755dba56"
+          test "$(git rev-parse HEAD:app/search/page.tsx)" = "29b6f82bcfd0394e206f612512e0356e203beb1f"
+          test "$(git rev-parse HEAD:app/panchang/page.tsx)" = "aa907fde455450225317670bf54c7fda65171ce0"
+          for city in delhi mumbai newyork london sydney; do
+            node scripts/qa-dated-panchang-search.mjs "$city"
+          done
+  preview-http:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: naksharix
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d naksharix"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/naksharix?schema=public
+      JWT_SECRET: ci-secret-ci-secret-ci-secret-ci-secret
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3011
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:3011
+      GLOBAL_LANGUAGE_PREVIEW: "true"
+      ASTROLOGY_PROVIDER: own_engine
+      AI_ASTROLOGER_ENABLED: "false"
+      AI_REPORT_GENERATOR_ENABLED: "false"
+      ALLOW_AI_DIAGNOSTICS: "false"
+      SUBSCRIPTIONS_ENABLED: "false"
+      EMAIL_PROVIDER: disabled
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4e68e2ce0086ca015202ba8d400e83d7f1c152d8
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Verify exact code and prepare isolated application
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:lib/search/dated-panchang.ts)" = "d35b41e61491be7b79a700cc71f72977e209d85a"
+          test "$(git rev-parse HEAD:scripts/qa-dated-panchang-search.mjs)" = "8a0c6b84c2199444afc348f2f0d4d4239c198a89"
+          test "$(git rev-parse HEAD:scripts/qa-dated-panchang-http.mjs)" = "d16e16e876e1ad44cef77414050c11e9755dba56"
+          test "$(git rev-parse HEAD:app/search/page.tsx)" = "29b6f82bcfd0394e206f612512e0356e203beb1f"
+          test "$(git rev-parse HEAD:app/panchang/page.tsx)" = "aa907fde455450225317670bf54c7fda65171ce0"
+          node -e 'const u=new URL(process.env.DATABASE_URL); if(u.hostname!=="localhost" || u.port!=="5432" || u.pathname!=="/naksharix")process.exit(1)'
+          npx prisma generate
+          npx prisma db push --skip-generate
+          node scripts/qa-align-disposable-feature-schema.mjs
+          npm run build
+      - name: Check all 245 held cases, every field and city, and date limits over HTTP
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start -- -p 3011 >/tmp/dated-panchang-server.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          READY=0
+          for n in {1..60}; do
+            if curl -fsS http://127.0.0.1:3011/api/health >/dev/null; then READY=1; break; fi
+            if ! kill -0 "$PID" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [ "$READY" -ne 1 ]; then cat /tmp/dated-panchang-server.log; exit 1; fi
+          node scripts/qa-dated-panchang-http.mjs
