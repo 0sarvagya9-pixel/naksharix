@@ -27,6 +27,9 @@ for(const q of [
   sample.replace("2028-02-29","2027-02-29"),
   sample.replace("2028-02-29","2028-02-30"),
   sample.replace("2028-02-29","1799-01-01"),
+  sample.replace("2028-02-29","2026-12-31"),
+  sample.replace("2028-02-29","2029-01-01"),
+  sample.replace("2028-02-29","2200-01-01"),
   sample.replace("2028-02-29","2028/02/29"),
   sample.replace("2028-02-29","2028-02-29T12:00"),
   sample.replace(city.label.split(",")[0],"Unverified city"),
@@ -64,17 +67,21 @@ for(let i=0;i<dayCount;i++){
     assert.equal(readSearchQuery(query),query);
     const normalized=normalizeSearchTerm(query);
     assert.ok(!seen.has(normalized));seen.add(normalized);
-    const [actual]=datedPanchangAnswers(query,"en",true);
-    assert.ok(actual);assert.equal(actual.field,field);
+    assert.deepEqual(datedPanchangAnswers(query,"en",false),[]);
+    const matches=datedPanchangAnswers(query,"en",true);
+    if(field!==null && (typeof value[field]!=="string" || !value[field].trim())){
+      assert.equal(value[field],null,"Unrecognized missing field");
+      assert.deepEqual(matches,[],query+" must remain held");
+      heldUnavailable++;continue;
+    }
+    assert.equal(matches.length,1,query);
+    const [actual]=matches;
+    assert.equal(actual.field,field);
     assert.equal(actual.date,date);assert.equal(actual.cityKey,cityKey);
     assert.equal(actual.locale,"en");
     assert.equal(actual.path,"/panchang");
     assert.equal(actual.href,"/panchang?"+new URLSearchParams({city:cityKey,date}).toString());
-    assert.deepEqual(datedPanchangAnswers(query,"en",false),[]);
-    if(field!==null && (typeof value[field]!=="string" || !value[field].trim())){
-      assert.equal(value[field],null,"Unrecognized missing field");
-      heldUnavailable++;continue;
-    }
+
     const bit=i*datedPanchangFields.length+j;
     mask[bit>>3]|=1<<(bit&7);
     const record={locale:"en",query,normalized,cityKey,date,label,field,href:actual.href};
