@@ -36,12 +36,30 @@ jobs:
           assert sha(raw)=='d967de4ec876e321fdda7671ba8214d4fa6e3548a866bd256d9a9701b6d95421'
           policy=json.loads(raw)
           expected={'prepare'}|{'completion-'+p for p in policy['grantMasks']}
-          previous=set('af-000 am-000 ar-000 as-000 awa-000 az-000 be-000 bg-000 bho-000 bn-000 bo-001 brx-000 bs-000 ca-000 ceb-000 co-000 cs-000 cy-000 da-000 de-000 doi-000 es-000 et-000 eu-000 fi-000 fil-000 gu-000'.split())
-          assert len(previous)==27 and previous<=set(policy['grantMasks'])
+          previous=set('af-000 am-000 ar-000 as-000 awa-000 az-000 be-000 bg-000 bho-000 bn-000 bo-001 brx-000 bs-000 ca-000 ceb-000 ckb-000 co-000 cs-000 cy-000 da-000 de-000 doi-000 dz-000 el-000 es-000 et-000 eu-000 fa-000 fi-000 fil-000 fr-000 ga-000 gl-000 gn-000 gu-000 ha-000 he-000 hne-000 hr-000 ht-000 hu-000 id-000 ig-000 it-000'.split())
+          assert len(previous)==44 and previous<=set(policy['grantMasks'])
+          # The GitHub job-log endpoint returns a short-lived signed download URL.
+          # Do not forward the bearer credential to a different origin.
+          from urllib.error import HTTPError
+          from urllib.parse import urlsplit
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
           def get(path,maxbytes=4000000):
               req=urllib.request.Request('https://api.github.com/repos/'+repo+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
-              with urllib.request.urlopen(req,timeout=40) as r:
-                  data=r.read(maxbytes+1)
+              try:
+                  with opener.open(req,timeout=40) as r:
+                      data=r.read(maxbytes+1)
+              except HTTPError as ex:
+                  if ex.code not in (301,302,303,307,308): raise
+                  location=ex.headers.get('Location','')
+                  u=urlsplit(location)
+                  host=(u.hostname or '').lower()
+                  assert u.scheme=='https' and not u.username and not u.password and (host.endswith('.blob.core.windows.net') or host.endswith('.actions.githubusercontent.com') or host.endswith('.githubusercontent.com') or host.endswith('.blob.storage.azure.net'))
+                  # Signed URL authorizes this download; no auth header, no URL logging.
+                  with opener.open(urllib.request.Request(location,headers={'Accept':'application/octet-stream'}),timeout=40) as r:
+                      data=r.read(maxbytes+1)
               assert len(data)<=maxbytes
               return data
           meta=json.loads(get('/actions/runs/'+str(run)))
@@ -54,7 +72,7 @@ jobs:
           assert len(jobs)==137 and len({j['id'] for j in jobs})==137 and {j['name'] for j in jobs}==expected
           assert all(j['run_id']==run and j['head_sha']==head for j in jobs)
           targets=sorted((j for j in jobs if j['name'].startswith('completion-') and j['name'][11:] not in previous and j['status']=='completed' and j['conclusion']=='success'),key=lambda j:j['name'])
-          print('COLLECTOR_SNAPSHOT '+json.dumps({'runId':run,'sourceHead':head,'status':meta['status'],'total':136,'previous':27,'eligible':len(targets),'jobs':[{'id':j['id'],'phase':j['name'],'status':j['status'],'conclusion':j['conclusion']} for j in sorted(jobs,key=lambda j:j['name'])]},separators=(',',':')),flush=True)
+          print('COLLECTOR_SNAPSHOT '+json.dumps({'runId':run,'sourceHead':head,'status':meta['status'],'total':136,'previous':44,'eligible':len(targets),'jobs':[{'id':j['id'],'phase':j['name'],'status':j['status'],'conclusion':j['conclusion']} for j in sorted(jobs,key=lambda j:j['name'])]},separators=(',',':')),flush=True)
           def collect(j):
               phase=j['name'][11:]
               try:
@@ -82,7 +100,7 @@ jobs:
                   assert rec['nativeReviewPassed']==0 and rec['runtimeAdmissions']==0 and rec['paidProviderCalls']==0 and rec['releaseAuthorized'] is False and rec['targetTextLogged'] is False
                   return {'id':j['id'],'phase':phase,'lines':lines},None
               except Exception as ex:
-                  return None,{'id':j['id'],'phase':phase,'errorType':type(ex).__name__}
+                  return None,{'id':j['id'],'phase':phase,'errorType':type(ex).__name__,'httpCode':ex.code if isinstance(ex,HTTPError) else None}
           packets=[];failures=[]
           with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
               for packet,failure in pool.map(collect,targets):
