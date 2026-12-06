@@ -75,6 +75,11 @@ test("a festival date link opens its month and focuses the observance", async ({
   const heading = page.locator(`#${id}`);
   await expect(heading).toBeFocused();
   await expect(heading).toBeInViewport();
+  await expect(heading.locator("xpath=ancestor::details[1]")).toHaveAttribute("open", "");
+  // Direct entry must also reveal and focus the fragment; no manual click.
+  await page.goto("/festival-calendar#" + id);
+  await expect(heading).toBeFocused();
+  await expect(heading).toBeInViewport();
 });
 
 test("named Yoga and Guna factors open the same explanation shown in search", async ({ page }) => {
