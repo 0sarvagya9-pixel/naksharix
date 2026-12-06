@@ -1,15 +1,31 @@
 name: Stage 2 bounded Indic private draft continuation
 on:
   push:
-    branches: [work/stage2-indic-draft-wave-20261206]
-    paths: [.github/workflows/stage2-indic-draft-wave.yml]
+    branches:
+      - 'work/stage2-indic-draft-wave-20261206'
+    paths:
+      - '.github/workflows/stage2-indic-draft-wave.yml'
 permissions:
   contents: read
+concurrency:
+  group: stage2-indic-draft-wave-20261206
+  cancel-in-progress: false
 jobs:
-  source-draft:
+  private-drafts:
+    if: github.ref_name == 'work/stage2-indic-draft-wave-20261206' && github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        locale: ['bn', 'mr', 'te', 'ta', 'gu', 'kn', 'ml', 'pa']
     steps:
+      - name: Confirm the authorized public free-runner boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -c 'import json,os; r=json.load(open(os.environ["GITHUB_EVENT_PATH"]))["repository"]; assert r["full_name"]=="0sarvagya9-pixel/naksharix" and r["private"] is False and os.environ["GITHUB_RUN_ATTEMPT"]=="1"'
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -17,37 +33,39 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Reconstruct exact public source
+      - name: Reconstruct exact public source, no private inputs
         shell: bash
         run: |
           set -euo pipefail
           umask 077
-          python -c 'import json,os; r=json.load(open(os.environ["GITHUB_EVENT_PATH"]))["repository"]; assert r["full_name"]=="0sarvagya9-pixel/naksharix" and r["private"] is False and os.environ["GITHUB_RUN_ATTEMPT"]=="1"'
           npm ci --ignore-scripts
           mkdir -p "$RUNNER_TEMP/stage2-public-source"
           node scripts/build-localization-corpus.mjs --out "$RUNNER_TEMP/stage2-public-source/corpus.json"
           node --input-type=module -e 'import { inScopeLanguageRegistry } from "./lib/global-languages.mjs"; process.stdout.write(JSON.stringify(inScopeLanguageRegistry));' > "$RUNNER_TEMP/stage2-public-source/registry.json"
       - name: Install pinned offline inference runtime
-        run: python -m pip install --disable-pip-version-check --only-binary=:all: ctranslate2==4.6.0 tokenizers==0.21.2 huggingface-hub==0.34.4
-      - name: Run exact missing grants with a single model load
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: ctranslate2==4.6.0 tokenizers==0.21.2 huggingface-hub==0.34.4
+      - name: Generate and validate only the exact missing grant, then encrypt
         shell: bash
         run: |
           set -euo pipefail
           umask 077
-          python scripts/localization-stage2-indic-wave.py \
+          python scripts/localization-stage2-indic-wave.py --locale ${{ matrix.locale }} \
             --corpus "$RUNNER_TEMP/stage2-public-source/corpus.json" \
             --registry "$RUNNER_TEMP/stage2-public-source/registry.json" \
             --work "$RUNNER_TEMP/stage2-private-work" \
-            --out stage2-sealed
+            --out "$RUNNER_TEMP/stage2-sealed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: stage2-indic-private-drafts
+          name: stage2-indic-private-drafts-${{ matrix.locale }}
           path: |
-            stage2-sealed/drafts.cms
-            stage2-sealed/sanitized-receipt.json
+            ${{ runner.temp }}/stage2-sealed/drafts.cms
+            ${{ runner.temp }}/stage2-sealed/sanitized-receipt.json
           retention-days: 7
           if-no-files-found: warn
+          include-hidden-files: false
