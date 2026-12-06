@@ -25,6 +25,7 @@ import { adjudicatedFestivalAnswers } from "@/lib/search/adjudicated-festival-an
 import { sourceReferenceAnswers } from "@/lib/search/source-reference-answers";
 import { redirectSourceAnswers } from "@/lib/search/redirect-source-answers";
 import { contextSourceAnswers } from "@/lib/search/context-source-answers";
+import { datedPanchangAnswers } from "@/lib/search/dated-panchang";
 import { festivalAnswers } from "@/lib/search/festival-answers";
 import { zodiacSearchPath } from "@/lib/search/zodiac-lookup";
 import { translatedSearchPreview } from "@/lib/search/preview-answers";
@@ -54,7 +55,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     savedPreview: cookieStore.get("naksharix-preview-language")?.value,
   });
   const searchLanguage = previewEnabled ? preview?.code ?? suggested : locale;
-  const localAnswers = [...contextSourceAnswers(query, searchLanguage, previewEnabled, locale, preview?.code),
+  const localAnswers = [...datedPanchangAnswers(query, searchLanguage, previewEnabled),
+    ...contextSourceAnswers(query, searchLanguage, previewEnabled, locale, preview?.code),
     ...tarotCardAnswers(query, locale, preview?.code), ...searchAnswerPassages(query), ...matchingInputAnswers(query, locale),
     ...moonPhaseAnswers(query, searchLanguage, previewEnabled), ...festivalAnswers(query, searchLanguage, previewEnabled),
     ...tarotSourceAnswers(query, searchLanguage, previewEnabled, locale, preview?.code), ...festivalSourceAnswers(query, searchLanguage, previewEnabled),
