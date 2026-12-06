@@ -57,7 +57,7 @@ def need(test, reason):
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
-def prepare(corpus_path, registry_path, prepared, locale):
+def prepare(corpus_path, registry_path, prepared):
     need(git("rev-parse", BASE + "^{tree}") == BASE_TREE, "BASE_TREE_CHANGED")
     changed = git("diff", "--name-status", BASE, "HEAD").splitlines()
     need(set(changed) == {"A\t" + name for name in ALLOWED_ADDITIONS}, "UNEXPECTED_SOURCE_CHANGES")
@@ -74,7 +74,7 @@ def prepare(corpus_path, registry_path, prepared, locale):
          and manifest["recipient"] == {"path": ".github/localization/stage12-20261205.crt.pem", "sha256": CERT_PIN}
          and manifest["nativeReviewPassed"] == 0 and manifest["releaseAuthorized"] is False,
          "POLICY_CHANGED")
-    need(locale in LOCALES and set(manifest["grants"]) == set(LOCALES), "LOCALE_NOT_AUTHORIZED")
+    need(set(manifest["grants"]) == set(LOCALES), "LOCALE_NOT_AUTHORIZED")
     corpus, registry = read(corpus_path), read(registry_path)
     units = corpus["units"]
     need(corpus["schemaVersion"] == 1 and len(units) == 7507
@@ -88,103 +88,118 @@ def prepare(corpus_path, registry_path, prepared, locale):
     need(codes == corpus["targetLocales"] and len(set(codes)) == 140, "REGISTRY_SCOPE_CHANGED")
     need(all(digest(u["source"].encode()) == u["sourceSha256"] for u in units)
          and len({u["id"] for u in units}) == len(units), "UNIT_IDENTITY_CHANGED")
-    g = manifest["grants"][locale]
-    mask = zlib.decompress(base64.b64decode(g["maskZlibB64"], validate=True))
-    need(len(mask) == (len(units) + 7) // 8 and digest(mask) == g["maskSha256"], "GRANT_MASK_CHANGED")
-    indexes = [i for i in range(len(mask) * 8) if mask[i // 8] & (1 << (i % 8))]
-    need(len(indexes) == g["count"] == MAX_UNITS and max(indexes) < len(units), "GRANT_COUNT_CHANGED")
-    grants = [units[i] for i in indexes]
-    need(digest(encode([[u["id"], u["sourceSha256"]] for u in grants])) == g["grantsSha256"],
-         "GRANT_IDENTITY_CHANGED")
     api = runpy.run_path(str(ROOT / "scripts/localization-offline-mt.py"))
-    need(len({u["source"] for u in grants}) == len(grants)
-         and all(not u["id"].startswith(("zodiac.", "glossary."))
-                 and u["source"] not in api["CANONICAL"] for u in grants), "AMBIGUOUS_GRANT")
-    allowed = {u["id"]: u for u in grants}
+    allowed = {}
+    for locale in LOCALES:
+        g = manifest["grants"][locale]
+        mask = zlib.decompress(base64.b64decode(g["maskZlibB64"], validate=True))
+        need(len(mask) == (len(units) + 7) // 8 and digest(mask) == g["maskSha256"], "GRANT_MASK_CHANGED")
+        indexes = [i for i in range(len(mask) * 8) if mask[i // 8] & (1 << (i % 8))]
+        need(len(indexes) == g["count"] == MAX_UNITS and max(indexes) < len(units), "GRANT_COUNT_CHANGED")
+        grants = [units[i] for i in indexes]
+        need(digest(encode([[u["id"], u["sourceSha256"]] for u in grants])) == g["grantsSha256"], "GRANT_IDENTITY_CHANGED")
+        need(len({u["source"] for u in grants}) == len(grants)
+             and all(not u["id"].startswith(("zodiac.", "glossary."))
+                     and u["source"] not in api["CANONICAL"] for u in grants), "AMBIGUOUS_GRANT")
+        allowed[locale] = {u["id"]: u for u in grants}
+
     prepared.mkdir(mode=0o700, parents=True, exist_ok=False)
     write(prepared / "corpus.json", {k: corpus[k] for k in ("schemaVersion", "corpusSha256", "targetLocales", "units")})
     write(prepared / "registry.json", registry)
     for code in codes:
         write(prepared / "recovered" / (code + ".json"),
               {"schemaVersion": 1, "locale": code, "corpusSha256": CORPUS,
-               "releaseAuthorized": False, "eligibleMissingIds": sorted(allowed) if code == locale else []})
+               "releaseAuthorized": False, "eligibleMissingIds": sorted(allowed.get(code, {}))})
     return api, units, allowed
 
 def run(args):
     os.umask(0o077)
     prepared = args.work / "prepared"
-    api, units, allowed = prepare(args.corpus, args.registry, prepared, args.locale)
+    api, units, allowed = prepare(args.corpus, args.registry, prepared)
     for name, version in RUNTIME.items():
         need(importlib.metadata.version(name) == version, "UNPINNED_RUNTIME")
     out = args.work / "workers"
     command = [sys.executable, str(ROOT / "scripts/localization-offline-mt.py"),
                "--registry", str(prepared / "registry.json"), "--corpus", str(prepared / "corpus.json"),
                "--seed-dir", str(prepared / "recovered"), "--out", str(out),
-               "--locales", args.locale, "--max-locales", "1", "--max-units", str(MAX_UNITS),
-               "--seconds", "1800", "--per-locale-seconds", "1800", "--threads", "4"]
+               "--locales", ",".join(LOCALES), "--max-locales", str(len(LOCALES)),
+               "--max-units", str(MAX_UNITS), "--seconds", "3600",
+               "--per-locale-seconds", "430", "--threads", "4"]
     env = {k: v for k, v in os.environ.items()
-           if not any(s in k.upper() for s in ("TOKEN", "SECRET", "PASSWORD", "API_KEY"))}
+           if not any(x in k.upper() for x in ("TOKEN", "SECRET", "PASSWORD", "API_KEY"))}
     env.update({"HF_HUB_DISABLE_XET": "1", "HF_HUB_DISABLE_TELEMETRY": "1",
                 "HF_HUB_DOWNLOAD_TIMEOUT": "120", "HF_HUB_ETAG_TIMEOUT": "30",
                 "OMP_NUM_THREADS": "4", "TOKENIZERS_PARALLELISM": "false"})
     with (args.work / "private-worker.log").open("xb") as log:
         try:
             result = subprocess.run(command, cwd=ROOT, env=env, stdout=log,
-                                    stderr=subprocess.STDOUT, timeout=2200, check=False)
+                                    stderr=subprocess.STDOUT, timeout=4200, check=False)
             code = result.returncode
         except subprocess.TimeoutExpired:
             code = 124
     args.out.mkdir(parents=True, exist_ok=False, mode=0o700)
     receipt = {"schemaVersion": 1, "wave": read(POLICY)["wave"], "sourceCommit": BASE,
                "sourceTree": BASE_TREE, "sourceCorpusSha256": CORPUS,
-               "policySha256": POLICY_SHA, "locale": args.locale, "requested": len(allowed),
+               "policySha256": POLICY_SHA, "requested": sum(map(len, allowed.values())),
                "model": MODEL, "revision": REVISION, "workerExitCode": code,
                "nativeReviewPassed": 0, "runtimeAdmissions": 0, "releaseAuthorized": False,
                "paidProviderCalls": 0, "targetTextLogged": False}
-    file = out / (args.locale + ".json")
-    if not file.is_file():
+    if not out.is_dir():
         receipt.update(status="NO_DRAFT_CHECKPOINT", generated=0, rejected=0)
         write(args.out / "sanitized-receipt.json", receipt)
         print(json.dumps(receipt))
         return 1
-    need(set(p.name for p in out.iterdir()) <= {args.locale + ".json", "receipt.json"}, "UNEXPECTED_WORKER_FILES")
-    pack = read(file)
+    need(set(p.name for p in out.iterdir()) <= {x + ".json" for x in LOCALES} | {"receipt.json"},
+         "UNEXPECTED_WORKER_FILES")
     expected_source = digest(encode(sorted(units, key=api["priority"])))
-    need(pack["locale"] == args.locale and pack["model"] == MODEL and pack["revision"] == REVISION
-         and pack["sourceSha256"] == expected_source and pack["releaseAuthorized"] is False
-         and pack["complete"] is False, "WORKER_IDENTITY_CHANGED")
-    entries, rejected = pack["entries"], pack["rejected"]
-    need(set(entries) <= set(allowed) and len(entries) <= len(allowed), "UNAUTHORIZED_OUTPUT")
-    for uid, row in entries.items():
-        need(row["sourceSha256"] == allowed[uid]["sourceSha256"]
-             and row["reviewStatus"] == "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
-             and api["valid"](allowed[uid], row["text"], args.locale) is None, "INVALID_DRAFT")
-    rejected_ids = [r["id"] for r in rejected]
-    need(len(set(rejected_ids)) == len(rejected_ids) and not set(rejected_ids).intersection(entries)
-         and set(rejected_ids) <= set(allowed)
-         and all(r["sourceSha256"] == allowed[r["id"]]["sourceSha256"] for r in rejected),
-         "INVALID_REJECTION_LEDGER")
-    # Do not publish raw target values, even on partial failure. Existing audited
-    # CMS AES-256-GCM envelope binds the output to the authorized public certificate.
+    counts = []
+    for locale in LOCALES:
+        file = out / (locale + ".json")
+        if not file.is_file():
+            counts.append({"locale": locale, "generated": 0, "rejected": 0, "unattempted": len(allowed[locale])})
+            continue
+        pack = read(file)
+        grant = allowed[locale]
+        need(pack["locale"] == locale and pack["model"] == MODEL and pack["revision"] == REVISION
+             and pack["sourceSha256"] == expected_source and pack["releaseAuthorized"] is False
+             and pack["complete"] is False, "WORKER_IDENTITY_CHANGED")
+        entries, rejected = pack["entries"], pack["rejected"]
+        need(set(entries) <= set(grant) and len(entries) <= len(grant), "UNAUTHORIZED_OUTPUT")
+        for uid, row in entries.items():
+            need(row["sourceSha256"] == grant[uid]["sourceSha256"]
+                 and row["reviewStatus"] == "MACHINE_DRAFT_NATIVE_REVIEW_REQUIRED"
+                 and api["valid"](grant[uid], row["text"], locale) is None, "INVALID_DRAFT")
+        rejected_ids = [r["id"] for r in rejected]
+        need(len(set(rejected_ids)) == len(rejected_ids) and not set(rejected_ids).intersection(entries)
+             and set(rejected_ids) <= set(grant)
+             and all(r["sourceSha256"] == grant[r["id"]]["sourceSha256"] for r in rejected),
+             "INVALID_REJECTION_LEDGER")
+        counts.append({"locale": locale, "generated": len(entries), "rejected": len(rejected),
+                       "unattempted": len(grant) - len(entries) - len(rejected)})
+    generated = sum(x["generated"] for x in counts)
+    rejected = sum(x["rejected"] for x in counts)
+    receipt.update(counts=counts, generated=generated, rejected=rejected,
+                   unattempted=receipt["requested"]-generated-rejected)
+    if generated == 0:
+        receipt["status"] = "NO_DRAFT_CHECKPOINT"
+        write(args.out / "sanitized-receipt.json", receipt)
+        print(json.dumps(receipt))
+        return 1
     crypto = runpy.run_path(str(ROOT / "scripts/localization-private-shards.py"))
     crypto["seal"](prepared, out, args.out, CERT)
     receipt.update(status="DRAFT_CHECKPOINT" if code == 0 else "PARTIAL_DRAFT_CHECKPOINT",
-                   generated=len(entries), rejected=len(rejected),
-                   unattempted=len(allowed) - len(entries) - len(rejected),
                    encryptedEnvelopeSha256=pin(args.out / "drafts.cms"))
     write(args.out / "sanitized-receipt.json", receipt)
     need({p.name for p in args.out.iterdir()} == {"drafts.cms", "sanitized-receipt.json"}, "UNEXPECTED_PUBLIC_OUTPUT")
     print(json.dumps(receipt))
-    return 0 if code == 0 and entries else 1
+    return 0 if code == 0 else 1
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--locale", required=True, choices=LOCALES)
     for arg in ("corpus", "registry", "work", "out"):
         parser.add_argument("--" + arg, required=True, type=Path)
     try:
         sys.exit(run(parser.parse_args()))
     except Exception as exc:
-        # No exception message or unverified target text is printed.
         print("STAGE2_DRAFT_WAVE_FAILED:" + type(exc).__name__)
         sys.exit(1)
