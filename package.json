@@ -25,7 +25,7 @@
     "qa:engine": "node scripts/qa-engine-fixtures.mjs",
     "qa:ephemeris": "node scripts/qa-external-ephemeris.mjs",
     "qa:transit": "node scripts/qa-transit-fixtures.mjs",
-    "qa:varga": "node scripts/qa-varga-fixtures.mjs",
+    "qa:varga": "node scripts/qa-varga-fixtures.mjs && node scripts/qa-stage2-independent-varga.mjs",
     "qa:strength": "node scripts/qa-strength-fixtures.mjs && node scripts/qa-classical-strength-runtime.mjs && npm run qa:strength-reference",
     "qa:panchang": "node scripts/qa-panchang-fixtures.mjs && node scripts/qa-muhurat-runtime.mjs",
     "qa:production-safety": "node scripts/qa-production-safety.mjs",

@@ -1,0 +1,122 @@
+name: Stage 2 independent calculation and exact APK acceptance
+on:
+  push:
+    branches: [work/stage2-nontranslation-acceptance-20261207]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: stage2-independent-acceptance-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  independent-varga:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify independent D9 and D10 against actual TS runtime
+        run: node scripts/qa-stage2-independent-varga.mjs
+  installed-app:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      APK_RUN: "47689159580"
+      APK_ARTIFACT: "16004596153"
+      APK_HEAD: 76871a92170e468d9cebed1cebbad8eb743871af
+      APK_CHECKOUT: 76871a92170e468d9cebed1cebbad8eb743871af
+      ARCHIVE_SHA256: 13880c868a46c03e007e6499b648923bed1653572f824fb547862bf47ee328b8
+      APK_SHA256: 367c3235b21be8c4609152ab2fcba58f59820a9ec4f2d49d9b21a52b2adfe5bc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the existing APK and match its mobile build inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p proof
+          api="repos/$GITHUB_REPOSITORY"
+          # Retry transient GET failures before consuming a partial metadata or ZIP response.
+          read_api() {
+            local body="$RUNNER_TEMP/gh-response" err="$RUNNER_TEMP/gh-error" attempt
+            for attempt in 1 2 3; do
+              if gh api "$@" > "$body" 2> "$err"; then cat "$body"; return 0; fi
+              cat "$err" >&2
+              if ! grep -Eq 'HTTP (429|5[0-9]{2})|timeout|connection reset' "$err" || test "$attempt" = 3; then return 1; fi
+              sleep "$((attempt * 3))"
+            done
+          }
+          read_api "$api/actions/artifacts/$APK_ARTIFACT" > proof/artifact.json
+          jq -e --arg archive "sha256:$ARCHIVE_SHA256" --arg sha "$APK_HEAD" --arg run "$APK_RUN" '
+            .expired == false and .digest == $archive and .workflow_run.head_sha == $sha
+            and (.workflow_run.id | tostring) == $run and .name == "naksharix-android-v2-INTERNAL-TESTING-APK"
+          ' proof/artifact.json > /dev/null
+          tree=$(read_api "$api/git/commits/$APK_CHECKOUT" --jq '.tree.sha')
+          apk_mobile_tree=$(read_api "$api/git/trees/$tree" --jq '.tree[] | select(.path == "mobile-app") | .sha')
+          apk_build_workflow=$(read_api "$api/contents/.github/workflows/android-native-build.yml?ref=$APK_CHECKOUT" --jq '.sha')
+          test "$apk_mobile_tree" = "$(git rev-parse HEAD:mobile-app)"
+          test "$apk_build_workflow" = "$(git rev-parse HEAD:.github/workflows/android-native-build.yml)"
+          jq -n --arg commit "$GITHUB_SHA" --arg build "$APK_CHECKOUT" --arg mobile "$apk_mobile_tree" \
+            --arg workflow "$apk_build_workflow" --arg binary "$APK_SHA256" \
+            '{candidate:$commit,apkBuildCheckout:$build,identicalMobileTree:$mobile,identicalBuildWorkflow:$workflow,apkSha256:$binary}' > proof/build-inputs.json
+          read_api "$api/actions/artifacts/$APK_ARTIFACT/zip" > "$RUNNER_TEMP/android.zip"
+          echo "$ARCHIVE_SHA256  $RUNNER_TEMP/android.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/android.zip" app-release.apk > "$RUNNER_TEMP/naksharix.apk"
+          echo "$APK_SHA256  $RUNNER_TEMP/naksharix.apk" | sha256sum -c -
+          python scripts/qa-android-emulator.py --self-test
+      - name: Install and exercise the app on an Android 34 emulator
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          sdkmanager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          avdmanager="$sdk/cmdline-tools/latest/bin/avdmanager"
+          export PATH="$sdk/platform-tools:$sdk/emulator:$PATH"
+          test -c /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          "$sdkmanager" --install "platform-tools" "emulator" "system-images;android-34;default;x86_64"
+          export ANDROID_USER_HOME="$RUNNER_TEMP/naksharix-android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          avd="$ANDROID_AVD_HOME/naksharix-proof.avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          "$avdmanager" create avd -n naksharix-proof -p "$avd" -k "system-images;android-34;default;x86_64" --force <<< no
+          test -s "$avd/config.ini"
+          # Recent command-line tools and emulator distributions can use different
+          # default discovery folders; register the actual generated device here.
+          printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-34\n' "$avd" > "$ANDROID_AVD_HOME/naksharix-proof.ini"
+          emulator -list-avds | grep -Fx naksharix-proof
+          emulator -avd naksharix-proof -accel on -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 2048 > proof/emulator.log 2>&1 &
+          emulator_pid=$!
+          trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..45}; do
+            if ! kill -0 "$emulator_pid" 2>/dev/null; then cat proof/emulator.log; exit 1; fi
+            if adb -e get-state 2>/dev/null | grep -qx device; then break; fi
+            sleep 3
+          done
+          adb -e get-state | grep -qx device
+          timeout 240 bash -c 'until test "$(adb -e shell getprop sys.boot_completed | tr -d "\r")" = 1; do sleep 2; done'
+          adb -e shell input keyevent KEYCODE_WAKEUP
+          adb -e shell wm dismiss-keyguard
+          adb -e shell wm size 1080x1920
+          adb -e shell wm density 360
+          adb -e shell settings put global window_animation_scale 0
+          adb -e shell settings put global transition_animation_scale 0
+          adb -e shell settings put global animator_duration_scale 0
+          python scripts/qa-android-emulator.py --apk "$RUNNER_TEMP/naksharix.apk" --out proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-exact-development-android-emulator
+          path: proof/
+          if-no-files-found: error
+          retention-days: 7
