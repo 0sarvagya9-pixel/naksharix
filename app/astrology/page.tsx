@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Script from "next/script";
+import { JsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/section";
@@ -31,11 +31,9 @@ export default function AstrologySeoIndexPage() {
 
   return (
     <div className="star-field">
-      <Script id="astrology-services-schema" type="application/ld+json">
-        {JSON.stringify(itemListSchema)}
-      </Script>
+      <JsonLd id="astrology-services-schema" data={itemListSchema} />
       <Section>
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-accent-copy">Naksharix SEO Hub</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-accent-copy">Vedic astrology guides</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black sm:text-5xl">Astrology Services</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 naksh-muted-text">
           Explore traditional astrology topics and available Kundli, Horoscope, Numerology, Tarot, Panchang and compatibility tools. Paid features and availability are described on their own pages.

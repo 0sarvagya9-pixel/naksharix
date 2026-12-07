@@ -193,8 +193,9 @@ export async function generatePremiumReportPdf(request: PremiumReportGenerationR
     pdf.catalog.set(PDFName.of(ROYAL_LAYOUT_PDF_KEY),PDFString.of(ROYAL_BRANDING_LAYOUT));
     pdf.catalog.set(PDFName.of(ROYAL_INPUT_PDF_KEY),PDFString.of(request.content.metadata.binding!.inputHash));
     pdf.catalog.set(PDFName.of(ROYAL_AS_OF_PDF_KEY),PDFString.of(request.content.metadata.binding!.asOfUtc));
+    const expectedLayout={pages:pdf.getPageCount(),contentsLinks:pdf.getPage(1).node.Annots()?.size()??0};
     const bytes=Buffer.from(await pdf.save({useObjectStreams:true}));
-    await verifyRoyalPdf(bytes,receipt!,pdfTitle);
+    await verifyRoyalPdf(bytes,receipt!,pdfTitle,expectedLayout);
     if(request.brandContext)await (await import("@/lib/business-integrations/white-label/context")).resolveApprovedRoyalBrandContext(request.brandContext);
     return {generated:true,status:"generated_internal_unverified",pdfUrl:null,bytes,byteLength:bytes.byteLength,deliveryEnabled:false,reason:"Personalized editorial report generated from validated input; independent chart certification is not claimed."};
   }

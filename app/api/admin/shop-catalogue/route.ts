@@ -37,7 +37,8 @@ const product = z.object({
     evidenceUrl: z.string().max(500),
     credit: z.string().max(260).optional(),
     licenseName: z.string().max(110).optional(),
-    licenseUrl: z.string().url().max(500).optional()
+    licenseUrl: z.string().url().max(500).optional(),
+    conceptScope: z.literal("closed packaging only").optional()
   }).strict()).max(8).optional(),
   imageRights: z.enum(["OWNED", "LICENSED", "SUPPLIER_AUTHORIZED"]).optional(),
   imageEvidenceUrl: z.string().url().max(500).optional(),

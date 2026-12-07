@@ -1,3 +1,4 @@
+import { bindCalculationContract } from "@/lib/astrology/calculation-contract";
 import "server-only";
 import { buildReportBinding } from "./report-quality";
 import { LUNAR_FRAME_VERSION } from "@/lib/astrology/own-engine/lahiri-moon";
@@ -83,7 +84,7 @@ export async function assembleAutomaticPaidReport(input:{
     const asOf = input.now ?? new Date();
     const built = buildDateNameReport(input.slug,checked.birth,checked.extra,input.question,input.language,asOf);
     built.content.metadata.binding = buildReportBinding({...input, birth:checked.birth, extra:checked.extra}, built.content.sections, asOf, input.slug==="name-correction-report"?"date-name-pythagorean-chaldean-calendar-v1":"date-name-pythagorean-calendar-v1");
-    return built;
+    return bindCalculationContract(built, "premium_report");
   }
   const checked=checkAutomaticInputs(input.slug,input.birth,input.extra);
   if(!checked.ok)throw new Error("REPORT_INPUT_INCOMPLETE");
@@ -158,7 +159,8 @@ export async function assembleAutomaticPaidReport(input:{
       const other=asBirth(checked.extra.partner,l),otherChart=await provider.getBirthChart(other) as BirthChartData;
       if(otherChart.calculationMeta?.provider!=="own_engine"||otherChart.planetPositions.length!==9)throw new Error("REPORT_PARTNER_CHART_INVALID");
       const match=buildPremiumCompatibilityReport(birth,other,chart,otherChart,l,"private-paid-report");
-      if(match.gunaMilan.ashtakoot.length!==8||match.gunaMilan.ashtakoot.some(f=>f.available===false))throw new Error("REPORT_MATCH_FACTORS_INCOMPLETE");
+      if(!match.gunaMilan.available||typeof match.gunaMilan.totalScore!=="number"||!Number.isFinite(match.gunaMilan.totalScore)||match.gunaMilan.ashtakoot.length!==8||match.gunaMilan.ashtakoot.some(f=>f.available!==true||typeof f.score!=="number"||!Number.isFinite(f.score)))throw new Error("REPORT_MATCH_FACTORS_INCOMPLETE");
+      if(!match.manglikComparison.available)throw new Error("REPORT_MATCH_MANGLIK_INCOMPLETE");
       section("partner",["Second person's birth chart","दूसरे व्यक्ति की जन्म कुंडली","Second person ki birth chart"],{name:other.name,birth:otherChart.birthDetails,moon:otherChart.avakhada,positions:otherChart.planetPositions.map(compactPlanet),houses:otherChart.charts.lagna,primaryHouses:chart.charts.lagna});
       // The paid intake specifies Person 1 and Person 2. Preserve the matching engine's slot order.
       const orderedFactors=match.gunaMilan.ashtakoot.map(factor=>{
@@ -177,7 +179,10 @@ export async function assembleAutomaticPaidReport(input:{
         }
         return factor;
       });
-      section("guna",["Ashtakoot / 36-point Guna Milan","अष्टकूट / 36 गुण मिलान","Ashtakoot / 36-point Guna Milan"],{...match.gunaMilan,ashtakoot:orderedFactors},["Traditional compatibility scoring is not a prediction of marriage success."]);
+      // Completeness is required above. Preserve the established paid-content
+      // shape so complete reports retain their existing content/QC bindings.
+      const {totalScore,maxScore,percentage,verdict}=match.gunaMilan;
+      section("guna",["Ashtakoot / 36-point Guna Milan","अष्टकूट / 36 गुण मिलान","Ashtakoot / 36-point Guna Milan"],{totalScore,maxScore,percentage,verdict,ashtakoot:orderedFactors},["Traditional compatibility scoring is not a prediction of marriage success."]);
       const asksForScore=/score|points|how many|total|kitne|कितने|अंक|कुल|स्कोर/i.test(question);
       if(asksForScore&&/\bgunas?\b|\bgunn?\b|ashtak(?:oot|ut)|गुण|अष्टकूट/i.test(question)){
         const {totalScore,maxScore}=match.gunaMilan;
@@ -189,7 +194,8 @@ export async function assembleAutomaticPaidReport(input:{
           `In dono janm kundliyon ke aath kooton ka yog ${score} hai. Ashtakoot taalika mein har koot ke mile ank jodkar yog jaanch sakte hain. Yeh paramparik milan hai. Rishte ka faisla lene se pehle apni priority par aapas mein baat karein.`
         ]);
       }
-      section("match-dosha",["Manglik, Nadi and Bhakoot context","मांगलिक, नाड़ी और भकूट संदर्भ","Manglik, Nadi aur Bhakoot context"],match.doshaAnalysis);
+      const boundFactorDosha=({present,severity,summary,remedies}:typeof match.doshaAnalysis.nadiDosh)=>({present,severity,summary,remedies});
+      section("match-dosha",["Manglik, Nadi and Bhakoot context","मांगलिक, नाड़ी और भकूट संदर्भ","Manglik, Nadi aur Bhakoot context"],{...match.doshaAnalysis,nadiDosh:boundFactorDosha(match.doshaAnalysis.nadiDosh),bhakootDosh:boundFactorDosha(match.doshaAnalysis.bhakootDosh)});
       section("compatibility-guidance",["Relationship discussion guide","संबंध संवाद मार्गदर्शिका","Relationship discussion guide"],{moon:match.moonCompatibility,nakshatra:match.nakshatraCompatibility,practicalGuidance:match.practicalGuidance,limitations:match.limitationNotes});
       break;}
     case "career-report":
@@ -350,5 +356,5 @@ export async function assembleAutomaticPaidReport(input:{
   });
   section("trust",["Important notes and support","महत्वपूर्ण सूचना और सहायता","Important notes aur support"],tr(l,[BOUNDARY,"यह रिपोर्ट नक्षरिक्ष की आंतरिक लाहिड़ी गणना और पारंपरिक नियमों पर आधारित आत्मचिंतन सामग्री है। बाहरी स्वतंत्र प्रमाणीकरण नहीं हुआ है। यह पेशेवर सलाह या निश्चित भविष्यवाणी नहीं है।","Yeh Naksharix internal Lahiri calculation aur traditional rules par based reflection report hai. Independent certification nahi hai; yeh professional advice ya guaranteed prediction nahi."]),["Care: care@naksharix.com | www.naksharix.com"]);
   if(sections.length<5||sections.some(s=>s.data==null))throw new Error("REPORT_CONTENT_INCOMPLETE");
-  return {title:report.name[l],content:{sections,metadata:{binding:buildReportBinding({...input,birth:checked.birth,extra:checked.extra},sections,now,includesTransits ? "naksharix-own-lahiri-moon-v2-transit-noon-v3" : "naksharix-own-lahiri-moon-v2-whole-sign-v1"),reportCompleteness:"partial_internal",verified:false,premiumComplete:false,providerVerifiedSections:sections.filter(s=>s.status==="provider_verified").map(s=>s.key),unavailableSections:[],limitations:[BOUNDARY]}}};
+  return bindCalculationContract({title:report.name[l],content:{sections,metadata:{binding:buildReportBinding({...input,birth:checked.birth,extra:checked.extra},sections,now,includesTransits ? "naksharix-own-lahiri-moon-v2-transit-noon-v3" : "naksharix-own-lahiri-moon-v2-whole-sign-v1"),reportCompleteness:"partial_internal",verified:false,premiumComplete:false,providerVerifiedSections:sections.filter(s=>s.status==="provider_verified").map(s=>s.key),unavailableSections:[],limitations:[BOUNDARY]}}}, "premium_report");
 }

@@ -11,3 +11,4 @@ assert.ok(route.includes("consent:z.literal(true)")&&route.includes("existing.us
 assert.ok(worker.includes('self.addEventListener("push"')&&!worker.includes('event.data.json'));
 assert.ok(prefs.includes("await Notification.requestPermission()")&&prefs.includes('setNotice("registered")')&&read("lib/account/device-copy.ts").includes("delivery has not yet been verified"));
 console.log("WEB_PUSH_CONTRACT_PASS;REAL_BROWSER_DELIVERY_PENDING");
+await import("./qa-web-push-revocation.mjs");

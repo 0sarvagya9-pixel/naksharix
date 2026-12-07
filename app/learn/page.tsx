@@ -6,6 +6,7 @@ import { LearningProgress } from "@/components/learning-progress";
 import { LearningSelfCheck } from "@/components/learning-self-check";
 import { EditorialServiceBanner } from "@/components/home/editorial-service-banner";
 import {availablePackageOffers} from "@/lib/digital-packages/ledger";
+import { DrekkanaReference } from "@/components/seo/drekkana-reference";
 
 export const metadata: Metadata = seo({
   title: "Learn the Basics of Vedic Astrology | Free Lessons",
@@ -102,6 +103,7 @@ export default async function LearnPage() {
               </article>
             ))}
           </div>
+          <DrekkanaReference />
           <section className="mt-10 rounded-2xl border border-[#e4bf86] nx-surface-panel p-6" aria-labelledby="deeper-reading">
             <h2 id="deeper-reading" className="font-cinzel text-2xl font-black text-[#422a31]">Explore in-depth free guides</h2>
             <p className="mt-2 text-sm leading-7 nx-muted-copy">

@@ -312,10 +312,15 @@ body.naksh-page-bg #main-content .nx-editorial .nx-ed-cosmos-photo::before {
   position: absolute;
   inset: -42px;
   z-index: 0;
-  background: url('/naksharix/zodiac-wheel-gold.jpg') center / cover no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   filter: blur(28px);
   opacity: .96;
   pointer-events: none;
+}
+body.naksh-page-bg #main-content .nx-editorial .nx-ed-cosmos-photo[data-cosmos-background-ready="true"]::before {
+  background-image: url('/naksharix/zodiac-wheel-gold.jpg');
 }
 body.naksh-page-bg #main-content .nx-editorial .nx-ed-cosmos-photo > img {
   z-index: 1;

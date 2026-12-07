@@ -138,7 +138,15 @@ test("A42 all 15 report detail pages show exact price, fictional sample, require
  }
  // Confirm the existing anonymous CTA still preserves its exact chosen SKU.
  await page.goto("/reports/name-correction-report",{waitUntil:"domcontentloaded"});
- await page.locator("[data-report-mobile-action]").getByRole("link",{name:"Review & continue"}).click();
+ const reviewLink=page.locator("[data-report-mobile-action]").getByRole("link",{name:"Review & continue"});
+ await expect.poll(()=>reviewLink.evaluate(link=>{
+   const launcher=document.querySelector('[data-testid="ask-ai-astro-launcher"]');
+   if(!launcher)return false;
+   const a=link.getBoundingClientRect(),b=launcher.getBoundingClientRect();
+   const hit=(el:Element,box:DOMRect)=>el.contains(document.elementFromPoint(box.left+box.width/2,box.top+box.height/2));
+   return hit(link,a)&&hit(launcher,b)&&(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top);
+ })).toBe(true);
+ await reviewLink.click();
  await expect(page).toHaveURL(/#report-purchase$/);
  await page.locator("#report-purchase").getByRole("button",{name:"Validate details INR 399"}).click();
  await expect(page).toHaveURL(/\/login\?/);

@@ -1,3 +1,4 @@
+import { calculationContractHeaders } from "@/lib/astrology/calculation-contract";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { birthCoordinatesShape, birthDateInputSchema } from "@/lib/validations/birth-input";
@@ -45,7 +46,7 @@ export async function POST(request: NextRequest) {
       const aiSummary = await completeAstrologyPrompt(prompt.system, prompt.user, horoscopeFallback(language));
       return { ...report, reportHash: cacheKey, language, aiSummary };
     });
-    return ok({ prediction: cached.value, cacheStatus: cached.cacheStatus });
+    return ok({ prediction: cached.value, cacheStatus: cached.cacheStatus }, { headers: calculationContractHeaders(cached.value) });
   } catch (error) {
     if (error instanceof AstrologyProviderUnavailableError) return fail(translatedApiMessage(readLanguageFromRequest(request), "serviceUnavailable"), 503);
     return handleApiError(error);

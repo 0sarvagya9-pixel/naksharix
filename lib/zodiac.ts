@@ -18,3 +18,7 @@ export type ZodiacSlug = (typeof zodiacSigns)[number]["slug"];
 export function getZodiacSign(slug: string) {
   return zodiacSigns.find((sign) => sign.slug === slug);
 }
+
+export function zodiacIntroduction(sign: (typeof zodiacSigns)[number]) {
+  return `${sign.name} is centered on ${sign.focus}. Reflect on your current alignment below, and verify details with a personalized chart.`;
+}

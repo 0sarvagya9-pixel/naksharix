@@ -78,3 +78,6 @@ BEGIN
     RAISE EXCEPTION 'An equal or older receipt rewrote a refreshed search source or document';
   END IF;
 END $$;
+
+-- The new public-heading cohort must preserve both earlier source and application receipts.
+\ir qa-public-heading-import.sql

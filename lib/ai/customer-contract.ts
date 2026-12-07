@@ -43,3 +43,20 @@ export function readMembershipAccount(value:unknown):{offer:MembershipOffer|null
  return {offer,memberships};
 }
 export function membershipMatchesOffer(row:MembershipRecord,offer:Pick<MembershipOffer,"version"|"pricePaise"|"unitsPerCycle"|"totalCycles">){return row.version===offer.version&&row.pricePaise===offer.pricePaise&&row.unitsPerCycle===offer.unitsPerCycle&&row.totalCycles===offer.totalCycles;}
+
+/** Bind each response to its original requested language, not the current
+ * interface locale. A receipt is not a native language certification. */
+export function readAiChatReply(value:unknown,expected:{paid:boolean;preview?:string}){
+ if(!record(value)||!text(value.answer,12000)||value.creditUsed!==(expected.paid?1:0))return null;
+ if(expected.preview){
+  if(expected.paid||value.responseLocaleRequested!==expected.preview||value.answerLanguageRequested!==expected.preview||value.answerLanguageAssessment!=="script-compatible-unverified")return null;
+  return {answer:value.answer.trim(),requestedLocale:expected.preview,assessment:"script-compatible-unverified" as const};
+ }
+ if(value.responseLocaleRequested!==undefined||value.answerLanguageAssessment!==undefined)return null;
+ const language=value.answerLanguageRequested;
+ if(language!==undefined&&language!=="en"&&language!=="hi"&&language!=="hinglish")return null;
+ return {answer:value.answer.trim(),requestedLocale:typeof language==="string"?language:undefined,assessment:undefined};
+}
+export function chatRequestedLanguageTag(code:string|undefined){
+ return code==="hinglish"?"hi-Latn":code;
+}

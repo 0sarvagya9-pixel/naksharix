@@ -50,6 +50,25 @@ SPEC = importlib.util.spec_from_file_location("offline_mt", Path(__file__).with_
 base = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(base)
 
+# Source-bound technical identifiers are not ordinary translatable English.
+# This explicit list is deliberately narrower than arbitrary capitalized words.
+# Base numeric, placeholder, URL, email, canonical-term and content checks
+# still run against the original source/result BEFORE this script-only check.
+SOURCE_TECHNICAL_IDS = re.compile(
+    r"(?<![A-Za-z0-9_])(?:UTF-8|SUPER_ADMIN|API_KEY|CC0|D(?:1|2|3|4|7|9|10|12|16|20|24|27|30|40|45|60)|"
+    r"AI|API|VIP|SKU|PIN|HTTPS|HTTP|URL|CSRF|DNS|SPF|DKIM|DMARC|IST|ID|HTML|ASCII|RAM|CMS|ZIP|TXT|JSON|SSL|CSS|UI|SEO|RTL|FAQ|QR|GPS|KYC|SLA|SOP|HD|NASA|POST)(?![A-Za-z0-9_])"
+)
+
+def strip_source_technical_identifiers(source, result):
+    from collections import Counter
+    allowance = Counter(SOURCE_TECHNICAL_IDS.findall(source))
+    actual = Counter(SOURCE_TECHNICAL_IDS.findall(result))
+    # No invented, duplicated, or substring-matched Latin tokens.
+    if any(count > allowance[token] for token, count in actual.items()):
+        return None
+    return SOURCE_TECHNICAL_IDS.sub("", result)
+
+
 def validated(unit, result, code):
     error = base.valid(unit, result, code)
     if error:
@@ -59,7 +78,10 @@ def validated(unit, result, code):
     _, low, high = TARGETS[code]
     # All letters must be in the required script, except exact protected
     # Latin identifiers. Mixed Oriya/Bengali/Arabic Santali fails closed.
-    stripped = base.PROTECTED.sub("", result)
+    literal_stripped = strip_source_technical_identifiers(unit["source"], result)
+    if literal_stripped is None:
+        return "MIXED_OR_WRONG_SCRIPT"
+    stripped = base.PROTECTED.sub("", literal_stripped)
     for term in ("Kundli", "Panchang", "Puja", "Naksharix", "NAKSHARIX"):
         stripped = stripped.replace(term, "")
     # Combining marks are also script-specific (e.g. Odia visarga in
@@ -73,6 +95,46 @@ def validated(unit, result, code):
 def require_target(vocabulary, tag):
     if not isinstance(vocabulary, (list, dict)) or tag not in vocabulary:
         raise RuntimeError("Indic target is missing from the model source vocabulary: " + tag)
+
+
+def reuse_exact_text(units, entries, code, blocked=()):
+    """Reuse one unambiguous, valid same-locale draft for identical source text.
+
+    Missing-only grants and rejection holds apply to both donors and recipients.
+    Zodiac IDs remain separate even when an ordinary label has the same text.
+    Returned provenance records describe reuse; they are not new model outputs.
+    """
+    blocked = set(blocked)
+    groups = {}
+    for unit in units:
+        uid = unit["id"]
+        entry = entries.get(uid)
+        if uid in blocked or not isinstance(entry, dict):
+            continue
+        if entry.get("sourceSha256") != unit["sourceSha256"] or not isinstance(entry.get("text"), str):
+            continue
+        key = (base.unit_group(unit), unit["source"])
+        groups.setdefault(key, {}).setdefault(entry["text"], []).append(uid)
+    reused = {}
+    for unit in units:
+        uid = unit["id"]
+        if uid in entries or uid in blocked:
+            continue
+        candidates = groups.get((base.unit_group(unit), unit["source"]), {})
+        if len(candidates) != 1:
+            continue
+        text, donors = next(iter(candidates.items()))
+        if validated(unit, text, code) is not None:
+            continue
+        entries[uid] = {"sourceSha256": unit["sourceSha256"], "text": text,
+                        "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED"}
+        # Canonical literals are placeholders, not translated language evidence.
+        # A mixed donor set must retain the more conservative provenance too.
+        if (unit["source"] in base.CANONICAL and text == unit["source"]
+                and any(entries[donor].get("origin") == base.PLACEHOLDER_ORIGIN for donor in donors)):
+            entries[uid]["origin"] = base.PLACEHOLDER_ORIGIN
+        reused[uid] = {"sourceSha256": unit["sourceSha256"], "donorIds": sorted(donors)}
+    return reused
 
 def direct_translator(model):
     """Run the verified model directly for an English to Devanagari target."""
@@ -198,6 +260,15 @@ def self_test():
         assert validated(unit, sample, code) is None, (code, validated(unit, sample, code))
         assert validated(unit, unit["source"], code) is not None
         assert validated(unit, sample + " English", code) == "MIXED_OR_WRONG_SCRIPT"
+        technical = {"source": "Choose your language for AI API SKU D1 UTF-8"}
+        assert validated(technical, sample + " AI API SKU D1 UTF-8", code) is None, code
+        assert validated(technical, sample + " AI AI API SKU D1 UTF-8", code) == "MIXED_OR_WRONG_SCRIPT"
+        assert validated(technical, sample + " AI API SKU D1 UTF-8 GPS", code) == "MIXED_OR_WRONG_SCRIPT"
+        assert validated(technical, sample + " AI API SKU D9 UTF-8", code) == "PROTECTED_TOKEN_MISMATCH"
+        assert validated(technical, sample + " AI API SKU D1 UTF-8 Name", code) == "MIXED_OR_WRONG_SCRIPT"
+        assert validated({"source": "Choose your language for AI"}, "AI", code) is not None
+        assert validated({"source": "Choose your language for AI"}, sample + " AIX", code) == "MIXED_OR_WRONG_SCRIPT"
+        assert validated({"source": "Choose your language with Name"}, sample + " Name", code) == "MIXED_OR_WRONG_SCRIPT"
     print("INDIC_SCRIPT_VALIDATION_PASS: legacy checks plus 22-locale script fixtures (not model or native qualification)")
 
 def main():
@@ -271,8 +342,13 @@ def main():
         blocked={uid for uid,row in conflicts.items() if uid in by_id and isinstance(row,dict) and row.get("sourceSha256")==by_id[uid]["sourceSha256"]}
         blocked.update(base.selected_but_not_reusable(units, code, seed, entries, receipt.get("corpusSha256")))
         prior_rejections={row["id"] for row in previous.get("rejected",[]) if isinstance(row,dict) and "id" in row} if previous.get("sourceSha256")==digest else set()
+        exact_text_reuse = reuse_exact_text(units, entries, code, blocked | prior_rejections)
         missing=base.unique_missing(units,entries,blocked,prior_rejections)[:a.max_units]
         def save():
+            # unique_missing schedules one inference for duplicate source text;
+            # materialize its remaining granted IDs before persisting the pack.
+            held = blocked | prior_rejections | {row["id"] for row in rejected}
+            exact_text_reuse.update(reuse_exact_text(units, entries, code, held))
             evidence={"schemaVersion":1,"locale":code,"sourceSha256":digest,"targetTag":tag,
                 "model":MODEL,"revision":REV,"entries":entries,"rejected":rejected,
                 "complete":len(entries)==len(units),"releaseAuthorized":False,"adapter":receipt["adapter"]}
@@ -335,7 +411,7 @@ def main():
                 del entries[k]
                 rejected.append({"id":k,"reason":"DUPLICATE_ZODIAC_LABEL"})
         save()
-        result={"locale":code,"targetTag":tag,"generated":len(entries),"reused":reused,"rejected":len(rejected),"retryAttempts":retry_attempts,"protectedRetries":protected_retries,"protectedRepairs":protected_repairs,"requestedUnits":len(units),"unresolved":len(units)-len(entries),"status":"DRAFT_ONLY"}
+        result={"locale":code,"targetTag":tag,"generated":len(entries),"reused":reused,"exactTextReused":len(exact_text_reuse),"rejected":len(rejected),"retryAttempts":retry_attempts,"protectedRetries":protected_retries,"protectedRepairs":protected_repairs,"requestedUnits":len(units),"unresolved":len(units)-len(entries),"status":"DRAFT_ONLY"}
         receipt["results"].append(result);base.write(out/"receipt.json",receipt)
         print(json.dumps(result,ensure_ascii=False),flush=True)
     receipt["status"]="BOUNDED_RUN_FINISHED"

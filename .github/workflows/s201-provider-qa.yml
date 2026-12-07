@@ -1,0 +1,85 @@
+name: S2-01 provider qualification (isolated PostgreSQL)
+on:
+  push:
+    branches: [fix/s2-01-provider-review-20261205]
+    paths:
+      - .github/workflows/s201-provider-qa.yml
+      - scripts/qa-s201-provider-db.mjs
+      - app/api/admin/astrologers/**
+      - app/api/astrologer/**
+      - lib/astrologers/**
+      - components/admin-astrologer-review.tsx
+      - components/admin-credential-review.tsx
+  pull_request:
+    branches: [development/seo-completion-20261204]
+    paths:
+      - .github/workflows/s201-provider-qa.yml
+      - scripts/qa-s201-provider-db.mjs
+      - app/api/admin/astrologers/**
+      - app/api/astrologer/**
+      - lib/astrologers/**
+permissions:
+  contents: read
+jobs:
+  provider-db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: naksharix_s201
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/naksharix_s201?schema=public
+      S201_DISPOSABLE_DB: "1"
+      JWT_SECRET: ci-secret-ci-secret-ci-secret-ci-secret
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      ASTROLOGY_PROVIDER: own_engine
+      AI_ASTROLOGER_ENABLED: "false"
+      EMAIL_PROVIDER: disabled
+      PUJA_BOOKINGS_ENABLED: "false"
+      PUJA_PAYMENTS_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Generate client and provision disposable PostgreSQL only
+        run: |
+          set -euo pipefail
+          npx prisma generate
+          npx prisma db push --skip-generate
+      - name: Actual provider workflow and regressions without browser
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence-s201
+          node scripts/qa-s201-provider-db.mjs 2>&1 | tee evidence-s201/provider-db.log
+          node scripts/qa-provider-account-routes.mjs 2>&1 | tee evidence-s201/provider-routes.log
+          node scripts/qa-puja-partner-amendment.mjs 2>&1 | tee evidence-s201/pandit-amendment.log
+          node scripts/qa-booking-reliability.mjs 2>&1 | tee evidence-s201/booking.log
+      - name: Typecheck and exact commit evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD | tee evidence-s201/head.txt
+          npm run typecheck 2>&1 | tee evidence-s201/typecheck.log
+      - name: Preserve results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s201-provider-isolated-evidence
+          path: evidence-s201/
+          retention-days: 7

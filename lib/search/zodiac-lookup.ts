@@ -1,10 +1,15 @@
 import { normalizeSearchTerm } from "./public-search";
 import { zodiacLabels } from "./zodiac-labels";
+import { zodiacSourceTitles } from "./zodiac-source-titles";
 
 const lookup = new Map<string, Map<string, string>>();
-for (const [locale, aliases] of Object.entries(zodiacLabels)) {
-  const terms = new Map<string, string>();
-  for (const [label, slug] of Object.entries(aliases)) {
+const localeRows = [
+  ...Object.entries(zodiacLabels).map(([locale, aliases]) => [locale, Object.entries(aliases)] as const),
+  ...Object.entries(zodiacSourceTitles),
+];
+for (const [locale, aliases] of localeRows) {
+  const terms = lookup.get(locale) ?? new Map<string, string>();
+  for (const [label, slug] of aliases) {
     const normalized = normalizeSearchTerm(label);
     if (terms.has(normalized) && terms.get(normalized) !== slug) {
       throw new Error("Conflicting normalized sign for locale " + locale);

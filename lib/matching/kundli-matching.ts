@@ -1,16 +1,15 @@
-import type { AshtakootFactor, AstrologyBirthInput, AstrologyLanguage, BirthChartData, DoshaStatus, KundliMatchReport } from "@/lib/astrology/types";
+import { MATCHING_METHOD_ID, bindCalculationContract } from "@/lib/astrology/calculation-contract";
+import type { AshtakootFactor, AstrologyBirthInput, AstrologyLanguage, BirthChartData, MatchingDoshaStatus, KundliMatchReport } from "@/lib/astrology/types";
 
 type KootStatus = "good" | "average" | "concern";
 
-export type MatchingAshtakootFactor = AshtakootFactor & {
+export type MatchingAshtakootFactor = Omit<AshtakootFactor, "score" | "status" | "available"> & {
   koot: string;
   brideValue: string;
   groomValue: string;
   explanation: string;
-  status: KootStatus;
   basis: string;
-  available: boolean;
-};
+} & ({ available: true; score: number; status: KootStatus } | { available: false; score: null; status: "unavailable" });
 
 type CanonicalFactor = Pick<AshtakootFactor, "kootKey" | "ruleKey" | "brideKey" | "groomKey" | "details">;
 
@@ -27,11 +26,14 @@ export type PremiumKundliMatchReport = KundliMatchReport & {
     groom: MatchBasis;
   };
   manglikComparison: {
+    available: boolean;
+    brideAvailable: boolean;
+    groomAvailable: boolean;
     brideStatus: string;
     groomStatus: string;
     brideBasis: string;
     groomBasis: string;
-    compatible: boolean;
+    compatible: boolean | null;
     note: string;
   };
   reportReady: {
@@ -141,68 +143,74 @@ export function buildPremiumCompatibilityReport(
     groom: buildBasis(groomChart, groomRef, language)
   };
   const ashtakoot = brideRef && groomRef ? buildAshtakoot(brideChart, groomChart, brideRef, groomRef, language) : unavailableAshtakoot(language);
-  const totalScore = round(ashtakoot.reduce((sum, factor) => sum + factor.score, 0), 1);
-  const percentage = Math.round((totalScore / 36) * 100);
+  const scoreAvailable = ashtakoot.length === 8 && ashtakoot.every((factor) => factor.available);
+  const totalScore = scoreAvailable ? round(ashtakoot.reduce((sum, factor) => sum + (factor.available ? factor.score : 0), 0), 1) : null;
+  const percentage = totalScore === null ? null : Math.round((totalScore / 36) * 100);
   const rashiDistance = signNumber(brideChart.avakhada.moonSign) && signNumber(groomChart.avakhada.moonSign)
     ? circularDistance(signNumber(brideChart.avakhada.moonSign), signNumber(groomChart.avakhada.moonSign))
     : 0;
   const manglik = compareManglik(brideChart, groomChart, language);
   const nadiFactor = ashtakoot.find((factor) => factor.koot === labels.nadi);
   const bhakootFactor = ashtakoot.find((factor) => factor.koot === labels.bhakoot);
-  const emotional = insightScore(percentage, scoreOf(ashtakoot, labels.tara), 3, rashiDistance);
-  const mental = insightScore(percentage, scoreOf(ashtakoot, labels.grahMaitri), 5, rashiDistance);
-  const physical = insightScore(percentage, scoreOf(ashtakoot, labels.yoni), 4, rashiDistance, manglik.compatible ? 4 : -6);
-  const financial = insightScore(percentage, scoreOf(ashtakoot, labels.varna) + scoreOf(ashtakoot, labels.vashya), 3, rashiDistance);
-  const family = insightScore(percentage, scoreOf(ashtakoot, labels.bhakoot) + scoreOf(ashtakoot, labels.nadi), 15, rashiDistance);
-  const longTerm = Math.round((emotional + mental + physical + financial + family + percentage) / 6);
+  const emotional = percentage === null ? null : insightScore(percentage, scoreOf(ashtakoot, labels.tara), 3, rashiDistance);
+  const mental = percentage === null ? null : insightScore(percentage, scoreOf(ashtakoot, labels.grahMaitri), 5, rashiDistance);
+  const physical = percentage === null || manglik.compatible === null ? null : insightScore(percentage, scoreOf(ashtakoot, labels.yoni), 4, rashiDistance, manglik.compatible ? 4 : -6);
+  const financial = percentage === null ? null : insightScore(percentage, scoreOf(ashtakoot, labels.varna) + scoreOf(ashtakoot, labels.vashya), 3, rashiDistance);
+  const family = percentage === null ? null : insightScore(percentage, scoreOf(ashtakoot, labels.bhakoot) + scoreOf(ashtakoot, labels.nadi), 15, rashiDistance);
+  const longTerm = emotional === null || mental === null || physical === null || financial === null || family === null || percentage === null
+    ? null : Math.round((emotional + mental + physical + financial + family + percentage) / 6);
   const missingNotes = [
     ...ashtakoot.filter((factor) => !factor.available).map((factor) => `${factor.koot}: ${labels.insufficient}`),
-    ...(brideRef && groomRef ? [] : [labels.nakshatraRequired])
+    ...(brideRef && groomRef ? [] : [labels.nakshatraRequired]),
+    ...(manglik.available ? [] : [labels.notEnoughManglik])
   ];
   const limitationNotes = missingNotes.length ? missingNotes : [labels.calculationBasisNote];
 
-  return {
+  return bindCalculationContract({
     reportId: `match_${Date.now()}`,
     reportHash,
-    matchingMode: "naksharix_ashtakoot_27_nakshatra_v3",
+    matchingMode: MATCHING_METHOD_ID,
     brideProfile: { ...brideChart.profile, birthPlace: bride.birthPlace },
     groomProfile: { ...groomChart.profile, birthPlace: groom.birthPlace },
     brideChart,
     groomChart,
     gunaMilan: {
+      available: scoreAvailable,
       totalScore,
       maxScore: 36,
       percentage,
-      verdict: verdictFor(totalScore, language),
+      verdict: totalScore === null || !manglik.available ? labels.incompleteMatching : verdictFor(totalScore, language),
       ashtakoot
     },
     doshaAnalysis: {
-      brideManglik: brideChart.manglikDosha,
-      groomManglik: groomChart.manglikDosha,
+      brideManglik: matchingManglikAssessment(brideChart, manglik.bride, language),
+      groomManglik: matchingManglikAssessment(groomChart, manglik.groom, language),
       manglikCompatibility: manglik.note,
-      nadiDosh: doshaFromFactor(Boolean(nadiFactor && nadiFactor.score === 0), nadiFactor?.explanation ?? labels.insufficient, language),
-      bhakootDosh: doshaFromFactor(Boolean(bhakootFactor && bhakootFactor.score === 0), bhakootFactor?.explanation ?? labels.insufficient, language),
+      nadiDosh: doshaFromFactor(nadiFactor, language),
+      bhakootDosh: doshaFromFactor(bhakootFactor, language),
       remedies: practicalGuidance(language)
     },
     compatibility: { emotional, mental, physical, financial, family, longTerm },
-    aiSummary: labels.aiFallback,
+    aiSummary: scoreAvailable && manglik.available ? labels.aiFallback : labels.incompleteMatching,
     disclaimer: labels.disclaimer,
     generatedAt: new Date().toISOString(),
     limitationNotes,
     strengths: buildStrengths(totalScore, ashtakoot, manglik.compatible, language),
-    concerns: buildConcerns(totalScore, nadiFactor?.score ?? 0, bhakootFactor?.score ?? 0, manglik.compatible, language),
+    concerns: buildConcerns(totalScore, nadiFactor?.score ?? null, bhakootFactor?.score ?? null, manglik.compatible, language),
     practicalGuidance: practicalGuidance(language),
     moonCompatibility: moonCompatibilityLine(brideChart.avakhada.moonSign, groomChart.avakhada.moonSign, rashiDistance, language),
     nakshatraCompatibility: nakshatraCompatibilityLine(brideRef, groomRef, language),
     calculationBasis: basis,
-    manglikComparison: manglik,
+    manglikComparison: {available: manglik.available, brideAvailable: manglik.bride.available, groomAvailable: manglik.groom.available,
+      brideStatus: manglik.brideStatus, groomStatus: manglik.groomStatus, brideBasis: manglik.brideBasis, groomBasis: manglik.groomBasis,
+      compatible: manglik.compatible, note: manglik.note},
     reportReady: {
       title: labels.matchingReportComingSoon,
       sections: [labels.score, labels.guna, labels.manglik, labels.compatibility, labels.guidance],
       downloadAvailable: false,
       note: labels.reportReadyNote
     }
-  };
+  }, "matching");
 }
 
 export function validateAshtakootFactors(factors: Array<Pick<MatchingAshtakootFactor, "koot" | "score" | "maxScore">>) {
@@ -210,7 +218,7 @@ export function validateAshtakootFactors(factors: Array<Pick<MatchingAshtakootFa
   const totalMax = factors.reduce((sum, factor) => sum + factor.maxScore, 0);
   if (totalMax !== 36) issues.push(`Ashtakoot max total must be 36, received ${totalMax}.`);
   factors.forEach((factor) => {
-    if (factor.score < 0 || factor.score > factor.maxScore) issues.push(`${factor.koot} score ${factor.score} is outside 0-${factor.maxScore}.`);
+    if (typeof factor.score !== "number" || !Number.isFinite(factor.score) || factor.score < 0 || factor.score > factor.maxScore) issues.push(`${factor.koot} score ${factor.score} is unavailable or outside 0-${factor.maxScore}.`);
   });
   return { ok: issues.length === 0, totalMax, issues };
 }
@@ -388,15 +396,19 @@ function compareManglik(brideChart: BirthChartData, groomChart: BirthChartData, 
   const labels = copy(language);
   const bride = manglikDetails(brideChart, language);
   const groom = manglikDetails(groomChart, language);
-  const compatible = bride.rank === groom.rank || Math.abs(bride.rank - groom.rank) <= 1;
-  const noStrongSignal = bride.rank === 0 && groom.rank === 0;
+  const available = bride.available && groom.available;
+  const compatible = bride.rank === null || groom.rank === null ? null : bride.rank === groom.rank || Math.abs(bride.rank - groom.rank) <= 1;
+  const noStrongSignal = available && bride.rank === 0 && groom.rank === 0;
   return {
+    available,
+    bride,
+    groom,
     brideStatus: bride.status,
     groomStatus: groom.status,
     brideBasis: noStrongSignal ? "" : bride.basis,
     groomBasis: noStrongSignal ? "" : groom.basis,
     compatible,
-    note: noStrongSignal ? labels.manglikNoStrongSignal : compatible ? labels.manglikBalanced : labels.manglikReview
+    note: !available ? labels.notEnoughManglik : noStrongSignal ? labels.manglikNoStrongSignal : compatible ? labels.manglikBalanced : labels.manglikReview
   };
 }
 
@@ -407,13 +419,22 @@ function manglikDetails(chart: BirthChartData, language: AstrologyLanguage) {
     manglik?.marsHouseFromLagna,
     manglik?.marsHouseFromMoon,
     manglik?.marsHouseFromVenus
-  ].filter((value): value is number => typeof value === "number");
-  if (!houses.length && !chart.manglikDosha?.summary) return { status: labels.notEnoughManglik, rank: 0, basis: labels.notEnoughManglik };
+  ];
+  if (manglik?.available === false || chart.manglikDosha?.available === false ||
+      !houses.every((value): value is number => typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 12)) {
+    return { available: false as const, status: labels.notAvailable, rank: null, basis: labels.notEnoughManglik };
+  }
   const sensitiveHits = houses.filter((house) => [1, 2, 4, 7, 8, 12].includes(house)).length;
   const rank = sensitiveHits >= 3 ? 3 : sensitiveHits === 2 ? 2 : sensitiveHits === 1 || chart.manglikDosha?.present ? 1 : 0;
   const status = rank === 3 ? labels.strong : rank === 2 ? labels.moderate : rank === 1 ? labels.mild : labels.none;
   const basis = houses.length ? labels.manglikBasis(houses.join(", ")) : chart.manglikDosha?.summary ?? labels.notEnoughManglik;
-  return { status, rank, basis };
+  return { available: true as const, status, rank, basis };
+}
+
+function matchingManglikAssessment(chart: BirthChartData, details: ReturnType<typeof manglikDetails>, language: AstrologyLanguage): MatchingDoshaStatus {
+  if (!details.available) return {available: false, present: null, severity: copy(language).notAvailable, summary: details.basis, remedies: []};
+  return {...chart.manglikDosha, available: true, present: chart.manglikDosha?.present ?? details.rank > 0,
+    summary: chart.manglikDosha?.summary || details.basis, remedies: chart.manglikDosha?.remedies ?? []};
 }
 
 function factor(koot: string, score: number, maxScore: number, brideValue: string, groomValue: string, basis: string, explanation: string, language: AstrologyLanguage, canonical: CanonicalFactor = {}): MatchingAshtakootFactor {
@@ -424,11 +445,14 @@ function factor(koot: string, score: number, maxScore: number, brideValue: strin
 
 function unavailableFactor(koot: string, maxScore: number, basis: string, language: AstrologyLanguage): MatchingAshtakootFactor {
   const labels = copy(language);
-  return { koot, name: koot, score: 0, maxScore, brideValue: labels.notAvailable, groomValue: labels.notAvailable, explanation: labels.insufficient, meaning: labels.insufficient, result: labels.insufficient, status: "concern", basis, available: false };
+  const kootKey = (["varna", "vashya", "tara", "yoni", "grahaMaitri", "gana", "bhakoot", "nadi"] as const)[maxScore - 1];
+  return { kootKey, koot, name: koot, score: null, maxScore, brideValue: labels.notAvailable, groomValue: labels.notAvailable, explanation: labels.insufficient, meaning: labels.insufficient, result: labels.insufficient, status: "unavailable", basis, available: false };
 }
 
-function doshaFromFactor(present: boolean, summary: string, language: AstrologyLanguage): DoshaStatus {
-  return { present, severity: present ? copy(language).review : copy(language).none, summary, remedies: practicalGuidance(language) };
+function doshaFromFactor(value: MatchingAshtakootFactor | undefined, language: AstrologyLanguage): MatchingDoshaStatus {
+  if (!value?.available) return {available: false, present: null, severity: copy(language).notAvailable, summary: copy(language).insufficient, remedies: []};
+  const present = value.score === 0;
+  return {available: true, present, severity: present ? copy(language).review : copy(language).none, summary: value.explanation, remedies: practicalGuidance(language)};
 }
 
 function buildBasis(chart: BirthChartData, ref: NakshatraRef | undefined, language: AstrologyLanguage): MatchBasis {
@@ -466,12 +490,14 @@ function varnaForSign(sign: string | undefined) {
 function vashyaGroup(chart: BirthChartData) {
   const moon = chart.planetPositions?.find((planet) => sameToken(planet.planet, "Moon"));
   const sign = chart.avakhada.moonSign;
-  const degree = moon?.degree ?? 0;
+  const degree = moon?.degree;
   if (sign === "Aries" || sign === "Taurus") return "Chatushpada";
   if (sign === "Gemini" || sign === "Virgo" || sign === "Libra" || sign === "Aquarius") return "Manav";
   if (sign === "Cancer" || sign === "Pisces") return "Jalachara";
   if (sign === "Leo") return "Vanachara";
   if (sign === "Scorpio") return "Keeta";
+  // The two split signs cannot be classified from a fabricated zero degree.
+  if (typeof degree !== "number" || !Number.isFinite(degree) || degree < 0 || degree >= 30) return undefined;
   if (sign === "Sagittarius") return degree < 15 ? "Manav" : "Chatushpada";
   if (sign === "Capricorn") return degree < 15 ? "Chatushpada" : "Jalachara";
   return undefined;
@@ -518,10 +544,10 @@ function insightScore(gunaPercentage: number, factorScore: number, factorMax: nu
   return clampScore(36 + Math.round(gunaPercentage * 0.35) + factorPart + distancePart + adjustment);
 }
 
-function buildStrengths(totalScore: number, factors: MatchingAshtakootFactor[], manglikCompatible: boolean, language: AstrologyLanguage) {
+function buildStrengths(totalScore: number | null, factors: MatchingAshtakootFactor[], manglikCompatible: boolean | null, language: AstrologyLanguage) {
   const labels = copy(language);
   const strengths = [labels.strengthCommunication];
-  if (totalScore >= 24) strengths.push(labels.strengthGuna);
+  if (totalScore !== null && totalScore >= 24) strengths.push(labels.strengthGuna);
   if (scoreOf(factors, labels.tara) >= 1.5) strengths.push(labels.strengthTara);
   if (scoreOf(factors, labels.grahMaitri) >= 3) strengths.push(labels.strengthGrah);
   if (scoreOf(factors, labels.yoni) >= 2) strengths.push(labels.strengthYoni);
@@ -529,14 +555,14 @@ function buildStrengths(totalScore: number, factors: MatchingAshtakootFactor[], 
   return strengths;
 }
 
-function buildConcerns(totalScore: number, nadiScore: number, bhakootScore: number, manglikCompatible: boolean, language: AstrologyLanguage) {
+function buildConcerns(totalScore: number | null, nadiScore: number | null, bhakootScore: number | null, manglikCompatible: boolean | null, language: AstrologyLanguage) {
   const labels = copy(language);
   const concerns: string[] = [];
-  if (totalScore < 18) concerns.push(labels.concernGunaLow);
-  else if (totalScore < 24) concerns.push(labels.concernGunaAverage);
+  if (totalScore !== null && totalScore < 18) concerns.push(labels.concernGunaLow);
+  else if (totalScore !== null && totalScore < 24) concerns.push(labels.concernGunaAverage);
   if (nadiScore === 0) concerns.push(labels.concernNadi);
   if (bhakootScore === 0) concerns.push(labels.concernBhakoot);
-  if (!manglikCompatible) concerns.push(labels.concernManglik);
+  if (manglikCompatible === false) concerns.push(labels.concernManglik);
   concerns.push(labels.concernNoGuarantee);
   return concerns;
 }
@@ -664,7 +690,7 @@ function copy(language: AstrologyLanguage) {
     insufficientMoon: "चंद्र राशि डेटा पर्याप्त नहीं है।", insufficientNakshatra: "नक्षत्र डेटा पर्याप्त नहीं है।",
     verdictStrong: "मजबूत मिलान संकेत हैं।", verdictGood: "अच्छा मिलान है, फिर भी व्यावहारिक तैयारी रखें।", verdictAverage: "औसत/कार्यशील मेल है; सावधानी उपयोगी है।", verdictReview: "विस्तृत समीक्षा जरूरी है।",
     calculationBasisNote: "यह अष्टकूट स्कोर चंद्र राशि, नक्षत्र, गण, नाड़ी, योनि, राशि स्वामी, वर्ण, वश्य, तारा दूरी और भकूट राशि-दूरी नियमों के आधार पर निकाला गया है।",
-    aiFallback: "गणना-आधारित मिलान तैयार है।", disclaimer: "कुंडली मिलान मार्गदर्शन है, विवाह परिणाम की गारंटी नहीं।", reportReadyTitle: "मिलान रिपोर्ट संरचना", matchingReportComingSoon: "मिलान रिपोर्ट जल्द आएगी", reportReadyNote: "डाउनलोड योग्य मिलान PDF अभी सक्रिय नहीं है।", score: "स्कोर", guna: "गुण", manglik: "मांगलिक", compatibility: "अनुकूलता", guidance: "मार्गदर्शन"
+    incompleteMatching: "आवश्यक कुंडली डेटा अधूरा है; पूर्ण मिलान का निष्कर्ष उपलब्ध नहीं है।", aiFallback: "गणना-आधारित मिलान तैयार है।", disclaimer: "कुंडली मिलान मार्गदर्शन है, विवाह परिणाम की गारंटी नहीं।", reportReadyTitle: "मिलान रिपोर्ट संरचना", matchingReportComingSoon: "मिलान रिपोर्ट जल्द आएगी", reportReadyNote: "डाउनलोड योग्य मिलान PDF अभी सक्रिय नहीं है।", score: "स्कोर", guna: "गुण", manglik: "मांगलिक", compatibility: "अनुकूलता", guidance: "मार्गदर्शन"
   };
   if (language === "hinglish") return {
     varna: "Varna", vashya: "Vashya", tara: "Tara", yoni: "Yoni", grahMaitri: "Graha Maitri", gana: "Gana", bhakoot: "Bhakoot", nadi: "Nadi",
@@ -684,7 +710,7 @@ function copy(language: AstrologyLanguage) {
     insufficientMoon: "Moon sign data enough nahi hai.", insufficientNakshatra: "Nakshatra data enough nahi hai.",
     verdictStrong: "Strong matching signals hain.", verdictGood: "Good match hai, practical readiness rakhein.", verdictAverage: "Average/workable match hai; caution helpful hai.", verdictReview: "Detailed review zaroori hai.",
     calculationBasisNote: "Ye Ashtakoot score Moon sign, Nakshatra, Gana, Nadi, Yoni, Rashi lord, Varna, Vashya, Tara distance aur Bhakoot sign-distance rules ke basis par calculate hua hai.",
-    aiFallback: "Calculated matching ready hai.", disclaimer: "Kundli Milan guidance hai, marriage outcome ki guarantee nahi.", reportReadyTitle: "Matching Report Structure", matchingReportComingSoon: "Matching report jaldi aayegi", reportReadyNote: "Downloadable matching PDF abhi active nahi hai.", score: "Score", guna: "Guna", manglik: "Manglik", compatibility: "Compatibility", guidance: "Guidance"
+    incompleteMatching: "Zaroori chart data adhoora hai; poore milan ka nateeja available nahi hai.", aiFallback: "Calculated matching ready hai.", disclaimer: "Kundli Milan guidance hai, marriage outcome ki guarantee nahi.", reportReadyTitle: "Matching Report Structure", matchingReportComingSoon: "Matching report jaldi aayegi", reportReadyNote: "Downloadable matching PDF abhi active nahi hai.", score: "Score", guna: "Guna", manglik: "Manglik", compatibility: "Compatibility", guidance: "Guidance"
   };
   return {
     varna: "Varna", vashya: "Vashya", tara: "Tara", yoni: "Yoni", grahMaitri: "Graha Maitri", gana: "Gana", bhakoot: "Bhakoot", nadi: "Nadi",
@@ -704,6 +730,6 @@ function copy(language: AstrologyLanguage) {
     insufficientMoon: "Moon sign data is not sufficient.", insufficientNakshatra: "Nakshatra data is not sufficient.",
     verdictStrong: "Strong matching indicators.", verdictGood: "Good match, with practical readiness still important.", verdictAverage: "Average or workable match; caution is useful.", verdictReview: "Detailed review is recommended.",
     calculationBasisNote: "This Ashtakoot score uses Moon sign, Nakshatra, Gana, Nadi, Yoni, Rashi lord, Varna, Vashya, Tara distance, and Bhakoot sign-distance rules.",
-    aiFallback: "Calculated matching report is ready.", disclaimer: "Kundli matching is guidance, not a guarantee of marriage outcome.", reportReadyTitle: "Matching Report Structure", matchingReportComingSoon: "Matching report coming soon", reportReadyNote: "Downloadable matching PDF is not active yet.", score: "Score", guna: "Guna", manglik: "Manglik", compatibility: "Compatibility", guidance: "Guidance"
+    incompleteMatching: "Required chart data is incomplete; an overall matching conclusion is not available.", aiFallback: "Calculated matching report is ready.", disclaimer: "Kundli matching is guidance, not a guarantee of marriage outcome.", reportReadyTitle: "Matching Report Structure", matchingReportComingSoon: "Matching report coming soon", reportReadyNote: "Downloadable matching PDF is not active yet.", score: "Score", guna: "Guna", manglik: "Manglik", compatibility: "Compatibility", guidance: "Guidance"
   };
 }

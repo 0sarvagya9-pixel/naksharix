@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import type { BusinessBillingDraft } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { env } from "@/lib/env";
-import { businessEnabled, lockBusinessTenant } from "@/lib/business-integrations/ledger";
+import { businessEnabled, lockBusinessTenant, reconcileAbandonedBusinessReservations } from "@/lib/business-integrations/ledger";
 import { billingDraftBlockers, billingPeriodBounds, BusinessBillingError, checkedBillingUsage, validBillingPaymentReference } from "@/lib/business-integrations/billing-contract";
 
 export const businessBillingDraftsEnabled = () => businessEnabled() && env.B2B_BILLING_DRAFTS_ENABLED === "true";
@@ -55,6 +55,9 @@ export async function prepareBusinessBillingDraft(ownerUserId: string, input: { 
     if (tenant.status !== "ACTIVE" || tenant.contractExpiresAt <= (now ?? new Date())) throw new BusinessBillingError("INACTIVE_TENANT");
     const existing = await tx.businessBillingDraft.findUnique({ where: { tenantId_period: input } });
     if (existing) return { created: false, draft: billingDraftView(existing) };
+    // Keep newly reserved calls unsettled; recover only genuinely abandoned
+    // calls using the same deadline and lock as final delivery.
+    await reconcileAbandonedBusinessReservations(tx, tenant.id, input.period, now ?? new Date());
     const usage = await tx.businessUsageMonth.findUnique({ where: { tenantId_period: input } });
     if (!usage) throw new BusinessBillingError("NOT_FOUND", 404);
     const grouped = await tx.businessUsageCall.groupBy({ by: ["state"], where: input, _sum: { units: true }, _count: { _all: true } });

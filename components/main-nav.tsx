@@ -208,7 +208,13 @@ export function MainNav() {
     let active = true;
     setMobileAuthReady(false);
     fetch("/api/auth/me", { cache: "no-store", credentials: "same-origin" })
-      .then(async response => response.ok ? (await response.json()).data?.user ?? null : null)
+      .then(async response => {
+        if (!response.ok) {
+          await response.arrayBuffer();
+          return null;
+        }
+        return (await response.json()).data?.user ?? null;
+      })
       .then(value => { if (active) setMobileUser(value); })
       .catch(() => { if (active) setMobileUser(null); })
       .finally(() => { if (active) setMobileAuthReady(true); });
