@@ -7,6 +7,7 @@ on:
       - "app/api/mobile/**"
       - "scripts/qa-mobile-*.mjs"
       - "scripts/qa-android-artifact.py"
+      - "scripts/qa-android-emulator.py"
       - ".github/workflows/android-native-build.yml"
   push:
     branches: [complete-production-polish]
@@ -15,8 +16,10 @@ on:
       - "app/api/mobile/**"
       - "scripts/qa-mobile-*.mjs"
       - "scripts/qa-android-artifact.py"
+      - "scripts/qa-android-emulator.py"
       - ".github/workflows/android-native-build.yml"
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -64,13 +67,25 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/android-security"
           set +e
-          npm audit --audit-level=high --json > "$RUNNER_TEMP/android-security/mobile-full-audit.json"
+          npm audit --audit-level=low --json > "$RUNNER_TEMP/android-security/mobile-full-audit.json"
           full_status=$?
-          npm audit --omit=dev --audit-level=high --json > "$RUNNER_TEMP/android-security/mobile-production-audit.json"
+          npm audit --omit=dev --audit-level=low --json > "$RUNNER_TEMP/android-security/mobile-production-audit.json"
           production_status=$?
           set -e
           git rev-parse HEAD > "$RUNNER_TEMP/android-security/source-commit.txt"
           test "$full_status" -eq 0 && test "$production_status" -eq 0
+          node <<'JS'
+          const fs=require('node:fs'), assert=require('node:assert/strict');
+          for(const kind of ['full','production']){
+            const report=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/android-security/mobile-'+kind+'-audit.json','utf8'));
+            assert.ok(!report.error,'npm audit returned an error');
+            assert.ok(report.metadata?.vulnerabilities,'Missing audit metadata');
+            for(const severity of ['info','low','moderate','high','critical','total']){
+              assert.equal(report.metadata.vulnerabilities[severity],0,kind+' '+severity);
+            }
+          }
+          console.log('ANDROID_DEPENDENCY_ZERO_AUDIT_PASS');
+          JS
       - name: Preserve exact-source mobile dependency audit
         if: always()
         uses: actions/upload-artifact@v4
@@ -188,4 +203,114 @@ jobs:
           name: naksharix-android-v2-INTERNAL-TESTING-APK
           path: mobile-app/android/app/build/outputs/apk/release/app-release.apk
           retention-days: 7
+          if-no-files-found: error
+
+  installed-emulator:
+    needs: android-internal-apk
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: naksharix-android-v2-INTERNAL-TESTING-APK
+          path: proof/input
+      - uses: actions/download-artifact@v4
+        with:
+          name: naksharix-android-v2-artifact-security
+          path: proof/build-security
+      - name: Bind the same-run APK to exact build source and verified bytes
+        shell: bash
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          python <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          digest=lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          git=lambda name: subprocess.check_output(['git','rev-parse',name],text=True).strip()
+          source=os.environ['EXPECTED_SOURCE_SHA']
+          proof=Path('proof/build-security/android-artifact-verification.json')
+          apk=Path('proof/input/app-release.apk')
+          r=json.loads(proof.read_bytes())
+          assert r['status']=='PASS' and git('HEAD')==source==r['sourceCommit']
+          assert git('HEAD^{tree}')==r['sourceTree'] and git('HEAD:mobile-app')==r['mobileTree']
+          assert r['productionSigningClaimed'] is False and r['storeSubmissionClaimed'] is False
+          assert r['manifest']['signingScope']=='ANDROID_DEBUG_KEY_INTERNAL_TESTING_ONLY'
+          assert r['manifest']['debuggable'] is False and r['manifest']['effectiveCleartextTraffic'] is False
+          assert apk.is_file() and apk.stat().st_size==r['apk']['bytes'] and digest(apk)==r['apk']['sha256']
+          paths={x['path'] for x in r['sourceFiles']}
+          assert paths=={'mobile-app/package.json','mobile-app/package-lock.json','mobile-app/app.json','mobile-app/scripts/expo-tar8-compat.cjs','.github/workflows/android-native-build.yml','scripts/qa-android-artifact.py'}
+          for item in r['sourceFiles']: assert digest(item['path'])==item['sha256']
+          Path('proof/same-run-build-binding.json').write_text(json.dumps({'sourceCommit':source,'sourceTree':r['sourceTree'],'mobileTree':r['mobileTree'],'apkSha256':r['apk']['sha256'],'runId':os.environ['GITHUB_RUN_ID'],'internalOnly':True},indent=2))
+          print('SAME_RUN_APK_SOURCE_BINDING_PASS')
+          PY
+          cp proof/input/app-release.apk "$RUNNER_TEMP/naksharix.apk"
+          python scripts/qa-android-emulator.py --self-test
+      - name: Install and exercise the app on an Android 34 emulator
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          sdkmanager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          avdmanager="$sdk/cmdline-tools/latest/bin/avdmanager"
+          export PATH="$sdk/platform-tools:$sdk/emulator:$PATH"
+          test -c /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          "$sdkmanager" --install "platform-tools" "emulator" "system-images;android-34;default;x86_64"
+          export ANDROID_USER_HOME="$RUNNER_TEMP/naksharix-android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          avd="$ANDROID_AVD_HOME/naksharix-proof.avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          "$avdmanager" create avd -n naksharix-proof -p "$avd" -k "system-images;android-34;default;x86_64" --force <<< no
+          test -s "$avd/config.ini"
+          # Recent command-line tools and emulator distributions can use different
+          # default discovery folders; register the actual generated device here.
+          printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-34\n' "$avd" > "$ANDROID_AVD_HOME/naksharix-proof.ini"
+          emulator -list-avds | grep -Fx naksharix-proof
+          emulator -avd naksharix-proof -accel on -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 2048 > proof/emulator.log 2>&1 &
+          emulator_pid=$!
+          trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..45}; do
+            if ! kill -0 "$emulator_pid" 2>/dev/null; then cat proof/emulator.log; exit 1; fi
+            if adb -e get-state 2>/dev/null | grep -qx device; then break; fi
+            sleep 3
+          done
+          adb -e get-state | grep -qx device
+          timeout 240 bash -c 'until test "$(adb -e shell getprop sys.boot_completed | tr -d "\r")" = 1; do sleep 2; done'
+          adb -e shell input keyevent KEYCODE_WAKEUP
+          adb -e shell wm dismiss-keyguard
+          adb -e shell wm size 1080x1920
+          adb -e shell wm density 360
+          adb -e shell settings put global window_animation_scale 0
+          adb -e shell settings put global transition_animation_scale 0
+          adb -e shell settings put global animator_duration_scale 0
+          GITHUB_SHA="$(git rev-parse HEAD)" python scripts/qa-android-emulator.py --apk "$RUNNER_TEMP/naksharix.apk" --out proof
+      - name: Check installed emulator acceptance belongs to the exact APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          python <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path('proof/same-run-build-binding.json').read_bytes())
+          r=json.loads(Path('proof/result.json').read_bytes())
+          assert r['status']=='PASS' and r['apkSha256']==p['apkSha256'] and r['sourceCommit']==p['sourceCommit']
+          assert set(['network-disabled','english-first-launch','selected-hindi','hindi-after-process-restart','offline-hindi-numerology','completed'])<=set(r['observations'])
+          print('SAME_RUN_INSTALLED_EMULATOR_PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naksharix-android-same-run-emulator-proof
+          path: |
+            proof/*.json
+            proof/*.xml
+            proof/*.png
+            proof/emulator.log
+          retention-days: 14
           if-no-files-found: error
