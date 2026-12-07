@@ -1,0 +1,63 @@
+name: S2-20 isolated pinned public runtime vendoring
+on:
+  push:
+    branches: [fix/stage2-sinhala-shaping-qualification-20261207]
+    paths: ['.github/workflows/stage2-vendor-sinhala-once.yml']
+permissions:
+  contents: write
+jobs:
+  vendor:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.ref == 'refs/heads/fix/stage2-sinhala-shaping-qualification-20261207'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and add exact upstream distribution only
+        env:
+          EXPECTED_HEAD: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          dest=vendor/harfbuzzjs-1.6.4
+          test ! -e "$dest"
+          mkdir -p "$RUNNER_TEMP/vendor-package"
+          (
+            cd "$RUNNER_TEMP/vendor-package"
+            npm pack harfbuzzjs@1.6.4 --ignore-scripts --json > pack.json
+            node --input-type=commonjs -e 'const fs=require("fs"),c=require("crypto");const b=fs.readFileSync("harfbuzzjs-1.6.4.tgz");const h="sha512-"+c.createHash("sha512").update(b).digest("base64");if(h!=="sha512-T/PyfhVt1gGR2Tkf5KJUj1DQFkVBXHw552lS1iLEEDhV1Lukb3eq1pk2ov85kgbT2YUiZtJBTak9w+M7YgzUEQ==")throw Error("Unqualified tarball");'
+            tar -xzf harfbuzzjs-1.6.4.tgz
+          )
+          mkdir -p "$dest/dist"
+          # Only the exact published public package files; never include corpus, secrets or other repo data.
+          for f in LICENSE README.md package.json dist/index.mjs dist/index.d.mts dist/harfbuzz.js dist/harfbuzz.d.ts dist/harfbuzz.wasm dist/harfbuzz-subset.wasm; do
+            cp "$RUNNER_TEMP/vendor-package/package/$f" "$dest/$f"
+          done
+          (
+            cd "$dest"
+            sha256sum -c <<'HASHES'
+          5d09767b2cc476f08028b56d9384dc45061c5a3e90f9ad966e44addc8d26c8b1  LICENSE
+          92200c5035787f530332dcf547b22fceace4d18ee9253995f213d49c09143cb4  package.json
+          16016989059a6600a1b82b42f61b494c776db02dec49bf645af65b8a5e599bf9  dist/index.mjs
+          eea353da4ea469ed438573b798ff8b718be9cd11c29f373c61a13800cf696bd4  dist/index.d.mts
+          28392846ce6accb53e34bdce197b8aa00721e84846ff4b2c0ccfad5137a0e699  dist/harfbuzz.js
+          cefebb8ca09735209697b49bbf0a87647882973e21c7cf145a40693df57dfca2  dist/harfbuzz.d.ts
+          6eeed8e1bc9ad7773038e48ff8f9e07e0ad228572c594b45e5357e9c2f7a0b2e  dist/harfbuzz.wasm
+          62415fe6bad92ef16f3e5d2dbed6c66a4adec7f5a59c6d27084811c92cce1ba5  dist/harfbuzz-subset.wasm
+          HASHES
+          )
+          git add -- "$dest"
+          test "$(git diff --cached --name-only | wc -l)" -eq 9
+          if git diff --cached --name-only | grep -v '^vendor/harfbuzzjs-1.6.4/'; then exit 1; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'S2-20 vendor exact previously qualified public HarfBuzz runtime'
+          # Non-force push rejects any concurrent change. Only the isolated draft branch is writable here.
+          git push origin HEAD:refs/heads/fix/stage2-sinhala-shaping-qualification-20261207
