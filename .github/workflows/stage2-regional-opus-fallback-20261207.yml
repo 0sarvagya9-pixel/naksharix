@@ -1,0 +1,89 @@
+name: Held regional OPUS fallback (six-route isolated pilot)
+on:
+  push:
+    branches: [work/stage2-regional-opus-fallback-20261207]
+    paths: ['.github/workflows/stage2-regional-opus-fallback-20261207.yml']
+permissions:
+  contents: read
+concurrency:
+  group: naksharix-regional-opus-fallback-20261207
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        locale: [bfy, bgc, bns, bra, kfy, mwr]
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '2'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify frozen source and create public corpus
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse 92b867acbaa396302053fd294b824cc6baf1d38e^{tree})" = 53a3c77fc73abcd3b945ab9a071535fb87c5f92d
+          git diff --exit-code 92b867acbaa396302053fd294b824cc6baf1d38e -- lib scripts ':!scripts/stage2-regional-route-pilot-20261207.py'
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/build-localization-corpus.mjs --out "$RUNNER_TEMP/corpus.json"
+          node --input-type=module -e 'import { inScopeLanguageRegistry } from "./lib/global-languages.mjs";process.stdout.write(JSON.stringify(inScopeLanguageRegistry));' > "$RUNNER_TEMP/registry.json"
+          # Preserve the original pilot and derive a separately hashed alternative in RUNNER_TEMP.
+          test "$(git hash-object scripts/stage2-regional-route-pilot-20261207.py)" = 06952d7e63c4423da385400c1c99df9d6854f0c8
+          python - <<'PY'
+          import hashlib,json,os,pathlib
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          original=pathlib.Path(".github/localization/stage2-regional-pilot-20261207.json").read_bytes()
+          prior="0731b552d0636cda1034f78e5c4de2fe9b763bcf4a71fe34e102fc76a6ae14c2"
+          assert hashlib.sha256(original).hexdigest()==prior
+          p=json.loads(original)
+          routes=("bfy","bgc","bns","bra","kfy","mwr")
+          assert p["models"]["opus"]=={"repo":"Helsinki-NLP/opus-mt-tc-bible-big-deu_eng_fra_por_spa-iir","revision":"63f6d1fe0c0a9a259de39ab5be23de4b654af49e","license":"apache-2.0"}
+          for lang in routes:
+              g=p["routes"][lang]
+              assert (g["engine"],g["tag"])==("vak",lang+"_Deva")
+              g.update(engine="opus",tag=lang)
+          p["priorPolicySha256"]=prior
+          p["variant"]="SIX_FAILED_ROUTE_OPUS_LABEL_PILOT_ONLY"
+          raw=json.dumps(p,ensure_ascii=False,separators=(",",":")).encode()
+          digest=hashlib.sha256(raw).hexdigest()
+          (root/"regional-opus-fallback-policy.json").write_bytes(raw)
+          script=pathlib.Path("scripts/stage2-regional-route-pilot-20261207.py").read_text()
+          def replace(a,b):
+              global script
+              assert script.count(a)==1, a
+              script=script.replace(a,b)
+          replace(prior,digest)
+          for lang in routes:
+              replace(repr(lang)+":('vak','"+lang+"_Deva')",repr(lang)+":('opus','"+lang+"')")
+          # Use the same pinned model for a Hindi control. The existing validator
+          # rejects identical Hindi output; script ratio and original holds remain unchanged.
+          replace("out.extend((s.strip(),None) for s in t.batch_decode(y,skip_special_tokens=True))",
+          "require('>>hin<<' in t.supported_language_codes and t.convert_tokens_to_ids('>>hin<<')!=t.unk_token_id,'HINDI_CONTROL_UNAVAILABLE')\n  hi=t(['>>hin<< '+u['source'] for u in b],padding=True,truncation=False,return_tensors='pt');require(hi['input_ids'].shape[1]<512,'SOURCE_LENGTH')\n  with torch.inference_mode(): hy=model.generate(**hi,num_beams=3,max_new_tokens=384)\n  out.extend((s.strip(),h.strip()) for s,h in zip(t.batch_decode(y,skip_special_tokens=True),t.batch_decode(hy,skip_special_tokens=True)))")
+          compile(script,"regional-opus-fallback.py","exec")
+          (root/"regional-opus-fallback.py").write_text(script)
+          print("FALLBACK_VARIANT_POLICY",digest,"SCRIPT_SHA256",hashlib.sha256(script.encode()).hexdigest())
+          PY
+          python "$RUNNER_TEMP/regional-opus-fallback.py" --policy "$RUNNER_TEMP/regional-opus-fallback-policy.json" --corpus "$RUNNER_TEMP/corpus.json" --registry "$RUNNER_TEMP/registry.json" --locale '${{ matrix.locale }}' --self-test
+      - name: Install pinned local inference runtime
+        run: |
+          python -m pip install --no-cache-dir huggingface_hub==0.30.2 transformers==4.51.3 sentencepiece==0.2.0 ctranslate2==4.6.0 sacremoses==0.1.1 safetensors==0.5.3
+          python -m pip install --no-cache-dir torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Execute pinned model on 48 source units (no admissions)
+        run: python "$RUNNER_TEMP/regional-opus-fallback.py" --policy "$RUNNER_TEMP/regional-opus-fallback-policy.json" --corpus "$RUNNER_TEMP/corpus.json" --registry "$RUNNER_TEMP/registry.json" --locale '${{ matrix.locale }}'
