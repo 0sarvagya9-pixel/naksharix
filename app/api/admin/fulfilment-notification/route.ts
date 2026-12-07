@@ -57,7 +57,7 @@ export async function POST(request: Request) {
 
     const notification = await notifyCustomerOfFulfilmentChange({
       kind:input.kind,userId:claim.userId,reference:input.id,
-      oldStatus:"__AUTHORIZED_ADMIN_RETRY__",status:claim.status
+      oldStatus:"__AUTHORIZED_ADMIN_RETRY__",status:claim.status,expectedVersion:claim.version
     });
     // Log only status/outcome, not names, emails, addresses, or sensitive ceremony details.
     await prisma.adminActionLog.create({data:{

@@ -8,6 +8,11 @@ import type {keySchema,tenantSchema} from "@/lib/business-integrations/input";
 import type {z} from "zod";
 export const businessEnabled=()=>env.B2B_INTEGRATION_ENABLED==="true";
 export const businessPdfEnabled=()=>businessEnabled()&&env.B2B_CHART_PDF_ENABLED==="true";
+// A result is never returned unless its reservation has been finalized. A
+// reservation abandoned for an entire day cannot be revived as billable.
+export const BUSINESS_RESERVATION_MAX_AGE_MS=24*60*60*1000;
+const reservationFresh=(createdAt:Date,now:Date)=>createdAt.getTime()>now.getTime()-BUSINESS_RESERVATION_MAX_AGE_MS;
+
 const keyDigest=(raw:string)=>createHmac("sha256",env.JWT_SECRET).update("naksharix-b2b-key-v1:"+raw).digest("hex");
 function keyDigestMatches(raw:string,digest:string){if(!/^[a-f0-9]{64}$/.test(digest))return false;return timingSafeEqual(Buffer.from(keyDigest(raw),"hex"),Buffer.from(digest,"hex"));}
 export async function businessSchemaReady(){
@@ -17,7 +22,7 @@ export async function lockBusinessTenant(tx:Prisma.TransactionClient,id:string){
 export const tenantSelect={id:true,displayName:true,brandName:true,status:true,contractExpiresAt:true,monthlyUnitLimit:true,unitPricePaise:true,scopes:true,createdAt:true} satisfies Prisma.BusinessTenantSelect;
 const keySelect={id:true,label:true,scopes:true,expiresAt:true,revokedAt:true,createdAt:true} satisfies Prisma.BusinessApiKeySelect;
 export async function createTenant(adminId:string,input:z.infer<typeof tenantSchema>){
- if(input.scopes.includes("chart-pdf")&&!businessPdfEnabled())return null;
+ if(!businessEnabled()||(input.scopes.includes("chart-pdf")&&!businessPdfEnabled()))return null;
  const expiry=new Date(input.contractExpiresAt+"T00:00:00Z"),now=new Date();
  if(expiry<=now||expiry.getTime()>now.getTime()+366*86400000)return null;
  const owner=await prisma.user.findFirst({where:{email:{equals:input.ownerEmail,mode:"insensitive"}},select:{id:true,role:true,emailVerified:true,emailVerifiedAt:true}});
@@ -45,6 +50,7 @@ export async function ownedBusinessTenants(userId:string){
  return prisma.businessTenant.findMany({where:{ownerUserId:userId},select:{...tenantSelect,keys:{select:keySelect,orderBy:{createdAt:"desc"},take:20},usage:{orderBy:{period:"desc"},take:12,select:{period:true,attemptedUnits:true,completedUnits:true,failedUnits:true,unitPricePaise:true}}},orderBy:{createdAt:"desc"},take:20});
 }
 export async function issueBusinessKey(userId:string,input:z.infer<typeof keySchema>){
+ if(!businessEnabled())return null;
  if(env.JWT_SECRET.length<32||env.JWT_SECRET.includes("development-secret"))throw Error("KEY_SECRET_INVALID");
  return prisma.$transaction(async tx=>{
  await lockBusinessTenant(tx,input.tenantId);const now=new Date();
@@ -66,7 +72,7 @@ export async function revokeBusinessKey(userId:string,tenantId:string,keyId:stri
  });
 }
 export async function claimBusinessCalculation(authorization:string|null,scope:BusinessScope,requestId:string){
- if(scope==="chart-pdf"&&!businessPdfEnabled())return {kind:"unauthorized" as const};
+ if(!businessEnabled()||(scope==="chart-pdf"&&!businessPdfEnabled()))return {kind:"unauthorized" as const};
  const token=parseBusinessAuthorization(authorization);if(!token)return {kind:"unauthorized" as const};
  const initial=await prisma.businessApiKey.findUnique({where:{id:token.id},select:{tenantId:true,digest:true}});
  if(!initial||!keyDigestMatches(token.raw,initial.digest))return {kind:"unauthorized" as const};
@@ -89,7 +95,7 @@ export async function activeWidgetReservation(tenantId:string,keyId:string,reque
  return prisma.$transaction(async tx=>{
  await lockBusinessTenant(tx,tenantId);const now=new Date();
  const call=await tx.businessUsageCall.findUnique({where:{tenantId_requestId:{tenantId,requestId}},include:{tenant:true}});
- if(!call||call.keyId!==keyId||call.scope!=="panchang-widget"||call.state!=="RESERVED"||call.tenant.status!=="ACTIVE"||call.tenant.contractExpiresAt<=now||!scopeSubset(["panchang-widget"],call.tenant.scopes))return null;
+ if(!businessEnabled()||!call||!reservationFresh(call.createdAt,now)||call.keyId!==keyId||call.scope!=="panchang-widget"||call.state!=="RESERVED"||call.tenant.status!=="ACTIVE"||call.tenant.contractExpiresAt<=now||!scopeSubset(["panchang-widget"],call.tenant.scopes))return null;
  const key=await tx.businessApiKey.findFirst({where:{id:keyId,tenantId,revokedAt:null,expiresAt:{gt:now}},select:{scopes:true}});
  return key&&scopeSubset(["panchang-widget"],key.scopes)?{brandName:call.tenant.brandName}:null;
  });
@@ -101,10 +107,26 @@ export async function finishBusinessCalculation(tenantId:string,requestId:string
  const now=new Date();
  const key=await tx.businessApiKey.findFirst({where:{id:call.keyId,tenantId,revokedAt:null,expiresAt:{gt:now}},select:{id:true,scopes:true}});
  // A calculation must not escape a revoked or narrowed contract while it was running.
- const complete=success&&!!key&&(call.scope!=="chart-pdf"||businessPdfEnabled())&&isBusinessScope(call.scope)&&scopeSubset([call.scope],key.scopes)&&scopeSubset([call.scope],call.tenant.scopes)&&call.tenant.status==="ACTIVE"&&call.tenant.contractExpiresAt>now;
+ const complete=success&&businessEnabled()&&reservationFresh(call.createdAt,now)&&!!key&&(call.scope!=="chart-pdf"||businessPdfEnabled())&&isBusinessScope(call.scope)&&scopeSubset([call.scope],key.scopes)&&scopeSubset([call.scope],call.tenant.scopes)&&call.tenant.status==="ACTIVE"&&call.tenant.contractExpiresAt>now;
  const changed=await tx.businessUsageCall.updateMany({where:{tenantId,requestId,state:"RESERVED"},data:{state:complete?"COMPLETED":"FAILED",finishedAt:new Date()}});
  if(changed.count!==1)return false;
  await tx.businessUsageMonth.update({where:{tenantId_period:{tenantId,period:call.period}},data:complete?{completedUnits:{increment:call.units}}:{failedUnits:{increment:call.units}}});
  return complete;
  });
+}
+
+/** Only called with the existing tenant lock while preparing a closed UTC month.
+ * Abandoned calls retain attempted units and request IDs, but never become
+ * completed billable units. The caller validates the resulting full ledger. */
+export async function reconcileAbandonedBusinessReservations(tx:Prisma.TransactionClient,tenantId:string,period:string,now:Date){
+ if(!Number.isFinite(now.getTime())||!/^\d{4}-(?:0[1-9]|1[0-2])$/.test(period)||period>=usagePeriod(now))throw Error("BUSINESS_RESERVATION_RECOVERY_PERIOD");
+ const where={tenantId,period,state:"RESERVED",createdAt:{lte:new Date(now.getTime()-BUSINESS_RESERVATION_MAX_AGE_MS)}};
+ const aggregate=await tx.businessUsageCall.aggregate({where,_count:{_all:true},_sum:{units:true}});
+ const count=aggregate._count._all,units=aggregate._sum.units??0;
+ if(!count)return 0;
+ if(!Number.isSafeInteger(count)||!Number.isSafeInteger(units)||units<count||units>2*count||units>1000000)throw Error("BUSINESS_RESERVATION_RECOVERY_UNITS");
+ const changed=await tx.businessUsageCall.updateMany({where,data:{state:"FAILED",finishedAt:now}});
+ if(changed.count!==count)throw Error("BUSINESS_RESERVATION_RECOVERY_CONFLICT");
+ await tx.businessUsageMonth.update({where:{tenantId_period:{tenantId,period}},data:{failedUnits:{increment:units}}});
+ return count;
 }

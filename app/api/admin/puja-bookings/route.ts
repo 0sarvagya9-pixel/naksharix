@@ -127,7 +127,7 @@ export async function PATCH(request:Request){
   // actual ceremony completion, scheduling, or a confirmed inbox delivery.
   const notification=await notifyCustomerOfFulfilmentChange({
    kind:"puja",userId:booking.userId,reference:booking.id,
-   oldStatus:booking.status===oldStatus && booking.scheduledAt?.getTime() !== oldScheduledAt?.getTime() ? "__SCHEDULE_CHANGED__" : oldStatus,status:booking.status
+   oldStatus:booking.status===oldStatus && booking.scheduledAt?.getTime() !== oldScheduledAt?.getTime() ? "__SCHEDULE_CHANGED__" : oldStatus,status:booking.status,expectedVersion:booking.version
   });
   return ok({booking,notification,paymentVerified,partnerAssigned:Boolean(booking.partnerId)});
  }catch(error){
