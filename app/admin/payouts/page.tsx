@@ -3,6 +3,7 @@ import { PayoutOverview } from "@/components/admin/payout-overview";
 import { requireAdminRole } from "@/lib/auth/roles";
 import { prisma } from "@/lib/db";
 import { seo } from "@/lib/seo";
+import { consultationPayoutSnapshot } from "@/lib/consultations/payout-ledger";
 
 export const dynamic = "force-dynamic";
 
@@ -14,18 +15,24 @@ export const metadata: Metadata = seo({
 
 export default async function AdminPayoutsPage() {
   await requireAdminRole();
-  const [payouts, profiles] = await Promise.all([
-    prisma.payout.findMany({ orderBy: { createdAt: "desc" }, select: { id: true, amount: true, status: true, createdAt: true, astrologerProfile: { select: { displayName: true } } }, take: 50 }),
-    prisma.astrologerProfile.findMany({ select: { id: true, displayName: true, bookings: { where: { status: "COMPLETED", paymentStatus: "PAID" }, select: { amount: true } }, payouts: { where: { status: { in: ["PAID", "COMPLETED"] } }, select: { amount: true } } } })
+  const [open, recent, profiles] = await Promise.all([
+    prisma.payout.findMany({where:{status:{in:["PENDING","APPROVED"]}},orderBy:{createdAt:"asc"},select:{id:true,amount:true,status:true,provider:true,reference:true,metadata:true,createdAt:true,updatedAt:true,astrologerProfile:{select:{displayName:true}}},take:100}),
+    prisma.payout.findMany({orderBy:{createdAt:"desc"},select:{id:true,amount:true,status:true,provider:true,reference:true,metadata:true,createdAt:true,updatedAt:true,astrologerProfile:{select:{displayName:true}}},take:50}),
+    prisma.astrologerProfile.findMany({select:{id:true,userId:true,displayName:true}})
   ]);
-  const pendingRows = profiles.map((profile) => {
-    const gross = profile.bookings.reduce((sum, booking) => sum + Number(booking.amount), 0);
-    const paid = profile.payouts.reduce((sum, payout) => sum + Number(payout.amount), 0);
-    return { id: profile.id, displayName: profile.displayName, pending: Math.max(0, gross - paid), gross, paid };
-  }).filter((row) => row.pending > 0);
+  const payouts=[...new Map([...open,...recent].map(row=>[row.id,row])).values()];
+  // All balances use the same stored capture/refund and reservation checks
+  // as the request endpoint, not merely the editable consultation status.
+  const pendingRows=[];
+  for(const profile of profiles){
+    const balance=await consultationPayoutSnapshot(prisma,profile.id,profile.userId);
+    if(balance.eligibleGrossPaise||balance.paidPaise||balance.reservedPaise||balance.needsReview)
+      pendingRows.push({id:profile.id,displayName:profile.displayName,pending:balance.availableCeilingPaise/100,gross:balance.eligibleGrossPaise/100,paid:balance.paidPaise/100});
+  }
 
   return <PayoutOverview balances={pendingRows} payouts={payouts.map(row => ({
     id: row.id, name: row.astrologerProfile.displayName, amount: String(row.amount), status: row.status,
-    createdAt: row.createdAt.toISOString(),
+    createdAt: row.createdAt.toISOString(), updatedAt:row.updatedAt.toISOString(), reference:row.reference,
+    manualReview:row.provider==="MANUAL"&&Boolean(row.metadata&&typeof row.metadata==="object"&&!Array.isArray(row.metadata)&&row.metadata.scope==="consultation-manual-review-v1"),
   }))} />;
 }

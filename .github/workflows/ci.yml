@@ -436,6 +436,8 @@ jobs:
         run: node scripts/qa-deferred-service-runtime.mjs
       - name: Exercise all seven deferred-service planning workflows on isolated PostgreSQL
         run: node scripts/qa-deferred-planning-runtime.mjs
+      - name: Verify consultation payout requests and manual review on disposable PostgreSQL
+        run: node scripts/qa-consultation-payout-runtime.mjs
       - name: Run local production HTTP smoke
         shell: bash
         run: |

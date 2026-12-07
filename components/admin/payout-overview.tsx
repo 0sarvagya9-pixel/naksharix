@@ -1,5 +1,6 @@
 "use client";
 
+import { ManualPayoutReview } from "@/components/admin/manual-payout-review";
 import { Card, CardContent } from "@/components/ui/card";
 import { Section } from "@/components/section";
 import { useLanguage } from "@/components/language-provider";
@@ -9,7 +10,7 @@ import { paymentStatusLabel } from "@/lib/payments/customer-copy";
 
 type Props = {
   balances: { id: string; displayName: string; pending: number; gross: number; paid: number }[];
-  payouts: { id: string; name: string; amount: string; status: string; createdAt: string }[];
+  payouts: { id: string; name: string; amount: string; status: string; createdAt: string; updatedAt:string; reference:string|null; manualReview:boolean }[];
 };
 
 export function PayoutOverview({ balances, payouts }: Props) {
@@ -43,6 +44,8 @@ export function PayoutOverview({ balances, payouts }: Props) {
                 <p className="text-sm naksh-muted-text">{financeAmount(payout.amount, "INR", locale)}</p>
                 <p className="text-sm naksh-muted-text">{paymentStatusLabel(payout.status, locale)}</p>
                 <p className="text-sm naksh-muted-text">{fulfilmentDate(payout.createdAt, locale, true)}</p>
+                {payout.reference?<p className="col-span-full text-sm">{payout.reference}</p>:null}
+                <ManualPayoutReview row={payout}/>
               </CardContent>
             </Card>
           ))}
