@@ -4,7 +4,7 @@ import { getAdminApiUser } from "@/lib/auth/roles";
 import { fail, handleApiError, ok, validateJson } from "@/lib/api";
 import { ConsultationPayoutError, reviewConsultationPayout } from "@/lib/consultations/payout-ledger";
 export const dynamic="force-dynamic";
-const schema=z.object({id:z.string().min(4).max(140),expectedUpdatedAt:z.string().datetime(),action:z.enum(["APPROVE","REJECT","RECORD_COMPLETED"]),note:z.string().trim().min(15).max(500),reference:z.string().trim().max(100).optional()}).strict();
+const schema=z.object({id:z.string().min(4).max(140),expectedUpdatedAt:z.string().datetime(),action:z.enum(["APPROVE","REJECT","RECORD_COMPLETED"]),note:z.string().trim().min(15).max(500),reference:z.string().trim().max(100).optional(),operatorConfirmed:z.boolean()}).strict();
 export async function PATCH(request:Request){
  try{const admin=await getAdminApiUser();if(!admin)return fail("Forbidden",403);
  const input=await validateJson(request,schema);
