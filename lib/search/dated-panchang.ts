@@ -1,6 +1,7 @@
 import { cityPresets, panchangSelection } from "../astrology/panchang-presets";
 import { normalizeBirthDate } from "../astrology/own-engine/time";
 import { datedPanchangExtensionQualification } from "./dated-panchang-extension-qualification";
+import publicCopy from "../localization/public-copy.json";
 
 // Exact rendered field labels, not invented daily predictions or date pages.
 // Explicit Panchang context is required for potentially ambiguous words such
@@ -119,7 +120,7 @@ export function datedPanchangQuery(label: typeof datedPanchangFields[number][0],
   return `${subject} in ${cityPresets[cityKey].label.split(",")[0].trim()} on ${date}`;
 }
 
-export function resolveDatedPanchangQuery(query: string, locale: string, preview: boolean) {
+function resolveEnglishDatedPanchangQuery(query: string, locale: string, preview: boolean) {
   if (!preview || locale !== "en" || typeof query !== "string" || query.length > 160) return undefined;
   // Keep the date separators intact and require the whole query, not a loose
   // substring or token-dropping match. Never silently default an invalid city.
@@ -144,6 +145,49 @@ export function resolveDatedPanchangQuery(query: string, locale: string, preview
   } catch {
     return undefined;
   }
+}
+
+// Source-bound search aliases only. The actual destination remains the
+// existing calculator with the exact qualified date, city and field mask.
+// These preview queries do not assert search volume, native approval, new
+// indexable pages, or localized numerical result values.
+type DatedLocalLocale = "hi" | "hinglish";
+const hindiCities:Record<CityKey,string>={delhi:"दिल्ली",mumbai:"मुंबई",newyork:"न्यूयॉर्क",london:"लंदन",sydney:"सिडनी"};
+const localPacks:Readonly<Record<string,Readonly<Record<string,string>>>>=publicCopy.packs;
+const localAnswer:Record<DatedLocalLocale,string>={
+ hi:"इस शहर और तारीख का स्थानीय पंचांग खोलें। चुने हुए विवरण का लेबल हिंदी में है; गणना के कुछ मान अंग्रेज़ी में हो सकते हैं। महत्वपूर्ण अनुष्ठान के लिए स्थानीय पंचांग से पुष्टि करें।",
+ hinglish:"Is shahar aur date ka local Panchang kholein. Chune hue detail ka label Hinglish mein hai; calculation ke kuch values English mein ho sakte hain. Zaroori anushthan ke liye local Panchang se confirm karein."
+};
+const normLocal=(v:string)=>v.normalize("NFKC").trim().toLowerCase();
+function localCity(locale:DatedLocalLocale,city:CityKey){return locale==="hi"?hindiCities[city]:cityPresets[city].label.split(",")[0].trim();}
+function localSubject(locale:DatedLocalLocale,label:typeof datedPanchangFields[number][0]){
+ const pack=localPacks[locale],prefix=pack?.Panchang,field=pack?.[label];
+ if(!prefix?.trim()||!field?.trim())return undefined;
+ return label==="Panchang"?prefix:prefix+" "+field;
+}
+export function datedPanchangLocalizedQuery(locale:DatedLocalLocale,label:typeof datedPanchangFields[number][0],city:CityKey,date:string){
+ const subject=localSubject(locale,label);
+ if(!subject||!Object.hasOwn(cityPresets,city))return undefined;
+ return locale==="hi"?localCity(locale,city)+" में "+date+" को "+subject:localCity(locale,city)+" mein "+date+" ko "+subject;
+}
+function resolveLocalizedDatedPanchangQuery(query:string,locale:DatedLocalLocale,preview:boolean){
+ if(!preview||typeof query!=="string"||query.length>160)return undefined;
+ const match=(locale==="hi"?/^(.+) में (\d{4}-\d{2}-\d{2}) को (.+)$/u:/^(.+) mein (\d{4}-\d{2}-\d{2}) ko (.+)$/u).exec(normLocal(query));
+ if(!match)return undefined;
+ const city=(Object.keys(cityPresets) as CityKey[]).find(key=>normLocal(localCity(locale,key))===match[1]);
+ const field=datedPanchangFields.find(row=>{const subject=localSubject(locale,row[0]);return subject!==undefined&&normLocal(subject)===match[3];});
+ if(!city||!field)return undefined;
+ const date=match[2],heading=datedPanchangLocalizedQuery(locale,field[0],city,date);
+ if(!heading||normLocal(heading)!==normLocal(query))return undefined;
+ // Use the existing immutable English qualification instead of admitting
+ // translated fields that were held or recalculating an invented answer.
+ const reference=resolveEnglishDatedPanchangQuery(datedPanchangQuery(field[0],city,date),"en",preview);
+ if(!reference)return undefined;
+ return {...reference,heading,answer:localAnswer[locale],locale:locale==="hi"?"hi":"hi-Latn"};
+}
+export function resolveDatedPanchangQuery(query: string, locale: string, preview: boolean) {
+ if(locale==="hi"||locale==="hinglish")return resolveLocalizedDatedPanchangQuery(query,locale,preview);
+ return resolveEnglishDatedPanchangQuery(query,locale,preview);
 }
 
 export function datedPanchangAnswers(query: string, locale: string, preview: boolean) {
