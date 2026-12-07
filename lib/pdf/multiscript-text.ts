@@ -31,7 +31,12 @@ const scriptFaces: Record<string, string> = {
   Han:"NaksharixCJKText", Hiragana:"NaksharixCJKText", Katakana:"NaksharixCJKText", Hangul:"NaksharixCJKText"
 };
 const scripts = Object.entries(scriptFaces).map(([script, name]) => ({pattern:new RegExp("\\p{Script_Extensions=" + script + "}", "u"), name}));
-const scriptFor = (text: string) => scripts.find(script => script.pattern.test(text))?.name ?? "NotoSans";
+// Common-script fullwidth punctuation and symbols are not identified as Han
+// by Script_Extensions. Keep their actual Unicode (never NFKC/transliterate),
+// and use the already registered CJK subset when it supplies the glyph.
+const cjkCommon = /^[\uff01-\uff60\uff61-\uff9f\uffa0-\uffdc\uffe0-\uffe6\u2191]+$/u;
+const scriptFor = (text: string) => scripts.find(script => script.pattern.test(text))?.name
+  ?? (cjkCommon.test(text) ? "NaksharixCJKText" : "NotoSans");
 
 function cleanText(value: string) {
   return value.normalize("NFC").replace(/\r/g, "").replace(/[–—−]/gu,"-")
