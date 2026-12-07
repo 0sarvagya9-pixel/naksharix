@@ -21,12 +21,20 @@ export type PujaLaunchState = {
 export function pujaReleaseFlagEnabled(): boolean {
   return env.PUJA_BOOKINGS_ENABLED === "true" && env.PUJA_PAYMENTS_ENABLED === "true";
 }
-export function partnerSupportsTopic(partner: {
-  reviewStatus: string; reviewedAt?: Date | null; evidenceUrl?: string | null;
-  traditions: string[];
-}, topicId: string): boolean {
-  return partner.reviewStatus === "VERIFIED" && !!partner.reviewedAt &&
-    !!partner.evidenceUrl && partner.traditions.includes(topicId);
+type ReviewedPartner={reviewStatus:string;reviewedAt?:Date|null;evidenceUrl?:string|null;traditions:string[]};
+// Legacy/manual database records must meet the same structural evidence
+// reference gate as the admin review API. This does not certify real identity.
+function hasReviewedEvidence(partner:ReviewedPartner){
+  if(partner.reviewStatus!=="VERIFIED"||!partner.reviewedAt||
+     !Number.isFinite(partner.reviewedAt.getTime())||!partner.evidenceUrl?.trim())return false;
+  try{
+    const url=new URL(partner.evidenceUrl);
+    return url.protocol==="https:"&&!url.username&&!url.password&&!url.port&&
+      url.hostname.includes(".")&&!url.hostname.endsWith(".local");
+  }catch{return false;}
+}
+export function partnerSupportsTopic(partner:ReviewedPartner,topicId:string):boolean {
+  return hasReviewedEvidence(partner)&&partner.traditions.includes(topicId);
 }
 export async function getPujaLaunchState(inspectWhenPaused = false): Promise<PujaLaunchState> {
   const reasons: string[] = [];
@@ -37,13 +45,14 @@ export async function getPujaLaunchState(inspectWhenPaused = false): Promise<Puj
   if (!env.ADMIN_EMAIL) reasons.push("Admin request-notification mailbox is not configured.");
   if (reasons.length && !inspectWhenPaused) return { enabled: false, reasons, offers: {}, approvedPartnerCount: 0, readyServiceCount: 0 };
   try {
-    const [published, partners] = await Promise.all([
+    const [published, candidatePartners] = await Promise.all([
       getPublishedPujaOffers(),
       prisma.pujaPartner.findMany({
         where: { reviewStatus: "VERIFIED", reviewedAt: { not: null }, evidenceUrl: { not: null } },
         select: { id: true, reviewStatus: true, reviewedAt: true, evidenceUrl: true, traditions: true }
       })
     ]);
+    const partners=candidatePartners.filter(hasReviewedEvidence);
     const offers: Record<string, PublicPujaOffer> = {};
     for (const [topicId, offer] of Object.entries(published)) {
       // The existing one-merchant Puja checkout is owner-approved for ₹1,100
