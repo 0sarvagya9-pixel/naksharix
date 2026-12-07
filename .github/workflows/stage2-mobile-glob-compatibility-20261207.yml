@@ -1,0 +1,141 @@
+name: Stage 2 mobile glob security compatibility candidate
+on:
+  push:
+    branches: [work/stage2-mobile-glob-compatibility-20261207]
+    paths: ['.github/workflows/stage2-mobile-glob-compatibility-20261207.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CI: "1"
+      EXPO_NO_TELEMETRY: "1"
+      EXPO_PUBLIC_API_URL: https://www.naksharix.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mobile-app/package-lock.json
+      - name: Preserve exact baseline and construct isolated dependency candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code 76871a92170e468d9cebed1cebbad8eb743871af -- mobile-app lib scripts
+          test "$(git hash-object mobile-app/package.json)" = 891f0f6e94d566ee55a6211d0adeba1378404579
+          test "$(git hash-object mobile-app/package-lock.json)" = c9ef18a60b8389bd842a37d2471f60a841efe36b
+          npm install --global npm@10.9.3 --no-audit --no-fund
+          mkdir -p "$RUNNER_TEMP/glob-proof"
+          cp mobile-app/package.json "$RUNNER_TEMP/glob-proof/baseline-package.json"
+          cp mobile-app/package-lock.json "$RUNNER_TEMP/glob-proof/baseline-package-lock.json"
+          cd mobile-app
+          node <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const p=JSON.parse(fs.readFileSync('package.json','utf8'));
+          assert.equal(p.dependencies.expo,'54.0.37');
+          assert.equal(p.dependencies['react-native'],'0.81.5');
+          // Preserve Expo, RN and Metro versions. Replace the two legacy parent
+          // consumers with their newer APIs and pin the actual fixed glob.
+          assert.ok(!Object.hasOwn(p.overrides,'glob'));
+          assert.ok(!Object.hasOwn(p.overrides,'test-exclude'));
+          assert.ok(!Object.hasOwn(p.overrides,'chromium-edge-launcher'));
+          Object.assign(p.overrides,{'glob':'14.0.6','test-exclude':'7.0.1','chromium-edge-launcher':'2.0.1'});
+          fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
+          JS
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          cp package.json package-lock.json "$RUNNER_TEMP/glob-proof/"
+          (cd "$RUNNER_TEMP/glob-proof" && sha256sum package.json package-lock.json > candidate.sha256)
+          node <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
+          const old=JSON.parse(fs.readFileSync(path.join(process.env.RUNNER_TEMP,'glob-proof/baseline-package-lock.json'),'utf8'));
+          const candidate=JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          for(const name of ['expo','react-native','react','react-dom','metro','metro-runtime','@react-native/codegen']){
+            const key='node_modules/'+name;
+            assert.equal(candidate.packages[key].version,old.packages[key].version,'Unapproved core change: '+name);
+          }
+          const globEntries=Object.entries(candidate.packages).filter(([k])=>/(^|\/)node_modules\/glob$/.test(k));
+          assert.ok(globEntries.length>0);
+          for(const [k,v] of globEntries) assert.equal(v.version,'14.0.6',k);
+          assert.equal(candidate.packages['node_modules/test-exclude'].version,'7.0.1');
+          assert.equal(candidate.packages['node_modules/chromium-edge-launcher'].version,'2.0.1');
+          const changes=Object.keys({...old.packages,...candidate.packages}).filter(k=>JSON.stringify(old.packages[k])!==JSON.stringify(candidate.packages[k]));
+          fs.writeFileSync(path.join(process.env.RUNNER_TEMP,'glob-proof/lock-delta.json'),JSON.stringify({changed:changes,globEntries},null,2));
+          console.log('CANDIDATE_LOCK_PASS',globEntries.length,changes.length);
+          JS
+      - name: Install exact candidate and qualify actual legacy consumer APIs
+        working-directory: mobile-app
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          node <<'JS'
+          const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict'),{createRequire}=require('node:module');
+          const req=createRequire(path.resolve('package.json'));
+          const root=fs.mkdtempSync(path.join(os.tmpdir(),'nx-glob-compat-'));
+          (async()=>{
+            try {
+              const cwd=path.join(root,'literal{a,b}');
+              fs.mkdirSync(path.join(cwd,'src'),{recursive:true});
+              fs.writeFileSync(path.join(cwd,'src','keep.js'),'export const x=1');
+              fs.writeFileSync(path.join(cwd,'src','skip.test.js'),'export const y=1');
+              fs.writeFileSync(path.join(cwd,'skip.js'),'private fixture');
+              for(const name of ['react-native','@react-native/codegen','test-exclude']){
+                const from=createRequire(req.resolve(name+'/package.json'));
+                const g=from('glob');
+                assert.equal(typeof g.sync,'function',name+' sync API');
+                assert.deepEqual(g.sync('src/*.js',{cwd,nodir:true}).sort(),['src/keep.js','src/skip.test.js']);
+                const files=g.sync('/**/*.js',{root:cwd,cwd,nodir:true,ignore:'/skip.js'});
+                assert.ok(files.some(x=>x.endsWith('/src/keep.js')||x==='src/keep.js'),name+' root selection');
+                assert.ok(!files.some(x=>x===path.join(cwd,'skip.js')||x==='skip.js'),name+' absolute ignore regression');
+              }
+              const TestExclude=req('test-exclude');
+              const ex=new TestExclude({cwd,include:['src/**/*.js'],exclude:['**/*.test.js'],extension:['.js']});
+              assert.deepEqual(ex.globSync(cwd).sort(),['src/keep.js']);
+              assert.deepEqual((await ex.glob(cwd)).sort(),['src/keep.js']);
+              const edge=req('chromium-edge-launcher');
+              assert.equal(typeof edge.launch,'function');
+              console.log('GLOB_CONSUMER_FIXTURE_PASS',5);
+            } finally {fs.rmSync(root,{recursive:true,force:true});}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Preserve actual npm audit and require zero moderate or higher findings
+        working-directory: mobile-app
+        shell: bash
+        run: |
+          set +e
+          npm audit --audit-level=moderate --json > "$RUNNER_TEMP/glob-proof/full-audit.json"
+          a=$?
+          npm audit --omit=dev --audit-level=moderate --json > "$RUNNER_TEMP/glob-proof/production-audit.json"
+          b=$?
+          set -e
+          test "$a" -eq 0 && test "$b" -eq 0
+          node -e 'for (const n of ["full","production"]) {const v=require(process.env.RUNNER_TEMP+"/glob-proof/"+n+"-audit.json").metadata.vulnerabilities; if(v.moderate+v.high+v.critical!==0) process.exit(1)}'
+      - name: Typecheck, Expo health and real Hermes export
+        working-directory: mobile-app
+        run: |
+          npm run qa:native
+          CI=1 npx --yes expo-doctor
+          npx expo export --platform android --output-dir android-bundle
+          test -s android-bundle/metadata.json
+          find android-bundle/_expo/static/js/android -name '*.hbc' -size +300k | grep -q .
+      - name: Verify existing Expo tar adapter and actual Android prebuild
+        working-directory: mobile-app
+        run: |
+          node scripts/expo-tar8-compat.cjs
+          npx expo prebuild --platform android --clean --no-install
+          test -s android/app/build.gradle
+      - name: Preserve candidate lock, audit and exact source evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage2-mobile-glob-candidate-proof
+          path: ${{ runner.temp }}/glob-proof/
+          retention-days: 14
+          if-no-files-found: error
