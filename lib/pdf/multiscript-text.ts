@@ -82,7 +82,8 @@ function preserveNullableMarkAnchors(face: Font) {
 // https://learn.microsoft.com/en-us/typography/opentype/spec/gsub
 // Scope this compatibility fix to the two qualified font faces.
 function advanceMeeteiMultipleSubstitution(face: Font) {
-  if (!/^NotoSansMeeteiMayek-(Regular|Bold)$/.test(face.postscriptName)) return;
+  const name = face.postscriptName;
+  if (typeof name !== "string" || !/^NotoSansMeeteiMayek-(Regular|Bold)$/.test(name)) return;
   type Processor = {
     glyphs: unknown[];
     glyphIterator: { index: number };
