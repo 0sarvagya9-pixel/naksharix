@@ -115,3 +115,61 @@ const odiaBytes=await odiaPdf.save();
 const odiaLoaded=await PDFDocument.load(odiaBytes,{updateMetadata:false});
 assert.equal(odiaLoaded.getPageCount(),1);assert.ok(odiaLoaded.getPages()[0].node.Contents());
 console.log("PDF_ODIA_NULLABLE_GPOS_ANCHOR_PASS "+JSON.stringify({independentHarfBuzzChecks:shapingChecks,renderedStyles:3,syntheticOnly:true,nativeApproval:false,productionRelease:false}));
+
+ // Synthetic code-point vectors, HarfBuzz 10.2.0 reference, same pinned
+ // WOFF faces converted losslessly to SFNT at 1000 units per em.
+const meeteiWords=[
+ [0xabc3,0xabed],
+ [0xabc3,0xabed,0xabc2],
+ [0xabc3,0xabed,0xabc2,0xabe4]
+].map(points=>String.fromCodePoint(...points));
+const meeteiReference={
+ Regular:{
+  sha:"c4c819c340856fa238abe8ed0c616a2dbad4fe6c88bbddfc2041da3da1a1db1e",
+  rows:[
+   [[35,751,0,0,0],[89,0,0,-751,0],[77,0,0,0,0]],
+   [[35,751,0,0,0],[89,0,0,-751,0],[77,0,0,0,0],[34,646,0,0,0],[90,0,0,0,0]],
+   [[35,751,0,0,0],[89,0,0,-751,0],[77,0,0,0,0],[34,646,0,0,0],[90,0,0,0,0],[68,368,0,0,0]]
+  ]},
+ Bold:{
+  sha:"e248eea88fb9d3f41cc9b13e8ea988ce243f38fdbe68c50112072677fd8e7be0",
+  rows:[
+   [[35,797,0,0,0],[89,0,0,-797,0],[77,0,0,0,0]],
+   [[35,797,0,0,0],[89,0,0,-797,0],[77,0,0,0,0],[34,673,0,0,0],[90,0,0,0,0]],
+   [[35,797,0,0,0],[89,0,0,-797,0],[77,0,0,0,0],[34,673,0,0,0],[90,0,0,0,0],[68,417,0,0,0]]
+  ]}
+};
+let meeteiChecks=0;
+for(const [weight,reference] of Object.entries(meeteiReference)){
+ const bytes=fs.readFileSync(path.join(root,"assets/report-fonts/NotoSansMeeteiMayek-"+weight+".woff"));
+ assert.equal(createHash("sha256").update(bytes).digest("hex"),reference.sha);
+ const face=reportFontkit.create(bytes);assert.equal(face.unitsPerEm,1000);
+ for(let i=0;i<meeteiWords.length;i++){
+   const actual=face.layout(meeteiWords[i]);
+   assert.deepEqual(actual.glyphs.map((g,j)=>[g.id,actual.positions[j].xAdvance,actual.positions[j].yAdvance,actual.positions[j].xOffset,actual.positions[j].yOffset]),reference.rows[i],weight+" "+i);
+   meeteiChecks++;
+ }
+ // Raw traversal must terminate on the former OOM trigger, but the
+ // malformed cluster remains inadmissible as customer report text.
+ const orphan=face.layout("\uabed");assert.ok(orphan.glyphs.length>0&&orphan.glyphs.length<16);
+ assert.ok(orphan.positions.every(p=>Number.isFinite(p.xAdvance)&&Number.isFinite(p.yAdvance)&&Number.isFinite(p.xOffset)&&Number.isFinite(p.yOffset)));
+}
+const meeteiSample=meeteiWords.join(" ");
+const orphanSamples=["\uabed","\uabed\uabc3",".\uabed","A\uabed",meeteiSample+" \uabed"];
+const meeteiPdf=await PDFDocument.create();
+const meeteiRenderer=await createMultiscriptText(meeteiPdf,[meeteiSample,...orphanSamples],"mni");
+const meeteiPage=meeteiPdf.addPage([595.28,841.89]);let meeteiY=750;
+for(const kind of ["body","bold","title"]){
+ for(const line of meeteiRenderer.wrap(meeteiSample,507,12,kind)){
+   const width=meeteiRenderer.measure(line,12,kind);assert.ok(Number.isFinite(width)&&width>0&&width<=507.0001);
+   meeteiRenderer.draw(meeteiPage,line,44,meeteiY,12,kind,rgb(0,0,0));meeteiY-=24;
+ }
+ for(const bad of orphanSamples){
+   assert.throws(()=>meeteiRenderer.measure(bad,12,kind),/REPORT_CUSTOMER_SCRIPT_REVIEW_REQUIRED/);
+   assert.throws(()=>meeteiRenderer.wrap(bad,507,12,kind),/REPORT_CUSTOMER_SCRIPT_REVIEW_REQUIRED/);
+ }
+}
+const meeteiBytes=await meeteiPdf.save();
+const meeteiLoaded=await PDFDocument.load(meeteiBytes,{updateMetadata:false});
+assert.equal(meeteiLoaded.getPageCount(),1);assert.ok(meeteiLoaded.getPages()[0].node.Contents());
+console.log("PDF_MEETEI_MULTIPLE_SUBSTITUTION_PASS "+JSON.stringify({independentHarfBuzzChecks:meeteiChecks,boundedRawOrphanLayout:true,orphanRejectionChecks:orphanSamples.length*6,renderedStyles:3,syntheticOnly:true,nativeApproval:false,productionRelease:false}));
