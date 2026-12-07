@@ -6,6 +6,9 @@ on:
     branches: [development/seo-completion-20261204]
     paths:
       - app/puja-bookings/**
+      - app/api/admin/puja-bookings/**
+      - scripts/qa-admin-fulfilment-contracts.mjs
+      - .github/workflows/s202-puja-reconciliation-qa.yml
       - lib/puja/customer-notices.ts
       - lib/notifications/fulfilment-updates.ts
       - scripts/qa-fulfilment-locale-email.mjs
