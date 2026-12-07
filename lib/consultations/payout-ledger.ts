@@ -110,7 +110,7 @@ export async function createConsultationPayout(userId:string,input:{amountPaise:
     return {payout:publicRow(row),duplicate:false,transferInitiated:false};
   },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});
 }
-export async function reviewConsultationPayout(adminId:string,input:{id:string;expectedUpdatedAt:string;action:"APPROVE"|"REJECT"|"RECORD_COMPLETED";note:string;reference?:string}){
+export async function reviewConsultationPayout(adminId:string,input:{id:string;expectedUpdatedAt:string;action:"APPROVE"|"REJECT"|"RECORD_COMPLETED";note:string;reference?:string;operatorConfirmed:boolean}){
   return prisma.$transaction(async tx=>{
     const first=await tx.payout.findUnique({where:{id:input.id},select:payoutFields});
     if(!first)return invalid("Payout not found.",404);
@@ -129,6 +129,7 @@ export async function reviewConsultationPayout(adminId:string,input:{id:string;e
       const balance=await consultationPayoutSnapshot(tx,p.id,row.userId);
       if(balance.needsReview)return invalid("Captured balance or existing payout requires review.");
     }
+    if(input.action!=="APPROVE"&&input.operatorConfirmed!==true)return invalid("Explicit operator confirmation required.",422);
     if(input.action==="RECORD_COMPLETED"){
       const ref=input.reference?.trim()??"";
       if(!/^[A-Za-z0-9][A-Za-z0-9._/-]{7,99}$/.test(ref))return invalid("Enter the independently executed manual transfer reference.",422);
