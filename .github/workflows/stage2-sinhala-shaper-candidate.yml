@@ -64,7 +64,7 @@ jobs:
           fs.mkdirSync(out,{recursive:true});
           const lock=JSON.parse(fs.readFileSync('package-lock.json','utf8'));
           const seen=new Set(),packages=[];
-          const seeds=['pdf-lib','@pdf-lib/fontkit','@babel/runtime','bidi-js','harfbuzzjs','typescript','@fontsource/noto-sans','@fontsource/noto-serif','@fontsource/noto-serif-devanagari'];
+          const seeds=['fontkit','pdf-lib','@pdf-lib/fontkit','@babel/runtime','bidi-js','harfbuzzjs','typescript','@fontsource/noto-sans','@fontsource/noto-serif','@fontsource/noto-serif-devanagari'];
           function locate(name,from){
             let dir=from;
             while(dir===root||dir.startsWith(root+path.sep)){
