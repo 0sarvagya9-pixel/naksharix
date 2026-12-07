@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, complete-production-polish]
   pull_request:
+  workflow_call:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
@@ -179,6 +180,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Verify independent D9 and D10 against actual TS runtime
+        run: node scripts/qa-stage2-independent-varga.mjs
       - name: Verify actual SKU photo and commercial readiness metadata
         run: node scripts/qa-stage2-sku-photo-qualification.mjs
       - name: Exercise reviewed public copy in the actual runtime
