@@ -47,6 +47,35 @@ function cleanText(value: string) {
 // the first request. A contextual substitution may alias a later input glyph.
 // Supply each shaping operation with its own logical sequence, keeping the
 // cached outline/metrics and the immutable glyph ID for PDF subsetting.
+// OpenType GPOS mark attachment records permit a null base/ligature/mark2
+// anchor offset. fontkit 1.1.1 dereferences that optional anchor and aborts
+// shaping. Skip only that inapplicable lookup, allowing later subtables to
+// attach the mark. Never invent a coordinate or suppress unrelated errors.
+// https://learn.microsoft.com/en-us/typography/opentype/spec/gpos
+function preserveNullableMarkAnchors(face: Font) {
+  type Processor = {
+    applyAnchor: (...args: unknown[]) => unknown;
+    applyLookup: (...args: unknown[]) => boolean;
+  };
+  const processor = (face as Font & {
+    _layoutEngine?: { engine?: { GPOSProcessor?: Processor | null } };
+  })._layoutEngine?.engine?.GPOSProcessor;
+  if (!processor) return;
+  const absent = Symbol("OPEN_TYPE_OPTIONAL_BASE_ANCHOR_ABSENT");
+  const applyAnchor = processor.applyAnchor;
+  const applyLookup = processor.applyLookup;
+  processor.applyAnchor = function (...args) {
+    // Null base anchors are permitted; missing/malformed mark anchors are not.
+    if (args[1] === null && args[0] && typeof args[0] === "object" &&
+        "markAnchor" in args[0] && args[0].markAnchor) throw absent;
+    return applyAnchor.apply(this, args);
+  };
+  processor.applyLookup = function (...args) {
+    try { return applyLookup.apply(this, args); }
+    catch (error) { if (error === absent) return false; throw error; }
+  };
+}
+
 const reportFontkit = {
   create(bytes: Uint8Array) {
     const face=fontkit.create(bytes), original=face.getGlyph.bind(face);
@@ -55,6 +84,7 @@ const reportFontkit = {
       if(glyph.codePoints.length===points.length&&points.every((p,i)=>p===glyph.codePoints[i]))return glyph;
       return Object.create(glyph,{codePoints:{value:points}});
     };
+    preserveNullableMarkAnchors(face);
     return face;
   }
 };
