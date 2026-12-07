@@ -11,6 +11,7 @@ import {
 } from "pdf-lib";
 import {createShapedWordFont} from "./shaped-word-font";
 import {createSinhalaShaping} from "./sinhala-shaping";
+import {decodePinnedCjkFace} from "./cjk-sfnt";
 import {ReportQualityError} from "@/lib/reports/report-quality";
 
 type Kind = "body" | "bold" | "title";
@@ -107,7 +108,9 @@ function advanceMeeteiMultipleSubstitution(face: Font) {
 
 const reportFontkit = {
   create(bytes: Uint8Array) {
-    const face=fontkit.create(bytes), original=face.getGlyph.bind(face);
+    const source=fontkit.create(bytes);
+    const decoded=decodePinnedCjkFace(source.postscriptName??"",bytes);
+    const face=decoded?fontkit.create(decoded):source, original=face.getGlyph.bind(face);
     face.getGlyph=(id,points=[])=>{
       const glyph=original(id,points);
       if(glyph.codePoints.length===points.length&&points.every((p,i)=>p===glyph.codePoints[i]))return glyph;

@@ -7,6 +7,8 @@ on:
       - 'lib/pdf/sinhala*'
       - 'vendor/harfbuzzjs-1.6.4/**'
       - 'lib/pdf/multiscript-text.ts'
+      - 'lib/pdf/cjk-sfnt.ts'
+      - 'scripts/qa-stage2-cjk-sfnt.mjs'
       - 'package*.json'
       - 'next.config.mjs'
       - '.github/workflows/stage2-sinhala-shaper-candidate.yml'
@@ -51,6 +53,8 @@ jobs:
         env:
           SHAPER_PACKAGE: ${{ runner.temp }}/sinhala-candidate/package/dist/index.mjs
         run: node scripts/qa-stage2-sinhala-shaper-candidate.mjs
+      - name: Qualify lossless CJK reconstruction and actual PDF rendering
+        run: node scripts/qa-stage2-cjk-sfnt.mjs
       - name: Preserve existing common-script rendering behavior
         run: node scripts/qa-pdf-common-script-font-fallback.mjs
       - uses: actions/upload-artifact@v4
@@ -102,7 +106,7 @@ jobs:
             }
           }
           for(const n of seeds)include(n,root);
-          const publicPaths=['vendor/harfbuzzjs-1.6.4','package.json','package-lock.json','lib/pdf/multiscript-text.ts','lib/pdf/shaped-word-font.ts','lib/pdf/sinhala-shaping.ts','lib/pdf/sinhala-harfbuzz-loader.mjs','lib/pdf/sinhala-harfbuzz-loader.d.mts','lib/reports/report-quality.ts','assets/report-fonts','public/fonts/NotoSansDevanagari-Regular.ttf','public/fonts/NotoSansDevanagari-Bold.ttf'];
+          const publicPaths=['vendor/harfbuzzjs-1.6.4','package.json','package-lock.json','lib/pdf/multiscript-text.ts','lib/pdf/cjk-sfnt.ts','lib/pdf/shaped-word-font.ts','lib/pdf/sinhala-shaping.ts','lib/pdf/sinhala-harfbuzz-loader.mjs','lib/pdf/sinhala-harfbuzz-loader.d.mts','lib/reports/report-quality.ts','assets/report-fonts','public/fonts/NotoSansDevanagari-Regular.ttf','public/fonts/NotoSansDevanagari-Bold.ttf'];
           for(const rel of publicPaths){
             const target=path.join(out,rel);fs.mkdirSync(path.dirname(target),{recursive:true});
             fs.cpSync(path.join(root,rel),target,{recursive:true});
