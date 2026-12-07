@@ -1,0 +1,99 @@
+name: Stage 2 source-bound offline private Royal PDF QA runtime
+on:
+  push:
+    branches: [qa/stage2-full-private-pdf-runtime-20261207]
+    paths: ['.github/workflows/stage2-private-pdf-runtime-export.yml']
+permissions:
+  contents: read
+jobs:
+  package-runtime:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: da43f47d19c04b78b19ef16c322738876cf7edc5
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install exact tracked dependencies without executing project lifecycle
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Export only existing public renderer, pinned dependencies and existing font assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = da43f47d19c04b78b19ef16c322738876cf7edc5
+          test "$(git rev-parse HEAD:lib/pdf/multiscript-text.ts)" = 5898001fa7950225ad5bd26e731fb23c1f112706
+          test "$(git rev-parse HEAD:lib/pdf/shaped-word-font.ts)" = 972b3d6c232d0ae4d2cfbeefc7d219155346cf2a
+          test "$(git rev-parse HEAD:lib/reports/report-quality.ts)" = 27ba13e0ce5a34989d3f142f50d7cff78dbcd77a
+          mkdir -p "$RUNNER_TEMP/private-pdf-qa-runtime"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const root=process.cwd(),out=path.join(process.env.RUNNER_TEMP,'private-pdf-qa-runtime');
+          const lock=JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          const sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+          const copy=(p)=>{assert.ok(!path.isAbsolute(p)&&!p.split('/').includes('..'));const d=path.join(out,p);fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(p,d)};
+          const tracked=execFileSync('git',['ls-files','-z','assets/report-fonts','public/fonts/NotoSansDevanagari-Regular.ttf','public/fonts/NotoSansDevanagari-Bold.ttf','lib/pdf/multiscript-text.ts','lib/pdf/shaped-word-font.ts','lib/reports/report-quality.ts','lib/global-languages.mjs','package.json','package-lock.json'],{encoding:'utf8'}).split('\0').filter(Boolean);
+          assert.ok(tracked.length>20);
+          for(const file of tracked)copy(file);
+          const direct=['pdf-lib','@pdf-lib/fontkit','bidi-js','@babel/runtime','typescript'];
+          const seen=new Set();
+          function locate(name,parent=''){
+            let current=path.resolve(root,parent);
+            while(current===root||current.startsWith(root+path.sep)){
+              const candidate=path.relative(root,path.join(current,'node_modules',name));
+              if(lock.packages[candidate]&&fs.existsSync(path.join(candidate,'package.json')))return candidate;
+              if(current===root)break;
+              current=path.dirname(current);
+            }
+            throw Error('Pinned dependency missing: '+name+' from '+parent);
+          }
+          function collect(p){
+            if(seen.has(p))return;
+            seen.add(p);
+            const pkg=JSON.parse(fs.readFileSync(path.join(p,'package.json'),'utf8'));
+            assert.equal(pkg.version,lock.packages[p].version);
+            const d=path.join(out,p);fs.mkdirSync(path.dirname(d),{recursive:true});
+            fs.cpSync(p,d,{recursive:true,filter:src=>src===p||!path.relative(p,src).split(path.sep).includes('node_modules')});
+            for(const name of Object.keys(pkg.dependencies??{}))collect(locate(name,p));
+            for(const name of Object.keys(pkg.optionalDependencies??{})){
+              let found;try{found=locate(name,p)}catch{continue};collect(found);
+            }
+          }
+          for(const name of direct)collect(locate(name));
+          const files={
+            '@fontsource/noto-sans':['noto-sans-latin-400-normal.woff','noto-sans-latin-700-normal.woff'],
+            '@fontsource/noto-serif':['noto-serif-latin-700-normal.woff'],
+            '@fontsource/noto-serif-devanagari':['noto-serif-devanagari-devanagari-700-normal.woff']
+          };
+          for(const [name,fonts] of Object.entries(files)){
+            const p=locate(name);const pkg=JSON.parse(fs.readFileSync(path.join(p,'package.json'),'utf8'));
+            assert.equal(pkg.version,lock.packages[p].version);
+            for(const f of fonts)copy(path.join(p,'files',f));
+            for(const f of fs.readdirSync(p).filter(x=>/^(LICENSE|OFL|NOTICE|package\.json)/i.test(x)))if(fs.statSync(path.join(p,f)).isFile())copy(path.join(p,f));
+          }
+          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(path.join(p,x.name)):[path.join(p,x.name)]);
+          const members=walk(out).sort().map(f=>({path:path.relative(out,f).split(path.sep).join('/'),bytes:fs.statSync(f).size,sha256:sha(f)}));
+          const receipt={sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),lockSha256:sha('package-lock.json'),packages:[...seen].sort().map(p=>({path:p,version:lock.packages[p].version})),members,privateInputsIncluded:false,releaseAuthorized:false,scope:'Existing public renderer, exact pinned dependency closure and already tracked font assets for offline-only QA.'};
+          fs.writeFileSync(path.join(out,'runtime-manifest.json'),JSON.stringify(receipt,null,2));
+          console.log('OFFLINE_RUNTIME_PACKAGED '+JSON.stringify({sourceCommit:receipt.sourceCommit,packages:seen.size,members:members.length,bytes:members.reduce((s,x)=>s+x.bytes,0)}));
+          JS
+          tar -C "$RUNNER_TEMP/private-pdf-qa-runtime" -czf "$RUNNER_TEMP/private-pdf-qa-runtime.tar.gz" .
+          sha256sum "$RUNNER_TEMP/private-pdf-qa-runtime.tar.gz"
+      - name: Preserve exact runtime for local private corpus qualification
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage2-private-pdf-qa-runtime
+          path: ${{ runner.temp }}/private-pdf-qa-runtime.tar.gz
+          retention-days: 1
+          if-no-files-found: error
