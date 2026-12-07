@@ -1,0 +1,26 @@
+name: Stage 2 registry PDF rendering acceptance
+on:
+  push:
+    branches: [work/stage2-pdf-registry-acceptance-20261207]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry-pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node scripts/qa-stage2-registry-pdf.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-registry-pdf-rendering
+          path: artifacts/stage2-registry-pdf
+          retention-days: 7
+          if-no-files-found: error
