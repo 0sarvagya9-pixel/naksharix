@@ -19,7 +19,7 @@ function ownProvider(row:AiMembership,value:Record<string,unknown>){
  const notes=value.notes as Record<string,unknown>|undefined;
  return typeof value.id==="string"&&/^sub_[A-Za-z0-9]{5,80}$/.test(value.id)&&(!row.providerSubscriptionId||row.providerSubscriptionId===value.id)&&value.plan_id===row.planId&&value.quantity===1&&value.total_count===row.totalCycles&&notes?.naksharix_membership_id===row.id&&notes.naksharix_membership_version===row.version&&row.liveMode===isLive()&&(process.env.VERCEL_ENV!=="production"||row.liveMode);
 }
-function publicMembership(row:AiMembership){return {id:row.id,version:row.version,pricePaise:row.pricePaise,unitsPerCycle:row.unitsPerCycle,totalCycles:row.totalCycles,state:row.state,providerState:row.providerState,lastProviderCheckedAt:row.lastProviderCheckedAt,canCancel:Boolean(row.providerSubscriptionId)&&!(terminalMembershipStates as readonly string[]).includes(row.state),authorizationUrl:row.state==="AWAITING_AUTHORIZATION"&&row.providerState==="created"&&!row.cancellationRequestedAt?safeSubscriptionLink(row.hostedUrl):null};}
+function publicMembership(row:AiMembership){return {id:row.id,version:row.version,pricePaise:row.pricePaise,unitsPerCycle:row.unitsPerCycle,totalCycles:row.totalCycles,state:row.state,providerState:row.providerState,lastProviderCheckedAt:row.lastProviderCheckedAt,canCancel:row.liveMode===isLive()&&Boolean(row.providerSubscriptionId)&&!(terminalMembershipStates as readonly string[]).includes(row.state),authorizationUrl:row.liveMode===isLive()&&row.state==="AWAITING_AUTHORIZATION"&&row.providerState==="created"&&!row.cancellationRequestedAt?safeSubscriptionLink(row.hostedUrl):null};}
 async function saveProviderState(row:AiMembership,value:Record<string,unknown>){
  if(!ownProvider(row,value))throw Error("MEMBERSHIP_PROVIDER_IDENTITY_MISMATCH");
  return prisma.$transaction(async tx=>{
@@ -33,9 +33,9 @@ async function saveProviderState(row:AiMembership,value:Record<string,unknown>){
  });
 }
 export async function listMemberships(userId:string){
- const rows=await prisma.aiMembership.findMany({where:{userId},include:{cycles:{select:{cycleNumber:true,periodStart:true,periodEnd:true,payment:{select:{status:true,providerPaymentId:true,aiCreditGrant:{select:{remaining:true,suspendedAt:true,revokedAt:true,validFrom:true,validUntil:true}}}}},orderBy:{cycleNumber:"desc"},take:12}},orderBy:{createdAt:"desc"},take:12});
+ const rows=await prisma.aiMembership.findMany({where:{userId},include:{cycles:{select:{cycleNumber:true,periodStart:true,periodEnd:true,payment:{select:{status:true,providerPaymentId:true,provider:true,purpose:true,currency:true,userId:true,aiCreditGrant:{select:{remaining:true,suspendedAt:true,revokedAt:true,validFrom:true,validUntil:true}}}}},orderBy:{cycleNumber:"desc"},take:12}},orderBy:{createdAt:"desc"},take:12});
  const now=Date.now();
- return Promise.all(rows.map(async r=>({...publicMembership(r),cycles:await Promise.all(r.cycles.map(async c=>({cycleNumber:c.cycleNumber,periodStart:c.periodStart,periodEnd:c.periodEnd,paymentStatus:c.payment.status,availableUnits:c.payment.status==="PAID"&&c.payment.aiCreditGrant&&!c.payment.aiCreditGrant.suspendedAt&&!c.payment.aiCreditGrant.revokedAt&&c.periodStart.getTime()<=now&&c.periodEnd.getTime()>now&&!!c.payment.providerPaymentId&&(await cumulativeSignedRefund(prisma,c.payment.providerPaymentId))===0?c.payment.aiCreditGrant.remaining:0})))})));
+ return Promise.all(rows.map(async r=>({...publicMembership(r),cycles:await Promise.all(r.cycles.map(async c=>({cycleNumber:c.cycleNumber,periodStart:c.periodStart,periodEnd:c.periodEnd,paymentStatus:c.payment.status,availableUnits:r.liveMode===isLive()&&c.payment.status==="PAID"&&c.payment.provider==="RAZORPAY"&&c.payment.purpose==="AI_MEMBERSHIP"&&c.payment.currency==="INR"&&c.payment.userId===userId&&c.payment.aiCreditGrant&&!c.payment.aiCreditGrant.suspendedAt&&!c.payment.aiCreditGrant.revokedAt&&c.payment.aiCreditGrant.validFrom?.getTime()===c.periodStart.getTime()&&c.payment.aiCreditGrant.validUntil?.getTime()===c.periodEnd.getTime()&&c.periodStart.getTime()<=now&&c.periodEnd.getTime()>now&&!!c.payment.providerPaymentId&&(await cumulativeSignedRefund(prisma,c.payment.providerPaymentId))===0?c.payment.aiCreditGrant.remaining:0})))})));
 }
 export async function startMembership(userId:string,clientIntent:string,requested:MembershipOffer){
  const offer=await availableMembershipOffer();if(!offer||!sameMembershipOffer(offer,requested))return null;
@@ -45,7 +45,7 @@ export async function startMembership(userId:string,clientIntent:string,requeste
   const account=await tx.user.findUnique({where:{id:userId},select:{role:true,emailVerified:true,emailVerifiedAt:true}});
   if(!account||["ADMIN","SUPER_ADMIN"].includes(account.role)||(!account.emailVerified&&!account.emailVerifiedAt))return null;
   const prior=await tx.aiMembership.findUnique({where:{userId_clientIntent:{userId,clientIntent}}});
-  if(prior)return sameMembershipOffer(prior,offer)?{row:prior,created:false}:null;
+  if(prior)return prior.liveMode===isLive()&&sameMembershipOffer(prior,offer)?{row:prior,created:false}:null;
   // Unconfirmed provider creation and pending cancellation both block another mandate.
   if(await tx.aiMembership.count({where:{userId,state:{notIn:[...terminalMembershipStates]}}}))return null;
   const row=await tx.aiMembership.create({data:{userId,clientIntent,...offer,termsVersion:MEMBERSHIP_TERMS_VERSION,liveMode:isLive()}});return {row,created:true};
@@ -53,7 +53,13 @@ export async function startMembership(userId:string,clientIntent:string,requeste
  if(!reserved)return null;
  if(!reserved.created)return publicMembership(reserved.row);
  try{const value=await createProviderMembership(reserved.row.id,offer);return publicMembership(await saveProviderState(reserved.row,value));}
- catch{await prisma.aiMembership.updateMany({where:{id:reserved.row.id,state:"CREATING",providerSubscriptionId:null},data:{state:"REVIEW"}}).catch(()=>{});return { ...publicMembership(reserved.row),state:"REVIEW",authorizationUrl:null};}
+ catch{
+  await prisma.aiMembership.updateMany({where:{id:reserved.row.id,state:"CREATING",providerSubscriptionId:null},data:{state:"REVIEW"}}).catch(()=>{});
+  // A signed event can reconcile an ambiguous create before this request
+  // returns. Never replace that newer durable receipt with an old REVIEW.
+  const latest=await prisma.aiMembership.findUnique({where:{id:reserved.row.id}}).catch(()=>null);
+  return latest?publicMembership(latest):{...publicMembership(reserved.row),state:"REVIEW",authorizationUrl:null};
+ }
 }
 export async function refreshMembership(userId:string,id:string){
  const row=await prisma.aiMembership.findFirst({where:{id,userId}});
@@ -61,20 +67,29 @@ export async function refreshMembership(userId:string,id:string){
  return publicMembership(await saveProviderState(row,await fetchProviderMembership(row.providerSubscriptionId)));
 }
 export async function requestMembershipCancellation(userId:string,id:string){
- const row=await prisma.$transaction(async tx=>{
+ const claim=await prisma.$transaction(async tx=>{
   await lockCreditAccount(tx,userId);
   const current=await tx.aiMembership.findFirst({where:{id,userId}});
   if(!current?.providerSubscriptionId||current.liveMode!==isLive())return null;
-  if((terminalMembershipStates as readonly string[]).includes(current.state))return current;
-  return tx.aiMembership.update({where:{id},data:{state:"CANCEL_PENDING",cancellationRequestedAt:current.cancellationRequestedAt??new Date(),hostedUrl:null}});
+  if((terminalMembershipStates as readonly string[]).includes(current.state))return {row:current,sendCancellation:false};
+  // A durable claim precedes the provider mutation. A concurrent or uncertain
+  // retry may read provider status but must not resend an unconfirmed cancel.
+  if(current.cancellationRequestedAt)return {row:current,sendCancellation:false};
+  const row=await tx.aiMembership.update({where:{id},data:{state:"CANCEL_PENDING",cancellationRequestedAt:new Date(),hostedUrl:null}});
+  return {row,sendCancellation:true};
  });
- if(!row?.providerSubscriptionId)return null;
+ if(!claim?.row.providerSubscriptionId)return null;
+ const {row,sendCancellation}=claim;
+ const providerId=claim.row.providerSubscriptionId;
  if((terminalMembershipStates as readonly string[]).includes(row.state))return publicMembership(row);
  try{
-  const current=await fetchProviderMembership(row.providerSubscriptionId);if(!ownProvider(row,current))throw Error("MEMBERSHIP_PROVIDER_IDENTITY_MISMATCH");
-  if(["cancelled","completed","expired"].includes(String(current.status)))return publicMembership(await saveProviderState(row,current));
-  return publicMembership(await saveProviderState(row,await cancelProviderMembership(row.providerSubscriptionId)));
- }catch{return publicMembership(row);}
+  const current=await fetchProviderMembership(providerId);if(!ownProvider(row,current))throw Error("MEMBERSHIP_PROVIDER_IDENTITY_MISMATCH");
+  if(["cancelled","completed","expired"].includes(String(current.status))||!sendCancellation)return publicMembership(await saveProviderState(row,current));
+  return publicMembership(await saveProviderState(row,await cancelProviderMembership(providerId)));
+ }catch{
+  const latest=await prisma.aiMembership.findUnique({where:{id:row.id}}).catch(()=>null);
+  return publicMembership(latest??row);
+ }
 }
 /** Called only by the existing raw-body signed Razorpay webhook. No client-provided charge can grant membership units. */
 export async function processMembershipEvent(eventName:string,subscription:unknown,payment:unknown){
