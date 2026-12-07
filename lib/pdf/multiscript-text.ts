@@ -10,6 +10,7 @@ import {
   setFontAndSize, setTextMatrix, showText
 } from "pdf-lib";
 import {createShapedWordFont} from "./shaped-word-font";
+import {createSinhalaShaping} from "./sinhala-shaping";
 import {ReportQualityError} from "@/lib/reports/report-quality";
 
 type Kind = "body" | "bold" | "title";
@@ -126,10 +127,12 @@ const regionalFont = (filename: string) => path.join(process.cwd(), "assets", "r
 export async function createMultiscriptText(pdf: PDFDocument, textSamples: string[], locale?: string) {
   const runtimeGlobal = globalThis as typeof globalThis & { regeneratorRuntime?: unknown };
   runtimeGlobal.regeneratorRuntime ??= regeneratorRuntime;
-  pdf.registerFontkit(reportFontkit);
+  const sinhala=textSamples.some(text=>/[\u0d80-\u0dff]/u.test(text))?await createSinhalaShaping():undefined;
+  const documentFontkit={create(bytes:Uint8Array){const face=reportFontkit.create(bytes);return sinhala?sinhala(face,bytes):face;}};
+  pdf.registerFontkit(documentFontkit);
   const load = async (filename: string): Promise<Face> => {
     const bytes=await readFile(filename);
-    const shape=reportFontkit.create(bytes);
+    const shape=documentFontkit.create(bytes);
     return {pdf:await pdf.embedFont(bytes,{subset:true}),shape,coverage:new Set(shape.characterSet)};
   };
   const [body,bold,title,devBody,devBold,devTitle] = await Promise.all([

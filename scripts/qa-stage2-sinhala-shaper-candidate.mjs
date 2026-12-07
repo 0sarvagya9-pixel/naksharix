@@ -7,7 +7,7 @@ import {createHash} from "node:crypto";
 import {createRequire} from "node:module";
 const require=createRequire(import.meta.url),fontkit=require("@pdf-lib/fontkit");
 globalThis.regeneratorRuntime??=require("@babel/runtime/regenerator");
-const hb=await import(pathToFileURL(process.env.SHAPER_PACKAGE).href);
+const hb=await import(process.env.SHAPER_PACKAGE?pathToFileURL(process.env.SHAPER_PACKAGE).href:"harfbuzzjs");
 function sfnt(woff){
  assert.equal(woff.toString("ascii",0,4),"wOFF");
  assert.equal(woff.readUInt32BE(8),woff.length);
@@ -54,3 +54,34 @@ for(const weight of ["Regular","Bold"]){
 }
 assert.equal(good,22);assert.ok(reproduced>0);
 console.log("S220_WASM_CANDIDATE_PASS "+JSON.stringify({checks:good,baselineExceptionsReproduced:reproduced,rows,productionDependencyChanged:false,productionRendererChanged:false}));
+
+ // Compare the application adapter, not only the dependency, and exercise
+ // the real document-local subset renderer and PDF Unicode readback.
+ const {default:Module}=await import("node:module"),{default:path}=await import("node:path");
+ const ts=require("typescript"),originalLoad=Module._load,originalResolve=Module._resolveFilename;
+ Module._load=function(name,...args){if(name==="server-only")return {};return originalLoad.call(this,name,...args)};
+ Module._resolveFilename=function(name,...args){return originalResolve.call(this,name.startsWith("@/")?path.join(process.cwd(),name.slice(2)):name,...args)};
+ require.extensions[".ts"]=function(mod,file){mod._compile(ts.transpileModule(readFileSync(file,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,file)};
+ const {createSinhalaShaping}=require("../lib/pdf/sinhala-shaping.ts"),{createMultiscriptText}=require("../lib/pdf/multiscript-text.ts");
+ const {PDFDocument,rgb}=require("pdf-lib"),apply=await createSinhalaShaping();let adapter=0;
+ for(const weight of ["Regular","Bold"]){
+   const bytes=readFileSync("assets/report-fonts/NotoSansSinhala-"+weight+".woff"),face=apply(fontkit.create(bytes),bytes);
+   for(const row of rows.filter(r=>r.weight===weight)){
+     const run=face.layout(row.text);
+     assert.deepEqual(run.glyphs.map((g,i)=>[g.id,run.positions[i].xAdvance,run.positions[i].yAdvance,run.positions[i].xOffset,run.positions[i].yOffset]),row.glyphs);
+     adapter++;
+   }
+ }
+ const pdf=await PDFDocument.create(),ink=await createMultiscriptText(pdf,synthetic,"si"),page=pdf.addPage([595,842]);let y=800,drawn=0;
+ for(const word of synthetic)for(const kind of ["body","bold","title"]){
+   assert.ok(ink.measure(word,12,kind)>0);ink.draw(page,word,35,y,12,kind,rgb(0,0,0));y-=22;drawn++;
+ }
+ const pdfBytes=await pdf.save(),reopened=await PDFDocument.load(pdfBytes);assert.equal(reopened.getPageCount(),1);
+ const {writeFileSync,mkdtempSync,rmSync}=await import("node:fs"),{tmpdir}=await import("node:os"),{execFileSync}=await import("node:child_process");
+ const temp=mkdtempSync(path.join(tmpdir(),"sinhala-qa-"));try{
+   const file=path.join(temp,"test.pdf");writeFileSync(file,pdfBytes);
+   const extracted=execFileSync("pdftotext",["-enc","UTF-8",file,"-"],{encoding:"utf8"}).normalize("NFC");
+   assert.ok(!extracted.includes("\ufffd"));for(const word of synthetic)assert.ok(extracted.includes(word.normalize("NFC")),word);
+ }finally{rmSync(temp,{recursive:true,force:true});}
+ assert.equal(adapter,22);assert.equal(drawn,33);
+ console.log("S220_APPLICATION_SINHALA_PASS "+JSON.stringify({adapter,drawn,unicodeReadback:true,productionRelease:false}));

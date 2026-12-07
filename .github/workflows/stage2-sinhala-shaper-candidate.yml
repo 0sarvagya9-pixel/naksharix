@@ -4,6 +4,10 @@ on:
     branches: [development/seo-completion-20261204]
     paths:
       - 'scripts/qa-stage2-sinhala-shaper-candidate.mjs'
+      - 'lib/pdf/sinhala*'
+      - 'lib/pdf/multiscript-text.ts'
+      - 'package*.json'
+      - 'next.config.mjs'
       - '.github/workflows/stage2-sinhala-shaper-candidate.yml'
 permissions:
   contents: read
@@ -31,10 +35,14 @@ jobs:
           npm pack harfbuzzjs@1.6.4 --ignore-scripts --json > package-download.json
           node -e 'const p=require("./package-registry.json"),d=require("./package-download.json")[0];if(p.version!=="1.6.4"||p.dist.integrity!==d.integrity||p.license!=="MIT")process.exit(1);console.log("PINNED_WASM_PACKAGE "+JSON.stringify({version:p.version,integrity:p.dist.integrity,license:p.license,sha:d.shasum}))'
           tar -xzf harfbuzzjs-1.6.4.tgz
-      - name: Test candidate against pinned font bytes and independently measured glyph runs
+      - name: Ensure PDF Unicode extraction is available
+        run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Test candidate and actual application rendering against pinned fonts
         env:
           SHAPER_PACKAGE: ${{ runner.temp }}/sinhala-candidate/package/dist/index.mjs
         run: node scripts/qa-stage2-sinhala-shaper-candidate.mjs
+      - name: Preserve existing common-script rendering behavior
+        run: node scripts/qa-pdf-common-script-font-fallback.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
