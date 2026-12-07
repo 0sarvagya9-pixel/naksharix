@@ -670,7 +670,12 @@ jobs:
           HOME: /root
         run: |
           set +e
-          npm run start -- -p 3000 > /tmp/naksharix-browser-server.log 2>&1 &
+          # Isolate Auth.js host trust and signing material to this loopback CI server.
+          export AUTH_URL="$PLAYWRIGHT_BASE_URL"
+          export AUTH_TRUST_HOST=true
+          export AUTH_SECRET="$(node -p 'require("node:crypto").randomBytes(32).toString("hex")')" || exit 1
+          test -n "$AUTH_SECRET" || exit 1
+          npm run start -- -p 3000 --hostname 127.0.0.1 > /tmp/naksharix-browser-server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           READY=0
@@ -683,6 +688,10 @@ jobs:
           done
           if [ "$READY" -ne 1 ]; then
             cat /tmp/naksharix-browser-server.log > browser-qa.log
+            exit 1
+          fi
+          if ! curl -fsS --max-time 15 "$PLAYWRIGHT_BASE_URL/api/auth/session" | node -e 'const s=JSON.parse(require("node:fs").readFileSync(0,"utf8")); if(s!==null && (typeof s!=="object" || Array.isArray(s) || Object.keys(s).length!==0)) process.exit(1);'; then
+            echo "Isolated Auth.js guest session preflight failed"
             exit 1
           fi
           # Fail fast on the previously intermittent fragment lifecycle before
@@ -735,7 +744,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npm run start -- -p 3011 > /tmp/naksharix-global-preview-server.log 2>&1 &
+          export AUTH_URL="$PLAYWRIGHT_BASE_URL"
+          export AUTH_TRUST_HOST=true
+          export AUTH_SECRET="$(node -p 'require("node:crypto").randomBytes(32).toString("hex")')" || exit 1
+          test -n "$AUTH_SECRET" || exit 1
+          npm run start -- -p 3011 --hostname 127.0.0.1 > /tmp/naksharix-global-preview-server.log 2>&1 &
           PID=$!
           trap 'kill "$PID" 2>/dev/null || true' EXIT
           READY=0
@@ -745,6 +758,10 @@ jobs:
             sleep 1
           done
           if [ "$READY" -ne 1 ]; then cat /tmp/naksharix-global-preview-server.log; exit 1; fi
+          if ! curl -fsS --max-time 15 "$PLAYWRIGHT_BASE_URL/api/auth/session" | node -e 'const s=JSON.parse(require("node:fs").readFileSync(0,"utf8")); if(s!==null && (typeof s!=="object" || Array.isArray(s) || Object.keys(s).length!==0)) process.exit(1);'; then
+            echo "Isolated Auth.js guest session preflight failed"
+            exit 1
+          fi
           node "$RUNNER_TEMP/naksharix-browser-tools/node_modules/@playwright/test/cli.js" test --config=tests/e2e/playwright.config.ts global-language-preview.spec.ts --workers=1 --output=test-results/preview
       - name: Upload browser QA evidence
         if: always()
