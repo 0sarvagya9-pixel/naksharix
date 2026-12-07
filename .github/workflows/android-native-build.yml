@@ -164,9 +164,51 @@ jobs:
       - name: Verify Expo SDK 54 compatibility with patched tar 8
         working-directory: mobile-app
         run: node scripts/expo-tar8-compat.cjs
+      - name: Verify clean tracked mobile inputs before prebuild
+        run: git diff --exit-code HEAD -- mobile-app .github/workflows/android-native-build.yml scripts/qa-android-artifact.py
       - name: Generate Expo Android native project
         working-directory: mobile-app
         run: npx expo prebuild --platform android --clean --no-install
+      - name: Verify and normalize only Expo-generated launch-script rewrites
+        shell: bash
+        run: |
+          set -euo pipefail
+          python <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          manifest=Path('mobile-app/package.json')
+          original=subprocess.check_output(['git','show','HEAD:mobile-app/package.json'])
+          observed=manifest.read_bytes()
+          before=json.loads(original)
+          after=json.loads(observed)
+          expected=json.loads(original)
+          assert before['scripts']['android']=='expo start --android'
+          assert before['scripts']['ios']=='expo start --ios'
+          expected['scripts']['android']='expo run:android'
+          expected['scripts']['ios']='expo run:ios'
+          changes=subprocess.check_output(['git','diff','--name-only','HEAD','--','mobile-app','.github/workflows/android-native-build.yml','scripts/qa-android-artifact.py'],text=True).splitlines()
+          assert set(changes)<= {'mobile-app/package.json'}, f'Unexpected tracked changes: {changes}'
+          assert after in (before,expected), 'Unexpected manifest mutation; dependency or configuration changes are not allowed'
+          # Prebuild modifies convenience launch commands, not native build inputs.
+          # Restore the original audited manifest BEFORE Gradle; never mask other changes.
+          manifest.write_bytes(original)
+          assert manifest.read_bytes()==original
+          evidence=Path(os.environ['RUNNER_TEMP'])/'android-artifact-evidence'
+          evidence.mkdir(parents=True,exist_ok=True)
+          digest=lambda b: hashlib.sha256(b).hexdigest()
+          (evidence/'prebuild-source-normalization.json').write_text(json.dumps({
+              'status':'PASS',
+              'sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+              'observedManifestSHA256':digest(observed),
+              'committedManifestSHA256':digest(original),
+              'restoredManifestSHA256':digest(manifest.read_bytes()),
+              'observedScripts':{k:after['scripts'][k] for k in ('android','ios')},
+              'restoredBeforeGradle':True,
+              'allOtherTrackedMobileInputsUnchanged':True,
+          },indent=2))
+          print('EXPO_PREBUILD_EXACT_INPUT_NORMALIZATION_PASS')
+          PY
+          git diff --exit-code HEAD -- mobile-app .github/workflows/android-native-build.yml scripts/qa-android-artifact.py
       - name: Build release-mode APK for INTERNAL TESTING ONLY
         working-directory: mobile-app/android
         run: |
@@ -180,6 +222,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          git diff --exit-code HEAD -- mobile-app .github/workflows/android-native-build.yml scripts/qa-android-artifact.py
           apk_analyzer="$(find "$ANDROID_HOME/cmdline-tools" -type f -name apkanalyzer | sort | tail -n 1)"
           test -n "$apk_analyzer" && test -x "$apk_analyzer"
           python scripts/qa-android-artifact.py \
@@ -245,7 +288,11 @@ jobs:
           assert apk.is_file() and apk.stat().st_size==r['apk']['bytes'] and digest(apk)==r['apk']['sha256']
           paths={x['path'] for x in r['sourceFiles']}
           assert paths=={'mobile-app/package.json','mobile-app/package-lock.json','mobile-app/app.json','mobile-app/scripts/expo-tar8-compat.cjs','.github/workflows/android-native-build.yml','scripts/qa-android-artifact.py'}
-          for item in r['sourceFiles']: assert digest(item['path'])==item['sha256']
+          for item in r['sourceFiles']: assert digest(item['path'])==item['sha256'], 'Source hash mismatch: '+item['path']
+          normalization=json.loads(Path('proof/build-security/prebuild-source-normalization.json').read_bytes())
+          assert normalization['status']=='PASS' and normalization['sourceCommit']==source
+          assert normalization['restoredBeforeGradle'] is True and normalization['allOtherTrackedMobileInputsUnchanged'] is True
+          assert normalization['restoredManifestSHA256']==normalization['committedManifestSHA256']==digest('mobile-app/package.json')
           Path('proof/same-run-build-binding.json').write_text(json.dumps({'sourceCommit':source,'sourceTree':r['sourceTree'],'mobileTree':r['mobileTree'],'apkSha256':r['apk']['sha256'],'runId':os.environ['GITHUB_RUN_ID'],'internalOnly':True},indent=2))
           print('SAME_RUN_APK_SOURCE_BINDING_PASS')
           PY
