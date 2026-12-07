@@ -1,0 +1,47 @@
+name: Stage 2 Sinhala shaping candidate qualification
+on:
+  pull_request:
+    branches: [development/seo-completion-20261204]
+    paths:
+      - 'scripts/qa-stage2-sinhala-shaper-candidate.mjs'
+      - '.github/workflows/stage2-sinhala-shaper-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  wasm-shaping:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Acquire exact candidate without modifying application dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sinhala-candidate"
+          cd "$RUNNER_TEMP/sinhala-candidate"
+          npm view harfbuzzjs@1.6.4 version dist license --json > package-registry.json
+          npm pack harfbuzzjs@1.6.4 --ignore-scripts --json > package-download.json
+          node -e 'const p=require("./package-registry.json"),d=require("./package-download.json")[0];if(p.version!=="1.6.4"||p.dist.integrity!==d.integrity||p.license!=="MIT")process.exit(1);console.log("PINNED_WASM_PACKAGE "+JSON.stringify({version:p.version,integrity:p.dist.integrity,license:p.license,sha:d.shasum}))'
+          tar -xzf harfbuzzjs-1.6.4.tgz
+      - name: Test candidate against pinned font bytes and independently measured glyph runs
+        env:
+          SHAPER_PACKAGE: ${{ runner.temp }}/sinhala-candidate/package/dist/index.mjs
+        run: node scripts/qa-stage2-sinhala-shaper-candidate.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-sinhala-shaper-candidate
+          path: |
+            ${{ runner.temp }}/sinhala-candidate/package-registry.json
+            ${{ runner.temp }}/sinhala-candidate/package-download.json
+            ${{ runner.temp }}/sinhala-candidate/harfbuzzjs-1.6.4.tgz
+          if-no-files-found: error
+          retention-days: 7
