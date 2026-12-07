@@ -76,6 +76,33 @@ function preserveNullableMarkAnchors(face: Font) {
   };
 }
 
+// fontkit 1.1.1 reprocesses glyphs emitted by GSUB type 2 in the same
+// lookup. In the pinned Meetei fonts, blws can then expand without bound.
+// Advance over emitted glyphs, as required by OpenType GSUB lookup traversal.
+// https://learn.microsoft.com/en-us/typography/opentype/spec/gsub
+// Scope this compatibility fix to the two qualified font faces.
+function advanceMeeteiMultipleSubstitution(face: Font) {
+  if (!/^NotoSansMeeteiMayek-(Regular|Bold)$/.test(face.postscriptName)) return;
+  type Processor = {
+    glyphs: unknown[];
+    glyphIterator: { index: number };
+    applyLookup: (type: number, table: unknown) => boolean;
+  };
+  const processor = (face as Font & {
+    _layoutEngine?: { engine?: { GSUBProcessor?: Processor | null } };
+  })._layoutEngine?.engine?.GSUBProcessor;
+  if (!processor) throw new ReportQualityError("REPORT_CUSTOMER_SCRIPT_REVIEW_REQUIRED");
+  const applyLookup = processor.applyLookup;
+  processor.applyLookup = function (type, table) {
+    const before = this.glyphs.length;
+    const applied = applyLookup.call(this, type, table);
+    if (type === 2 && applied && this.glyphs.length > before) {
+      this.glyphIterator.index += this.glyphs.length - before;
+    }
+    return applied;
+  };
+}
+
 const reportFontkit = {
   create(bytes: Uint8Array) {
     const face=fontkit.create(bytes), original=face.getGlyph.bind(face);
@@ -85,6 +112,7 @@ const reportFontkit = {
       return Object.create(glyph,{codePoints:{value:points}});
     };
     preserveNullableMarkAnchors(face);
+    advanceMeeteiMultipleSubstitution(face);
     return face;
   }
 };
@@ -148,6 +176,12 @@ export async function createMultiscriptText(pdf: PDFDocument, textSamples: strin
     for(const {segment,index} of clusters.segment(text)) {
       // Directional formatting participates in UAX #9, but has no painted glyph.
       if(/^[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]+$/u.test(segment))continue;
+      // An unattached Apun Iyek is not valid report prose. Do not invent a
+      // dotted-circle base or silently remove it to pass the render gate.
+      if (segment.includes("\uabed") && !Array.from(segment).some(ch =>
+        /\p{Script=Meetei_Mayek}/u.test(ch) && /\p{Letter}/u.test(ch))) {
+        throw new ReportQualityError("REPORT_CUSTOMER_SCRIPT_REVIEW_REQUIRED");
+      }
       const face=choose(segment,kind),level=embedding?.levels[index]??0, last=runs.at(-1);
       // Mirrored punctuation frequently uses the Latin face in an RTL run.
       const rendered=level%2&&segment.length===1?bidi.getMirroredCharacter(segment)??segment:segment;
