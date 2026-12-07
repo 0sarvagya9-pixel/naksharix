@@ -105,18 +105,22 @@ await asyncCheck('preview response uses trusted registry instruction',async()=>{
 });
 const core=JSON.parse(readFileSync('lib/localization/core-language-packs.json','utf8'));
 const previewContract=load('lib/ai/preview-response-language.ts',{preview:true});
+// One isolated provider transport; do not reparse/recompile the full preview
+// corpus hundreds of times merely to change a synthetic output.
+let providerFixture="";
+const previewAdapter=load('lib/ai/gemini-chat.ts',{preview:true,fetch:async()=>({ok:true,status:200,json:async()=>payload(providerFixture)})});
 for(const entry of globalLanguages.languageRegistry){
  const target=previewContract.previewResponseLanguage(entry.code);
  if(!target)continue;
  const sample=core.packs[entry.code].chooseLanguage+" "+core.packs[entry.code].automaticLanguage;
  await asyncCheck("actual adapter accepts source-pack script "+entry.code,async()=>{
-  const mod=load('lib/ai/gemini-chat.ts',{preview:true,fetch:async()=>({ok:true,status:200,json:async()=>payload(sample)})});
-  assert.equal(await mod.chatWithAstrologerAIStrict({...chatInput,responseLocale:entry.code}),sample);
+  providerFixture=sample;
+  assert.equal(await previewAdapter.chatWithAstrologerAIStrict({...chatInput,responseLocale:entry.code}),sample);
  });
  await asyncCheck("actual adapter refuses disjoint script "+entry.code,async()=>{
   const wrong=target.script==="Latin"?"यह दूसरी लिपि में है।":"This is an unrelated complete English response.";
-  const mod=load('lib/ai/gemini-chat.ts',{preview:true,fetch:async()=>({ok:true,status:200,json:async()=>payload(wrong)})});
-  await assert.rejects(()=>mod.chatWithAstrologerAIStrict({...chatInput,responseLocale:entry.code}),e=>e.code==='LANGUAGE_MISMATCH');
+  providerFixture=wrong;
+  await assert.rejects(()=>previewAdapter.chatWithAstrologerAIStrict({...chatInput,responseLocale:entry.code}),e=>e.code==='LANGUAGE_MISMATCH');
  });
 }
 check('script gate permits limited names and numeric values, never claims same-script language proof',()=>{

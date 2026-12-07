@@ -1,10 +1,13 @@
 name: AI Output Completion Regression
 on:
   pull_request:
-    branches: [complete-production-polish]
+    branches: [complete-production-polish, development/seo-completion-20261204]
     paths:
       - 'lib/ai/**'
       - 'scripts/qa-ai-completion.mjs'
+      - 'app/api/ai/chat/**'
+      - 'components/ai-astrologer-chat.tsx'
+      - 'components/ask-ai-astro-widget.tsx'
       - '.github/workflows/ai-output-completion.yml'
   push:
     branches: [complete-production-polish]
