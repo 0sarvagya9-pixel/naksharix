@@ -10,12 +10,15 @@ import { Section } from "@/components/section";
 import { useLanguage } from "@/components/language-provider";
 import { secureFetch } from "@/lib/security/csrf";
 import {AiCreditControls,useCreditAccount} from "@/components/ai-credit-controls";
+import {readAiChatReply,chatRequestedLanguageTag} from "@/lib/ai/customer-contract";
 import {aiChatCustomerCopy,aiChatFailure,aiChatNoticeMessage,aiChatConsentStatus,type AiChatNotice} from "@/lib/ai/chat-customer-copy";
 
 type ChatMessage = {
   id: string;
   role: "user" | "assistant";
   content: string;
+  requestedLocale?: string;
+  assessment?: "script-compatible-unverified";
 };
 
 type ChatProps = { creditFeature?: boolean; charts?: { id: string; name: string }[] };
@@ -54,6 +57,7 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
 
     inflight.current=true;
     const paidForRequest=paid;
+    const requestedPreview=paidForRequest?undefined:preview?.code;
     let completed=false;
     const userMessage: ChatMessage = { id: crypto.randomUUID(), role: "user", content };
     const outbound = [...messages, userMessage]
@@ -73,7 +77,7 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
           messages: outbound,
           language: apiLocale,
           detectLanguage: !paidForRequest && !hasManualPreference && !preview,
-          responseLocale:paidForRequest?undefined:preview?.code,
+          responseLocale:requestedPreview,
           kundliContext: memory || undefined,
           savedChartId: chartId || undefined,
           consent,
@@ -84,7 +88,8 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
       });
       const json = await response.json().catch(() => null);
 
-      if (!response.ok || typeof json?.data?.answer !== "string" || !json.data.answer.trim() || json.data.creditUsed!==(paidForRequest?1:0)) {
+      const reply=readAiChatReply(json?.data,{paid:paidForRequest,preview:requestedPreview});
+      if (!response.ok || !reply) {
         setStatus(aiChatFailure(response.ok?0:response.status,paidForRequest));
         return;
       }
@@ -92,7 +97,7 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
       const assistantMessage: ChatMessage = {
         id: crypto.randomUUID(),
         role: "assistant",
-        content: json.data.answer.trim()
+        content: reply.answer, requestedLocale:reply.requestedLocale, assessment:reply.assessment
       };
       completed=true;
       setMessages((current) => [...current, assistantMessage].slice(-24));
@@ -179,7 +184,7 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
                           {message.role === "user" ? <UserRound className="h-3.5 w-3.5" /> : <Bot className="h-3.5 w-3.5" />}
                           {message.role === "user" ? labels.you : "Naksharix"}
                         </div>
-                        <p dir="auto" className="whitespace-pre-wrap break-words nx-copy">{message.content}</p>
+                        <p dir="auto" lang={chatRequestedLanguageTag(message.requestedLocale)} data-answer-language-requested={message.requestedLocale} data-answer-language-assessment={message.assessment} className="whitespace-pre-wrap break-words nx-copy">{message.content}</p>
                       </div>
                     </div>
                   ))}

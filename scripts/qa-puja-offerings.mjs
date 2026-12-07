@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import {sourceLoader} from "./qa-browser-module-loader.mjs";
 const read=(p)=>readFileSync(p,"utf8");
 const prisma=read("prisma/schema.prisma");
 const admin=read("app/api/admin/puja-offerings/route.ts");
@@ -96,4 +97,22 @@ assert.ok(sharedRefund.includes("prisma.$transaction(async (tx) =>") &&
   sharedRefund.includes("if (updated.count !== 1) return false;") &&
   sharedRefund.includes('status: "REFUNDED"') &&
   sharedRefund.includes("Prisma.TransactionIsolationLevel.Serializable"),"REFUND_WEBHOOK_MUST_BE_IDEMPOTENT");
-assert.ok(read("components/ai-astrologer-chat.tsx").includes("!json.data.answer.trim()"),"AI_CHAT_MUST_REJECT_EMPTY_PROVIDER_TEXT");
+// Both chat clients delegate to the same runtime contract before accepting a reply.
+for(const path of ["components/ai-astrologer-chat.tsx","components/ask-ai-astro-widget.tsx"]){
+ const source=read(path);
+ assert.ok(source.includes("readAiChatReply(json?.data,")&&source.includes("if (!response.ok || !reply)"),"AI_CHAT_MUST_USE_VALIDATED_REPLY");
+}
+const {readAiChatReply}=sourceLoader({})("lib/ai/customer-contract.ts");
+for(const paid of [false,true]){
+ const creditUsed=paid?1:0;
+ for(const answer of [""," ","\n\t",null,undefined,1]){
+  assert.equal(readAiChatReply({answer,creditUsed},{paid}),null,"AI_CHAT_MUST_REJECT_EMPTY_OR_INVALID_PROVIDER_TEXT");
+ }
+ assert.equal(readAiChatReply({answer:" valid reply ",creditUsed},{paid})?.answer,"valid reply");
+ assert.equal(readAiChatReply({answer:"valid reply",creditUsed:paid?0:1},{paid}),null,"AI_CHAT_MUST_REJECT_CREDIT_MISMATCH");
+}
+const previewReceipt={creditUsed:0,responseLocaleRequested:"bn",answerLanguageRequested:"bn",answerLanguageAssessment:"script-compatible-unverified"};
+assert.equal(readAiChatReply({...previewReceipt,answer:"  "},{paid:false,preview:"bn"}),null,"AI_PREVIEW_MUST_REJECT_EMPTY_PROVIDER_TEXT");
+assert.equal(readAiChatReply({...previewReceipt,answer:"পরীক্ষা"},{paid:false,preview:"bn"})?.requestedLocale,"bn");
+assert.equal(readAiChatReply({...previewReceipt,answer:"পরীক্ষা"},{paid:false,preview:"hi"}),null,"AI_PREVIEW_MUST_REJECT_MISMATCHED_RECEIPT");
+console.log("AI_CHAT_REPLY_RUNTIME_GUARD=PASS");

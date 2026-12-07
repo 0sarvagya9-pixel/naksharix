@@ -10,10 +10,11 @@ import { useLanguage } from "@/components/language-provider";
 import { secureFetch } from "@/lib/security/csrf";
 import { aiChatFailure, aiChatNoticeMessage, type AiChatNotice } from "@/lib/ai/chat-customer-copy";
 import { resolveAiWidgetDraft } from "@/lib/ai/widget-preview-copy";
+import {readAiChatReply,chatRequestedLanguageTag} from "@/lib/ai/customer-contract";
 import { AstroWaveMotion } from "./astro-wave-motion";
 import styles from "./ask-ai-astro-widget.module.css";
 
-type Message = { role: "user" | "assistant"; content: string };
+type Message = { role: "user" | "assistant"; content: string; requestedLocale?:string; assessment?:"script-compatible-unverified" };
 type Availability = "checking" | "ready" | "unavailable";
 type Language = "en" | "hi" | "hinglish";
 
@@ -263,6 +264,7 @@ export function AskAiAstroWidget() {
     if (availability !== "ready") { setNotice({ kind: "unavailable", paid: false }); return; }
     const content = attachment ? question + "\n\nText attachment:\n" + attachment.text : question;
     if (content.length > 2000) { setAttachmentError("attachmentTooLong"); return; }
+    const requestedPreview=preview?.code;
     const outbound: Message[] = [...messages, { role: "user", content }];
     const controller = new AbortController();
     requestRef.current = controller;
@@ -273,15 +275,16 @@ export function AskAiAstroWidget() {
     try {
       const response = await secureFetch("/api/ai/chat", {
         method: "POST", headers: { "Content-Type": "application/json" }, silent: true, signal: controller.signal,
-        body: JSON.stringify({ messages: outbound.slice(-24).map(m => ({ role: m.role, content: m.content.slice(0, 2000) })), language: apiLocale, detectLanguage: !hasManualPreference && !preview, responseLocale:preview?.code, kundliContext: memory || undefined, consent: true, billing: "free" })
+        body: JSON.stringify({ messages: outbound.slice(-24).map(m => ({ role: m.role, content: m.content.slice(0, 2000) })), language: apiLocale, detectLanguage: !hasManualPreference && !preview, responseLocale:requestedPreview, kundliContext: memory || undefined, consent: true, billing: "free" })
       });
       const json = await response.json().catch(() => null);
       if (requestRef.current !== controller) return;
-      if (!response.ok || typeof json?.data?.answer !== "string" || !json.data.answer.trim() || json.data.creditUsed !== 0) {
+      const reply=readAiChatReply(json?.data,{paid:false,preview:requestedPreview});
+      if (!response.ok || !reply) {
         setNotice(aiChatFailure(response.ok ? 0 : response.status, false));
         return;
       }
-      setMessages([...outbound, { role: "assistant", content: json.data.answer.trim() } as Message].slice(-24));
+      setMessages([...outbound, { role: "assistant", content: reply.answer, requestedLocale:reply.requestedLocale,assessment:reply.assessment } as Message].slice(-24));
       if (typeof json.data.memory === "string") setMemory(json.data.memory.slice(0, 3500));
       setInput("");
       attachmentVersion.current += 1;
@@ -337,7 +340,7 @@ export function AskAiAstroWidget() {
             </>}
             <div role="log" aria-live="polite" aria-relevant="additions text" className={styles.messages}>
               {messages.map((message, i) => <div key={i} data-astro-message={message.role} className={message.role === "user" ? styles.userMessage : styles.assistantMessage}>
-                <strong>{message.role === "user" ? labels.you : "AI Astro"}</strong><p dir="auto">{message.content}</p>
+                <strong>{message.role === "user" ? labels.you : "AI Astro"}</strong><p dir="auto" lang={chatRequestedLanguageTag(message.requestedLocale)} data-answer-language-requested={message.requestedLocale} data-answer-language-assessment={message.assessment}>{message.content}</p>
               </div>)}
               {pending !== null && <div className={styles.userMessage}><strong>{labels.you}</strong><p dir="auto">{pending}</p></div>}
               {loading && <p className={styles.loading}><Loader2 size={16} aria-hidden="true" />{labels.thinking}</p>}

@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
       }
       return ok({ answer, memory, parsed,creditUsed:body.billing==="credit"?1:0,
         answerLanguageRequested:responseLanguage?.code ?? language,
-        ...(responseLanguage?{responseLocaleRequested:responseLanguage.code}:{}) });
+        ...(responseLanguage?{responseLocaleRequested:responseLanguage.code,answerLanguageAssessment:"script-compatible-unverified" as const}:{}) });
     } catch (error) {
       if (isGeminiChatProviderError(error)) {
         return fail(translatedApiMessage(language, "serviceUnavailable"), 503);
