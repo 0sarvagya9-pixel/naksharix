@@ -50,6 +50,25 @@ SPEC = importlib.util.spec_from_file_location("offline_mt", Path(__file__).with_
 base = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(base)
 
+# Source-bound technical identifiers are not ordinary translatable English.
+# This explicit list is deliberately narrower than arbitrary capitalized words.
+# Base numeric, placeholder, URL, email, canonical-term and content checks
+# still run against the original source/result BEFORE this script-only check.
+SOURCE_TECHNICAL_IDS = re.compile(
+    r"(?<![A-Za-z0-9_])(?:UTF-8|SUPER_ADMIN|API_KEY|CC0|D(?:1|2|3|4|7|9|10|12|16|20|24|27|30|40|45|60)|"
+    r"AI|API|VIP|SKU|PIN|HTTPS|HTTP|URL|CSRF|DNS|SPF|DKIM|DMARC|IST|ID|HTML|ASCII|RAM|CMS|ZIP|TXT|JSON|SSL|CSS|UI|SEO|RTL|FAQ|QR|GPS|KYC|SLA|SOP|HD|NASA|POST)(?![A-Za-z0-9_])"
+)
+
+def strip_source_technical_identifiers(source, result):
+    from collections import Counter
+    allowance = Counter(SOURCE_TECHNICAL_IDS.findall(source))
+    actual = Counter(SOURCE_TECHNICAL_IDS.findall(result))
+    # No invented, duplicated, or substring-matched Latin tokens.
+    if any(count > allowance[token] for token, count in actual.items()):
+        return None
+    return SOURCE_TECHNICAL_IDS.sub("", result)
+
+
 def validated(unit, result, code):
     error = base.valid(unit, result, code)
     if error:
@@ -59,7 +78,10 @@ def validated(unit, result, code):
     _, low, high = TARGETS[code]
     # All letters must be in the required script, except exact protected
     # Latin identifiers. Mixed Oriya/Bengali/Arabic Santali fails closed.
-    stripped = base.PROTECTED.sub("", result)
+    literal_stripped = strip_source_technical_identifiers(unit["source"], result)
+    if literal_stripped is None:
+        return "MIXED_OR_WRONG_SCRIPT"
+    stripped = base.PROTECTED.sub("", literal_stripped)
     for term in ("Kundli", "Panchang", "Puja", "Naksharix", "NAKSHARIX"):
         stripped = stripped.replace(term, "")
     # Combining marks are also script-specific (e.g. Odia visarga in
@@ -238,6 +260,15 @@ def self_test():
         assert validated(unit, sample, code) is None, (code, validated(unit, sample, code))
         assert validated(unit, unit["source"], code) is not None
         assert validated(unit, sample + " English", code) == "MIXED_OR_WRONG_SCRIPT"
+        technical = {"source": "Choose your language for AI API SKU D1 UTF-8"}
+        assert validated(technical, sample + " AI API SKU D1 UTF-8", code) is None, code
+        assert validated(technical, sample + " AI AI API SKU D1 UTF-8", code) == "MIXED_OR_WRONG_SCRIPT"
+        assert validated(technical, sample + " AI API SKU D1 UTF-8 GPS", code) == "MIXED_OR_WRONG_SCRIPT"
+        assert validated(technical, sample + " AI API SKU D9 UTF-8", code) == "PROTECTED_TOKEN_MISMATCH"
+        assert validated(technical, sample + " AI API SKU D1 UTF-8 Name", code) == "MIXED_OR_WRONG_SCRIPT"
+        assert validated({"source": "Choose your language for AI"}, "AI", code) is not None
+        assert validated({"source": "Choose your language for AI"}, sample + " AIX", code) == "MIXED_OR_WRONG_SCRIPT"
+        assert validated({"source": "Choose your language with Name"}, sample + " Name", code) == "MIXED_OR_WRONG_SCRIPT"
     print("INDIC_SCRIPT_VALIDATION_PASS: legacy checks plus 22-locale script fixtures (not model or native qualification)")
 
 def main():
