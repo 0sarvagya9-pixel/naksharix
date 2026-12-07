@@ -1,0 +1,117 @@
+name: Stage 2 additional source-bound Panchang candidate qualification
+on:
+  push:
+    branches: [work/stage2-dated-panchang-expansion-20261207]
+    paths: ['.github/workflows/stage2-dated-panchang-expansion-20261207.yml']
+permissions:
+  contents: read
+concurrency:
+  group: stage2-dated-panchang-expansion-20261207
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        city: [delhi, mumbai, newyork, london, sydney]
+        year: [2026, 2029, 2030, 2031, 2032]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Preserve exact approved calculation and navigation source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code d31f40bcc3c6688331df7ebc59ef3470620ffa43 -- app lib scripts package.json package-lock.json
+          test "$(git rev-parse HEAD:lib/astrology/panchang-presets.ts)" = 60d257246b8ea2348ec9069dd933b9562426284e
+          test "$(git rev-parse HEAD:lib/astrology/premium-engine/panchang.ts)" = 30bba06fa0ebe3c64a34d4ee7efda0b679dc4c72
+          test "$(git rev-parse HEAD:lib/search/dated-panchang.ts)" = d35b41e61491be7b79a700cc71f72977e209d85a
+          test "$(git rev-parse HEAD:app/panchang/page.tsx)" = aa907fde455450225317670bf54c7fda65171ce0
+          test "$(git rev-parse HEAD:app/search/page.tsx)" = 29b6f82bcfd0394e206f612512e0356e203beb1f
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Calculate every distinct date and field on the existing destination
+        shell: bash
+        env:
+          CITY: ${{ matrix.city }}
+          YEAR: ${{ matrix.year }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dated-panchang-extension"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {sourceLoader} from './scripts/qa-browser-module-loader.mjs';
+          const load=sourceLoader({});
+          const {cityPresets,panchangSelection}=load('lib/astrology/panchang-presets.ts');
+          const {calculatePremiumPanchang}=load('lib/astrology/premium-engine/panchang.ts');
+          const {datedPanchangFields,datedPanchangQuery,datedPanchangAnswers}=load('lib/search/dated-panchang.ts');
+          const {normalizeSearchTerm,readSearchQuery}=load('lib/search/public-search.ts');
+          const cityKey=process.env.CITY,year=Number(process.env.YEAR);
+          assert.deepEqual(Object.keys(cityPresets).sort(),['delhi','london','mumbai','newyork','sydney']);
+          assert.ok(Object.hasOwn(cityPresets,cityKey));
+          assert.ok([2026,2029,2030,2031,2032].includes(year));
+          assert.equal(datedPanchangFields.length,14);
+          const city=cityPresets[cityKey];
+          assert.ok(datedPanchangAnswers(datedPanchangQuery('Panchang',cityKey,'2028-02-29'),'en',true).length===1);
+          const page=readFileSync('app/panchang/page.tsx','utf8');
+          assert.ok(page.includes('includeLunarTransitions: true'));
+          for(const [label,field] of datedPanchangFields){
+            if(field) assert.match(page,new RegExp('\\["'+label+'",\\s*(?:\\x60\\$\\{)?panchang\\.'+field+'\\b'),label);
+          }
+          const start=Date.UTC(year,0,1),end=Date.UTC(year+1,0,1);
+          const days=(end-start)/86400000;
+          assert.equal(days,year===2032?366:365);
+          const mask=Buffer.alloc(Math.ceil(days*14/8)),seen=new Set(),h=createHash('sha256'),vhash=createHash('sha256');
+          let accepted=0,held=0,calculated=0;
+          for(let i=0;i<days;i++){
+            const date=new Date(start+i*86400000).toISOString().slice(0,10);
+            assert.ok(date<'2027-01-01'||date>='2029-01-01');
+            const selection=panchangSelection({city:cityKey,date});
+            assert.equal(selection.selectedCity,cityKey);assert.equal(selection.selectedDate,date);
+            const value=calculatePremiumPanchang({date,latitude:city.latitude,longitude:city.longitude,timezone:city.timezone,place:city.label,includeLunarTransitions:true});
+            assert.equal(value.date,date);assert.equal(value.location,city.label);assert.equal(value.timezone,city.timezone);
+            assert.equal(value.metadata.verified,false);assert.equal(value.metadata.externalVerification,false);
+            calculated++;
+            const href='/panchang?'+new URLSearchParams({city:cityKey,date}).toString();
+            vhash.update(JSON.stringify({date,values:datedPanchangFields.map(([,field])=>field===null?true:value[field])})+'\n');
+            for(let j=0;j<datedPanchangFields.length;j++){
+              const [label,field]=datedPanchangFields[j];
+              const query=datedPanchangQuery(label,cityKey,date),normalized=normalizeSearchTerm(query);
+              assert.equal(readSearchQuery(query),query);assert.ok(!seen.has(normalized));seen.add(normalized);
+              // The original route admission is untouched until independently
+              // checked extension masks are merged; no premature release.
+              assert.deepEqual(datedPanchangAnswers(query,'en',true),[]);
+              assert.deepEqual(datedPanchangAnswers(query,'en',false),[]);
+              if(field!==null && (typeof value[field]!=='string'||!value[field].trim())){
+                assert.equal(value[field],null);held++;continue;
+              }
+              const bit=i*14+j;mask[bit>>3]|=1<<(bit&7);
+              h.update(JSON.stringify({locale:'en',query,normalized,cityKey,date,label,field,href})+'\n');
+              accepted++;
+            }
+          }
+          assert.equal(calculated,days);assert.equal(seen.size,days*14);assert.equal(accepted+held,seen.size);
+          const receipt={status:'PASS_ACTUAL_CALCULATION_AND_DISTINCT_CANDIDATE_EVIDENCE_ONLY',sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),priorIntegrated:'76871a92170e468d9cebed1cebbad8eb743871af',cityKey,city:city.label,year,days,fields:datedPanchangFields,calculated,accepted,heldUnavailable:held,distinctQueries:seen.size,acceptedMaskB64:mask.toString('base64'),acceptedRowsSha256:h.digest('hex'),destinationValuesSha256:vhash.digest('hex'),runtimeAdmission:false,privateDbIntegrated:false,nativeApproved:false,searchVolumeVerified:false,productionApproved:false,paidProviderCalls:0};
+          writeFileSync(process.env.RUNNER_TEMP+'/dated-panchang-extension/'+cityKey+'-'+year+'.json',JSON.stringify(receipt,null,2)+'\n');
+          console.log('DATED_PANCHANG_EXTENSION_RECEIPT '+JSON.stringify(receipt));
+          JS
+      - name: Preserve only aggregate source and availability evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: panchang-extension-${{ matrix.city }}-${{ matrix.year }}
+          path: ${{ runner.temp }}/dated-panchang-extension/
+          retention-days: 14
+          if-no-files-found: error
