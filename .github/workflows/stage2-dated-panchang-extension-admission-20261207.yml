@@ -5,10 +5,11 @@ on:
       - 'lib/search/dated-panchang*.ts'
       - 'scripts/qa-dated-panchang*.mjs'
       - '.github/workflows/stage2-dated-panchang-extension-admission-20261207.yml'
+  workflow_call:
 permissions:
   contents: read
 concurrency:
-  group: stage2-panchang-extension-${{ github.event.pull_request.number }}
+  group: stage2-panchang-extension-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   exact-runtime:
