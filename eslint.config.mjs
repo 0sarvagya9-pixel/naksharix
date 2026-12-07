@@ -27,7 +27,7 @@ const eslintConfig = [
     }
   },
   {
-    ignores: [".next/**", "node_modules/**", "mobile-app/**", "public/sw.js", "next-env.d.ts"]
+    ignores: [".next/**", "node_modules/**", "vendor/harfbuzzjs-1.6.4/**", "mobile-app/**", "public/sw.js", "next-env.d.ts"]
   }
 ];
 

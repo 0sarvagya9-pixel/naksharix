@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/qa-stage2-sinhala-shaper-candidate.mjs'
       - 'lib/pdf/sinhala*'
+      - 'vendor/harfbuzzjs-1.6.4/**'
       - 'lib/pdf/multiscript-text.ts'
       - 'package*.json'
       - 'next.config.mjs'
@@ -37,6 +38,15 @@ jobs:
           tar -xzf harfbuzzjs-1.6.4.tgz
       - name: Ensure PDF Unicode extraction is available
         run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Verify original frozen dependency manifests and exact public runtime bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '77de3644645a7886af6e4ecdd5629f69f2de3a15305d83665379ab0188ec331b  package.json' | sha256sum -c
+          git fetch --no-tags --depth=1 origin ${{ github.event.pull_request.base.sha }}
+          git diff --exit-code FETCH_HEAD -- package.json package-lock.json fixtures/astrology/strength-method-adjudications.json scripts/lib/strength-method-adjudication.mjs scripts/qa-strength-method-contract.mjs
+          test ! -e node_modules/harfbuzzjs
+          diff -r "$RUNNER_TEMP/sinhala-candidate/package" vendor/harfbuzzjs-1.6.4
       - name: Test candidate and actual application rendering against pinned fonts
         env:
           SHAPER_PACKAGE: ${{ runner.temp }}/sinhala-candidate/package/dist/index.mjs
@@ -64,7 +74,7 @@ jobs:
           fs.mkdirSync(out,{recursive:true});
           const lock=JSON.parse(fs.readFileSync('package-lock.json','utf8'));
           const seen=new Set(),packages=[];
-          const seeds=['fontkit','pdf-lib','@pdf-lib/fontkit','@babel/runtime','bidi-js','harfbuzzjs','typescript','@fontsource/noto-sans','@fontsource/noto-serif','@fontsource/noto-serif-devanagari'];
+          const seeds=['fontkit','pdf-lib','@pdf-lib/fontkit','@babel/runtime','bidi-js','typescript','@fontsource/noto-sans','@fontsource/noto-serif','@fontsource/noto-serif-devanagari'];
           function locate(name,from){
             let dir=from;
             while(dir===root||dir.startsWith(root+path.sep)){
@@ -92,7 +102,7 @@ jobs:
             }
           }
           for(const n of seeds)include(n,root);
-          const publicPaths=['package.json','package-lock.json','lib/pdf/multiscript-text.ts','lib/pdf/shaped-word-font.ts','lib/pdf/sinhala-shaping.ts','lib/pdf/sinhala-harfbuzz-loader.mjs','lib/pdf/sinhala-harfbuzz-loader.d.mts','lib/reports/report-quality.ts','assets/report-fonts','public/fonts/NotoSansDevanagari-Regular.ttf','public/fonts/NotoSansDevanagari-Bold.ttf'];
+          const publicPaths=['vendor/harfbuzzjs-1.6.4','package.json','package-lock.json','lib/pdf/multiscript-text.ts','lib/pdf/shaped-word-font.ts','lib/pdf/sinhala-shaping.ts','lib/pdf/sinhala-harfbuzz-loader.mjs','lib/pdf/sinhala-harfbuzz-loader.d.mts','lib/reports/report-quality.ts','assets/report-fonts','public/fonts/NotoSansDevanagari-Regular.ttf','public/fonts/NotoSansDevanagari-Bold.ttf'];
           for(const rel of publicPaths){
             const target=path.join(out,rel);fs.mkdirSync(path.dirname(target),{recursive:true});
             fs.cpSync(path.join(root,rel),target,{recursive:true});

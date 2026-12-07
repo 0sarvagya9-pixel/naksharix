@@ -12,13 +12,13 @@ const nextConfig = {
     `${HTML_LIMITED_BOT_UA_RE.source}|\\bGooglebot\\b`,
     HTML_LIMITED_BOT_UA_RE.flags
   ),
-  serverExternalPackages: ["@react-pdf/renderer","harfbuzzjs"],
+  serverExternalPackages: ["@react-pdf/renderer"],
   ...(process.env.NEXT_STANDALONE === "true" ? { output: "standalone" } : {}),
   // Private synthetic previews are installed separately on local/preview runtimes.
   outputFileTracingExcludes:{"/**":["./artifacts/royal-sample-previews/**/*"]},
   outputFileTracingIncludes:Object.fromEntries([
     "/api/report-requests","/api/report-requests/*/retry","/api/admin/report-requests/**","/api/cron/report-delivery","/api/digital-packages/**","/reports/*/sample","/reports/*/sample/*"
-  ].map(route=>[route,["./assets/report-fonts/*.woff","./node_modules/harfbuzzjs/package.json","./node_modules/harfbuzzjs/dist/**/*","./public/report-design/royal/*.pdf","./public/fonts/*.ttf","./node_modules/@fontsource/noto-sans/files/noto-sans-latin-{400,700}-normal.woff","./node_modules/@fontsource/noto-serif/files/noto-serif-latin-700-normal.woff","./node_modules/@fontsource/noto-serif-devanagari/files/noto-serif-devanagari-devanagari-700-normal.woff"]])),
+  ].map(route=>[route,["./assets/report-fonts/*.woff","./vendor/harfbuzzjs-1.6.4/package.json","./vendor/harfbuzzjs-1.6.4/dist/index.mjs","./vendor/harfbuzzjs-1.6.4/dist/harfbuzz.js","./vendor/harfbuzzjs-1.6.4/dist/harfbuzz.wasm","./vendor/harfbuzzjs-1.6.4/LICENSE","./public/report-design/royal/*.pdf","./public/fonts/*.ttf","./node_modules/@fontsource/noto-sans/files/noto-sans-latin-{400,700}-normal.woff","./node_modules/@fontsource/noto-serif/files/noto-serif-latin-700-normal.woff","./node_modules/@fontsource/noto-serif-devanagari/files/noto-serif-devanagari-devanagari-700-normal.woff"]])),
   ...(lowMemoryBuild ? {
     webpack(config) {
       config.cache = false;

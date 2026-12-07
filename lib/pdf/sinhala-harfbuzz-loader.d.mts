@@ -1,1 +1,1 @@
-export function loadHarfBuzz(): Promise<typeof import("harfbuzzjs")>;
+export function loadHarfBuzz(): Promise<typeof import("../../vendor/harfbuzzjs-1.6.4/dist/index.mjs")>;

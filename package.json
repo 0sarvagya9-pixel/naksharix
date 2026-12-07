@@ -156,7 +156,6 @@
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "framer-motion": "^12.10.5",
-    "harfbuzzjs": "1.6.4",
     "ioredis": "^5.6.1",
     "jose": "^6.0.10",
     "libphonenumber-js": "1.13.17",

@@ -1,4 +1,4 @@
-// Isolated dependency qualification, never an application or production import.
+// Compare the upstream public package with the exact local application renderer.
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {inflateSync} from "node:zlib";
@@ -7,7 +7,7 @@ import {createHash} from "node:crypto";
 import {createRequire} from "node:module";
 const require=createRequire(import.meta.url),fontkit=require("@pdf-lib/fontkit");
 globalThis.regeneratorRuntime??=require("@babel/runtime/regenerator");
-const hb=await import(process.env.SHAPER_PACKAGE?pathToFileURL(process.env.SHAPER_PACKAGE).href:"harfbuzzjs");
+const hb=await import(process.env.SHAPER_PACKAGE?pathToFileURL(process.env.SHAPER_PACKAGE).href:pathToFileURL(process.cwd()+"/vendor/harfbuzzjs-1.6.4/dist/index.mjs").href);
 function sfnt(woff){
  assert.equal(woff.toString("ascii",0,4),"wOFF");
  assert.equal(woff.readUInt32BE(8),woff.length);
@@ -53,7 +53,7 @@ for(const weight of ["Regular","Bold"]){
  }
 }
 assert.equal(good,22);assert.ok(reproduced>0);
-console.log("S220_WASM_CANDIDATE_PASS "+JSON.stringify({checks:good,baselineExceptionsReproduced:reproduced,rows,productionDependencyChanged:false,productionRendererChanged:false}));
+console.log("S220_WASM_CANDIDATE_PASS "+JSON.stringify({checks:good,baselineExceptionsReproduced:reproduced,rows,frozenDependencyManifestChanged:false,productionRelease:false}));
 
  // Compare the application adapter, not only the dependency, and exercise
  // the real document-local subset renderer and PDF Unicode readback.
