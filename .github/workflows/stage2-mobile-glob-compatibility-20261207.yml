@@ -46,7 +46,7 @@ jobs:
           assert.ok(!Object.hasOwn(p.overrides,'glob'));
           assert.ok(!Object.hasOwn(p.overrides,'test-exclude'));
           assert.ok(!Object.hasOwn(p.overrides,'chromium-edge-launcher'));
-          Object.assign(p.overrides,{'glob':'14.0.6','test-exclude':'7.0.1','chromium-edge-launcher':'2.0.1'});
+          Object.assign(p.overrides,{'glob':'14.0.6','test-exclude':{'.':'7.0.1','minimatch':'11.0.10'},'chromium-edge-launcher':'2.0.1'});
           fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
           JS
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
