@@ -38,7 +38,7 @@ for(const [cityKey,city] of Object.entries(cityPresets)){
 assert.equal(cases.length,70);
 assert.equal(held.length,245);
 for(const cityKey of Object.keys(cityPresets)){
-  for(const date of ["2026-12-31","2029-01-01"]){
+  for(const date of ["2025-12-31","2033-01-01"]){
     const query=datedPanchangQuery("Panchang",cityKey,date);
     cases.push({query,href:"/panchang?"+new URLSearchParams({city:cityKey,date}).toString(),expected:false});
   }

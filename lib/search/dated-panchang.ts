@@ -1,5 +1,6 @@
 import { cityPresets, panchangSelection } from "../astrology/panchang-presets";
 import { normalizeBirthDate } from "../astrology/own-engine/time";
+import { datedPanchangExtensionQualification } from "./dated-panchang-extension-qualification";
 
 // Exact rendered field labels, not invented daily predictions or date pages.
 // Explicit Panchang context is required for potentially ambiguous words such
@@ -65,7 +66,7 @@ const qualificationMasks = new Map(Object.entries(qualification.cities).map(([ci
 const qualificationStart = Date.parse(qualification.from + "T00:00:00Z");
 const qualificationEnd = Date.parse(qualification.until + "T00:00:00Z");
 
-function qualifiedField(city: CityKey, date: string, field: typeof datedPanchangFields[number]) {
+function qualifiedOriginalField(city: CityKey, date: string, field: typeof datedPanchangFields[number]) {
   const value = Date.parse(date + "T00:00:00Z");
   if (!Number.isFinite(value) || value < qualificationStart || value >= qualificationEnd ||
       qualification.fieldCount !== datedPanchangFields.length) return false;
@@ -76,6 +77,35 @@ function qualifiedField(city: CityKey, date: string, field: typeof datedPanchang
   if (!mask || mask.length !== Math.ceil(qualification.days * qualification.fieldCount / 8)) return false;
   const bit = day * qualification.fieldCount + index;
   return (mask[bit >> 3] & (1 << (bit & 7))) !== 0;
+}
+
+// Additional years qualified against exact destination calculation receipts.
+// Preserve the original 2027–2028 masks and fail closed for every missing
+// date, unavailable field, non-preview request or malformed receipt.
+const extensionMasks = new Map(Object.entries(datedPanchangExtensionQualification.groups).map(([key, group]) =>
+  [key, { ...group, bits: Buffer.from(group.mask, "base64") }] as const));
+
+function qualifiedField(city: CityKey, date: string, field: typeof datedPanchangFields[number]) {
+  const value = Date.parse(date + "T00:00:00Z");
+  if (!Number.isFinite(value)) return false;
+  if (value >= qualificationStart && value < qualificationEnd) {
+    return qualifiedOriginalField(city, date, field);
+  }
+  const manifest = datedPanchangExtensionQualification;
+  if (!manifest.complete || !manifest.previewOnly ||
+      manifest.fieldCount !== datedPanchangFields.length || extensionMasks.size !== 25) return false;
+  const year = Number(date.slice(0, 4));
+  const start = Date.UTC(year, 0, 1), end = Date.UTC(year + 1, 0, 1);
+  const days = (end - start) / 86400000;
+  const group = extensionMasks.get(city + "-" + year);
+  const index = datedPanchangFields.indexOf(field);
+  const day = (value - start) / 86400000;
+  if (!group || group.cityKey !== city || group.year !== year || group.days !== days ||
+      group.accepted + group.held !== days * manifest.fieldCount ||
+      group.bits.length !== Math.ceil(days * manifest.fieldCount / 8) ||
+      !Number.isInteger(day) || day < 0 || day >= days || index < 0) return false;
+  const bit = day * manifest.fieldCount + index;
+  return (group.bits[bit >> 3] & (1 << (bit & 7))) !== 0;
 }
 
 const cityByName = new Map(Object.entries(cityPresets).map(([key, value]) =>

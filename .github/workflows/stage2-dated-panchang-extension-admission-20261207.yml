@@ -1,0 +1,110 @@
+name: Stage 2 dated Panchang extension exact runtime and HTTP admission
+on:
+  pull_request:
+    paths:
+      - 'lib/search/dated-panchang*.ts'
+      - 'scripts/qa-dated-panchang*.mjs'
+      - '.github/workflows/stage2-dated-panchang-extension-admission-20261207.yml'
+permissions:
+  contents: read
+concurrency:
+  group: stage2-panchang-extension-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  exact-runtime:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        city: [delhi, mumbai, newyork, london, sydney]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Preserve frozen destination calculation and old plus new exact query evidence
+        shell: bash
+        env:
+          CITY: ${{ matrix.city }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:lib/astrology/panchang-presets.ts)" = 60d257246b8ea2348ec9069dd933b9562426284e
+          test "$(git rev-parse HEAD:lib/astrology/premium-engine/panchang.ts)" = 30bba06fa0ebe3c64a34d4ee7efda0b679dc4c72
+          test "$(git rev-parse HEAD:app/panchang/page.tsx)" = aa907fde455450225317670bf54c7fda65171ce0
+          test "$(git rev-parse HEAD:app/search/page.tsx)" = 29b6f82bcfd0394e206f612512e0356e203beb1f
+          node scripts/qa-dated-panchang-search.mjs "$CITY"
+          node scripts/qa-dated-panchang-extension.mjs "$CITY"
+  preview-http:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: naksharix
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d naksharix"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/naksharix?schema=public
+      JWT_SECRET: ci-secret-ci-secret-ci-secret-ci-secret
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3011
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:3011
+      GLOBAL_LANGUAGE_PREVIEW: "true"
+      ASTROLOGY_PROVIDER: own_engine
+      AI_ASTROLOGER_ENABLED: "false"
+      AI_REPORT_GENERATOR_ENABLED: "false"
+      ALLOW_AI_DIAGNOSTICS: "false"
+      SUBSCRIPTIONS_ENABLED: "false"
+      EMAIL_PROVIDER: disabled
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Compile actual isolated application
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e 'const u=new URL(process.env.DATABASE_URL); if(u.hostname!=="localhost" || u.port!=="5432" || u.pathname!=="/naksharix")process.exit(1)'
+          npx prisma generate
+          npx prisma db push --skip-generate
+          node scripts/qa-align-disposable-feature-schema.mjs
+          npm run build
+      - name: Exercise old and new positive, unavailable and out-of-window search cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          export AUTH_URL="$PLAYWRIGHT_BASE_URL"
+          export AUTH_TRUST_HOST=true
+          export AUTH_SECRET="$(node -p 'require("node:crypto").randomBytes(32).toString("hex")')"
+          test -n "$AUTH_SECRET"
+          npm run start -- -p 3011 --hostname 127.0.0.1 >/tmp/stage2-extension-server.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          READY=0
+          for n in {1..60}; do
+            if curl -fsS http://127.0.0.1:3011/api/health >/dev/null; then READY=1; break; fi
+            if ! kill -0 "$PID" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [ "$READY" -ne 1 ]; then cat /tmp/stage2-extension-server.log; exit 1; fi
+          node scripts/qa-dated-panchang-http.mjs
+          node scripts/qa-dated-panchang-extension-http.mjs
