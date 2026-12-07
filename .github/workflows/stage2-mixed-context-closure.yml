@@ -1,0 +1,47 @@
+name: Stage 2 reviewed mixed JSX source closure
+on:
+  pull_request:
+    branches: [development/seo-completion-20261204]
+    paths:
+      - 'scripts/localization-mixed-context-closure.mjs'
+      - 'scripts/qa-stage2-mixed-context-closure.mjs'
+      - 'scripts/build-localization-corpus.mjs'
+      - '.github/workflows/stage2-mixed-context-closure.yml'
+permissions:
+  contents: read
+jobs:
+  exact-source-delta:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Read immutable previous source collector
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin aff335ec4a7fbec044a49472f84bb2375666649d
+          git show aff335ec4a7fbec044a49472f84bb2375666649d:scripts/build-localization-corpus.mjs > scripts/.stage2-baseline-collector.mjs
+          node scripts/.stage2-baseline-collector.mjs --out "$RUNNER_TEMP/baseline-corpus.json"
+          rm scripts/.stage2-baseline-collector.mjs
+      - name: Verify actual new corpus and preserve all old source units
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/build-localization-corpus.mjs --out "$RUNNER_TEMP/current-corpus.json"
+          node scripts/qa-stage2-mixed-context-closure.mjs "$RUNNER_TEMP/baseline-corpus.json" "$RUNNER_TEMP/current-corpus.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage2-exact-mixed-context-source
+          path: |
+            ${{ runner.temp }}/baseline-corpus.json
+            ${{ runner.temp }}/current-corpus.json
+          retention-days: 14
+          if-no-files-found: error
