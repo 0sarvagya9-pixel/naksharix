@@ -87,5 +87,40 @@ class DraftAdapterTest(unittest.TestCase):
         self.mutate(self.packs/'hi.json',lambda x:(x['entries'].pop('zodiac.taurus'),x.update(complete=False)))
         self.reject(self.packs/'coverage.json',lambda x:x['summaries'][1].update(draftUnits=2,missing=1),'Conflict ledger references missing entries')
 
+    def missing_aries(self):
+        self.mutate(self.packs/'hi.json',lambda x:(x['entries'].pop('zodiac.aries'),x.update(complete=False)))
+        self.mutate(self.packs/'coverage.json',lambda x:x['summaries'][1].update(draftUnits=2,missing=1))
+
+    def test_missing_conflicts_preserved(self):
+        self.missing_aries()
+        self.mutate(self.holds,lambda x:x.update(missingConflictPairs=[['hi','zodiac.aries']]))
+        result=self.run_adapter()
+        packet=load(self.output/'hi.json')
+        self.assertNotIn('zodiac.aries',packet['entries'])
+        self.assertEqual(packet['conflicts']['zodiac.aries']['reason'],'RECOVERY_MISSING_CONFLICT_HOLD')
+        self.assertEqual(result['totals']['missingConflictHolds'],1)
+        self.assertEqual(result['receipts'][1]['holds'],3)
+
+    def test_missing_conflict_cannot_point_to_present_entry(self):
+        self.reject(self.holds,lambda x:x.update(missingConflictPairs=[['hi','zodiac.aries']]),'references a present entry')
+
+    def test_overlapping_conflict_lists(self):
+        self.reject(self.holds,lambda x:x.update(missingConflictPairs=[['hi','zodiac.taurus']]),'Overlapping present and missing')
+
+    def test_duplicate_missing_conflict(self):
+        self.reject(self.holds,lambda x:x.update(missingConflictPairs=[['hi','zodiac.aries']]*2),'Duplicate conflict pair')
+
+    def test_foreign_missing_conflict(self):
+        self.reject(self.holds,lambda x:x.update(missingConflictPairs=[['en','zodiac.aries']]),'Unknown conflict pair')
+
+    def test_unknown_missing_unit(self):
+        self.reject(self.holds,lambda x:x.update(missingConflictPairs=[['hi','zodiac.other']]),'Unknown conflict pair')
+
+    def test_malformed_missing_list(self):
+        self.reject(self.holds,lambda x:x.update(missingConflictPairs={}), 'Invalid conflict pair list')
+
+    def test_malformed_missing_pair(self):
+        self.reject(self.holds,lambda x:x.update(missingConflictPairs=[['hi',{}]]),'Unknown conflict pair')
+
 
 if __name__=='__main__': unittest.main()

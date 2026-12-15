@@ -42,13 +42,28 @@ def prepare(corpus_path, packs, holds_path, expected_holds_sha, output):
     held = json.loads(held_raw)
     if held["releaseAuthorized"] is not False:
         raise ValueError("Conflict ledger must remain held")
-    holds = set()
-    for pair in held["holdPairs"]:
-        if not isinstance(pair, list) or len(pair) != 2 or pair[0] not in locales or pair[0] == "en" or pair[1] not in by_id:
-            raise ValueError("Unknown conflict pair")
-        if tuple(pair) in holds:
-            raise ValueError("Duplicate conflict pair")
-        holds.add(tuple(pair))
+    def read_pairs(field, required=False):
+        pairs = held[field] if required else held.get(field, [])
+        if not isinstance(pairs, list):
+            raise ValueError("Invalid conflict pair list")
+        result = set()
+        for pair in pairs:
+            if (not isinstance(pair, list) or len(pair) != 2 or
+                    not all(isinstance(value, str) for value in pair) or
+                    pair[0] not in locales or pair[0] == "en" or pair[1] not in by_id):
+                raise ValueError("Unknown conflict pair")
+            if tuple(pair) in result:
+                raise ValueError("Duplicate conflict pair")
+            result.add(tuple(pair))
+        return result
+
+    holds = read_pairs("holdPairs", required=True)
+    missing_holds = read_pairs("missingConflictPairs")
+    if holds & missing_holds:
+        raise ValueError("Overlapping present and missing conflict pairs")
+    missing_by_locale = {}
+    for locale, key in sorted(missing_holds):
+        missing_by_locale.setdefault(locale, []).append(key)
     cov = load(packs / "coverage.json")
     if cov["releaseAuthorized"] is not False or cov["corpusSha256"] != source_sha or cov["localeCount"] != len(locales):
         raise ValueError("Invalid coverage receipt")
@@ -75,6 +90,11 @@ def prepare(corpus_path, packs, holds_path, expected_holds_sha, output):
                 raise ValueError("Incomplete English source")
             prepared = {}
             conflicts = {}
+            for key in missing_by_locale.get(locale, []):
+                if key in entries:
+                    raise ValueError("Missing conflict ledger references a present entry")
+                conflicts[key] = {"reason": "RECOVERY_MISSING_CONFLICT_HOLD"}
+                totals["missingConflictHolds"] += 1
             for key, row in entries.items():
                 unit = by_id.get(key)
                 text = row["text"]
