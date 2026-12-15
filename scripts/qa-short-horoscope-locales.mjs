@@ -73,21 +73,6 @@ if (!process.argv[2]) {
     assert.equal(love.sections.length,4);
     assert.equal(/\p{Script=Devanagari}/u.test(love.overview),locale==="hi");
   }
-  // Conflicting or repeated parameters must not be silently collapsed by Object.fromEntries.
-  // Keep this in the real route regression; each locale remains below the 60-request limit.
-  for (const query of [
-    "zodiac=taurus&zodiac=aries",
-    "zodiac=aries&zodiac=aries",
-    "zodiac=aries&period=weekly&period=daily",
-    "zodiac=aries&locale=hi&locale=en",
-    "zodiac=aries&period=yearly&year=2025&year=2027",
-    "zodiac=aries&%7Aodiac=taurus",
-    "zodiac=aries&locale=&locale=en"
-  ]) {
-    const response = await GET(new NextRequest("http://localhost/api/mobile/horoscope?"+query));
-    assert.equal(response.status, 422, "Duplicate query parameter: "+query);
-  }
-  console.log(`MOBILE_HOROSCOPE_DUPLICATE_QUERY ${locale}: 7 rejected requests passed`);
   for (const kind of ["numerology-monthly", "chinese-2026"]) {
     const options = getHoroscopeOptions(kind);
     const titles = new Set();

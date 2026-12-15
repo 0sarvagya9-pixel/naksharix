@@ -26,11 +26,9 @@ export async function GET(request: NextRequest) {
   try {
     const limited = rateLimitResponse("mobile-horoscope", getRequestIp(request), 60, 60_000);
     if (limited) return limited;
-    const params = [...request.nextUrl.searchParams.entries()];
-    if (new Set(params.map(([key]) => key)).size !== params.length) {
-      return fail("Select a valid zodiac sign and period.",422);
-    }
-    const parsed = querySchema.safeParse(Object.fromEntries(params));
+    const parsed = querySchema.safeParse(
+      Object.fromEntries(request.nextUrl.searchParams.entries())
+    );
     if (!parsed.success || !allowedSigns.has(parsed.data.zodiac)) {
       return fail("Select a valid zodiac sign and period.",422);
     }
@@ -38,7 +36,7 @@ export async function GET(request: NextRequest) {
     if(parsed.data.year!==undefined&&period!=="yearly")return fail("Year is supported only for yearly guidance.",422);
     const currentYear=calendarYearInIndia();
     if(parsed.data.year!==undefined&&Math.abs(parsed.data.year-currentYear)>1&&parsed.data.year!==2027)return fail("Select the previous, current or next calendar year, or the 2027 reference archive.",422);
-    const content=period==="yearly"?annualApiContent(parsed.data.year??currentYear,zodiac,locale):getHoroscopeContent(period,zodiac,locale);
+    const content=period==="yearly"?annualApiContent(parsed.data.year??calendarYearInIndia(),zodiac,locale):getHoroscopeContent(period,zodiac,locale);
     const contentLocale = locale;
     const notice = contentLocale === "hi" ? "ये राशि पर आधारित पारंपरिक विचार हैं। ये व्यक्तिगत, स्वास्थ्य, कानूनी या वित्तीय सलाह नहीं हैं।"
       : contentLocale === "hinglish" ? "Yeh rashi par aadhaarit paramparik vichaar hain. Yeh personal, medical, legal ya financial salah nahi hai."

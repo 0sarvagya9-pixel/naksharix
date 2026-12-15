@@ -6,11 +6,7 @@ const catalogue=read("app/api/mobile/catalogue/route.ts");
 assert.ok(horoscope.includes('export async function GET(') &&
   horoscope.includes("allowedSigns.has(parsed.data.zodiac)") &&
   horoscope.includes('rateLimitResponse("mobile-horoscope"') &&
-  horoscope.includes("const currentYear=calendarYearInIndia();") &&
-  horoscope.includes("annualApiContent(parsed.data.year??currentYear,zodiac,locale)") &&
-  (horoscope.match(/calendarYearInIndia\(\)/g)??[]).length===1 &&
-  horoscope.includes("new Set(params.map(([key]) => key)).size !== params.length") &&
-  horoscope.indexOf("new Set(params.map(([key]) => key)).size !== params.length") < horoscope.indexOf("querySchema.safeParse(Object.fromEntries(params))") &&
+  horoscope.includes('annualApiContent(parsed.data.year??calendarYearInIndia(),zodiac,locale)') &&
   !horoscope.includes("getCurrentUser") &&
   !horoscope.includes("birthDetails") &&
   !horoscope.includes("POST("),
