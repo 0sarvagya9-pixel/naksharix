@@ -342,6 +342,38 @@ await Promise.all(Array.from({ length: 6 }, async () => {
   }
 }));
 
+// Actual HTTP ingress regression. Keep the reviewed calculation route byte-identical.
+for (const query of [
+  "zodiac=taurus&zodiac=aries",
+  "zodiac=aries&zodiac=aries",
+  "zodiac=aries&period=weekly&period=daily",
+  "zodiac=aries&locale=hi&locale=en",
+  "zodiac=aries&period=yearly&year=2025&year=2027",
+  "zodiac=aries&%7Aodiac=taurus",
+  "zodiac=aries&locale=&locale=en"
+]) {
+  const label = "mobile horoscope duplicate rejection " + query;
+  const response = await expectStatus("/api/mobile/horoscope?" + query, 422, undefined, label);
+  if (!response) continue;
+  const body = await response.json().catch(() => null);
+  if (body?.error !== "Select a valid zodiac sign and period." ||
+      response.headers.get("cache-control") !== "no-store" ||
+      response.headers.get("x-content-type-options") !== "nosniff") fail(label + " response contract", "Expected bounded JSON error and security headers");
+  else pass(label + " response contract");
+}
+for (const locale of ["en", "hi", "hinglish"]) {
+  const label = "mobile horoscope unambiguous request " + locale;
+  const response = await expectStatus("/api/mobile/horoscope?zodiac=aries&period=daily&locale=" + locale, 200, undefined, label);
+  if (!response) continue;
+  const body = await response.json().catch(() => null);
+  if (body?.data?.zodiac !== "aries" || body?.data?.period !== "daily" ||
+      body?.data?.contentLocale !== locale ||
+      response.headers.get("x-naksharix-calculation-scope") !== "sign_guidance" ||
+      !response.headers.get("x-naksharix-calculation-contract") ||
+      response.headers.get("content-language") !== (locale === "hinglish" ? "hi-Latn" : locale)) fail(label + " response contract", "Reviewed sign-guidance and language contract changed");
+  else pass(label + " response contract");
+}
+
 for (const result of passes) console.log(`PASSED: ${result.name}${result.detail ? ` - ${result.detail}` : ""}`);
 for (const result of failures) console.log(`FAILED: ${result.name} - ${result.detail}`);
 console.log(`\nHTTP smoke summary: ${JSON.stringify({ PASSED: passes.length, FAILED: failures.length })}`);
