@@ -220,6 +220,7 @@ jobs:
       - name: Generate real public localization corpus and offline draft packs
         run: |
           node scripts/build-localization-corpus.mjs --out "${{ runner.temp }}/localization-corpus.json"
+          node --test scripts/qa-localization-protected-tokens.mjs
           node scripts/localization-draft-pipeline.mjs --corpus "${{ runner.temp }}/localization-corpus.json" --out "${{ runner.temp }}/localization-drafts"
       - name: Preserve actual localization corpus and draft evidence
         uses: actions/upload-artifact@v4
