@@ -84,6 +84,17 @@ export function middleware(request: NextRequest) {
     return NextResponse.next({ request: { headers } });
   }
 
+  // Reject ambiguous public GET query parameters before Next's route parser
+  // collapses them. Preserve the separately qualified calculation consumer.
+  if (request.method === "GET" && (pathname === "/api/mobile/horoscope" || pathname === "/api/mobile/horoscope/")) {
+    const keys = [...request.nextUrl.searchParams.keys()];
+    if (new Set(keys).size !== keys.length) {
+      return NextResponse.json({ error: "Select a valid zodiac sign and period." }, {
+        status: 422, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }
+      });
+    }
+  }
+
   // These Hindi editorial article routes currently exist only in the regional preview.
   if (/^\/hi\/blog\/[^/]+\/?$/.test(pathname) && !languagePreviewEnabled()) {
     return new NextResponse(
