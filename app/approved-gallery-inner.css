@@ -1065,3 +1065,20 @@ html.dark body.naksh-page-bg header .nx-header-cart:is(:hover,:focus-visible) {
 body.naksh-page-bg [data-layout="workspace"]:not([data-page-kind="astrologer"]) .nx-privacy-preferences > button {
   color: #282632;
 }
+
+/* Focused calculators deliberately render the submit control disabled until
+ * hydration; the same guard applies while a calculation is in flight.
+ * Do not animate opacity or color across those state boundaries: WebKit can
+ * expose an enabled control while the old disabled opacity is still painted.
+ * Keep the actual disabled state and distinguish it using an opaque,
+ * contrasting surface rather than fading the text and background together. */
+body.naksh-page-bg #main-content form[data-focused-calculator] button[data-ui="button"][type="submit"] {
+  opacity: 1;
+  transition-property: transform, box-shadow;
+}
+body.naksh-page-bg #main-content form[data-focused-calculator] button[data-ui="button"][type="submit"]:disabled {
+  background: #695860;
+  border-color: #695860;
+  color: #fffefc;
+  transform: none;
+}

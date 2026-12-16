@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Module,{createRequire} from "node:module";
 import {randomUUID} from "node:crypto";
+import {execFileSync} from "node:child_process";
 const db=new URL(process.env.DATABASE_URL||"postgresql://invalid/invalid");
 assert.equal(process.env.CI,"true");
 assert.ok(["postgresql:","postgres:"].includes(db.protocol)&&["localhost","127.0.0.1"].includes(db.hostname)&&db.port==="5432"&&db.pathname==="/naksharix"&&db.username==="postgres","DISPOSABLE_DB_ONLY");
@@ -80,3 +81,6 @@ try{
  for(const id of ids.reverse())await prisma.user.delete({where:{id}});
  await prisma.$disconnect();
 }
+
+// A distinct process exercises the real membership ledger and isolated provider adapter.
+execFileSync(process.execPath,[path.resolve("scripts/qa-ai-membership-runtime.mjs")],{cwd:process.cwd(),stdio:"inherit",timeout:180000});

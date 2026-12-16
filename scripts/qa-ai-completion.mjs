@@ -99,8 +99,35 @@ check('preview registry rejects production and unsupported inputs for every cata
 });
 await asyncCheck('preview response uses trusted registry instruction',async()=>{
  let body;
- const mod=load('lib/ai/gemini-chat.ts',{preview:true,fetch:async(_url,options)=>{body=JSON.parse(options.body);return{ok:true,status:200,json:async()=>payload('Synthetic preview response.')};}});
- assert.equal(await mod.chatWithAstrologerAIStrict({...chatInput,responseLocale:'ta'}),'Synthetic preview response.');
+ const mod=load('lib/ai/gemini-chat.ts',{preview:true,fetch:async(_url,options)=>{body=JSON.parse(options.body);return{ok:true,status:200,json:async()=>payload('உங்கள் கேள்வியைப் பற்றி சிந்திக்கலாம்.')};}});
+ assert.equal(await mod.chatWithAstrologerAIStrict({...chatInput,responseLocale:'ta'}),'உங்கள் கேள்வியைப் பற்றி சிந்திக்கலாம்.');
  assert.ok(body.systemInstruction.parts[0].text.includes('natural Tamil'));
+});
+const core=JSON.parse(readFileSync('lib/localization/core-language-packs.json','utf8'));
+const previewContract=load('lib/ai/preview-response-language.ts',{preview:true});
+// One isolated provider transport; do not reparse/recompile the full preview
+// corpus hundreds of times merely to change a synthetic output.
+let providerFixture="";
+const previewAdapter=load('lib/ai/gemini-chat.ts',{preview:true,fetch:async()=>({ok:true,status:200,json:async()=>payload(providerFixture)})});
+for(const entry of globalLanguages.languageRegistry){
+ const target=previewContract.previewResponseLanguage(entry.code);
+ if(!target)continue;
+ const sample=core.packs[entry.code].chooseLanguage+" "+core.packs[entry.code].automaticLanguage;
+ await asyncCheck("actual adapter accepts source-pack script "+entry.code,async()=>{
+  providerFixture=sample;
+  assert.equal(await previewAdapter.chatWithAstrologerAIStrict({...chatInput,responseLocale:entry.code}),sample);
+ });
+ await asyncCheck("actual adapter refuses disjoint script "+entry.code,async()=>{
+  const wrong=target.script==="Latin"?"यह दूसरी लिपि में है।":"This is an unrelated complete English response.";
+  providerFixture=wrong;
+  await assert.rejects(()=>previewAdapter.chatWithAstrologerAIStrict({...chatInput,responseLocale:entry.code}),e=>e.code==='LANGUAGE_MISMATCH');
+ });
+}
+check('script gate permits limited names and numeric values, never claims same-script language proof',()=>{
+ const ta=previewContract.previewResponseLanguage('ta');
+ assert.equal(previewContract.previewResponseMatchesScript('உங்கள் பிறப்பு விவரங்களைப் பார்க்கவும். Naksharix 2027.',ta.script),true);
+ assert.equal(previewContract.previewResponseMatchesScript('This is mostly English. அ',ta.script),false);
+ assert.equal(previewContract.previewResponseMatchesScript('12345 !!',ta.script),false);
+ assert.equal(previewContract.previewResponseMatchesScript('English wording',previewContract.previewResponseLanguage('es').script),true);
 });
 console.log(JSON.stringify({suite:'AI_COMPLETION',passed:count,failed:0,realProviderCalls:0,checks}));

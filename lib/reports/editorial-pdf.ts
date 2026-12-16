@@ -27,6 +27,16 @@ const englishChartCodes:Record<string,string>={Sun:"Su",Moon:"Mo",Mars:"Ma",Merc
 const houseCoords=[[.5,.25],[.25,.087],[.087,.25],[.25,.5],[.087,.75],[.25,.91],[.5,.75],[.75,.91],[.913,.75],[.75,.5],[.913,.25],[.75,.087]];
 type FontKind="body"|"bold"|"title";
 export async function renderEditorialReport(pdf:PDFDocument,content:PremiumReportContentResult,request:{requestId:string;templateId:string;reportTitle?:string;customerName?:string;language?:"en"|"hi"|"hinglish";editionLocale?:string;editionFontSamples?:string[]},art:{cover:PDFEmbeddedPage;lotus:PDFEmbeddedPage},branding?:RoyalRenderBrand){
+ // A saved or imported partial matching report must not become 0/36 through
+ // the renderer's generic number fallback. Refuse it before rendering assets.
+ for(const section of content.sections.filter(section=>section.key==="guna")){
+  const guna=obj(section.data),factors=records(guna.ashtakoot);
+  if(guna.available===false||typeof guna.totalScore!=="number"||!Number.isFinite(guna.totalScore)||
+     typeof guna.maxScore!=="number"||!Number.isFinite(guna.maxScore)||factors.length!==8||
+     factors.some(factor=>factor.available===false||typeof factor.score!=="number"||!Number.isFinite(factor.score))){
+   throw new ReportQualityError("REPORT_EDITORIAL_MATCH_FACTORS_INCOMPLETE");
+  }
+ }
  const tenantLogo=branding?await pdf.embedPng(branding.logoBytes):undefined;
  const lang=request.language??"en",tr=(en:string,hi:string,hinglish=en)=>lang==="hi"?hi:lang==="hinglish"?hinglish:en;
  const term=(v:string)=>editorialTerm(v,lang),display=(v:unknown)=>term(shown(v));

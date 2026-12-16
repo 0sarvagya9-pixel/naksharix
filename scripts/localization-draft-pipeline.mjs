@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { protectedTokensMatch, legacyProtectedTokensMatch } from "./localization-protected-tokens.mjs";
 import { inScopeLanguageRegistry, deferredLanguageCodes } from "../lib/global-languages.mjs";
 const hash=value=>crypto.createHash("sha256").update(value).digest("hex");
 const arg=name=>{const i=process.argv.indexOf(name);return i<0?undefined:process.argv[i+1];};
@@ -26,10 +27,8 @@ const execute=process.argv.includes("--execute");
 const maxCalls=Number(arg("--max-calls")??0);
 if(execute&&(!Number.isInteger(maxCalls)||maxCalls<1||maxCalls>100))throw Error("Set an explicit per-run call limit between 1 and 100");
 if(execute&&(!process.env.GEMINI_API_KEY||!process.env.GEMINI_MODEL||!/^gemini-[a-zA-Z0-9.-]+$/.test(process.env.GEMINI_MODEL)))throw Error("Authorized existing Gemini configuration is required");
-const tokenPattern=/(?:[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}|\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_.-]*\}|%[sdif]|https?:\/\/[^\s]+|\b(?:NAKSHARIX|Naksharix|Razorpay|OTP|PDF|UPI|INR|GST|UTC)\b|\d+(?:[.,]\d+)?)/g;
-function tokens(text){return [...text.matchAll(tokenPattern)].map(m=>m[0]).sort();}
 function valid(unit,text){
- return typeof text==="string"&&text.trim()&&text.length<=Math.max(1000,unit.source.length*8)&&!/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFD]/u.test(text)&&JSON.stringify(tokens(unit.source))===JSON.stringify(tokens(text));
+ return typeof text==="string"&&text.trim()&&text.length<=Math.max(1000,unit.source.length*8)&&!/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFD]/u.test(text)&&protectedTokensMatch(unit,text);
 }
 function write(file,data){const temp=file+".tmp";fs.writeFileSync(temp,JSON.stringify(data,null,2)+"\n");fs.renameSync(temp,file);}
 fs.mkdirSync(out,{recursive:true});
@@ -45,7 +44,7 @@ for(const entry of targets){
   const sourceBound=Object.hasOwn(reusable,entry.code)&&Object.hasOwn(reusable[entry.code],unit.id)?reusable[entry.code][unit.id]:undefined;
   const seedText=sourceBound?.sourceSha256===unit.sourceSha256?sourceBound.text:unit.id.startsWith("core.")&&Object.hasOwn(seed.packs,entry.code)?seed.packs[entry.code][unit.id.slice(5)]:unit.id.startsWith("zodiac.")&&Object.hasOwn(zodiac.packs,entry.code)?zodiac.packs[entry.code][unit.id.slice(7)]:undefined;
   if(entry.code==="en")entries[unit.id]={sourceSha256:unit.sourceSha256,text:unit.source,reviewStatus:"SOURCE"};
-  else if(valid(unit,seedText))entries[unit.id]={sourceSha256:unit.sourceSha256,text:seedText,reviewStatus:"DRAFT_REVIEW_REQUIRED"};
+  else if(valid(unit,seedText)&&(!(old?.sourceSha256===unit.sourceSha256&&valid(unit,old.text))||legacyProtectedTokensMatch(unit,seedText)))entries[unit.id]={sourceSha256:unit.sourceSha256,text:seedText,reviewStatus:"DRAFT_REVIEW_REQUIRED"};
   else if(old?.sourceSha256===unit.sourceSha256&&valid(unit,old.text))entries[unit.id]={sourceSha256:unit.sourceSha256,text:old.text,reviewStatus:"DRAFT_REVIEW_REQUIRED"};
  }
  function checkpoint(){write(file,{schemaVersion:1,locale:entry.code,corpusSha256:corpus.corpusSha256,entries,complete:Object.keys(entries).length===corpus.units.length,releaseAuthorized:false});}

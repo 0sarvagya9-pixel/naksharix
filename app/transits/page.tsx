@@ -4,6 +4,7 @@ import { Section } from "@/components/section";
 import { seo } from "@/lib/seo";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { calculateInternalTransitSnapshot, calculateUpcomingTransitTimeline } from "@/lib/astrology/transit/engine";
+import { LunarNodesReference } from "@/components/seo/lunar-nodes-reference";
 
 export const metadata: Metadata = seo({
   title: "Current Gochar: Planetary Transit Snapshot",
@@ -64,6 +65,8 @@ export default function TransitsPage() {
           </Card>
         ))}
       </div>
+
+      <LunarNodesReference />
 
       <Card className="border-[#dca956]/25 bg-[#0a1224]">
         <CardHeader>

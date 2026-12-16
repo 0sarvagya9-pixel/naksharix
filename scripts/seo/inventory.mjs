@@ -8,6 +8,7 @@ import ts from "typescript";
 import htmlParser from "next/dist/compiled/node-html-parser/index.js";
 import { inScopeLanguageRegistry } from "../../lib/global-languages.mjs";
 import { addEngineConcepts, addEditorialCandidates } from "./inventory-research.mjs";
+import { sourceReferenceConcepts } from "../knowledge/seo-reference-concepts.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const files = new Map();
@@ -487,6 +488,17 @@ addEditorialCandidates({
   addTopic, addCandidate, topics, source, pageTopic, blogPosts, blogFile, visibleHeadings, staticRoutes,
   seasonal, seasonalFile, seasonalCopyFile, brandAnswers: data("lib/seo-brand.ts").brandAnswers
 });
+
+// Reconcile additive reference concepts without regenerating keyword phrases
+// or treating source-page identity as permission to publish a held service.
+for (const entry of sourceReferenceConcepts({ load: data, read: source })) {
+  for (const dependency of entry.sourceDependencies) source(dependency);
+  addTopic(entry.id, entry.kind, entry.label, entry.evidence, {
+    availability: entry.availability, targets: entry.targets, parent: entry.parent,
+    attributes: { ...entry.attributes, sourceDependencies: entry.sourceDependencies }
+  });
+}
+source("scripts/knowledge/seo-reference-concepts.mjs");
 
 // Only count phrases from a visible passage with a named destination and a direct site-search answer.
 const articleTargets = new Map();

@@ -212,7 +212,8 @@ export type KundliReport = BirthChartData & {
 
 export type AshtakootFactor = {
   name: string;
-  score: number;
+  /** Null means the required matching input is unavailable, not zero points. */
+  score: number | null;
   maxScore: number;
   meaning: string;
   result: string;
@@ -225,10 +226,13 @@ export type AshtakootFactor = {
   brideValue?: string;
   groomValue?: string;
   explanation?: string;
-  status?: "good" | "average" | "concern";
+  status?: "good" | "average" | "concern" | "unavailable";
   basis?: string;
   available?: boolean;
 };
+
+/** Matching assessments preserve unknown separately from a negative finding. */
+export type MatchingDoshaStatus = Omit<DoshaStatus, "present"> & { present: boolean | null };
 
 export type KundliMatchReport = {
   reportId: string;
@@ -238,27 +242,28 @@ export type KundliMatchReport = {
   brideChart: BirthChartData;
   groomChart: BirthChartData;
   gunaMilan: {
-    totalScore: number;
+    available?: boolean;
+    totalScore: number | null;
     maxScore: number;
-    percentage: number;
+    percentage: number | null;
     verdict: string;
     ashtakoot: AshtakootFactor[];
   };
   doshaAnalysis: {
-    brideManglik: DoshaStatus;
-    groomManglik: DoshaStatus;
+    brideManglik: MatchingDoshaStatus;
+    groomManglik: MatchingDoshaStatus;
     manglikCompatibility: string;
-    nadiDosh: DoshaStatus;
-    bhakootDosh: DoshaStatus;
+    nadiDosh: MatchingDoshaStatus;
+    bhakootDosh: MatchingDoshaStatus;
     remedies: string[];
   };
   compatibility: {
-    emotional: number;
-    mental: number;
-    physical: number;
-    financial: number;
-    family: number;
-    longTerm: number;
+    emotional: number | null;
+    mental: number | null;
+    physical: number | null;
+    financial: number | null;
+    family: number | null;
+    longTerm: number | null;
   };
   matchingMode?: string;
   limitationNotes?: string[];
@@ -272,11 +277,14 @@ export type KundliMatchReport = {
     groom: Record<string, string | number | undefined>;
   };
   manglikComparison?: {
+    available?: boolean;
+    brideAvailable?: boolean;
+    groomAvailable?: boolean;
     brideStatus: string;
     groomStatus: string;
     brideBasis: string;
     groomBasis: string;
-    compatible: boolean;
+    compatible: boolean | null;
     note: string;
   };
   reportReady?: {

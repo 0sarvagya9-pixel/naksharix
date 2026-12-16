@@ -1,3 +1,4 @@
+import { calculationContractHeaders } from "@/lib/astrology/calculation-contract";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { birthCoordinatesShape } from "@/lib/validations/birth-input";
@@ -68,7 +69,7 @@ export async function POST(request: NextRequest) {
       report.saved = true;
     }
 
-    return ok({ report, cacheStatus: cached.cacheStatus, meta: { provider: providerName, saved: report.saved } });
+    return ok({ report, cacheStatus: cached.cacheStatus, meta: { provider: providerName, saved: report.saved } }, { headers: calculationContractHeaders(report) });
   } catch (error) {
     if (error instanceof AstrologyProviderUnavailableError) return fail(translatedApiMessage(readLanguageFromRequest(request), "serviceUnavailable"), 503);
     return handleApiError(error);

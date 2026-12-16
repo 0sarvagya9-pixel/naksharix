@@ -2,10 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import htmlParser from "next/dist/compiled/node-html-parser/index.js";
+import { assertSourceOntology } from "../qa-source-ontology.mjs";
 
 const file = process.argv[2];
 if (!file) throw new Error("Usage: node scripts/seo/qa_inventory_research.mjs INVENTORY.json");
 const inventory = JSON.parse(readFileSync(file, "utf8"));
+assertSourceOntology(inventory);
 const topics = new Map(inventory.topics.map(topic => [topic.id, topic]));
 const byKind = kind => inventory.topics.filter(topic => topic.kind === kind);
 

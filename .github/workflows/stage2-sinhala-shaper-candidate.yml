@@ -1,0 +1,138 @@
+name: Stage 2 Sinhala shaping candidate qualification
+on:
+  pull_request:
+    branches: [development/seo-completion-20261204]
+    paths:
+      - 'scripts/qa-stage2-sinhala-shaper-candidate.mjs'
+      - 'lib/pdf/sinhala*'
+      - 'vendor/harfbuzzjs-1.6.4/**'
+      - 'lib/pdf/multiscript-text.ts'
+      - 'lib/pdf/cjk-sfnt.ts'
+      - 'scripts/qa-stage2-cjk-sfnt.mjs'
+      - 'package*.json'
+      - 'next.config.mjs'
+      - '.github/workflows/stage2-sinhala-shaper-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  wasm-shaping:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Acquire exact candidate without modifying application dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sinhala-candidate"
+          cd "$RUNNER_TEMP/sinhala-candidate"
+          npm view harfbuzzjs@1.6.4 version dist license --json > package-registry.json
+          npm pack harfbuzzjs@1.6.4 --ignore-scripts --json > package-download.json
+          node -e 'const p=require("./package-registry.json"),d=require("./package-download.json")[0];if(p.version!=="1.6.4"||p.dist.integrity!==d.integrity||p.license!=="MIT")process.exit(1);console.log("PINNED_WASM_PACKAGE "+JSON.stringify({version:p.version,integrity:p.dist.integrity,license:p.license,sha:d.shasum}))'
+          tar -xzf harfbuzzjs-1.6.4.tgz
+      - name: Ensure PDF Unicode extraction is available
+        run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Verify original frozen dependency manifests and exact public runtime bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '77de3644645a7886af6e4ecdd5629f69f2de3a15305d83665379ab0188ec331b  package.json' | sha256sum -c
+          git fetch --no-tags --depth=1 origin ${{ github.event.pull_request.base.sha }}
+          git diff --exit-code FETCH_HEAD -- package.json package-lock.json fixtures/astrology/strength-method-adjudications.json scripts/lib/strength-method-adjudication.mjs scripts/qa-strength-method-contract.mjs
+          test ! -e node_modules/harfbuzzjs
+          diff -r "$RUNNER_TEMP/sinhala-candidate/package" vendor/harfbuzzjs-1.6.4
+      - name: Test candidate and actual application rendering against pinned fonts
+        env:
+          SHAPER_PACKAGE: ${{ runner.temp }}/sinhala-candidate/package/dist/index.mjs
+        run: node scripts/qa-stage2-sinhala-shaper-candidate.mjs
+      - name: Qualify lossless CJK reconstruction and actual PDF rendering
+        run: node scripts/qa-stage2-cjk-sfnt.mjs
+      - name: Preserve existing common-script rendering behavior
+        run: node scripts/qa-pdf-common-script-font-fallback.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-sinhala-shaper-candidate
+          path: |
+            ${{ runner.temp }}/sinhala-candidate/package-registry.json
+            ${{ runner.temp }}/sinhala-candidate/package-download.json
+            ${{ runner.temp }}/sinhala-candidate/harfbuzzjs-1.6.4.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Export exact public renderer dependencies for offline private corpus QA
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=commonjs <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+          const root=process.cwd(),out=path.join(process.env.RUNNER_TEMP,'stage2-exact-renderer');
+          fs.mkdirSync(out,{recursive:true});
+          const lock=JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          const seen=new Set(),packages=[];
+          const seeds=['fontkit','pdf-lib','@pdf-lib/fontkit','@babel/runtime','bidi-js','typescript','@fontsource/noto-sans','@fontsource/noto-serif','@fontsource/noto-serif-devanagari'];
+          function locate(name,from){
+            let dir=from;
+            while(dir===root||dir.startsWith(root+path.sep)){
+              const found=path.join(dir,'node_modules',name);
+              if(fs.existsSync(path.join(found,'package.json')))return found;
+              if(dir===root)break;
+              dir=path.dirname(dir);
+            }
+            throw Error('Missing required dependency: '+name);
+          }
+          function include(name,from){
+            const source=locate(name,from),rel=path.relative(root,source);
+            if(seen.has(rel))return;
+            seen.add(rel);
+            const meta=JSON.parse(fs.readFileSync(path.join(source,'package.json'),'utf8')),pin=lock.packages[rel];
+            if(!pin||pin.version!==meta.version||!pin.integrity)throw Error('Unpinned dependency: '+rel);
+            packages.push({path:rel,version:meta.version,integrity:pin.integrity});
+            const dest=path.join(out,rel);
+            fs.cpSync(source,dest,{recursive:true,filter:p=>p===source||path.basename(p)!=='node_modules'});
+            for(const d of Object.keys(meta.dependencies||{}))include(d,source);
+            for(const d of Object.keys(meta.optionalDependencies||{})){
+              let opt;
+              try{opt=locate(d,source)}catch{continue;}
+              if(opt)include(d,source);
+            }
+          }
+          for(const n of seeds)include(n,root);
+          const publicPaths=['vendor/harfbuzzjs-1.6.4','package.json','package-lock.json','lib/pdf/multiscript-text.ts','lib/pdf/cjk-sfnt.ts','lib/pdf/shaped-word-font.ts','lib/pdf/sinhala-shaping.ts','lib/pdf/sinhala-harfbuzz-loader.mjs','lib/pdf/sinhala-harfbuzz-loader.d.mts','lib/reports/report-quality.ts','assets/report-fonts','public/fonts/NotoSansDevanagari-Regular.ttf','public/fonts/NotoSansDevanagari-Bold.ttf'];
+          for(const rel of publicPaths){
+            const target=path.join(out,rel);fs.mkdirSync(path.dirname(target),{recursive:true});
+            fs.cpSync(path.join(root,rel),target,{recursive:true});
+          }
+          const files=[];
+          function walk(dir){
+            for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
+              const p=path.join(dir,ent.name);
+              if(ent.isDirectory())walk(p);
+              else if(ent.isFile()){
+                const b=fs.readFileSync(p);
+                files.push({path:path.relative(out,p),bytes:b.length,sha256:crypto.createHash('sha256').update(b).digest('hex')});
+              }else throw Error('Unexpected non-file: '+p);
+            }
+          }
+          walk(out);
+          files.sort((a,b)=>a.path.localeCompare(b.path));
+          fs.writeFileSync(path.join(out,'RENDERER_MANIFEST.json'),JSON.stringify({schema:1,commit:process.env.CANDIDATE_HEAD,node:process.version,packages,files},null,2)+'\n');
+          console.log('EXACT_RENDERER_EXPORT '+JSON.stringify({packages:packages.length,files:files.length}));
+          NODE
+          tar --sort=name -czf "$RUNNER_TEMP/stage2-exact-renderer.tar.gz" -C "$RUNNER_TEMP/stage2-exact-renderer" .
+        env:
+          CANDIDATE_HEAD: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage2-exact-renderer-offline
+          path: ${{ runner.temp }}/stage2-exact-renderer.tar.gz
+          if-no-files-found: error
+          retention-days: 7

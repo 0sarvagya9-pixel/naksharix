@@ -1,3 +1,4 @@
+import { bindCalculationContract } from "@/lib/astrology/calculation-contract";
 import { normalizeBirthCoordinates } from "@/lib/astrology/birth-coordinates";
 import { lahiriMoonLongitude } from "@/lib/astrology/own-engine/lahiri-moon";
 import * as Astronomy from "astronomy-engine";
@@ -60,7 +61,7 @@ export function calculateInternalChart(input: InternalChartInput, moonLongitude:
     ? calculateVimshottariDasha({ moonLongitude: moon.absoluteLongitude, birthDateTime: utcDate, currentDate: new Date() })
     : null;
 
-  return {
+  return bindCalculationContract({
     normalizedInput: {
       ...normalized,
       dateOfBirth: dateText,
@@ -122,7 +123,7 @@ export function calculateInternalChart(input: InternalChartInput, moonLongitude:
         "No external premium precision claim should be made until trusted external fixtures pass."
       ]
     }
-  };
+  }, "natal_chart");
 }
 
 function normalizeChartInput(input: InternalChartInput): CanonicalChartInput {

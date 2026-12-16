@@ -19,7 +19,7 @@ export const seoLandingPages: SeoLandingPage[] = [
     slug: "astrology",
     keyword: "Astrology",
     title: "Astrology Platform for Personalized Cosmic Guidance",
-    description: "Explore Naksharix Astrology for AI-powered horoscope, kundli, numerology, tarot reading, panchang, remedies, and premium cosmic reports.",
+    description: "Explore Vedic astrology guides, free Kundli tools, Panchang, numerology, tarot reflection and optional digital report topics.",
     h1: "Premium Astrology Guidance",
     intro: "Naksharix brings modern AI assistance to traditional astrology workflows, helping users understand timing, personality, compatibility, daily rituals, and cosmic opportunities.",
     path: "/astrology",

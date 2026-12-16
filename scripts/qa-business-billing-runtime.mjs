@@ -58,6 +58,22 @@ try{
   const finish=prisma.$transaction(async tx=>{await ledger.lockBusinessTenant(tx,unsettled.id);locked();await new Promise(resolve=>setTimeout(resolve,50));await tx.businessUsageCall.updateMany({where:{tenantId:unsettled.id,state:"RESERVED"},data:{state:"FAILED",finishedAt:now}});await tx.businessUsageMonth.update({where:{tenantId_period:{tenantId:unsettled.id,period}},data:{failedUnits:3}});});
   await ready;const result=await Promise.all([finish,billing.prepareBusinessBillingDraft(owner.id,{tenantId:unsettled.id,period})]);assert.equal(result[1].draft.failedUnits,3);assert.equal(result[1].draft.subtotalPaise,"375");
  });
+ const abandoned=await makeTenant(owner,admin,"abandoned");
+ const abandonedId=randomUUID();
+ await prisma.businessUsageCall.create({data:{tenantId:abandoned.id,requestId:abandonedId,period,keyId:"synthetic-abandoned",scope:"chart-pdf",units:2,createdAt:new Date(now.getTime()-ledger.BUSINESS_RESERVATION_MAX_AGE_MS-1000)}});
+ await prisma.businessUsageMonth.update({where:{tenantId_period:{tenantId:abandoned.id,period}},data:{attemptedUnits:7}});
+ await test("expired reservation recovers exactly once without making it billable",async()=>{
+  const result=await Promise.all(Array.from({length:6},()=>billing.prepareBusinessBillingDraft(owner.id,{tenantId:abandoned.id,period})));
+  assert.equal(result.filter(r=>r.created).length,1);
+  assert.equal(new Set(result.map(r=>r.draft.id)).size,1);
+  const snapshot=result[0].draft;
+  assert.deepEqual([snapshot.attemptedUnits,snapshot.completedUnits,snapshot.failedUnits,snapshot.usageCallCount,snapshot.subtotalPaise],[7,3,4,4,"375"]);
+  const recovered=await prisma.businessUsageCall.findUniqueOrThrow({where:{tenantId_requestId:{tenantId:abandoned.id,requestId:abandonedId}}});
+  assert.equal(recovered.state,"FAILED");assert.ok(recovered.finishedAt);
+  assert.equal(await ledger.finishBusinessCalculation(abandoned.id,abandonedId,true),false);
+  const usage=await prisma.businessUsageMonth.findUniqueOrThrow({where:{tenantId_period:{tenantId:abandoned.id,period}}});
+  assert.deepEqual([usage.attemptedUnits,usage.completedUnits,usage.failedUnits],[7,3,4]);
+ });
  const inconsistent=await makeTenant(owner,admin,"inconsistent");await prisma.businessUsageMonth.update({where:{tenantId_period:{tenantId:inconsistent.id,period}},data:{completedUnits:4,failedUnits:1}});
  await test("inconsistent call and month aggregates are rejected",async()=>await assert.rejects(()=>billing.prepareBusinessBillingDraft(owner.id,{tenantId:inconsistent.id,period}),rejectCode("USAGE_MISMATCH")));
  for(const state of ["REVOKED","EXPIRED"]){const inactive=await makeTenant(owner,admin,state);await prisma.businessTenant.update({where:{id:inactive.id},data:state==="REVOKED"?{status:"REVOKED"}:{contractExpiresAt:new Date(now.getTime()-1)}});await test(state+" tenant cannot prepare a new draft",async()=>await assert.rejects(()=>billing.prepareBusinessBillingDraft(owner.id,{tenantId:inactive.id,period}),rejectCode("INACTIVE_TENANT")));}

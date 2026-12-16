@@ -41,6 +41,12 @@ psql "$PSQL_URL" -v ON_ERROR_STOP=1 -f scripts/qa-verified-search-migrations.sql
 # The preceding db push creates current tables; drop ONLY these empty staging
 # tables in ephemeral CI, then apply the exact versioned add-only SQL as if the
 # live DB had the previous release schema. Never execute against Neon.
+# The new private certificate table references PujaPartner. Rehearse its
+# own additive migration too; never use CASCADE or remove a populated table.
+for table in ProviderCredentialDocument LearningProgress PujaPartner; do
+  test "$(psql "$PSQL_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM public.\"$table\";")" = "0"
+done
+psql "$PSQL_URL" -v ON_ERROR_STOP=1 -c 'DROP TABLE public."ProviderCredentialDocument";'
 psql "$PSQL_URL" -v ON_ERROR_STOP=1 -c 'DROP TABLE public."LearningProgress", public."PujaPartner";'
 psql "$PSQL_URL" -v ON_ERROR_STOP=1 -f deploy/sql/20261026-learning-progress.sql \
   2>&1 | tee "$EVIDENCE_DIR/learning-migration-rehearsal.log"
@@ -56,6 +62,11 @@ AND indexname IN ('LearningProgress_userId_lessonId_key','LearningProgress_userI
   | tee "$EVIDENCE_DIR/feature-index-count.txt"
 test "$(tr -d '\r\n ' < "$EVIDENCE_DIR/feature-table-count.txt")" = "2"
 test "$(tr -d '\r\n ' < "$EVIDENCE_DIR/feature-index-count.txt")" = "3"
+psql "$PSQL_URL" -v ON_ERROR_STOP=1 -f prisma/migrations/20261205170000_provider_credential_documents/migration.sql \
+  2>&1 | tee "$EVIDENCE_DIR/provider-certificate-migration.log"
+test "$(psql "$PSQL_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM pg_constraint WHERE conrelid='public.\"ProviderCredentialDocument\"'::regclass AND contype='c';")" = "3"
+test "$(psql "$PSQL_URL" -v ON_ERROR_STOP=1 -Atc "SELECT count(*) FROM pg_constraint WHERE conrelid='public.\"ProviderCredentialDocument\"'::regclass AND contype='f';")" = "2"
+echo 'provider_certificate_migration_disposable_only=PASS' | tee "$EVIDENCE_DIR/provider-certificate-migration-gate.txt"
 echo 'feature_sql_migrations_disposable_only=PASS' | tee "$EVIDENCE_DIR/feature-migration-gate.txt"
 
 # Rehearse the actual first-install consent migration, not only an IF NOT EXISTS

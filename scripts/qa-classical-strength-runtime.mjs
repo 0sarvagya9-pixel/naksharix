@@ -1,12 +1,17 @@
 import assert from "node:assert/strict";
 import {verifyPublishedBhavaAdjustments} from "./verify-published-bhava-adjustments.mjs";
 import {verifyPublishedAshtakavarga} from "./verify-published-ashtakavarga.mjs";
+import {verifyPublishedMotionalExample} from "./verify-published-motion-worked-example.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import Module,{createRequire} from "node:module";
 const require=createRequire(import.meta.url),ts=require("typescript"),resolve=Module._resolveFilename;
 Module._resolveFilename=function(n,...a){return resolve.call(this,n.startsWith("@/")?path.resolve(n.slice(2)):n,...a)};
 require.extensions[".ts"]=function(m,f){m._compile(ts.transpileModule(fs.readFileSync(f,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,f)};
+console.log("PUBLISHED_MOTIONAL_WORKED_EXAMPLE", JSON.stringify(verifyPublishedMotionalExample(
+  require("@/lib/astrology/strength/motional-epoch").calculateMotionalEpochCandidate,
+  require("@/lib/astrology/strength/reference-qualification").STRENGTH_REFERENCE_TOLERANCE_VIRUPAS
+)));
 const {calculateVargaChart,calculateSupportedVargaCharts,calculateInternalClassicalVargas}=require("@/lib/astrology/varga/engine");
 const {calculateInternalAshtakvarga,reduceAiyarAshtakvarga}=require("@/lib/astrology/strength/ashtakvarga");
 console.log("PUBLISHED_ASHTAKAVARGA", JSON.stringify(verifyPublishedAshtakavarga(calculateInternalAshtakvarga, reduceAiyarAshtakvarga)));

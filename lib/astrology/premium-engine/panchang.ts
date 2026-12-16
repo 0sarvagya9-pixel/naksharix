@@ -1,3 +1,4 @@
+import { bindCalculationContract } from "@/lib/astrology/calculation-contract";
 import * as Astronomy from "astronomy-engine";
 import { lahiriMoonLongitude } from "@/lib/astrology/own-engine/lahiri-moon";
 import { civilPanchangDay, type ChoghadiyaWindow } from "@/lib/astrology/own-engine/panchang-solar";
@@ -62,7 +63,7 @@ export function calculatePremiumPanchang(input: PremiumPanchangInput): PremiumPa
     dayWindow ? null : "Rahu Kaal/Yamaganda/Gulika/Abhijit"
   ].filter(Boolean) as string[];
 
-  return {
+  return bindCalculationContract({
     date: day.date,
     location: input.place ?? `${latitude}, ${longitude}`,
     timezone: timezoneText,
@@ -93,7 +94,7 @@ export function calculatePremiumPanchang(input: PremiumPanchangInput): PremiumPa
         "Cross-check with a trusted Panchang source for critical Muhurat decisions."
       ]
     }
-  };
+  }, "panchang");
 }
 
 function lunarFieldsAt(date: Date) {

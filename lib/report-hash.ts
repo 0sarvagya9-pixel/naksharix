@@ -53,7 +53,7 @@ export function yearlyCacheKey(birthHash: string, date: Date, language: Astrolog
 }
 
 export function matchCacheKey(brideHash: string, groomHash: string, language: AstrologyLanguage) {
-  return `match:${brideHash}:${groomHash}:${language}`;
+  return `match:v2:${brideHash}:${groomHash}:${language}`;
 }
 
 export function pdfCacheKey(reportHash: string, pdfType: "FREE" | "PREMIUM") {

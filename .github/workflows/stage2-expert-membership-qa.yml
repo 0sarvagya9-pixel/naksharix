@@ -1,0 +1,58 @@
+name: S2-11 and S2-12 isolated service lifecycle QA
+on:
+  pull_request:
+    branches: [development/seo-completion-20261204]
+    paths:
+      - 'lib/expert-services/**'
+      - 'lib/ai/**'
+      - 'scripts/qa-expert-services-runtime.mjs'
+      - 'scripts/qa-ai-credit-runtime.mjs'
+      - 'scripts/qa-ai-membership-runtime.mjs'
+      - '.github/workflows/stage2-expert-membership-qa.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-lifecycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: naksharix
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d naksharix"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      CI: "true"
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/naksharix?schema=public
+      JWT_SECRET: ci-secret-ci-secret-ci-secret-ci-secret
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      ASTROLOGY_PROVIDER: own_engine
+      EMAIL_PROVIDER: disabled
+      AI_ASTROLOGER_ENABLED: "false"
+      AI_REPORT_GENERATOR_ENABLED: "false"
+      SUBSCRIPTIONS_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npx prisma db push --skip-generate
+      - run: npm run typecheck
+      - name: Actual expert report selection and settlement safety
+        run: node scripts/qa-expert-services-runtime.mjs
+      - name: Actual AI credits and membership lifecycle on synthetic provider responses
+        run: node scripts/qa-ai-credit-runtime.mjs

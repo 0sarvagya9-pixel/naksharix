@@ -20,6 +20,7 @@ import {editorialDate,editorialTerm} from "@/lib/reports/editorial-display";
 import {documentCopy,planningChapters} from "./package-document-copy";
 import {studyWorkbookChapters} from "@/lib/learning/study-editions";
 import {marriageChapters,type WorkbookChapter} from "@/lib/digital-packages/workbooks";
+import {packageRenderReceipt} from "./render-receipt";
 
 const INK=rgb(.19,.15,.17),WINE=rgb(.42,.13,.22),GOLD=rgb(.7,.52,.24),PAPER=rgb(.99,.97,.94),MUTED=rgb(.35,.30,.32),WHITE=rgb(1,1,1);
 const W=595.28,H=841.89,LEFT=48,RIGHT=48,WIDTH=W-LEFT-RIGHT;
@@ -149,4 +150,15 @@ export async function renderPackageItem(item:{id:string;kind:string;privateInput
  const result=await generatePremiumReportPdf({requestId:"package-"+item.id,templateId:item.kind,status:"ready_for_generation",content:assembled.content,automatedInputValidated:true,reportTitle:assembled.title,customerName:input.birth.name,language:input.language});
  if(!result.generated)throw Error("PACKAGE_RENDER_UNAVAILABLE");
  return result.bytes;
+}
+
+// Attest the existing product-specific renderer's actual bytes without
+// rewriting PDF metadata or changing the approved page design.
+export async function renderBoundPackageItem(item:{id:string;kind:string;privateInput:unknown},referenceDate:Date){
+  const bytes=await renderPackageItem(item,referenceDate);
+  if(bytes.length<100||bytes.length>8*1024*1024||bytes.subarray(0,5).toString("ascii")!=="%PDF-")throw Error("PACKAGE_PDF_INVALID");
+  const pdf=await PDFDocument.load(bytes,{updateMetadata:false});
+  const pages=pdf.getPages();
+  if(!pdf.getTitle()||!pages.length||pages.some(p=>!p.node.Contents()||Math.abs(p.getWidth()-W)>1||Math.abs(p.getHeight()-H)>1))throw Error("PACKAGE_PDF_STRUCTURE_INVALID");
+  return {bytes,receipt:packageRenderReceipt(item,referenceDate,bytes)};
 }

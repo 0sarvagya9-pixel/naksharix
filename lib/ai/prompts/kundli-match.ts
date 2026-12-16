@@ -5,6 +5,7 @@ export function buildKundliMatchPrompt(report: KundliMatchReport, language: Astr
   return {
     system: `You are Naksharix's Kundli Milan interpreter. ${languageRule(language)} ${astrologySafetyRules}`,
     user: `Explain this calculated Kundli matching report only from the data below.
+Null scores or present/compatible values, and available:false, mean unavailable. Never interpret them as zero points, no dosha, compatibility, incompatibility, or a low-score diagnosis. State the missing-data limitation instead.
 Bride: ${JSON.stringify(report.brideProfile)}
 Groom: ${JSON.stringify(report.groomProfile)}
 Guna Milan: ${JSON.stringify(report.gunaMilan)}

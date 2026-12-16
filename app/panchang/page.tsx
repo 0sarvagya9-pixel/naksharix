@@ -10,6 +10,7 @@ import { calculatePremiumPanchang } from "@/lib/astrology/premium-engine/panchan
 import { cityPresets, panchangSelection } from "@/lib/astrology/panchang-presets";
 import { timezoneOffsetForDate } from "@/lib/astrology/timezone-offset";
 import { seo } from "@/lib/seo";
+import { PanchangCycleReference, panchangCycleAnchor } from "@/components/seo/panchang-cycle-reference";
 
 export const metadata: Metadata = seo({
   title: "Aaj Ka Panchang - Today's Tithi & Nakshatra",
@@ -132,7 +133,11 @@ export default async function PanchangPage({
         {/* Panchang data cards */}
         <div className="grid gap-5 lg:grid-cols-3">
           <PanchangCard title={tx("Core Day")} tx={tx}      icon={<CalendarDays className="h-5 w-5" />} rows={coreRows} />
-          <PanchangCard title={tx("Lunar Details")} tx={tx} icon={<MoonStar className="h-5 w-5" />}     rows={lunarRows} />
+          <PanchangCard title={tx("Lunar Details")} tx={tx} icon={<MoonStar className="h-5 w-5" />}     rows={lunarRows} links={{
+            Tithi: panchangCycleAnchor("tithi", panchang.tithi),
+            Yoga: panchangCycleAnchor("yoga", panchang.yoga),
+            Karana: panchangCycleAnchor("karana", panchang.karana),
+          }} />
           <PanchangCard title={tx("Day Windows")} tx={tx}   icon={<Sparkles className="h-5 w-5" />}     rows={muhuratRows} />
         </div>
 
@@ -152,6 +157,8 @@ export default async function PanchangPage({
             </CardContent>
           </Card>
         ) : null}
+
+        <PanchangCycleReference />
 
         {/* About Panchang timings */}
         <Card className="mt-8">
@@ -237,7 +244,7 @@ export default async function PanchangPage({
   );
 }
 
-function PanchangCard({ title, icon, rows, tx }: { title: string; icon: ReactNode; rows: Array<[string, string | null]>; tx:(source:string)=>string }) {
+function PanchangCard({ title, icon, rows, tx, links }: { title: string; icon: ReactNode; rows: Array<[string, string | null]>; tx:(source:string)=>string; links?: Record<string, string> }) {
   return (
     <Card className="h-full">
       <CardContent className="p-5">
@@ -255,7 +262,9 @@ function PanchangCard({ title, icon, rows, tx }: { title: string; icon: ReactNod
                 {tx(label)}
               </p>
               <p data-panchang-value={label} className="mt-1 text-sm font-semibold text-[#17181d]">
-                {value ?? tx("Unavailable")}
+                {links?.[label] && value ? (
+                  <a className="underline underline-offset-4" href={`#${links[label]}`}>{value}</a>
+                ) : value ?? tx("Unavailable")}
               </p>
             </div>
           ))}

@@ -94,6 +94,10 @@ export function LanguageSwitcher({ className, drawerLabel }: { className?: strin
       router.push(destination+window.location.search+window.location.hash);
       return;
     }
+    // A previous locale navigation can still be waiting for Server Components
+    // while this path is visible. Replace the current destination as well so
+    // the latest explicit choice supersedes that pending navigation.
+    if(destination) router.replace(destination+window.location.search+window.location.hash,{scroll:false});
     triggerRef.current?.focus();
   }
 

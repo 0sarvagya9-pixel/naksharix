@@ -5,7 +5,7 @@ import type { ChatLanguage, ParsedChatContext } from "@/lib/ai/gemini";
 import { env } from "@/lib/env";
 import { logger } from "@/lib/monitoring/logger";
 import { GeminiOutputError, geminiTextBudget, readCompleteGeminiText } from "@/lib/ai/provider-output";
-import {previewResponseLanguage} from "@/lib/ai/preview-response-language";
+import {previewResponseLanguage,previewResponseMatchesScript} from "@/lib/ai/preview-response-language";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
@@ -18,7 +18,7 @@ type GeminiResponse = {
 };
 
 export class GeminiChatProviderError extends Error {
-  readonly code: "NOT_CONFIGURED" | "TIMEOUT" | "HTTP_ERROR" | "BLOCKED" | "EMPTY" | "NETWORK" | "INCOMPLETE";
+  readonly code: "NOT_CONFIGURED" | "TIMEOUT" | "HTTP_ERROR" | "BLOCKED" | "EMPTY" | "NETWORK" | "INCOMPLETE" | "LANGUAGE_MISMATCH";
 
   constructor(code: GeminiChatProviderError["code"]) {
     super("Gemini chat provider unavailable");
@@ -45,7 +45,7 @@ export async function chatWithAstrologerAIStrict(input: {
 
   const requested=input.responseLocale===undefined?undefined:previewResponseLanguage(input.responseLocale);
   if(input.responseLocale!==undefined&&!requested)throw new GeminiChatProviderError("NOT_CONFIGURED");
-  const languageInstruction = requested?`Respond in natural ${requested.name} (language code ${requested.code}). Keep proper names, canonical Vedic terms and exact numeric values intact. If the language is uncertain, explain that limitation honestly. Never claim a verified translation.`:languageInstructionForChat(input.language);
+  const languageInstruction = requested?`Respond in natural ${requested.name} (language code ${requested.code}). Keep proper names, canonical Vedic terms and exact numeric values intact. If the language is uncertain, explain that limitation in the requested language, not by substituting another language. Never claim a verified translation.`:languageInstructionForChat(input.language);
   const transcript = input.messages
     .map((message) => `${message.role === "assistant" ? "Assistant" : "User"}: ${message.content}`)
     .join("\n");
@@ -132,6 +132,10 @@ Respond to the latest user message. ${languageInstruction}`;
       throw new GeminiChatProviderError("EMPTY");
     }
 
+    if(requested&&!previewResponseMatchesScript(answer,requested.script)){
+      logger.warn("Gemini chat preview writing-system mismatch", {requestedLocale:requested.code,modelName:env.GEMINI_MODEL});
+      throw new GeminiChatProviderError("LANGUAGE_MISMATCH");
+    }
     logger.info("Gemini chat request succeeded", { modelName: env.GEMINI_MODEL });
     return answer;
   } catch (error) {

@@ -1,22 +1,18 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { BrandLogo } from "@/components/brand-logo";
+import styles from "./cosmic-loader.module.css";
 
 export function CosmicLoader({ label = "Aligning your stars" }: { label?: string }) {
   return (
-    <div className="grid min-h-[60vh] place-items-center px-4">
+    <div className={`grid place-items-center px-4 ${styles.viewport}`} role="status">
       <div className="text-center">
         <div className="relative mx-auto mb-8 h-32 w-32">
-          <motion.div
-            className="absolute inset-0 rounded-full border border-[#D4AF37]/45"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+          <div
+            aria-hidden="true"
+            className={`absolute inset-0 rounded-full border border-[#D4AF37]/45 ${styles.orbit}`}
           />
-          <motion.div
-            className="absolute inset-5 rounded-full border border-primary/50"
-            animate={{ rotate: -360 }}
-            transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+          <div
+            aria-hidden="true"
+            className={`absolute inset-5 rounded-full border border-primary/50 ${styles.orbit} ${styles.reverse}`}
           />
           <div className="absolute inset-0 grid place-items-center">
             <BrandLogo compact />

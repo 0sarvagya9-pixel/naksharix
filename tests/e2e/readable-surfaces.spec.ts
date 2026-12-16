@@ -384,3 +384,67 @@ test("calculator validation and revealed learning feedback remain readable", asy
   const revealed = await new AxeBuilder({ page }).include("#main-content").withRules(["color-contrast"]).analyze();
   expect(revealed.violations, JSON.stringify(revealed.violations, null, 2)).toEqual([]);
 });
+
+
+// The server-side disabled guard is not an excuse for faded text. Exercise
+// the actual hydration boundary with the Next scripts deliberately withheld,
+// then sample the newly enabled control without waiting out a color transition.
+for (const theme of ["light", "dark"] as const) {
+  test(`${theme} Guna Milan submit keeps contrast before and through hydration`, async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.addInitScript((value) => localStorage.setItem("naksharix-theme", value), theme);
+    let releaseScripts!: () => void;
+    const scriptsAllowed = new Promise<void>((resolve) => { releaseScripts = resolve; });
+    let withheld = 0;
+    await page.route((url) => url.pathname.startsWith("/_next/static/") && url.pathname.endsWith(".js"), async (route) => {
+      withheld++;
+      await scriptsAllowed;
+      await route.continue();
+    });
+    const form = page.locator('form[data-focused-calculator="guna-milan"]');
+    const button = form.locator('button[type="submit"]');
+    const measureContrast = () => button.evaluate((element) => {
+      const style = getComputedStyle(element);
+      const rgb = (value: string) => value.match(/[\d.]+/g)?.map(Number) ?? [];
+      const luminance = (color: number[]) => color.slice(0, 3)
+        .map(channel => channel / 255)
+        .map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+        .reduce((total, channel, index) => total + channel * [0.2126, 0.7152, 0.0722][index], 0);
+      const front = rgb(style.color), back = rgb(style.backgroundColor);
+      if (front.length < 3 || back.length < 3 || (front[3] ?? 1) !== 1 ||
+          (back[3] ?? 1) !== 1 || style.backgroundImage !== "none") {
+        throw new Error("Calculator contrast requires a measured opaque foreground and background");
+      }
+      const a = luminance(front), b = luminance(back);
+      return { ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05),
+        opacity: Number(style.opacity), transitions: style.transitionProperty.split(",").map(value => value.trim()) };
+    });
+    const check = async () => {
+      const result = await measureContrast();
+      expect(result.opacity).toBe(1);
+      expect(result.ratio).toBeGreaterThanOrEqual(4.5);
+      for (const property of result.transitions) expect(["transform", "box-shadow", "none"]).toContain(property);
+    };
+    try {
+      const response = await page.goto("/free-calculators/guna-milan-calculator", { waitUntil: "commit" });
+      expect(response?.status()).toBe(200);
+      await expect(form).toHaveAttribute("data-calculator-ready", "false");
+      await expect(form).toHaveAttribute("aria-busy", "true");
+      await expect(button).toBeDisabled();
+      await expect.poll(() => withheld).toBeGreaterThan(0);
+      await expect(button).toHaveCSS("background-color", "rgb(105, 88, 96)");
+      await check();
+    } finally {
+      releaseScripts();
+    }
+    await expect(form).toHaveAttribute("data-calculator-ready", "true");
+    await expect(button).toBeEnabled();
+    await check();
+    await expect(form).toHaveAttribute("aria-busy", "false");
+    await expect(page.locator("html")).toHaveClass(theme === "dark" ? /\bdark\b/ : /^(?!.*\bdark\b).*$/);
+    for (let frame = 0; frame < 3; frame++) {
+      await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
+      await check();
+    }
+  });
+}

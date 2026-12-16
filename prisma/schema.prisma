@@ -762,6 +762,7 @@ model AstrologerProfile {
   rejectedAt         DateTime?
   rejectionReason    String?
   user               User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  credentialDocument ProviderCredentialDocument?
   slots              AvailabilitySlot[]
   bookings           ConsultationBooking[]
   notes              AstrologerNote[]
@@ -939,6 +940,7 @@ model LearningProgress {
 // Private operator-managed partner registry. Zero verified partners are seeded.
 // A partner is never displayed as verified without an administrator decision.
 model PujaPartner {
+  credentialDocument ProviderCredentialDocument?
   id              String    @id @default(cuid())
   name            String
   region          String
@@ -1571,4 +1573,25 @@ model PreviewAnswerAlias {
   target   String
 
   @@id([revision, locale, key])
+}
+
+// Private supporting certificate, never included in public profile projections.
+// At most one current document per target. SQL migration enforces exactly one
+// foreign key. Replacing/removing it invalidates the previous review.
+model ProviderCredentialDocument {
+  id                  String   @id @default(cuid())
+  astrologerProfileId String?  @unique
+  pujaPartnerId       String?  @unique
+  bytes               Bytes
+  sha256              String
+  sizeBytes           Int
+  consentVersion      String
+  submittedById       String
+  consentedAt         DateTime
+  scanEngine          String
+  scannedAt           DateTime
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  astrologerProfile   AstrologerProfile? @relation(fields: [astrologerProfileId], references: [id], onDelete: Cascade)
+  pujaPartner          PujaPartner? @relation(fields: [pujaPartnerId], references: [id], onDelete: Cascade)
 }

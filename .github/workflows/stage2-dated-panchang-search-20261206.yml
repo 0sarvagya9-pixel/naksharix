@@ -1,0 +1,42 @@
+name: Stage 2 dated Panchang SEO candidate verification
+on:
+  push:
+    branches: [work/stage2-dated-panchang-search-20261206]
+    paths: [.github/workflows/stage2-dated-panchang-search-20261206.yml]
+permissions:
+  contents: read
+concurrency:
+  group: stage2-dated-panchang-search-20261206
+  cancel-in-progress: false
+jobs:
+  exact-candidate-verification:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        city: [delhi, mumbai, newyork, london, sydney]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify the actual dated calculation for every candidate destination
+        shell: bash
+        env:
+          CITY: ${{ matrix.city }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:lib/astrology/panchang-presets.ts)" = "60d257246b8ea2348ec9069dd933b9562426284e"
+          test "$(git rev-parse HEAD:lib/astrology/premium-engine/panchang.ts)" = "30bba06fa0ebe3c64a34d4ee7efda0b679dc4c72"
+          test "$(git rev-parse HEAD:app/panchang/page.tsx)" = "aa907fde455450225317670bf54c7fda65171ce0"
+          test "$(git rev-parse HEAD:lib/search/dated-panchang.ts)" = "e9196d01c2faa096de95e417b5137e520a42abe7"
+          test "$(git rev-parse HEAD:app/search/page.tsx)" = "29b6f82bcfd0394e206f612512e0356e203beb1f"
+          test "$(git rev-parse HEAD:scripts/qa-dated-panchang-search.mjs)" = "9d3137cb729849df10dc6dee1a2e177d9589aec1"
+          node scripts/qa-dated-panchang-search.mjs "$CITY"

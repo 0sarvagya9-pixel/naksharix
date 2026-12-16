@@ -23,4 +23,7 @@ assert.ok(ledger.includes("pg_advisory_xact_lock")&&ledger.includes("await hasUn
 assert.ok(capture.includes("validatePackageCapture")&&capture.includes('data:{status:"PAID"}'));
 assert.ok(refund.includes('data:{status:"REVIEW"}')&&refund.includes('data:{status:"REFUNDED"}'));
 assert.ok(order.includes("resolvePackageCheckout")&&order.includes("lockPackage(tx,body.packageOrderId)"));
+assert.ok(ledger.includes("verifyPackageRenderReceipt(item,order.createdAt,bytes,receipt)"));
+const generate=read("app/api/digital-packages/[orderId]/items/[itemId]/generate/route.ts");
+assert.ok(generate.includes("renderBoundPackageItem(claim.item,claim.createdAt)")&&generate.includes("claim.leaseToken,bytes,receipt"));
 console.log("DIGITAL_PACKAGE_CONTRACT_PASS;GATEWAY_RENDER_AND_DATABASE_ACCEPTANCE_PENDING");

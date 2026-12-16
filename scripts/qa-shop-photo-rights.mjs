@@ -87,7 +87,7 @@ console.log("SHOP_VISUAL_AND_IMAGE_RIGHTS_QA=PASS;LICENSED_PHOTO_REFERENCES=12;U
 const commercial=read("lib/ops/commercial-readiness.ts");
 const readinessPage=read("app/admin/readiness/page.tsx");
 const readinessApi=read("app/api/admin/readiness/route.ts");
-for(const marker of ["getShopCatalogue()","getPublishedPujaOffers()","getPublishedManualReportOffers()","prisma.pujaPartner.count","to_regclass", "readyForAutomaticPayments: false", "imageRights === \"SUPPLIER_AUTHORIZED\""]) {
+for(const marker of ["getShopCatalogue()","getPublishedPujaOffers()","getPublishedManualReportOffers()","prisma.pujaPartner.count","to_regclass", "readyForAutomaticPayments: false", "eligibleProductImage(item, origin)", "merchantFeedItem(item, origin, eligibleProductImage)"]) {
   assert.ok(commercial.includes(marker),"ADMIN_COMMERCE_READINESS_GATE_MISSING="+marker);
 }
 assert.ok(readinessPage.includes("getCommercialReadiness") && readinessPage.includes("Fulfilment acceptance: confirm actual item dispatch"),"ADMIN_READINESS_UI_MISSING");

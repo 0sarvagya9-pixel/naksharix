@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {qualifyReviewedStrengthMethod} from "./lib/strength-method-adjudication.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -164,6 +165,12 @@ console.log("STRENGTH_REFERENCE_QUALIFICATION " + JSON.stringify({qualification:
   sourceFriendshipChecks: friendshipChecks, sourceD7Contradictions: geometryProof.filter(r => !r.same).length,
   sourceDignityDifferences: positionalProof.filter(r => !r.sourceFieldsReproduceTotal).map(r => ({planet: r.planet, sourceFieldsSum: r.independentlySummed, published: r.published, delta: r.delta})),
   diagnosticChecksPassed: checks, expertCertified: false, publicEnabled: false}));
+const methodology = qualifyReviewedStrengthMethod(result);
+if (process.env.STRENGTH_QUALIFICATION_OUTPUT) {
+  const output = process.env.STRENGTH_QUALIFICATION_OUTPUT.replace(/\.json$/, "") + ".methodology.json";
+  fs.writeFileSync(output, JSON.stringify(methodology, null, 2) + "\n");
+}
+console.log("STRENGTH_METHOD_ADJUDICATION " + JSON.stringify(methodology));
 if (process.argv.includes("--require-qualified") && result.qualification !== "NUMERICAL_PARITY_ONLY") {
   console.error("STRENGTH_ACCEPTANCE_BLOCKED: original reference discrepancies remain; no expected value or tolerance was changed.");
   process.exitCode = 2;

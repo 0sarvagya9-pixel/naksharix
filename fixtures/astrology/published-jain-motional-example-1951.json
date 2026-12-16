@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "title": "Elements of Astronomy and Astrological Calculations",
+    "author": "V. P. Jain",
+    "url": "https://astrofoxx.wordpress.com/wp-content/uploads/2018/11/jyotish_elements-of-astronomy_v-p-jain-1.pdf",
+    "pdfSha256": "e57b11e47c96abf0ee27fcd3d3d2c2ad5307dffd82ddb2033362060011733368",
+    "locators": [
+      "Section 25.2, printed pages 205–207, physical PDF pages 213–215"
+    ],
+    "transcription": "Numerical facts checked against the page images; no interpretive prose is reproduced."
+  },
+  "scope": "Supplemental historical-method worked example. Separate from the original 194-cell vendor acceptance gate; establishes neither vendor parity nor professional certification.",
+  "input": {
+    "utc": "1951-05-23T01:00:00.000Z",
+    "displayedLocalTime": "1951-05-23 06:30 IST",
+    "printedUjjainTime": "06:04",
+    "printedElapsedDays": 18769.25,
+    "trueLongitudes": {
+      "Mars": 37.82,
+      "Mercury": 12.75,
+      "Jupiter": 343.35,
+      "Venus": 80.32,
+      "Saturn": 152.43
+    }
+  },
+  "published": {
+    "meanSun": 36.48,
+    "means": {
+      "Mars": 25.66,
+      "Mercury": 36.48,
+      "Jupiter": 336.03,
+      "Venus": 36.48,
+      "Saturn": 149.42
+    },
+    "apexes": {
+      "Mars": 36.48,
+      "Mercury": 300.33,
+      "Jupiter": 36.48,
+      "Venus": 154.58,
+      "Saturn": 36.48
+    },
+    "virupas": {
+      "Mars": 1.58,
+      "Mercury": 28.1,
+      "Jupiter": 18.93,
+      "Venus": 32.06,
+      "Saturn": 38.15
+    }
+  },
+  "publicEnabled": false,
+  "expertCertified": false
+}

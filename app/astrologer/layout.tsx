@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { CosmicLoader } from "@/components/cosmic-loader";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import "./portal.css";
@@ -9,7 +11,7 @@ export const dynamic = "force-dynamic";
 // Client workspace must never appear in public search results.
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
-export default async function AstrologerLayout({ children }: { children: React.ReactNode }) {
+async function AstrologerWorkspace({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
   if (!user) redirect("/auth/login");
   const effectiveRole = user.effectiveRole ?? "USER";
@@ -20,4 +22,8 @@ export default async function AstrologerLayout({ children }: { children: React.R
       <div className="min-w-0 w-full flex-1">{children}</div>
     </div>
   );
+}
+// Segment loading files sit below layouts; keep the authorization wait covered.
+export default function AstrologerLayout({ children }: { children: React.ReactNode }) {
+  return <Suspense fallback={<CosmicLoader />}><AstrologerWorkspace>{children}</AstrologerWorkspace></Suspense>;
 }

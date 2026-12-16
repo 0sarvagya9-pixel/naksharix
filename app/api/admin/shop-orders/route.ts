@@ -104,7 +104,7 @@ export async function PATCH(request:Request){
   // undo a valid owner update or make the browser retry a successful transition.
   const notification=await notifyCustomerOfFulfilmentChange({
    kind:"shop",userId:updated.userId,reference:updated.id,
-   oldStatus:current.status,status:updated.status
+   oldStatus:current.status,status:updated.status,expectedVersion:updated.version
   });
   return ok({order:updated,notification,paymentCollected:false,onlinePaymentVerified:false});
  }catch(error){

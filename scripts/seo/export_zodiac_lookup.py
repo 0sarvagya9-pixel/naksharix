@@ -6,7 +6,22 @@ from pathlib import Path
 import sqlite3
 
 from attach_cldr_zodiac import ARCHIVE_SHA256, ZODIAC_TOPICS
+from keyword_inventory import normal_form
 
+
+# Additional CLDR 48 annotation keywords with an explicit word for “zodiac sign”.
+# Each is specific to a single symbol in its locale's annotations XML. Ambiguous
+# names of animals, objects and people are deliberately absent from this list.
+QUALIFIED_KEYWORDS = (
+    ("az", "♊", "əkizlər bürcü"),
+    ("az", "♎", "tərəzi bürcü"),
+    ("az", "♑", "oğlaq bürcü"),
+    ("bn", "♊", "মিথুনরাশি"),
+    ("bn", "♋", "কর্কটরাশি"),
+    ("bn", "♎", "তুলারাশি"),
+    ("gu", "♌", "સિંહ રાશિ"),
+    ("ne", "♏", "वृश्चिक राशि"),
+)
 
 def extract(database, inventory):
     terms = defaultdict(dict)
@@ -27,6 +42,14 @@ def extract(database, inventory):
             if ZODIAC_TOPICS.get(glyph) != topic or term in terms[locale]:
                 raise ValueError("Ambiguous or mismatched zodiac reference for " + locale)
             terms[locale][term] = topic.removeprefix("rashi:")
+        for locale, glyph, label in QUALIFIED_KEYWORDS:
+            topic = ZODIAC_TOPICS[glyph]
+            matches = db.execute("""
+                SELECT DISTINCT topic FROM external_entity_label
+                WHERE inventory_id=? AND locale=? AND normalized=? AND external_revision>0
+            """, (inventory, locale, normal_form(label))).fetchall()
+            if matches == [(topic,)]:
+                terms[locale][label] = topic.removeprefix("rashi:")
     if not terms:
         raise ValueError("No overlapping references for that inventory")
     return terms
