@@ -4,7 +4,7 @@ const rawUrl=supplied.replace(/\/+$/,"");
 const url=rawUrl==="https://naksharix.com"?"https://www.naksharix.com":rawUrl;
 export const mobileEnv={
   apiUrl:url==="https://www.naksharix.com"?url:"https://www.naksharix.com",
-  privacyPolicyUrl:"https://www.naksharix.com/privacy"
+  privacyPolicyUrl:"https://www.naksharix.com/privacy-policy"
 } as const;
 
 export function webUrl(path="/"):string{
