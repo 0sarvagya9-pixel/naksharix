@@ -6,8 +6,9 @@ This document consolidates every genuine owner approval and external operational
 
 ## Gate 1 — Production Code Cutover & Additive PostgreSQL 17 Migration
 
-- **Current Live Production**: Branch `complete-production-polish` at `a65288a3a2763817d0aefa68420bae39742b6c05` (`https://www.naksharix.com`).
-- **Target Development Base**: Branch `development/seo-completion-20261204` (`7fda192a190981256d55760c1bdd7f565c76bd37` + Stage 3 `S3-00`..`S3-09` closure branch `work/stage3-commercial-launch-20261224`, verified engineering receipt `PASS_EXACT_COMBINED_ENGINEERING`, zero dependency vulnerabilities, `/privacy` -> `/privacy-policy` redirect, PG17 16-migration upgrade rehearsal `PASS_STAGE12_PRODUCTION_UPGRADE_REHEARSAL`).
+- **Current Live Production**: Branch `complete-production-polish` at `a65288a3a2763817d0aefa68420bae39742b6c05` (`0` commits ahead, `414` commits behind dev; `https://www.naksharix.com`).
+- **Target Development Base**: Branch `development/seo-completion-20261204` (`b49c6f84ad964b404df8d0de6288999dcc8e7ef6` + Five-Gate closure PR on `work/five-gate-release-closure-20261224`, verified engineering receipt `PASS_EXACT_COMBINED_ENGINEERING` run `51620217533`, `Stage 3 Commercial Launch QA` run `51620217470`, PG17 16-migration upgrade rehearsal `PASS_STAGE12_PRODUCTION_UPGRADE_REHEARSAL` run `51580901981`).
+- **Fresh Pre-Cutover Encrypted Backup (`main`)**: Run `51630347777` (`ad65897d3d7c8e216949813a248470d55e8bc0bf`, `restore_verified`, `12/12` manifest sections matched on 2026-12-24 17:02 UTC).
 - **Schema Delta**: `User.preferredUiLocale`, `DigitalPackageOrder.documentLocale`, `AstrologerProfile.credentialDocument`, `PujaPartner.credentialDocument`, and 6 additive models (`PublicSearchSource`, `PublicSearchApplicationRun`, `PublicSearchPlacement`, `PublicSearchDocument`, `PreviewAnswerAlias`, `ProviderCredentialDocument`).
 
 ### Exact Ordered Additive Migrations (16 Directories)
@@ -31,36 +32,36 @@ This document consolidates every genuine owner approval and external operational
 | 15 | `20261204041500_receipted_public_search_headings` | `4a8818a96d6a9ad6e1359a9dbf83f7e35ecc7a3178f41e0652e749b19131b395` |
 | 16 | `20261205170000_provider_credential_documents` | `6d10e58fb868d6a328190087b0d45622360f84dfd3a9a2eb297449284a38a0c2` |
 
-### Exact Non-Destructive Cutover Procedure (Requires Explicit Owner Approval)
-1. Trigger manual `NAKSHARIX Free Encrypted PostgreSQL Backup` (`free-encrypted-db-backup.yml`) and confirm fresh restore watch green (`encrypted-recovery-watch.yml`).
-2. Record Neon production baseline schema snapshot & row counts (`npm run qa:prod-db-readonly` with authorized read-only connection).
-3. Run additive SQL migrations `01`–`16` against production Neon (and establish `_prisma_migrations` adoption per `docs/NAKSHARIX_DATABASE_MIGRATION_RECOVERY.md`; never run `prisma migrate reset` or `prisma db push --accept-data-loss`).
-4. Promote verified `development/seo-completion-20261204` into `complete-production-polish`.
-5. Run `.github/workflows/production-acceptance.yml` (`https://www.naksharix.com/api/release`, `/api/health`, `/api/ops/readiness`, `/api/ai/status`, `/privacy` -> `/privacy-policy`, canonical/sitemap/robots).
-6. Rollback path: revert `complete-production-polish` alias in Vercel to `a65288a3a2763817d0aefa68420bae39742b6c05` (additive schema columns/tables are backward-compatible with `a65288a3a2`).
+### Exact Non-Destructive Cutover Procedure (Authorized Operator Runbook)
+1. Fresh encrypted backup & isolated restore already verified today (`run 51630347777` on `main`, `12/12` sections matched). Re-run `gh workflow run free-encrypted-db-backup.yml --repo 0sarvagya9-pixel/naksharix --ref main` if >24h elapses before cutover.
+2. With authorized read-only production `DATABASE_URL`, record baseline schema & row counts (`npm run qa:prod-db-readonly`).
+3. With authorized Neon production write `DATABASE_URL`, execute the fail-closed 16-migration script (never `prisma migrate reset` or `prisma db push --accept-data-loss`):
+   `CONFIRM_PRODUCTION_ADDITIVE_MIGRATION=YES_APPLY_16_MIGRATIONS bash scripts/ops/apply-stage12-additive-migrations.sh`
+4. Fast-forward promote `development/seo-completion-20261204` into `complete-production-polish` (`git push origin development/seo-completion-20261204:complete-production-polish` — verified `0` ahead / fast-forward clean).
+5. Trigger `.github/workflows/production-acceptance.yml` on `complete-production-polish` (`gh workflow run production-acceptance.yml --repo 0sarvagya9-pixel/naksharix --ref complete-production-polish`) and confirm `https://www.naksharix.com/api/release`, `/api/health`, `/api/ops/readiness`, `/api/ai/status`, `/privacy` -> `/privacy-policy`, `/robots.txt`, and `/sitemap.xml`.
+6. Rollback path: revert `complete-production-polish` / Vercel production alias to `a65288a3a2763817d0aefa68420bae39742b6c05` (all 16 migrations are additive and backward-compatible with `a65288a3`).
 
 ---
 
-## Gate 2 — Multilingual & Issue #189 Native Reviewers (`S1-10` / `ML-08`, `S2-18`..`S2-19`)
-- Supply independent qualified native human reviewers and signed review receipts with commercial reuse permission for `anp` (Angika), `bfy` (Bagheli), `bgc` (Haryanvi), `bns` (Bundeli), `bra` (Braj), `kfy` (Kumaoni), and `mwr` (Marwari), plus any additional non-released locales intended for activation (`137` held packs).
-- Supply access to the private offline MT corpus (`920,829` / `394,297` drafts) if integration into public-safe packs is desired.
+## Gate 2 — Regional Language Release Qualification (`S1-10` / `ML-08`, `S2-18`..`S2-19`)
+- **Non-Blocking Cutover Rule**: All technical validation for `anp`, `bfy`, `bgc`, `bns`, `bra`, `kfy`, and `mwr` is complete (`qa-global-languages`, `qa-core-language-packs`, `qa-localization-protected-tokens`, `qa-regional-foundation`, `qa-stage2-mixed-context-closure`, `qa-pdf-common-script-font-fallback` PASS). These 7 held locales remain behind their existing release gates and **do not block platform cutover or verified languages**.
+- Independent qualified native human review receipts and commercial reuse sign-offs are required before activating any held pack (`0` fabricated reviewers).
 
 ---
 
-## Gate 3 — Shop Owned Photography & Google Merchant Account (`S2-05`..`S2-07`)
-- Provide `60` owned 5-view SKU photographs (`5` views × `12` active orderable SKUs listed in `docs/STAGE12_MASTER_RECONCILIATION_20261224.md` Section 6).
-- Provide supplier, stock, pricing, and owned/licensed photo evidence for the `100` planned SKUs (`64` have concept illustrations, `36` have none) before enabling checkout.
-- Connect the live Google Merchant Center account to `/merchant-feed.xml`.
+## Gate 3 — Commerce & Google Merchant Center (`S2-05`..`S2-07`)
+- **Owner-Approved Exclusion (`OWNER_APPROVED_DEFERRED_NON_BLOCKING`)**: Remaining `60` owned active SKU photos and `100` planned SKU photo/supplier sets are explicitly deferred non-blocking by owner directive. Existing approved reference imagery is preserved; un-evidenced SKUs remain gated/non-orderable (`originalFiveViewSkuEvidence: 0`).
+- Connect Google Merchant Center to `https://www.naksharix.com/merchant-feed.xml` once Gate 1 deploys `/merchant-feed.xml` and Merchant account access is available.
 
 ---
 
-## Gate 4 — Live Providers, Razorpay Operations & Android Play Signing (`S2-01`..`S2-04`, `S2-11`..`S2-13`, `S1-05`)
-- Onboard genuine verified astrologers and Pandit partners (with real credential verification, malware-scan policy, and privacy retention sign-off) before activating Puja bookings or expert services.
-- Configure Razorpay live subscription plan/mandate IDs (`AI_MEMBERSHIP_SALES_ENABLED`) and authorize controlled live-mode INR 1 test capture/refund/webhook acceptance (`S3-02`).
-- Provision production Android Play App Signing keystore / EAS credentials and run physical-device + Google Play submission (`mobile-app`).
+## Gate 4 — Providers, Live Razorpay & Android Play Signing (`S2-01`..`S2-04`, `S2-11`..`S2-13`, `S3-02`, `S1-05`)
+- All provider/Puja/Razorpay sandbox/Android native/emulator checks pass on `b49c6f84` (`51620217533`).
+- Onboard genuine verified astrologers/Pandits, configure Razorpay live subscription/mandate plans + controlled live INR 1 capture/refund E2E (`S3-02`), and supply Google Play production release keystore / EAS credentials for Play Store submission.
 
 ---
 
-## Gate 5 — Stage 3 Authority, Monetization & Commercial Growth (`S3-00`..`S3-09`, `S3-WL-TLS`, `P3-ADS`)
-- The owner explicitly supplied `S3-00`..`S3-09` as the working Stage 3 execution baseline; engineering verification (`qa-stage3-release-candidate.mjs`, `qa-stage3-sales-goal.mjs`, `qa-p0-commercial-sensitivity.mjs`, `qa-stage3-15-reports-determinism.mjs`, `qa-stage3-network-device-a11y.mjs`, `.github/workflows/stage3-commercial-launch-qa.yml`) and the `10,000` genuine paid report sales goal tracker are implemented on the development candidate.
-- External third-party & market-dependent approvals remain gated until genuinely achieved: Google AdSense `Ready` site approval + Google-certified EEA/UK/CH IAB-TCF CMP + numeric ad-unit IDs (`P3-ADS`), Vercel/DNS custom-domain attachment + TLS certificates for verified R31 white-label hosts (`S3-WL-TLS`), official Google Search Console property verification post-cutover (`#171`, `#65`, `#10`), and real market accumulation of `10,000` captured non-refunded digital report sales (`S3-08`).
+## Gate 5 — Search Console, White-Label & Commercial Launch (`S3-00`..`S3-09`, `S3-WL-TLS`, `P3-ADS`)
+- **Owner-Approved Exclusion (`OWNER_APPROVED_DEFERRED_NON_BLOCKING`)**: Google AdSense `Ready` site approval and ad-unit IDs (`P3-ADS`) are explicitly excluded from mandatory cutover/engineering gates. Existing safe readiness gates remain code-intact and disabled (`ADSENSE_SITE_APPROVED=false`).
+- **Business KPI Separation (`S3-08`)**: Software tracking & `/admin/revenue` `10,000` paid digital report sales milestone progress bar are verified; live market accumulation to `10,000` genuine captured non-refunded sales is a post-launch business KPI (non-blocking).
+- Official Google Search Console verification (`#171`, `#65`, `#10`) and Vercel/DNS custom-domain TLS attachment for verified R31 white-label partners (`S3-WL-TLS`) remain post-cutover account operations.

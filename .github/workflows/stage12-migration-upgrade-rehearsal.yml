@@ -5,12 +5,14 @@ on:
     branches: [development/seo-completion-20261204]
     paths:
       - 'prisma/**'
+      - 'scripts/ops/apply-stage12-additive-migrations.sh'
       - 'scripts/qa-stage12-production-upgrade-rehearsal.sh'
       - '.github/workflows/stage12-migration-upgrade-rehearsal.yml'
   push:
     branches: [development/seo-completion-20261204]
     paths:
       - 'prisma/**'
+      - 'scripts/ops/apply-stage12-additive-migrations.sh'
       - 'scripts/qa-stage12-production-upgrade-rehearsal.sh'
       - '.github/workflows/stage12-migration-upgrade-rehearsal.yml'
   workflow_dispatch:
@@ -57,6 +59,9 @@ jobs:
       - name: Rehearse upgrading production baseline through all 16 Prisma migrations on PostgreSQL 17
         shell: bash
         run: bash scripts/qa-stage12-production-upgrade-rehearsal.sh stage12-upgrade-evidence
+      - name: Validate Gate 1 fail-closed production migration executor (--dry-run)
+        shell: bash
+        run: MIGRATION_RECEIPT_PATH=stage12-upgrade-evidence/stage12-production-migration-dry-run.json bash scripts/ops/apply-stage12-additive-migrations.sh --dry-run
       - name: Upload upgrade rehearsal evidence
         if: always()
         uses: actions/upload-artifact@v4
