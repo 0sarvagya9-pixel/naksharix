@@ -3,6 +3,41 @@ import { paidReports } from "@/lib/paid-reports";
 import { getReportSlugForPaidId } from "@/lib/reports/checkout-catalogue";
 
 type ReportSalesCount = { captured: number; review: number };
+export const PAID_REPORT_SALES_TARGET = 10_000;
+export type ReportSalesGoalSummary = {
+  captured: number;
+  review: number;
+  target: number;
+  remaining: number;
+  progressPercent: number;
+  targetMet: boolean;
+};
+
+/** Compute verified progress toward the 10,000 genuine paid report orders milestone without altering exclusion rules. */
+export function summarizeReportSalesGoal(
+  counts: ReportSalesCount,
+  target: number = PAID_REPORT_SALES_TARGET
+): ReportSalesGoalSummary {
+  if (!Number.isSafeInteger(counts.captured) || counts.captured < 0) {
+    throw new RangeError("captured must be a non-negative safe integer");
+  }
+  if (!Number.isSafeInteger(counts.review) || counts.review < 0) {
+    throw new RangeError("review must be a non-negative safe integer");
+  }
+  if (!Number.isSafeInteger(target) || target <= 0) {
+    throw new RangeError("target must be a positive safe integer");
+  }
+  const remaining = Math.max(0, target - counts.captured);
+  const progressPercent = Math.min(100, Number(((counts.captured / target) * 100).toFixed(2)));
+  return {
+    captured: counts.captured,
+    review: counts.review,
+    target,
+    remaining,
+    progressPercent,
+    targetMet: counts.captured >= target,
+  };
+}
 
 export async function countLiveReportOrders(db: Prisma.TransactionClient): Promise<ReportSalesCount> {
   const catalogue = paidReports.filter(report => getReportSlugForPaidId(report.id));
