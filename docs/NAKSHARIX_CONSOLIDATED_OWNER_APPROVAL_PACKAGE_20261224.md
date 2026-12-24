@@ -1,6 +1,6 @@
 # NAKSHARIX — Consolidated Owner Approval & Production Cutover Package (2026-12-24)
 
-This document consolidates every genuine owner approval and external operational dependency required to close **Stage 1**, **Stage 2**, and **Stage 3** across `0sarvagya9-pixel/naksharix`. Ordinary development, bug fixes, isolated CI, and reversible staging verification do not require approval; only the irreversible or external items below require explicit owner action.
+This document consolidates every genuine owner approval and external operational dependency required to close **Stage 1**, **Stage 2**, **Stage 3**, and **VISUAL-01** across `0sarvagya9-pixel/naksharix`. Explicit owner authorization for Gate 1 (`backup`, `16 additive migrations`, `cutover`) and non-blocking deferrals for AdSense (`P3-ADS`) and remaining product photography are recorded; only missing external credentials/third-party portals remain below.
 
 ---
 
@@ -33,13 +33,15 @@ This document consolidates every genuine owner approval and external operational
 | 16 | `20261205170000_provider_credential_documents` | `6d10e58fb868d6a328190087b0d45622360f84dfd3a9a2eb297449284a38a0c2` |
 
 ### Exact Non-Destructive Cutover Procedure (Authorized Operator Runbook)
+> Owner authorization is explicitly granted; the sole remaining prerequisite is configuring `PRODUCTION_DATABASE_URL` and `PRODUCTION_DIRECT_URL` secrets under GitHub Settings -> Environments -> `Production` (or exporting them locally in an authorized shell). Never substitute `BACKUP_DATABASE_URL` (read-only backup role) for write migrations.
+
 1. Fresh encrypted backup & isolated restore already verified today (`run 51630347777` on `main`, `12/12` sections matched). Re-run `gh workflow run free-encrypted-db-backup.yml --repo 0sarvagya9-pixel/naksharix --ref main` if >24h elapses before cutover.
-2. With authorized read-only production `DATABASE_URL`, record baseline schema & row counts (`npm run qa:prod-db-readonly`).
-3. With authorized Neon production write `DATABASE_URL`, execute the fail-closed 16-migration script (never `prisma migrate reset` or `prisma db push --accept-data-loss`):
-   `CONFIRM_PRODUCTION_ADDITIVE_MIGRATION=YES_APPLY_16_MIGRATIONS bash scripts/ops/apply-stage12-additive-migrations.sh`
-4. Fast-forward promote `development/seo-completion-20261204` into `complete-production-polish` (`git push origin development/seo-completion-20261204:complete-production-polish` — verified `0` ahead / fast-forward clean).
-5. Trigger `.github/workflows/production-acceptance.yml` on `complete-production-polish` (`gh workflow run production-acceptance.yml --repo 0sarvagya9-pixel/naksharix --ref complete-production-polish`) and confirm `https://www.naksharix.com/api/release`, `/api/health`, `/api/ops/readiness`, `/api/ai/status`, `/privacy` -> `/privacy-policy`, `/robots.txt`, and `/sitemap.xml`.
-6. Rollback path: revert `complete-production-polish` / Vercel production alias to `a65288a3a2763817d0aefa68420bae39742b6c05` (all 16 migrations are additive and backward-compatible with `a65288a3`).
+2. Dry-run verified (`PASS_ADDITIVE_MIGRATION_DRY_RUN`, `16/16` SHA-256 digests). Once `PRODUCTION_DATABASE_URL` and `PRODUCTION_DIRECT_URL` are stored in the GitHub `Production` environment, run the one-click workflow:
+   `gh workflow run gate1-production-cutover-migrations.yml --repo 0sarvagya9-pixel/naksharix --ref development/seo-completion-20261204 -f confirm_apply=YES_APPLY_16_MIGRATIONS`
+   (Or run locally: `CONFIRM_PRODUCTION_ADDITIVE_MIGRATION=YES_APPLY_16_MIGRATIONS bash scripts/ops/apply-stage12-additive-migrations.sh`.)
+3. Fast-forward promote `development/seo-completion-20261204` into `complete-production-polish` (`git push origin development/seo-completion-20261204:complete-production-polish` — verified `0` ahead / fast-forward clean).
+4. Trigger `.github/workflows/production-acceptance.yml` on `complete-production-polish` (`gh workflow run production-acceptance.yml --repo 0sarvagya9-pixel/naksharix --ref complete-production-polish`) and confirm `https://www.naksharix.com/api/release`, `/api/health`, `/api/ops/readiness`, `/api/ai/status`, `/privacy` -> `/privacy-policy`, `/robots.txt`, and `/sitemap.xml`.
+5. Rollback path: revert `complete-production-polish` / Vercel production alias to `a65288a3a2763817d0aefa68420bae39742b6c05` (all 16 migrations are additive and backward-compatible with `a65288a3`).
 
 ---
 

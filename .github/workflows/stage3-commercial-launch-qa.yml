@@ -98,6 +98,7 @@ jobs:
       B2B_BILLING_DRAFTS_ENABLED: "false"
       B2B_WHITE_LABEL_ENABLED: "false"
       STAGE3_A11Y_EVIDENCE_PATH: artifacts/stage3-network-device-a11y-receipt.json
+      VISUAL_01_EVIDENCE_DIR: artifacts/visual-01-evidence
     steps:
       - uses: actions/checkout@v4
         with:
@@ -138,10 +139,13 @@ jobs:
             sleep 1
           done
           node scripts/qa-stage3-network-device-a11y.mjs
+          node scripts/qa-visual-01-experience.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: stage3-network-device-a11y-evidence-${{ github.sha }}
-          path: artifacts/stage3-network-device-a11y-receipt.json
+          path: |
+            artifacts/stage3-network-device-a11y-receipt.json
+            artifacts/visual-01-evidence
           retention-days: 14
           if-no-files-found: error

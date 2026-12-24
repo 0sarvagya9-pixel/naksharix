@@ -6,6 +6,7 @@ import { getShopCatalogue } from "@/lib/shop/catalogue-store";
 import { getPujaRequestState, type PujaRequestState } from "@/lib/puja/request-readiness";
 import { seo } from "@/lib/seo";
 import { KumbhHomePromotion } from "@/components/puja/kumbh-event-promotion";
+import { InteractiveZodiacOrrery } from "@/components/visual/interactive-zodiac-orrery";
 
 export const metadata: Metadata = seo({
   title: "Free Kundli, Horoscope & Vedic Astrology Tools",
@@ -52,6 +53,7 @@ async function HomeMarketplace({ availability, prices }: {
       <div className="nx-approved-retained">
         <EditorialHome featuredShopPrices={featuredShopPrices} pujaEnabled={puja.enabled} availablePujaIds={availablePujaIds} />
       </div>
+      <InteractiveZodiacOrrery />
     </>
   );
 }

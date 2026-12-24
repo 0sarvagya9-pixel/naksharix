@@ -14,10 +14,26 @@
   animation-direction: reverse;
 }
 
+.outer {
+  animation-duration: 18s;
+}
+
+.halo {
+  animation: haloPulse 3.6s ease-in-out infinite;
+}
+
 @keyframes orbit {
   to { transform: rotate(360deg); }
 }
 
+@keyframes haloPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.96); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .orbit { animation: none; }
+  .orbit,
+  .halo {
+    animation: none;
+  }
 }

@@ -12,6 +12,7 @@ import "@/app/approved-gallery-theme.css";
 import "@/app/approved-gallery-inner.css";
 import "@/app/site-notifications.css";
 import "@/app/royal-zodiac-horoscope.css";
+import "@/app/cosmic-visual-experience.css";
 import { env, validateProductionEnv } from "@/lib/env";
 import { MainNav } from "@/components/main-nav";
 import { Footer } from "@/components/footer";
@@ -71,6 +72,7 @@ export const viewport: Viewport = {
 };
 
 import { AppBackgroundScene } from "@/components/background/app-background-scene";
+import { CosmicExperienceEnhancer } from "@/components/visual/cosmic-experience-enhancer";
 import { PremiumGlassShell } from "@/components/layout/premium-glass-shell";
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -110,6 +112,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#main-content" className="sr-only fixed left-4 top-4 z-[9999] rounded-lg bg-white px-4 py-3 font-semibold text-[#72273a] shadow-lg focus:not-sr-only focus:outline focus:outline-2 focus:outline-offset-2">Skip to main content</a>
         <LanguageProvider initialLocale={initialLocale} routeLocale={routeLocale} documentLanguage={documentLanguage} recommendation={recommendation} mayBeSignedIn={mayBeSignedIn} previewEnabled={previewEnabled&&!routeLanguage} previewCodes={previewEnabled&&!routeLanguage?corePreviewCodes():[]} preview={previewForClient} previewManualPreference={previewManualPreference} previewDictionary={buildPreviewUiDictionary(preview,previewEnabled&&!routeLanguage)} previewRequiredMessage={previewRequiredMessage} publicCopyPacks={selectPublicCopyPacks(preview,previewEnabled&&!routeLanguage)}>
           <AppBackgroundScene />
+          <CosmicExperienceEnhancer />
           <PremiumGlassShell>
             <MainNav />
             <main id="main-content" tabIndex={-1} className="flex-grow">
