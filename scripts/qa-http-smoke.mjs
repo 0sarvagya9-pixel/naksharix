@@ -60,6 +60,7 @@ const redirects = [
   ["/talk-to-kundli", "/ai-astrologer"],
   ["/chatbot", "/ai-astrologer"],
   ["/terms", "/terms-and-conditions"],
+  ["/privacy", "/privacy-policy"],
   ["/match-making", "/matchmaking"],
   ["/auth/login", "/login"],
   ["/auth/signup", "/signup"]

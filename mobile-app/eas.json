@@ -34,7 +34,7 @@
       },
       "env": {
         "EXPO_PUBLIC_API_URL": "https://www.naksharix.com",
-        "EXPO_PUBLIC_PRIVACY_POLICY_URL": "https://www.naksharix.com/privacy"
+        "EXPO_PUBLIC_PRIVACY_POLICY_URL": "https://www.naksharix.com/privacy-policy"
       }
     }
   },

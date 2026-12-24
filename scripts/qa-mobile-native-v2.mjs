@@ -50,6 +50,8 @@ const workflow=read(".github/workflows/android-native-build.yml");
 const config=JSON.parse(read("mobile-app/app.json"));
 assert.equal(config.expo.android.versionCode,8);
 assert.equal(config.expo.version,"1.2.0");
+assert.equal(config.expo.extra.privacyPolicyUrl,"https://www.naksharix.com/privacy-policy");
+assert.ok(env.includes('privacyPolicyUrl:"https://www.naksharix.com/privacy-policy"'),"Mobile env privacyPolicyUrl must target canonical /privacy-policy");
 assert.ok(!config.expo.android.permissions.includes("POST_NOTIFICATIONS"),"No unused notification permission");
 assert.ok(workflow.includes("assembleRelease") &&
   workflow.includes("npx expo prebuild --platform android --clean --no-install") &&
