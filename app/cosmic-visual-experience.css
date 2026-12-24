@@ -6,12 +6,10 @@
 
 @keyframes nx-page-enter {
   from {
-    opacity: 0.92;
-    transform: translate3d(0, 6px, 0);
+    opacity: 0.9;
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -64,20 +62,9 @@
   }
 }
 
-@keyframes nx-dialog-in {
-  from {
-    opacity: 0.85;
-    transform: translate3d(0, 6px, 0) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-/* Smooth page transitions */
+/* Smooth page transitions (opacity-only so fixed children and bounding boxes never shift) */
 main#main-content {
-  animation: nx-page-enter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: nx-page-enter 0.32s ease-out;
 }
 
 /* GPU-composited reading/navigation progress bar */
@@ -181,10 +168,7 @@ main#main-content {
   animation: nx-halo-pulse 7s ease-in-out infinite;
 }
 
-/* Subtle modal & dialog entrance */
-[role="dialog"] {
-  animation: nx-dialog-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+/* Subtle modal & dialog entrance intentionally omits translate/scale to preserve inset-0 geometry */
 
 /* Progressive below-the-fold scroll reveal (full opacity preserves WCAG AA text contrast) */
 .nx-reveal-pending {
@@ -286,7 +270,6 @@ main#main-content {
   .nx-orbit-spin-med,
   .nx-orbit-spin-fast,
   .nx-a-hero-art::after,
-  [role="dialog"],
   .nx-shimmer-track {
     animation: none !important;
   }
