@@ -2,7 +2,7 @@ import { fail, handleApiError, ok } from "@/lib/api";
 import { getCurrentUser } from "@/lib/auth/jwt";
 import { prisma } from "@/lib/db";
 
-import { countLiveReportOrders } from "@/lib/analytics/report-sales";
+import { countLiveReportOrders, summarizeReportSalesGoal } from "@/lib/analytics/report-sales";
 
 export async function GET() {
   try {
@@ -33,7 +33,8 @@ export async function GET() {
         invoice: { select: { number: true } },
       },
     });
-    return ok({ paid: summary("PAID"), pending: summary("PENDING"), summaryCurrency: "INR", invoices, subscriptions, reports, reportSales, amountsByCurrency, recent });
+    const reportSalesGoal = summarizeReportSalesGoal(reportSales);
+    return ok({ paid: summary("PAID"), pending: summary("PENDING"), summaryCurrency: "INR", invoices, subscriptions, reports, reportSales, reportSalesGoal, amountsByCurrency, recent });
   } catch (error) {
     return handleApiError(error);
   }

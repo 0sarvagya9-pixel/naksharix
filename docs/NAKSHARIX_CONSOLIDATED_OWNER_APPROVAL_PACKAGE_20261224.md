@@ -7,7 +7,7 @@ This document consolidates every genuine owner approval and external operational
 ## Gate 1 — Production Code Cutover & Additive PostgreSQL 17 Migration
 
 - **Current Live Production**: Branch `complete-production-polish` at `a65288a3a2763817d0aefa68420bae39742b6c05` (`https://www.naksharix.com`).
-- **Target Development Base**: Branch `development/seo-completion-20261204` (verified engineering receipt `PASS_EXACT_COMBINED_ENGINEERING`, zero dependency vulnerabilities, upgraded with `/privacy` -> `/privacy-policy` redirect and PG17 16-migration upgrade rehearsal).
+- **Target Development Base**: Branch `development/seo-completion-20261204` (`7fda192a190981256d55760c1bdd7f565c76bd37` + Stage 3 `S3-00`..`S3-09` closure branch `work/stage3-commercial-launch-20261224`, verified engineering receipt `PASS_EXACT_COMBINED_ENGINEERING`, zero dependency vulnerabilities, `/privacy` -> `/privacy-policy` redirect, PG17 16-migration upgrade rehearsal `PASS_STAGE12_PRODUCTION_UPGRADE_REHEARSAL`).
 - **Schema Delta**: `User.preferredUiLocale`, `DigitalPackageOrder.documentLocale`, `AstrologerProfile.credentialDocument`, `PujaPartner.credentialDocument`, and 6 additive models (`PublicSearchSource`, `PublicSearchApplicationRun`, `PublicSearchPlacement`, `PublicSearchDocument`, `PreviewAnswerAlias`, `ProviderCredentialDocument`).
 
 ### Exact Ordered Additive Migrations (16 Directories)
@@ -61,6 +61,6 @@ This document consolidates every genuine owner approval and external operational
 
 ---
 
-## Gate 5 — Stage 3 Authority & External Monetization/Infrastructure (`S3-SPEC`, `S3-WL-TLS`, `P3-ADS`)
-- Confirm whether any off-repository Stage 3 specification exists beyond `S3-02` (live capture-to-inbox/settlement/refund/fulfilment), `S3-WL-TLS` (R31 white-label custom domain hosting + TLS), and `P3-ADS` (AdSense `Ready` site approval, Google-certified EEA/UK/CH IAB-TCF CMP, numeric ad unit IDs).
-- Verify official Google Search Console property access and post-deployment indexing (`#171`, `#65`, `#10`).
+## Gate 5 — Stage 3 Authority, Monetization & Commercial Growth (`S3-00`..`S3-09`, `S3-WL-TLS`, `P3-ADS`)
+- The owner explicitly supplied `S3-00`..`S3-09` as the working Stage 3 execution baseline; engineering verification (`qa-stage3-release-candidate.mjs`, `qa-stage3-sales-goal.mjs`, `qa-p0-commercial-sensitivity.mjs`, `qa-stage3-15-reports-determinism.mjs`, `qa-stage3-network-device-a11y.mjs`, `.github/workflows/stage3-commercial-launch-qa.yml`) and the `10,000` genuine paid report sales goal tracker are implemented on the development candidate.
+- External third-party & market-dependent approvals remain gated until genuinely achieved: Google AdSense `Ready` site approval + Google-certified EEA/UK/CH IAB-TCF CMP + numeric ad-unit IDs (`P3-ADS`), Vercel/DNS custom-domain attachment + TLS certificates for verified R31 white-label hosts (`S3-WL-TLS`), official Google Search Console property verification post-cutover (`#171`, `#65`, `#10`), and real market accumulation of `10,000` captured non-refunded digital report sales (`S3-08`).

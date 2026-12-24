@@ -16,6 +16,7 @@ type RevenueData = {
   invoices: number;
   subscriptions: number;
   reportSales: { captured: number; review: number };
+  reportSalesGoal?: { captured: number; review: number; target: number; remaining: number; progressPercent: number; targetMet: boolean };
   amountsByCurrency: Array<{ status: string; currency: string; _sum: { amount: string | null } }>;
   recent: Array<{ id: string; amount: string; currency: string; status: string; purpose: string; user: { email: string; name: string }; invoice?: { number: string } | null }>;
 };
@@ -46,6 +47,14 @@ export default function AdminRevenuePage() {
     const amounts = data.amountsByCurrency.filter(row => row.status === status);
     return amounts.map(row => financeAmount(row._sum.amount, row.currency, locale)).join(" · ") || numbers.format(0);
   };
+  const goal = data ? (data.reportSalesGoal ?? {
+    captured: data.reportSales.captured,
+    review: data.reportSales.review,
+    target: 10000,
+    remaining: Math.max(0, 10000 - data.reportSales.captured),
+    progressPercent: Math.min(100, Number(((data.reportSales.captured / 10000) * 100).toFixed(2))),
+    targetMet: data.reportSales.captured >= 10000,
+  }) : null;
   const cards = [
     { label: copy.paid, value: amountLabel("PAID"), icon: TrendingUp },
     { label: copy.pendingPayments, value: amountLabel("PENDING"), icon: Wallet },
@@ -69,6 +78,29 @@ export default function AdminRevenuePage() {
           </Card>
         ))}
       </div>
+      {goal && (
+        <Card className="mt-6 border-[#D4AF37]/30 bg-[#061D3C]/80">
+          <CardHeader><CardTitle className="font-cinzel text-xl">{copy.salesGoalTitle}</CardTitle></CardHeader>
+          <CardContent className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
+              <span>{copy.salesGoalTarget}: <strong className="tabular-nums">{numbers.format(goal.captured)} / {numbers.format(goal.target)}</strong></span>
+              <span>{copy.salesGoalRemaining}: <strong className="tabular-nums">{numbers.format(goal.remaining)}</strong></span>
+              <span>{copy.salesGoalProgress}: <strong className="tabular-nums">{goal.progressPercent}%</strong></span>
+            </div>
+            <div
+              role="progressbar"
+              aria-label={copy.salesGoalTitle}
+              aria-valuemin={0}
+              aria-valuemax={goal.target}
+              aria-valuenow={Math.min(goal.captured, goal.target)}
+              className="h-3 w-full overflow-hidden rounded-full bg-[#02112C]"
+            >
+              <div className="h-full bg-[#FFD700] transition-all" style={{ width: `${goal.progressPercent}%` }} />
+            </div>
+            <p className="text-sm naksh-muted-text">{goal.targetMet ? copy.salesGoalStatusMet : copy.salesGoalStatusOpen}</p>
+          </CardContent>
+        </Card>
+      )}
       {loadFailed && <p role="alert">{messages.unavailable} <button type="button" className="underline" onClick={() => { setLoadFailed(false); setAttempt(current => current + 1); }}>{messages.refresh}</button></p>}
       {data && <p className="mt-4 text-sm naksh-muted-text">{copy.exclusions} {copy.reconcile}: {numbers.format(data.reportSales.review)}</p>}
       <Card className="mt-6 border-[#D4AF37]/20 bg-[#061D3C]/80">
