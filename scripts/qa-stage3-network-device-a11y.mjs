@@ -50,6 +50,7 @@ const receipt = {
   slow3gRoutes: [],
   offlineRecovery: null,
   keyboardLandmarks: [],
+  failures: [],
 };
 
 const browser = await chromium.launch({ headless: true });
@@ -68,28 +69,53 @@ try {
       page.on("pageerror", (err) => pageErrors.push(err.message));
       try {
         const res = await page.goto(absolute(route), { waitUntil: "domcontentloaded", timeout: 60000 });
-        assert.ok(res && res.status() < 400, `Unexpected HTTP ${res?.status()} on ${route}`);
+        const status = res?.status() ?? 0;
+        assert.ok(status > 0 && status < 400, `Unexpected HTTP ${status} on ${route}`);
         await page.locator("h1").first().waitFor({ state: "visible", timeout: 20000 });
         const overflow = await page.evaluate(() => ({
           innerWidth: window.innerWidth,
           scrollWidth: document.documentElement.scrollWidth,
         }));
-        assert.ok(
-          overflow.scrollWidth <= overflow.innerWidth + 2,
-          `Horizontal overflow on 360px mobile ${route}: scrollWidth=${overflow.scrollWidth} > innerWidth=${overflow.innerWidth}`
-        );
-        await checkInteractiveAndFormLabels(page, route);
+        const routeFailures = [];
+        if (overflow.scrollWidth > overflow.innerWidth + 2) {
+          routeFailures.push({ check: "overflow", scrollWidth: overflow.scrollWidth, innerWidth: overflow.innerWidth });
+        }
+        try {
+          await checkInteractiveAndFormLabels(page, route);
+        } catch (err) {
+          routeFailures.push({ check: "labels", error: err instanceof Error ? err.message : String(err) });
+        }
         const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
         const serious = axe.violations
           .filter((v) => v.impact === "critical" || v.impact === "serious")
           .map((v) => ({ id: v.id, impact: v.impact, targets: v.nodes.map((n) => n.target.join(" ")) }));
-        assert.deepEqual(serious, [], `Serious/critical WCAG violations on ${route}: ${JSON.stringify(serious)}`);
-        assert.deepEqual(pageErrors, [], `Page errors on ${route}: ${pageErrors.join("; ")}`);
-        receipt.narrowMobileRoutes.push({ route, status: res.status(), scrollWidth: overflow.scrollWidth, wcagSeriousCount: 0 });
+        if (serious.length > 0) {
+          routeFailures.push({ check: "wcag", serious });
+        }
+        if (pageErrors.length > 0) {
+          routeFailures.push({ check: "pageErrors", pageErrors });
+        }
+        receipt.narrowMobileRoutes.push({
+          route,
+          status,
+          scrollWidth: overflow.scrollWidth,
+          wcagSeriousCount: serious.length,
+          passed: routeFailures.length === 0,
+        });
+        if (routeFailures.length > 0) {
+          receipt.failures.push({ phase: "narrowMobile", route, details: routeFailures });
+        }
+      } catch (err) {
+        receipt.failures.push({ phase: "narrowMobile", route, error: err instanceof Error ? err.message : String(err) });
       } finally {
         await page.close();
       }
     }
+    assert.deepEqual(
+      receipt.failures,
+      [],
+      `Narrow mobile / WCAG 2.1 AA failures: ${JSON.stringify(receipt.failures)}`
+    );
   } finally {
     await mobileCtx.close();
   }
@@ -175,10 +201,14 @@ try {
     await slowCtx.close();
   }
 
-  receipt.status = "PASS_STAGE3_NETWORK_DEVICE_A11Y";
+  receipt.status = receipt.failures.length === 0 ? "PASS_STAGE3_NETWORK_DEVICE_A11Y" : "FAIL";
+  console.log(JSON.stringify({ status: receipt.status, mobileCount: receipt.narrowMobileRoutes.length, slow3gCount: receipt.slow3gRoutes.length }));
+} catch (err) {
+  receipt.status = "FAIL";
+  receipt.fatalError = err instanceof Error ? err.message : String(err);
+  throw err;
+} finally {
   await mkdir(path.dirname(outFile), { recursive: true });
   await writeFile(outFile, JSON.stringify(receipt, null, 2) + "\n");
-  console.log(JSON.stringify({ status: receipt.status, mobileCount: receipt.narrowMobileRoutes.length, slow3gCount: receipt.slow3gRoutes.length }));
-} finally {
   await browser.close();
 }
