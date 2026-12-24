@@ -38,7 +38,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD:lib/astrology/panchang-presets.ts)" = 60d257246b8ea2348ec9069dd933b9562426284e
           test "$(git rev-parse HEAD:lib/astrology/premium-engine/panchang.ts)" = 30bba06fa0ebe3c64a34d4ee7efda0b679dc4c72
-          test "$(git rev-parse HEAD:app/panchang/page.tsx)" = aa907fde455450225317670bf54c7fda65171ce0
+          test "$(git rev-parse HEAD:app/panchang/page.tsx)" = bbf6183da4053f786e307cb7e86528ffcb28cad1
           test "$(git rev-parse HEAD:app/search/page.tsx)" = 29b6f82bcfd0394e206f612512e0356e203beb1f
           node scripts/qa-dated-panchang-search.mjs "$CITY"
           node scripts/qa-dated-panchang-extension.mjs "$CITY"
