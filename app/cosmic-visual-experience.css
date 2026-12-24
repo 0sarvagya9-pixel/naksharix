@@ -170,6 +170,11 @@ main#main-content {
 
 /* Subtle modal & dialog entrance intentionally omits translate/scale to preserve inset-0 geometry */
 
+/* Prevent hover translate oscillation when Close button opens directly under the menu opener cursor */
+dialog button[aria-label="Close navigation menu"]:hover {
+  transform: none;
+}
+
 /* Progressive below-the-fold scroll reveal (full opacity preserves WCAG AA text contrast) */
 .nx-reveal-pending {
   opacity: 1;
