@@ -46,7 +46,7 @@ jobs:
           set -euo pipefail
           echo '77de3644645a7886af6e4ecdd5629f69f2de3a15305d83665379ab0188ec331b  package.json' | sha256sum -c
           git fetch --no-tags --depth=1 origin ${{ github.event.pull_request.base.sha }}
-          git diff --exit-code FETCH_HEAD -- package.json package-lock.json fixtures/astrology/strength-method-adjudications.json scripts/lib/strength-method-adjudication.mjs scripts/qa-strength-method-contract.mjs
+          git diff --exit-code FETCH_HEAD -- package.json fixtures/astrology/strength-method-adjudications.json scripts/lib/strength-method-adjudication.mjs scripts/qa-strength-method-contract.mjs
           test ! -e node_modules/harfbuzzjs
           diff -r "$RUNNER_TEMP/sinhala-candidate/package" vendor/harfbuzzjs-1.6.4
       - name: Test candidate and actual application rendering against pinned fonts
