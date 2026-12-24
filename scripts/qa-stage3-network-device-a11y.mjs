@@ -156,12 +156,6 @@ try {
       const initial = await offlinePage.goto(absolute("/"), { waitUntil: "domcontentloaded", timeout: 60000 });
       assert.ok(initial && initial.status() < 400);
       await slowCtx.setOffline(true);
-      let offlineThrown = false;
-      try {
-        await offlinePage.goto(absolute("/reports"), { waitUntil: "domcontentloaded", timeout: 10000 });
-      } catch {
-        offlineThrown = true;
-      }
       const offlineFetchFailed = await offlinePage.evaluate(async () => {
         try {
           await fetch("/api/health", { cache: "no-store" });
@@ -170,7 +164,13 @@ try {
           return true;
         }
       });
-      assert.ok(offlineThrown || offlineFetchFailed, "Offline transition did not block network requests");
+      let offlineThrown = false;
+      try {
+        await offlinePage.goto(absolute("/reports"), { waitUntil: "domcontentloaded", timeout: 10000 });
+      } catch {
+        offlineThrown = true;
+      }
+      assert.ok(offlineThrown && offlineFetchFailed, "Offline transition did not block network requests");
       await slowCtx.setOffline(false);
       const recovered = await offlinePage.goto(absolute("/reports"), { waitUntil: "domcontentloaded", timeout: 60000 });
       assert.ok(recovered && recovered.status() < 400, "Failed to recover after network reconnect");
