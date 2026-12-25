@@ -141,8 +141,7 @@
 .nx-ed-cosmos-split { background: #f0e4d7; }
 .nx-ed-cosmos-inner { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); min-height: 580px; align-items: stretch; }
 .nx-ed-cosmos-photo { position: relative; margin-left: 0; min-height: 510px; overflow: hidden; background: radial-gradient(circle,#f9dfb6,#e3b776); }
-/* Fill the editorial artwork panel: contain letterboxed the portrait image and exposed broad gold bands. */
-.nx-ed-cosmos-photo img { object-fit: cover; object-position: center 43%; transition: transform .8s ease; }
+.nx-ed-cosmos-photo img { object-fit: contain; object-position: center; transition: transform .8s; }
 .nx-ed-cosmos-photo:hover img { transform: scale(1.035); }
 .nx-ed-cosmos-photo-label { position: absolute; bottom: 2rem; left: max(2rem, calc((100vw - 1340px) / 2)); display: flex; align-items: center; gap: .6rem; color: #fff; font-size: .8rem; background: rgba(23,21,28,.55); border-radius: 4px; padding: .9rem 1.1rem; backdrop-filter: blur(8px); }
 .nx-ed-cosmos-copy { display: flex; flex-direction: column; justify-content: center; padding: 4.5rem clamp(2rem,5vw,5.5rem); }
