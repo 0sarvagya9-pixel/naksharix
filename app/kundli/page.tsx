@@ -1,6 +1,7 @@
 import { requestPublicCopy } from "@/lib/localization/request-public-copy";
 import { EditorialServiceBanner } from "@/components/home/editorial-service-banner";
 import { KundliForm } from "@/components/kundli-form";
+import { KundliChartPreview } from "@/components/kundli/kundli-chart-preview";
 import { RelevantReportDiscovery } from "@/components/relevant-report-discovery";
 import { Section } from "@/components/section";
 import Link from "next/link";
@@ -25,24 +26,10 @@ export default async function KundliPage() {
         <p className="nx-gallery-kundli-help sr-only">{tx("New to Lagna, Rashi, Nakshatra or Dasha?")} <Link href="/learn/kundli-explained" className="underline underline-offset-4">{tx("Read the free Kundli explanation")}</Link> {tx("before interpreting a chart.")}</p>
         <div className="nx-gallery-kundli-grid mt-8">
           <div className="nx-gallery-kundli-form"><KundliForm /></div>
-          <aside className="nx-gallery-kundli-preview" aria-label={tx("Traditional chart preview before calculation")}>
-            <p className="nx-gallery-kundli-eyebrow">{tx("Traditional chart preview")}</p>
-            <h2>{tx("Your Kundli, at a glance")}</h2>
-            <div className="nx-gallery-chart-placeholder">
-              <svg viewBox="0 0 320 320" role="img" aria-label={tx("Decorative diamond-grid Vedic chart placeholder, not a calculated result")}>
-                <rect x="12" y="12" width="296" height="296" rx="3" fill="#fffbf2" stroke="#bd9754" strokeWidth="2" />
-                <path d="M160 12 L308 160 L160 308 L12 160 Z M12 12 L308 308 M308 12 L12 308"
-                  fill="none" stroke="#b88a58" strokeWidth="1.7" />
-                <text x="160" y="174" textAnchor="middle" fill="#be9b59" fontSize="29" fontWeight="700">ॐ</text>
-              </svg>
-              <p>{tx("Birth chart appears after you submit your actual details")}</p>
-            </div>
-            <div className="nx-gallery-kundli-mini">
-              <div><strong>↗</strong><small>{tx("Ascendant")}</small></div>
-              <div><strong>☼</strong><small>{tx("Planets")}</small></div>
-              <div><strong>▧</strong><small>{tx("Houses")}</small></div>
-            </div>
-          </aside>
+          <KundliChartPreview
+            eyebrow={tx("Traditional North Indian template")}
+            title={tx("Your Kundli, at a glance")}
+          />
         </div>
       </Section>
       <RelevantReportDiscovery topic="kundli" />

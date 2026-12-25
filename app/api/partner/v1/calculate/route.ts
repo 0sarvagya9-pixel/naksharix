@@ -1,3 +1,4 @@
+import { calculationContractHeaders } from "@/lib/astrology/calculation-contract";
 import {fail,ok,handleApiError} from "@/lib/api";
 import {businessEnabled,businessPdfEnabled,businessSchemaReady,claimBusinessCalculation,finishBusinessCalculation} from "@/lib/business-integrations/ledger";
 import {businessCalculationSchema} from "@/lib/business-integrations/input";
@@ -28,7 +29,7 @@ export async function POST(request:Request){
  }
  const result=await calculateBusinessResult(parsed.data,claim.brandName);
  if(!await finishBusinessCalculation(claim.tenantId,claim.requestId,true))return fail("Contract or key changed during calculation.",409);
- const response=ok({requestId:claim.requestId,usageUnits:claim.units,brand:{name:claim.brandName,poweredBy:"Naksharix"},result},{headers:{"X-Robots-Tag":"noindex, nofollow"}});
+ const response=ok({requestId:claim.requestId,usageUnits:claim.units,brand:{name:claim.brandName,poweredBy:"Naksharix"},result},{headers:{"X-Robots-Tag":"noindex, nofollow",...calculationContractHeaders(result)}});
  // Shared ok() sets no-store; explicitly retain the narrower private directive.
  response.headers.set("Cache-Control","private, no-store");
  return response;

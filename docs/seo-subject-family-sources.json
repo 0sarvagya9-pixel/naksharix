@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "reviewDate": "2026-12-04",
+  "scope": "Source-backed editorial subject families. No private queries, new keyword candidates, translation approvals, publication targets or service activation.",
+  "admission": {
+    "relationship": "subject-family",
+    "keywordGeneration": false,
+    "nativeApproval": false,
+    "usagePromotion": false,
+    "runtimePublication": false
+  },
+  "sources": [
+    {
+      "id": "ntkma-kumbh-umbrella",
+      "url": "https://simhasthamahakumbh.maharashtra.gov.in/what-is-the-kumbh-mela",
+      "publisher": "Nashik Trimbakeshwar Kumbh Mela Authority, Government of Maharashtra",
+      "title": "What is the Simhastha Kumbh Mela",
+      "observed": "2026-12-04",
+      "section": "Meaning of the word; Where, after how many years, on which river?",
+      "excerpt": "Kumbh is the all-encompassing name",
+      "summary": "The authority distinguishes the general Kumbh tradition from the local Simhastha designation and identifies four host locations. This supports a festival-family identity without selecting a particular location, year or future date."
+    },
+    {
+      "id": "ttd-vishnu-archanam",
+      "url": "https://news.tirumala.org/spectacular-vishnu-archanam-at-vasantha-mandapam-_-%E0%B0%B5%E0%B0%B8%E0%B0%82%E0%B0%A4-%E0%B0%AE%E0%B0%82%E0%B0%A1%E0%B0%AA%E0%B0%82%E0%B0%B2%E0%B1%8B-%E0%B0%86%E0%B0%97%E0%B0%AE%E0%B1%8B%E0%B0%95/",
+      "publisher": "Tirumala Tirupati Devasthanams",
+      "title": "Spectacular Vishnu Archanam at Vasantha Mandapam",
+      "observed": "2026-12-04",
+      "sourceDate": "2021-07-20",
+      "excerpt": "Vishnu Archanam was performed",
+      "summary": "TTD records Vishnu worship on an Ekadashi occasion, including Tulasi offerings and recitation. It establishes the subject of Vishnu worship; it does not establish any Naksharix online service, availability, booking or ritual outcome."
+    },
+    {
+      "id": "sringeri-shanti-contexts",
+      "url": "https://www.sringeri.net/events/shanti-homams-22nd-nov-sringeri-shankar-math-pune",
+      "publisher": "Dakshinamnaya Sri Sharada Peetham, Sringeri",
+      "title": "Shanti Homams on 22nd Nov at Sringeri Shankar Math Pune",
+      "observed": "2026-12-04",
+      "sourceDate": "2014-11-22",
+      "excerpt": "Ganapathi, Navagraha, Nakshatra, Amruta-Mrutyunjaya and Shri Rudra",
+      "summary": "The institution records several named Shanti homa contexts. These are evidence for an editorial family of Shanti rites; they do not make every context equivalent or establish an at-home service."
+    },
+    {
+      "id": "sringeri-planetary-shanti",
+      "url": "https://www.sringeri.net/events/shri-ganapathi-navagraha-shaneeshwar-shanti-homam-performed-sringeri-shankar-math-pune",
+      "publisher": "Dakshinamnaya Sri Sharada Peetham, Sringeri",
+      "title": "Shri Ganapathi Navagraha Shaneeshwar Shanti Homam performed at Sringeri Shankar Math Pune",
+      "observed": "2026-12-04",
+      "sourceDate": "2014-03-03",
+      "excerpt": "",
+      "summary": "The institution records a named observance involving Navagraha and Shaneeshwar. With the existing separately named planetary rites, this supports a subject family without interpreting a generic graha request as a request for all nine."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "festival-family:kumbh-mela",
+      "kind": "festival-family",
+      "label": "Kumbh Mela tradition",
+      "parent": null,
+      "sourceIds": [
+        "ntkma-kumbh-umbrella"
+      ],
+      "definition": "The recurring Kumbh pilgrimage tradition considered across its host locations, without selecting a locality, edition or date.",
+      "relationScope": "Broad subject identity only. A requested next date, a specific year, or a Maha Kumbh edition requires its own disambiguation and current official schedule.",
+      "classificationBasis": "The primary authority explicitly distinguishes an umbrella Kumbh name from its local Simhastha designation.",
+      "relatedExistingIds": [
+        "page:kumbh-mela-2027"
+      ],
+      "notEquivalentTo": [
+        "page:kumbh-mela-2027"
+      ]
+    },
+    {
+      "id": "ritual-family:vishnu-worship",
+      "kind": "ritual-family",
+      "label": "Vishnu worship",
+      "parent": null,
+      "sourceIds": [
+        "ttd-vishnu-archanam"
+      ],
+      "definition": "Puja and devotional observances directed to Vishnu, without choosing a named rite, date, venue or delivery method.",
+      "relationScope": "Editorial subject grouping; no equivalence between Sahasranama and Ekadashi rites, no online-service or booking claim.",
+      "classificationBasis": "The primary institution describes Vishnu worship; the existing catalogue separately names Sahasranama and Ekadashi observances.",
+      "relatedExistingIds": [
+        "puja:vishnu-sahasranama-puja",
+        "puja:ekadashi-vishnu-puja"
+      ],
+      "notEquivalentTo": [
+        "puja:vishnu-sahasranama-puja",
+        "puja:ekadashi-vishnu-puja"
+      ]
+    },
+    {
+      "id": "ritual-family:shanti",
+      "kind": "ritual-family",
+      "label": "Shanti ritual contexts",
+      "parent": null,
+      "sourceIds": [
+        "sringeri-shanti-contexts"
+      ],
+      "definition": "An editorial subject family for separately named Shanti rites. The ritual context remains unspecified until a particular observance is identified.",
+      "relationScope": "Subject association only; no claim that Navagraha, Vastu, Nakshatra or other Shanti rites are interchangeable, and no venue or service fulfilment.",
+      "classificationBasis": "A first-party institutional record distinguishes several named Shanti contexts. The existing source catalogue likewise retains distinct rites.",
+      "relatedExistingIds": [
+        "puja:navagraha-shanti-puja",
+        "puja:vastu-shanti-puja"
+      ],
+      "notEquivalentTo": [
+        "puja:navagraha-shanti-puja",
+        "puja:vastu-shanti-puja"
+      ]
+    },
+    {
+      "id": "ritual-family:graha-shanti",
+      "kind": "ritual-family",
+      "label": "Graha Shanti ritual contexts",
+      "parent": "ritual-family:shanti",
+      "sourceIds": [
+        "sringeri-planetary-shanti",
+        "sringeri-shanti-contexts"
+      ],
+      "definition": "An editorial subject family for planetary Shanti observances, retaining the distinction between an individual graha and Navagraha rites.",
+      "relationScope": "The unspecified graha set is preserved. This grouping does not select all nine grahas, prescribe a rite, qualify a translation or establish a service.",
+      "classificationBasis": "The institutional record names planetary Shanti observances; the existing catalogue provides distinct individual-graha and Navagraha identities.",
+      "relatedExistingIds": [
+        "puja:navagraha-shanti-puja",
+        "puja:surya-graha-shanti-puja",
+        "puja:chandra-graha-shanti-puja",
+        "puja:shani-graha-shanti-puja"
+      ],
+      "notEquivalentTo": [
+        "puja:navagraha-shanti-puja"
+      ]
+    }
+  ]
+}

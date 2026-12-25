@@ -1,0 +1,50 @@
+{
+  "reviewedAt": "2026-12-04",
+  "scope": "Original educational additions and their public sources. No private query data, no claim of native translation approval or production deployment.",
+  "entries": [
+    {
+      "path": "/blog/kaal-sarp-dosha-rule",
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/svs/moon-essentials-orbit/",
+          "supports": "Lunar nodes are the orbit/ecliptic crossings; ascending and descending describe the direction of crossing.",
+          "doesNotSupport": "Astrological predictions, fate, dosha outcomes or remedies."
+        },
+        {
+          "url": "https://www.astrosage.com/free/kaalsarp-yog.asp",
+          "supports": "Primary astrology-provider documentation of its seven-body Rahu/Ketu pattern and degree-based criteria.",
+          "doesNotSupport": "Independent scientific verification. Outcome, illness, karma and remedy assertions on the provider page are not adopted."
+        }
+      ],
+      "implementation": [
+        "lib/astrology/strength/traditional-patterns.ts:evaluateNodalContainment",
+        "lib/astrology/core-calculations.ts:calculateKaalSarp"
+      ],
+      "interpretationLimits": "Complete unique valid positions, opposite nodes, closed half-circle and explicit on-node boundary; incomplete data is unavailable. This is geometric documentation and illustrative fixtures, not an individual assessment or ancient-text attribution."
+    },
+    {
+      "path": "/kumbh-mela-2027",
+      "sources": [
+        {
+          "url": "https://simhasthamahakumbh.maharashtra.gov.in/live-event-schedule",
+          "supports": "Main Mela period is 15 June–30 September 2027; wider Simhastha closes 24 July 2028."
+        },
+        {
+          "url": "https://simhasthamahakumbh.maharashtra.gov.in/faqs",
+          "supports": "Distinguishes the main Mela period from the wider Simhastha and directs readers to official announcements."
+        }
+      ],
+      "interpretationLimits": "Information for planning; no reservation, priest assignment, official access or live booking availability is implied."
+    },
+    {
+      "paths": [
+        "/blog/rudraksha-product-buying-checklist",
+        "/blog/how-to-book-puja-online",
+        "/blog/tarot-reflection",
+        "/blog/personalized-astrology-report-delivery-guide"
+      ],
+      "source": "Original practical educational writing extending the existing authored articles.",
+      "interpretationLimits": "No new stock, product certification, service availability, automatic correction feature, guaranteed prediction or expert review is asserted. Existing tags and eligibility gates are unchanged."
+    }
+  ]
+}

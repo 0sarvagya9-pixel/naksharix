@@ -54,7 +54,21 @@ SCRIPTS = {
     # Registry editions of Tulu and Kodava use Kannada script.
     "tcy": (0x0C80, 0x0CFF), "kfa": (0x0C80, 0x0CFF),
 }
-PROTECTED = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}|\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_.-]*\}|%[sdif]|https?://[^\s]+|\b(?:NAKSHARIX|Naksharix|Razorpay|OTP|PDF|UPI|INR|GST|UTC)\b|\d+(?:[.,]\d+)?", re.ASCII)
+# Only numeric spans use Unicode decimal digits. Keep ASCII word boundaries
+# for literal identifiers beside Indic text, and match whole URLs/templates
+# before numbers so their bytes can never be normalized by the comparator.
+# Preserve complete punctuation-separated numeric chains. Their separators may
+# mean grouping, a decimal point, or a version; do not guess or split a chain
+# into independently reorderable numbers. Numeric comparison distinguishes a
+# unary ASCII minus from a word/range hyphen using its surrounding characters.
+# Plus and mathematical minus signs may adjoin unspaced labels. Horizontal
+# space around a sign/suffix is formatting; it never changes the signed value.
+# A percent/per-mille suffix belongs to its quantity, including typographic space.
+DECIMAL_NUMBER_PATTERN = (r"(?:[+−-][ \t\u00a0\u202f]*)?"
+                          r"(?u:\d+(?:[.,]\d+)*)"
+                          r"(?:[ \t\u00a0\u202f]*(?:%(?![sdif])|[‰‱٪]))?")
+DECIMAL_NUMBER = re.compile(DECIMAL_NUMBER_PATTERN)
+PROTECTED = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}|\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_.-]*\}|%[sdif]|https?://[^\s]+|\b(?:NAKSHARIX|Naksharix|Razorpay|OTP|PDF|UPI|INR|GST|UTC)\b|" + DECIMAL_NUMBER_PATTERN, re.ASCII)
 CANONICAL = {"Puja", "Panchang"}
 ZODIAC_SOURCE = {"Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"}
 ARTIFACT_NOISE = re.compile(r"(?:\bcity\s+in\b|zodiac\s+sign\s*:|\bkgm\b|\bchina\s*\.|\b(?:QDialogButtonBox|QCharSelect|QSql|KCharSelect)\b|\bunicode block name\b|select-action|^\s*[@_](?:\s*action\b|\S))", re.I)
@@ -102,8 +116,68 @@ def write(file, data):
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(file)
 
+def hyphen_is_separator(text, start, token):
+    """Distinguish identifier/range hyphens from an ASCII unary minus.
+
+    Combining marks belong to their preceding letter, including in localized
+    identifiers. Dotted abbreviations have the same boundary as ordinary words.
+    Han labels commonly adjoin numeric values without a word-separating space;
+    preserve their signs. No literal URL/template/email reaches this helper.
+    """
+    if not token.startswith("-") or start == 0:
+        return False
+    index = start - 1
+    previous = text[index]
+    if previous in " \t\u00a0\u202f":
+        # A spaced range has spaces on both sides. A following signed list
+        # item, as in "25 -5", must retain its independent unary minus.
+        if len(token) < 2 or token[1] not in " \t\u00a0\u202f":
+            return False
+        while index >= 0 and text[index] in " \t\u00a0\u202f":
+            index -= 1
+        return index >= 0 and text[index].isdecimal()
+    if previous.isdecimal() or previous == "_":
+        return True
+    if previous == ".":
+        index -= 1
+    while index >= 0 and unicodedata.category(text[index]).startswith("M"):
+        index -= 1
+    if index < 0 or not text[index].isalpha():
+        return False
+    prefix = text[:start]
+    if prefix.endswith(("UTC", "GMT")):
+        return False
+    return not unicodedata.name(text[index], "").startswith(
+        ("CJK UNIFIED IDEOGRAPH", "CJK COMPATIBILITY IDEOGRAPH")
+    )
+
+
 def protected(text):
-    return sorted(PROTECTED.findall(text))
+    tokens = []
+    cursor = 0
+    def keep_nondecimal(span):
+        # Nl/No include Roman numerals, fractions, superscripts and circled
+        # numbers. Preserve exact characters and multiplicity; never treat them
+        # as equivalent decimal digits. Whole protected literals are excluded.
+        tokens.extend("NONDECIMAL_NUMERAL:" + char for char in span
+                      if unicodedata.category(char) in {"Nl", "No"})
+    for match in PROTECTED.finditer(text):
+        keep_nondecimal(text[cursor:match.start()])
+        token = match.group()
+        if DECIMAL_NUMBER.fullmatch(token):
+            # Compare each decimal digit's value without parsing a number:
+            # leading zeroes, separators and duplicate mentions remain exact.
+            # Mask/restore still uses the original matched bytes, not this key.
+            if hyphen_is_separator(text, match.start(), token):
+                token = token[1:].lstrip(" \t\u00a0\u202f")
+            token = re.sub(r"^([+−-])[ \t\u00a0\u202f]+", r"\1", token)
+            token = "".join(str(unicodedata.decimal(char)) if char.isdecimal() else char
+                            for char in token)
+            token = re.sub(r"[ \t\u00a0\u202f]+(?=[%‰‱٪]$)", "", token)
+        tokens.append(token)
+        cursor = match.end()
+    keep_nondecimal(text[cursor:])
+    return sorted(tokens)
 
 MASK = re.compile(r"ZQX([0-9]+)QXZ")
 PLACEHOLDER_ORIGIN = "CANONICAL_SOURCE_PLACEHOLDER"

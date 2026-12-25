@@ -131,6 +131,29 @@ try{
  const pdfMonth=await prisma.businessUsageMonth.findUniqueOrThrow({where:{tenantId_period:{tenantId:pdfTenant.id,period:usagePeriod()}}});assert.equal(pdfMonth.attemptedUnits,4);assert.equal(pdfMonth.completedUnits,4);
  const pdfCalls=await prisma.businessUsageCall.findMany({where:{tenantId:pdfTenant.id}});
  assert.equal(pdfCalls.length,2);assert.ok(!JSON.stringify(pdfCalls).includes(birth.date)&&!JSON.stringify(pdfCalls).includes(pdfResult.result.pdfBase64));
+
+ // Kill-switch and abandonment must not produce a result or charge completed units.
+ const lifecycle=await ledger.createTenant(admin.id,{...request,contractReference:"lifecycle "+run,monthlyUnitLimit:4,scopes:["chart","panchang-widget"]});assert.ok(lifecycle);
+ const lifecycleKey=await ledger.issueBusinessKey(owner.id,keySchema.parse({tenantId:lifecycle.id,label:"Lifecycle fixture",scopes:["chart","panchang-widget"]}));assert.ok(lifecycleKey?.key);
+ const lifecycleAuth="Bearer "+lifecycleKey.key,midFlightId=randomUUID();
+ assert.equal((await ledger.claimBusinessCalculation(lifecycleAuth,"chart",midFlightId)).kind,"claimed");
+ const {env}=require("@/lib/env");
+ try{
+  env.B2B_INTEGRATION_ENABLED="false";
+  assert.equal((await ledger.claimBusinessCalculation(lifecycleAuth,"chart",randomUUID())).kind,"unauthorized");
+  assert.equal(await ledger.issueBusinessKey(owner.id,keySchema.parse({tenantId:lifecycle.id,label:"Blocked",scopes:["chart"]})),null);
+  assert.equal(await ledger.createTenant(admin.id,{...request,contractReference:"blocked "+run}),null);
+  assert.equal(await ledger.finishBusinessCalculation(lifecycle.id,midFlightId,true),false);
+ }finally{env.B2B_INTEGRATION_ENABLED="true";}
+ const abandonedId=randomUUID();
+ assert.equal((await ledger.claimBusinessCalculation(lifecycleAuth,"panchang-widget",abandonedId)).kind,"claimed");
+ await prisma.businessUsageCall.update({where:{tenantId_requestId:{tenantId:lifecycle.id,requestId:abandonedId}},data:{createdAt:new Date(Date.now()-ledger.BUSINESS_RESERVATION_MAX_AGE_MS-1000)}});
+ assert.equal(await ledger.activeWidgetReservation(lifecycle.id,lifecycleKey.record.id,abandonedId),null);
+ assert.equal(await ledger.finishBusinessCalculation(lifecycle.id,abandonedId,true),false);
+ assert.equal(await ledger.finishBusinessCalculation(lifecycle.id,abandonedId,true),false);
+ const lifecycleMonth=await prisma.businessUsageMonth.findUniqueOrThrow({where:{tenantId_period:{tenantId:lifecycle.id,period:usagePeriod()}}});
+ assert.deepEqual([lifecycleMonth.attemptedUnits,lifecycleMonth.completedUnits,lifecycleMonth.failedUnits],[2,0,2]);
+ console.log("B2B_RESERVATION_RECOVERY_PASS;MIDFLIGHT_KILL_SWITCH=PASS;EXPIRED_RESULT_DENIED=PASS;ATTEMPTS_PRESERVED=PASS");
  if(process.env.PACKAGE_QA_DIR){fs.mkdirSync(process.env.PACKAGE_QA_DIR,{recursive:true});fs.writeFileSync(path.join(process.env.PACKAGE_QA_DIR,"partner-chart-reference.pdf"),bytes);}
  console.log("B2B_CHART_PDF_RUNTIME_PASS "+JSON.stringify({pages:2,documents:2,exactBrand:true,consentDenied:true,scopeEscalationDenied:true,overrideDenied:true,duplicateDenied:true,quotaDenied:true,privateResponse:true,usageUnits:4,persistedInputOrPdf:false}));
  console.log("B2B_WIDGET_RUNTIME_PASS "+JSON.stringify({signedOrigin:true,originMismatchDenied:true,expiredDenied:true,tamperDenied:true,concurrentReplayDenied:true,revokedKeyDenied:true,completedUnits:1,attemptedUnits:2,scope:"local request handlers and disposable database; external publisher integration not active"}));

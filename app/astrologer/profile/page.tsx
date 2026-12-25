@@ -8,6 +8,7 @@ import { Section } from "@/components/section";
 import { requireAstroRole } from "@/lib/auth/roles";
 import { prisma } from "@/lib/db";
 import { AstrologerCredentialForm } from "@/components/astrologer-credential-form";
+import { ProviderCredentialDocument } from "@/components/provider-credential-document";
 import { credentialState } from "@/lib/astrologers/credentials";
 import { seo } from "@/lib/seo";
 
@@ -52,7 +53,7 @@ export default async function AstrologerProfilePage() {
               availableForCall: activeProfile.availableForCall,
               availableForVideo: activeProfile.availableForVideo
             } : { displayName: user.name }} />
-            {profile ? <AstrologerCredentialForm initialStatus={credentialState(profile.certificates).reviewStatus} /> : null}
+            {profile ? <><AstrologerCredentialForm initialStatus={credentialState(profile.certificates).reviewStatus} /><ProviderCredentialDocument kind="astrologer" id={profile.id}/></> : null}
           </CardContent>
         </Card>
       </Section>

@@ -1,3 +1,4 @@
+import { bindCalculationContract } from "@/lib/astrology/calculation-contract";
 import { generateStarterInterpretation } from "@/lib/astrology/interpretation/rule-engine";
 import { getPremiumEngineActivationStatus } from "@/lib/astrology/premium-engine/activation-status";
 import { generateSafeRemedies } from "@/lib/astrology/remedies/rules";
@@ -242,7 +243,7 @@ export function assemblePremiumReportContent(input: {
     if (section.status === "unavailable") unavailableSections.push(section.key);
   }
 
-  return {
+  return bindCalculationContract({
     sections,
     metadata: {
       reportCompleteness: "provider_verified_partial",
@@ -257,7 +258,7 @@ export function assemblePremiumReportContent(input: {
         "This is not an automated deliverable premium PDF."
       ]
     }
-  };
+  }, "premium_report");
 }
 
 function chineseZodiacFromDate(dateText: string) {

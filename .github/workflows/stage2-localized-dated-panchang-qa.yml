@@ -1,0 +1,124 @@
+name: Stage 2 localized dated Panchang candidate qualification
+on:
+  pull_request:
+    branches: [development/seo-completion-20261204]
+    paths:
+      - 'lib/search/dated-panchang*.ts'
+      - 'lib/localization/public-copy.json'
+      - 'scripts/qa-dated-panchang-localized*.mjs'
+      - 'scripts/qa-dated-panchang-localized-db.py'
+      - '.github/workflows/stage2-localized-dated-panchang-qa.yml'
+permissions:
+  contents: read
+jobs:
+  exact-localized-candidates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [delhi, mumbai, newyork, london, sydney]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Enumerate and verify every exact localized candidate
+        env:
+          CITY: ${{ matrix.city }}
+          DATED_LOCALIZED_OUTPUT: ${{ runner.temp }}/dated-localized
+        run: node scripts/qa-dated-panchang-localized.mjs "$CITY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: localized-dated-candidates-${{ matrix.city }}
+          path: ${{ runner.temp }}/dated-localized
+          if-no-files-found: error
+          retention-days: 7
+  candidate-db:
+    needs: exact-localized-candidates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: localized-dated-candidates-*
+          path: candidate-shards
+      - name: Import actual generated records into fresh isolated SQLite registry
+        run: python scripts/qa-dated-panchang-localized-db.py candidate-shards localized-dated-candidates.sqlite
+      - uses: actions/upload-artifact@v4
+        with:
+          name: localized-dated-candidate-db
+          path: |
+            localized-dated-candidates.sqlite
+            localized-dated-candidates.receipt.json
+          if-no-files-found: error
+          retention-days: 7
+  preview-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: naksharix
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d naksharix"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/naksharix?schema=public
+      JWT_SECRET: ci-secret-ci-secret-ci-secret-ci-secret
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3011
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:3011
+      GLOBAL_LANGUAGE_PREVIEW: "true"
+      ASTROLOGY_PROVIDER: own_engine
+      AI_ASTROLOGER_ENABLED: "false"
+      AI_REPORT_GENERATOR_ENABLED: "false"
+      ALLOW_AI_DIAGNOSTICS: "false"
+      SUBSCRIPTIONS_ENABLED: "false"
+      EMAIL_PROVIDER: disabled
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx prisma generate
+      - run: npx prisma db push --skip-generate
+      - run: node scripts/qa-align-disposable-feature-schema.mjs
+      - run: npm run build
+      - name: Actual isolated Hindi and Hinglish navigation and destination readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          export AUTH_URL="$PLAYWRIGHT_BASE_URL"
+          export AUTH_TRUST_HOST=true
+          export AUTH_SECRET="$(node -p 'require("node:crypto").randomBytes(32).toString("hex")')"
+          npm run start -- -p 3011 --hostname 127.0.0.1 >/tmp/dated-localized-server.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          READY=0
+          for n in {1..60}; do
+            if curl -fsS http://127.0.0.1:3011/api/health >/dev/null; then READY=1; break; fi
+            if ! kill -0 "$PID" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if [ "$READY" -ne 1 ]; then cat /tmp/dated-localized-server.log; exit 1; fi
+          node scripts/qa-dated-panchang-localized-http.mjs

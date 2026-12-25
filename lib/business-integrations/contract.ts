@@ -25,13 +25,13 @@ export function renderPanchangWidget(input:{brand:string;date:string;tithi:strin
 
 /** Validate the general provider contract before passing to the stricter matching validator. */
 const expectedKootMax:Readonly<Record<string,number>>=Object.freeze({varna:1,vashya:2,tara:3,yoni:4,grahaMaitri:5,gana:6,bhakoot:7,nadi:8});
-export function qualifyBusinessMatchingFactors(factors:readonly {koot?:string;name:string;kootKey?:string;available?:boolean;score:number;maxScore:number}[],totalScore:number){
- if(factors.length!==8||!Number.isFinite(totalScore)||totalScore<0||totalScore>36)return null;
+export function qualifyBusinessMatchingFactors(factors:readonly {koot?:string;name:string;kootKey?:string;available?:boolean;score:number|null;maxScore:number}[],totalScore:number|null){
+ if(factors.length!==8||typeof totalScore!=="number"||!Number.isFinite(totalScore)||totalScore<0||totalScore>36)return null;
  const seen=new Set<string>();
  const verified:{koot:string;score:number;maxScore:number}[]=[];
  for(const factor of factors){
   const key=factor.kootKey;
-  if(!key||!Object.prototype.hasOwnProperty.call(expectedKootMax,key)||seen.has(key)||factor.available!==true||typeof factor.koot!=="string"||!factor.koot.trim()||factor.maxScore!==expectedKootMax[key]||!Number.isFinite(factor.score)||factor.score<0||factor.score>factor.maxScore)return null;
+  if(!key||!Object.prototype.hasOwnProperty.call(expectedKootMax,key)||seen.has(key)||factor.available!==true||typeof factor.koot!=="string"||!factor.koot.trim()||factor.maxScore!==expectedKootMax[key]||typeof factor.score!=="number"||!Number.isFinite(factor.score)||factor.score<0||factor.score>factor.maxScore)return null;
   seen.add(key);
   verified.push({koot:factor.koot,score:factor.score,maxScore:factor.maxScore});
  }

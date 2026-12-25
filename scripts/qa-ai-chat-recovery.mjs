@@ -28,6 +28,32 @@ try{await page.goto('https://ai-chat.test/');await page.addScriptTag({path:path.
   }
   copy=await mount(locale,[{networkError:true},{body:{data:success}}]);await prepare(copy);await submitTwice();await expect(page.getByRole('alert')).toHaveText(copy.chat.unconfirmed);await submitTwice();await expect(page.locator('[data-chat-message=assistant]')).toContainText(success.answer);const sent=await chats();assert.equal(sent.length,2);assert.deepEqual(sent[1].body.messages,[{role:'user',content:'Synthetic question?'}]);cases++;
  }
+ 
+ // Actual rendered acknowledgement, locale history and bidirectional text.
+ const corePacks=JSON.parse(readFileSync('lib/localization/core-language-packs.json','utf8')).packs;
+ const fixtureRegistry=await import('../lib/global-languages.mjs');
+ const zodiacPacks=JSON.parse(readFileSync('lib/localization/zodiac-language-packs.json','utf8')).packs;
+ for(const code of ['ta','ar','es','mni']){
+  const entry=fixtureRegistry.findLanguage(code);
+  const preview={code,direction:entry.direction,nativeName:entry.nativeName,copy:corePacks[code],signs:zodiacPacks[code]};
+  const sample=corePacks[code].chooseLanguage+" "+corePacks[code].automaticLanguage;
+  const receipt={...success,answer:sample,responseLocaleRequested:code,answerLanguageRequested:code,answerLanguageAssessment:'script-compatible-unverified'};
+  for(const data of [success,{...receipt,responseLocaleRequested:'unknown'},{...receipt,answerLanguageRequested:'en'},{...receipt,answerLanguageAssessment:'verified'}]){
+   const copy=await mount('hi',{body:{data}},[],preview);await prepare(copy);await submitTwice();
+   await expect(page.getByRole('alert')).toBeVisible();
+   await expect(page.locator('#ai-astrologer-message')).toHaveValue('Synthetic question?');
+   await expect(page.locator('[data-chat-message=assistant]')).toHaveCount(0);
+   assert.equal((await chats()).length,1);cases++;
+  }
+  const copy=await mount('hi',{body:{data:receipt}},[],preview);await prepare(copy);await submitTwice();
+  const answer=page.locator('[data-chat-message=assistant] p');
+  await expect(answer).toHaveText(sample);await expect(answer).toHaveAttribute('lang',code);
+  await expect(answer).toHaveAttribute('data-answer-language-assessment','script-compatible-unverified');
+  await expect(answer).toHaveAttribute('dir','auto');
+  await page.evaluate(()=>window.changeLocale('en'));
+  await expect(answer).toHaveAttribute('lang',code);
+  assert.equal((await chats()).length,1);cases++;
+ }
  const previewDir=process.env.NAKSHARIX_PRIVATE_LOCALIZATION_PREVIEW_DIR;
  const privateChatDrafts=process.env.NAKSHARIX_PRIVATE_AI_CHAT_DRAFTS;
  if(previewDir && privateChatDrafts){
@@ -124,12 +150,12 @@ try{await page.goto('https://ai-chat.test/');await page.addScriptTag({path:path.
 // The model HTTP transport, account, credit ledger and quota stores are isolated.
 const {default:Module}=await import('node:module');
 const env={AI_ASTROLOGER_ENABLED:'true',GEMINI_API_KEY:'synthetic-key-never-sent',GEMINI_MODEL:'synthetic-test-model'};
-let user,creditEnabled,schemaReady,claim,claimError,finishResult,finishError,redis,quota,rateLimited,provider;
+let user,creditEnabled,schemaReady,claim,claimError,finishResult,finishError,redis,quota,rateLimited,provider,providerAnswer;
 let routeCases=0;
 const calls=[];
 function reset(){
  env.AI_ASTROLOGER_ENABLED='true';env.GEMINI_API_KEY='synthetic-key-never-sent';
- user={id:'synthetic-user'};creditEnabled=true;schemaReady=true;claim={kind:'reserved',id:'synthetic-reservation'};claimError=null;finishResult=true;finishError=null;redis=false;quota=true;rateLimited=false;provider='success';calls.length=0;
+ user={id:'synthetic-user'};creditEnabled=true;schemaReady=true;claim={kind:'reserved',id:'synthetic-reservation'};claimError=null;finishResult=true;finishError=null;redis=false;quota=true;rateLimited=false;provider='success';providerAnswer=success.answer;calls.length=0;
 }
 const resolve=Module._resolveFilename,load=Module._load;
 Module._resolveFilename=function(name,...args){return resolve.call(this,name.startsWith('@/')?path.resolve(name.slice(2)):name,...args);};
@@ -162,7 +188,7 @@ globalThis.fetch=async(url,options)=>{
  if(provider==='http')return Response.json({error:{message:'RAW_PRIVATE_PROVIDER_ERROR'}},{status:503});
  if(provider==='blocked')return Response.json({promptFeedback:{blockReason:'SAFETY'}});
  if(provider==='invalid-json')return new Response('not-json');
- return Response.json({candidates:[{content:{parts:[{text:provider==='empty'?'':success.answer}]},finishReason:provider==='incomplete'?'MAX_TOKENS':'STOP'}]});
+ return Response.json({candidates:[{content:{parts:[{text:provider==='empty'?'':providerAnswer}]},finishReason:provider==='incomplete'?'MAX_TOKENS':'STOP'}]});
 };
 const {POST}=require('@/app/api/ai/chat/route'),{NextRequest}=require('next/server');
 const paidBody={messages:[{role:'user',content:'What should I reflect on in my career?'}],billing:'credit',consent:true,creditRequestId:'b7e92f62-28e0-45dc-93a7-f605308e01ef',language:'en'};
@@ -233,8 +259,17 @@ try{
  for(const code of invalidCodes){reset();await blocked({...freeBody,responseLocale:code},422);assert.equal(calls.length,0);}
  for(const {code} of validDrafts){reset();await blocked({...paidBody,responseLocale:code},422);assert.equal(calls.length,0);}
  for(const {code,name} of validDrafts){
-   reset();const result=await POST(request({...freeBody,responseLocale:code}));assert.equal(result.status,200);const body=(await result.json()).data;
+   reset();providerAnswer=core.packs[code].chooseLanguage+" "+core.packs[code].automaticLanguage;
+   const result=await POST(request({...freeBody,responseLocale:code}));assert.equal(result.status,200);const body=(await result.json()).data;
+   assert.equal(body.answer,providerAnswer);assert.equal(body.answerLanguageAssessment,"script-compatible-unverified");assert.equal(body.answerLanguageRequested,code);
    assert.equal(body.responseLocaleRequested,code);assert.equal(body.creditUsed,0);assert.equal(selected("provider").length,1);assert.ok(JSON.stringify(selected("provider")[0][2]).includes("natural "+name));assert.equal(selected("reserve").length+selected("finish").length,0);routeCases++;
+ }
+
+ for(const code of ['ta','ar','bn','mni','sat','ru','ja']){
+  reset();const rejected=await POST(request({...freeBody,responseLocale:code}));
+  assert.equal(rejected.status,503);assert.equal(selected('provider').length,1);
+  assert.equal(selected('reserve').length+selected('finish').length,0);
+  assert.ok(!JSON.stringify(await rejected.json()).includes(success.answer));routeCases++;
  }
 }finally{if(previousVercelEnv===undefined)delete process.env.VERCEL_ENV;else process.env.VERCEL_ENV=previousVercelEnv;if(previousPreviewEnv===undefined)delete process.env.GLOBAL_LANGUAGE_PREVIEW;else process.env.GLOBAL_LANGUAGE_PREVIEW=previousPreviewEnv;}
 console.log('AI_CHAT_RECOVERY_ROUTE_PASS '+JSON.stringify({routeCases,scope:'actual API/schema/sanitizer/language/parser/provider adapter; isolated identity/ledger/quota and intercepted model HTTP; no actual network, model inference or credit use'}));

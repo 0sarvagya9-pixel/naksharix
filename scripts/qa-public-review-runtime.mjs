@@ -8,10 +8,15 @@ const reviewedCount=Object.values(JSON.parse(read("lib/localization/public-copy-
 const copyBoundary=read("lib/localization/public-copy.ts");
 // Exercise actual TypeScript implementation with an isolated synthetic reviewed pack.
 const require=createRequire(import.meta.url),ts=require("typescript");
+const formatterModule={exports:{}};
+const formatterCompiled=ts.transpileModule(read("lib/localization/public-copy-formatter.ts"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+new Function("module","exports","require",formatterCompiled)(formatterModule,formatterModule.exports,name=>{throw Error("Public copy formatter must not import locale data: "+name);});
 const compiled=ts.transpileModule(copyBoundary,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;
 const mod={exports:{}};
 const mockReview={status:"REVIEW_RECEIPTS_VERIFIED_PREVIEW_ONLY",releaseAuthorized:false,packs:{de:{"Explore more":"Mehr entdecken – geprüft"}}};
 new Function("module","exports","require",compiled)(mod,mod.exports,name=>{
+ if(name==="server-only")return {};
+ if(name.endsWith("/public-copy-formatter"))return formatterModule.exports;
  if(name.endsWith("/public-copy.json"))return data;
  if(name.endsWith("/public-copy-expansion.json"))return expansion;
  if(name.endsWith("/public-copy-reviewed.json"))return mockReview;
@@ -53,3 +58,33 @@ assert.equal(hinglish.tx("Our key services"),"Hamari mukhya services");
 assert.equal(hinglish.tx("Report language"),"Report ki bhasha");
 assert.equal(hinglish.tx("Unknown dynamic content"),"Unknown dynamic content");
 console.log(JSON.stringify({result:"HINGLISH_PUBLIC_RUNTIME_PASS",sourceKeys:Object.keys(data.packs.hinglish).length,productionDraftLeak:false}));
+
+// The same selected payload must preserve all existing core-language switches,
+// while a regional preview receives no other region's full public-copy pack.
+const {selectPublicCopyPacks}=mod.exports;
+const {createPublicCopyFormatter}=formatterModule.exports;
+assert.equal(selectPublicCopyPacks(preview,false),undefined);
+assert.equal(selectPublicCopyPacks(undefined,false),undefined);
+const core=JSON.parse(read("lib/localization/core-language-packs.json"));
+const sources=new Set([...Object.values(data.packs),...Object.values(expansion.packs),mockReview.packs.de].flatMap(pack=>Object.keys(pack)));
+for(const source of ["Explore","Private preview label","Editorial preview label","Unknown source label","toString"])sources.add(source);
+let parityChecks=0;
+for(const code of [undefined,...Object.keys(core.packs).filter(code=>!["en","hi","hinglish"].includes(code))]){
+ const selectedPreview=code?{...preview,code,copy:core.packs[code]}:undefined;
+ const selected=selectPublicCopyPacks(selectedPreview,true);
+ for(const key of Object.keys(selected.packs))assert.ok(["hi","hinglish",code].includes(key));
+ for(const group of [selected.draftPacks,selected.reviewedPacks])assert.ok(Object.keys(group).every(key=>key===code));
+ for(const locale of ["en","hi","hinglish"]){
+  const client=createPublicCopyFormatter(locale,selectedPreview,true,selected);
+  const server=mod.exports.createPublicCopy(locale,selectedPreview,true);
+  const production=createPublicCopyFormatter(locale,selectedPreview,false,selected);
+  for(const source of sources){
+   assert.equal(client.tx(source),server.tx(source),`${code??"core"}:${locale}:${source}`);
+   assert.deepEqual(client.attrs(source),server.attrs(source));
+   assert.equal(production.tx(source),source);
+   assert.deepEqual(production.attrs(source),{});
+   parityChecks++;
+  }
+ }
+}
+console.log(JSON.stringify({result:"SELECTED_PUBLIC_COPY_PARITY_PASS",parityChecks,productionPackPayload:false,immediateCoreSwitches:["en","hi","hinglish"]}));

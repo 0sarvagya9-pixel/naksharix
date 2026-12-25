@@ -274,6 +274,7 @@ function extractGender(text: string) {
 
 function extractBirthDate(text: string) {
   const datePatterns = [
+    /\b(\d{4}-\d{1,2}-\d{1,2})\b/,
     /\b(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b/,
     /\b(\d{1,2}\s+(?:jan|january|feb|february|mar|march|apr|april|may|jun|june|jul|july|aug|august|sep|sept|september|oct|october|nov|november|dec|december)\s+\d{2,4})\b/i,
     /\b((?:jan|january|feb|february|mar|march|apr|april|may|jun|june|jul|july|aug|august|sep|sept|september|oct|october|nov|november|dec|december)\s+\d{1,2},?\s+\d{2,4})\b/i
@@ -282,12 +283,67 @@ function extractBirthDate(text: string) {
 }
 
 function extractBirthTime(text: string) {
-  return text.match(/\b(\d{1,2}:\d{2}\s?(?:am|pm)?|\d{1,2}\s?(?:am|pm))\b/i)?.[1];
+  return text.match(/\b(\d{1,2}:\d{2}(?::\d{2})?\s?(?:am|pm)?|\d{1,2}\s?(?:am|pm))\b/i)?.[1];
+}
+
+const NON_PLACE_STOPWORDS = new Set([
+  "vedic astrology",
+  "astrology",
+  "jyotish",
+  "my career",
+  "career",
+  "marriage",
+  "love",
+  "life",
+  "future",
+  "health",
+  "finance",
+  "business",
+  "kundli",
+  "horoscope",
+  "panchang",
+  "detail",
+  "details",
+  "english",
+  "hindi",
+  "hinglish",
+  "general",
+  "advance",
+  "this year",
+  "next year",
+  "my life",
+  "my chart",
+  "my kundli",
+  "my horoscope",
+  "these details",
+  "a chart",
+  "the chart"
+]);
+
+function cleanCandidatePlace(raw: string | undefined) {
+  if (!raw) return undefined;
+  const trimmed = raw
+    .replace(/(?:\b(?:at|on|around|near|ko|mein|me|hua|hui|tha|thi|born)\b|(?:\s|^)(?:में|हुआ|हुई|को|से)(?=\s|$|[।?!.,]))[\s\S]*$/i, "")
+    .replace(/[?.!,;:।]+$/g, "")
+    .trim();
+  if (trimmed.length < 2) return undefined;
+  const lower = trimmed.toLowerCase();
+  if (NON_PLACE_STOPWORDS.has(lower)) return undefined;
+  if (/^(?:vedic\s+astrology|what|when|how|why|which|where|please|tell|about|the\s+sun|the\s+moon|moon\s+longitude|sun\s+sign)\b/i.test(lower)) return undefined;
+  return trimmed;
 }
 
 function extractBirthPlace(text: string) {
-  const placeMatch = text.match(/\b(?:born in|birth place is|birthplace is|place is|from|in)\s+([A-Za-z\u0900-\u097F\s,.-]{2,60})(?:[.;\n]|$)/i);
-  return placeMatch?.[1]?.trim();
+  const explicitPatterns = [
+    /(?:\b(?:born in|born at|native of|birth\s?place(?:\s+is)?|place\s+of\s+birth(?:\s+is)?|place is|city is)|जन्म\s*स्थान)\s*[:-]?\s*([A-Za-z\u0900-\u097F][A-Za-z\u0900-\u097F\s,.-]{1,60}?)(?=\s+(?:at|on|around|what|how|when|tell|please)\b|[?;.\n।]|$)/i,
+    /\b(?:\d{1,2}:\d{2}\s?(?:am|pm)?|\d{1,2}\s?(?:am|pm)|(?:jan|january|feb|february|mar|march|apr|april|may|jun|june|jul|july|aug|august|sep|sept|september|oct|october|nov|november|dec|december)\s+\d{1,2},?\s+\d{2,4}|\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{1,2}-\d{1,2})\s*(?:को|ko|on|at|,)?\s*(?:in|from|at)?\s*([A-Za-z\u0900-\u097F][A-Za-z\u0900-\u097F\s,.-]{1,48}?)(?:\s+(?:में|mein|me)(?=\s|[।?!.,]|$)|(?=\s+(?:what|how|when|tell|career|marriage|please)\b|[?;.\n।]|$))/i,
+    /([A-Za-z\u0900-\u097F][A-Za-z\u0900-\u097F\s,.-]{1,40}?)\s+(?:में|mein|me)\s+(?:janam|janm|born|hua|hui|हुआ|हुई)/i,
+  ];
+  for (const pattern of explicitPatterns) {
+    const candidate = cleanCandidatePlace(text.match(pattern)?.[1]);
+    if (candidate) return candidate;
+  }
+  return undefined;
 }
 
 function extractQuestion(text: string) {

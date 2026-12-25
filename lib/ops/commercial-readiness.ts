@@ -7,6 +7,10 @@ import { pujaTopics } from "@/lib/puja/service-catalogue";
 import { editorialPujaPhotos, pujaEditorialPhoto } from "@/lib/puja/editorial-photos";
 import { manualReports } from "@/lib/manual-catalogue";
 import { getManualReportCheckout } from "@/lib/reports/checkout-catalogue";
+import { eligibleProductImage } from "@/lib/shop/organic-discovery";
+import { merchantFeedItem } from "@/lib/shop/merchant-feed.mjs";
+import { canonicalSeoOrigin } from "@/lib/seo-origin";
+import { env } from "@/lib/env";
 
 export type CommercialGate = {
   key: string;
@@ -61,16 +65,11 @@ export async function getCommercialReadiness(): Promise<CommercialReadiness> {
     const state = catalogueResult.value;
     const active = state.products.filter(item => item.status === "active");
     const priced = active.filter(item => Number.isSafeInteger(item.unitPricePaise) && (item.unitPricePaise ?? 0) >= 100);
-    const imageEvidence = active.filter(item => {
-      const photos = item.galleryImages?.length ? item.galleryImages : [{
-        url: item.imageUrl, evidenceUrl: item.imageEvidenceUrl || "", imageRights: item.imageRights
-      }];
-      return photos.some(photo =>
-        (photo.imageRights === "OWNED" || photo.imageRights === "SUPPLIER_AUTHORIZED") &&
-        /^https:\/\//.test(photo.evidenceUrl) &&
-        (photo.url.startsWith("/") || /^https:\/\//.test(photo.url))
-      );
-    });
+    const origin = canonicalSeoOrigin(env.NEXT_PUBLIC_APP_URL);
+    // Shared primary-photo eligibility. A rights-labelled secondary photo
+    // cannot make a reference-only primary photo commercially eligible.
+    const imageEvidence = active.filter(item => eligibleProductImage(item, origin) !== null);
+    const merchantEligible = active.filter(item => merchantFeedItem(item, origin, eligibleProductImage) !== null);
     checks.push({
       key: "shop-prices", title: "Active Shop product prices",
       status: !state.storageReady ? "action_required" : active.length && active.length === priced.length ? "ready" : "action_required",
@@ -81,9 +80,16 @@ export async function getCommercialReadiness(): Promise<CommercialReadiness> {
     });
     checks.push({
       key: "shop-images", title: "Product-specific image rights evidence",
-      status: active.length && imageEvidence.length === active.length ? "ready" : "action_required",
+      status: !state.storageReady ? "unknown" : active.length && imageEvidence.length === active.length ? "ready" : "action_required",
       detail: imageEvidence.length + " / " + active.length +
-        " active listings contain owned/supplier-authorized photo evidence. Licensed category reference pictures do not count as SKU photos. Evidence alone does not certify the delivered product.",
+        " active listings have qualifying primary-photo metadata. Licensed category reference pictures do not count as SKU photos. Evidence alone does not certify the delivered product.",
+      actionHref: "/admin/shop"
+    });
+    checks.push({
+      key: "shop-merchant-metadata", title: "Merchant listing metadata",
+      status: !state.storageReady ? "unknown" : active.length && merchantEligible.length === active.length ? "ready" : "action_required",
+      detail: merchantEligible.length + " / " + active.length +
+        " active listings qualify under the same price, identity and exact-photo metadata rules used by the feed. Actual merchant approval, stock, shipping and fulfilment remain separate.",
       actionHref: "/admin/shop"
     });
   } else {
@@ -91,6 +97,7 @@ export async function getCommercialReadiness(): Promise<CommercialReadiness> {
       detail: "Cannot read the owner-managed catalogue; no price or inventory readiness claim is possible.", actionHref: "/admin/shop" });
     checks.push({ key: "shop-images", title: "Product-specific image rights evidence", status: "unknown",
       detail: "Catalogue images could not be verified from the connected database.", actionHref: "/admin/shop" });
+    checks.push({ key: "shop-merchant-metadata", title: "Merchant listing metadata", status: "unknown", detail: "Catalogue unavailable; no listing qualification inferred.", actionHref: "/admin/shop" });
   }
 
   if (pujaResult.status === "fulfilled") {

@@ -42,6 +42,8 @@ try{
  }
  const s=await source("base"),refundedSource=await source("refund");
  await makeReceipt(refundedSource.p.providerPaymentId);
+ assert.deepEqual((await ledger.listExpertCustomer(customer.id)).reports.map(r=>r.id),[s.row.id],"Refunded sources must not appear as available review selections");
+ assert.equal((await ledger.listExpertCustomer(stranger.id)).reports.length,0);
  function input(kind,sourceReportId){return requestSchema.parse({clientIntent:randomUUID(),kind,question:"Synthetic question for isolated entitlement workflow verification only.",language:"en",...(sourceReportId?{sourceReportId}:{}),consent:true,consentVersion:EXPERT_TERMS_VERSION});}
  assert.equal(await ledger.createExpertRequest(customer.id,input("REPORT_REVIEW",refundedSource.row.id)),null);
  assert.equal(await ledger.createExpertRequest(stranger.id,input("REPORT_REVIEW",s.row.id)),null);
@@ -76,6 +78,7 @@ try{
  assert.equal((await ledger.listExpertCustomer(customer.id)).requests.find(r=>r.id===review.row.id).response,response);
  // Signed source refund must hide the delivered review and block settlement even before dependent state reconciliation.
  await makeReceipt(s.p.providerPaymentId);
+ assert.equal((await ledger.listExpertCustomer(customer.id)).reports.length,0,"Current source revocation removes the selection immediately");
  assert.equal((await ledger.listExpertCustomer(customer.id)).requests.find(r=>r.id===review.row.id).response,null);
  const providerView=(await ledger.listExpertProvider(provider.id)).find(r=>r.id===review.row.id);assert.equal(providerView.response,null);assert.equal(providerView.question,null);
  assert.equal(await ledger.actExpertAdmin(admin.id,adminSchema.parse({action:"SETTLED",id:review.row.id,reference:"SYNTHETIC-QA-"+run,confirmed:true})),false);
@@ -87,7 +90,16 @@ try{
  assert.equal(await ledger.actExpertProvider(provider.id,deliver(allowed.row.id)),true);
  assert.equal((await ledger.listExpertCustomer(customer.id)).requests.find(r=>r.id===allowed.row.id).response,response);
  assert.equal((await ledger.listExpertCustomer(stranger.id)).requests.length,0);
- console.log("EXPERT_RUNTIME_PASS "+JSON.stringify({kinds:2,syntheticRequests:3,duplicateIntent:true,wrongOwnerDenied:true,wrongPractitionerDenied:true,sourceReadRequired:true,sourceRefundGuard:true,serviceRefundGuard:true,responseDelivery:true,payoutBlockedAfterRefund:true,scope:"disposable PostgreSQL; synthetic profiles and payment records only; no practitioner or merchant activity"}));
+ const secondAllowed=await purchase("WRITTEN",undefined,"writtenok2");
+ assert.equal(await ledger.actExpertProvider(provider.id,deliver(secondAllowed.row.id)),true);
+ const reference="SYNTHETIC-CONCURRENT-"+run;
+ const settle=id=>ledger.actExpertAdmin(admin.id,adminSchema.parse({action:"SETTLED",id,reference,confirmed:true}));
+ const settlements=await Promise.all([settle(allowed.row.id),settle(secondAllowed.row.id)]);
+ assert.equal(settlements.filter(Boolean).length,1,"One verified manual reference may settle only one request");
+ assert.equal(await prisma.expertServiceRequest.count({where:{settlementReference:reference,settlementStatus:"SETTLED"}}),1);
+ assert.equal(await settle(allowed.row.id),false);
+ assert.equal(await settle(secondAllowed.row.id),false);
+ console.log("EXPERT_RUNTIME_PASS "+JSON.stringify({kinds:2,syntheticRequests:4,verifiedReviewSelection:true,concurrentSettlementReference:true,duplicateIntent:true,wrongOwnerDenied:true,wrongPractitionerDenied:true,sourceReadRequired:true,sourceRefundGuard:true,serviceRefundGuard:true,responseDelivery:true,payoutBlockedAfterRefund:true,scope:"disposable PostgreSQL; synthetic profiles and payment records only; no practitioner or merchant activity"}));
 }finally{
  await prisma.auditLog.deleteMany({where:{id:{in:receiptIds}}});
  await prisma.reportRequest.deleteMany({where:{id:{in:reportIds}}});

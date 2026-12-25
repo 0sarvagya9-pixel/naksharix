@@ -1,0 +1,72 @@
+name: Stage 1+2 Production Upgrade Migration Rehearsal
+
+on:
+  pull_request:
+    branches: [development/seo-completion-20261204]
+    paths:
+      - 'prisma/**'
+      - 'scripts/ops/apply-stage12-additive-migrations.sh'
+      - 'scripts/qa-stage12-production-upgrade-rehearsal.sh'
+      - '.github/workflows/stage12-migration-upgrade-rehearsal.yml'
+  push:
+    branches: [development/seo-completion-20261204]
+    paths:
+      - 'prisma/**'
+      - 'scripts/ops/apply-stage12-additive-migrations.sh'
+      - 'scripts/qa-stage12-production-upgrade-rehearsal.sh'
+      - '.github/workflows/stage12-migration-upgrade-rehearsal.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upgrade-rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: naksharix_stage12_upgrade
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/naksharix_stage12_upgrade?schema=public
+      PSQL_URL: postgresql://postgres:postgres@localhost:5432/naksharix_stage12_upgrade
+      POSTGRES_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      RESTORE_URL: postgresql://postgres:postgres@localhost:5432/naksharix_stage12_restore
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          show-progress: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Fetch authoritative production baseline schema ref
+        run: git fetch --no-tags --depth=1 origin complete-production-polish:refs/remotes/origin/complete-production-polish
+      - name: Rehearse upgrading production baseline through all 16 Prisma migrations on PostgreSQL 17
+        shell: bash
+        run: bash scripts/qa-stage12-production-upgrade-rehearsal.sh stage12-upgrade-evidence
+      - name: Validate Gate 1 fail-closed production migration executor (--dry-run)
+        shell: bash
+        run: MIGRATION_RECEIPT_PATH=stage12-upgrade-evidence/stage12-production-migration-dry-run.json bash scripts/ops/apply-stage12-additive-migrations.sh --dry-run
+      - name: Upload upgrade rehearsal evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage12-migration-upgrade-evidence-${{ github.sha }}
+          path: stage12-upgrade-evidence
+          if-no-files-found: error
+          retention-days: 30

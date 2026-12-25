@@ -1,4 +1,6 @@
-import { expect, test, type Page } from "@playwright/test";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import { expect, test, type Page, type Request } from "@playwright/test";
 
 test.skip(process.env.GLOBAL_LANGUAGE_PREVIEW!=="true","Separate draft-preview server required");
 async function menu(page:Page, name="Choose your language"){
@@ -8,6 +10,19 @@ async function menu(page:Page, name="Choose your language"){
   }
   await trigger.first().click();
   return page.getByRole("dialog",{name,exact:true});
+}
+
+async function drainRouteHandlers(handlers:Promise<void>[]){
+ const failures:unknown[]=[];
+ let drained=0;
+ while(drained<handlers.length){
+  const batch=handlers.slice(drained);
+  drained=handlers.length;
+  // Keep completed/rejected callbacks and include callbacks added while draining.
+  const results=await Promise.allSettled(batch);
+  for(const result of results) if(result.status==="rejected") failures.push(result.reason);
+ }
+ if(failures.length) throw new AggregateError(failures,"Delayed refresh route handler failed");
 }
 
 test.describe("Tamil browser locale",()=>{
@@ -171,6 +186,120 @@ test("Hinglish public copy appears across homepage, Kundli and reports in previe
  await expect(page.getByText("Teen reports tak compare karein",{exact:true})).toBeVisible();
 });
 
+test("core public copy switches immediately while its server refresh is delayed",async({page,context,baseURL})=>{
+ await context.addCookies([{name:"naksharix-language",value:"en",url:baseURL??"http://127.0.0.1:3000"}]);
+ await page.goto("/");
+ await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
+ let release!:()=>void;
+ const gate=new Promise<void>(resolve=>{release=resolve;});
+ let refreshes=0;
+ const routeHandlers:Promise<void>[]=[];
+ const pendingRequests=new Set<Request>();
+ const bufferedResponses:Array<{path:string;locale:string|undefined;cookieSource:"request-header"|"browser-cookie-jar-snapshot"}>=[];
+ const onRequestTerminal=(request:Request)=>{pendingRequests.delete(request);};
+ page.on("requestfinished",onRequestTerminal);
+ page.on("requestfailed",onRequestTerminal);
+ try{
+  await page.route("**/*_rsc*",route=>{
+   const handler=(async()=>{
+   const request=route.request();
+   // Hold real refresh/navigation responses, without holding unrelated prefetches.
+   if(request.headers()["next-router-prefetch"]){await route.continue();return;}
+   // Track by Request identity before any await: concurrent RSC URLs can match.
+   pendingRequests.add(request);
+   refreshes++;
+   // WebKit can omit Cookie from intercepted provisional headers. Snapshot the
+   // actual URL-scoped jar immediately; each choice stays fixed until buffered.
+   const [headers,cookies]=await Promise.all([request.allHeaders(),context.cookies(request.url())]);
+   const cookieSource=headers.cookie===undefined?"browser-cookie-jar-snapshot":"request-header";
+   if(headers.cookie===undefined) headers.cookie=cookies.map(cookie=>`${cookie.name}=${cookie.value}`).join("; ");
+   const locale=headers.cookie.match(/(?:^|;\s*)naksharix-language=([^;]+)/)?.[1];
+   // Preserve router headers and the observed cookie source; buffer the real body.
+   // Browser Response.finished() can remain pending after a superseded request fails.
+   const response=await route.fetch({headers,timeout:10000,maxRedirects:0,maxRetries:0});
+   try{
+    const body=await response.body();
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("text/x-component");
+    expect(response.headers()["set-cookie"]).toBeUndefined();
+    expect(body.length).toBeGreaterThan(0);
+    bufferedResponses.push({path:new URL(request.url()).pathname,locale,cookieSource});
+    await gate;
+    await route.fulfill({response,body});
+   }finally{await response.dispose();}
+   })();
+   // Register synchronously, before this route callback yields to Playwright.
+   routeHandlers.push(handler);
+   return handler;
+  });
+  try{
+   const english=await menu(page);
+   await english.getByRole("searchbox",{name:"Search languages"}).fill("Hinglish");
+   await english.locator('[data-language-option="hinglish"]').click();
+   await expect.poll(()=>refreshes).toBeGreaterThan(0);
+   await expect(page.locator("#nx-a-services")).toHaveText("Hamari mukhya services");
+   await expect(page.locator("html")).toHaveAttribute("lang","hi-Latn");
+   await expect.poll(()=>bufferedResponses.some(response=>response.path==="/"&&response.locale==="hinglish")).toBe(true);
+   const hinglishTrigger=page.locator("[data-language-trigger]").filter({visible:true}).first();
+   await hinglishTrigger.click();
+   const hinglish=page.getByRole("dialog");
+   await hinglish.getByRole("searchbox",{name:"Search languages"}).fill("Hindi");
+   await hinglish.locator('[data-language-option="hi"]').click();
+   await expect(page.locator("#nx-a-services")).toHaveText("हमारी प्रमुख सेवाएँ");
+   await expect(page.locator("html")).toHaveAttribute("lang","hi");
+   await expect.poll(()=>bufferedResponses.some(response=>response.path==="/hi"&&response.locale==="hi")).toBe(true);
+   const hindi=await menu(page,"भाषा");
+   await hindi.getByRole("searchbox",{name:"Search languages"}).fill("English");
+   await hindi.locator('[data-language-option="en"]').click();
+   await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
+   await expect(page.locator("html")).toHaveAttribute("lang","en");
+   await expect.poll(()=>({
+    hinglish:bufferedResponses.some(response=>response.path==="/"&&response.locale==="hinglish"),
+    hindi:bufferedResponses.some(response=>response.path==="/hi"&&response.locale==="hi"),
+    english:bufferedResponses.some(response=>response.path==="/"&&response.locale==="en"),
+   })).toEqual({hinglish:true,hindi:true,english:true});
+  }finally{
+   release();
+   // In Playwright 1.54.1, unrouteAll clears the handler list before waiting.
+   // A completing callback can then remove server interception for other routes.
+   // Finish all callbacks while routing is installed; never suppress their errors.
+   try{await drainRouteHandlers(routeHandlers);}
+   finally{await page.unrouteAll({behavior:"wait"});}
+  }
+  // After real fulfillment callbacks finish, accept either completion or cancellation
+  // of each browser request before checking the final choice. Reloading earlier can
+  // conceal (or trigger) a hard navigation to a stale locale.
+  await expect.poll(()=>pendingRequests.size).toBe(0);
+  await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+  await expect(page).toHaveURL(new URL("/",baseURL??"http://127.0.0.1:3000").href);
+  await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
+  expect((await context.cookies()).find(cookie=>cookie.name==="naksharix-language")?.value).toBe("en");
+  await page.reload();
+  await expect(page).toHaveURL(new URL("/",baseURL??"http://127.0.0.1:3000").href);
+  await expect(page.locator("#nx-a-services")).toHaveText("Our key services");
+  await expect(page.locator("html")).toHaveAttribute("lang","en");
+ }finally{
+  release();
+  page.off("requestfinished",onRequestTerminal);
+  page.off("requestfailed",onRequestTerminal);
+ }
+});
+
+test("regional shop preview keeps searchable planned products unavailable for purchase",async({page,context,baseURL})=>{
+ await context.addCookies([{name:"naksharix-preview-language",value:"ar",url:baseURL??"http://127.0.0.1:3000"}]);
+ await page.goto("/shop");
+ await expect(page.locator("[data-shop-ready]")).toHaveAttribute("data-shop-ready","true");
+ const search=page.getByPlaceholder("البحث عن المنتجات...");
+ await expect(search).toBeEnabled();
+ await expect(page.getByText(/Draft translation preview:/)).toContainText("العربية");
+ await search.fill("Rose Quartz Bracelet");
+ const planned=page.getByTestId("compact-shop-grid").locator('article[data-product-id="nx-exp-rose-quartz-bracelet"]');
+ await expect(planned).toBeVisible();
+ // The planned card exposes only its save button, with no purchase control.
+ await expect(planned.getByRole("button")).toHaveCount(1);
+ await expect(planned.getByRole("link").last()).toHaveAttribute("href","/shop/nx-rose-quartz-bracelet");
+});
+
 test("Spanish AI Astro preview uses actual authored interface and prompts",async({page,context})=>{
  const url=process.env.PLAYWRIGHT_BASE_URL??"http://127.0.0.1:3000";
  await context.addCookies([{name:"naksharix-preview-language",value:"es",url}]);
@@ -212,3 +341,105 @@ for (const slug of ["kundli-matching-score", "tarot-reflection"]) {
   await expect(page.locator("article > section > h2")).toHaveCount(4);
  });
 }
+
+
+test("Each attested Moon phase label reaches its published calendar explanation", async ({}, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium-desktop", "The server response is shared by all browser engines");
+  test.setTimeout(240_000);
+  // Run the shared HTTP check with Node's native ESM loader.
+  const base = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3011";
+  const { stdout } = await promisify(execFile)(process.execPath, [
+    "scripts/seo/qa_moon_phase_http.mjs", base, "--preview",
+  ], { timeout: 230_000 });
+  console.log(stdout.trim());
+});
+
+test.describe("Bengali browser search", () => {
+  test.use({ locale: "bn-BD" });
+
+  test("site search uses the saved preview language before the browser suggestion", async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: "naksharix-preview-language", value: "az", url: baseURL! }]);
+    await page.goto("/search?" + new URLSearchParams({ q: "oğlaq bürcü" }));
+    expect(await page.evaluate(() => navigator.language)).toBe("bn-BD");
+    await expect(page.locator("[data-search-results] a").first()).toHaveAttribute("href", "/horoscope/capricorn");
+
+    await context.addCookies([{ name: "naksharix-preview-language", value: "unknown", url: baseURL! }]);
+    await page.goto("/search?" + new URLSearchParams({ q: "মিথুনরাশি" }));
+    await expect(page.locator("[data-search-results] a").first()).toHaveAttribute("href", "/horoscope/gemini");
+  });
+});
+
+test("a source Tithi name opens and focuses its exact Panchang row", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "naksharix-preview-language", value: "es", url: baseURL! }]);
+  await page.goto("/search?" + new URLSearchParams({ q: "Amavasha" }));
+  const result = page.locator('[data-search-results] a[href="/panchang#panchang-tithi-amavasya"]');
+  await expect(result.locator('[lang="es"]')).toHaveText("Amavasha");
+  await expect(result).toContainText("348°–360°");
+  await result.click();
+  const row = page.locator("#panchang-tithi-amavasya");
+  await expect(row).toBeVisible();
+  await expect(row).toBeFocused();
+  await expect(row).toBeInViewport();
+  await expect(row).toContainText("348°–360°");
+  await expect(row.locator("xpath=ancestor::details")).toHaveAttribute("open", "");
+});
+
+test("every qualified source title resolves through the compiled preview", async ({}, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium-desktop", "The HTTP response is shared by all browser engines");
+  test.setTimeout(240_000);
+  const base = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3011";
+  const { stdout } = await promisify(execFile)(process.execPath, ["scripts/seo/qa_source_title_http.mjs", base],
+    { timeout: 230_000 });
+  console.log(stdout.trim());
+  const aliases = await promisify(execFile)(process.execPath, ["scripts/seo/qa_redirect_source_http.mjs", base],
+    { timeout: 60_000 });
+  console.log(aliases.stdout.trim());
+});
+
+test("a Spanish Tarot alias opens the same Spanish card interpretation", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "naksharix-preview-language", value: "es", url: baseURL! }]);
+  await page.goto("/search?" + new URLSearchParams({ q: "tarot El Hierofante reversed" }));
+  const result = page.locator('[data-search-results] a[href="/tarot#tarot-card-the-hierophant"]');
+  await expect(result).toHaveAttribute("lang", "es");
+  await expect(result.locator('p[lang="es"]')).toHaveText("El Hierofante");
+  const summary = await result.locator("h3").innerText();
+  const searchText = await result.innerText();
+  await result.click();
+  const card = page.locator("#tarot-card-the-hierophant");
+  await expect(card).toBeFocused();
+  await expect(card).toBeInViewport();
+  await expect(card.locator("xpath=ancestor::details/summary")).toHaveText(summary);
+  const reversed = await card.locator("dd").last().innerText();
+  expect(searchText).toContain(reversed);
+});
+
+test("a French Tarot source title respects the saved Hindi reading language", async ({ page, context, baseURL }) => {
+  await context.addCookies([
+    { name: "naksharix-language", value: "hi", url: baseURL! },
+    { name: "naksharix-preview-language", value: "fr", url: baseURL! },
+  ]);
+  await page.goto("/search?" + new URLSearchParams({ q: "tarot L'Amoureux reversed" }));
+  const result = page.locator('[data-search-results] a[href="/tarot#tarot-card-the-lovers"]');
+  await expect(result).toHaveAttribute("lang", "hi");
+  await expect(result.locator('p[lang="fr"]')).toHaveText("L'Amoureux");
+  const summary = await result.locator("h3").innerText();
+  const searchText = await result.innerText();
+  await result.click();
+  const card = page.locator("#tarot-card-the-lovers");
+  await expect(card).toBeFocused();
+  await expect(card).toBeInViewport();
+  await expect(card.locator("xpath=ancestor::details/summary")).toHaveText(summary);
+  expect(searchText).toContain(await card.locator("dd").last().innerText());
+  expect((await context.cookies()).find(cookie => cookie.name === "naksharix-language")?.value).toBe("hi");
+});
+
+test("a source lunar-node name selects its explanation without inferring a prediction", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "naksharix-preview-language", value: "fr", url: baseURL! }]);
+  await page.goto("/search?" + new URLSearchParams({ q: "Râhu" }));
+  const result = page.locator('[data-search-results] a[href="/transits#lunar-node-rahu"]');
+  await expect(result.locator('[lang="fr"]')).toHaveText("Râhu");
+  await result.click();
+  const reference = page.locator("#lunar-node-rahu");
+  await expect(reference).toBeVisible();
+  await expect(reference).toContainText("ascending");
+});

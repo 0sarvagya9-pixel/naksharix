@@ -1,3 +1,4 @@
+import { CALCULATION_CONTRACT_VERSION } from "@/lib/astrology/calculation-contract";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { fail, handleApiError, ok } from "@/lib/api";
@@ -51,6 +52,6 @@ export async function GET(request: NextRequest) {
       luckyColor: content.luckyColor,
       remedy: content.remedy,
       notice
-    },{headers:{"Content-Language":contentLocale === "hinglish" ? "hi-Latn" : contentLocale,"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow"}});
+    },{headers:{"Content-Language":contentLocale === "hinglish" ? "hi-Latn" : contentLocale,"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow","X-Naksharix-Calculation-Contract":CALCULATION_CONTRACT_VERSION,"X-Naksharix-Calculation-Scope":"sign_guidance"}});
   } catch (error) { return handleApiError(error); }
 }

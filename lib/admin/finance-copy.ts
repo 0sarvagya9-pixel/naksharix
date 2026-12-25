@@ -21,6 +21,12 @@ const words = {
   noBalance: ["No pending payout balances found.", "कोई बकाया वितरण राशि नहीं मिली।", "Koi payout baaki nahi mila."],
   recentPayouts: ["Recent payout records", "हाल के भुगतान वितरण रिकॉर्ड", "Haal ke payout records"],
   noPayouts: ["No payouts recorded yet.", "अभी कोई भुगतान वितरण दर्ज नहीं है।", "Abhi koi payout darj nahi hai."],
+  salesGoalTitle: ["10,000 Genuine Paid Digital Report Sales Goal", "10,000 वास्तविक भुगतान वाली डिजिटल रिपोर्ट बिक्री लक्ष्य", "10,000 asli paid digital report bikri lakshya"],
+  salesGoalTarget: ["Target orders", "लक्ष्य ऑर्डर", "Target orders"],
+  salesGoalRemaining: ["Remaining genuine orders", "शेष वास्तविक ऑर्डर", "Baaki asli orders"],
+  salesGoalProgress: ["Verified progress", "सत्यापित प्रगति", "Verified progress"],
+  salesGoalStatusOpen: ["Commercial milestone open — counts only live captured non-refunded customer report orders.", "व्यावसायिक लक्ष्य खुला है — केवल वास्तविक, अप्रतिदेय ग्राहक रिपोर्ट ऑर्डर गिने जाते हैं।", "Commercial lakshya khula hai — sirf asli live captured non-refunded customer report orders gine jaate hain."],
+  salesGoalStatusMet: ["10,000 verified paid digital report orders reached.", "10,000 सत्यापित भुगतान वाले डिजिटल रिपोर्ट ऑर्डर पूरे हुए।", "10,000 verified paid digital report orders poore hue."],
 } as const satisfies Record<string, LocalizedCopy>;
 
 export const financeCopy = (locale: Locale) => selectCopy(words, locale);

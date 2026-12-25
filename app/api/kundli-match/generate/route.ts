@@ -1,3 +1,4 @@
+import { calculationContractHeaders } from "@/lib/astrology/calculation-contract";
 import { NextRequest } from "next/server";
 import { matchingRequestSchema } from "@/lib/matching/request-schema";
 import { fail, handleApiError, ok, validateJson } from "@/lib/api";
@@ -30,12 +31,15 @@ export async function POST(request: NextRequest) {
         provider.getBirthChart(groom) as Promise<BirthChartData>
       ]);
       const report = buildPremiumCompatibilityReport(bride, groom, brideChart, groomChart, language, cacheKey);
+      // Do not replace explicit unavailable results with a generated diagnosis
+      // or the complete-report fallback when required chart evidence is absent.
+      if (!report.gunaMilan.available || !report.manglikComparison.available) return report;
       const prompt = buildKundliMatchPrompt(report, language);
       const aiSummary = await completeAstrologyPrompt(prompt.system, prompt.user, matchFallback(language));
       return { ...report, aiSummary };
     });
 
-    return ok({ report: cached.value, cacheStatus: cached.cacheStatus, meta: { provider: providerName } });
+    return ok({ report: cached.value, cacheStatus: cached.cacheStatus, meta: { provider: providerName } }, { headers: calculationContractHeaders(cached.value) });
   } catch (error) {
     logMatchStep("failure", { category: error instanceof AstrologyProviderUnavailableError ? "provider_unavailable" : "calculation_failed" });
     if (error instanceof AstrologyProviderUnavailableError) return fail(translatedApiMessage(readLanguageFromRequest(request), "serviceUnavailable"), 503);

@@ -1,0 +1,58 @@
+name: Stage 2 exact merged development regression
+on:
+  push:
+    branches: [development/seo-completion-20261204]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: stage2-exact-development-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  web_ci:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false
+    uses: ./.github/workflows/ci.yml
+  dated_search:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false
+    uses: ./.github/workflows/stage2-dated-panchang-extension-admission-20261207.yml
+  android:
+    if: github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false
+    uses: ./.github/workflows/android-native-build.yml
+  engineering_receipt:
+    if: always() && !cancelled() && github.repository == '0sarvagya9-pixel/naksharix' && github.event.repository.private == false
+    needs: [web_ci, dated_search, android]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Record exact source and require every engineering group to pass
+        shell: bash
+        env:
+          WEB_RESULT: ${{ needs.web_ci.result }}
+          SEARCH_RESULT: ${{ needs.dated_search.result }}
+          ANDROID_RESULT: ${{ needs.android.result }}
+        run: |
+          set -euo pipefail
+          python <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          git=lambda ref: subprocess.check_output(['git','rev-parse',ref],text=True).strip()
+          source=git('HEAD')
+          assert source==os.environ['GITHUB_SHA']
+          results={key:os.environ[name] for key,name in [('webCI','WEB_RESULT'),('datedSearch','SEARCH_RESULT'),('android','ANDROID_RESULT')]}
+          passed=all(result=='success' for result in results.values())
+          evidence={'status':'PASS_EXACT_COMBINED_ENGINEERING' if passed else 'FAIL_EXACT_COMBINED_ENGINEERING','sourceCommit':source,'sourceTree':git('HEAD^{tree}'),'mobileTree':git('HEAD:mobile-app'),'runId':os.environ['GITHUB_RUN_ID'],'results':results,'stage2FullyClosed':False,'productionApproved':False,'nativeLanguageApproved':False,'commercialAcceptanceClaimed':False,'paidProviderCalls':0}
+          Path('stage2-engineering-receipt.json').write_text(json.dumps(evidence,indent=2)+'\n')
+          print(json.dumps(evidence))
+          assert passed
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-exact-combined-engineering-receipt
+          path: stage2-engineering-receipt.json
+          retention-days: 14
+          if-no-files-found: error

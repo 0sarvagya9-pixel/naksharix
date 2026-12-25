@@ -6,6 +6,11 @@ export const seasonalCopy = {
       "intro": "The main Simhastha Kumbh Mela period in Maharashtra is 15 June to 30 September 2027. The wider Simhastha runs from 31 October 2026 to 24 July 2028. The principal Amrut Snans include 2 and 31 August, and separate September dates in Nashik and Trimbakeshwar.",
       "sections": [
         [
+          "Last day of the main Mela period",
+          "The official Maharashtra schedule lists 30 September 2027 as the last day of the main Mela period, which begins on 15 June. This is different from the end of the wider Simhastha: the flag-lowering ceremony is listed for 24 July 2028. When planning a visit, check which period an announcement refers to and recheck the official schedule before travel. A reference date does not reserve a ceremony or bathing access.",
+          "https://simhasthamahakumbh.maharashtra.gov.in/live-event-schedule"
+        ],
+        [
           "Amrut Snan and Shahi Snan",
           "Shahi Snan is the traditional name for the principal bathing observances; official announcements use Amrut Snan. The third observance has separate dates at Ramtirth and Kushavarta Tirth. Verify your intended site and date.",
           "https://simhasthamahakumbh.maharashtra.gov.in/faqs"
@@ -31,6 +36,11 @@ export const seasonalCopy = {
       "title": "नाशिक–त्र्यंबकेश्वर सिंहस्थ कुंभ मेला 2027",
       "intro": "महाराष्ट्र में सिंहस्थ कुंभ की मुख्य मेला अवधि 15 जून से 30 सितंबर 2027 तक है। व्यापक सिंहस्थ 31 अक्टूबर 2026 से 24 जुलाई 2028 तक है। प्रमुख अमृत स्नान 2 और 31 अगस्त तथा सितंबर में नाशिक और त्र्यंबकेश्वर की अलग-अलग तिथियों पर हैं।",
       "sections": [
+        [
+          "मुख्य मेला अवधि का अंतिम दिन",
+          "महाराष्ट्र की आधिकारिक समय-सारणी में 15 जून से शुरू होने वाली मुख्य मेला अवधि का अंतिम दिन 30 सितंबर 2027 है। व्यापक सिंहस्थ का समापन इससे अलग है: ध्वजावतरण 24 जुलाई 2028 को सूचीबद्ध है। यात्रा की योजना बनाते समय देखें कि सूचना किस अवधि की बात कर रही है और निकलने से पहले आधिकारिक समय-सारणी फिर जाँचें। संदर्भ तिथि से पूजा या स्नान प्रवेश आरक्षित नहीं होता।",
+          "https://simhasthamahakumbh.maharashtra.gov.in/live-event-schedule"
+        ],
         [
           "शाही स्नान और अमृत स्नान",
           "शाही स्नान प्रमुख स्नान का पारंपरिक नाम है। सरकारी सूचनाओं में अमृत स्नान शब्द प्रयुक्त है। तृतीय स्नान नाशिक के रामतीर्थ और त्र्यंबकेश्वर के कुशावर्त तीर्थ में अलग-अलग तिथियों पर है। अपने स्थान और तिथि की पुष्टि करें।",

@@ -1,0 +1,39 @@
+name: S2-05 to S2-07 shared SKU image metadata acceptance
+on:
+  push:
+    branches: [fix/stage2-exact-sku-photo-qualification-20261206]
+    paths:
+      - '.github/workflows/stage2-sku-photo-qualification.yml'
+      - 'scripts/qa-stage2-sku-photo-qualification.mjs'
+      - 'lib/shop/organic-discovery.ts'
+      - 'lib/ops/commercial-readiness.ts'
+permissions:
+  contents: read
+jobs:
+  sku-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Verify original gallery and actual shared eligibility logic
+        shell: bash
+        run: |
+          set -euo pipefail
+          S2_SHOP_EVIDENCE=stage2-sku-photo-evidence.json node scripts/qa-stage2-sku-photo-qualification.mjs
+          node scripts/qa-merchant-feed.mjs
+          node scripts/qa-organic-shop-sales.mjs
+          node --experimental-strip-types scripts/qa-shop-photo-rights.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-sku-photo-metadata-evidence
+          path: stage2-sku-photo-evidence.json
+          retention-days: 7
+          if-no-files-found: warn

@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 
 const root = process.cwd();
@@ -65,3 +66,6 @@ for (const result of results) {
 console.log(`\nPDF generation QA summary: ${JSON.stringify(counts)}`);
 
 if (counts.FAILED) process.exit(1);
+
+// Exercise the real renderer with pinned fonts, including mixed-script rejection.
+execFileSync(process.execPath, [path.join(root, "scripts/qa-pdf-common-script-font-fallback.mjs")], { cwd: root, stdio: "inherit", timeout: 180000 });

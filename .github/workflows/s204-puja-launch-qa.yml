@@ -1,0 +1,66 @@
+name: S2-04 Puja service software acceptance
+on:
+  pull_request:
+    branches: [development/seo-completion-20261204]
+    paths:
+      - 'lib/puja/**'
+      - 'app/api/puja/**'
+      - 'app/api/admin/puja*/**'
+      - 'lib/deferred-services/**'
+      - 'app/api/deferred-services/**'
+      - 'app/api/admin/deferred-services/**'
+      - 'scripts/qa-s204-puja-launch-runtime.mjs'
+      - '.github/workflows/s204-puja-launch-qa.yml'
+permissions:
+  contents: read
+jobs:
+  actual-puja-and-planning-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: naksharix
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d naksharix"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      CI: "true"
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/naksharix?schema=public
+      JWT_SECRET: ci-secret-ci-secret-ci-secret-ci-secret
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      ASTROLOGY_PROVIDER: own_engine
+      EMAIL_PROVIDER: disabled
+      AI_ASTROLOGER_ENABLED: "false"
+      AI_REPORT_GENERATOR_ENABLED: "false"
+      SUBSCRIPTIONS_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npx prisma db push --skip-generate
+      - run: npm run typecheck
+      - name: Test all Puja activation and booking paths on actual isolated storage
+        run: node scripts/qa-s204-puja-launch-runtime.mjs
+      - name: Requalify all approved deferred-service request and planning lifecycles
+        run: |
+          node --experimental-strip-types scripts/qa-deferred-service-contract.mjs
+          node scripts/qa-deferred-service-runtime.mjs
+          node scripts/qa-deferred-planning-runtime.mjs
+          node scripts/qa-puja-partner-amendment.mjs
+          node scripts/qa-puja-coming-soon.mjs
+          node scripts/qa-puja-offerings.mjs

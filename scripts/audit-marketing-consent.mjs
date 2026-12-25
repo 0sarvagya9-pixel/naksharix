@@ -19,9 +19,15 @@ export function reconcileMarketingConsent(records, snapshot, excludedEmails=[]) 
     throw Error("Supply a dated, complete snapshot of one Brevo list with its declared total.");
   }
   const provider=new Map(), duplicate=new Set(), localCounts=new Map();
+  let invalidProviderRows=0;
+  const providerState = contact => {
+    if (contact?.emailBlacklisted===true || (Array.isArray(contact?.listUnsubscribed)&&contact.listUnsubscribed.includes(snapshot.listId))) return "suppressed";
+    if (contact?.emailBlacklisted===false && Array.isArray(contact.listUnsubscribed) && Array.isArray(contact.listIds) && contact.listIds.includes(snapshot.listId)) return "listed";
+    return "unknown";
+  };
   for (const contact of snapshot.contacts) {
     const email=mailbox(contact?.email);
-    if (!email) continue;
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { invalidProviderRows++; continue; }
     if (provider.has(email)) duplicate.add(email);
     provider.set(email,contact);
   }
@@ -32,6 +38,7 @@ export function reconcileMarketingConsent(records, snapshot, excludedEmails=[]) 
   const excluded=new Set(excludedEmails.map(mailbox).filter(Boolean));
   const reasons={},interests={};
   let providerSuppressionReview=0;
+  const providerOnlyStates={listed:0,suppressed:0,unknown:0,duplicate:0};
   for (const r of records) {
     const email=mailbox(r.emailAtConsent), p=provider.get(email);
     const listed=p && Array.isArray(p.listIds) && p.listIds.includes(snapshot.listId);
@@ -55,9 +62,22 @@ export function reconcileMarketingConsent(records, snapshot, excludedEmails=[]) 
       providerSuppressionReview++;
     }
   }
-  const providerOnlyAddresses=[...provider.keys()].filter(email=>!localCounts.has(email)).length;
-  return {listId:snapshot.listId,providerOnlyAddresses,providerSnapshotAt:snapshot.capturedAt,websiteConsentRows:records.length,providerListRows:snapshot.count,
-    reasons,matchedBySelectedInterest:interests,providerSuppressionReview,sendAuthorized:false};
+  // Contacts with no current website consent are never admitted just because
+  // the provider already has an address. Include these in the operator's
+  // reconciliation evidence without exporting or mutating recipient records.
+  for(const [email,contact] of provider) {
+    if(localCounts.has(email)) continue;
+    if(duplicate.has(email)) providerOnlyStates.duplicate++;
+    else providerOnlyStates[providerState(contact)]++;
+  }
+  const providerOnlyAddresses=Object.values(providerOnlyStates).reduce((a,b)=>a+b,0);
+  const providerOnlySuppressionReview=providerOnlyStates.listed+providerOnlyStates.unknown+providerOnlyStates.duplicate;
+  const providerStateUnknownRows=[...provider].filter(([email,contact])=>duplicate.has(email)||providerState(contact)==="unknown").length;
+  return {listId:snapshot.listId,providerOnlyAddresses,providerOnlyStates,providerOnlySuppressionReview,invalidProviderRows,
+    providerStateUnknownRows,providerSnapshotAt:snapshot.capturedAt,websiteConsentRows:records.length,providerListRows:snapshot.count,
+    reasons,matchedBySelectedInterest:interests,providerSuppressionReview,
+    unresolvedProviderReview:providerSuppressionReview+providerOnlySuppressionReview+invalidProviderRows,
+    sendAuthorized:false};
 }
 
 export async function auditConsentDatabase(prisma,snapshot,excludedEmails) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { RoyalZodiacMedallion } from "@/components/horoscope/royal-zodiac-medallion";
@@ -120,6 +120,25 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
   const [paused, setPaused] = useState(false);
   const [manuallyPaused, setManuallyPaused] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(true);
+  const cosmosPhotoRef = useRef<HTMLDivElement>(null);
+  const [cosmosBackgroundReady, setCosmosBackgroundReady] = useState(false);
+
+  useEffect(() => {
+    const photo = cosmosPhotoRef.current;
+    if (!photo) return;
+    if (typeof window.IntersectionObserver !== "function") {
+      setCosmosBackgroundReady(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setCosmosBackgroundReady(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "800px 0px" });
+    observer.observe(photo);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -288,7 +307,8 @@ export function EditorialHome({featuredShopPrices={},pujaEnabled=false,available
 
       <section className="nx-ed-cosmos-split" aria-labelledby="nx-ed-horoscope-title">
         <div className="nx-ed-container nx-ed-cosmos-inner">
-          <div className="nx-ed-cosmos-photo">
+          <div className="nx-ed-cosmos-photo" ref={cosmosPhotoRef} data-cosmos-background-ready={cosmosBackgroundReady ? "true" : "false"}>
+            <noscript><style>{`body.naksh-page-bg #main-content .nx-editorial .nx-ed-cosmos-photo::before{background-image:url('/naksharix/zodiac-wheel-gold.jpg')}`}</style></noscript>
             <Image src={GOLDEN_HORIZON} alt={preview?tx("Complete golden zodiac wheel"):zodiacCopy.artworkAlt} fill sizes="(max-width: 850px) 100vw, 45vw" quality={85} />
             <div className="nx-ed-cosmos-photo-label"><Sun size={18} aria-hidden="true"/> <span lang={preview?.code} dir={preview?.direction}>{preview?.copy.reflection??zodiacCopy.reflection}</span></div>
           </div>

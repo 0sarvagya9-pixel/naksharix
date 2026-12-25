@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "locale": "bgc",
-  "corpusSha256": "dac37b5d00ba9270fe69b0ae7bda608d1aef52bf61d21b865065c762311b1461",
-  "sourceCommit": "8d98e100f31a7de36ad3fd227065c754602cc972",
+  "corpusSha256": "8e5958bf3a9d2b8f20b3e6c3441808157fc11e0684464b1fd8dd692d730aa3a6",
+  "sourceCommit": "b080e5c8bf4499812abf6eebd980db2f7047e5c3",
   "method": "Source-bound lexical candidates, checked against named target-language field records or direct native spellings",
   "nativeReviewPassed": 0,
   "releaseAuthorized": false,
@@ -108,19 +108,6 @@
         "member": "common/main/bgc.xml",
         "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
         "xpath": "/ldml/dates/calendars/calendar[@type='gregorian']/days/dayContext[@type='format']/dayWidth[@type='wide']/day[@type='sat']",
-        "license": "Unicode-3.0"
-      }
-    },
-    "authored.74cd23b4d0f5e2fec664c8ace0b30f8d": {
-      "sourceSha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
-      "text": "अंग्रेजी",
-      "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
-      "sourceEvidence": {
-        "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
-        "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
-        "member": "common/main/bgc.xml",
-        "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
-        "xpath": "/ldml/localeDisplayNames/languages/language[@type='en']",
         "license": "Unicode-3.0"
       }
     },
@@ -299,6 +286,29 @@
         "license": "CC-BY-4.0",
         "basis": "Wichmann et al. 2025, ASJP version 21, concept 1405 NAME. The phonetic word independently supports the separate source-bound project spelling in dictionary.name."
       }
+    }
+  },
+  "retiredEntries": {
+    "authored.74cd23b4d0f5e2fec664c8ace0b30f8d": {
+      "entry": {
+        "sourceSha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+        "text": "अंग्रेजी",
+        "reviewStatus": "DRAFT_NATIVE_REVIEW_REQUIRED",
+        "sourceEvidence": {
+          "reference": "https://www.unicode.org/Public/cldr/48/core.zip",
+          "archiveSha256": "06c7c698d6fd8d67cefac15a0206b0109b00e0ef1636f86f84449fa959561f74",
+          "member": "common/main/bgc.xml",
+          "xmlSha256": "3761158d70d37648a2e99b362db9b9620f5ef761b35aedd4b2666c37d978c890",
+          "xpath": "/ldml/localeDisplayNames/languages/language[@type='en']",
+          "license": "Unicode-3.0"
+        }
+      },
+      "reason": "SOURCE_UNIT_NO_LONGER_IN_CORPUS",
+      "previousCorpusSha256": "dac37b5d00ba9270fe69b0ae7bda608d1aef52bf61d21b865065c762311b1461",
+      "previousSourceCommit": "8d98e100f31a7de36ad3fd227065c754602cc972",
+      "originalFileSha256": "7d5c414605ba826f064fae2c64acaf7009d9291679cd6f694e4cb81a04d709e7",
+      "runtimeAdmission": false,
+      "nativeApproval": false
     }
   }
 }

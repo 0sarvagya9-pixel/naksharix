@@ -14,8 +14,15 @@ export function tarotDisplayLocale(locale: Locale, preview?: string): TarotDispl
 export function tarotLang(locale: TarotDisplayLocale) {
   return locale === "hinglish" ? "hi-Latn" : locale;
 }
-export function tarotCardName(name: string, locale: TarotDisplayLocale) {
-  return Object.hasOwn(cards, name) ? cards[name as CardName][locale].name : name;
+export function tarotCardAnchor(name: string) {
+  return "tarot-card-" + name.toLowerCase().replaceAll(" ", "-");
+}
+
+export function tarotReferenceCards(locale: TarotDisplayLocale) {
+  return Object.entries(cards).map(([name, translations]) => ({
+    id: tarotCardAnchor(name),
+    ...translations[locale]
+  }));
 }
 export function cardReflection(card: TarotCard, locale: TarotDisplayLocale) {
   const entry = cards[card.name][locale];

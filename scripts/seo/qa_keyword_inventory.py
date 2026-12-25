@@ -7,6 +7,8 @@ import sqlite3
 import tempfile
 import unittest
 
+# unittest discovers this imported TestCase in the existing native SEO QA step.
+from qa_prepare_recovered_drafts import DraftAdapterTest
 from attach_external_labels import validated_rows
 from attach_cldr_zodiac import direct_names
 from attach_localized_draft_terms import editorial_intent_matches

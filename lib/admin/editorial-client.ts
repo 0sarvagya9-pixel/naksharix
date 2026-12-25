@@ -1,5 +1,6 @@
 const record=(v:unknown):v is Record<string,unknown>=>Boolean(v)&&typeof v==="object"&&!Array.isArray(v);
 const text=(v:unknown):v is string=>typeof v==="string"&&v.trim().length>0;
+export function reviewRevisionAdvanced(value:unknown,previous:string){return typeof value==="string"&&Number.isFinite(Date.parse(previous))&&Number.isFinite(Date.parse(value))&&Date.parse(value)>Date.parse(previous);}
 export function credentialRecorded(value:unknown,profileId:string,decision:string){return record(value)&&value.recorded===true&&value.profileId===profileId&&value.decision===decision;}
 export function profileRecorded(value:unknown,profileId:string,action:string){const expected=({APPROVE:"APPROVED",REJECT:"REJECTED",PENDING:"PENDING_REVIEW"} as Record<string,string>)[action];return record(value)&&record(value.profile)&&value.profile.id===profileId&&Boolean(expected)&&value.profile.status===expected;}
 export type ArticleDraft={title:string;excerpt:string;content:string;category:string;tags:string[];status:"DRAFT"|"PUBLISHED"};

@@ -1,0 +1,75 @@
+name: S2-10 digital package exact document binding
+on:
+  push:
+    branches: [fix/stage2-package-document-binding-20261206]
+    paths:
+      - '.github/workflows/stage2-package-document-binding.yml'
+      - 'lib/digital-packages/**'
+      - 'app/api/digital-packages/**'
+      - 'scripts/qa-digital-package*.mjs'
+permissions:
+  contents: read
+jobs:
+  package-binding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: naksharix
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/naksharix?schema=public
+      JWT_SECRET: ci-secret-ci-secret-ci-secret-ci-secret
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      ASTROLOGY_PROVIDER: own_engine
+      AI_ASTROLOGER_ENABLED: "false"
+      AI_REPORT_GENERATOR_ENABLED: "false"
+      SUBSCRIPTIONS_ENABLED: "false"
+      EMAIL_PROVIDER: disabled
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run typecheck
+      - run: node --experimental-strip-types scripts/qa-digital-package-contract.mjs
+      - name: Create and verify disposable schema
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e 'const u=new URL(process.env.DATABASE_URL);if(process.env.CI!=="true"||u.hostname!=="localhost"||u.port!=="5432"||u.pathname!=="/naksharix")process.exit(1)'
+          npx prisma db push --skip-generate
+          node scripts/qa-align-disposable-feature-schema.mjs
+      - name: Exercise actual renderer and paid-item ledger in isolated PostgreSQL
+        env:
+          PACKAGE_QA_DIR: ${{ runner.temp }}/stage2-package-renderings
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/qa-digital-package-runtime.mjs | tee stage2-package-binding.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-package-document-binding-evidence
+          path: stage2-package-binding.log
+          retention-days: 7
+          if-no-files-found: warn

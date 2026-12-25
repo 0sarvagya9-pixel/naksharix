@@ -13,6 +13,7 @@ import {creditUsageEnabled,creditSchemaReady,reserveAiCredit,finishAiCredit} fro
 import {validCreditIntent} from "@/lib/ai/credit-contract";
 import {previewResponseLanguage} from "@/lib/ai/preview-response-language";
 import { savedChartContext } from "@/lib/ai/saved-chart-context";
+import { resolveChatBirthChartContext } from "@/lib/ai/chat-chart-context";
 import {detectChatLanguage} from "@/lib/ai/detect-chat-language";
 
 const schema = z.object({
@@ -71,15 +72,25 @@ export async function POST(request: NextRequest) {
       if (!await claimAnonymousAiQuota(request)) return fail(rateLimitMessage(language), 429);
     }
     const parsed = parseAstrologyChat(body.messages, body.kundliContext);
-    const memory = buildMemory(body.kundliContext, parsed);
+    let memory = buildMemory(body.kundliContext, parsed);
+    const resolvedChart = chartFacts ? null : resolveChatBirthChartContext(parsed);
+    const effectiveChartFacts = resolvedChart?.status === "calculated" ? resolvedChart.chartFacts : chartFacts;
+    const promptContext = resolvedChart && resolvedChart.status !== "none" && resolvedChart.status !== "calculated"
+      ? [memory, resolvedChart.note].filter(Boolean).join("\n")
+      : resolvedChart?.status === "calculated"
+        ? [memory, `Resolved birth place: ${resolvedChart.place.displayName} (${resolvedChart.place.timezone}); Normalized birth date/time: ${resolvedChart.dateOfBirth} ${resolvedChart.timeOfBirth}`].filter(Boolean).join("\n")
+        : memory;
+    if (resolvedChart?.status === "calculated" && !memory.includes("Calculated Lagna:")) {
+      memory = [memory, `Calculated Lagna: ${resolvedChart.chartFacts.ascendant}; Moon: ${resolvedChart.chartFacts.moonSign}; Nakshatra: ${resolvedChart.chartFacts.lunarMansion.name ?? "computed"}`].filter(Boolean).join("\n").slice(0, 3500);
+    }
 
     try {
       const answer = await chatWithAstrologerAIStrict({
         messages: body.messages,
         language: aiLanguage,
         responseLocale:responseLanguage?.code,
-        kundliContext: memory,
-        chartFacts,
+        kundliContext: promptContext,
+        chartFacts: effectiveChartFacts,
         parsedContext: parsed
       });
       if(reservation){
@@ -88,7 +99,7 @@ export async function POST(request: NextRequest) {
       }
       return ok({ answer, memory, parsed,creditUsed:body.billing==="credit"?1:0,
         answerLanguageRequested:responseLanguage?.code ?? language,
-        ...(responseLanguage?{responseLocaleRequested:responseLanguage.code}:{}) });
+        ...(responseLanguage?{responseLocaleRequested:responseLanguage.code,answerLanguageAssessment:"script-compatible-unverified" as const}:{}) });
     } catch (error) {
       if (isGeminiChatProviderError(error)) {
         return fail(translatedApiMessage(language, "serviceUnavailable"), 503);

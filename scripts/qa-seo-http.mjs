@@ -1,3 +1,4 @@
+import { verifyMoonPhaseSearch } from "./seo/qa_moon_phase_http.mjs";
 import assert from "node:assert/strict";
 
 const base = (process.env.PLAYWRIGHT_BASE_URL || process.env.NEXT_PUBLIC_APP_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
@@ -28,6 +29,33 @@ function hrefMatches(tag, path) {
 
 
 const hindiArticleSlugs=["kundli-matching-score","tarot-reflection"];
+// Structured data must be available to HTML-only readers and describe the
+// same public directory links visible in the server-rendered page.
+{
+ const response=await fetch(base+"/astrology");
+ assert.equal(response.status,200,"Astrology directory unavailable");
+ const html=await response.text();
+ const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+   .filter(([,attributes])=>/\bid="astrology-services-schema"/.test(attributes)&&/\btype="application\/ld\+json"/.test(attributes));
+ assert.equal(scripts.length,1,"Astrology ItemList must be present once in the initial HTML");
+ const data=JSON.parse(scripts[0][2]);
+ assert.equal(data["@context"],"https://schema.org");
+ assert.equal(data["@type"],"ItemList");
+ const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"");
+ const expected=[
+  ["Astrology","/astrology"],["Horoscope","/horoscope"],
+  ["Kundli","/kundli"],["Numerology","/numerology"],
+  ["Tarot Reading","/tarot"],["Panchang","/panchang"]
+ ];
+ assert.deepEqual(data.itemListElement,expected.map(([name,path],index)=>({
+  "@type":"ListItem",position:index+1,name,url:absolute(path)
+ })),"Astrology ItemList must match the six existing public directory destinations");
+ for(const [name,path] of expected){
+  assert.ok(visible.includes('href="'+path+'"'),"Structured destination is not visible: "+path);
+  assert.ok(new RegExp("<h2\\b[^>]*>"+name+"<\\/h2>").test(visible),"Structured name is not visible: "+name);
+ }
+ console.log("ASTROLOGY_DIRECTORY_SSR_SCHEMA=PASS;PUBLIC_DESTINATIONS=6;INITIAL_HTML=YES");
+}
 for(const slug of hindiArticleSlugs){
  const path="/hi/blog/"+slug,response=await fetch(base+path);
  assert.equal(response.status,draftGuidePreview?200:404,"Hindi editorial route release gate: "+path);
@@ -240,6 +268,32 @@ for (const [path,topic,english,hindi,links] of [
     assert.ok([...html.matchAll(/<link\b[^>]*\brel="canonical"[^>]*>/gi)].map(m=>m[0]).some(tag=>hrefMatches(tag,path)),"Guide canonical "+path);
   }
 }
+// Exercise the first visible search card and its destination in the built site.
+const searchJourneys = [
+  { query: "Explain the rising sign", page: "/blog/lagna-vs-rashi", anchor: "answer-reading-the-ascendant-and-moon-sign-in-one-chart", next: "/kundli" },
+  { query: "Definition of Vimshottari", page: "/blog/vimshottari-dasha-timeline", anchor: "answer-reading-a-vimshottari-dasha-date", next: "/free-calculators/dasha-calculator" },
+  { query: "Daily horoscope for Aries", page: "/horoscope/aries", next: "/horoscope/aries/today" },
+];
+for (const journey of searchJourneys) {
+  const response = await fetch(base + "/search?" + new URLSearchParams({ q: journey.query }));
+  assert.equal(response.status, 200);
+  const search = stripMarkup(await response.text());
+  const results = search.match(/<div\b[^>]*\bdata-search-results(?:="[^"]*")?[^>]*>([\s\S]*)/i);
+  const first = results?.[1].match(/<a\b[^>]*\bhref="([^"]+)"/i)?.[1];
+  assert.equal(first, journey.page + (journey.anchor ? "#" + journey.anchor : ""));
+  const destination = await fetch(base + journey.page);
+  assert.equal(destination.status, 200);
+  const document = stripMarkup(await destination.text());
+  if (journey.anchor) assert.ok(document.includes('id="' + journey.anchor + '"'));
+  assert.ok(document.includes('href="' + journey.next + '"'));
+  assert.equal((await fetch(base + journey.next)).status, 200);
+}
+console.log("SEMANTIC_SEARCH_HTTP=PASS;FIRST_CARDS=3;EDITORIAL_ANCHORS=2;FOLLOW_ON_ROUTES=3");
+
 const guideDirectory=await(await fetch(base+"/llms.txt")).text();
 assert.ok(guideDirectory.includes("https://www.naksharix.com/weekly-love-horoscope")&&guideDirectory.includes("https://www.naksharix.com/free-calculators/name-number-calculator"));
 console.log("QUERY_LED_PUBLIC_GUIDES_HTTP=PASS;2_EXISTING_ROUTES;EN_HI_VISIBLE;CANONICAL;PUBLIC_TOOL_LINKS");
+
+if (["localhost", "127.0.0.1", "[::1]"].includes(new URL(base).hostname)) {
+  await verifyMoonPhaseSearch(base, draftGuidePreview);
+}

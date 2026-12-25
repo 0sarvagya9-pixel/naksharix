@@ -26,3 +26,5 @@ function karanaFromElongation(elongation: number) {
   if (halfTithi >= 60) return "Naga";
   return repeatingKaranas[(halfTithi - 2) % repeatingKaranas.length];
 }
+
+export { tithis, yogas, karanaFromElongation };

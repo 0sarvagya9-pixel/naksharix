@@ -12,6 +12,32 @@ export type GrowthPage = {
   sections?: { heading: string; body: string }[];
 };
 
+// These explanations describe this application's birth-input and Ashtakoota
+// rules. Terminology references: IMD Rashtriya Panchang and Drik Panchang's
+// Janma Patrika / Lagna guides; they do not establish relationship outcomes.
+// https://mausam.imd.gov.in/responsive/rashtriyPanchang.php
+// https://www.drikpanchang.com/jyotisha/kundali/janma-kundali.html
+// https://www.drikpanchang.com/utilities/horoscope/hindu-lagna-calculator.html
+// https://www.astrosage.com/freechart/matchmaking.asp
+export const matchingGuideQuestions = {
+  birthCharts: {
+    question: "What does online horoscope matching compare?",
+    answer: "In this calculator, horoscope matching compares two birth charts using the traditional Ashtakoota method. Enter each person's recorded birth date, local birth time and birthplace, with their permission. The eight-factor total uses the Moon's sign and Nakshatra in those charts; it does not compare two daily Sun-sign forecasts. Check the separate factor scores and the entered details before interpreting the total. If a birth time is unknown, do not invent one to obtain a definite result."
+  },
+  panchang: {
+    question: "Does a Panchang replace the two birth charts?",
+    answer: "A daily Panchang describes calendar conditions for a selected date and place, including Tithi and Nakshatra. Guna Milan instead compares the Moon's position at each person's birth. A printed almanac may contain matching tables, but today's Panchang entry does not supply the two birth positions or a personal compatibility score. Use both sets of recorded birth details in the matching calculator. Choosing a ceremony date is a separate question; the 36-point total does not select a wedding Muhurat."
+  },
+  lagna: {
+    question: "Does matching the Lagna give the Guna score?",
+    answer: "Lagna is the ascendant, the zodiac sign rising at the eastern horizon for a time and place. It is different from the Moon sign. This calculator's 36-point Ashtakoota total uses the two Moon signs and birth Nakshatras, so matching two ascendant names alone does not produce that total. A fuller traditional chart discussion may consider Lagna and other factors separately. Keep the recorded birth time and place accurate, and distinguish the eight-factor score from those additional interpretations."
+  },
+  patrika: {
+    question: "What is a Janma Patrika in Kundli matching?",
+    answer: "In this birth-chart context, Janma Patrika, Janam Kundali and Kundli refer to a chart prepared from birth details. A chart name is not an extra scoring factor. For a comparison, check that each person's record contains the correct date, local time and birthplace, then review the Moon sign and Nakshatra used by the calculator. A name on an invitation or a general daily horoscope cannot replace those inputs. Read the factor breakdown and treat the result as a traditional reference, not a decision about the relationship."
+  },
+} as const;
+
 export const growthPages: Record<string, GrowthPage> = {
   "free-kundli": {
     slug: "free-kundli",
@@ -57,7 +83,8 @@ export const growthPages: Record<string, GrowthPage> = {
       { question: "Is Manglik part of the 36-point score?", answer: "No. Manglik is a separate traditional chart assessment. Treat its interpretation cautiously, not as a definitive label." },
       { question: "Can a score decide whether a couple should marry?", answer: "No. Relationship choices require mutual consent, compatibility, respect and informed judgment; astrology cannot guarantee an outcome." },
       { question: "How many Gunas are compared in traditional Kundli Milan?", answer: "Ashtakoota compares eight traditional categories with weighted scores totaling up to 36 points. Look at the factor breakdown instead of a total alone." },
-      { question: "Does a Manglik result mean a marriage will fail?", answer: "No. Manglik is a traditional, separate chart interpretation, not a scientific test of relationship outcomes. Focus on consent, communication and real-life compatibility." }
+      { question: "Does a Manglik result mean a marriage will fail?", answer: "No. Manglik is a traditional, separate chart interpretation, not a scientific test of relationship outcomes. Focus on consent, communication and real-life compatibility." },
+      ...Object.values(matchingGuideQuestions)
     ]
   },
   "daily-horoscope": {
