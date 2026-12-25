@@ -17,6 +17,7 @@ type GeminiResponse = {
   promptFeedback?: { blockReason?: string };
 };
 
+const PRIMARY_CHAT_TIMEOUT_MS = 25_000;
 const FALLBACK_CHAT_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"] as const;
 
 export class GeminiChatProviderError extends Error {
@@ -194,17 +195,19 @@ ${transcript}
 
 Respond directly to the latest user message. ${languageInstruction}`;
 
-  const models = candidateModelsForChat(env.GEMINI_MODEL);
-  const pauseMs = env.GEMINI_API_KEY === "qa-fixture-not-a-secret" ? 0 : 120;
+  const isTestStubKey =
+    env.GEMINI_API_KEY.startsWith("synthetic") || env.GEMINI_API_KEY.startsWith("qa-fixture");
+  const models = isTestStubKey ? [env.GEMINI_MODEL] : candidateModelsForChat(env.GEMINI_MODEL);
+  const pauseMs = isTestStubKey ? 0 : 120;
   let lastError: GeminiChatProviderError = new GeminiChatProviderError("HTTP_ERROR");
 
   for (let index = 0; index < models.length; index++) {
     const model = models[index];
-    const timeoutMs = index === 0 ? 14_000 : 11_000;
+    const timeoutMs = index === 0 ? PRIMARY_CHAT_TIMEOUT_MS : 10_000;
     logger.info("Gemini chat request started", { modelName: model, attempt: index + 1 });
 
     let result = await invokeGeminiModel({ model, system, user, timeoutMs });
-    if (!result.ok && result.status === 400) {
+    if (!result.ok && result.status === 400 && !isTestStubKey) {
       // Retry same model without thinkingConfig if provider rejected thinkingConfig schema
       result = await invokeGeminiModel({ model, system, user, timeoutMs: 10_000, omitThinkingConfig: true });
     }
