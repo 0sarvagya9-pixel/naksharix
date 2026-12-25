@@ -1,0 +1,295 @@
+/*
+ * VISUAL-01 — Full Platform Premium Celestial Visual Layer & Micro-Interactions
+ * Preserves NAKSHARIX ivory/burgundy/gold visual hierarchy, WCAG 2.1 AA contrast,
+ * Core Web Vitals (compositor-only GPU transforms/opacity), and prefers-reduced-motion.
+ */
+
+@keyframes nx-page-enter {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nx-star-twinkle {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes nx-orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nx-orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes nx-halo-pulse {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes nx-gold-shimmer {
+  0% {
+    background-position: -150% 0;
+  }
+  100% {
+    background-position: 250% 0;
+  }
+}
+
+/* Smooth page transitions (opacity-only so fixed children and bounding boxes never shift) */
+main#main-content {
+  animation: nx-page-enter 0.32s ease-out;
+}
+
+/* GPU-composited reading/navigation progress bar */
+.nx-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 90;
+  pointer-events: none;
+  background: linear-gradient(90deg, #b78031 0%, #7a1526 52%, #d8a657 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--nx-scroll-progress, 0));
+  transition: transform 80ms linear;
+}
+
+/* Ambient celestial twinkle & orbit helpers */
+.nx-constellation-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nx-star-twinkle 4.8s ease-in-out infinite;
+}
+
+.nx-constellation-star-alt {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nx-star-twinkle 6.4s ease-in-out 1.4s infinite;
+}
+
+.nx-orbit-spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nx-orbit-slow 96s linear infinite;
+}
+
+.nx-orbit-spin-med {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nx-orbit-slow 38s linear infinite;
+}
+
+.nx-orbit-spin-fast {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nx-orbit-reverse 22s linear infinite;
+}
+
+.nx-celestial-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Refined interactive card, tool tile, and CTA micro-interactions */
+.nx-a-tool,
+.nx-a-card,
+.nx-a-extra-card,
+.nx-cosmic-card {
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease;
+}
+
+.nx-a-tool:hover,
+.nx-a-card:hover,
+.nx-a-extra-card:hover,
+.nx-cosmic-card:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: rgba(183, 128, 49, 0.65);
+  box-shadow: 0 12px 28px rgba(122, 21, 38, 0.09), 0 2px 8px rgba(183, 128, 49, 0.14);
+}
+
+.nx-a-tool:active,
+.nx-a-card:active,
+.nx-a-extra-card:active,
+.nx-a-button:active {
+  transform: scale(0.985);
+}
+
+.nx-a-tool:focus-visible,
+.nx-a-card a:focus-visible,
+.nx-a-extra-card:focus-visible,
+.nx-a-button:focus-visible,
+.nx-orrery-sign-btn:focus-visible,
+.nx-orrery-toggle:focus-visible {
+  outline: 2px solid #7a1526;
+  outline-offset: 2px;
+}
+
+/* Soft luminous hero astrolabe shimmer (pointer-events none, preserves copy) */
+.nx-a-hero-art {
+  position: relative;
+}
+
+.nx-a-hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 58% 46%, rgba(216, 166, 87, 0.18), transparent 60%);
+  animation: nx-halo-pulse 7s ease-in-out infinite;
+}
+
+/* Subtle modal & dialog entrance intentionally omits translate/scale to preserve inset-0 geometry */
+
+/* Prevent hover translate oscillation when Close button opens directly under the menu opener cursor */
+dialog button[aria-label="Close navigation menu"]:hover {
+  transform: none;
+}
+
+/* Progressive below-the-fold scroll reveal (full opacity preserves WCAG AA text contrast) */
+.nx-reveal-pending {
+  opacity: 1;
+  transform: translate3d(0, 12px, 0);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nx-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Interactive Vedic Zodiac & Planetary Orrery */
+.nx-orrery-section {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  padding: 2.5rem 1rem 3rem;
+  background: linear-gradient(180deg, rgba(251, 246, 239, 0.96) 0%, #f7ede0 100%);
+  border-top: 1px solid #e9dfd3;
+  border-bottom: 1px solid #e9dfd3;
+}
+
+.nx-orrery-shell {
+  margin-inline: auto;
+  max-width: 1200px;
+  border-radius: 1.5rem;
+  border: 1px solid #e2cdb2;
+  background: linear-gradient(145deg, #fffdf9 0%, #fbf3e6 100%);
+  box-shadow: 0 18px 46px rgba(20, 35, 58, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.nx-orrery-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .nx-orrery-grid {
+    grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.nx-orrery-stage {
+  position: relative;
+  margin-inline: auto;
+  width: min(100%, 380px);
+  aspect-ratio: 1 / 1;
+}
+
+.nx-orrery-chip {
+  min-height: 40px;
+  border-radius: 0.65rem;
+  border: 1px solid #d9bf9c;
+  background: #fffaf3;
+  color: #14233a;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.45rem 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.nx-orrery-chip:hover {
+  transform: translate3d(0, -1px, 0);
+  border-color: #7a1526;
+  background: #fff;
+}
+
+.nx-orrery-chip[aria-pressed="true"] {
+  background: #7a1526;
+  border-color: #7a1526;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(122, 21, 38, 0.24);
+}
+
+/* Shimmer utility for loading bar */
+.nx-shimmer-track {
+  background: linear-gradient(90deg, #b78031 0%, #7a1526 35%, #e5be76 50%, #7a1526 65%, #b78031 100%);
+  background-size: 220% 100%;
+  animation: nx-gold-shimmer 2.1s linear infinite;
+}
+
+/* Mandatory reduced-motion respect across ALL enhancements */
+@media (prefers-reduced-motion: reduce) {
+  main#main-content,
+  .nx-constellation-star,
+  .nx-constellation-star-alt,
+  .nx-orbit-spin-slow,
+  .nx-orbit-spin-med,
+  .nx-orbit-spin-fast,
+  .nx-a-hero-art::after,
+  .nx-shimmer-track {
+    animation: none !important;
+  }
+
+  .nx-scroll-progress,
+  .nx-a-tool,
+  .nx-a-card,
+  .nx-a-extra-card,
+  .nx-cosmic-card,
+  .nx-a-button,
+  .nx-orrery-chip,
+  .nx-reveal-pending,
+  .nx-reveal-visible {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

@@ -1,0 +1,72 @@
+name: Gate 1 Production Cutover Migrations
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_apply:
+        description: "Type YES_APPLY_16_MIGRATIONS to execute the verified 16 additive migrations on production Neon"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate1-production-cutover-migrations
+  cancel-in-progress: false
+
+jobs:
+  apply-16-additive-migrations:
+    name: Verify & Apply 16 Additive Production Migrations
+    runs-on: ubuntu-24.04
+    environment: Production
+    timeout-minutes: 15
+    env:
+      CONFIRM_PRODUCTION_ADDITIVE_MIGRATION: ${{ inputs.confirm_apply }}
+      PRODUCTION_DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+      PRODUCTION_DIRECT_URL: ${{ secrets.PRODUCTION_DIRECT_URL }}
+      MIGRATION_RECEIPT_PATH: artifacts/gate1-production-migration-receipt.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          show-progress: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies cleanly
+        run: npm ci --no-audit --no-fund
+
+      - name: Generate Prisma Client
+        run: npx prisma generate --schema=./prisma/schema.prisma
+
+      - name: Verify production database credentials are configured (fail-closed)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${PRODUCTION_DATABASE_URL:-}" ] || [ -z "${PRODUCTION_DIRECT_URL:-}" ]; then
+            echo "::error::Missing Production environment secrets PRODUCTION_DATABASE_URL and/or PRODUCTION_DIRECT_URL." >&2
+            echo "::error::Configure both secrets under GitHub Settings -> Environments -> Production before running Gate 1 live cutover." >&2
+            exit 1
+          fi
+          if [ "${CONFIRM_PRODUCTION_ADDITIVE_MIGRATION:-}" != "YES_APPLY_16_MIGRATIONS" ]; then
+            echo "::error::Confirmation input must equal YES_APPLY_16_MIGRATIONS." >&2
+            exit 1
+          fi
+
+      - name: Execute SHA-256 verified 16 additive migrations
+        shell: bash
+        run: |
+          set -euo pipefail
+          export DATABASE_URL="${PRODUCTION_DATABASE_URL}"
+          export DIRECT_URL="${PRODUCTION_DIRECT_URL}"
+          bash scripts/ops/apply-stage12-additive-migrations.sh
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate1-production-migration-receipt-${{ github.run_id }}
+          path: artifacts/gate1-production-migration-receipt.json
+          retention-days: 30

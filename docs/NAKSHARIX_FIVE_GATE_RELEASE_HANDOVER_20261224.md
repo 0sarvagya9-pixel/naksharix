@@ -7,7 +7,8 @@
 | Live Production (`complete-production-polish`, `https://www.naksharix.com`) | `a65288a3a2763817d0aefa68420bae39742b6c05` | Live serving HTTP `200` on `/api/health`, `/api/release`, `/api/ops/readiness`; `0` commits ahead, `414` commits behind `development/seo-completion-20261204`. |
 | Verified Development Checkpoint (`development/seo-completion-20261204`) | `b49c6f84ad964b404df8d0de6288999dcc8e7ef6` | `38/38` check runs settled (`34` success, `4` expected skipped, `0` failed); `PASS_EXACT_COMBINED_ENGINEERING` (`51620217533`) + `Stage 3 Commercial Launch QA` (`51620217470`). |
 | Scheduled Ops & Encrypted Recovery (`main`) | `ad65897d3d7c8e216949813a248470d55e8bc0bf` | Fresh encrypted backup & isolated restore drill PASS (`51630347777`, `2026-12-24T17:02:53Z`). |
-| Five-Gate Closure PR Candidate (`work/five-gate-release-closure-20261224`) | Pending PR #223 merge | Adds `scripts/ops/apply-stage12-additive-migrations.sh` + updated Five-Gate handover & owner-approved exclusion dispositions. |
+| Five-Gate Closure PR (`work/five-gate-release-closure-20261224`, PR #223) | `22f60e1d71b4b7457c64ba7a8cbc03cf4c361a8f` | Adds `scripts/ops/apply-stage12-additive-migrations.sh` (`PASS_ADDITIVE_MIGRATION_DRY_RUN`) + updated Five-Gate handover & owner-approved exclusion dispositions. |
+| VISUAL-01 & Gate 1 Workflow Branch (`work/visual-01-and-gate1-workflow-20261224`) | PR #224 Candidate | Adds `VISUAL-01` full-platform celestial animations, interactive 12-Rashi Vedic zodiac & planetary orrery, scroll progress/reveals, Android home motion polish, Playwright visual/WCAG QA (`qa-visual-01-experience.mjs`), and one-click `.github/workflows/gate1-production-cutover-migrations.yml`. |
 
 ## 2. Owner-Approved Non-Blocking Exclusions (`OWNER_APPROVED_DEFERRED_NON_BLOCKING`)
 
@@ -22,7 +23,10 @@
 - **Gate 1 — Backup, Migration Executor & Cutover Readiness**:
   - Fresh pre-cutover encrypted PostgreSQL backup & isolated restore verified on `main` (`ad65897d`, Run `51630347777`, `2026-12-24T17:02:53Z`, `restore_verified`, `12/12` manifest sections `match`).
   - PG 17 production-to-development 16-migration upgrade rehearsal verified (`51580901981`, `PASS_STAGE12_PRODUCTION_UPGRADE_REHEARSAL`, `16/16` additive SQL migrations, `75/75` table restore parity, zero Prisma diff).
-  - Fail-closed production additive executor authored at `scripts/ops/apply-stage12-additive-migrations.sh` (`--dry-run` verifies all 16 SHA-256 digests and zero destructive SQL; live execution requires explicit `CONFIRM_PRODUCTION_ADDITIVE_MIGRATION=YES_APPLY_16_MIGRATIONS` and authorized Neon write `DATABASE_URL` held outside GitHub/local environment).
+  - Fail-closed production additive executor authored at `scripts/ops/apply-stage12-additive-migrations.sh` (`--dry-run` verifies all 16 SHA-256 digests and zero destructive SQL; live execution via `.github/workflows/gate1-production-cutover-migrations.yml` requires `PRODUCTION_DATABASE_URL` and `PRODUCTION_DIRECT_URL` secrets configured in the GitHub `Production` environment — explicit owner Gate 1 authorization is recorded, while `BACKUP_DATABASE_URL` is a backup-only credential and must not be overloaded).
+- **VISUAL-01 — Full Platform Premium Visual Experience & Effects**:
+  - Added GPU-composited page transition, top scroll-progress bar, ambient Nakshatra constellation SVG & twinkling stars (`components/background/premium-cosmic-background.tsx`), multi-ring celestial loader (`components/cosmic-loader.tsx`), reduced-motion-safe interactive 12-Rashi Vedic Zodiac & Planetary Orrery (`components/visual/interactive-zodiac-orrery.tsx`) on the homepage, upgraded `components/zodiac-wheel.tsx`, and Android home screen `Animated` intro + tactile press feedback (`mobile-app/src/screens/HomeScreen.tsx`).
+  - Verified independently with Playwright (`scripts/qa-visual-01-experience.mjs`) across Desktop (`1440×900`), Tablet (`768×1024`), and Narrow Mobile (`360×640`) with `0px` horizontal overflow, `0` WCAG 2.1 AA serious/critical axe violations, interactive Orrery state verification, and `prefers-reduced-motion: reduce` compliance, alongside `qa-visual-refresh.mjs` and `qa-stage3-network-device-a11y.mjs`.
 - **Gate 2 — Regional Language Release Qualification (`anp`, `bfy`, `bgc`, `bns`, `bra`, `kfy`, `mwr`)**:
   - Technical QA green (`qa-global-languages`, `qa-core-language-packs`, `qa-localization-protected-tokens`, `qa-regional-foundation`, `qa-stage2-mixed-context-closure`, `qa-pdf-common-script-font-fallback`).
   - Held locales remain gated behind existing language release flags without blocking verified languages (`en`, `hi`, `hinglish`) or platform deployment; native human review receipts remain tracked in `docs/STAGE123_PERMANENT_REQUIREMENT_TRACKER_20261224.md`.
@@ -48,13 +52,14 @@
 ## 5. Production Operational Cutover & Rollback Runbook
 
 ```bash
-# 1. Verify dry-run of all 16 additive migration SHA-256 digests and destructive-SQL guards
-bash scripts/ops/apply-stage12-additive-migrations.sh --dry-run
+# 1. Configure secrets PRODUCTION_DATABASE_URL & PRODUCTION_DIRECT_URL in GitHub -> Settings -> Environments -> Production
+#    (Never promote complete-production-polish before running migrations: live schema adds User.preferredUiLocale, etc.)
 
-# 2. Export authorized production DATABASE_URL (never commit or log) and apply 16 additive migrations
-export DATABASE_URL="postgresql://..."
-export CONFIRM_PRODUCTION_ADDITIVE_MIGRATION="YES_APPLY_16_MIGRATIONS"
-bash scripts/ops/apply-stage12-additive-migrations.sh
+# 2. Run one-click Gate 1 additive migration workflow (or run apply-stage12-additive-migrations.sh locally with authorized write URL)
+gh workflow run gate1-production-cutover-migrations.yml `
+  --repo 0sarvagya9-pixel/naksharix `
+  --ref development/seo-completion-20261204 `
+  -f confirm_apply=YES_APPLY_16_MIGRATIONS
 
 # 3. Promote verified development branch into production (fast-forward clean: 0 commits ahead on prod)
 git push origin development/seo-completion-20261204:complete-production-polish
