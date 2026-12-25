@@ -6,6 +6,7 @@ import { useLanguage } from "@/components/language-provider";
 import { usePublicCopy } from "@/components/localized-public-copy";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, HeartHandshake, Hash, MoonStar, Sparkles, SunMedium } from "lucide-react";
+import { CelestialEmblem } from "@/components/visual/zodiac-icons";
 
 /**
  * Owner-approved 6 November 2026 gallery: editorial light homepage.
@@ -132,19 +133,19 @@ export function ApprovedGalleryHome({ pujaLink }: { pujaLink: ReactNode }) {
           </div>
           <div className="nx-a-extra-grid">
             <Link href="/horoscope" className="nx-a-extra-card">
-              <span aria-hidden="true">♈</span>
+              <span className="nx-emblem-badge" aria-hidden="true"><CelestialEmblem variant="zodiac" size={22} /></span>
               <strong>{tx("Zodiac & Horoscope")}</strong>
               <p>{tx("Explore daily, weekly and yearly horoscope topics.")}</p>
               <b>{tx("Explore")} <ArrowRight size={14} aria-hidden="true"/></b>
             </Link>
             <Link href="/free-calculators" className="nx-a-extra-card">
-              <span aria-hidden="true">◇</span>
+              <span className="nx-emblem-badge" aria-hidden="true"><CelestialEmblem variant="compass" size={22} /></span>
               <strong>{tx("Free calculators")}</strong>
               <p>{tx("Discover Nakshatra, Lagna and numerology tools.")}</p>
               <b>{tx("Explore")} <ArrowRight size={14} aria-hidden="true"/></b>
             </Link>
             <Link href="/festival-calendar" className="nx-a-extra-card">
-              <span aria-hidden="true">❖</span>
+              <span className="nx-emblem-badge" aria-hidden="true"><CelestialEmblem variant="calendar" size={22} /></span>
               <strong>{tx("Festival calendar")}</strong>
               <p>{tx("Find traditional festival and puja reference dates.")}</p>
               <b>{tx("Explore")} <ArrowRight size={14} aria-hidden="true"/></b>
