@@ -201,6 +201,18 @@ main#main-content {
 
 /* Subtle modal & dialog entrance intentionally omits translate/scale to preserve inset-0 geometry */
 
+/* Prevent mid-hydration opacity fade from failing WCAG contrast on /kundli submit button */
+body.naksh-page-bg [data-page-kind="kundli"] .nx-gallery-kundli-form button[data-ui="button"] {
+  opacity: 1;
+  transition-property: transform, box-shadow, background-color;
+}
+
+body.naksh-page-bg [data-page-kind="kundli"] .nx-gallery-kundli-form button[data-ui="button"]:disabled {
+  background: #695860;
+  border-color: #695860;
+  color: #ffffff;
+}
+
 /* Prevent hover translate oscillation when Close button opens directly under the menu opener cursor */
 dialog button[aria-label="Close navigation menu"]:hover {
   transform: none;

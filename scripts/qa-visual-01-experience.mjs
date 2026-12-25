@@ -65,6 +65,9 @@ try {
           await page.evaluate(async () => {
             try { await document.fonts.ready; } catch {}
           });
+          if (route === "/kundli") {
+            await page.locator('[data-report-locale-ready="true"]').first().waitFor({ state: "attached", timeout: 15000 }).catch(() => {});
+          }
 
           const overflow = await page.evaluate(() => ({
             innerWidth: window.innerWidth,
