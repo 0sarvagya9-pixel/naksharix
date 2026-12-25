@@ -351,16 +351,24 @@ html[data-theme="dark"] body.naksh-page-bg #main-content .nx-editorial .nx-ed-co
 }
 
 body.naksh-page-bg #main-content .nx-editorial .nx-ed-cosmos-split .nx-ed-cosmos-photo::before {
-  content: none !important;
-  display: none !important;
-  background-image: none !important;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/naksharix/zodiac-wheel-gold.jpg");
+  background-position: center;
+  background-size: cover;
+  filter: none;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
 }
 
 body.naksh-page-bg #main-content .nx-editorial .nx-ed-cosmos-split .nx-ed-cosmos-photo > img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
+  z-index: 1;
   transform: none !important;
   transition: transform 0.6s ease;
 }
