@@ -67,6 +67,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx prisma generate
+      - name: Fetch immutable matching preservation baseline
+        run: git fetch --no-tags --depth=1 origin 38464f97456db526454a4d80cce711d2c464d83d
       - run: npm run qa:all
       - run: npm run qa:final-closure
       - run: npm run lint
