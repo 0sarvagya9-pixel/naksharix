@@ -41,6 +41,39 @@ export function classifyPujaPage(html) {
   return "invalid";
 }
 
+// Storefront markup can arrive after a large Next.js data stream. Check the
+// rendered controls, independently of the visitor's display language.
+function catalogueMarkup(html) {
+  return html.replace(/<!--[\s\S]*?-->|<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+}
+
+function shopReady(html) {
+  const rendered = catalogueMarkup(html);
+  if (!/<header\b[^>]*\bdata-testid=["']shop-context-header["'][^>]*>[\s\S]*?<h1\b[^>]*>\s*[^<\s]/i.test(rendered)) return false;
+  const grid = rendered.search(/<div\b[^>]*\bdata-testid=["']compact-shop-grid["']/i);
+  if (grid < 0) return false;
+  const cards = rendered.slice(grid).matchAll(/<article\b[^>]*\bdata-product-id=["'][^"']+["'][^>]*>([\s\S]*?)<\/article>/gi);
+  for (const [, card] of cards) {
+    if (!/<a\b[^>]*\bhref=["']\/shop\/[^"']+["']/i.test(card)) continue;
+    for (const [, attrs, contents] of card.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)) {
+      if (/\s(?:hidden|disabled)(?:\s|=|$)|\saria-(?:disabled|hidden)=["']true["']/i.test(attrs)) continue;
+      if (/\saria-label=["'][^"'\s][^"']*["']/i.test(attrs) &&
+          /<svg\b[^>]*\blucide-shopping-cart\b/i.test(contents) &&
+          contents.replace(/<[^>]+>/g, "").trim()) return true;
+    }
+  }
+  return false;
+}
+
+function reportsReady(html) {
+  const rendered = catalogueMarkup(html);
+  const start = rendered.search(/<div\b[^>]*\bid=["']report-catalogue["']/i);
+  if (start < 0 || !/<h1\b[^>]*>\s*[^<\s]/i.test(rendered)) return false;
+  const catalogue = rendered.slice(start);
+  const slugs = new Set(Array.from(catalogue.matchAll(/<a\b[^>]*\bhref=["']\/reports\/([a-z0-9-]+)["']/gi), m => m[1]));
+  return slugs.size >= 15 && /(?:INR|₹)\s*[1-9][0-9,]*/.test(catalogue);
+}
+
 export async function checkPublicEndpoints(fetcher = fetch, base = BASE_URL) {
   const endpoints = [
     "/api/health", "/api/release", "/api/ops/readiness", "/ads.txt",
@@ -58,9 +91,7 @@ export async function checkPublicEndpoints(fetcher = fetch, base = BASE_URL) {
       });
       status = String(response.status);
       if (response.ok) {
-        const text = await response.text();
-        // Streamed metadata and sitemap entries may occur after the initial HTML.
-        const body = path === "/pujas" || path === "/sitemap.xml" ? text : text.slice(0, 200000);
+        const body = await response.text();
         if (path === "/api/health") {
           const data = JSON.parse(body).data;
           passed = data?.status === "ok" &&
@@ -90,13 +121,12 @@ export async function checkPublicEndpoints(fetcher = fetch, base = BASE_URL) {
           passed = passed && (pujaState === "paused" || pujaState === "request-only" ? !pujaEntry :
             pujaState === "active" ? pujaRoot : false);
         } else if (path === "/reports") {
-          passed = body.includes("Premium Astrology Reports") &&
-            (body.includes("Compare 15 personalized report topics") || body.includes("15 clearly priced personalized reports"));
+          passed = reportsReady(body);
         } else if (path === "/pujas") {
           pujaState = classifyPujaPage(body);
           passed = pujaState !== "invalid";
         } else if (path === "/shop") {
-          passed = body.includes("Spiritual Catalogue") && body.includes("Add to cart");
+          passed = shopReady(body);
         } else {
           passed = body.length > 300 && !/Authentication Required/i.test(body);
         }

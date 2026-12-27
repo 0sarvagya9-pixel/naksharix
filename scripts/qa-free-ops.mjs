@@ -12,6 +12,13 @@ const activePuja = '<html><head><meta name="robots" content="index, follow"></he
 const requestOnlyPuja=activePuja.replace("index, follow","noindex, follow").replace("<body>",'<body><main data-puja-mode="request-only">').replace("</body>",'<p>platform fee · request date without paying</p></main></body>');
 const sitemap = "<urlset><url><loc>https://www.naksharix.com/shop</loc></url><url><loc>https://www.naksharix.com/reports</loc></url></urlset>";
 const activeSitemap = sitemap.replace("</urlset>", "<url><loc>https://www.naksharix.com/pujas</loc></url><url><loc>https://www.naksharix.com/pujas/ganesh</loc></url></urlset>");
+const shopHtml = (label = "Add to cart") =>
+  '<header data-testid="shop-context-header"><h1>Spiritual Catalogue</h1></header>' +
+  '<div data-testid="compact-shop-grid"><article data-product-id="sample">' +
+  '<a href="/shop/sample">Sample</a><button type="button" aria-label="' + label +
+  '"><svg class="lucide lucide-shopping-cart"></svg><span>' + label + '</span></button></article></div>';
+const reportHtml = (count = 15) => '<h1>Premium Astrology Reports</h1><div id="report-catalogue">' +
+  Array.from({length:count}, (_, i) => '<a href="/reports/topic-' + i + '">Details</a><p>INR 299</p>').join("") + '</div>';
 const fakeFetch = async url => {
   const path = new URL(url).pathname;
   if (path === "/api/health") return healthy(JSON.stringify({data:{status:"ok",checks:{app:"ok",database:"ok"}}}));
@@ -22,15 +29,40 @@ const fakeFetch = async url => {
   if (path === "/ads.txt") return healthy("google.com, pub-7848529669366564, DIRECT, f08c47fec0942fa0");
   if (path === "/robots.txt") return healthy("User-agent: *\\nDisallow: /admin\\nDisallow: /api\\nSitemap: https://www.naksharix.com/sitemap.xml");
   if (path === "/sitemap.xml") return healthy(sitemap);
-  if (path === "/shop") return healthy("<html><body>Spiritual Catalogue Add to cart</body></html>");
+  if (path === "/shop") return healthy(shopHtml());
   if (path === "/pujas") return healthy(pausedPuja);
-  if (path === "/reports") return healthy("<html><body>Premium Astrology Reports Compare 15 personalized report topics</body></html>");
+  if (path === "/reports") return healthy(reportHtml());
   return healthy("<html><body>"+("Naksharix authentic educational content ".repeat(35))+"</body></html>");
 };
 const paused = await checkPublicEndpoints(fakeFetch);
 assert.equal(paused.passed, true, "Healthy paused site rejected");
 assert.equal(paused.pujaState, "paused");
 assert.equal(paused.results.length, 14);
+// A streamed Next.js response can place the catalogue beyond the old 200k cutoff.
+const late = '<script>' + 'x'.repeat(510000) + '</script>';
+const shop = shopHtml();
+for (const [path, html, ok, label] of [
+  ["/shop", late + shopHtml("कार्ट में जोड़ें"), true, "Hindi cart after streamed data"],
+  ["/shop", shopHtml("Añadir al carrito"), true, "localized cart"],
+  ["/shop", '<title>Spiritual Catalogue</title><script>' + shop + '</script>', false, "hydration data only"],
+  ["/shop", '<!--' + shop + '-->', false, "comment only"],
+  ["/shop", shop.replace('data-product-id', 'data-sample'), false, "missing product"],
+  ["/shop", shop.replace('<button', '<button disabled'), false, "disabled cart"],
+  ["/shop", shop.replace('<button', '<button aria-disabled="true"'), false, "disabled accessible cart"],
+  ["/shop", shop.replace('lucide-shopping-cart', 'lucide-heart'), false, "wishlist only"],
+  ["/shop", shop.replace('/shop/sample','/login'), false, "missing product link"],
+  ["/shop", '<h1>Shop temporarily unavailable</h1>', false, "HTTP 200 outage"],
+  ["/shop", shopHtml(""), false, "empty cart label"],
+  ["/reports", late + reportHtml().replace("Premium Astrology Reports","प्रीमियम ज्योतिष रिपोर्ट"), true, "localized reports"],
+  ["/reports", reportHtml(14), false, "missing report"],
+  ["/reports", reportHtml().replace('topic-14','topic-1'), false, "duplicate report"],
+  ["/reports", reportHtml().replaceAll('INR 299','Fee confirmation required'), false, "no prices"],
+  ["/reports", '<script>' + reportHtml() + '</script>', false, "report data only"]
+]) {
+  const checked = await checkPublicEndpoints(url => new URL(url).pathname === path ? healthy(html) : fakeFetch(url));
+  assert.equal(checked.passed, ok, label);
+  assert.equal(checked.results.find(result => result.path === path).passed, ok, label);
+}
 const withPuja = (html, xml=sitemap, status=200) => async url => {
   const path = new URL(url).pathname;
   if (path === "/pujas") return new Response(html,{status});
