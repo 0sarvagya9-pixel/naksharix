@@ -34,6 +34,9 @@ export default async function ReportsPage() {
       {tx("to compare its individual birth-chart coverage with the free Kundli calculator.")}
     </p>
     <ReportsContent manualOfferings={manualOfferings} automaticDelivery={env.AUTO_REPORT_DELIVERY_ENABLED==="true"}/>
+    <p className="mx-auto max-w-6xl px-5 py-3 text-sm text-[#573d48]" lang="en">
+      <Link className="font-semibold underline underline-offset-4" href="/pricing">Compare free tools and paid services</Link>
+    </p>
     <PublicReadingGuide topic="reports" />
     <section className="mx-auto max-w-6xl px-5 pb-8 text-sm text-[#573d48]" aria-label={tx("Educational collaboration")}><p>{tx("Publish useful wedding or astrology education?")} <Link href="/partnerships" className="font-semibold underline underline-offset-4">{tx("Explore an optional editorial collaboration")}</Link>.</p></section></>;
 }

@@ -204,7 +204,7 @@ export function addEditorialCandidates({
     ["page:kundli-matching", "en", "36-point Ashtakoota Guna Milan", "informational", "lib/growth-pages.ts", "36-point Ashtakoota Guna Milan"],
     ["page:free-calculators:lo-shu-grid-calculator", "en", "Lo Shu grid missing and repeated digits", "informational", "app/free-calculators/lo-shu-grid-calculator/page.tsx", "present, missing and repeated digits"],
     ["page:free-calculators:dasha-calculator", "en", "Mahadasha and Antardasha calculator", "informational", "app/free-calculators/dasha-calculator/page.tsx", "Mahadasha and Antardasha timelines"],
-    ["article:lagna-vs-rashi", "en", "Difference between Lagna and Rashi", "informational", blogFile, "Lagna vs Rashi: Two Common Birth-Chart Terms Explained"],
+    ["article:lagna-vs-rashi", "en", "Difference between Lagna and Rashi", "informational", blogFile, "What is the difference between Lagna and Rashi?"],
     ["article:panchang-five-elements", "en", "Five elements of Panchang", "informational", blogFile, "Five Elements of Panchang"],
     ["page:kumbh-mela-2027", "en", "Nashik and Trimbakeshwar Amrut Snan dates", "regional", seasonalCopyFile, "separate September dates in Nashik and Trimbakeshwar"],
     ["page:festival-calendar", "en", "Hindu festival and vrat dates by local sunrise", "seasonal", seasonalCopyFile, "local sunrise for your city"],

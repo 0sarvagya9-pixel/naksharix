@@ -10,9 +10,13 @@ import { readFileSync } from "node:fs";
 export const ORIGIN = "https://www.naksharix.com";
 export const INDEXNOW_KEY = "ef1d79191967d8cf6d2404e50e8017c1";
 export const INDEXNOW_KEY_URL = `${ORIGIN}/${INDEXNOW_KEY}.txt`;
+const rashiRoutes = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"].map(sign=>"/zodiac/"+sign);
 export const DISCOVERY_ROUTES = Object.freeze([
   "/",
   "/about",
+  "/zodiac", ...rashiRoutes,
+  "/partnerships",
+  "/horoscope",
   "/hi",
   "/hi/about",
   "/faq",
@@ -63,7 +67,7 @@ export const DISCOVERY_ROUTES = Object.freeze([
 export function assertDiscoveryConfiguration() {
   assert.match(INDEXNOW_KEY, /^[a-f0-9]{32}$/, "Invalid public IndexNow proof key");
   assert.equal(new Set(DISCOVERY_ROUTES).size, DISCOVERY_ROUTES.length, "Duplicate discovery routes");
-  assert.ok(DISCOVERY_ROUTES.every(route => route === "/" || /^\/(?:hi\/)?(?:kumbh-mela-2027|festival-calendar|grahan-2027|yearly-horoscope-2027)$/.test(route) || /^\/(?:yearly-horoscope|puja-calendar|panchang|about|faq|hi(?:\/about)?|blog(?:\/[a-z-]+)?|learn|shop(?:\/[a-z0-9-]+)?|reports(?:\/(?:premium-kundli|couple-kundli|love-report|career-report|numerology-lo-shu-report))?|free-kundli|hi\/(?:free-kundli|kundli-milan)|kundli-matching|tarot|numerology|weekly-love-horoscope|numerology-monthly-horoscope)$/.test(route)),
+  assert.ok(DISCOVERY_ROUTES.every(route => route === "/" || rashiRoutes.includes(route) || ["/zodiac","/partnerships","/horoscope"].includes(route) || /^\/(?:hi\/)?(?:kumbh-mela-2027|festival-calendar|grahan-2027|yearly-horoscope-2027)$/.test(route) || /^\/(?:yearly-horoscope|puja-calendar|panchang|about|faq|hi(?:\/about)?|blog(?:\/[a-z-]+)?|learn|shop(?:\/[a-z0-9-]+)?|reports(?:\/(?:premium-kundli|couple-kundli|love-report|career-report|numerology-lo-shu-report))?|free-kundli|hi\/(?:free-kundli|kundli-milan)|kundli-matching|tarot|numerology|weekly-love-horoscope|numerology-monthly-horoscope)$/.test(route)),
     "Unexpected or sensitive submission path");
   return DISCOVERY_ROUTES.map(route => ORIGIN + route);
 }
@@ -105,6 +109,8 @@ export function changedDiscoveryRoutes(all, changedFiles) {
     const direct=file.match(/^app\/(.*?)\/?page\.tsx$/);
     if(direct && !direct[1].includes("["))add(direct[1]?"/"+direct[1]:"/");
     if(file==="components/schema-markup.tsx" || file==="lib/seo-brand.ts" || file==="components/seo/brand-answers.tsx" || file==="components/legal-policy-page.tsx") ["/","/hi","/about","/hi/about","/faq"].forEach(add);
+    if(file==="app/zodiac/[sign]/page.tsx" || file==="lib/rashi-reference.ts") ["/zodiac", ...rashiRoutes].forEach(add);
+    if(file==="lib/growth-pages.ts") ["/free-kundli","/kundli-matching"].forEach(add);
     if(file==="components/home/approved-gallery-home.tsx")add("/");
     if(file==="components/seo/seasonal-guides.tsx" || file==="lib/seo-seasonal.ts" || file==="lib/seo-seasonal-copy.ts") ["/kumbh-mela-2027","/hi/kumbh-mela-2027","/festival-calendar","/hi/festival-calendar","/grahan-2027","/hi/grahan-2027"].forEach(add);
     if(file==="lib/horoscope/annual.ts" || file==="lib/horoscope/annual-rules.ts" || file==="components/horoscope/annual-guide-view.tsx") ["/yearly-horoscope","/yearly-horoscope-2027","/hi/yearly-horoscope-2027"].forEach(add);
@@ -133,7 +139,10 @@ async function main() {
     assert.deepEqual(changedDiscoveryRoutes(all,["app/hi/kumbh-mela-2027/page.tsx"]),[ORIGIN+"/hi/kumbh-mela-2027"]);
     assert.equal(changedDiscoveryRoutes(all,["lib/seo-seasonal.ts"]).length,6);
     assert.equal(changedDiscoveryRoutes(all,["lib/puja/observances.ts"]).length,3);
-    console.log("INDEXNOW_STATIC_CHECK=PASS;ROUTES=" + urlList.length + ";CHANGE_SCOPE=7/7_PASS");
+    assert.equal(changedDiscoveryRoutes(all,["lib/rashi-reference.ts"]).length,13);
+    assert.deepEqual(changedDiscoveryRoutes(all,["app/zodiac/rashi-reference.csv/route.ts","app/ai-astrologer/chat/page.tsx"]),[]);
+    assert.deepEqual(changedDiscoveryRoutes(all,["app/partnerships/page.tsx"]),[ORIGIN+"/partnerships"]);
+    console.log("INDEXNOW_STATIC_CHECK=PASS;ROUTES=" + urlList.length + ";CHANGE_SCOPE=10/10_PASS");
     return;
   }
   if (process.env.GITHUB_REF !== "refs/heads/complete-production-polish")

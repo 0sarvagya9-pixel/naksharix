@@ -1,3 +1,4 @@
+import { getCuratedPujaGuide, isCuratedPujaGuide } from "@/lib/puja/curated-guides";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -25,7 +26,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
       description: `${topic.name}: ${displayPujaPrice(release.offers[id].pricePaise)} platform coordination fee. Request a date; no payment until Pandit and schedule are confirmed. Separate ceremony costs may apply.`,
       path: `/pujas/${encodeURIComponent(id)}`
     }),
-    robots:{index:!release.requestOnly && !findKumbhEvent(id),follow:true}
+    robots:{index:!release.requestOnly && !findKumbhEvent(id) && isCuratedPujaGuide(id),follow:true}
   };
 }
 export default async function PujaTopicPage({params}:Props) {
@@ -34,6 +35,7 @@ export default async function PujaTopicPage({params}:Props) {
   const topic=findPujaTopic(id);
   const offer=release.offers[id];
   const event=findKumbhEvent(id);
+  const curatedGuide=getCuratedPujaGuide(id);
   // Previously indexed Puja details must never expose an old Book Now button
   // while paused or when a named service has no exact-topic Pandit coverage.
   if (!release.enabled || !topic || !offer) redirect("/pujas");
@@ -50,6 +52,17 @@ export default async function PujaTopicPage({params}:Props) {
         before online payment is offered. Confirm the service mode, samagri, location and cancellation terms with the coordinator.
       </p>
       <div className="mt-5 rounded-xl border border-[#e2c39f] bg-[#fff8ed] p-4 text-sm leading-7"><p>{PUJA_FEE_NOTICE_EN}</p><p lang="hi" className="mt-2">{PUJA_FEE_NOTICE_HI}</p><Link className="mt-2 inline-block underline" href="/refund-policy">Refund policy</Link></div>
+      {curatedGuide && !event && (
+        <section aria-label="Planning this ceremony" className="mt-6 space-y-4 text-sm leading-7" lang="en">
+          <p>{curatedGuide.intro}</p>
+          {curatedGuide.sections.map(section => (
+            <div key={section.heading}>
+              <h2 className="font-semibold">{section.heading}</h2>
+              <p>{section.text}</p>
+            </div>
+          ))}
+        </section>
+      )}
       <div className="mt-7 flex flex-wrap gap-3">
         <Link className="rounded-xl bg-[#7e3144] px-6 py-3 font-bold text-white" href={"/puja-booking?item="+encodeURIComponent(id)}>
           Request preferred date — no payment yet

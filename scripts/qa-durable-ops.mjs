@@ -11,6 +11,16 @@ assert.equal(googleTransportMetric("begin_checkout",false),"ga4_checkout_failed_
 assert.equal(isOpsMetric("raw-email"),false);
 for(const p of ["/kumbh-mela-2027","/hi/grahan-2027","/yearly-horoscope-2027"])assert.equal(publicAnalyticsRoute(p),p);
 for(const p of ["/admin","/report-request/new","/api/ai/credits","/profile","/reports?email=x"])assert.equal(publicAnalyticsRoute(p),null);
+for(const path of [
+  "/ai-astrologer","/astrology","/calculators","/career-astrology","/chinese-horoscope-2026",
+  "/disclaimer","/hi/aaj-ka-rashifal","/hi/learn/kundli-explained","/join-astrologer",
+  "/love-compatibility","/marriage-astrology","/nakshatra","/numerology-monthly-horoscope",
+  "/partnerships","/shubh-muhurat","/transits","/weekly-love-horoscope","/zodiac"
+]) {
+  assert.equal(publicAnalyticsRoute(path),path);
+  for(const suffix of ["?dob=2000-01-01","#private","%2Fprivate"])assert.equal(publicAnalyticsRoute(path+suffix),null);
+}
+for(const path of ["/ai-astrologer/chat","/join-astrologer/application","/hi/learn/private","/partnerships/enquiry"])assert.equal(publicAnalyticsRoute(path),null);
 const read=p=>readFileSync(p,"utf8"),counter=read("lib/security/durable-rate-counter.ts"),metrics=read("lib/ops/metrics.ts");
 assert.ok(counter.includes("createHmac")&&counter.includes("ON CONFLICT (id) DO UPDATE")&&counter.includes("WHERE \"AuditLog\".action='ops.rate.counter'"));
 assert.ok(metrics.includes('process.env.VERCEL_ENV!=="production"')&&metrics.includes("isOpsMetric(metric)")&&!metrics.includes("client_id"));

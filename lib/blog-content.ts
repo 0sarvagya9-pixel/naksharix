@@ -184,7 +184,7 @@ export const blogPosts = [
   },
   {
     "slug": "lagna-vs-rashi",
-    "title": "Lagna vs Rashi: Two Common Birth-Chart Terms Explained",
+    "title": "Lagna vs Rashi — Rising Sign and Moon Sign Explained",
     "description": "Learn the difference between Lagna and Rashi. Compare the rising sign with the Moon sign in a birth chart and see how birth time changes the result.",
     "category": "kundli",
     "tags": [

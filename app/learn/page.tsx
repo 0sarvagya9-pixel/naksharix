@@ -127,6 +127,15 @@ export default async function LearnPage() {
               ))}
             </ul>
           </section>
+          <section className="mt-8 rounded-2xl border border-[#e4bf86] nx-surface-panel p-6 text-[#422a31]" lang="en">
+            <h2 className="font-cinzel text-2xl font-black">Explore by topic</h2>
+            <ul className="mt-4 space-y-3 text-sm leading-7 [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-4">
+              <li>Start with the <Link href="/astrology">astrology guide</Link> or compare the <Link href="/zodiac#rashi-reference">12 Rashis</Link> and <Link href="/nakshatra">27 Nakshatras</Link>.</li>
+              <li>For a wedding, compare <Link href="/marriage-astrology">marriage traditions</Link>, <Link href="/love-compatibility">compatibility</Link> and <Link href="/shubh-muhurat">how a muhurat is chosen</Link>.</li>
+              <li>Explore <Link href="/career-astrology">career questions</Link> or read the <Link href="/numerology-monthly-horoscope">monthly numerology guide</Link>.</li>
+              <li>Studying calendar systems? See the <Link href="/chinese-horoscope-2026">2026 Chinese zodiac guide</Link> and the <Link href="/panchang">daily Panchang</Link>.</li>
+            </ul>
+          </section>
           {course?<section className="mt-8 rounded-2xl border border-[#e4bf86] nx-surface-panel p-6 text-[#422a31]"><h2 className="font-cinzel text-2xl font-black">{course.title}</h2><p className="mt-3 leading-7">{course.description}</p><p className="mt-2 font-bold">{new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(course.pricePaise/100)} · One-time purchase</p><Link href="/digital-packages" className="mt-4 inline-block rounded-lg bg-[#70283d] px-4 py-3 font-semibold text-white">Review course package</Link></section>:null}
           <LearningSelfCheck />
           <LearningProgress />

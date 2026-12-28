@@ -78,6 +78,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           <section id={answerAnchor(termExample.heading)} className="mt-7 rounded-2xl border border-[#D4AF37]/25 p-6">
             <h2 className="font-cinzel text-xl font-bold">{termExample.heading}</h2>
             <p className="mt-3 leading-8 naksh-muted-text">{termExample.answer}</p>
+            {slug === "lagna-vs-rashi" && <p className="mt-3">
+              Compare <Link className="underline" href="/zodiac/libra">Tula (Libra)</Link> and <Link className="underline" href="/zodiac/taurus">Vrishabha (Taurus)</Link> in the <Link href="/zodiac#rashi-reference" className="underline">Hindi and English Rashi table</Link>.
+            </p>}
             <Link href={termExample.link.href} className="mt-3 inline-block font-semibold underline underline-offset-4">{termExample.link.label}</Link>
           </section>
         )}

@@ -140,7 +140,7 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
                 </div>
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-positive-copy">{labels.eyebrow}</p>
-                  <h1 className="mt-1 font-cinzel text-3xl font-black nx-accent-copy sm:text-4xl">{labels.title}</h1>
+                  <h1 lang={locale === "hinglish" ? "hi-Latn" : locale} className="mt-1 font-cinzel text-3xl font-black nx-accent-copy sm:text-4xl">{labels.title}</h1>
                 </div>
               </div>
               <p className="mt-5 text-base leading-7 nx-muted-copy">{labels.subtitle}</p>
