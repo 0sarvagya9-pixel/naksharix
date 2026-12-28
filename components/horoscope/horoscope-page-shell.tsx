@@ -25,7 +25,7 @@ export function HoroscopePageShell({ kind, questions }: { kind: HoroscopePageKin
   const numerologyPage = kind === "numerology-monthly";
 
   return (
-    <div lang={locale === "hinglish" ? "hi-Latn" : locale} className="inner-page-shell min-h-screen">
+    <div className="inner-page-shell min-h-screen">
       <Section first>
         {/* Hero panel */}
         <div
