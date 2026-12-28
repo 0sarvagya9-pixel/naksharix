@@ -33,7 +33,7 @@ export function ReportsContent({manualOfferings,automaticDelivery=false}:{automa
       <Section>
         <div className="nx-gallery-reports-intro">
           <p>{surface.eyebrow}</p>
-          <h1>{labels.title}</h1>
+          <h1 lang={preview?.code ?? (locale === "hinglish" ? "hi-Latn" : locale)}>{labels.title}</h1>
           <h2>{surface.intro}</h2>
           <span>{surface.priceNote}</span>
           <a href="#report-information">{surface.how}</a>

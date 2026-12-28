@@ -24,7 +24,8 @@ for(const [source,dest] of [
 
 assert.ok(a.includes("permanentRedirect(page.path)")&&!s.includes('seoLandingPages.map('),"Thin SEO doorway routes must redirect to their functional canonical pages");
 assert.ok(n.includes("robots: { index: false, follow: true }")&&!s.includes("nakshatras.map("),"Unreviewed generic Nakshatra detail stubs must not be claimed as original indexable articles");
-assert.ok(p.includes("isCuratedPujaGuide(id)")&&p.includes("curatedGuide.sections.map(")&&s.includes("pujaTopics.filter(p=>isCuratedPujaGuide(p.id))"),"Only individually authored Puja guides should be in sitemap");
+assert.ok(p.includes("!release.requestOnly && !findKumbhEvent(id) && isCuratedPujaGuide(id)")&&p.includes("curatedGuide.sections.map(")&&
+  s.includes("puja.enabled ?")&&s.includes("Object.keys(puja.offers).filter(id=>!findKumbhEvent(id)).filter(id=>isCuratedPujaGuide(id))"),"Only individually authored Puja guides should be in sitemap");
 for(const id of ["rudrabhishek","maha-lakshmi-puja","saraswati-puja","satyanarayan-katha","hanuman-puja","ganesh-puja","navagraha-shanti-puja","griha-pravesh-puja","diwali-lakshmi-puja","durga-saptashati-path"])assert.ok(guides.includes('"'+id+'"'),"Missing independently authored guide "+id);
 assert.ok(r.includes('"/astrologer/"')&&r.includes('"/astrologer$"'),"Private astrologer robots rule must not accidentally mask public /astrologers");
 const canonicalAstrologyIndex=read("app/astrology/page.tsx");

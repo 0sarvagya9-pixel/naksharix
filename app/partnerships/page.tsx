@@ -41,6 +41,10 @@ export default function PartnershipsPage() {
             <Link href="/support?topic=partnership" className="inline-flex min-h-11 items-center rounded-xl bg-[#793746] px-5 py-3 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#793746]">Send a private collaboration enquiry</Link>
             <Link href="/reports" className="inline-flex min-h-11 items-center rounded-xl border border-[#793746] px-5 py-3 font-semibold text-[#793746]">Browse all reports</Link>
           </div>
+          <section className="mt-8 rounded-2xl border border-[#ddc19b] bg-white p-5">
+            <h2 className="font-cinzel text-xl font-bold">Free classroom reference</h2>
+            <p className="mt-2 leading-7">The <Link className="font-semibold underline" href="/zodiac#rashi-reference">Hindi and English Rashi table</Link> lists all twelve sign names, elements and degree ranges. Teachers and editors can download the CSV without an account. Each sign includes a chart example.</p>
+          </section>
           <section aria-labelledby="partner-enquiry-heading" className="mt-8 rounded-2xl border border-[#ddc19b] bg-white p-5 sm:p-7">
             <h2 id="partner-enquiry-heading" className="font-cinzel text-xl font-bold">How to discuss a collaboration</h2>
             <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-7">

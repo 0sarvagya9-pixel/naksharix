@@ -42,7 +42,7 @@ export const growthPages: Record<string, GrowthPage> = {
   "free-kundli": {
     slug: "free-kundli",
     path: "/free-kundli",
-    title: "Free Kundli Online: Vedic Birth Chart & Lagna",
+    title: "How to Read Your Free Kundli | Birth Chart Guide",
     description: "Make a free Vedic Kundali using your birth date, time and place. Learn how to read Lagna, Rashi, Nakshatra and Dasha in the chart.",
     h1: "Free Kundli Online — Janam Kundli & Birth Chart",
     h2: "What your free Kundli birth chart shows",

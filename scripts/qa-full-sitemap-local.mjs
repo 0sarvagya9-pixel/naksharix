@@ -38,3 +38,34 @@ async function worker(){while(cursor<urls.length){
 await Promise.all(Array.from({length:4},worker));
 console.log("ISOLATED_FULL_SITEMAP_CRAWL="+JSON.stringify({urls:urls.length,passed:urls.length-failures.length,failures,scope:"local built app, not Google index coverage or production"}));
 assert.equal(failures.length,0,"Every advertised local sitemap URL must pass");
+
+// Check actual HTML links and the downloadable public resource alongside its canonical pages.
+const advertised = new Set(urls.map(u=>u.pathname));
+for(const [page, destinations] of [
+  ["/learn",["/astrology","/zodiac","/nakshatra","/marriage-astrology","/love-compatibility","/shubh-muhurat","/career-astrology","/numerology-monthly-horoscope","/chinese-horoscope-2026"]],
+  ["/reports",["/pricing"]],["/partnerships",["/zodiac"]],["/blog/lagna-vs-rashi",["/zodiac"]]
+]){
+  const markup=withoutScripts(await (await get(page)).text());
+  const links=new Set(Array.from(markup.matchAll(/<a\b[^>]*>/gi),m=>attr(m[0],"href").split("#")[0]));
+  for(const path of destinations)assert.ok(links.has(path)&&advertised.has(path),page+" should link to "+path);
+}
+const download=await get("/zodiac/rashi-reference.csv");
+assert.equal(download.status,200);
+assert.match(download.headers.get("content-type")||"",/^text\/csv/);
+assert.match(download.headers.get("x-robots-tag")||"",/noindex/);
+const signRows=(await download.text()).trim().split(/\r?\n/).slice(1);
+const slugs="aries taurus gemini cancer leo virgo libra scorpio sagittarius capricorn aquarius pisces".split(" ");
+assert.equal(signRows.length,slugs.length);
+const reference=withoutScripts(await (await get("/zodiac")).text());
+for(const [index,raw] of signRows.entries()){
+  const fields=raw.slice(1,-1).split('","');
+  const path="/zodiac/"+slugs[index];
+  assert.equal(fields.length,8);
+  assert.equal(fields[0],String(index+1));
+  assert.match(fields[3],/\p{Script=Devanagari}/u);
+  assert.equal(fields[5],String(30*index));
+  assert.equal(fields[6],String(30*(index+1)));
+  assert.equal(fields[7],base+path);
+  assert.ok(advertised.has(path)&&reference.includes('href="'+path+'"'),"Missing Rashi destination "+path);
+}
+console.log("PUBLIC_REFERENCE=PASS;SIGNS=12;DISCOVERY_LINKS=12");

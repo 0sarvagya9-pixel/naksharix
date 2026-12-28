@@ -78,6 +78,9 @@ export default async function HoroscopeHubPage() {
           </div>
         </div>
 
+        <p className="text-sm leading-7" lang="en">
+          Reading a chart in Hindi? <Link className="font-semibold underline" href="/zodiac#rashi-reference">Match a Rashi to its English sign name</Link> or <Link className="font-semibold underline" href="/weekly-love-horoscope">read this week’s love horoscope</Link>.
+        </p>
         {/* Generate Kundli CTA */}
         <Card className="glass overflow-hidden border-[#D4AF37]/30 bg-gradient-to-r from-[#D4AF37]/5 via-[#0C152B]/20 to-[#D4AF37]/5 mb-12">
           <CardContent className="p-8 text-center space-y-4 max-w-2xl mx-auto">
