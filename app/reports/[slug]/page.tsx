@@ -124,7 +124,7 @@ export default async function ReportDetailPage({ params }: { params: Params }) {
               <Sparkles className="h-6 w-6 nx-accent-copy" />
               <h2 className="mt-4 font-cinzel text-2xl font-bold nx-accent-copy">{labels.samplePreview}</h2>
               <p className="mt-3 text-sm leading-6 nx-muted-copy">{checkout?surface.sampleDescription:report.preview[locale]}</p>
-              {autoReportSlugSet.has(report.slug)&&publicReportSampleAvailable(report.slug,getActiveAstrologyProviderName())?<div className="mt-4 space-y-2"><Button asChild variant="outline"><Link data-report-sample href={`/reports/${report.slug}/sample${locale==="en"?"":"/"+locale}`} target="_blank" rel="noopener noreferrer">{surface.sample} ({surface.sampleLanguage})</Link></Button><p className="text-xs nx-muted-copy">{surface.sampleNote}</p></div>:null}
+              {hasSample && <p className="mt-4 text-xs nx-muted-copy">{surface.sampleNote}</p>}
               {bengaliSampleAvailable?<Button asChild variant="outline" className="mt-2"><Link data-report-sample href={`/reports/${report.slug}/sample/bn`} lang="bn" target="_blank" rel="noopener noreferrer">বাংলা খসড়ার নমুনা (PDF)</Link></Button>:null}
             </CardContent>
           </Card>

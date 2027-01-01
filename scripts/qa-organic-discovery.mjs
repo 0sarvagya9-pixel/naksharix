@@ -84,6 +84,9 @@ for (const file of ["app/layout.tsx","components/analytics-preferences.tsx","com
   const source=read(file);
   assert.ok(!(/popstate/i.test(source) && /history\.(?:pushState|forward|go)\(/.test(source)),file);
 }
+const reportPage = read("app/reports/[slug]/page.tsx");
+assert.equal(reportPage.split("{surface.sample} ({surface.sampleLanguage})").length - 1, 1, "A single primary sample link per report");
+assert.ok(reportPage.includes("hasSample &&") && reportPage.includes("publicReportSampleAvailable("));
 for (const id of ["rashi-practice-hi","guna-milan-hi"]) {
   const location="/guides/"+id+".pdf";
   const pdf=readFileSync("public"+location);
