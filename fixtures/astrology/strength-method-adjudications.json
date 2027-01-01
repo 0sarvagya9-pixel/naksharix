@@ -205,7 +205,7 @@
     "app/api/kundli-match/generate/route.ts": "96a37f60ce9bd09b5ec88bea91016e8978773aebb5c7c79c0c15caa88af4bf36",
     "app/api/horoscope/personalized/route.ts": "3db18cb9377c619b537f0b69ede52b8a729cb38a84d431ce61ee7e1a97f53999",
     "scripts/qa-strength-reference-qualification.mjs": "0c07711d2c1361acf4406ce44235bd1167e9de02236e552a9fcd3ffdcb3c9ec6",
-    "package.json": "77de3644645a7886af6e4ecdd5629f69f2de3a15305d83665379ab0188ec331b",
+    "package.json": "bf5cc5a7d48b2ceb82b4a76297b23ca56bb167d652be4c5d376041ff431459f6",
     "lib/localization/vedic-terminology.json": "14a4a8852abc8be705e0614cf007aefbc855d953dc785b91db3d33925a3e35c3",
     "app/api/kundli/route.ts": "b835efee721107d95ef8bbfda6dba3449dfaeb780ae407de7917318b2865d64d",
     "lib/kundli/legacy-adapter.ts": "91d0e37e0c781d759be54d047fbd68ac8c5716ab22310a5795317734133000b5",
@@ -529,7 +529,7 @@
     {
       "path": "package.json",
       "originalSha256": "ab666e804fd8b1c4d8762aec00d22d1ae814409e32153c464207885715e4cec6",
-      "candidateSha256": "77de3644645a7886af6e4ecdd5629f69f2de3a15305d83665379ab0188ec331b",
+      "candidateSha256": "bf5cc5a7d48b2ceb82b4a76297b23ca56bb167d652be4c5d376041ff431459f6",
       "exactOriginalRestored": true,
       "importInsertion": "",
       "replacements": [
@@ -542,6 +542,21 @@
           "before": "npm run qa:strength && npm run qa:matching-availability",
           "after": "npm run qa:strength && npm run qa:strength-method-contract && npm run qa:legacy-kundli-provider && npm run qa:matching-availability",
           "purpose": "Run both new focused checks in the existing native qa:all path exactly once"
+        },
+        {
+          "before": "    \"qa:all\": \"",
+          "after": "    \"qa:organic-discovery\": \"node --experimental-strip-types scripts/qa-organic-discovery.mjs\",\n    \"qa:all\": \"",
+          "purpose": "Register the public discovery contract without changing calculation or release checks."
+        },
+        {
+          "before": "&& npm run qa:shop-expansion\"",
+          "after": "&& npm run qa:shop-expansion && npm run qa:organic-discovery\"",
+          "purpose": "Append discovery checks to the native suite."
+        },
+        {
+          "before": "\"ws\": \"8.23.1\"",
+          "after": "\"ws\": \"8.23.4\"",
+          "purpose": "Apply the compatible WebSocket dependency security patch. No change to the calculation method."
         }
       ]
     }
