@@ -141,6 +141,11 @@ export function AiAstrologerChat({ creditFeature = false, charts = [] }: ChatPro
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-positive-copy">{labels.eyebrow}</p>
                   <h1 lang={locale === "hinglish" ? "hi-Latn" : locale} className="mt-1 font-cinzel text-3xl font-black nx-accent-copy sm:text-4xl">{labels.title}</h1>
+                  <details className="mt-3 text-sm leading-6 nx-muted-copy">
+                    <summary className="cursor-pointer font-semibold underline underline-offset-4">{locale === "hi" ? "बिना निजी विवरण के क्या पूछ सकते हैं?" : "What can I ask without sharing birth details?"}</summary>
+                    <p className="mt-2">{locale === "hi" ? "उदाहरण के लिए, तुला लग्न और वृषभ चंद्र राशि एक ही कुंडली में कैसे हो सकते हैं? लग्न पूर्वी क्षितिज की राशि है और चंद्र राशि चंद्रमा की स्थिति से मिलती है। सटीक लग्न के लिए सही जन्म समय और जगह चाहिए।" : "For example, how can a chart have Libra rising and a Taurus Moon? The rising sign comes from the eastern horizon, while the Moon sign comes from the Moon’s position. You need an accurate time and place to establish the ascendant."}</p>
+                    <Link className="font-semibold underline" href={locale === "hi" ? "/hi/learn/kundli-explained" : "/blog/lagna-vs-rashi"}>{locale === "hi" ? "कुंडली के संकेत समझें" : "Read the worked example"}</Link>
+                  </details>
                 </div>
               </div>
               <p className="mt-5 text-base leading-7 nx-muted-copy">{labels.subtitle}</p>
@@ -313,7 +318,7 @@ function chatLabels(locale: "en" | "hi" | "hinglish") {
     deeperTitle: "अधिक गहराई चाहिए?",
     deeperCopy: "सटीक चार्ट डेटा के लिए पहले कुंडली बनाएं या किसी अनुमोदित ज्योतिषी से परामर्श बुक करें।",
     openKundli: "कुंडली खोलें",
-    bookConsultation: "परामर्श बुक करें"
+    bookConsultation: "परामर्श के विकल्प देखें"
   };
   if (locale === "hinglish") return {
     chart: "Is chat mein chuni hui Kundli ke Lagna, Nakshatra aur grah sthitiyan Gemini ke saath share karein",
@@ -340,7 +345,7 @@ function chatLabels(locale: "en" | "hi" | "hinglish") {
     deeperTitle: "Deeper guidance chahiye?",
     deeperCopy: "Exact chart data ke liye pehle Kundli generate karein ya approved astrologer ke saath consultation book karein.",
     openKundli: "Open Kundli",
-    bookConsultation: "Book Consultation"
+    bookConsultation: "Check consultation options"
   };
   return {
     chart: "Share this chart’s ascendant, Nakshatra and planetary placements with Gemini for this conversation",
@@ -367,6 +372,6 @@ function chatLabels(locale: "en" | "hi" | "hinglish") {
     deeperTitle: "Need deeper guidance?",
     deeperCopy: "Generate a Kundli for exact chart data, or book a consultation with an approved astrologer.",
     openKundli: "Open Kundli",
-    bookConsultation: "Book Consultation"
+    bookConsultation: "Check consultation options"
   };
 }

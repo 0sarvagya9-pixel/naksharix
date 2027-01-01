@@ -1,3 +1,4 @@
+import { CompareReports } from "@/components/report-reading-guide";
 import {requestPublicCopy} from "@/lib/localization/request-public-copy";
 import type { Metadata } from "next";
 import { PublicReadingGuide } from "@/components/public-reading-guide";
@@ -33,6 +34,10 @@ export default async function ReportsPage() {
       <Link href="/reports/premium-kundli" className="font-semibold underline underline-offset-4">{tx("View the Premium Kundli report")}</Link>{" "}
       {tx("to compare its individual birth-chart coverage with the free Kundli calculator.")}
     </p>
+    <CompareReports ids={["premium-kundli","couple-kundli","yearly-horoscope-report"]}>
+      <h2 className="text-xl font-bold">Which report fits your question?</h2>
+      <p className="mt-2">Start with a <Link href="/kundli" className="underline">free birth chart</Link> for one person or <Link href="/matchmaking" className="underline">free matching</Link> for two. For a personal timeline, compare the year ahead with the <Link className="underline" href="/yearly-horoscope">free sign guide</Link>.</p>
+    </CompareReports>
     <ReportsContent manualOfferings={manualOfferings} automaticDelivery={env.AUTO_REPORT_DELIVERY_ENABLED==="true"}/>
     <p className="mx-auto max-w-6xl px-5 py-3 text-sm text-[#573d48]" lang="en">
       <Link className="font-semibold underline underline-offset-4" href="/pricing">Compare free tools and paid services</Link>

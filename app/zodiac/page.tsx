@@ -1,3 +1,4 @@
+import { RashiExercise } from "@/components/seo/rashi-exercise";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Section } from "@/components/section";
@@ -24,7 +25,8 @@ export default function ZodiacPage() {
           <p className="mt-4 leading-7">Find the name printed in a Kundli, then open a sign for a worked chart example. Spellings vary across languages. Kumbh and Kumbha both refer to Aquarius.</p>
           <p lang="hi" className="mt-2 leading-7">कुंडली में लिखी राशि का अंग्रेज़ी नाम, क्रम और अंश देखें। उदाहरण के लिए, तुला को अंग्रेज़ी में Libra कहते हैं।</p>
           <div className="my-5 flex flex-wrap items-center gap-4">
-            <a href={csvPath} download className="inline-flex min-h-11 items-center rounded-lg bg-[#722b3e] px-4 py-2 font-semibold text-white">Download CSV</a>
+            <a className="mr-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4" lang="hi" href="/guides/rashi-practice-hi.pdf" download>राशि पहचानने का अभ्यास और उत्तर (PDF)</a>
+          <a href={csvPath} download className="inline-flex min-h-11 items-center rounded-lg bg-[#722b3e] px-4 py-2 font-semibold text-white">Download CSV</a>
             <Link className="font-semibold underline underline-offset-4" href="/free-calculators/moon-sign-calculator">Find your Moon sign</Link>
           </div>
           <table className="w-full border-collapse text-left text-xs sm:text-base">
@@ -50,6 +52,7 @@ export default function ZodiacPage() {
           <p className="mt-2 leading-7">The circle is divided into twelve 30° signs. Each row includes its starting value and ends just before the next row. At 47°, subtract 30° to read 17° in Taurus. At exactly 60°, Gemini begins. At 360° the sequence returns to Aries.</p>
           <p className="mt-3 leading-7">Use longitudes from the same zodiac system throughout. A sidereal Kundli and a tropical chart use different starting points. A birth date alone cannot identify the rising sign.</p>
           <p className="mt-4 text-sm"><Link className="underline" href="/blog/lagna-vs-rashi">Compare Lagna and Janma Rashi</Link> · <Link className="underline" href="/nakshatra">Explore Nakshatras</Link> · <Link className="underline" href="/horoscope">Read a horoscope</Link></p>
+          <RashiExercise signs={rashis.map(({english, hindi})=>({english, hindi}))} />
           <ReferenceCitation citation={"Naksharix. “12 Rashi names in Hindi and English.” "+url} />
         </div>
       </Section>

@@ -167,7 +167,7 @@ const policyPages: Record<PolicyPageKey, PolicyPage> = {
       },
       {
         title: "Optional Google Analytics",
-        body: "If separately enabled in Analytics privacy preferences, server-side Google Analytics may receive a random short-lived browser session identifier, a public page category, a general acquisition source and verified digital-report purchase totals with a pseudonymous transaction reference. We do not send birth information, report contents, email, phone, private URLs or payment instrument details to Google Analytics. Analytics is off by default, can be declined or withdrawn, respects Do Not Track and Global Privacy Control, and is not used for advertising personalization. Google handles received data under its own privacy terms. Our anonymous first-party daily counts are a separate preference.",
+        body: "If separately enabled in Analytics privacy preferences, server-side Google Analytics may receive a random short-lived browser session identifier, a public page category, a general acquisition source, a predefined campaign code and verified digital-report purchase totals with a pseudonymous transaction reference. We do not send birth information, report contents, email, phone, private URLs or payment instrument details to Google Analytics. Analytics is off by default, can be declined or withdrawn, respects Do Not Track and Global Privacy Control, and is not used for advertising personalization. Google handles received data under its own privacy terms. Our separate first-party preference covers daily counts of public page visits, report pages by product and actions such as sample clicks, downloads and calculator use.",
       },
       {
         title: "Advertising and Cookies",

@@ -68,7 +68,9 @@ export default async function PujaCalendarPage() {
             <Button asChild><Link href="/panchang">Verify local Panchang</Link></Button>
             <Button variant="outline" asChild><Link href="/kumbh-mela-2027">Kumbh Mela 2027 dates</Link></Button>
             <Button variant="outline" asChild><Link href="/festival-calendar">Festival and vrat guide</Link></Button>
-            <Button variant="outline" asChild><Link href="/pujas">{launch.enabled ? "Explore available Puja services" : "Check current Puja service status"}</Link></Button>
+            {launch.enabled
+              ? <Button variant="outline" asChild><Link href="/pujas">Explore available Puja services</Link></Button>
+              : <span className="inline-flex items-center py-2 text-sm" role="status">Calendar only. New Puja bookings are paused.</span>}
           </div>
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2">

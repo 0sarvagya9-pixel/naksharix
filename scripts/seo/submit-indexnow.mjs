@@ -35,6 +35,7 @@ export const DISCOVERY_ROUTES = Object.freeze([
   "/blog/kundli-matching-score",
   "/blog/tarot-reflection",
   "/blog/lagna-vs-rashi",
+  "/blog/kaal-sarp-dosha-rule",
   "/blog/panchang-five-elements",
   "/blog/lo-shu-grid-beginners",
   "/blog/vimshottari-dasha-timeline",
@@ -48,6 +49,11 @@ export const DISCOVERY_ROUTES = Object.freeze([
   "/shop/dhan-yog-bracelet",
   "/shop/shri-yantra",
   "/shop/rudraksha-mala",
+  "/kundli",
+  "/matchmaking",
+  "/transits",
+  "/career-astrology",
+  "/consultation",
   "/free-kundli",
   "/hi/free-kundli",
   "/kundli-matching",
@@ -57,6 +63,16 @@ export const DISCOVERY_ROUTES = Object.freeze([
   "/weekly-love-horoscope",
   "/numerology-monthly-horoscope",
   "/reports",
+  "/reports/wealth-report",
+  "/reports/baby-name-report",
+  "/reports/sade-sati-report",
+  "/reports/manglik-kaal-sarp-report",
+  "/reports/name-correction-report",
+  "/reports/yearly-horoscope-report",
+  "/reports/transit-report",
+  "/reports/rahu-ketu-report",
+  "/reports/jupiter-transit-report",
+  "/reports/fortune-report",
   "/reports/premium-kundli",
   "/reports/couple-kundli",
   "/reports/love-report",
@@ -67,7 +83,7 @@ export const DISCOVERY_ROUTES = Object.freeze([
 export function assertDiscoveryConfiguration() {
   assert.match(INDEXNOW_KEY, /^[a-f0-9]{32}$/, "Invalid public IndexNow proof key");
   assert.equal(new Set(DISCOVERY_ROUTES).size, DISCOVERY_ROUTES.length, "Duplicate discovery routes");
-  assert.ok(DISCOVERY_ROUTES.every(route => route === "/" || rashiRoutes.includes(route) || ["/zodiac","/partnerships","/horoscope"].includes(route) || /^\/(?:hi\/)?(?:kumbh-mela-2027|festival-calendar|grahan-2027|yearly-horoscope-2027)$/.test(route) || /^\/(?:yearly-horoscope|puja-calendar|panchang|about|faq|hi(?:\/about)?|blog(?:\/[a-z-]+)?|learn|shop(?:\/[a-z0-9-]+)?|reports(?:\/(?:premium-kundli|couple-kundli|love-report|career-report|numerology-lo-shu-report))?|free-kundli|hi\/(?:free-kundli|kundli-milan)|kundli-matching|tarot|numerology|weekly-love-horoscope|numerology-monthly-horoscope)$/.test(route)),
+  assert.ok(DISCOVERY_ROUTES.every(route => route === "/" || rashiRoutes.includes(route) || ["/zodiac","/partnerships","/horoscope"].includes(route) || /^\/(?:hi\/)?(?:kumbh-mela-2027|festival-calendar|grahan-2027|yearly-horoscope-2027)$/.test(route) || /^\/(?:yearly-horoscope|puja-calendar|panchang|about|faq|hi(?:\/about)?|blog(?:\/[a-z-]+)?|learn|shop(?:\/[a-z0-9-]+)?|reports(?:\/(?:premium-kundli|couple-kundli|career-report|wealth-report|love-report|baby-name-report|sade-sati-report|manglik-kaal-sarp-report|numerology-lo-shu-report|name-correction-report|yearly-horoscope-report|transit-report|rahu-ketu-report|jupiter-transit-report|fortune-report))?|kundli|matchmaking|transits|career-astrology|consultation|free-kundli|hi\/(?:free-kundli|kundli-milan)|kundli-matching|tarot|numerology|weekly-love-horoscope|numerology-monthly-horoscope)$/.test(route)),
     "Unexpected or sensitive submission path");
   return DISCOVERY_ROUTES.map(route => ORIGIN + route);
 }
@@ -110,6 +126,8 @@ export function changedDiscoveryRoutes(all, changedFiles) {
     if(direct && !direct[1].includes("["))add(direct[1]?"/"+direct[1]:"/");
     if(file==="components/schema-markup.tsx" || file==="lib/seo-brand.ts" || file==="components/seo/brand-answers.tsx" || file==="components/legal-policy-page.tsx") ["/","/hi","/about","/hi/about","/faq"].forEach(add);
     if(file==="app/zodiac/[sign]/page.tsx" || file==="lib/rashi-reference.ts") ["/zodiac", ...rashiRoutes].forEach(add);
+    if(file==="components/seo/rashi-exercise.tsx" || file==="lib/rashi-exercise.ts")add("/zodiac");
+    if(file==="lib/reports/reading-guides.ts" || file==="components/report-reading-guide.tsx")all.filter(url=>url.startsWith(ORIGIN+"/reports/")).forEach(url=>selected.add(url));
     if(file==="lib/growth-pages.ts") ["/free-kundli","/kundli-matching"].forEach(add);
     if(file==="components/home/approved-gallery-home.tsx")add("/");
     if(file==="components/seo/seasonal-guides.tsx" || file==="lib/seo-seasonal.ts" || file==="lib/seo-seasonal-copy.ts") ["/kumbh-mela-2027","/hi/kumbh-mela-2027","/festival-calendar","/hi/festival-calendar","/grahan-2027","/hi/grahan-2027"].forEach(add);
@@ -142,7 +160,10 @@ async function main() {
     assert.equal(changedDiscoveryRoutes(all,["lib/rashi-reference.ts"]).length,13);
     assert.deepEqual(changedDiscoveryRoutes(all,["app/zodiac/rashi-reference.csv/route.ts","app/ai-astrologer/chat/page.tsx"]),[]);
     assert.deepEqual(changedDiscoveryRoutes(all,["app/partnerships/page.tsx"]),[ORIGIN+"/partnerships"]);
-    console.log("INDEXNOW_STATIC_CHECK=PASS;ROUTES=" + urlList.length + ";CHANGE_SCOPE=10/10_PASS");
+    assert.equal(changedDiscoveryRoutes(all,["lib/reports/reading-guides.ts"]).length,15);
+    assert.deepEqual(changedDiscoveryRoutes(all,["lib/rashi-exercise.ts"]),[ORIGIN+"/zodiac"]);
+    assert.deepEqual(changedDiscoveryRoutes(all,["app/reports/private/page.tsx","app/shop/checkout/page.tsx","app/reports/premium-kundli/sample/page.tsx"]),[]);
+    console.log("INDEXNOW_STATIC_CHECK=PASS;ROUTES=" + urlList.length + ";CHANGE_SCOPE=13/13_PASS");
     return;
   }
   if (process.env.GITHUB_REF !== "refs/heads/complete-production-polish")

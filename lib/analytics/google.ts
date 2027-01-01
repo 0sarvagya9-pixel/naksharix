@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { env } from "@/lib/env";
-import { googleSources, googleMedia, reportPurposes, isLiveReportPurchase, publicEventParams, commerceParams, type GoogleSession } from "@/lib/analytics/google-contract";
+import { creativeCodes, googleSources, googleMedia, reportPurposes, isLiveReportPurchase, publicEventParams, commerceParams, type GoogleSession } from "@/lib/analytics/google-contract";
 import type { AggregateEventName } from "@/lib/analytics/public-routes";
 import {recordOpsMetric} from "@/lib/ops/metrics";
 import {googleTransportMetric} from "@/lib/ops/metric-contract";
@@ -11,7 +11,7 @@ import {googleTransportMetric} from "@/lib/ops/metric-contract";
 export const googleSessionSchema = z.object({
   client_id:z.string().regex(/^\d{1,10}\.\d{10}$/),
   session_id:z.number().int().positive().max(4102444800),
-  source:z.enum(googleSources),medium:z.enum(googleMedia)
+  source:z.enum(googleSources),medium:z.enum(googleMedia),creative:z.enum(creativeCodes).optional()
 }).strict();
 export function googleAnalyticsEnabled() {
   return process.env.VERCEL_ENV === "production" &&

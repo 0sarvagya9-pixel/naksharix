@@ -44,6 +44,11 @@ export default function PartnershipsPage() {
           <section className="mt-8 rounded-2xl border border-[#ddc19b] bg-white p-5">
             <h2 className="font-cinzel text-xl font-bold">Free classroom reference</h2>
             <p className="mt-2 leading-7">The <Link className="font-semibold underline" href="/zodiac#rashi-reference">Hindi and English Rashi table</Link> lists all twelve sign names, elements and degree ranges. Teachers and editors can download the CSV without an account. Each sign includes a chart example.</p>
+            <div lang="hi" className="mt-3 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+              <a href="/guides/rashi-practice-hi.pdf" className="inline-flex min-h-11 items-center underline" download>राशि अभ्यास पत्र (PDF)</a>
+              <a href="/guides/guna-milan-hi.pdf" className="inline-flex min-h-11 items-center underline" download>गुण मिलान गाइड (PDF)</a>
+            </div>
+            <p className="mt-2 text-sm leading-6">Use these sheets in class without a link exchange. Choose citations independently and disclose any compensation or gifts.</p>
           </section>
           <section aria-labelledby="partner-enquiry-heading" className="mt-8 rounded-2xl border border-[#ddc19b] bg-white p-5 sm:p-7">
             <h2 id="partner-enquiry-heading" className="font-cinzel text-xl font-bold">How to discuss a collaboration</h2>

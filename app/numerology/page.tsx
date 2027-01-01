@@ -1,3 +1,4 @@
+import { CompareReports } from "@/components/report-reading-guide";
 import { EditorialServiceBanner } from "@/components/home/editorial-service-banner";
 import type { Metadata } from "next";
 import { seo } from "@/lib/seo";
@@ -17,5 +18,6 @@ export default function NumerologyPage() {
     headline="Explore the language of numbers"
     caption="Discover traditional number symbolism and use the calculators with clear assumptions."
     image="/naksharix/editorial-reports.svg" imageAlt="Original illustrated numerology and chart report"
-    link="/free-calculators/destiny-number-calculator" linkLabel="Try a free number calculator" /><NumerologyContent /><PublicReadingGuide topic="numerology" /><RelevantReportDiscovery topic="numerology" /></>;
+    link="/free-calculators/destiny-number-calculator" linkLabel="Try a free number calculator" /><NumerologyContent /><CompareReports ids={["name-correction-report", "baby-name-report"]}>Compare two spellings of an existing name, or start a shortlist from a birth star and its traditional naming sounds.</CompareReports>
+      <PublicReadingGuide topic="numerology" /><RelevantReportDiscovery topic="numerology" /></>;
 }

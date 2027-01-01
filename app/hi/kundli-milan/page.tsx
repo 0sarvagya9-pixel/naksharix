@@ -1,3 +1,4 @@
+import { MatchmakingForm } from "@/components/matchmaking-form";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HeartHandshake } from "lucide-react";
@@ -55,9 +56,15 @@ export default function KundliMilanHindiPage() {
           ))}
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild><Link href="/matchmaking">कुंडली मिलान शुरू करें</Link></Button>
-          <Button variant="outline" asChild><Link href="/consultation">ज्योतिषी से सलाह</Link></Button>
+          <Button asChild><a href="#guna-tool">कुंडली मिलान शुरू करें</a></Button>
+          <a className="inline-flex min-h-11 items-center underline underline-offset-4" download href="/guides/guna-milan-hi.pdf">36 गुणों की हिंदी गाइड (PDF)</a>
+          <Button variant="outline" asChild><Link href="/matchmaking" lang="en" hrefLang="en">English matching tool</Link></Button>
         </div>
+        <section id="guna-tool" lang="hi" className="mt-8 min-w-0 scroll-mt-28">
+          <h2 className="text-2xl font-bold">दोनों की सहमति से विवरण भरें</h2>
+          <p className="mt-2 leading-7">उदाहरण के लिए 24/36 आठ कूटों के अंकों का कुल है। इससे विवाह की सफलता का प्रतिशत तय नहीं होता।</p>
+          <MatchmakingForm />
+        </section>
         <section aria-labelledby="kundli-milan-questions" className="mt-12 max-w-4xl">
           <h2 id="kundli-milan-questions" className="font-cinzel text-2xl font-bold">कुंडली मिलान के बारे में आम सवाल</h2>
           <div className="mt-5 grid gap-4">

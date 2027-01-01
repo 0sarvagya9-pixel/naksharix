@@ -1,3 +1,4 @@
+import { editorialRevision } from "@/lib/seo-revisions";
 import { MetadataRoute } from "next";
 import { isAiAstrologerReady } from "@/lib/ai/feature-status";
 import { env } from "@/lib/env";
@@ -140,9 +141,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [...uniqueRoutes.values()].map(({ route: rawRoute, priority, frequency }) => {
     // The homepage registry uses an empty string, but hreflang looks up "/".
     const route = rawRoute || "/";
+    const lastModified = editorialRevision(route);
     const languages = publishedSeoAlternates(route, seoOrigin);
     return {
       url: new URL(route, seoOrigin).toString(),
+      ...(lastModified ? { lastModified } : {}),
       ...(languages ? { alternates: { languages } } : {}),
       changeFrequency: frequency,
       priority

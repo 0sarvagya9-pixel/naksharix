@@ -115,8 +115,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <main id="main-content" tabIndex={-1} className="flex-grow">
               {children}
             </main>
-            <Footer />
             <AnalyticsPreferences googleEnabled={googleAnalyticsEnabled()} />
+            <Footer />
           </PremiumGlassShell>
           <SiteNotificationCenter />
           <AskAiAstroWidget />

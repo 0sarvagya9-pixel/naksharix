@@ -1,5 +1,6 @@
 "use client";
 
+import { trackNaksharixEvent } from "@/lib/analytics/events";
 import { useState } from "react";
 import type React from "react";
 import { CalendarHeart, HeartHandshake, ShieldCheck, Sparkles, WalletCards } from "lucide-react";
@@ -93,6 +94,7 @@ export function MatchmakingForm() {
     }
 
     setLoading(true);
+    trackNaksharixEvent("calculator_started");
     setError(null);
     setResult(null);
 
@@ -113,6 +115,7 @@ export function MatchmakingForm() {
         return;
       }
       setResult(json.data.report);
+      trackNaksharixEvent("calculator_completed");
     } catch {
       setError(tr("matchGenerationFailed"));
     } finally {
