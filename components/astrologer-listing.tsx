@@ -112,7 +112,7 @@ export function AstrologerListing({ profiles = [] }: { profiles?: MarketplaceAst
 
       {!astrologers.length ? (
         <div className="mt-6 rounded-lg border border-[#decba9] nx-surface-panel p-5 text-sm text-[#414553]">
-          <p className="font-semibold">{source.length ? tr("noAstrologersMatch") : "No live consultation profiles are listed at the moment."}</p>
+          <p className="font-semibold">{source.length ? tr("noAstrologersMatch") : "No astrologers are approved for live booking at the moment."}</p>
           {!source.length ? <p className="mt-2">You can send a private written enquiry to our support team. This is not a confirmed appointment and does not guarantee an expert reply.</p> : null}
           <div className="mt-4 flex flex-wrap gap-3">
             {source.length ? <Button type="button" variant="outline" onClick={() => { setLanguage("All"); setExpertise("All"); setPrice("All"); setRating("All"); }}>Reset filters</Button> : null}
