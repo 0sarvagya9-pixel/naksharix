@@ -24,12 +24,18 @@ export type MarketplaceAstrologer = {
   city?: string | null;
   country?: string | null;
   status?: string;
+  hasSchedule?: boolean;
   availableForChat?: boolean;
   availableForCall?: boolean;
   availableForVideo?: boolean;
 };
 
 const filterClassName = "h-10 rounded-md border border-[#dca956]/45 bg-[#02112c] px-3 text-sm text-[#f8fafc] [color-scheme:dark] focus-visible:border-[#f3d382] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f3d382]/40";
+
+function hasPublicRating(profile: MarketplaceAstrologer) {
+  return Number.isInteger(profile.reviewCount) && (profile.reviewCount ?? 0) > 0 &&
+    Number.isFinite(profile.rating) && profile.rating >= 1 && profile.rating <= 5;
+}
 
 export function AstrologerListing({ profiles = [] }: { profiles?: MarketplaceAstrologer[] }) {
   const { tr } = useLanguage();
@@ -43,7 +49,7 @@ export function AstrologerListing({ profiles = [] }: { profiles?: MarketplaceAst
     const languageOk = language === "All" || astrologer.languages.includes(language);
     const expertiseOk = expertise === "All" || astrologer.specialty.toLowerCase().includes(expertise.toLowerCase());
     const priceOk = price === "All" || (astrologer.pricePerSession ?? astrologer.pricePerMinute * 30) <= Number(price);
-    const ratingOk = rating === "All" || astrologer.rating >= Number(rating);
+    const ratingOk = rating === "All" || (hasPublicRating(astrologer) && astrologer.rating >= Number(rating));
     return languageOk && expertiseOk && priceOk && ratingOk;
   }), [language, expertise, price, rating, source]);
 
@@ -83,10 +89,10 @@ export function AstrologerListing({ profiles = [] }: { profiles?: MarketplaceAst
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center gap-2 text-sm font-semibold text-[#734c1b]">
-                <Star className="h-4 w-4 fill-current" />
-                {(astrologer.rating || 0).toFixed(1)} {tr("rating")} | {astrologer.experienceYears}+ {tr("years")} | {astrologer.pricePerSession !== null && astrologer.pricePerSession !== undefined ? `INR ${astrologer.pricePerSession} / 30-minute session` : `INR ${astrologer.pricePerMinute}/min · 30-minute session total INR ${(astrologer.pricePerMinute * 30).toFixed(2)}`}
+                {hasPublicRating(astrologer) && <><Star className="h-4 w-4 fill-current" aria-hidden="true" />
+                  {astrologer.rating.toFixed(1)} {tr("rating")} ({astrologer.reviewCount}) · </>} {astrologer.experienceYears}+ {tr("years")} | {astrologer.pricePerSession !== null && astrologer.pricePerSession !== undefined ? `INR ${astrologer.pricePerSession} / 30-minute session` : `INR ${astrologer.pricePerMinute}/min · 30-minute session total INR ${(astrologer.pricePerMinute * 30).toFixed(2)}`}
               </div>
-              <p className="flex items-center gap-2 text-sm text-[#176b48]"><Circle className="h-2 w-2 fill-current" /> {astrologer.status ?? "Availability not published"}</p>
+              <p className="flex items-center gap-2 text-sm text-[#176b48]"><Circle className="h-2 w-2 fill-current" /> {astrologer.hasSchedule ? "Check available times" : "No session times listed"}</p>
               <div className="flex flex-wrap gap-2 text-xs">
                 {astrologer.availableForChat ? <span className="inline-flex items-center gap-1 rounded-full border border-[#D4AF37]/20 px-2 py-1"><MessageCircle className="h-3 w-3" /> Chat</span> : null}
                 {astrologer.availableForCall ? <span className="inline-flex items-center gap-1 rounded-full border border-[#D4AF37]/20 px-2 py-1"><Phone className="h-3 w-3" /> Call</span> : null}
@@ -96,7 +102,8 @@ export function AstrologerListing({ profiles = [] }: { profiles?: MarketplaceAst
               <p className="text-sm">{tr("languages")}: {astrologer.languages.join(", ")}</p>
               <div className="flex flex-wrap gap-2">
                 <Button asChild><Link href={`/astrologers/${astrologer.id}`}>{tr("viewProfile")}</Link></Button>
-                <Button variant="outline" asChild><Link href={`/consultation/book/${astrologer.id}`}>{tr("bookConsultation")}</Link></Button>
+                {astrologer.hasSchedule ? <Button variant="outline" asChild><Link href={`/consultation/book/${astrologer.id}`}>{tr("bookConsultation")}</Link></Button> :
+                  <Button variant="outline" asChild><Link href="/ask-astrologer">Send written enquiry</Link></Button>}
               </div>
             </CardContent>
           </Card>

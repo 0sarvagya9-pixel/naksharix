@@ -1,5 +1,6 @@
 "use client";
 
+import { trackNaksharixEvent } from "@/lib/analytics/events";
 import { useEffect, useRef, useState } from "react";
 import type React from "react";
 import { useForm } from "react-hook-form";
@@ -142,6 +143,7 @@ export function KundliForm() {
       return;
     }
     setGenerating(true);
+    trackNaksharixEvent("calculator_started");
     const payload = {
       name: values.name,
       gender: values.gender,
@@ -163,6 +165,7 @@ export function KundliForm() {
       }
       const report = json.data.report as KundliResult;
       setResult(report);
+      trackNaksharixEvent("calculator_completed");
       try { window.sessionStorage.setItem(reportStorageKey, JSON.stringify(report)); } catch {}
     } catch {
       setError(tr("errorGeneric"));

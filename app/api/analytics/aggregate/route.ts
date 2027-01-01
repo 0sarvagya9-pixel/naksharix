@@ -1,3 +1,4 @@
+import { readingGuide } from "@/lib/reports/reading-guides";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { fail } from "@/lib/api";
@@ -16,6 +17,10 @@ export async function POST(request: NextRequest) {
   const data=schema.safeParse((()=>{try{return JSON.parse(raw);}catch{return null;}})());
   if(!data.success)return fail('Explicit consent and an allowlisted public event are required.',422);
   const path=publicAnalyticsRoute(data.data.path);if(!path)return fail('Private or unknown route cannot be tracked.',422);
-  try {await recordAggregate(data.data.event,path);return new NextResponse(null,{status:204});}
+  // First-party daily totals only. Resolve a finite product list on the server.
+  // Other dynamic pages stay grouped. No user input is retained.
+  const slug = path === "/reports/:public-page" ? data.data.path.slice("/reports/".length) : "";
+  const bucket = slug && readingGuide(slug) ? "/reports/" + slug : path;
+  try {await recordAggregate(data.data.event,bucket);return new NextResponse(null,{status:204});}
   catch {return fail('Analytics temporarily unavailable',503);}
 }

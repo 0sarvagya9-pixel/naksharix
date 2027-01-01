@@ -1,3 +1,4 @@
+import { CompareReports } from "@/components/report-reading-guide";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Section } from "@/components/section";
@@ -66,6 +67,7 @@ export default function TransitsPage() {
         ))}
       </div>
 
+      <CompareReports ids={["transit-report", "sade-sati-report", "rahu-ketu-report", "jupiter-transit-report"]}>For a broad overview, compare six monthly checkpoints. For one specific question, focus on Saturn relative to your Moon, the lunar nodes or Jupiter.</CompareReports>
       <LunarNodesReference />
 
       <Card className="border-[#dca956]/25 bg-[#0a1224]">

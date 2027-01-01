@@ -184,8 +184,8 @@ export const blogPosts = [
   },
   {
     "slug": "lagna-vs-rashi",
-    "title": "Lagna vs Rashi — Rising Sign and Moon Sign Explained",
-    "description": "Learn the difference between Lagna and Rashi. Compare the rising sign with the Moon sign in a birth chart and see how birth time changes the result.",
+    "title": "Lagna vs Rashi: Find Your Rising Sign and Moon Sign in One Chart",
+    "description": "See how Libra Lagna and Taurus Rashi can occur in the same Kundli. Find the two labels in your chart and learn why the time of birth matters.",
     "category": "kundli",
     "tags": [
       "Lagna",
@@ -207,6 +207,13 @@ export const blogPosts = [
         "paragraphs": [
           "Rashi means zodiac sign. In many everyday Indian horoscope conversations, 'your rashi' refers specifically to the Moon sign, the sign occupied by the Moon at birth.",
           "Rashi is not automatically the Western sun sign. A person can have different ascendant, Moon and Sun signs without contradiction, because each labels a different point in the chart."
+        ]
+      },
+      {
+        "heading": "How can a Libra ascendant and Taurus Moon appear together?",
+        "paragraphs": [
+          "Take a sample chart with the ascendant at 186° and the Moon at 47°. Both positions use the same sidereal starting point. The ascendant is 6° into Libra because Libra starts at 180°. The Moon is 17° into Taurus because Taurus starts at 30°.",
+          "In a whole-sign house layout, count Libra as house one. Scorpio is two and Taurus is eight. A Moon in the eighth house can therefore have sign number two. Check whether the numbers in your own diagram label signs or houses before comparing charts."
         ]
       },
       {

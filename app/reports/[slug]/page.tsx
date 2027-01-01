@@ -1,3 +1,4 @@
+import { ReportReadingGuide } from "@/components/report-reading-guide";
 import {getBengaliSample} from "@/lib/reports/bengali-sample";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -58,6 +59,8 @@ export default async function ReportDetailPage({ params }: { params: Params }) {
   const automaticDelivery=Boolean(checkout)&&env.AUTO_REPORT_DELIVERY_ENABLED==="true";
   const bengaliSampleAvailable=Boolean(await getBengaliSample(report.slug));
   const publicPreview = checkout ? automaticReportPublicPreview(report.slug, locale) : null;
+  const hasSample = autoReportSlugSet.has(report.slug) && publicReportSampleAvailable(report.slug, getActiveAstrologyProviderName());
+  const samplePath = `/reports/${report.slug}/sample${locale === "en" ? "" : "/" + locale}`;
   const publicReportUrl = new URL(`/reports/${report.slug}`, canonicalSeoOrigin(env.NEXT_PUBLIC_APP_URL)).toString();
   const ownerApprovedManualFee=!checkout?(await getPublishedManualReportOffers())[report.slug]:undefined;
   const manualFee=ownerApprovedManualFee?new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(ownerApprovedManualFee.pricePaise/100):null;
@@ -73,7 +76,13 @@ export default async function ReportDetailPage({ params }: { params: Params }) {
             <p className="text-sm font-semibold uppercase tracking-[0.22em] nx-accent-copy">{report.category}</p>
             <h1 className="mt-3 font-cinzel text-4xl font-black nx-accent-copy sm:text-5xl">{report.name[locale]}</h1>
             <p className="mt-4 max-w-3xl text-lg leading-8 nx-muted-copy">{publicPreview?.summary ?? report.description[locale]}</p>
+            {checkout && <p className="mt-4 text-sm leading-6 nx-muted-copy">
+              {locale === "hi" ? "ऑर्डर के लिए साइन इन करें। भुगतान से पहले विवरण और एक बार का शुल्क जाँचें।" : locale === "hinglish" ? "Order ke liye sign in karein. Payment se pehle details aur one-time fee check karein." : "Sign in to order. Review your details and the one-time fee before payment."}
+            </p>}
             <div id="report-purchase" tabIndex={-1} className="mt-7 flex scroll-mt-28 flex-wrap gap-3">
+              {hasSample && <Button asChild variant="outline">
+                <a data-report-sample href={samplePath} target="_blank" rel="noopener noreferrer">{surface.sample} ({surface.sampleLanguage})</a>
+              </Button>}
               {checkout ? (
                 <div className="w-full min-w-0 sm:w-auto sm:min-w-56">
                   <RazorpayCheckoutButton
@@ -101,6 +110,7 @@ export default async function ReportDetailPage({ params }: { params: Params }) {
           </Card>
         </div>
 
+        {checkout && <ReportReadingGuide slug={report.slug} locale={locale} />}
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
           <InfoSection title={labels.included} items={publicPreview?.features ?? report.includes[locale]} />
           <InfoSection title={labels.whoShouldRequest} items={publicPreview?[publicPreview.audience]:report.who[locale]} />
@@ -114,8 +124,8 @@ export default async function ReportDetailPage({ params }: { params: Params }) {
               <Sparkles className="h-6 w-6 nx-accent-copy" />
               <h2 className="mt-4 font-cinzel text-2xl font-bold nx-accent-copy">{labels.samplePreview}</h2>
               <p className="mt-3 text-sm leading-6 nx-muted-copy">{checkout?surface.sampleDescription:report.preview[locale]}</p>
-              {autoReportSlugSet.has(report.slug)&&publicReportSampleAvailable(report.slug,getActiveAstrologyProviderName())?<div className="mt-4 space-y-2"><Button asChild variant="outline"><Link href={`/reports/${report.slug}/sample${locale==="en"?"":"/"+locale}`} target="_blank" rel="noopener noreferrer">{surface.sample} ({surface.sampleLanguage})</Link></Button><p className="text-xs nx-muted-copy">{surface.sampleNote}</p></div>:null}
-              {bengaliSampleAvailable?<Button asChild variant="outline" className="mt-2"><Link href={`/reports/${report.slug}/sample/bn`} lang="bn" target="_blank" rel="noopener noreferrer">বাংলা খসড়ার নমুনা (PDF)</Link></Button>:null}
+              {hasSample && <p className="mt-4 text-xs nx-muted-copy">{surface.sampleNote}</p>}
+              {bengaliSampleAvailable?<Button asChild variant="outline" className="mt-2"><Link data-report-sample href={`/reports/${report.slug}/sample/bn`} lang="bn" target="_blank" rel="noopener noreferrer">বাংলা খসড়ার নমুনা (PDF)</Link></Button>:null}
             </CardContent>
           </Card>
           <Card className="inner-card">

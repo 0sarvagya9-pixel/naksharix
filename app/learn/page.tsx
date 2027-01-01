@@ -136,6 +136,14 @@ export default async function LearnPage() {
               <li>Studying calendar systems? See the <Link href="/chinese-horoscope-2026">2026 Chinese zodiac guide</Link> and the <Link href="/panchang">daily Panchang</Link>.</li>
             </ul>
           </section>
+          <section className="mt-8 rounded-2xl border border-[#e4bf86] nx-surface-panel p-6 text-[#422a31]">
+            <h2 className="text-xl font-bold">Practise with a sample chart</h2>
+            <p className="mt-2 leading-7">Try <Link href="/zodiac#rashi-practice" className="underline">59°59′ and 60°00′</Link> to find where the Moon changes signs. Then use the <Link href="/matchmaking" className="underline">eight Guna Milan factors</Link> to read a score in context.</p>
+            <div lang="hi" className="mt-3 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+              <a href="/guides/rashi-practice-hi.pdf" className="inline-flex min-h-11 items-center underline" download>राशि अभ्यास पत्र (PDF)</a>
+              <a href="/guides/guna-milan-hi.pdf" className="inline-flex min-h-11 items-center underline" download>गुण मिलान गाइड (PDF)</a>
+            </div>
+          </section>
           {course?<section className="mt-8 rounded-2xl border border-[#e4bf86] nx-surface-panel p-6 text-[#422a31]"><h2 className="font-cinzel text-2xl font-black">{course.title}</h2><p className="mt-3 leading-7">{course.description}</p><p className="mt-2 font-bold">{new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(course.pricePaise/100)} · One-time purchase</p><Link href="/digital-packages" className="mt-4 inline-block rounded-lg bg-[#70283d] px-4 py-3 font-semibold text-white">Review course package</Link></section>:null}
           <LearningSelfCheck />
           <LearningProgress />

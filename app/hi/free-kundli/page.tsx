@@ -1,3 +1,4 @@
+import { KundliForm } from "@/components/kundli-form";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FileText } from "lucide-react";
@@ -12,8 +13,8 @@ import { seo } from "@/lib/seo";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
 
 export const metadata: Metadata = seo({
-  title: "फ्री कुंडली – जन्म कुंडली ऑनलाइन हिंदी | Naksharix",
-  description: "अपनी जन्म कुंडली हिंदी में नि:शुल्क समझें। जन्म तारीख, समय और स्थान से कुंडली बनाने के चरण देखें और लग्न, राशि व ग्रहों की स्थिति पढ़ना सीखें।",
+  title: "फ्री जन्म कुंडली हिंदी में बनाएं | लग्न और चंद्र राशि",
+  description: "जन्म तारीख, स्थानीय समय और जन्मस्थान भरें। अपनी निःशुल्क जन्म कुंडली में लग्न, चंद्र राशि, भाव और ग्रहों की स्थिति देखें।",
   path: "/hi/free-kundli",
   keywords: ["फ्री कुंडली", "जन्म कुंडली", "Free Kundli", "Janam Kundli"]
 });
@@ -38,6 +39,10 @@ export default function FreeKundliHindiPage() {
           नाम, जन्म तारीख, जन्म समय और जन्म स्थान की जानकारी देकर कुंडली संबंधी विवरण देखें।
           गणना और व्याख्या उपलब्ध डेटा तथा आपके दिए गए विवरणों पर निर्भर करती है।
         </p>
+        <div id="janma-kundli" lang="hi" className="nx-gallery-kundli-form mt-6 min-w-0 scroll-mt-28">
+          <p className="mb-4 text-sm leading-6 naksh-muted-text">जन्म का सही समय पता न हो तो अनुमान से लग्न और भाव तय न करें। अपना जन्मस्थान चुनें और गणना से पहले समय जाँचें।</p>
+          <KundliForm />
+        </div>
         <Card className="glass mt-8">
           <CardContent className="grid gap-3 pt-6 sm:grid-cols-2 lg:grid-cols-4">
             {topics.map((item) => (
@@ -48,13 +53,13 @@ export default function FreeKundliHindiPage() {
           </CardContent>
         </Card>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild><Link href="/kundli">कुंडली बनाएं</Link></Button>
+          <Button asChild><Link href="/kundli" hrefLang="en" lang="en">Open the English Kundli tool</Link></Button>
           <Button variant="outline" asChild><Link href="/hi/learn/kundli-explained">कुंडली समझने की मार्गदर्शिका</Link></Button>
         </div>
         <section aria-labelledby="kundli-kaise-banaye" className="mt-12 max-w-4xl">
           <h2 id="kundli-kaise-banaye" className="font-cinzel text-2xl font-bold">ऑनलाइन फ्री कुंडली कैसे बनाएं?</h2>
           <ol className="mt-5 list-decimal space-y-3 pl-6 leading-7 naksh-muted-text">
-            <li>ऊपर दिए गए “कुंडली बनाएं” बटन से फ्री कुंडली जनरेटर खोलें।</li>
+            <li>ऊपर दिए गए फ़ॉर्म में सही जानकारी भरें और रिपोर्ट की भाषा चुनें।</li>
             <li>अपनी सही जन्म-तारीख, दर्ज जन्म-समय और जन्मस्थान भरें। जानकारी की जाँच करके ही आगे बढ़ें।</li>
             <li>तैयार कुंडली में लग्न, राशि, ग्रहों की स्थिति और भाव देखें। शब्दों का अर्थ समझने के लिए <Link href="/hi/learn/kundli-explained" className="font-semibold underline underline-offset-4">हिंदी कुंडली मार्गदर्शिका</Link> पढ़ें।</li>
           </ol>

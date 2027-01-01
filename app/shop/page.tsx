@@ -39,5 +39,14 @@ export default async function ShopPage() {
   const reference=referencePhotoForProduct("rudraksha-mala");
   return <div className="min-h-screen bg-[#fffaf3]">
   <header data-testid="shop-context-header" className="mx-auto flex max-w-[1800px] items-center justify-between gap-4 border-b border-[#e4d5c5] px-4 py-3 sm:px-6"><div><h1 className="text-xl font-bold text-[#702d3d] sm:text-2xl">{copy.title}</h1><p className="mt-1 text-xs text-[#685967]">{copy.browse} · <Link href="/blog/rudraksha-product-buying-checklist" className="underline">{copy.buying}</Link></p></div><div className="hidden w-12 shrink-0 overflow-hidden rounded-lg sm:block"><ResilientShopPhoto locale={locale} src={reference?.url || "/shop/rudraksha-mala-illustration.svg"} alt={reference?.alt || "Illustrative prayer beads"} width={72} height={72} className="aspect-square object-contain"/></div></header>
-  <ShopComingSoonContent initialProducts={catalogue.products}/></div>;
+  <ShopComingSoonContent initialProducts={catalogue.products}/>
+  <section className="mx-auto max-w-5xl px-5 pb-10 text-[#392f35]" lang={locale === "hi" ? "hi" : "en"}>
+    <h2 className="text-xl font-bold">{locale === "hi" ? "ऑर्डर से पहले क्या जाँचें?" : "How to compare two items before ordering"}</h2>
+    <p className="mt-2 leading-7">{locale === "hi" ? "उत्पाद में लिखी सामग्री, आकार, मात्रा और उपलब्धता देखें। यदि चित्र उदाहरण के लिए है, तो उससे वास्तविक आकार या प्रामाणिकता तय न करें। भुगतान से पहले पूरा शुल्क और पते पर डिलीवरी की पुष्टि करें।" : "Compare the listed material, measurements, quantity and availability. A reference photo cannot establish the actual size or authenticity of an item. Confirm delivery to your address and the final amount before payment."}</p>
+    <div className="mt-4 flex flex-wrap gap-5 font-semibold underline">
+      <Link href="/delivery-policy">{locale === "hi" ? "डिलीवरी" : "Delivery terms"}</Link>
+      <Link href="/refund-policy">{locale === "hi" ? "रिफ़ंड" : "Refund terms"}</Link>
+      <Link href="/contact">{locale === "hi" ? "उत्पाद के बारे में पूछें" : "Ask about an item"}</Link>
+    </div>
+  </section></div>;
 }

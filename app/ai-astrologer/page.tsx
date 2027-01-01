@@ -17,8 +17,8 @@ export function generateMetadata(): Metadata {
     ...seo({
       title: ready ? "AI Astrologer | Personalized Reflective Guidance" : "AI Astrologer - Temporarily Unavailable",
       description: ready
-        ? "Chat with Naksharix AI Astrologer for careful, non-fatalistic guidance using the details you choose to share."
-        : "Naksharix AI Astrologer is temporarily unavailable. Kundli, Panchang, horoscope, numerology, tarot, reports, and consultations remain available.",
+        ? "Ask AI Astrologer how to read a Kundli, compare Lagna and Rashi, or explore a chart. See what a birth time changes before sharing any details."
+        : "Naksharix AI Astrologer is temporarily unavailable. Kundli, Panchang, horoscope, numerology, tarot, reports and written enquiries remain available.",
       path: "/ai-astrologer",
       keywords: ready
         ? ["AI Astrologer", "Vedic Astrology Guidance", "Kundli Guidance", "Naksharix AI"]
@@ -50,7 +50,7 @@ function AiUnavailablePage() {
           <p className="mt-6 text-sm font-semibold uppercase tracking-[0.22em] text-[#81551e]">Temporarily Unavailable</p>
           <h1 className="mt-3 font-cinzel text-4xl font-black text-[#70283d] sm:text-5xl">AI Astrologer</h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-[#584c53]">
-            AI guidance is currently offline. Kundli, Panchang, horoscope, numerology, tarot, reports, and consultation booking remain available.
+            AI guidance is currently offline. Kundli, Panchang, horoscope, numerology, tarot, reports and written enquiries remain available.
           </p>
         </div>
 

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
-const LEDGER_SHA256 = "0504a9e52d6ab924568ab8c34750b6e0a4beaacd45d5788ad3605a8e2a63d099";
+const LEDGER_SHA256 = "d52ecd9c9d688e47ae5814e98a03d5a037acdbddf90d4be02d5fe73a7f66a8a3";
 export const strengthEvidenceDigest = value => crypto.createHash("sha256").update(value).digest("hex");
 export const stableStrengthEvidence = value => JSON.stringify(value, (_key, item) =>
   item && typeof item === "object" && !Array.isArray(item)

@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-const EXPECTED_PACKAGE_JSON_SHA256 = "77de3644645a7886af6e4ecdd5629f69f2de3a15305d83665379ab0188ec331b";
+const EXPECTED_PACKAGE_JSON_SHA256 = "bf5cc5a7d48b2ceb82b4a76297b23ca56bb167d652be4c5d376041ff431459f6";
 const EXPECTED_MIGRATIONS = [
   ["20261201131500_global_ui_language_preference", "a29dd761828bf0fc45abf80dbfae7ad51b914f1fe91944e80f20392efb57ee26"],
   ["20261202080000_verified_search_placements", "87019f9d08e7e6409d5164eae71ecafd29c654a64d1b90eabcce019e78bc5420"],
