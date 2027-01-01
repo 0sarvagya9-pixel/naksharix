@@ -50,11 +50,11 @@ const services = [
   {
     id: "consultations",
     title: "Astrologer Consultations",
-    price: "Price shown per approved profile",
-    description: "Review approved astrologer profiles, available slots, consultation modes, and the listed session price.",
-    features: ["Approved profiles", "Availability slots", "Razorpay payment", "Booking dashboard"],
+    price: "Check current availability",
+    description: "A session requires an available time on an approved profile. When no times are listed, you can sign in to send a written question to support.",
+    features: ["Check times and fees before booking", "A written question does not reserve a session", "An expert reply is not guaranteed"],
     href: "/consultation",
-    cta: "View Consultations",
+    cta: "Check availability",
     icon: CalendarDays
   }
 ];
@@ -63,10 +63,10 @@ export function PricingContent({ pujaPriceLabel, pujaEnabled }: { pujaPriceLabel
   return (
     <Section>
       <div className="mx-auto max-w-3xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#00f5a0]">Active Services</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#00f5a0]">Service guide</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black text-[#FFD700]">Services and Pricing</h1>
         <p className="mt-4 naksh-muted-text">
-          Naksharix does not currently sell public monthly AI subscriptions. Published prices appear on active report and consultation pages. Puja date requests are subject to Pandit availability; checkout is offered only after confirmation.
+          Naksharix does not currently sell public monthly AI subscriptions. Open a report for its price or check the consultation page for session times. Puja requests depend on Pandit availability. Checkout opens only after confirmation.
         </p>
       </div>
 
@@ -97,7 +97,7 @@ export function PricingContent({ pujaPriceLabel, pujaEnabled }: { pujaPriceLabel
       </div>
 
       <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-6 naksh-muted-text">
-        AI Astrologer is available as a separate guided experience with consent when the provider is configured. Shop supports priced orders and Razorpay checkout. Puja coordination requests are subject to actual Pandit acceptance and an agreed ceremony schedule; payment is not collected on an initial request. Public subscriptions are not active.
+        AI Astrologer is available as a separate guided experience with consent when the provider is configured. Shop supports priced orders and Razorpay checkout. A Puja request requires Pandit acceptance and an agreed schedule. No payment is collected on an initial request. Public subscriptions are not active.
       </p>
     </Section>
   );

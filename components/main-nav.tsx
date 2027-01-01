@@ -37,7 +37,7 @@ const exploreLinks = [
 ] as const;
 
 const toolsLinks = [
-  { label: "Book Consultation", href: "/consultation" },
+  { label: "Check consultation availability", href: "/consultation" },
   { label: "Premium Reports", href: "/reports" },
   { label: "Free Calculators", href: "/free-calculators" },
   { label: "Saved Reports", href: "/saved-reports" },
@@ -48,7 +48,7 @@ const toolsLinks = [
 const serviceLinks = [
   { label: "AI Astrologer", href: "/ai-astrologer" },
   { label: "Spiritual Catalogue", href: "/shop" },
-  { label: "Ask an Astrologer", href: "/ask-astrologer" },
+  { label: "Send a written question", href: "/ask-astrologer" },
   { label: "All Puja Types", href: "/pujas" },
   { label: "Puja & Traditions", href: "/puja-enquiry" },
   { label: "Two-Year Puja Calendar", href: "/puja-calendar" },
@@ -104,6 +104,19 @@ const primaryNavigationKeys: Record<string, string> = {
   Panchang: "navPanchang", More: "navMore"
 };
 
+const hindiSecondaryNavigation: Record<string, string> = {
+  "Check consultation availability": "परामर्श का समय देखें", "Send a written question": "लिखित प्रश्न भेजें",
+  "Premium Reports": "प्रीमियम रिपोर्ट", "Free Calculators": "मुफ़्त कैलकुलेटर", "Saved Reports": "सेव की गई रिपोर्ट",
+  "Yearly Horoscope": "वार्षिक राशिफल", "Weekly Horoscope": "साप्ताहिक राशिफल", "Weekly Love Horoscope": "साप्ताहिक प्रेम राशिफल",
+  Contact: "संपर्क", FAQ: "सामान्य प्रश्न", "Privacy Policy": "गोपनीयता नीति", "Terms & Conditions": "नियम और शर्तें",
+  "Refund Policy": "वापसी नीति", Disclaimer: "अस्वीकरण", "AI Astrologer": "AI ज्योतिषी", "Spiritual Catalogue": "आध्यात्मिक उत्पाद",
+  "All Puja Types": "सभी पूजाएँ", "Puja & Traditions": "पूजा और परंपराएँ", "Two-Year Puja Calendar": "दो साल का पूजा कैलेंडर",
+  "Learning Library": "ज्योतिष सीखें", Explore: "जानकारी", Tools: "टूल्स", Services: "सेवाएँ", Horoscopes: "राशिफल",
+  "Zodiac Signs": "राशियाँ", Aries: "मेष", Taurus: "वृषभ", Gemini: "मिथुन", Cancer: "कर्क",
+  Leo: "सिंह", Virgo: "कन्या", Libra: "तुला", Scorpio: "वृश्चिक", Sagittarius: "धनु",
+  Capricorn: "मकर", Aquarius: "कुंभ", Pisces: "मीन"
+};
+
 export function MainNav() {
   const pathname = usePathname();
   const { locale, tr, preview } = useLanguage();
@@ -113,6 +126,9 @@ export function MainNav() {
     if (preview && Object.hasOwn(previewNav, label)) return preview.copy[previewNav[label]];
     if (locale === "en" && label === "Kundli") return "Free Kundli";
     if (locale === "en" && label === "Consultation") return "Consultations";
+    if (locale === "hi" && Object.hasOwn(hindiSecondaryNavigation, label)) return hindiSecondaryNavigation[label];
+    if (locale === "hinglish" && label === "Check consultation availability") return "Consultation ka time dekhein";
+    if (locale === "hinglish" && label === "Send a written question") return "Sawaal likh kar bhejein";
     if (locale === "hi" && label === "Puja") return "पूजा";
     if (locale === "hi" && label === "About Us") return tr("navAboutUs");
     if (locale === "hi" && label === "Daily Horoscope") return tr("dailyHoroscope");
@@ -532,9 +548,9 @@ function HoroscopeMenu({ pathname, label, navHref, navText }: { pathname: string
         <div className="grid grid-cols-[160px_1fr] gap-4 text-left">
           <MenuColumn title="Horoscopes" links={horoscopeOptions} navHref={navHref} navText={navText} />
           <div>
-            <p className="nx-nav-dropdown-heading px-2 pb-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#f8d394]">Zodiac Signs</p>
+            <p className="nx-nav-dropdown-heading px-2 pb-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#f8d394]">{navText("Zodiac Signs")}</p>
             <div className="grid grid-cols-3 gap-1">
-              {zodiacSigns.map((item) => <DropdownLink key={item.href} item={item} compact />)}
+              {zodiacSigns.map((item) => <DropdownLink key={item.href} item={{ ...item, label: navText(item.label) }} compact />)}
             </div>
           </div>
         </div>
@@ -562,7 +578,7 @@ function MoreMenu({ label, pathname, navHref, navText }: { label: string; pathna
 function MenuColumn({ title, links, navHref, navText }: { title: string; links: readonly { label: string; href: string }[] } & LocalizedMenu) {
   return (
     <div>
-      <p className="nx-nav-dropdown-heading px-2 pb-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#f8d394]">{title}</p>
+      <p className="nx-nav-dropdown-heading px-2 pb-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#f8d394]">{navText(title)}</p>
       <div className="grid gap-0.5">
         {links.map((item) => <DropdownLink key={item.href} item={{ href: navHref(item.href), label: navText(item.label) }} />)}
       </div>

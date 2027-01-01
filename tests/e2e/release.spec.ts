@@ -392,7 +392,10 @@ test.describe("Naksharix release browser QA", () => {
     await expect(menuButton).toBeVisible();
     await menuButton.click();
     await expect(menuButton).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByRole("link", { name: /Book Consultation/i }).first()).toBeVisible();
+    const availability = page.getByRole("link", { name: "Check consultation availability", exact: true }).filter({ visible: true }).first();
+    await expect(availability).toBeVisible();
+    await expect(availability).toHaveAttribute("href", "/consultation");
+    await expect(page.getByRole("link", { name: /Book Consultation/i })).toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(menuButton).toHaveAttribute("aria-expanded", "false");
   });

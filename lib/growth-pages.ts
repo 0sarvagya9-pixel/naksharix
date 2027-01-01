@@ -182,7 +182,7 @@ export const growthPages: Record<string, GrowthPage> = {
     ctas: [{ label: "Start Matching", href: "/matchmaking" }, { label: "View Couple Report", href: "/reports/couple-kundli" }],
     faqs: [
       { question: "Does this include Guna Milan?", answer: "Yes. The matchmaking module includes Guna Milan score and compatibility themes." },
-      { question: "Is human consultation available?", answer: "Astrologer profiles and booking CTAs are ready for consultation workflows." }
+      { question: "Is human consultation available?", answer: "Check the consultation page for available times. If none are listed, you can sign in and send a written question to support. This does not reserve a session or guarantee an expert reply." }
     ]
   }
 };

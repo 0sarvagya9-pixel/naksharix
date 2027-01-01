@@ -15,20 +15,29 @@ async function openLanguage(page:Page, name: string) {
   return page.getByRole("dialog",{name,exact:true});
 }
 
-test("regional recommendation, complete catalog, manual override and persistence",async({page,context})=>{
+test("regional recommendation, released options, honest search and persistent override",async({page,context})=>{
   await context.setExtraHTTPHeaders({"x-vercel-ip-country":"IN","x-vercel-ip-country-region":"MP"});
   await page.goto("/reports");
   expect(await page.evaluate(()=>navigator.language)).toBe("hi-IN");
   const dialog=await openLanguage(page,"भाषा");
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByText("144 languages • Unreleased translations are clearly marked.",{exact:true})).toBeVisible();
-  await expect(dialog.getByRole("option")).toHaveCount(144);
+  const choices = dialog.getByRole("option");
+  await expect(choices).toHaveCount(3);
+  expect(await choices.evaluateAll(rows=>rows.map(row=>row.getAttribute("data-language-option")))).toEqual(["en","hi","hinglish"]);
+  await expect(dialog.locator("[data-language-option]:disabled")).toHaveCount(0);
+  await expect(dialog.getByText("International", {exact:true})).toHaveCount(0);
+  await expect(dialog.getByText(/कुछ पेज अंग्रेज़ी/)).toBeVisible();
   await expect(dialog.locator('[data-language-option="hi"]')).toHaveAttribute("aria-selected","true");
   const search=dialog.getByRole("searchbox",{name:"Search languages"});
-  await search.fill("Tamil");
-  await expect(dialog.locator('[data-language-option="ta"]')).toBeDisabled();
-  await search.fill("Arabic");
-  await expect(dialog.locator('[data-language-option="ar"]')).toBeDisabled();
+  for (const name of ["Tamil","Arabic","ಕನ್ನಡ","Italian","Tulu"]) {
+    await search.fill(name);
+    await expect(dialog.getByText(/यह भाषा उपलब्ध नहीं है/)).toBeVisible();
+    await expect(choices).toHaveCount(3);
+    await expect(dialog.locator('[data-language-option="ta"], [data-language-option="ar"], [data-language-option="kn"], [data-language-option="it"], [data-language-option="tcy"]')).toHaveCount(0);
+  }
+  await search.fill("Hinglish");
+  await expect(choices).toHaveCount(1);
+  await expect(dialog.locator('[data-language-option="hinglish"]')).toBeEnabled();
   await search.fill("");
   await dialog.locator('[data-language-option="en"]').click();
   await expect.poll(async()=>page.evaluate(()=>document.cookie.includes("naksharix-language=en"))).toBe(true);
