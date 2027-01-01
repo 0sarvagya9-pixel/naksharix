@@ -23,7 +23,10 @@ test("planned item searchable, never orderable; existing SKU uses quantity, gall
  await expect(page.locator("[data-shop-ready]")).toHaveAttribute("data-shop-ready","true",{timeout:20000});
  const search=page.getByPlaceholder("Search products...");
  await expect(search).toBeEnabled();
+ const counts=page.getByTestId("filtered-availability");
+ await expect(counts).toContainText(/112\s+products\s*·\s*12\s+Orderable\s*·\s*100\s+Not yet for sale/i);
  await search.fill("Rose Quartz Bracelet");
+ await expect(counts).toContainText(/·\s*0\s+Orderable\s*·/);
  await expect(search).toHaveValue("Rose Quartz Bracelet");
  const planned=page.getByTestId(gridId).locator('article[data-product-id="nx-exp-rose-quartz-bracelet"]');
  await expect(planned).toBeVisible();
