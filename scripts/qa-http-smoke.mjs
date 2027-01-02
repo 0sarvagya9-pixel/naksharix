@@ -295,16 +295,19 @@ if (productSlugs.length !== 12 || new Set(productSlugs).size !== 12) {
 } else {
   pass("complete Shop source inventory", "12 unique seed products");
 }
-const plannedStart = shopSource.indexOf("const expansionGroups:");
-let plannedSlugs = [];
+const directStart = shopSource.indexOf("const expansionGroups:");
+let directSlugs = [];
+const priceSource = readFileSync("lib/shop/owner-catalogue.ts","utf8");
+const directPrices = new Map([...priceSource.matchAll(/^\s*"(nx-[a-z0-9-]+)":\s*\[(\d+),/gm)].map(m=>[m[1],Number(m[2])]));
 try {
-  const start=shopSource.indexOf("=",plannedStart),end=shopSource.indexOf(";\nconst expansionRules:",start);
-  if(plannedStart<0||end<0)throw Error("Planned catalogue block missing");
+  const start=shopSource.indexOf("=",directStart),end=shopSource.indexOf(";\nconst expansionRules:",start);
+  if(directStart<0||end<0)throw Error("Direct catalogue block missing");
   const groups=JSON.parse(shopSource.slice(start+1,end));
-  plannedSlugs=groups.flatMap(group=>group[2].map(([name])=>"nx-"+name.toLowerCase().replace(/[’\']/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")));
-  if(plannedSlugs.length!==100||new Set(plannedSlugs).size!==100)throw Error("Expected 100 unique planned items");
-  pass("complete Shop planned inventory","100 unique non-orderable product entries");
-}catch(error){fail("complete Shop planned inventory",String(error));}
+  directSlugs=groups.flatMap(group=>group[2].map(([name])=>"nx-"+name.toLowerCase().replace(/[’\']/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")));
+  if(directSlugs.length!==100||new Set(directSlugs).size!==100)throw Error("Expected 100 unique direct sale items");
+  if (directPrices.size !== 100 || directSlugs.some(slug=>!(directPrices.get(slug)>=100))) throw Error("Missing direct-sale price");
+  pass("complete Shop direct inventory","100 unique priced entries");
+}catch(error){fail("complete Shop direct inventory",String(error));}
 const assetPaths = [...new Set([
   ...topicRecords.map(item => item.graphic),
   ...productSlugs.map(slug => "/shop/" + slug + "-illustration.svg")
@@ -312,7 +315,7 @@ const assetPaths = [...new Set([
 const catalogueChecks = [
   ...topicRecords.map(item => ({ path: "/pujas/" + encodeURIComponent(item.id), kind: "puja", marker: item.name })),
   ...productSlugs.map(slug => ({ path: "/shop/" + encodeURIComponent(slug), kind: "shop", marker: "Listed selling price includes delivery." })),
-  ...plannedSlugs.map(slug => ({path:"/shop/"+encodeURIComponent(slug),kind:"planned-shop",marker:"Purchase unavailable"})),
+  ...directSlugs.map(slug => ({path:"/shop/"+encodeURIComponent(slug),kind:"shop",marker:"Listed selling price includes delivery.",price:directPrices.get(slug)})),
   {path:"/cart",kind:"cart",marker:"Shopping cart"},
   ...assetPaths.map(path => ({ path, kind: "svg", marker: "<svg" }))
 ];
@@ -329,7 +332,13 @@ await Promise.all(Array.from({ length: 6 }, async () => {
       const body = await response.text();
       const correct = item.kind === "puja"
         ? (body.includes("Coming Soon") || body.includes("जल्द आ रही हैं")) && !body.includes("Book Now")
-        : item.kind === "planned-shop" ? body.includes(item.marker) && !body.includes("Listed selling price includes delivery.") && !body.includes('id="shop-product-') && /<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(body) : body.includes(item.marker);
+        : item.kind === "shop" ? body.includes(item.marker) &&
+          body.includes('aria-label="Add to cart"') && body.includes('aria-label="Order Now"') &&
+          (!item.price || body.includes('data-unit-price="' + item.price + '"')) &&
+          !body.includes('id="shop-product-') && !body.includes("Purchase unavailable") &&
+          !/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(body) &&
+          /<meta[^>]*name="robots"[^>]*content="index, follow"/i.test(body)
+        : body.includes(item.marker);
       if (!correct) {
         fail("catalogue integrity " + item.path, "Expected archived Puja redirect or live " + item.kind + " content");
       } else {

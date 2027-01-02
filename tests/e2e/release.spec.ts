@@ -176,7 +176,7 @@ test.describe("Naksharix release browser QA", () => {
     await page.getByPlaceholder("Search products...").fill("Shri Yantra");
     await expect(page.getByRole("heading", { level: 2, name: "Shri Yantra" })).toBeVisible();
     await expect(page.locator('img[alt*="Yantra"]').first()).toBeVisible();
-    await expect(page.getByText(/Images are for reference/).first()).toBeVisible();
+    await expect(page.getByText(/Catalogue illustrations show the design/).first()).toBeVisible();
     await expect(page.getByRole("heading", { name: "Shri Yantra", exact: true }).locator("xpath=ancestor::article[@data-product-id][1]").getByRole("button", { name: "Add to cart" })).toBeVisible();
     await expect(page.getByRole("button", { name: /Buy Now|Pay with Razorpay/i })).toHaveCount(0);
   });
@@ -238,7 +238,7 @@ test.describe("Naksharix release browser QA", () => {
   test("Shop product detail retains truthful photography disclosure and safe cart CTA", async ({ page }) => {
     await page.goto(absolute("/shop/shri-yantra"), { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { name: "Shri Yantra" })).toBeVisible();
-    await expect(page.getByText(/Product images are for reference/)).toBeVisible();
+    await expect(page.getByText(/Sample photo\. The item supplied may vary/)).toBeVisible();
     await expect(page.getByRole("button", { name: "Add to cart" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Share Shri Yantra on WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/\?text=/);
     await expect(page.getByRole("button", { name: "Copy product link" })).toBeVisible();

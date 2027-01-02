@@ -1,5 +1,6 @@
 "use client";
 
+import { chartSummaryText } from "@/lib/kundli/summary-display";
 import { trackNaksharixEvent } from "@/lib/analytics/events";
 import { useEffect, useRef, useState } from "react";
 import type React from "react";
@@ -431,7 +432,7 @@ function KundliReport({ result, selectedLanguage, onRegenerate }: { result: Kund
         <InfoPanel title={tr("panchangSnapshot")}><p>{localizedAstro(result.panchang?.tithi, selectedLanguage, "tithi", tr("notAvailable"))} | {tr("nakshatra")}: {localizedAstro(result.panchang?.nakshatra, selectedLanguage, "nakshatra", tr("notAvailable"))} | {tr("rahuKaal")}: {safeText(result.panchang?.rahuKaal, tr("notAvailable"))}</p></InfoPanel>
         <InfoPanel title={tr("avakhada")}><p>{tr("moon")}: {localizedSign(result.avakhada?.moonSign, selectedLanguage, tr("notAvailable"))} | {tr("lagna")}: {localizedSign(result.avakhada?.ascendant, selectedLanguage, tr("notAvailable"))} | {tr("nakshatra")}: {localizedAstro(result.avakhada?.nakshatra, selectedLanguage, "nakshatra", tr("notAvailable"))}</p></InfoPanel>
       </div>
-      <InfoPanel title={tr("kundliInterpretation")}><p>{result.aiSummary ?? tr("kundliEmpty")}</p></InfoPanel>
+      <InfoPanel title={tr("kundliInterpretation")}><p>{chartSummaryText(result.aiSummary ?? tr("kundliEmpty"))}</p></InfoPanel>
       <KundliReportDashboard report={result} language={selectedLanguage} />
       <CoreAstrologySections result={result} language={selectedLanguage} fallback={tr("notAvailable")} />
       <div className="grid gap-4 lg:grid-cols-2">

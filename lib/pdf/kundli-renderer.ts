@@ -1,3 +1,4 @@
+import { chartSummaryText } from "@/lib/kundli/summary-display";
 import type { normalizeKundliPdfData } from "@/lib/kundli/pdf-data";
 import { translateAstroValue, translatePlanet, translateSign, type AstroValueCategory } from "@/lib/kundli/chart-mapping";
 import type { ComponentType, ReactElement } from "react";
@@ -537,7 +538,7 @@ export async function renderBundledKundliPdf(data: PdfData, language: Locale, pd
         text(`${labels[lang].careerOverview}: ${safeInsight(data.predictions?.careerAnalysis, lang, "career")}`, styles.paragraph),
         text(`${labels[lang].relationshipOverview}: ${safeInsight(data.predictions?.marriageAnalysis, lang, "relationship")}`, styles.paragraph),
         text(`${labels[lang].healthOverview}: ${safeInsight(data.predictions?.healthAnalysis, lang, "health")}`, styles.paragraph),
-        text(safeInsight(data.predictions?.aiSummary, lang, "ai"), styles.paragraph)
+        text(chartSummaryText(safeInsight(data.predictions?.aiSummary, lang, "ai")), styles.paragraph)
       ]),
       section(labels[lang].nextSteps, [paragraph(labels[lang].premiumCta, "premium-cta", styles.mutedParagraph)]),
       section(labels[lang].disclaimer, [paragraph(disclaimerText(lang), "disclaimer", styles.mutedParagraph)])
