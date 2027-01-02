@@ -31,7 +31,6 @@ export async function GET(request:NextRequest){
     if(!shop.storageReady)return fail("Catalogue data is temporarily unavailable.",503);
     const shops=shop.products
       .filter(product=>product.status==="active")
-      .slice(0,60)
       .map(product=>{
         const title=catalogField(product.name,locale), description=catalogField(product.shortDescription,locale);
         return {
@@ -71,7 +70,7 @@ export async function GET(request:NextRequest){
       };
     });
     return ok({shop:shops,pujas,reports,meta:{
-      disclaimer:"Catalogues are informational. Displayed prices are published listings, not proof of stock, delivery, service booking or expert availability.",
+      disclaimer:"Open a product on the website to select a quantity and review delivery before payment. Check service times separately.",
       checkout:"Secure website only. No in-app payment processing.",
       locale,shopStorageReady:true
     }},{headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow"}});

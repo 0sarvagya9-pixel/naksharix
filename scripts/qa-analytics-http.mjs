@@ -17,6 +17,16 @@ try{
  assert.equal((await send(event,{dnt:'1'})).status,204);assert.equal(await count(),before+1);passed++;
  assert.equal((await send(event,{'sec-gpc':'1'})).status,204);assert.equal(await count(),before+1);passed++;
  assert.equal((await send(event,{origin:'https://untrusted.example'})).status,403);passed++;
+ const add={consent:true,event:"shop_cart_added",path:"/shop/nx-tulsi-mala"};
+ const adds=async()=>{const rows=await db.auditLog.findMany({where:{action:"analytics.aggregate",targetId:"/shop/:public-page"},select:{metadata:true}});return rows.filter(r=>r.metadata?.event===add.event).reduce((n,r)=>n+Number(r.metadata.count),0);};
+ const start=await adds();
+ assert.equal((await send({...add,path:"/faq"})).status,422);passed++;
+ assert.equal((await send({...add,consent:false})).status,422);passed++;
+ assert.equal((await send({...add,quantity:2})).status,422);passed++;
+ assert.equal((await send(add,{dnt:"1"})).status,204);
+ assert.equal((await send(add,{"sec-gpc":"1"})).status,204);
+ assert.equal(await adds(),start);passed++;
+ assert.equal((await send(add)).status,204);assert.equal(await adds(),start+1);passed++;
  const admin=await fetch(new URL('/api/admin/analytics',base));assert.equal(admin.status,403);passed++;
  console.log('AGGREGATE_ANALYTICS_HTTP='+passed+'/'+passed+'_PASS;IDENTITY=NOT_STORED;CONSENT=ENFORCED');
-}finally{await db.auditLog.deleteMany({where:{action:'analytics.aggregate',targetId:'/faq'}});await db.$disconnect();}
+}finally{await db.auditLog.deleteMany({where:{action:'analytics.aggregate',targetId:'/faq'}});await db.auditLog.deleteMany({where:{action:"analytics.aggregate",targetId:"/shop/:public-page",metadata:{path:["event"],equals:"shop_cart_added"}}});await db.$disconnect();}
