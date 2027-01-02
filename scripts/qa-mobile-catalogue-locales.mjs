@@ -6,6 +6,7 @@ import path from "node:path";
 const require = createRequire(import.meta.url);
 const ts = require("typescript");
 const resolve = Module._resolveFilename, load = Module._load;
+let inventory = [];
 const stubs = {
   "server-only": {},
   "@/lib/security/rate-limit": {getRequestIp: () => "127.0.0.1", rateLimitResponse: () => null},
@@ -14,7 +15,7 @@ const stubs = {
   "@/lib/shop/catalogue-store": {getShopCatalogue: async () => ({storageReady: true, products: [
     {id:"item",slug:"item",name:{en:"Published item",hi:"प्रकाशित वस्तु",hinglish:"Published vastu"},
       category:"gemstones",status:"active",unitPricePaise:1234,shortDescription:{en:"Legacy description"}},
-    {id:"private",status:"draft"},
+    {id:"private",status:"draft"},...inventory,
   ]})},
   "@/lib/api": {ok:(data,options)=>Response.json({data},options),handleApiError:e=>{throw e}},
 };
@@ -63,4 +64,17 @@ for(const locale of ["en","hi","hinglish","unknown"]) {
     calendarLabels++;
   });
 }
+const {shopProducts,plannedShopProducts}=require("@/lib/manual-catalogue");
+const {publishOwnerStock}=require("@/lib/shop/owner-catalogue");
+inventory=[...shopProducts,...plannedShopProducts].map(publishOwnerStock);
+assert.equal(inventory.length,112);
+for (const locale of ["en","hi","hinglish"]){
+  const response=await catalog(new NextRequest("http://localhost/api/mobile/catalogue?locale="+locale));
+  const {data}=await response.json();
+  // The first row is the legacy test item. The inactive fixture is never returned.
+  assert.deepEqual(data.shop.slice(1).map(row=>[row.id,row.pricePaise,row.path,row.title,row.subtitle]),
+    inventory.map(row=>[row.id,row.unitPricePaise,"/shop/"+row.slug,row.name[locale],row.shortDescription[locale]]));
+  assert.ok(data.shop.every(row=>row.id!=="private"));
+}
+console.log("MOBILE_PUBLIC_SHOP_PRICE_PARITY=112x3");
 console.log("MOBILE_CATALOGUE_LOCALES_PASS",JSON.stringify({requestedLocales:4,reportTitles,calendarLabels,externalRequests:0}));

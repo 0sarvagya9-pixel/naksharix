@@ -1,4 +1,5 @@
 "use client";
+import { trackFirstPartyEvent } from "@/lib/analytics/events";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ShoppingCart } from "lucide-react";
@@ -71,6 +72,8 @@ export function AddToCartButton({productId,compact=false,allowQuantity=false}:{p
     try{
       writeCart(list);
       setResult("added");
+      // No quantities, item identifiers, cart contents or payment values.
+      try { trackFirstPartyEvent("shop_cart_added"); } catch { /* Cart remains usable without analytics. */ }
       siteNotice.success(copy.addedMessage,copy.added);
       if(goToCart)router.push("/cart");
     }catch{

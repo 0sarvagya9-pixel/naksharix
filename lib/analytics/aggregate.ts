@@ -1,9 +1,9 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { prisma } from "@/lib/db";
-import type { AggregateEventName } from "@/lib/analytics/public-routes";
+import type { FirstPartyEventName } from "@/lib/analytics/public-routes";
 let lastCleanupDay="";
-export async function recordAggregate(event: AggregateEventName, route: string) {
+export async function recordAggregate(event: FirstPartyEventName, route: string) {
   const day=new Date().toISOString().slice(0,10);
   if(lastCleanupDay!==day){await prisma.auditLog.deleteMany({where:{action:"analytics.aggregate",createdAt:{lt:new Date(Date.now()-90*86400000)}}});lastCleanupDay=day;}
   const id='fpa:'+day+':'+createHash('sha256').update(event+'|'+route).digest('hex').slice(0,24);

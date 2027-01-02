@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { guides, readingGuide } from "../lib/reports/reading-guides.ts";
 import { editorialRevision } from "../lib/seo-revisions.ts";
 import { signPosition } from "../lib/rashi-exercise.ts";
-import { publicAnalyticsRoute, analyticsEventNames } from "../lib/analytics/public-routes.ts";
+import { publicAnalyticsRoute, analyticsEventNames, firstPartyEventNames, acceptsFirstPartyEvent } from "../lib/analytics/public-routes.ts";
 import { campaignCode, classifySource, publicEventParams, commerceParams, creativeCodes } from "../lib/analytics/google-contract.ts";
 
 const read = file => readFileSync(file, "utf8");
@@ -70,6 +70,12 @@ assert.equal(new Set(creativeCodes).size,17);
 assert.equal(classifySource("", "https://www.google.co.in/search?q=excluded").source,"google");
 assert.equal(classifySource("", "https://google.com.invalid/").source,"referral");
 const session = {source:"instagram", medium:"social", creative:"ig01", session_id:1};
+assert.ok(firstPartyEventNames.includes("shop_cart_added"));
+assert.ok(!analyticsEventNames.includes("shop_cart_added"));
+for (const path of ["/shop","/shop/nx-tulsi-mala"]) assert.equal(acceptsFirstPartyEvent("shop_cart_added",publicAnalyticsRoute(path)),true);
+for (const path of ["/","/cart","/shop/orders","/checkout","/faq","/reports/premium-kundli","/shop?name=example"]) {
+  assert.equal(acceptsFirstPartyEvent("shop_cart_added",publicAnalyticsRoute(path)),false);
+}
 const event = publicEventParams(session,publicAnalyticsRoute("/reports/couple-kundli"));
 assert.equal(event.page_location,"https://www.naksharix.com/reports/public-page");
 assert.equal(event.content,"ig01");
