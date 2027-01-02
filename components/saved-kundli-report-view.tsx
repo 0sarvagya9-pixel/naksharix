@@ -1,5 +1,6 @@
 "use client";
 
+import { chartSummaryText } from "@/lib/kundli/summary-display";
 import Link from "next/link";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { KundliReportDashboard } from "@/components/kundli/kundli-report-dashboard";
@@ -104,7 +105,7 @@ export function SavedKundliReportView({
       {report.aiSummary ? (
         <section className="rounded-lg border border-[rgba(255,255,255,0.22)] bg-[rgba(8,14,30,0.88)] p-4 text-sm leading-7 text-[rgba(255,255,255,0.70)]">
           <h2 className="mb-3 font-cinzel text-xl font-bold text-[#fffaf0]">{tr("aiSummary")}</h2>
-          <p>{report.aiSummary}</p>
+          <p>{chartSummaryText(report.aiSummary)}</p>
         </section>
       ) : null}
 

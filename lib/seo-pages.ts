@@ -21,12 +21,12 @@ export const seoLandingPages: SeoLandingPage[] = [
     title: "Astrology Platform for Personalized Cosmic Guidance",
     description: "Explore Vedic astrology guides, free Kundli tools, Panchang, numerology, tarot reflection and optional digital report topics.",
     h1: "Premium Astrology Guidance",
-    intro: "Naksharix brings modern AI assistance to traditional astrology workflows, helping users understand timing, personality, compatibility, daily rituals, and cosmic opportunities.",
+    intro: "Use your birth chart to explore placements, compare two charts, or check the Panchang for a date and location.",
     path: "/astrology",
     icon: WandSparkles,
     related: ["Horoscope", "Kundli", "Numerology", "Tarot Reading", "Panchang"],
     faqs: [
-      { question: "What is Naksharix Astrology?", answer: "Naksharix Astrology combines horoscope, kundli, tarot, numerology, panchang, and AI guidance in one premium astrology platform." },
+      { question: "What is Naksharix Astrology?", answer: "Naksharix offers Kundli, horoscope, numerology and Panchang tools with guides to reading the results." },
       { question: "Is the astrology guidance personalized?", answer: "Yes. Naksharix can use birth details, preferences, and historical readings to generate more personalized insights." }
     ]
   },
@@ -35,7 +35,7 @@ export const seoLandingPages: SeoLandingPage[] = [
     keyword: "Horoscope",
     title: "Horoscope Readings for Daily, Weekly, Monthly and Yearly Predictions",
     description: "Get Naksharix Horoscope readings for love, career, finance, health, daily horoscope, weekly horoscope, monthly horoscope, and yearly horoscope.",
-    h1: "AI Horoscope Readings",
+    h1: "Horoscope Readings",
     intro: "Generate horoscope guidance by zodiac sign, category, and time period, with lucky number, lucky color, gemstone, and practical daily direction.",
     path: "/horoscope",
     icon: Star,

@@ -57,6 +57,7 @@ function sourceDeclarations(file, source) {
   function literal(raw, resolving = new Set()) {
     const node = unwrap(raw);
     if (ts.isStringLiteralLike(node)) return node.text;
+    if (file === "lib/shop/owner-catalogue.ts" && ts.isNumericLiteral(node)) return Number(node.text);
     if (ts.isIdentifier(node)) {
       if (!declarations.has(node.text) || resolving.has(node.text)) throw Error("Unresolved continuation source alias: " + file + "#" + node.text);
       return literal(declarations.get(node.text), new Set([...resolving, node.text]));
@@ -155,6 +156,7 @@ function captureCatalogueSources(read, catalogue, module, emit) {
     if (!raw) fail("missing source expression");
     const node = unwrap(raw);
     if (ts.isStringLiteralLike(node)) return node.text;
+    if (file === "lib/shop/owner-catalogue.ts" && ts.isNumericLiteral(node)) return Number(node.text);
     if (ts.isNumericLiteral(node) && Number.isSafeInteger(Number(node.text)) && Number(node.text) >= 0 && Number(node.text) <= 50) return Number(node.text);
     if (ts.isIdentifier(node)) {
       if (!Object.hasOwn(bindings, node.text)) fail("unbound " + node.text);
@@ -211,6 +213,9 @@ function captureCatalogueSources(read, catalogue, module, emit) {
     fail("expression " + ts.SyntaxKind[node.kind]);
   }
   const products = [], ids = new Set();
+  const directFile = "lib/shop/owner-catalogue.ts";
+  const direct = module(directFile).table("directInventory");
+  const categories = catalogue.table("shopCategories");
   function capture(container, returned, bindings) {
     const fields = properties(returned), id = value(fields.get("id"), bindings);
     if (typeof id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || ids.has(id)) fail("duplicate/invalid product identity");
@@ -219,7 +224,19 @@ function captureCatalogueSources(read, catalogue, module, emit) {
       if (!fields.has(field)) fail("missing product field " + field);
       const editions = value(fields.get(field), bindings);
       if (!editions || Object.keys(editions).sort().join(",") !== "en,hi,hinglish") fail("product field editions");
-      emit("shop.catalogue", file, container, [id, field], editions);
+      // Validate the template even when a published edition supersedes its text.
+      // Only display text is emitted. Price and internal tags stay out of translation.
+      const entry = direct[bindings.slug];
+      if (entry && ["longDescription","shortDescription","imageAlt"].includes(field)) {
+        if (entry.length !== 6 || entry[1] !== bindings.category || entry[2] !== bindings.en) fail("direct product identity");
+        const {en,hi,description,category} = bindings;
+        const label = categories.find(row=>row.key === category)?.hi || category;
+        const summary = description.replace(/^./, c=>c.toUpperCase()) + ".";
+        const actual = field === "longDescription" ? {en:entry[3],hi:entry[4],hinglish:entry[5]} :
+          field === "shortDescription" ? {en:summary,hi:hi+" · "+label,hinglish:summary} :
+          {en:en+" illustration",hi:hi+" का चित्रण",hinglish:en+" ka illustration"};
+        emit("shop.catalogue",directFile,"directInventory",[id,field],actual);
+      } else emit("shop.catalogue", file, container, [id, field], editions);
     }
     products.push({ id, container, fields: catalogueFields });
   }

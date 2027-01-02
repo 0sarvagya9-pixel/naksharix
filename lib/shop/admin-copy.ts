@@ -1,7 +1,7 @@
 import type {Locale} from "@/lib/i18n";
 const messages={
- importExpansion:["Import planned products","प्रस्तावित उत्पाद जोड़ें","Planned products jodein"],
- confirmExpansion:["Add {count} missing planned products as inactive, unpriced drafts? Existing catalogue records are preserved.","{count} नए प्रस्तावित उत्पाद निष्क्रिय और बिना कीमत के जोड़ें? मौजूदा उत्पाद सुरक्षित रहेंगे।","{count} missing planned products inactive aur unpriced add karein? Existing records safe rahenge."],
+ importExpansion:["Add missing inventory", "छूटे हुए उत्पाद जोड़ें", "Missing products jodein"],
+ confirmExpansion:["Add {count} missing products at the listed selling prices? Existing products will be preserved.", "{count} छूटे हुए उत्पाद सूचीबद्ध कीमत पर जोड़ें? मौजूदा उत्पाद वैसे ही रहेंगे।", "{count} missing products listed price par add karein? Existing products waise hi rahenge."],
  expansionImported:["Planned catalogue entries are present.","प्रस्तावित उत्पाद सूची में हैं।","Planned catalogue entries available hain."],
  expansionCapacity:["Catalogue limit reached. Review capacity before importing.","सूची की सीमा पूरी है। पहले क्षमता जाँचें।","Catalogue limit reached; capacity review karein."],
  merchantTitle:["Google free listings","Google की निःशुल्क लिस्टिंग","Google free listings"],

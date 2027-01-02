@@ -71,7 +71,7 @@ assert.ok(draftProvider.includes('import "server-only";') &&
   draftProvider.includes('requiresHumanReview: true') &&
   draftProvider.includes('verifiedChart: false') &&
   !draftProvider.includes("return fallback") &&
-  draftUi.includes("Unverified AI working draft"),
+  draftUi.includes("Unverified automated draft") && draftUi.includes("Check the calculations and review the text before use."),
   "Generator must never pass off a fake fallback as a verified paid report");
 
 assert.ok(env.includes('EMAIL_QA_RECIPIENT: z.string().email().optional()') &&

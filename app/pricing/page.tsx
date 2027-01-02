@@ -20,5 +20,5 @@ export default async function PricingPage() {
     prices.every(price => Number.isSafeInteger(price) && price === prices[0]);
   const pujaPriceLabel = !launch.enabled ? "Coming Soon" :
     consistent ? displayPujaPrice(prices[0]) + " platform coordination fee" : "Price shown per available Puja";
-  return <PricingContent pujaPriceLabel={pujaPriceLabel} pujaEnabled={launch.enabled} />;
+  return <PricingContent pujaPriceLabel={pujaPriceLabel} pujaEnabled={launch.enabled} pujaRequestOnly={launch.requestOnly} />;
 }

@@ -7,7 +7,7 @@ import {seo} from "@/lib/seo";
 
 const englishMetadata: Metadata = { ...seo({
   title: "Sign in to Naksharix",
-  description: "Sign in to your Naksharix account for horoscope, kundli, numerology, tarot reading, panchang, and AI astrology dashboard.",
+  description: "Sign in to your Naksharix account for horoscope, kundli, numerology, tarot reading, Panchang, and saved reports.",
   path: "/auth/login"
 }), robots: { index: false, follow: true } };
 

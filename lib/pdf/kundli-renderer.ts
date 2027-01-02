@@ -1,3 +1,4 @@
+import { chartSummaryText } from "@/lib/kundli/summary-display";
 import type { normalizeKundliPdfData } from "@/lib/kundli/pdf-data";
 import { translateAstroValue, translatePlanet, translateSign, type AstroValueCategory } from "@/lib/kundli/chart-mapping";
 import type { ComponentType, ReactElement } from "react";
@@ -113,7 +114,7 @@ const labels = {
     healthOverview: "Health / Well-being Overview",
     generalRemedies: "General Remedies",
     dashaUnavailable: "Dasha details are currently unavailable. Review the chart and planetary insights below.",
-    interpretationUnavailable: "AI interpretation is currently limited. Use the available chart, Panchang, and planetary sections for grounded reflection.",
+    interpretationUnavailable: "Chart interpretation is currently limited. Use the available chart, Panchang, and planetary sections for grounded reflection.",
     nativeName: "Native",
     reportLanguage: "Report Language",
     generatedDate: "Generated Date",
@@ -204,7 +205,7 @@ const labels = {
     healthOverview: "स्वास्थ्य / कल्याण अवलोकन",
     generalRemedies: "सामान्य उपाय",
     dashaUnavailable: "दशा विवरण अभी उपलब्ध नहीं है। ग्रह स्थिति और जन्म चार्ट के आधार पर आगे का विश्लेषण देखें।",
-    interpretationUnavailable: "AI व्याख्या अभी सीमित है। उपलब्ध चार्ट, पंचांग और ग्रह स्थिति के आधार पर शांत चिंतन करें।",
+    interpretationUnavailable: "कुंडली की व्याख्या अभी सीमित है। उपलब्ध चार्ट, पंचांग और ग्रह स्थिति के आधार पर शांत चिंतन करें।",
     nativeName: "जातक",
     reportLanguage: "रिपोर्ट भाषा",
     generatedDate: "निर्मित तिथि",
@@ -295,7 +296,7 @@ const labels = {
     healthOverview: "Health / Well-being Overview",
     generalRemedies: "General Upay",
     dashaUnavailable: "Dasha details abhi available nahi hain. Chart aur planetary insights below review karein.",
-    interpretationUnavailable: "AI interpretation abhi limited hai. Available chart, Panchang aur grah sections se grounded reflection karein.",
+    interpretationUnavailable: "Chart interpretation abhi limited hai. Available chart, Panchang aur grah sections se grounded reflection karein.",
     nativeName: "Jatak",
     reportLanguage: "Report Language",
     generatedDate: "Generated Date",
@@ -537,7 +538,7 @@ export async function renderBundledKundliPdf(data: PdfData, language: Locale, pd
         text(`${labels[lang].careerOverview}: ${safeInsight(data.predictions?.careerAnalysis, lang, "career")}`, styles.paragraph),
         text(`${labels[lang].relationshipOverview}: ${safeInsight(data.predictions?.marriageAnalysis, lang, "relationship")}`, styles.paragraph),
         text(`${labels[lang].healthOverview}: ${safeInsight(data.predictions?.healthAnalysis, lang, "health")}`, styles.paragraph),
-        text(safeInsight(data.predictions?.aiSummary, lang, "ai"), styles.paragraph)
+        text(chartSummaryText(safeInsight(data.predictions?.aiSummary, lang, "ai")), styles.paragraph)
       ]),
       section(labels[lang].nextSteps, [paragraph(labels[lang].premiumCta, "premium-cta", styles.mutedParagraph)]),
       section(labels[lang].disclaimer, [paragraph(disclaimerText(lang), "disclaimer", styles.mutedParagraph)])
@@ -984,7 +985,7 @@ function isRawOutput(value: string) {
 
 function looksEnglishOnlyFallback(value: string, lang: Locale) {
   if (lang === "en") return false;
-  return /not available|currently unavailable|review the chart|AI interpretation is currently limited/i.test(value);
+  return /not available|currently unavailable|review the chart|(?:AI|Chart) interpretation is currently limited/i.test(value);
 }
 
 function containsLatinProse(value: string) {
@@ -1427,7 +1428,7 @@ const insightFallbacks: Record<Locale, Record<InsightSection, string>> = {
     finance: "Financial growth is supported by steady planning, careful risk review, and disciplined saving habits.",
     relationship: "Relationship guidance is best understood through emotional steadiness, communication, and family alignment.",
     health: "Well-being guidance is reflective and non-medical; maintain routine, rest, and professional care when needed.",
-    ai: "AI interpretation is currently limited. Use the available chart, Panchang, and planetary sections for grounded reflection."
+    ai: "Chart interpretation is currently limited. Use the available chart, Panchang, and planetary sections for grounded reflection."
   },
   hi: {
     lagna: "उपलब्ध लग्न और ग्रह विवरण व्यक्तित्व, निर्णय शैली और जीवन दिशा को व्यावहारिक रूप से समझने में मदद करते हैं।",
@@ -1437,7 +1438,7 @@ const insightFallbacks: Record<Locale, Record<InsightSection, string>> = {
     finance: "वित्तीय विकास स्थिर योजना, जोखिम की सावधानीपूर्वक समीक्षा और अनुशासित बचत आदतों से समर्थित होता है।",
     relationship: "संबंध मार्गदर्शन भावनात्मक स्थिरता, संवाद और परिवारिक सामंजस्य के आधार पर समझें।",
     health: "स्वास्थ्य संकेत चिंतन के लिए हैं, चिकित्सा सलाह नहीं; दिनचर्या, आराम और आवश्यक होने पर विशेषज्ञ सलाह रखें।",
-    ai: "AI व्याख्या अभी सीमित है। उपलब्ध चार्ट, पंचांग और ग्रह स्थिति के आधार पर शांत चिंतन करें।"
+    ai: "कुंडली की व्याख्या अभी सीमित है। उपलब्ध चार्ट, पंचांग और ग्रह स्थिति के आधार पर शांत चिंतन करें।"
   },
   hinglish: {
     lagna: "Available lagna aur grah details personality, decision style aur life direction ko practical tareeke se samjhate hain.",
@@ -1447,7 +1448,7 @@ const insightFallbacks: Record<Locale, Record<InsightSection, string>> = {
     finance: "Financial growth steady planning, careful risk review aur disciplined saving habits se support hoti hai.",
     relationship: "Relationship guidance emotional steadiness, communication aur family alignment se samajhna best hai.",
     health: "Well-being guidance reflective hai, medical advice nahi; routine, rest aur zarurat par expert care rakhein.",
-    ai: "AI interpretation abhi limited hai. Available chart, Panchang aur grah sections se grounded reflection karein."
+    ai: "Chart interpretation abhi limited hai. Available chart, Panchang aur grah sections se grounded reflection karein."
   }
 };
 

@@ -785,8 +785,8 @@ function conceptPhotos(name: string, urls: string[]): ProductGalleryImage[] {
     return {
     url,
     alt: conceptScope === "closed packaging only"
-      ? "AI-generated closed packaging concept for " + name + "; contents not shown; not actual supplier inventory"
-      : "AI-generated " + name + " design reference " + (index + 1) + "; not actual supplier inventory",
+      ? "Packaging illustration for " + name + "; contents not shown; not actual supplier inventory"
+      : name + " illustration " + (index + 1) + "; not actual supplier inventory",
     imageRights: "OWNED",
     evidenceUrl: "",
     ...(conceptScope ? { conceptScope } : {})
@@ -813,7 +813,12 @@ export const plannedShopProducts:ShopProduct[]=expansionGroups.flatMap(([categor
 }));
 export function isExpansionProduct(product:Pick<ShopProduct,"id">){return product.id.startsWith("nx-exp-");}
 export function isPublicShopProduct(product:ShopProduct){return product.status==="active"||(isExpansionProduct(product)&&product.status==="inactive");}
-export function isOrderableShopProduct(product:ShopProduct){return product.status==="active"&&Number.isSafeInteger(product.unitPricePaise)&&(product.unitPricePaise??0)>=100&&(!isExpansionProduct(product)||(!hasConceptReferenceImage(product)&&validMerchantListing(product.merchantListing)));}
+export const ownerStockTag = "owner-stock-20270102";
+export function isConfirmedDirectProduct(product: ShopProduct) {
+  return !product.merchantListing && product.tags?.includes(ownerStockTag) && plannedShopProducts.some(seed =>
+    seed.id === product.id && seed.slug === product.slug && seed.category === product.category && seed.name.en === product.name.en);
+}
+export function isOrderableShopProduct(product:ShopProduct){return product.status==="active"&&Number.isSafeInteger(product.unitPricePaise)&&(product.unitPricePaise??0)>=100&&(!isExpansionProduct(product)||isConfirmedDirectProduct(product)||(!hasConceptReferenceImage(product)&&validMerchantListing(product.merchantListing)));}
 export function mergePlannedShopProducts(existing:ShopProduct[]):ShopProduct[]{const ids=new Set(existing.map(item=>item.id)),slugs=new Set(existing.map(item=>item.slug));return [...existing,...plannedShopProducts.filter(item=>!ids.has(item.id)&&!slugs.has(item.slug))];}
 
 /**

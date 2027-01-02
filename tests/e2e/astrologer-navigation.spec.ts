@@ -151,6 +151,7 @@ test("public recruitment and legacy onboarding preserve verified signup without 
   await page.goto(new URL("/join-astrologer", baseURL).toString(), { waitUntil: "domcontentloaded" });
   await expect(page).toHaveURL(/\/join-astrologer\/?$/);
   await expect(page.getByRole("heading", { name: "Apply as an Astrologer" })).toBeVisible();
+  await expect(page.getByText(/Approval is guaranteed once your application passes verification\. Bookings and income are not guaranteed\./)).toBeVisible();
   await expect(page.getByRole("link", { name: "Create professional account" })).toHaveAttribute("href", "/signup?role=professional");
   await expect(page.getByRole("link", { name: "Professional sign in" })).toHaveAttribute("href", "/auth/astrologer-login");
   await expect(page.getByRole("complementary", { name: "Astrologer portal sidebar" })).toHaveCount(0);

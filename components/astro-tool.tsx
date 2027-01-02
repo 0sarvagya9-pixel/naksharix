@@ -284,7 +284,7 @@ function PersonalizedHoroscopeView({ data }: { data: PersonalizedResult }) {
         className="rounded-xl p-5 leading-7 naksh-muted-text"
         style={{ background: "rgba(255, 255, 255, 0.68)", border: "1px solid rgba(20, 20, 20, 0.08)" }}
       >
-        <h3 className="mb-3 font-cinzel text-xl font-bold" style={{ color: "#2F2418" }}>AI Summary</h3>
+        <h3 className="mb-3 font-cinzel text-xl font-bold" style={{ color: "#2F2418" }}>Chart summary</h3>
         <p>{data.aiSummary}</p>
       </article>
       <div className="grid gap-4 lg:grid-cols-2">

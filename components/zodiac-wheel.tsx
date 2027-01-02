@@ -36,7 +36,7 @@ export function ZodiacWheel() {
       </motion.div>
       <div className="absolute inset-16 grid place-items-center rounded-full border border-[#D4AF37]/45 bg-[#02112C]/92 text-center text-[#FFF8EE]">
         <div>
-          <p className="text-sm font-medium text-[#E5C98E]">AI Kundli Engine</p>
+          <p className="text-sm font-medium text-[#E5C98E]">Birth chart</p>
           <p className="mt-2 text-4xl font-bold text-white">360°</p>
         </div>
       </div>

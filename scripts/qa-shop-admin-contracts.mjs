@@ -36,6 +36,22 @@ reset();const seed=moduleFor('lib/manual-catalogue.ts').shopProducts[0];input={e
 // owner edits any other product. Optional restricted concepts round-trip too.
 const catalogueSource=moduleFor('lib/manual-catalogue.ts');
 reset();input={expectedVersion:5,products:clone(catalogueSource.shopProducts.concat(catalogueSource.plannedShopProducts))};response=await expectStatus(catalogue.PUT,input,200);body=await response.json();assert.ok(contract.savedAdminShopCatalogue(body,input.products,5));assert.equal(body.data.products.length,112);
+const {publishOwnerStock}=moduleFor('lib/shop/owner-catalogue.ts');
+const {resolveCanonicalCart,resolveShipping,cartItemSchema}=moduleFor('lib/shop/shipping-server.ts');
+input.products=input.products.map(publishOwnerStock);
+reset();
+response=await expectStatus(catalogue.PUT,input,200);
+assert.ok(contract.savedAdminShopCatalogue(await response.json(),input.products,5));
+for(const product of input.products){
+ const lines=await resolveCanonicalCart(cartItemSchema.parse([{productId:product.id,quantity:2}]));
+ assert.equal(lines[0].unitPricePaise,product.unitPricePaise);
+ assert.equal(lines[0].lineTotalPaise,product.unitPricePaise*2);
+ const quote=await resolveShipping('IN','110001',lines);
+ assert.equal(quote.kind,'DOMESTIC_INCLUDED');
+ assert.equal(quote.totalPaise,product.unitPricePaise*2);
+}
+assert.equal(await resolveCanonicalCart([{productId:'missing-item',quantity:1}]),null);
+console.log('SHOP_DIRECT_CART_AND_DOMESTIC_PRICES_PASS='+input.products.length);
 const packaging=clone(catalogueSource.plannedShopProducts.find(p=>p.galleryImages?.length));packaging.galleryImages=packaging.galleryImages.map(photo=>({...photo,conceptScope:'closed packaging only'}));
 reset();input={expectedVersion:5,products:[packaging]};response=await expectStatus(catalogue.PUT,input,200);body=await response.json();assert.ok(contract.savedAdminShopCatalogue(body,input.products,5));assert.equal(body.data.products[0].status,'inactive');assert.equal(body.data.products[0].galleryImages[0].conceptScope,'closed packaging only');
 reset();const invalidScope=clone(packaging);invalidScope.galleryImages[0].conceptScope='actual supplier inventory';assert.equal(contract.isAdminShopProduct(invalidScope),false);await expectStatus(catalogue.PUT,{expectedVersion:5,products:[invalidScope]},422);

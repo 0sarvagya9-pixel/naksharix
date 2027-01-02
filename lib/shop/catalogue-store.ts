@@ -2,7 +2,8 @@ import "server-only";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { isTransientDatabaseError, retryTransientDatabaseRead } from "@/lib/db-transient";
-import { shopProducts, plannedShopProducts, isExpansionProduct, hasConceptReferenceImage, refreshPlannedReferenceGallery, type ShopProduct } from "@/lib/manual-catalogue";
+import { publishOwnerStock } from "@/lib/shop/owner-catalogue";
+import { isConfirmedDirectProduct, shopProducts, plannedShopProducts, isExpansionProduct, hasConceptReferenceImage, refreshPlannedReferenceGallery, type ShopProduct } from "@/lib/manual-catalogue";
 import { eligibleProductImage } from "@/lib/shop/organic-discovery";
 import { merchantFeedItem } from "@/lib/shop/merchant-feed.mjs";
 import { canonicalSeoOrigin } from "@/lib/seo-origin";
@@ -29,9 +30,13 @@ export async function getShopCatalogue(): Promise<ShopCatalogueState> {
     const snapshot = await retryTransientDatabaseRead(() => prisma.shopCatalogueSnapshot.findUnique({
       where: { id: SHOP_CATALOGUE_ID }
     }));
-    if (!snapshot) return { products: shopProducts.concat(plannedShopProducts), version: 0, storageReady: true };
+    if (!snapshot) return { products: shopProducts.concat(plannedShopProducts).map(publishOwnerStock), version: 0, storageReady: true };
     if (!Array.isArray(snapshot.products)) throw new Error("Invalid saved shop catalogue shape");
-    return { products: (snapshot.products as unknown as ShopProduct[]).map(photoFallbackForLegacySeed).map(refreshPlannedReferenceGallery).map(product => isExpansionProduct(product) && product.status === "active" && (hasConceptReferenceImage(product)||!merchantFeedItem(product, canonicalSeoOrigin(env.NEXT_PUBLIC_APP_URL), eligibleProductImage)) ? {...product,status:"inactive" as const,merchantListing:undefined} : product), version: snapshot.version, storageReady: true };
+    return { products: (snapshot.products as unknown as ShopProduct[]).map(photoFallbackForLegacySeed).map(refreshPlannedReferenceGallery)
+      .map(publishOwnerStock)
+      .map(product => isExpansionProduct(product) && product.status === "active" && !isConfirmedDirectProduct(product) &&
+        (hasConceptReferenceImage(product) || !merchantFeedItem(product, canonicalSeoOrigin(env.NEXT_PUBLIC_APP_URL), eligibleProductImage))
+        ? {...product, status:"inactive" as const, merchantListing:undefined} : product), version: snapshot.version, storageReady: true };
   } catch (error) {
     // Preserve existing public seed catalogue until the production DB migration is approved.
     // Admin writes fail closed while storage is not provisioned; never fall back to localStorage.

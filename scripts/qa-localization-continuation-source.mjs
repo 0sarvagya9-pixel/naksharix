@@ -40,6 +40,7 @@ function runtime(file) {
     if (specifier === "@/lib/server-language") return { readLanguageFromRequest: () => { throw Error("No request in source QA"); } };
     const catalogueModules = ["accepted-concept-assets", "continuation-concept-assets", "real-photo-seeds", "market-price-seeds"];
     if (catalogueModules.some(name => specifier === "@/lib/shop/" + name)) return runtime(specifier.replace("@/", "") + ".ts");
+    if (specifier === "@/lib/manual-catalogue") return runtime("lib/manual-catalogue.ts");
     if (specifier === "@/lib/shop/merchant-feed.mjs") return runtime("lib/shop/merchant-feed.mjs");
     throw Error("Unexpected copy-module runtime dependency: " + specifier);
   });
@@ -105,7 +106,7 @@ check("Shop source omission is repaired at the actual translator consumer", () =
 });
 const catalogueFile = "lib/manual-catalogue.ts", catalogueSource = read(catalogueFile);
 check("all seven actual visible catalogue fields match 112 runtime products and three editions", () => {
-  const { shopProducts, plannedShopProducts } = runtime(catalogueFile), products = [...shopProducts, ...plannedShopProducts];
+  const { shopProducts, plannedShopProducts } = runtime(catalogueFile), products = [...shopProducts, ...plannedShopProducts].map(runtime("lib/shop/owner-catalogue.ts").publishOwnerStock);
   const fields = ["name", "shortDescription", "longDescription", "imageAlt", "howToUse", "careNote", "disclaimer"];
   assert.equal(shopProducts.length, 12); assert.equal(plannedShopProducts.length, 100);
   assert.equal(actual.units.filter(unit => unit.id.startsWith("shop.catalogue.")).length, products.length * fields.length);
@@ -124,8 +125,12 @@ check("catalogue description and template drift changes only dependent product s
     ["shop.catalogue.5-mukhi-rudraksha.shortDescription", "shop.catalogue.5-mukhi-rudraksha.longDescription"]);
   const template = collect({ [catalogueFile]: catalogueSource.replace(" Supplier specifications, exact photos, final price and availability must be confirmed before sale.", " Exact supplier specifications, photos, final price and availability must be confirmed before sale.") });
   const differences = template.units.filter(unit => JSON.stringify(unit) !== JSON.stringify(byId.get(unit.id)));
-  assert.equal(differences.length, 100);
-  assert.ok(differences.every(unit => unit.id.startsWith("shop.catalogue.nx-exp-") && unit.id.endsWith(".longDescription")));
+  assert.equal(differences.length, 0, "Withheld draft descriptions must not replace published guides");
+  const file = "lib/shop/owner-catalogue.ts";
+  const guides = collect({[file]:read(file).replace(/^(  "nx-[a-z0-9-]+": \[\d+, "[^"]+", "[^"]+", ")/gm,"$1Guide. ")});
+  const edits = guides.units.filter(unit => JSON.stringify(unit) !== JSON.stringify(byId.get(unit.id)));
+  assert.equal(edits.length,100);
+  assert.ok(edits.every(unit => unit.id.startsWith("shop.catalogue.nx-exp-") && unit.id.endsWith(".longDescription")));
 });
 check("new catalogue items add only their own seven identities", () => {
   const source = catalogueSource.replace('product("5-mukhi-rudraksha",', 'product("source-probe", "rudraksha", "Peace", "Source probe", "स्रोत परीक्षण", "Source probe", "A source fixture.", "स्रोत नमूना।", "Source fixture."),\n  product("5-mukhi-rudraksha",');

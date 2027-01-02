@@ -316,7 +316,7 @@ function chatLabels(locale: "en" | "hi" | "hinglish") {
     consent: "मैं समझता/समझती हूँ कि मेरा संदेश AI उत्तर बनाने के लिए Gemini सेवा को भेजा जाएगा।",
     privacy: "सरकारी पहचान, बैंक विवरण, पासवर्ड, पूर्ण मेडिकल रिकॉर्ड या अन्य अत्यधिक संवेदनशील जानकारी साझा न करें।",
     deeperTitle: "अधिक गहराई चाहिए?",
-    deeperCopy: "सटीक चार्ट डेटा के लिए पहले कुंडली बनाएं या किसी अनुमोदित ज्योतिषी से परामर्श बुक करें।",
+    deeperCopy: "अपनी कुंडली बनाएं या परामर्श के लिए उपलब्ध समय देखें। समय न मिले तो सहायता टीम को लिखित प्रश्न भेज सकते हैं।",
     openKundli: "कुंडली खोलें",
     bookConsultation: "परामर्श के विकल्प देखें"
   };
@@ -343,7 +343,7 @@ function chatLabels(locale: "en" | "hi" | "hinglish") {
     consent: "Main samajhta/samajhti hoon ki mera message AI answer generate karne ke liye Gemini service ko bheja jayega.",
     privacy: "Government ID, bank details, passwords, full medical records ya highly sensitive information share na karein.",
     deeperTitle: "Deeper guidance chahiye?",
-    deeperCopy: "Exact chart data ke liye pehle Kundli generate karein ya approved astrologer ke saath consultation book karein.",
+    deeperCopy: "Kundli banayein ya consultation ke liye available time dekhein. Slot na mile to support ko apna sawaal likh kar bhejein.",
     openKundli: "Open Kundli",
     bookConsultation: "Check consultation options"
   };
@@ -370,7 +370,7 @@ function chatLabels(locale: "en" | "hi" | "hinglish") {
     consent: "I understand that my message will be sent to the Gemini service to generate an AI response.",
     privacy: "Do not share government IDs, banking details, passwords, full medical records, or other highly sensitive information.",
     deeperTitle: "Need deeper guidance?",
-    deeperCopy: "Generate a Kundli for exact chart data, or book a consultation with an approved astrologer.",
+    deeperCopy: "Create a Kundli or check consultation times. If no times are listed, you can send a written question to support.",
     openKundli: "Open Kundli",
     bookConsultation: "Check consultation options"
   };

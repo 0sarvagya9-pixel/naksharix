@@ -40,8 +40,8 @@ const services = [
   {
     id: "shop",
     title: "Spiritual Shop",
-    price: "Owner-approved prices only",
-    description: "Browse listed products, add them to cart and place an order at the displayed total. Naksharix manages fulfilment.",
+    price: "Prices by product",
+    description: "See the price on each item. Standard delivery in India is included. Review your total in the cart before paying.",
     features: ["Product reference photos", "Add to Cart", "My Orders tracking", "Secure Razorpay checkout"],
     href: "/shop",
     cta: "Explore Shop",
@@ -50,38 +50,49 @@ const services = [
   {
     id: "consultations",
     title: "Astrologer Consultations",
-    price: "Price shown per approved profile",
-    description: "Review approved astrologer profiles, available slots, consultation modes, and the listed session price.",
-    features: ["Approved profiles", "Availability slots", "Razorpay payment", "Booking dashboard"],
+    price: "Check current availability",
+    description: "A session requires an available time on an approved profile. When no times are listed, you can sign in to send a written question to support.",
+    features: ["Check times and fees before booking", "A written question does not reserve a session", "An expert reply is not guaranteed"],
     href: "/consultation",
-    cta: "View Consultations",
+    cta: "Check availability",
     icon: CalendarDays
   }
 ];
 
-export function PricingContent({ pujaPriceLabel, pujaEnabled }: { pujaPriceLabel: string; pujaEnabled: boolean }) {
+export function PricingContent({ pujaPriceLabel, pujaEnabled, pujaRequestOnly }: { pujaPriceLabel: string; pujaEnabled: boolean; pujaRequestOnly: boolean }) {
+  const pujaCard = !pujaEnabled ? {
+    title: "Puja services",
+    description: "New requests and payments are paused. Existing bookings remain accessible.",
+    features: ["Coming Soon", "No advance payment", "Track earlier requests"],
+    cta: "View Puja information"
+  } : pujaRequestOnly ? {
+    title: "Puja date requests only",
+    description: "Send a preferred date for review. Paid bookings are currently closed.",
+    features: ["No payment to request a date", "A request does not reserve a Pandit", "Track the response in your account"],
+    cta: "Explore date requests"
+  } : null;
   return (
     <Section>
       <div className="mx-auto max-w-3xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#00f5a0]">Active Services</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#00f5a0]">Service guide</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black text-[#FFD700]">Services and Pricing</h1>
         <p className="mt-4 naksh-muted-text">
-          Naksharix does not currently sell public monthly AI subscriptions. Published prices appear on active report and consultation pages. Puja date requests are subject to Pandit availability; checkout is offered only after confirmation.
+          Naksharix does not currently sell public monthly subscriptions. Open a report for its price or check the consultation page for session times. The Puja section shows whether date requests or bookings are open.
         </p>
       </div>
 
       <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {services.map(({ id, title, price, description, features, href, cta, icon: Icon }) => (
+        {services.map(service => service.id==="pujas" && pujaCard ? {...service,...pujaCard} : service).map(({ id, title, price, description, features, href, cta, icon: Icon }) => (
           <Card key={id} className="relative overflow-hidden border-[#D4AF37]/25 bg-[#02112C]/82">
             <CardHeader>
               <Icon className="h-7 w-7 text-[#00f5a0]" />
               <CardTitle as="h2" className="mt-4 font-cinzel">{title}</CardTitle>
               <p className="nx-accent-copy text-xl font-black">{id === "pujas" ? pujaPriceLabel : price}</p>
-              <p className="text-sm leading-6 naksh-muted-text">{id==="pujas" && !pujaEnabled ? "Puja bookings and online payments are paused until verified Pandits are available. No advance payment is due." : description}</p>
+              <p className="text-sm leading-6 naksh-muted-text">{description}</p>
             </CardHeader>
             <CardContent className="flex h-full flex-col">
               <ul className="space-y-3 text-sm naksh-muted-text">
-                {(id==="pujas" && !pujaEnabled ? ["Coming Soon", "No advance payment", "Existing bookings remain accessible", "Verified Pandit required before launch"] : features).map((feature) => (
+                {features.map((feature) => (
                   <li key={feature} className="flex gap-2">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#01A361]" />
                     {feature}
@@ -89,7 +100,7 @@ export function PricingContent({ pujaPriceLabel, pujaEnabled }: { pujaPriceLabel
                 ))}
               </ul>
               <Button asChild className="mt-6 w-full">
-                <Link href={href}><Sparkles className="h-4 w-4" />{id==="pujas"&&!pujaEnabled?"Puja Coming Soon":cta}</Link>
+                <Link href={href}><Sparkles className="h-4 w-4" />{cta}</Link>
               </Button>
             </CardContent>
           </Card>
@@ -97,7 +108,7 @@ export function PricingContent({ pujaPriceLabel, pujaEnabled }: { pujaPriceLabel
       </div>
 
       <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-6 naksh-muted-text">
-        AI Astrologer is available as a separate guided experience with consent when the provider is configured. Shop supports priced orders and Razorpay checkout. Puja coordination requests are subject to actual Pandit acceptance and an agreed ceremony schedule; payment is not collected on an initial request. Public subscriptions are not active.
+        AI Astrologer is available as a separate guided experience with consent when the provider is configured. Check the final total at checkout for orderable shop items. A Puja request alone never triggers a payment. Public subscriptions are not active.
       </p>
     </Section>
   );

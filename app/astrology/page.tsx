@@ -13,7 +13,7 @@ export const metadata: Metadata = seo({
   title: "Vedic Astrology: Kundli, Horoscope & More",
   description: "Explore Vedic astrology guides, free Kundli, horoscope, Panchang, numerology, tarot and available report topics with clear limitations.",
   path: "/astrology",
-  keywords: ["Astrology", "Astrology Services", "AI Astrology", "Vedic Astrology"]
+  keywords: ["Astrology", "Astrology Services", "Vedic Astrology"]
 });
 
 export default function AstrologySeoIndexPage() {
