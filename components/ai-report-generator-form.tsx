@@ -49,7 +49,7 @@ export function AiReportGeneratorForm() {
     setReport(json.data.report);
     setIsDraft(true);
     } catch {
-      setReport("AI provider unavailable. No real professional draft was generated.");
+      setReport("The drafting service is unavailable. No draft was created.");
     } finally {
       setBusy(false);
     }
@@ -73,7 +73,7 @@ export function AiReportGeneratorForm() {
       </form>
       <div className="min-h-80 whitespace-pre-line rounded-lg border border-[#D4AF37]/20 bg-[#061D3C]/70 p-5 text-sm leading-7 naksh-muted-text">
         <p className="mb-3 font-semibold text-[#f3d382]">
-          {isDraft ? "Unverified AI working draft — manual chart calculation and professional review required" : "Operator-only AI drafting tool"}
+          {isDraft ? "Unverified automated draft. Check the calculations and review the text before use." : "Automated drafts for professional review"}
         </p>
         <p className="mb-4 text-xs">This draft is not a paid customer report, verified horoscope or delivered PDF. It does not create a purchase or booking.</p>
         {report ?? tr("generatedReportPlaceholder")}

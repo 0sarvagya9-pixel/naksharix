@@ -32,8 +32,8 @@ const reportCopy = {
     },
     "yearly-ai": {
       name: "Yearly Prediction Report 2026",
-      description: "A personalized annual astrology report combining horoscope patterns, numerology, transits, and AI synthesis.",
-      features: ["Month-by-month forecast", "Love, career, health and finance", "AI-generated remedies", "Lucky dates and colors"]
+      description: "A personalized annual astrology report combining horoscope patterns, numerology and transits.",
+      features: ["Month-by-month forecast", "Love, career, health and finance", "Optional traditional practices", "Lucky dates and colors"]
     },
     "numerology-report": {
       name: "Numerology Report",
@@ -69,8 +69,8 @@ const reportCopy = {
     },
     "yearly-ai": {
       name: "वार्षिक भविष्यवाणी रिपोर्ट 2026",
-      description: "राशिफल पैटर्न, अंक ज्योतिष, गोचर और AI सार के साथ व्यक्तिगत वार्षिक रिपोर्ट।",
-      features: ["मासिक भविष्यवाणी", "प्रेम, करियर, स्वास्थ्य और वित्त", "AI-जनित उपाय", "शुभ तिथियां और रंग"]
+      description: "राशिफल, अंक ज्योतिष और गोचर के साथ व्यक्तिगत वार्षिक रिपोर्ट।",
+      features: ["मासिक भविष्यवाणी", "प्रेम, करियर, स्वास्थ्य और वित्त", "वैकल्पिक पारंपरिक उपाय", "शुभ तिथियां और रंग"]
     },
     "numerology-report": {
       name: "अंक ज्योतिष रिपोर्ट",
@@ -106,8 +106,8 @@ const reportCopy = {
     },
     "yearly-ai": {
       name: "Yearly Prediction Report 2026",
-      description: "Horoscope patterns, numerology, transits aur AI synthesis ke saath personalized annual astrology report.",
-      features: ["Month-by-month forecast", "Love, career, health aur finance", "AI-generated remedies", "Lucky dates aur colors"]
+      description: "Horoscope patterns, numerology aur transits ke saath personalized annual astrology report.",
+      features: ["Month-by-month forecast", "Love, career, health aur finance", "Optional traditional practices", "Lucky dates aur colors"]
     },
     "numerology-report": {
       name: "Numerology Report",

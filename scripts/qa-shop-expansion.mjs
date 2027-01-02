@@ -125,7 +125,28 @@ assert.ok(read("app/api/admin/shop-catalogue/route.ts").includes("isExpansionPro
  assert.equal(renderMerchantFeed([hydrated],"https://www.naksharix.com",()=>null).count,0);
  assert.ok(fs.readFileSync(path.join(root,"lib/shop/catalogue-store.ts"),"utf8").includes(".map(photoFallbackForLegacySeed).map(refreshPlannedReferenceGallery)"));
 
-console.log("SHOP_EXPANSION_SOURCE_QA=PASS;DRAFT_REFERENCE_REFRESH=PASS;ORIGINAL=12;PLANNED=100;UNIQUE=112;NO_INVENTED_STOCK_OR_PRICE=YES;MERCHANT_DRAFT_EXCLUDED=YES;REFERENCE_ASSETS="+assets.length);
+const {publishOwnerStock}=load(path.join(root,"lib/shop/owner-catalogue.ts"));
+const published=all.map(publishOwnerStock);
+assert.deepEqual(published.slice(0,12),shopProducts);
+assert.equal(published.filter(isOrderableShopProduct).length,112);
+assert.equal(published.find(p=>p.slug==="nx-tulsi-mala").unitPricePaise,35900);
+assert.equal(published.find(p=>p.slug==="nx-rose-quartz-bracelet").unitPricePaise,63000);
+assert.equal(new Set(published.slice(12).map(p=>p.longDescription.en)).size,100);
+assert.equal(renderMerchantFeed(published,"https://www.naksharix.com",()=>null).count,0);
+for(const product of published.slice(12)){
+  assert.equal(publishOwnerStock(product),product);
+  assert.equal(product.merchantListing,undefined);
+  assert.ok([product.shortDescription,product.longDescription,product.priceLabel,product.imageAlt].every(record=>Object.values(record).every(value=>!/pending|planned product|प्रस्तावित|AI reference/i.test(value))));
+  assert.ok(read("scripts/seo/submit-indexnow.mjs").includes('"/shop/'+product.slug+'"'));
+  assert.ok(!isOrderableShopProduct({...product,tags:[]}));
+  const withdrawn={...product,status:"inactive"};
+  assert.equal(publishOwnerStock(withdrawn),withdrawn);
+  assert.ok(!isOrderableShopProduct(withdrawn));
+}
+for(const custom of [changed,{...seeded,imageUrl:"/shop/custom.jpg"},{...seeded,unitPricePaise:56789},{...seeded,updatedAt:"2027-01-04T00:00:00.000Z"}]){
+  assert.equal(publishOwnerStock(custom),custom);
+}
+console.log("SHOP_EXPANSION_SOURCE_QA=PASS;DRAFT_REFERENCE_REFRESH=PASS;ORIGINAL=12;DIRECT=100;UNIQUE=112;MERCHANT_DRAFT_EXCLUDED=YES;REFERENCE_ASSETS="+assets.length);
 
 // Keep language wiring bound to the existing purchase and catalogue invariants.
 const {storefrontCopy,purposeLabel}=load(path.join(root,"lib/shop/storefront-copy.ts"));

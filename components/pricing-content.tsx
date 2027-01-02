@@ -40,8 +40,8 @@ const services = [
   {
     id: "shop",
     title: "Spiritual Shop",
-    price: "Owner-approved prices only",
-    description: "Only products with a listed price and an active cart button can be ordered. Planned products are available to browse only.",
+    price: "Prices by product",
+    description: "See the price on each item. Standard delivery in India is included. Review your total in the cart before paying.",
     features: ["Product reference photos", "Add to Cart", "My Orders tracking", "Secure Razorpay checkout"],
     href: "/shop",
     cta: "Explore Shop",
@@ -77,7 +77,7 @@ export function PricingContent({ pujaPriceLabel, pujaEnabled, pujaRequestOnly }:
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#00f5a0]">Service guide</p>
         <h1 className="mt-3 font-cinzel text-4xl font-black text-[#FFD700]">Services and Pricing</h1>
         <p className="mt-4 naksh-muted-text">
-          Naksharix does not currently sell public monthly AI subscriptions. Open a report for its price or check the consultation page for session times. The Puja section shows whether date requests or bookings are open.
+          Naksharix does not currently sell public monthly subscriptions. Open a report for its price or check the consultation page for session times. The Puja section shows whether date requests or bookings are open.
         </p>
       </div>
 

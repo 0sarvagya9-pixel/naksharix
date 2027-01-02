@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { createHash } from "node:crypto";
 import sharp from "sharp";
 const read=(path)=>fs.readFileSync(path,"utf8");
 const ui=read("components/shop-coming-soon-content.tsx");
@@ -46,16 +45,16 @@ assert.ok(read("lib/shop/photo-rights.ts").includes('createHash("md5")') &&
   "SHOP_COMMONS_FILENAME_HASH_GUARD_MISSING");
 assert.ok(store.includes("photoFallbackForLegacySeed") && store.includes("product.imageRights"),"STORED_ADMIN_IMAGES_NOT_PRESERVED");
 const storefrontCopy=read("lib/shop/storefront-copy.ts");
-assert.ok(productDetail.includes("copy.galleryReference") && storefrontCopy.includes("Product images are for reference.") &&
+assert.ok(productDetail.includes("copy.galleryReference") && storefrontCopy.includes("Sample photo. The item supplied may vary.") &&
   read("app/image-credits/page.tsx").includes("referenceProductPhotos"),"PRODUCT_IMAGE_GUIDANCE_OR_CREDITS_MISSING");
-assert.ok(home.includes("referencePhotoForProduct(item.id)") && ui.includes("label.referenceNote") && storefrontCopy.includes("Images are for reference"),"PHOTOGRAPHY_NOT_SITEWIDE");
+assert.ok(home.includes("referencePhotoForProduct(item.id)") && ui.includes("label.referenceNote") && storefrontCopy.includes("Catalogue illustrations show the design"),"PHOTOGRAPHY_NOT_SITEWIDE");
 assert.ok(home.includes('referencePhotoForProduct("rudraksha-mala")') && home.includes('pujaEditorialImage("rudrabhishek"'),"HOME_SERVICES_MUST_USE_REAL_CREDITED_REFERENCES");
 const shopPage=read("app/shop/page.tsx");
 assert.ok(shopPage.includes('referencePhotoForProduct("rudraksha-mala")') && !shopPage.includes("Banner shows a licensed reference photograph"),"SHOP_HERO_PHOTO_ATTRIBUTION_MISSING");
 const calendarPage=read("app/puja-calendar/page.tsx");
 assert.ok(calendarPage.includes('pujaEditorialImage("griha-pravesh-puja"') && read("app/image-credits/page.tsx").includes("editorialPujaPhotos"),"PUJA_CALENDAR_REAL_PHOTO_ATTRIBUTION_MISSING");
 assert.ok(!productDetail.includes("administrator-approved usage rights") && read("app/image-credits/page.tsx").includes("referenceProductPhotos"),"CUSTOMER_CARDS_SHOULD_NOT_SHOW_ADMIN_PHOTO_JARGON");
-assert.ok(ui.includes("safeProductVisual(product)") && ui.includes("label.referenceNote") && storefrontCopy.includes("Images are for reference"),"SHOP_PHOTO_SOURCE_GUARD_OR_BUYER_NOTE_MISSING");
+assert.ok(ui.includes("safeProductVisual(product)") && ui.includes("label.referenceNote") && storefrontCopy.includes("Catalogue illustrations show the design"),"SHOP_PHOTO_SOURCE_GUARD_OR_BUYER_NOTE_MISSING");
 const cart=read("components/shop/cart-page-client.tsx");
 assert.ok(cart.includes('import { ResilientShopPhoto }') && cart.includes("p.galleryImages?.[0]?.url"),"CART_PRODUCT_PHOTOS_MISSING");
 const cartControls=read("components/shop/quote-cart-controls.tsx");

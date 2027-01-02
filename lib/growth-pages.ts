@@ -154,7 +154,7 @@ export const growthPages: Record<string, GrowthPage> = {
     ctas: [{ label: "Check Compatibility", href: "/matchmaking" }, { label: "View Couple Report", href: "/reports/couple-kundli" }],
     faqs: [
       { question: "Does astrology decide a relationship?", answer: "No. It offers reflection and context. Real compatibility needs communication and consent." },
-      { question: "Can I ask AI about love?", answer: "Yes. Use the AI astrologer for follow-up questions." }
+      { question: "Where can I ask a follow-up question about relationships?", answer: "You can ask the AI Astrologer a general question without sharing identifying details." }
     ]
   },
   "career-astrology": {

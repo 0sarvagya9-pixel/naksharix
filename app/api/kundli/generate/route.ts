@@ -91,12 +91,12 @@ function logNormalizedInput(input: ReturnType<typeof normalizeBirthInput>) {
 
 function kundliFallback(language: "en" | "hi" | "hinglish") {
   if (language === "hi") {
-    return "गणना किए गए चार्ट सेक्शन तैयार हैं। AI व्याख्या फिलहाल सीमित है, इसलिए ग्रह स्थिति, दशा, दोष और उपायों को समझने के लिए योग्य ज्योतिषी से सलाह लें।";
+    return "गणना किए गए चार्ट सेक्शन तैयार हैं। कुंडली की व्याख्या फिलहाल सीमित है, इसलिए ग्रह स्थिति, दशा, दोष और उपायों को समझने के लिए योग्य ज्योतिषी से सलाह लें।";
   }
   if (language === "hinglish") {
-    return "Calculated chart sections ready hain. AI interpretation abhi limited hai, isliye planet positions, dasha, dosha aur remedies ko deeper context ke liye qualified astrologer ke saath review karein.";
+    return "Calculated chart sections ready hain. Chart interpretation abhi limited hai, isliye planet positions, dasha, dosha aur remedies ko deeper context ke liye qualified astrologer ke saath review karein.";
   }
-  return "Calculated chart sections are ready. AI interpretation is temporarily limited, so review the planet positions, dasha, dosha, and remedies below with a qualified astrologer for deeper context.";
+  return "Calculated chart sections are ready. Chart interpretation is temporarily limited, so review the planet positions, dasha, dosha, and remedies below with a qualified astrologer for deeper context.";
 }
 
 

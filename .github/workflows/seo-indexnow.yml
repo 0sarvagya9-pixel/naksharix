@@ -61,6 +61,8 @@ on:
       - 'components/ai-astrologer-chat.tsx'
       - 'lib/i18n-safe-overrides.ts'
       - 'app/shop/**'
+      - 'app/join-astrologer/page.tsx'
+      - 'lib/shop/owner-catalogue.ts'
       - 'lib/shop/organic-discovery.ts'
       - 'components/shop/product-share-actions.tsx'
       - 'components/optional-report-next-step.tsx'

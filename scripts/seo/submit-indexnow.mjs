@@ -12,6 +12,33 @@ export const INDEXNOW_KEY = "ef1d79191967d8cf6d2404e50e8017c1";
 export const INDEXNOW_KEY_URL = `${ORIGIN}/${INDEXNOW_KEY}.txt`;
 const rashiRoutes = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"].map(sign=>"/zodiac/"+sign);
 const growthRoutes = ["/free-kundli","/kundli-matching","/career-astrology","/marriage-astrology","/love-compatibility","/daily-horoscope","/weekly-horoscope","/monthly-horoscope"];
+const ownerStockRoutes = [
+  "/shop/nx-2-mukhi-rudraksha","/shop/nx-3-mukhi-rudraksha","/shop/nx-4-mukhi-rudraksha","/shop/nx-6-mukhi-rudraksha",
+  "/shop/nx-8-mukhi-rudraksha","/shop/nx-9-mukhi-rudraksha","/shop/nx-10-mukhi-rudraksha","/shop/nx-11-mukhi-rudraksha",
+  "/shop/nx-tulsi-mala","/shop/nx-sphatik-mala","/shop/nx-chandan-mala","/shop/nx-karungali-mala",
+  "/shop/nx-kamal-gatta-mala","/shop/nx-vaijayanti-mala","/shop/nx-pyrite-bracelet","/shop/nx-rose-quartz-bracelet",
+  "/shop/nx-tiger-eye-bracelet","/shop/nx-7-chakra-bracelet","/shop/nx-green-aventurine-bracelet","/shop/nx-lava-stone-bracelet",
+  "/shop/nx-sodalite-bracelet","/shop/nx-hematite-bracelet","/shop/nx-clear-quartz-bracelet","/shop/nx-evil-eye-bracelet",
+  "/shop/nx-ruby","/shop/nx-pearl","/shop/nx-emerald","/shop/nx-yellow-sapphire",
+  "/shop/nx-blue-sapphire","/shop/nx-hessonite","/shop/nx-cats-eye","/shop/nx-opal",
+  "/shop/nx-garnet","/shop/nx-raw-pyrite-stone","/shop/nx-amethyst-cluster","/shop/nx-rose-quartz-stones",
+  "/shop/nx-clear-quartz-point","/shop/nx-citrine-cluster","/shop/nx-selenite-plate","/shop/nx-green-aventurine-crystal-tree",
+  "/shop/nx-seven-chakra-stone-set","/shop/nx-navgraha-yantra","/shop/nx-kuber-yantra","/shop/nx-ganesh-yantra",
+  "/shop/nx-saraswati-yantra","/shop/nx-surya-yantra","/shop/nx-shani-yantra","/shop/nx-vastu-yantra",
+  "/shop/nx-baglamukhi-yantra","/shop/nx-durga-yantra","/shop/nx-hanuman-yantra","/shop/nx-brass-puja-thali",
+  "/shop/nx-panchmukhi-diya","/shop/nx-copper-kalash","/shop/nx-puja-ghanti","/shop/nx-panchpatra-set",
+  "/shop/nx-agarbatti-stand","/shop/nx-puja-chowki","/shop/nx-puja-aasan","/shop/nx-havan-kund",
+  "/shop/nx-agarbatti-multipack","/shop/nx-dhoop-cones","/shop/nx-cotton-batti-multipack","/shop/nx-roli-kumkum-set",
+  "/shop/nx-mauli-janeu-set","/shop/nx-chandan-paste","/shop/nx-dry-havan-samagri","/shop/nx-chunri-set",
+  "/shop/nx-daily-puja-kit","/shop/nx-ganesh-puja-kit","/shop/nx-lakshmi-puja-kit","/shop/nx-satyanarayan-puja-kit",
+  "/shop/nx-rudrabhishek-kit","/shop/nx-navgraha-puja-kit","/shop/nx-griha-pravesh-kit","/shop/nx-navratri-kit",
+  "/shop/nx-hanuman-puja-kit","/shop/nx-saraswati-puja-kit","/shop/nx-mahashivratri-kit","/shop/nx-bhoomi-puja-kit",
+  "/shop/nx-brass-ganesh-murti","/shop/nx-lakshmi-ganesh-set","/shop/nx-hanuman-murti","/shop/nx-krishna-murti",
+  "/shop/nx-stone-shivling","/shop/nx-durga-murti","/shop/nx-brass-surya-wall-hanging","/shop/nx-copper-pyramid",
+  "/shop/nx-decorative-toran","/shop/nx-evil-eye-hanging","/shop/nx-crystal-tortoise","/shop/nx-mini-wooden-mandir",
+  "/shop/nx-bhagavad-gita","/shop/nx-hanuman-chalisa","/shop/nx-2027-printed-panchang","/shop/nx-vedic-astrology-beginner-book",
+  "/shop/nx-numerology-workbook","/shop/nx-tarot-card-deck","/shop/nx-astrology-planner","/shop/nx-zodiac-pendant",
+];
 export const DISCOVERY_ROUTES = Object.freeze([
   "/",
   "/about",
@@ -45,7 +72,8 @@ export const DISCOVERY_ROUTES = Object.freeze([
   "/blog/personalized-astrology-report-delivery-guide",
   "/blog",
   "/learn",
-  "/shop",
+  "/shop", ...ownerStockRoutes,
+  "/join-astrologer",
   "/shop/5-mukhi-rudraksha",
   "/shop/dhan-yog-bracelet",
   "/shop/shri-yantra",
@@ -84,7 +112,7 @@ export const DISCOVERY_ROUTES = Object.freeze([
 export function assertDiscoveryConfiguration() {
   assert.match(INDEXNOW_KEY, /^[a-f0-9]{32}$/, "Invalid public IndexNow proof key");
   assert.equal(new Set(DISCOVERY_ROUTES).size, DISCOVERY_ROUTES.length, "Duplicate discovery routes");
-  assert.ok(DISCOVERY_ROUTES.every(route => route === "/" || rashiRoutes.includes(route) || ["/zodiac","/partnerships","/horoscope"].includes(route) || /^\/(?:hi\/)?(?:kumbh-mela-2027|festival-calendar|grahan-2027|yearly-horoscope-2027)$/.test(route) || /^\/(?:yearly-horoscope|puja-calendar|panchang|about|faq|hi(?:\/about)?|blog(?:\/[a-z-]+)?|learn|shop(?:\/[a-z0-9-]+)?|reports(?:\/(?:premium-kundli|couple-kundli|career-report|wealth-report|love-report|baby-name-report|sade-sati-report|manglik-kaal-sarp-report|numerology-lo-shu-report|name-correction-report|yearly-horoscope-report|transit-report|rahu-ketu-report|jupiter-transit-report|fortune-report))?|kundli|matchmaking|transits|career-astrology|marriage-astrology|love-compatibility|daily-horoscope|weekly-horoscope|monthly-horoscope|pricing|ai-astrologer|consultation|free-kundli|hi\/(?:free-kundli|kundli-milan)|kundli-matching|tarot|numerology|weekly-love-horoscope|numerology-monthly-horoscope)$/.test(route)),
+  assert.ok(DISCOVERY_ROUTES.every(route => route === "/" || rashiRoutes.includes(route) || ["/zodiac","/partnerships","/horoscope","/join-astrologer"].includes(route) || /^\/(?:hi\/)?(?:kumbh-mela-2027|festival-calendar|grahan-2027|yearly-horoscope-2027)$/.test(route) || /^\/(?:yearly-horoscope|puja-calendar|panchang|about|faq|hi(?:\/about)?|blog(?:\/[a-z-]+)?|learn|shop(?:\/[a-z0-9-]+)?|reports(?:\/(?:premium-kundli|couple-kundli|career-report|wealth-report|love-report|baby-name-report|sade-sati-report|manglik-kaal-sarp-report|numerology-lo-shu-report|name-correction-report|yearly-horoscope-report|transit-report|rahu-ketu-report|jupiter-transit-report|fortune-report))?|kundli|matchmaking|transits|career-astrology|marriage-astrology|love-compatibility|daily-horoscope|weekly-horoscope|monthly-horoscope|pricing|ai-astrologer|consultation|free-kundli|hi\/(?:free-kundli|kundli-milan)|kundli-matching|tarot|numerology|weekly-love-horoscope|numerology-monthly-horoscope)$/.test(route)),
     "Unexpected or sensitive submission path");
   return DISCOVERY_ROUTES.map(route => ORIGIN + route);
 }
@@ -150,6 +178,7 @@ export function changedDiscoveryRoutes(all, changedFiles, growth = growthRoutes)
     if(file==="lib/reports/reading-guides.ts" || file==="components/report-reading-guide.tsx")all.filter(url=>url.startsWith(ORIGIN+"/reports/")).forEach(url=>selected.add(url));
     if(file==="lib/growth-pages.ts") growth.filter(route=>growthRoutes.includes(route)).forEach(add);
     if(file==="components/pricing-content.tsx") add("/pricing");
+    if(file==="lib/shop/owner-catalogue.ts") ["/shop", ...ownerStockRoutes].forEach(add);
     if(file==="components/shop-coming-soon-content.tsx") add("/shop");
     if(file==="lib/i18n-safe-overrides.ts") add("/hi");
     if(file==="components/ai-astrologer-chat.tsx") add("/ai-astrologer");
@@ -158,7 +187,7 @@ export function changedDiscoveryRoutes(all, changedFiles, growth = growthRoutes)
     if(file==="lib/horoscope/annual.ts" || file==="lib/horoscope/annual-rules.ts" || file==="components/horoscope/annual-guide-view.tsx") ["/yearly-horoscope","/yearly-horoscope-2027","/hi/yearly-horoscope-2027"].forEach(add);
     if(file==="lib/puja/observances.ts") ["/festival-calendar","/hi/festival-calendar","/puja-calendar"].forEach(add);
     if(file==="lib/blog-content.ts" || file.startsWith("app/blog/")) all.filter(url=>url.startsWith(ORIGIN+"/blog")).forEach(url=>selected.add(url));
-    if(file==="lib/shop/organic-discovery.ts" || file==="components/shop/product-share-actions.tsx" || file==="app/shop/[slug]/page.tsx") all.filter(url=>url.startsWith(ORIGIN+"/shop")||url.startsWith(ORIGIN+"/reports")).forEach(url=>selected.add(url));
+    if(file==="lib/shop/organic-discovery.ts" || file==="components/shop/product-share-actions.tsx" || file==="app/shop/[slug]/page.tsx") all.filter(url=>url.startsWith(ORIGIN+"/shop")).forEach(url=>selected.add(url));
     if(file==="app/reports/[slug]/page.tsx" || file==="components/optional-report-next-step.tsx" || file==="components/relevant-report-discovery.tsx") all.filter(url=>url.startsWith(ORIGIN+"/reports")||/\/(free-kundli|kundli-matching|kundli-milan|tarot|numerology|weekly-love-horoscope|numerology-monthly-horoscope)$/.test(url)).forEach(url=>selected.add(url));
   }
   return [...selected];
@@ -179,6 +208,8 @@ async function main() {
   const all = assertDiscoveryConfiguration();
   let urlList = all;
   if (process.argv.includes("--validate-only")) {
+    assert.equal(changedDiscoveryRoutes(all,["lib/shop/owner-catalogue.ts"]).length,101);
+    assert.deepEqual(changedDiscoveryRoutes(all,["app/join-astrologer/page.tsx"]),[ORIGIN+"/join-astrologer"]);
     assert.deepEqual(changedDiscoveryRoutes(all,["app/page.tsx"]),[ORIGIN+"/"]);
     assert.deepEqual(changedDiscoveryRoutes(all,["app/hi/about/page.tsx"]),[ORIGIN+"/hi/about"]);
     assert.deepEqual(changedDiscoveryRoutes(all,["app/admin/page.tsx","app/orders/page.tsx","README.md"]),[]);
@@ -200,7 +231,7 @@ async function main() {
     }
     assert.deepEqual(changedDiscoveryRoutes(all,["components/pricing-content.tsx","components/shop-coming-soon-content.tsx","lib/i18n-safe-overrides.ts","components/ai-astrologer-chat.tsx"]),["/pricing","/shop","/hi","/ai-astrologer"].map(p=>ORIGIN+p));
     assert.deepEqual(changedDiscoveryRoutes(all,["app/puja-enquiry/page.tsx","app/ai-membership/page.tsx","app/pujas/page.tsx","app/checkout/page.tsx"]),[]);
-    console.log("INDEXNOW_STATIC_CHECK=PASS;ROUTES=" + urlList.length + ";CHANGE_SCOPE=24/24_PASS");
+    console.log("INDEXNOW_STATIC_CHECK=PASS;ROUTES=" + urlList.length + ";CHANGE_SCOPE=26/26_PASS");
     return;
   }
   if (process.env.GITHUB_REF !== "refs/heads/complete-production-polish")

@@ -9,6 +9,7 @@ import { ShopComingSoonContent } from "@/components/shop-coming-soon-content";
 import { ResilientShopPhoto } from "@/components/shop/resilient-shop-photo";
 import { getShopCatalogue } from "@/lib/shop/catalogue-store";
 import { referencePhotoForProduct } from "@/lib/shop/real-photo-seeds";
+import { categoryLabel, shopCategories, isOrderableShopProduct } from "@/lib/manual-catalogue";
 import { seo } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -36,10 +37,25 @@ export default async function ShopPage() {
     <p className="mt-4 text-base leading-7">{copy.shopOutageNote}</p>
     <Link href="/shop" className="mt-6 inline-block rounded-lg bg-[#8b3343] px-5 py-3 font-bold text-white">{copy.retry}</Link>
   </div>;
+  const available = catalogue.products.filter(isOrderableShopProduct);
   const reference=referencePhotoForProduct("rudraksha-mala");
   return <div className="min-h-screen bg-[#fffaf3]">
   <header data-testid="shop-context-header" className="mx-auto flex max-w-[1800px] items-center justify-between gap-4 border-b border-[#e4d5c5] px-4 py-3 sm:px-6"><div><h1 className="text-xl font-bold text-[#702d3d] sm:text-2xl">{copy.title}</h1><p className="mt-1 text-xs text-[#685967]">{copy.browse} · <Link href="/blog/rudraksha-product-buying-checklist" className="underline">{copy.buying}</Link></p></div><div className="hidden w-12 shrink-0 overflow-hidden rounded-lg sm:block"><ResilientShopPhoto locale={locale} src={reference?.url || "/shop/rudraksha-mala-illustration.svg"} alt={reference?.alt || "Illustrative prayer beads"} width={72} height={72} className="aspect-square object-contain"/></div></header>
   <ShopComingSoonContent initialProducts={catalogue.products}/>
+  {available.length > 0 && <details className="mx-auto mb-8 max-w-5xl border-y border-[#e4d5c5] px-5 py-4 text-[#392f35]">
+    <summary className="cursor-pointer font-semibold text-[#702d3d]">{copy.productDirectory}</summary>
+    <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {shopCategories.map(({key})=>{
+        const entries=available.filter(product=>product.category===key);
+        return entries.length > 0 && <div key={key}>
+          <h2 className="mb-2 font-bold">{categoryLabel(key,locale)}</h2>
+          <ul className="space-y-1 text-sm leading-6">{entries.map(item=><li key={item.id}>
+            <Link href={"/shop/"+encodeURIComponent(item.slug)} prefetch={false} className="underline underline-offset-4">{item.name[locale] || item.name.en}</Link>
+          </li>)}</ul>
+        </div>;
+      })}
+    </div>
+  </details>}
   <section className="mx-auto max-w-5xl px-5 pb-10 text-[#392f35]" lang={locale === "hi" ? "hi" : "en"}>
     <h2 className="text-xl font-bold">{locale === "hi" ? "ऑर्डर से पहले क्या जाँचें?" : "How to compare two items before ordering"}</h2>
     <p className="mt-2 leading-7">{locale === "hi" ? "उत्पाद में लिखी सामग्री, आकार, मात्रा और उपलब्धता देखें। यदि चित्र उदाहरण के लिए है, तो उससे वास्तविक आकार या प्रामाणिकता तय न करें। भुगतान से पहले पूरा शुल्क और पते पर डिलीवरी की पुष्टि करें।" : "Compare the listed material, measurements, quantity and availability. A reference photo cannot establish the actual size or authenticity of an item. Confirm delivery to your address and the final amount before payment."}</p>

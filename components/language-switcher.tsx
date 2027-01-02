@@ -166,6 +166,10 @@ export function LanguageSwitcher({ className, drawerLabel }: { className?: strin
             <button key={id} type="button" aria-pressed={filter===id} onClick={()=>setFilter(id)}
               className={cn("flex-1 rounded-md px-1 py-2 text-xs font-semibold",filter===id?"bg-[#7d2735] text-white":"bg-[#f8eadb] text-[#6e2837]")}>{label}</button>)}
         </div>:null}
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#ead6c0] pb-2">
+          <button type="button" onClick={()=>{resetLocale();close(true);}} className="text-xs font-semibold underline underline-offset-2 text-[#7d2735]" lang={preview?.code} dir={preview?.direction}>{preview?.copy.automaticLanguage??copy.auto}</button>
+          <span aria-live="polite" className="text-[11px] text-[#79564f]">{preview?(previewManualPreference?"Draft preference on this device":"Automatic draft preview"):syncLabel}</span>
+        </div>
         <div role="listbox" aria-label="Language options" className="max-h-[min(45vh,24rem)] shrink-0 overflow-y-auto overscroll-contain pr-1">
           {groups.map(group=>{
             const list=group.id==="available" ? ["en","hi","hinglish"].flatMap(code=>options.filter(entry=>entry.code===code&&released.includes(entry))) : options.filter(entry=>entry.group===group.id&&!existingLocale(entry.code));
@@ -194,10 +198,6 @@ export function LanguageSwitcher({ className, drawerLabel }: { className?: strin
         <p role="status" className="text-xs text-[#7d2735]">
           {!entries.length ? copy.empty : !previewEnabled && !matches.length ? copy.unavailable : null}
         </p>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#ead6c0] pt-2">
-          <button type="button" onClick={()=>{resetLocale();close(true);}} className="text-xs font-semibold underline underline-offset-2 text-[#7d2735]" lang={preview?.code} dir={preview?.direction}>{preview?.copy.automaticLanguage??copy.auto}</button>
-          <span aria-live="polite" className="text-[11px] text-[#79564f]">{preview?(previewManualPreference?"Draft preference on this device":"Automatic draft preview"):syncLabel}</span>
-        </div>
         <p className="mt-2 text-xs leading-5 text-[#79564f]">{copy.note}</p>
       </div>:null}
     </div>

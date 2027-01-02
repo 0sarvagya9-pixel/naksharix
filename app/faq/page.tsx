@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   ...seo({
     title: "Frequently Asked Questions - Naksharix",
     description:
-      "Find answers about Naksharix premium reports, Razorpay payments, consultation booking, saved reports, privacy, refunds, AI status, and shop status.",
+      "Find answers about Naksharix premium reports, Razorpay payments, consultation booking, saved reports, privacy, refunds and shop availability.",
     path: "/faq",
     keywords: ["Naksharix FAQ", "Kundli Payment FAQ", "Astrology Consultation FAQ", "Saved Reports Help"],
   }),

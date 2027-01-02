@@ -35,8 +35,9 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   const item=await productBySlug(slug);
   if (!item) return { title:"Product unavailable", robots:{index:false,follow:false} };
   if(!isOrderableShopProduct(item))return {title:item.name.en+" | Planned catalogue",description:item.shortDescription.en,robots:{index:false,follow:true}};
-  return seo({title:item.name.en+" | Spiritual Catalogue",description:item.shortDescription.en,
-    path:"/shop/"+encodeURIComponent(slug),keywords:["Naksharix",item.name.en,item.category,"Spiritual Products"]});
+  const price = new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format((item.unitPricePaise ?? 0)/100);
+  return {...seo({title:item.name.en+" | Spiritual Catalogue",description:item.name.en+" at "+price+". "+item.longDescription.en,
+    path:"/shop/"+encodeURIComponent(slug),keywords:["Naksharix",item.name.en,item.category,"Spiritual Products"]}),robots:{index:true,follow:true}};
 }
 export default async function ProductDetails({params}:Props) {
   const {slug}=await params;
@@ -96,10 +97,10 @@ export default async function ProductDetails({params}:Props) {
               {orderable?copy.secureNote:copy.plannedNote}
             </p>
           </div>
-          <p className="mt-5 text-2xl font-bold text-[#762536]">{orderable && product.unitPricePaise
+          <p data-unit-price={orderable?product.unitPricePaise:undefined} className="mt-5 text-2xl font-bold text-[#762536]">{orderable && product.unitPricePaise
             ? new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(product.unitPricePaise/100)
             : copy.verifiedPricePending}</p>
-          {merchantItem?<p className="mt-2 text-sm font-semibold text-[#285d40]">{copy.stockNew}{merchantItem.brand ? ` · ${merchantItem.brand}` : ""}{merchantItem.mpn ? ` · MPN: ${merchantItem.mpn}` : ""}{merchantItem.gtin ? ` · GTIN: ${merchantItem.gtin}` : ""}</p>:null}
+          {merchantItem?<p className="mt-2 text-sm font-semibold text-[#285d40]">{copy.stockNew}{merchantItem.brand ? ` · ${merchantItem.brand}` : ""}{merchantItem.mpn ? ` · MPN: ${merchantItem.mpn}` : ""}{merchantItem.gtin ? ` · GTIN: ${merchantItem.gtin}` : ""}</p>:orderable?<p className="mt-2 text-sm font-semibold text-[#285d40]">{copy.inStock}</p>:null}
           {orderable?<><p className="mt-2 text-sm leading-6 text-[#67545a]">{copy.checkoutNote}</p><div className="mt-5"><AddToCartButton productId={product.id} allowQuantity /></div></>:<div className="mt-5 rounded-lg border border-[#ddc19b] bg-[#fff6e9] p-3 text-sm"><strong>{copy.purchaseUnavailable}</strong><p className="mt-1">{copy.noUnverifiedOrder}</p><Link href="/contact" className="mt-2 inline-block font-semibold underline">{copy.contactSupport}</Link></div>}
           <ProductShareActions locale={locale} name={name} productUrl={productUrl} />
           {illustrated?<p className="mt-5 text-xs leading-6 text-[#756267]">

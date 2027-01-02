@@ -757,7 +757,7 @@ export const blogCategories = [
   {
     "slug": "tarot",
     "name": "Tarot",
-    "description": "Tarot reading prompts, spreads, AI interpretation, and reflective decision guides."
+    "description": "Tarot questions, card spreads and guides to interpreting a reading."
   },
   {
     "slug": "numerology",

@@ -70,7 +70,7 @@ const policyPages: Record<PolicyPageKey, PolicyPage> = {
       {
         title: "Current Product Scope",
         body:
-          "Our core astrology tools, reports, consultation discovery and spiritual Shop are available online. Eligible products can be ordered through checkout; availability, delivery and fulfilment details are confirmed with each order. AI guidance is offered only when available.",
+          "Our core astrology tools, reports, consultation discovery and spiritual Shop are available online. Track your shop orders and delivery updates in My Orders.",
       },
       {
         title: "Responsible Use",
@@ -156,7 +156,7 @@ const policyPages: Record<PolicyPageKey, PolicyPage> = {
           "Consultation bookings may include your question, birth details, selected astrologer, time slot, payment status, meeting link, booking status, and notes required to deliver or administer the service.",
       },
       {
-        title: "AI Features",
+        title: "AI Astrologer and your data",
         body:
           "The optional AI Astrologer may process details you choose to share through its service provider. Avoid entering passwords, financial details or other unnecessary sensitive information.",
       },
@@ -375,7 +375,7 @@ const policyPages: Record<PolicyPageKey, PolicyPage> = {
       {
         title: "Physical Shipping",
         body:
-          "Products with a published price may be ordered through the cart when checkout is available. India standard shipping is included in the listed prices. For international destinations, charges depend on the country, postal region, products and quantities. Only currently approved carrier rates are used; when no verified rate exists, a delivery quote is requested and no payment is collected until the final price is confirmed. Destination customs duties, import VAT and carrier collection charges may be payable separately unless expressly included in the accepted quote. Digital reports have no physical shipping charge. Product photographs are illustrative; eligibility and dispatch arrangements are confirmed as part of the order process. Contact support for fulfilment or refund concerns.",
+          "Each product page shows the selling price. Review the quantity and total in your cart before you pay. Standard shipping within India is included in the selling price. For international destinations, charges depend on the country, postal region, products and quantities. Only currently approved carrier rates are used; when no verified rate exists, a delivery quote is requested and no payment is collected until the final price is confirmed. Destination customs duties, import VAT and carrier collection charges may be payable separately unless expressly included in the accepted quote. Digital reports have no physical shipping charge. Product photographs are illustrative; eligibility and dispatch arrangements are confirmed as part of the order process. Contact support for fulfilment or refund concerns.",
       },
       {
         title: "Delivery Problems",

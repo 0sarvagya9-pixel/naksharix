@@ -285,7 +285,7 @@ test("core public copy switches immediately while its server refresh is delayed"
  }
 });
 
-test("regional shop preview keeps searchable planned products unavailable for purchase",async({page,context,baseURL})=>{
+test("regional shop preview preserves direct sale pricing and cart access",async({page,context,baseURL})=>{
  await context.addCookies([{name:"naksharix-preview-language",value:"ar",url:baseURL??"http://127.0.0.1:3000"}]);
  await page.goto("/shop");
  await expect(page.locator("[data-shop-ready]")).toHaveAttribute("data-shop-ready","true");
@@ -295,8 +295,8 @@ test("regional shop preview keeps searchable planned products unavailable for pu
  await search.fill("Rose Quartz Bracelet");
  const planned=page.getByTestId("compact-shop-grid").locator('article[data-product-id="nx-exp-rose-quartz-bracelet"]');
  await expect(planned).toBeVisible();
- // The planned card exposes only its save button, with no purchase control.
- await expect(planned.getByRole("button")).toHaveCount(1);
+ await expect(planned.locator('[data-unit-price="63000"]')).toContainText("₹630");
+ await expect(planned.getByRole("button",{name:/أضف إلى السلة|Add to cart/})).toBeEnabled();
  await expect(planned.getByRole("link").last()).toHaveAttribute("href","/shop/nx-rose-quartz-bracelet");
 });
 

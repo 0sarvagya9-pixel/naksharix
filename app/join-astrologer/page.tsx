@@ -9,24 +9,24 @@ const copy = {
     category: "Practitioner network", title: "Apply as an Astrologer",
     intro: "Practicing astrologers in Vedic astrology, Kundli analysis, numerology and related traditions are welcome to apply.",
     how: "How to apply",
-    steps: ["Create an account and select the astrologer or professional account type.", "Complete account verification and sign in to the professional dashboard.", "Complete your professional profile, experience, languages and relevant credential information.", "An administrator will review your application. Public listing and bookings depend on approval and availability."],
-    terms: "Applications do not guarantee approval, income or bookings. Keep personal identity documents and private credentials off public pages.",
+    steps: ["Create an account and select the astrologer or professional account type.", "Complete account verification and sign in to the professional dashboard.", "Complete your professional profile, experience, languages and relevant credential information.", "An administrator checks your details. After verification, set your consultation times in the dashboard."],
+    terms: "Approval is guaranteed once your application passes verification. Bookings and income are not guaranteed. Keep identity documents and private credentials off your public profile.",
     signup: "Create professional account", login: "Professional sign in"
   },
   hi: {
     category: "ज्योतिषियों का नेटवर्क", title: "ज्योतिषी के रूप में आवेदन करें",
     intro: "वैदिक ज्योतिष, कुंडली विश्लेषण, अंक ज्योतिष और संबंधित परंपराओं का अभ्यास करने वाले ज्योतिषी आवेदन कर सकते हैं।",
     how: "आवेदन कैसे करें",
-    steps: ["खाता बनाएँ और खाते के प्रकार में ज्योतिषी या पेशेवर चुनें।", "अपने खाते का सत्यापन पूरा करें और पेशेवर डैशबोर्ड में साइन इन करें।", "अपनी पेशेवर प्रोफ़ाइल में अनुभव, भाषाएँ और संबंधित योग्यताओं का विवरण भरें।", "प्रशासक आपके आवेदन की समीक्षा करेगा। सार्वजनिक सूची और बुकिंग के लिए स्वीकृति और उपलब्धता आवश्यक हैं।"],
-    terms: "आवेदन करने से स्वीकृति, आय या बुकिंग की गारंटी नहीं मिलती। सार्वजनिक पृष्ठों पर व्यक्तिगत पहचान दस्तावेज़ या गोपनीय प्रमाण अपलोड न करें।",
+    steps: ["खाता बनाएँ और खाते के प्रकार में ज्योतिषी या पेशेवर चुनें।", "अपने खाते का सत्यापन पूरा करें और पेशेवर डैशबोर्ड में साइन इन करें।", "अपनी पेशेवर प्रोफ़ाइल में अनुभव, भाषाएँ और संबंधित योग्यताओं का विवरण भरें।", "प्रशासक आपके विवरण की जाँच करेगा। सत्यापन के बाद डैशबोर्ड में परामर्श का समय तय करें।"],
+    terms: "आवेदन का सत्यापन सफल होने पर स्वीकृति पक्की है। बुकिंग और आय की गारंटी नहीं है। पहचान पत्र और निजी दस्तावेज़ सार्वजनिक प्रोफ़ाइल पर न डालें।",
     signup: "पेशेवर खाता बनाएँ", login: "पेशेवर खाते में साइन इन करें"
   },
   hinglish: {
     category: "Practitioners ka network", title: "Astrologer ke taur par apply karein",
     intro: "Agar aap Vedic astrology, Kundli analysis, numerology ya inse judi paramparaon ki practice karte hain, to aap apply kar sakte hain.",
     how: "Apply kaise karein",
-    steps: ["Account banate waqt astrologer ya professional account type chunein.", "Account verification poora karein aur professional dashboard mein sign in karein.", "Apni professional profile mein experience, languages aur relevant qualifications ki details bharein.", "Administrator aapki application review karega. Public listing aur bookings approval aur availability par depend karti hain."],
-    terms: "Apply karne se approval, income ya bookings ki guarantee nahi milti. Public pages par personal ID documents ya private credentials upload na karein.",
+    steps: ["Account banate waqt astrologer ya professional account type chunein.", "Account verification poora karein aur professional dashboard mein sign in karein.", "Apni professional profile mein experience, languages aur relevant qualifications ki details bharein.", "Admin aapki details check karega. Verification ke baad dashboard mein consultation ka time set karein."],
+    terms: "Application verify hone ke baad approval pakka hai. Bookings aur income ki guarantee nahi hai. Public profile par ID ya private documents upload na karein.",
     signup: "Professional account banayein", login: "Professional account mein sign in karein"
   }
 };
